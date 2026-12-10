@@ -1,12 +1,9 @@
 import { PrismaClient } from "@prisma/client"
-import { PrismaPg } from "@prisma/adapter-pg"
-import "dotenv/config"
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) })
+const db = new PrismaClient()
 
 // ============================================================
-// System Design - imported by scripts/import-course/book.py
-// Source: System Design (1).docx (Chapters 1-9)
+// System Design - imported by scripts/import-course/pipeline.py
 // Idempotent via upsert. Regenerate with the pipeline, never hand-edit.
 // ============================================================
 
@@ -14,7 +11,7 @@ const subject = {
   slug: "system-design",
   name: "System Design",
   tagline: "Design systems that scale - from requests and clients to trade-offs and capacity thinking.",
-  description: "A guided foundations course on system design: what systems are made of, how the web and backend systems work, and how to think about requirements and capacity. Every chapter explains each term on first use, with real-world problems, architecture diagrams, worked examples, trade-off analysis, and interview questions.",
+  description: "A guided system design course from foundations to interview-ready practice: how systems work, how to scale core backend systems, distributed systems and reliability, and real design exercises. Every chapter explains each term on first use, with real-world problems, architecture diagrams, worked examples, trade-off analysis, and interview questions.",
   icon: "Network",
   color: "oklch(0.68 0.2 30)",
   category: "Backend",
@@ -26,7 +23,7 @@ const subject = {
       summary: "Part 1 of the course.",
       order: 1,
       difficulty: "beginner",
-      estimatedMinutes: 270,
+      estimatedMinutes: 540,
       tutorials: [
     {
       slug: "chapter-1-what-is-system-design",
@@ -40171,6 +40168,13804 @@ Buffer work so producers and consumers can operate independently.
 
 System design scales that idea across machines, failures, networks, and organizations.`,
     },
+    {
+      slug: "chapter-10-distributed-systems-fundamentals",
+      title: "Chapter 10 — Distributed Systems Fundamentals",
+      summary: "A beginner often imagines a backend system like this: [Client] | v [Server] | v [Database] That is a useful starting model.",
+      difficulty: "beginner",
+      estimatedMinutes: 64,
+      order: 9,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should understand:", "what a distributed system is,", "what a node is,", "what a cluster is,", "what a network partition is,", "why distributed systems are harder than single-machine systems,", "what partial failure means,", "why “the server is up” is not enough,", "what latency is and why it matters,", "what timeouts are and how to choose them,", "why retries can help or hurt,", "why idempotency is essential in distributed systems,"],
+      prerequisites: [],
+      whereItFits: "A beginner often imagines a backend system like this: [Client] | v [Server] | v [Database] That is a useful starting model.",
+      keyTakeaways: ["This chapter introduced the fundamentals of distributed systems.", "A distributed system is many independent machines cooperating over unreliable networks to appear as one system.", "The core challenges are:", "latency,", "packet loss,", "reordering,", "duplication,", "timeouts,", "partial failure,", "no shared memory,"],
+      selfAssessment: [],
+      content: `# Chapter 10 — Distributed Systems Fundamentals
+
+In Chapter 9, you learned how asynchronous systems and message queues allow one part of a system to hand work to another part and continue without waiting forever.
+
+That was an important step away from thinking about a single program running on a single computer.
+
+Now we take an even bigger step.
+
+Most large backend systems are not one computer.
+
+They are many computers working together.
+
+Those computers may be:
+
+- application servers,
+
+- database servers,
+
+- cache servers,
+
+- message queue brokers,
+
+- workers,
+
+- storage nodes,
+
+- search nodes,
+
+- authentication services,
+
+- payment services,
+
+- notification services.
+
+They communicate over networks.
+
+Networks are useful, but they are not perfect.
+
+Messages can be delayed.
+
+Messages can be lost.
+
+Messages can arrive out of order.
+
+Messages can be duplicated.
+
+A computer can be alive but unreachable.
+
+A service can be healthy for some users and broken for others.
+
+This is the world of distributed systems.
+
+This chapter teaches you the fundamentals needed to reason about such systems.
+
+You will learn:
+
+- what makes a system distributed,
+
+- why systems become distributed,
+
+- what problems appear when many machines cooperate,
+
+- what partial failure means,
+
+- why network calls are different from local function calls,
+
+- how latency, timeouts, retries, and idempotency affect design,
+
+- how services discover each other,
+
+- how coordination works conceptually,
+
+- what consistency means,
+
+- what availability means,
+
+- what a network partition is,
+
+- how to think about CAP without drowning in theory,
+
+- and how to avoid common beginner mistakes in distributed systems.
+
+This chapter is not meant to make you a distributed systems researcher.
+
+It is meant to give you the mental model required to design, explain, and critique real backend systems.
+
+## Why This Matters
+
+A beginner often imagines a backend system like this:
+
+- [Client]
+
+- |
+
+- v
+
+- [Server]
+
+- |
+
+- v
+
+- [Database]
+
+That is a useful starting model.
+
+But real production systems often look more like this:
+
+- [Client]
+
+- |
+
+- v
+
+- [Load Balancer]
+
+- |
+
+- +--> [API Server 1]
+
+- +--> [API Server 2]
+
+- +--> [API Server 3]
+
+- |
+
+- +--> [Auth Service]
+
+- +--> [Task Service]
+
+- +--> [Cache Cluster]
+
+- +--> [Database Primary]
+
+- +--> [Database Replica]
+
+- +--> [Message Queue]
+
+- +--> [Object Storage]
+
+- +--> [Search Service]
+
+Now many components must cooperate.
+
+Suppose the Task Service calls the Database.
+
+The request times out.
+
+Did the database receive the write?
+
+Did it commit?
+
+Did it fail before writing?
+
+Is the response just delayed?
+
+If the Task Service retries, will the user get a duplicate task?
+
+If the database is available to one app server but not another, what should the system do?
+
+If a cache node is slow, should requests bypass it?
+
+If two services disagree about the current state, which one is right?
+
+These are distributed systems questions.
+
+You do not need to solve every distributed systems problem perfectly.
+
+But you must understand the categories of problems so you can design systems that fail in controlled ways instead of collapsing mysteriously.
+
+## Prerequisites
+
+Before this chapter, you should understand:
+
+- clients and servers,
+
+- requests and responses,
+
+- APIs,
+
+- databases,
+
+- caching,
+
+- load balancing,
+
+- message queues,
+
+- retries and idempotency at a basic level.
+
+If you have read Chapters 1–9, you are ready.
+
+# Start With a Real-World Problem
+
+Imagine TaskTracker has grown.
+
+It no longer runs on one server.
+
+It now has:
+
+- multiple API servers,
+
+- a database primary,
+
+- database replicas,
+
+- a distributed cache,
+
+- a notification service,
+
+- a search service.
+
+A user creates a task.
+
+The request goes like this:
+
+- Browser
+
+- ↓
+
+- Load Balancer
+
+- ↓
+
+- API Server
+
+- ↓
+
+- Task Service
+
+- ↓
+
+- Database Primary
+
+The database writes the task successfully.
+
+But before the response reaches the API server, the network between the Task Service and API Server becomes slow.
+
+The API server times out.
+
+It returns an error to the user:
+
+Could not create task. Please try again.
+
+The user clicks again.
+
+Now the system may create a second task.
+
+From the user’s perspective, the first attempt failed.
+
+From the database’s perspective, the first task may already exist.
+
+This is a distributed systems problem.
+
+It is not just a bug in one program.
+
+It is caused by multiple machines cooperating over an unreliable network.
+
+To design around this, you need to understand:
+
+- timeouts,
+
+- retries,
+
+- idempotency,
+
+- partial failure,
+
+- consistency,
+
+- and failure detection.
+
+That is what this chapter builds.
+
+# Intuition
+
+A distributed system is a collection of independent computers that cooperate to provide a service.
+
+To users, it should feel like one system.
+
+Internally, it is many machines talking to each other.
+
+A useful analogy is a company with employees in different offices.
+
+If everyone sits in one room, communication is easy.
+
+You can speak, point at a whiteboard, and immediately know whether someone heard you.
+
+But if employees are in different cities and communicate by email or phone, new problems appear:
+
+- messages may be delayed,
+
+- messages may be lost,
+
+- someone may not answer,
+
+- someone may be unreachable but still working,
+
+- two people may have different information,
+
+- decisions may conflict,
+
+- coordination becomes slower,
+
+- partial failure becomes normal.
+
+A distributed system is like that company.
+
+The machines are employees.
+
+The network is email/phone.
+
+The application behavior is the company’s output.
+
+The challenge is making many independent machines behave like one reliable system.
+
+# Core Concept
+
+Let us build distributed systems thinking step by step.
+
+## 1. What Is a Distributed System?
+
+### Simple explanation
+
+A distributed system is a system made of multiple computers that communicate and coordinate to appear as one coherent system to users.
+
+### Formal term
+
+Distributed system.
+
+### Example
+
+A web application with:
+
+- multiple app servers,
+
+- replicated databases,
+
+- distributed cache,
+
+- message queues,
+
+is a distributed system.
+
+### Practical use
+
+You should think of a distributed system as:
+
+- Many independent machines
+
+- + unreliable network
+
+- + shared goal
+
+- = distributed system
+
+The key phrase is independent machines.
+
+They do not share memory.
+
+They do not share a perfect clock.
+
+They do not instantly know what other machines are doing.
+
+They communicate by sending messages.
+
+## 2. What Is a Node?
+
+### Simple explanation
+
+A node is one computer or one running instance participating in the system.
+
+### Formal term
+
+Node.
+
+### Example
+
+A node may be:
+
+- one app server VM,
+
+- one database server,
+
+- one cache server,
+
+- one container,
+
+- one worker process,
+
+- one Kafka broker,
+
+- one load balancer instance.
+
+### Practical use
+
+When discussing distributed systems, you often talk about nodes failing, nodes communicating, nodes replicating data, or nodes electing a leader.
+
+A node is not necessarily a physical machine.
+
+In cloud systems, a node may be a virtual machine or container.
+
+## 3. What Is a Cluster?
+
+### Simple explanation
+
+A cluster is a group of nodes working together.
+
+### Formal term
+
+Cluster.
+
+### Example
+
+A Redis cluster, a Kafka cluster, a database cluster, or a Kubernetes cluster.
+
+### Practical use
+
+Clusters can provide:
+
+- more capacity,
+
+- fault tolerance,
+
+- geographic distribution,
+
+- independent scaling.
+
+But clusters also introduce coordination and consistency problems.
+
+## 4. Why Do Systems Become Distributed?
+
+Distributed systems are not adopted because they are fun.
+
+They are adopted because single machines reach limits.
+
+Common reasons:
+
+### Reason 1: Scale
+
+One machine cannot handle all traffic.
+
+If you need more throughput, you add more machines.
+
+Example:
+
+- 1 app server → 10 app servers
+
+- 1 database → replicated/sharded database
+
+### Reason 2: Fault tolerance
+
+If one machine fails, the system can continue.
+
+Example:
+
+- Server 1 dies
+
+- Server 2 and Server 3 keep serving users
+
+### Reason 3: Geography
+
+Users are in different regions.
+
+Serving users from nearby machines reduces latency.
+
+Example:
+
+- Users in Europe → European data center
+
+- Users in Asia → Asian data center
+
+### Reason 4: Independent scaling
+
+Different parts of a system have different loads.
+
+Example:
+
+- read API may need many servers,
+
+- video transcoding may need CPU-heavy workers,
+
+- search may need specialized nodes.
+
+Distributed components can scale separately.
+
+### Reason 5: Organizational scaling
+
+Large teams may need services that can be developed and deployed independently.
+
+This is one motivation for microservices, but we will discuss that carefully later.
+
+## 5. The Fundamental Difficulty: No Shared Truth Instantly
+
+In a single computer, components can often share memory.
+
+If one part of a program updates a variable, another part can usually see it according to the programming language’s memory rules.
+
+In a distributed system, there is no shared memory across machines.
+
+If Node A updates data, Node B only learns about it when a message arrives.
+
+That message may be delayed.
+
+It may be lost.
+
+It may be duplicated.
+
+It may arrive after other messages.
+
+So distributed systems must answer:
+
+When can we say all nodes agree on the current state?
+
+What happens if some nodes have new data and others have old data?
+
+What happens if some nodes cannot talk to each other?
+
+This is the heart of consistency and coordination.
+
+# Network Reality
+
+To understand distributed systems, you must understand the network.
+
+The network is not a magical instant wire.
+
+It is a physical and logical infrastructure with limits and failures.
+
+## 6. What Is Latency?
+
+### Simple explanation
+
+Latency is delay.
+
+It is the time between sending a message and receiving a response.
+
+### Formal term
+
+Latency.
+
+### Example
+
+If an API server calls a database and the database responds in 20 milliseconds, the network/database call latency is 20 ms.
+
+### Why it matters
+
+In a single-machine program, a function call may take nanoseconds or microseconds.
+
+A network call may take milliseconds or more.
+
+That is often thousands or millions of times slower.
+
+So remote calls are expensive.
+
+If one user request causes 50 remote calls, each taking 20 ms, the total added latency may be:
+
+50 × 20 ms = 1,000 ms
+
+That is one second before any local processing or database query time.
+
+This is why distributed systems must minimize unnecessary network chatter.
+
+## 7. What Is Bandwidth?
+
+### Simple explanation
+
+Bandwidth is how much data can be sent per second.
+
+### Formal term
+
+Bandwidth.
+
+### Example
+
+A network link may support 100 Mbps.
+
+That means it can transfer up to about 100 megabits per second under ideal conditions.
+
+### Latency vs bandwidth
+
+Latency is delay.
+
+Bandwidth is capacity.
+
+A connection can have:
+
+- low latency but low bandwidth,
+
+- high latency but high bandwidth,
+
+- both good,
+
+- both bad.
+
+Example:
+
+- A satellite link may have high latency but decent bandwidth.
+
+- A congested local network may have low latency but very little available bandwidth.
+
+System design must consider both.
+
+## 8. Packets
+
+### Simple explanation
+
+Data sent over a network is broken into small chunks called packets.
+
+### Formal term
+
+Packet.
+
+### Example
+
+An HTTP request may be split into multiple packets.
+
+Each packet travels through the network independently.
+
+### Why this matters
+
+Packets can be:
+
+- delayed,
+
+- lost,
+
+- duplicated,
+
+- reordered.
+
+Higher-level protocols like TCP handle many of these problems, but they do not make the network perfect.
+
+A distributed system still must handle timeouts, connection failures, and partial delivery.
+
+## 9. Packet Loss
+
+### Simple explanation
+
+Packet loss means some network packets never reach their destination.
+
+### Causes
+
+- network congestion,
+
+- faulty hardware,
+
+- wireless interference,
+
+- firewall drops,
+
+- buffer overflow,
+
+- misconfiguration.
+
+### Effect
+
+A request may appear to hang.
+
+A response may never arrive.
+
+A connection may reset.
+
+### Design response
+
+Use:
+
+- timeouts,
+
+- retries where safe,
+
+- idempotency,
+
+- backoff,
+
+- circuit breakers,
+
+- monitoring.
+
+## 10. Reordering and Duplication
+
+Even if packets arrive, they may not arrive in the order sent.
+
+Or the same logical message may be delivered twice.
+
+Example:
+
+- Client sends request
+
+- Server processes it
+
+- Server sends response
+
+- Response is delayed
+
+- Client retries request
+
+- Server processes retry
+
+- Original response finally arrives
+
+Now the client may receive two responses.
+
+Or:
+
+- Worker sends event A
+
+- Worker sends event B
+
+- Network reorders them
+
+- Consumer receives B before A
+
+This matters for state machines, logs, and updates.
+
+Design responses:
+
+- version numbers,
+
+- timestamps,
+
+- sequence numbers,
+
+- idempotent operations,
+
+- ordering keys,
+
+- conflict resolution.
+
+## 11. Timeouts
+
+### Simple explanation
+
+A timeout is a limit on how long a component waits for another component.
+
+### Formal term
+
+Timeout.
+
+### Example
+
+An API server calls a payment service.
+
+If the payment service does not respond within 2 seconds, the API server stops waiting and returns an error.
+
+### Why timeouts are necessary
+
+Without timeouts, a request can hang forever.
+
+That consumes:
+
+- threads,
+
+- memory,
+
+- database connections,
+
+- user patience,
+
+- system capacity.
+
+A hanging request is often worse than a clearly failed request.
+
+### Timeout trade-off
+
+Too short:
+
+- many false failures,
+
+- unnecessary retries,
+
+- degraded user experience.
+
+Too long:
+
+- resources tied up,
+
+- cascading delays,
+
+- poor tail latency.
+
+### Beginner rule
+
+Every network call should have a timeout.
+
+No exceptions in production systems.
+
+## 12. Deadline Propagation
+
+Imagine a user request has a total budget of 500 ms.
+
+The API server calls Service A.
+
+Service A calls Service B.
+
+Service B calls the database.
+
+If each component uses its own independent timeout, the total time may exceed the user’s budget.
+
+Example:
+
+- API timeout: 2s
+
+- Service A timeout: 2s
+
+- Service B timeout: 2s
+
+- Database timeout: 2s
+
+The user may wait 8 seconds in the worst case.
+
+Better systems propagate a deadline.
+
+Example:
+
+- Total request deadline: 500 ms
+
+- API has 450 ms left
+
+- Calls Service A with deadline 400 ms
+
+- Service A calls Service B with deadline 300 ms
+
+This is called deadline propagation.
+
+You do not need to implement it now, but understand the idea:
+
+Distributed systems should manage end-to-end latency budgets, not just individual call timeouts.
+
+## 13. Retries
+
+### Simple explanation
+
+A retry means sending the same request again after a failure.
+
+### Why retries help
+
+Many failures are temporary:
+
+- brief network glitch,
+
+- momentary overload,
+
+- leader failover,
+
+- transient database timeout.
+
+A retry may succeed.
+
+### Why retries hurt
+
+If the failure is not temporary, retries waste resources.
+
+If many clients retry at once, retries can amplify overload.
+
+This is called a retry storm.
+
+Example:
+
+- Database slows down
+
+- 100 app servers timeout
+
+- All retry immediately
+
+- Database becomes even slower
+
+- More timeouts
+
+- More retries
+
+- System collapses
+
+### Retry policy
+
+A good retry policy defines:
+
+- which errors are retryable,
+
+- how many retries,
+
+- how long to wait,
+
+- maximum total time,
+
+- whether the operation is idempotent.
+
+Example:
+
+- Retry on timeout and 5xx errors
+
+- Max 3 retries
+
+- Initial backoff 100 ms
+
+- Multiply by 2 each retry
+
+- Add jitter
+
+- Do not retry 400 validation errors
+
+## 14. Exponential Backoff
+
+### Simple explanation
+
+Wait longer after each retry.
+
+Example:
+
+- Retry 1 after 100 ms
+
+- Retry 2 after 200 ms
+
+- Retry 3 after 400 ms
+
+- Retry 4 after 800 ms
+
+This gives the failing service time to recover.
+
+## 15. Jitter
+
+If many clients retry after exactly the same delay, they may hit the service together.
+
+Jitter adds randomness.
+
+Example:
+
+delay = base_delay + random(0, base_delay)
+
+So instead of all retries at 400 ms, they spread across 400–800 ms.
+
+This reduces synchronized load.
+
+## 16. Idempotency in Distributed Systems
+
+You learned idempotency in API design and queues.
+
+In distributed systems, it becomes even more important.
+
+### Simple explanation
+
+An idempotent operation can be applied multiple times with the same effect as applying it once.
+
+### Why it matters
+
+In distributed systems, you often cannot know whether a failed request actually failed or just timed out.
+
+Example:
+
+- Client sends POST /payments
+
+- Server charges card
+
+- Response is lost
+
+- Client retries
+
+- Server may charge again unless idempotent
+
+### Idempotency mechanisms
+
+- idempotency keys,
+
+- unique constraints,
+
+- state machines,
+
+- version numbers,
+
+- deduplication tables,
+
+- upserts,
+
+- provider-side idempotency.
+
+### Distributed systems mindset
+
+Assume messages can be duplicated. Design operations so duplicates do not break correctness.
+
+# Partial Failure
+
+This is one of the most important distributed systems concepts.
+
+## 17. What Is Partial Failure?
+
+### Simple explanation
+
+Partial failure means some parts of the system are working while other parts are not.
+
+### Formal term
+
+Partial failure.
+
+### Example
+
+- API servers are healthy
+
+- Database primary is healthy
+
+- One database replica is unreachable
+
+- Cache node 2 is slow
+
+- Notification worker pool is overloaded
+
+The system is not completely up.
+
+It is not completely down.
+
+It is partially failed.
+
+### Why it is hard
+
+In a single-machine system, failure is often simpler:
+
+- process crashes,
+
+- disk fails,
+
+- machine reboots.
+
+In a distributed system, components can be:
+
+- alive,
+
+- dead,
+
+- slow,
+
+- unreachable by some nodes but not others,
+
+- partially functional,
+
+- inconsistent with other nodes.
+
+Example:
+
+- App Server 1 can talk to Database Primary
+
+- App Server 2 cannot talk to Database Primary
+
+- Database Primary thinks it is healthy
+
+Now App Server 1 serves requests successfully.
+
+App Server 2 fails.
+
+Users may experience random errors depending on which server handles them.
+
+This is much harder to debug than total failure.
+
+## 18. “Up” Is Not Enough
+
+Beginners often ask:
+
+Is the server up?
+
+In distributed systems, that question is too simple.
+
+Better questions:
+
+- Is the process running?
+
+- Is it accepting connections?
+
+- Is it responding within latency targets?
+
+- Can it reach its dependencies?
+
+- Are its dependencies healthy?
+
+- Is it returning correct data?
+
+- Is it serving stale data?
+
+- Is it part of the cluster?
+
+- Can other nodes see it?
+
+- Is it ready to receive traffic?
+
+A server can be “up” and still useless.
+
+Example:
+
+- Web server process is running
+
+- But database connection pool is exhausted
+
+- All requests time out
+
+The server is up.
+
+The service is broken.
+
+## 19. Failure Detection
+
+### Simple explanation
+
+Failure detection is how a system notices that a node or dependency is unhealthy.
+
+### Common mechanisms
+
+- heartbeats,
+
+- health checks,
+
+- timeouts,
+
+- error rate monitoring,
+
+- latency monitoring,
+
+- lease expiration.
+
+### Example
+
+A load balancer sends:
+
+GET /health/ready
+
+every 5 seconds.
+
+If three consecutive checks fail, it removes the server from rotation.
+
+### Difficulty
+
+Failure detection is imperfect.
+
+A node may be:
+
+- actually dead,
+
+- alive but overloaded,
+
+- alive but network-isolated,
+
+- alive but slow,
+
+- falsely suspected dead.
+
+Distributed systems must handle suspicion carefully.
+
+If you remove a healthy but slow node too aggressively, you may reduce capacity and make overload worse.
+
+# Remote Calls Are Not Local Calls
+
+A major beginner mistake is treating a network call like a function call in the same program.
+
+## 20. Local Function Call
+
+A local function call:
+
+result = calculate_price(order)
+
+usually:
+
+- happens in the same process,
+
+- is fast,
+
+- either returns or raises an exception,
+
+- does not suffer from network packet loss,
+
+- does not have ambiguous timeouts in the same way.
+
+## 21. Remote Call
+
+A remote call:
+
+result = payment_service.charge(order)
+
+may:
+
+- take milliseconds or seconds,
+
+- time out,
+
+- return an error,
+
+- return success but response is lost,
+
+- be retried by infrastructure,
+
+- be duplicated,
+
+- hit a different version of the service,
+
+- depend on service discovery,
+
+- be affected by network partitions.
+
+The crucial difference:
+
+A remote call can fail in ways where you do not know whether the operation happened.
+
+Examples:
+
+| Outcome | What you know |
+| --- | --- |
+| Success response | Operation probably happened |
+| Clear error response | Operation probably did not happen |
+| Timeout | Unknown: may or may not have happened |
+| Connection reset | Unknown: may or may not have happened |
+| Duplicate response | Operation may have happened more than once |
+
+This uncertainty is why idempotency and careful retry design matter.
+
+## 22. Remote Procedure Call, Conceptually
+
+### Simple explanation
+
+A remote procedure call, or RPC, is a way for one program to ask another program on a different machine to execute something.
+
+### Formal term
+
+Remote Procedure Call.
+
+### Example
+
+An order service calls a payment service:
+
+charge_payment(user_id, amount, currency)
+
+The caller may write code that looks like a local function call, but underneath it sends a network request.
+
+### Important caution
+
+RPC frameworks can make remote calls look too much like local calls.
+
+That can hide latency, failure, and partial-failure problems.
+
+Good engineers remember:
+
+This is still a network call.
+
+# Service Discovery
+
+When you have many machines, one service must know where another service is.
+
+## 23. What Is Service Discovery?
+
+### Simple explanation
+
+Service discovery is how components find the network addresses of other components they need to call.
+
+### Formal term
+
+Service discovery.
+
+### Example
+
+The API server needs to call the Payment Service.
+
+It must know:
+
+payment-service.example:8080
+
+or a set of IP addresses:
+
+- 10.0.1.11:8080
+
+- 10.0.1.12:8080
+
+- 10.0.1.13:8080
+
+### Why it matters
+
+In dynamic systems, servers are added, removed, restarted, or moved.
+
+Hardcoding addresses becomes fragile.
+
+## 24. Simple Service Discovery Options
+
+### Option 1: Static configuration
+
+Store addresses in config files.
+
+Example:
+
+payment_service_hosts = 10.0.1.11,10.0.1.12
+
+Advantages:
+
+- simple,
+
+- easy to understand.
+
+Disadvantages:
+
+- manual updates,
+
+- error-prone,
+
+- poor for autoscaling.
+
+### Option 2: DNS
+
+Use domain names:
+
+payment-service.internal
+
+DNS returns one or more IP addresses.
+
+Advantages:
+
+- widely understood,
+
+- simple,
+
+- works with many tools.
+
+Disadvantages:
+
+- DNS caching,
+
+- limited health awareness unless integrated,
+
+- slower to react to changes.
+
+### Option 3: Service registry
+
+A dedicated system tracks healthy service instances.
+
+Services register themselves when they start.
+
+Clients query the registry to find available instances.
+
+Conceptual diagram:
+
+- [Payment Service instances]
+
+- |
+
+- | register/heartbeat
+
+- v
+
+- [Service Registry]
+
+- ^
+
+- | lookup
+
+- |
+
+- [API Server]
+
+Advantages:
+
+- health-aware,
+
+- dynamic,
+
+- works with autoscaling.
+
+Disadvantages:
+
+- registry becomes important infrastructure,
+
+- more operational complexity.
+
+### Option 4: Platform-based discovery
+
+Cloud or orchestration platforms provide built-in discovery.
+
+For example, Kubernetes services and DNS can route to healthy pods.
+
+You do not need to master Kubernetes now.
+
+The architectural idea is:
+
+The platform maintains a mapping from service name to healthy instances.
+
+## 25. Service Discovery Failure Modes
+
+Service discovery can fail or become stale.
+
+Examples:
+
+- registry says a dead instance is healthy,
+
+- DNS cache points to removed servers,
+
+- new server is not registered yet,
+
+- health check lag causes traffic to unhealthy nodes,
+
+- split network causes different services to see different registries.
+
+Design responses:
+
+- client-side retries,
+
+- circuit breakers,
+
+- health checks,
+
+- TTLs,
+
+- graceful degradation,
+
+- monitoring.
+
+# Coordination
+
+Distributed systems often need nodes to agree on something.
+
+## 26. What Is Coordination?
+
+### Simple explanation
+
+Coordination is how multiple nodes make joint decisions or avoid conflicting actions.
+
+### Formal term
+
+Distributed coordination.
+
+### Examples
+
+Nodes may need to agree on:
+
+- which node is the leader,
+
+- which node owns a shard,
+
+- which lock is held,
+
+- what configuration version is current,
+
+- which member is alive,
+
+- what the next ID should be,
+
+- whether a transaction committed.
+
+## 27. Leader Election
+
+### Simple explanation
+
+Leader election is how a group of nodes chooses one node to act as coordinator.
+
+### Formal term
+
+Leader election.
+
+### Example
+
+A database cluster may have:
+
+- Primary node: accepts writes
+
+- Replica nodes: follow primary
+
+If the primary fails, the cluster may elect a new primary.
+
+### Why leader election is useful
+
+A single leader can simplify:
+
+- write ordering,
+
+- coordination,
+
+- consistency,
+
+- failure handling.
+
+### Why leader election is hard
+
+The system must avoid:
+
+- two leaders at once,
+
+- stale leaders,
+
+- split brain,
+
+- frequent unnecessary elections,
+
+- leaders that are unreachable by some nodes.
+
+## 28. Split Brain
+
+### Simple explanation
+
+Split brain happens when a distributed system mistakenly believes there are two active leaders or two accepted truths at the same time.
+
+### Example
+
+- Network partition separates Node A and Node B
+
+- Node A thinks it is primary
+
+- Node B thinks it is primary
+
+- Both accept writes
+
+- Data conflicts
+
+This is dangerous.
+
+### Mitigations
+
+- quorum-based leadership,
+
+- fencing tokens,
+
+- leases,
+
+- majority voting,
+
+- careful failover policies.
+
+You do not need to implement these now, but understand the risk:
+
+Distributed coordination must prevent conflicting authorities.
+
+## 29. Locks in Distributed Systems
+
+### Simple explanation
+
+A distributed lock is a mechanism that allows one node to claim exclusive rights to do something.
+
+### Example
+
+Only one worker should process a particular job.
+
+A lock can prevent multiple workers from doing it simultaneously.
+
+### Why distributed locks are tricky
+
+A lock must handle:
+
+- holder crash,
+
+- network partition,
+
+- lock expiration,
+
+- clock skew,
+
+- stale lock holders,
+
+- contention.
+
+If a lock holder is paused and the lock expires, another node may acquire it.
+
+Then the original node resumes and thinks it still owns the lock.
+
+This can cause double execution.
+
+## 30. Leases
+
+### Simple explanation
+
+A lease is a lock with an expiration time.
+
+The holder must renew it to keep ownership.
+
+### Example
+
+- Worker acquires lease for job_123 for 30 seconds
+
+- Worker renews every 10 seconds
+
+- If worker dies, lease expires
+
+- Another worker can take over
+
+### Fencing tokens
+
+A fencing token is a monotonically increasing number attached to each lease acquisition.
+
+Example:
+
+- Lease 1 token = 17
+
+- Lease 2 token = 18
+
+If an old lease holder tries to write with token 17 after token 18 has been granted, the storage system can reject it.
+
+This helps prevent stale lock holders from causing damage.
+
+Beginner takeaway:
+
+Distributed locks are hard. Prefer designs that avoid locks when possible.
+
+# Replication and Consistency
+
+Many distributed systems replicate data across nodes.
+
+Replication introduces consistency questions.
+
+## 31. What Is Replication?
+
+### Simple explanation
+
+Replication means storing copies of data on multiple nodes.
+
+### Formal term
+
+Replication.
+
+### Why replicate?
+
+- availability,
+
+- durability,
+
+- read scaling,
+
+- geographic proximity,
+
+- fault tolerance.
+
+### Example
+
+- Database Primary has task 123
+
+- Database Replica 1 also has task 123
+
+- Database Replica 2 also has task 123
+
+## 32. What Is Consistency?
+
+### Simple explanation
+
+Consistency describes how copies of data relate to each other and what readers see.
+
+### Formal term
+
+Consistency model.
+
+### Important beginner clarification
+
+Consistency does not only mean “correctness” in everyday language.
+
+In distributed systems, consistency is about visibility and ordering of updates across replicas.
+
+Example:
+
+- Alice updates her profile on Primary
+
+- Bob reads Alice’s profile from Replica
+
+- Does Bob see the new version immediately?
+
+Different systems answer differently.
+
+## 33. Strong Consistency
+
+### Simple explanation
+
+Strong consistency means that once a write is confirmed, subsequent reads see the latest write.
+
+### Example
+
+- User updates task status to done
+
+- System confirms success
+
+- Immediately after, any user reads the task and sees done
+
+### Advantages
+
+- easier reasoning,
+
+- safer for critical data,
+
+- avoids surprising stale reads.
+
+### Disadvantages
+
+- may reduce availability,
+
+- may increase latency,
+
+- may limit scaling,
+
+- harder during network partitions.
+
+### Good uses
+
+- payments,
+
+- account balances,
+
+- inventory reservation,
+
+- password changes,
+
+- permission changes,
+
+- critical order state.
+
+## 34. Eventual Consistency
+
+### Simple explanation
+
+Eventual consistency means that if no new writes occur, replicas will eventually converge to the same value.
+
+Until then, readers may see old data.
+
+### Example
+
+- User updates profile
+
+- Primary confirms success
+
+- Some replicas may still show old profile for a short time
+
+- Later they update and show new profile
+
+### Advantages
+
+- better availability,
+
+- lower latency,
+
+- easier scaling,
+
+- tolerant of network partitions.
+
+### Disadvantages
+
+- stale reads,
+
+- more complex user experience,
+
+- conflict handling may be needed,
+
+- not suitable for all data.
+
+### Good uses
+
+- social likes,
+
+- view counts,
+
+- product catalogs where slight staleness is okay,
+
+- feeds,
+
+- analytics,
+
+- non-critical profile fields.
+
+## 35. Read-Your-Own-Writes Consistency
+
+### Simple explanation
+
+Read-your-own-writes consistency means:
+
+If a user writes something, that same user should see their own write in later reads.
+
+### Example
+
+User updates display name.
+
+User reloads profile.
+
+User should see the new name.
+
+### Why it matters
+
+Even if the system is eventually consistent for other users, it feels broken if a user cannot see their own change.
+
+### How to support it
+
+- read from primary after recent writes,
+
+- use version tokens,
+
+- session affinity to consistent replicas,
+
+- client-side caching of just-written data,
+
+- wait for replica freshness.
+
+## 36. Monotonic Reads
+
+### Simple explanation
+
+Monotonic reads means:
+
+A reader should not see older data after seeing newer data.
+
+### Example
+
+Bad:
+
+- Read 1: version 10
+
+- Read 2: version 8
+
+- Read 3: version 12
+
+The reader saw version 10, then went backward to version 8.
+
+This can be confusing.
+
+Monotonic reads prevent going backward.
+
+## 37. Session Consistency
+
+### Simple explanation
+
+Session consistency means a particular user session sees consistent data according to chosen rules, such as read-your-own-writes and monotonic reads.
+
+### Example
+
+Within Alice’s session:
+
+- she sees her own updates,
+
+- she does not see data go backward,
+
+- other users may still see stale data temporarily.
+
+This is a practical middle ground.
+
+# CAP Theorem, Intuitively
+
+CAP is often misunderstood.
+
+Let us build intuition carefully.
+
+## 38. What CAP Stands For
+
+| Letter | Meaning | Simple explanation |
+| --- | --- | --- |
+| C | Consistency | All nodes see the same data at the same time, or more precisely, reads see the latest committed writes |
+| A | Availability | Every request receives a non-error response, even if some nodes are down |
+| P | Partition tolerance | The system continues to operate despite network partitions between nodes |
+
+A network partition means some nodes cannot communicate with other nodes.
+
+## 39. The Intuitive Statement
+
+During a network partition, a distributed system cannot simultaneously guarantee both:
+
+- strong consistency,
+
+- full availability.
+
+It must choose.
+
+Why?
+
+Imagine two nodes, A and B, that can no longer talk.
+
+A client writes new data to A.
+
+Another client reads from B.
+
+If B returns old data, the system is available but not strongly consistent.
+
+If B refuses to answer until it can confirm the latest state from A, the system is consistent but not fully available.
+
+So during a partition:
+
+- Choose consistency → maybe sacrifice availability
+
+- Choose availability → maybe sacrifice consistency
+
+## 40. CAP Does Not Mean “Pick Two Always”
+
+A common oversimplification is:
+
+You can only have two of CAP.
+
+That is too vague.
+
+Better beginner understanding:
+
+Under normal operation, you can often have consistency and availability. Under network partitions, you must trade off consistency and availability.
+
+Partition tolerance is not optional in distributed systems.
+
+Network partitions can happen.
+
+So the real choice is how the system behaves when partitions occur.
+
+## 41. CP and AP Systems, Lightly
+
+Some systems are often described as CP or AP.
+
+### CP-leaning systems
+
+Prefer consistency during partitions.
+
+May reject requests or block writes if they cannot confirm the latest state.
+
+Examples conceptually:
+
+- financial ledgers,
+
+- strongly consistent databases,
+
+- coordination services.
+
+### AP-leaning systems
+
+Prefer availability during partitions.
+
+May return stale data or allow writes that later need reconciliation.
+
+Examples conceptually:
+
+- DNS,
+
+- some NoSQL stores,
+
+- social feeds,
+
+- caching layers.
+
+Do not memorize categories.
+
+Understand the trade-off.
+
+## 42. PACELC, Lightly
+
+PACELC extends CAP:
+
+- If there is a Partition:
+
+- choose Availability or Consistency
+
+- Else:
+
+- choose Latency or Consistency
+
+In plain language:
+
+- During network trouble, choose between availability and consistency.
+
+- During normal operation, choose between low latency and strong consistency.
+
+Example:
+
+A strongly consistent global database may require waiting for distant replicas, increasing latency.
+
+An eventually consistent system may reply faster but with stale data.
+
+Again, do not over-index on acronyms.
+
+The lesson is:
+
+Distributed systems constantly trade latency, consistency, availability, and durability.
+
+# Quorum Reads and Writes, Lightly
+
+Replicated systems often use quorums.
+
+## 43. What Is a Quorum?
+
+### Simple explanation
+
+A quorum is a subset of nodes that must participate in a read or write to make a decision.
+
+### Example
+
+Suppose data is replicated on 3 nodes:
+
+N = 3
+
+A write may require acknowledgment from:
+
+W = 2 nodes
+
+A read may require checking:
+
+R = 2 nodes
+
+If:
+
+R + W > N
+
+then read and write sets overlap.
+
+That overlap helps ensure reads see the latest write.
+
+Example:
+
+- N = 3
+
+- W = 2
+
+- R = 2
+
+- R + W = 4 > 3
+
+At least one node in the read set is also in the write set.
+
+### Why this matters
+
+Quorums are one way to reason about consistency in replicated systems.
+
+You do not need to design a database now.
+
+But the idea is useful:
+
+Requiring agreement from enough replicas can trade availability for consistency.
+
+# Clocks and Ordering
+
+Distributed systems have no perfect global clock.
+
+## 44. Why Clocks Are Unreliable
+
+Each machine has its own clock.
+
+Clocks can drift.
+
+They can be corrected by NTP, causing jumps.
+
+They can be wrong due to hardware or configuration.
+
+So if Node A says:
+
+event happened at 10:00:00.100
+
+and Node B says:
+
+event happened at 10:00:00.090
+
+you cannot automatically trust the order.
+
+## 45. Why Ordering Is Hard
+
+In a single thread, operations happen in sequence.
+
+In distributed systems, multiple nodes may generate events concurrently.
+
+You may need to answer:
+
+- Which update happened first?
+
+- Which write should win?
+
+- Did event A cause event B?
+
+- Are two messages truly concurrent?
+
+Techniques include:
+
+- sequence numbers,
+
+- vector clocks,
+
+- logical clocks,
+
+- leader-based ordering,
+
+- timestamps with caution,
+
+- conflict resolution rules.
+
+Beginner takeaway:
+
+Do not rely on wall-clock time alone to order distributed events.
+
+# Distributed System Smells
+
+A “smell” is a warning sign that a design may have distributed systems problems.
+
+## Smell 1: Assuming the Network Is Reliable
+
+If code has no timeouts, no retries, no error handling, and no idempotency, it assumes reliability.
+
+The network is not reliable.
+
+## Smell 2: Treating Remote Calls Like Local Calls
+
+If a service call is expected to be as fast and safe as a function call, the design ignores latency and partial failure.
+
+## Smell 3: No Idempotency for Retries
+
+If retries can create duplicate side effects, the system is fragile.
+
+## Smell 4: Global Locks Everywhere
+
+If many operations require distributed locks, the system may have poor scalability and high failure risk.
+
+## Smell 5: Distributed Monolith
+
+If services are split into many components but must all be deployed together or fail together, you have the complexity of distributed systems without the benefits.
+
+## Smell 6: Ignoring Clock Skew
+
+If correctness depends on precise timestamps from multiple machines, beware.
+
+## Smell 7: No Observability
+
+If you cannot trace a request across nodes, debugging distributed failures becomes nearly impossible.
+
+## Smell 8: Over-Coordination
+
+If every small operation requires consensus, the system may be slow and brittle.
+
+## Smell 9: Under-Coordination Where Needed
+
+If multiple nodes can act as leaders or write conflicting truth without protection, the system may corrupt state.
+
+## Smell 10: “Use Kafka/Redis/Microservices” Without a Problem Statement
+
+Technology names are not distributed systems understanding.
+
+Always ask:
+
+What problem does this solve?
+
+What failure modes does it introduce?
+
+# Mental Model
+
+A useful distributed systems mental model is:
+
+- Independent nodes
+
+- +
+
+- Unreliable network
+
+- +
+
+- Partial failure
+
+- +
+
+- No perfect clock
+
+- +
+
+- Replicated state
+
+- =
+
+- Need for timeouts, retries, idempotency, consistency choices, coordination, and observability
+
+Another compact model:
+
+- Every remote interaction has three possible outcomes:
+
+- 1. Success
+
+- 2. Failure
+
+- 3. Unknown
+
+Beginners often design for success and failure.
+
+Experienced designers design for unknown.
+
+# Architecture Diagram
+
+Let us compare single-machine and distributed architectures.
+
+## Single-Machine System
+
+- [Client]
+
+- |
+
+- v
+
+- [Server Process]
+
+- |
+
+- v
+
+- [Database]
+
+Communication is mostly local.
+
+Failure is simpler.
+
+Capacity is limited.
+
+## Distributed Application Tier
+
+- [Client]
+
+- |
+
+- v
+
+- [Load Balancer]
+
+- |
+
+- +--> [App Server 1]
+
+- +--> [App Server 2]
+
+- +--> [App Server 3]
+
+- |
+
+- v
+
+- [Database]
+
+Now multiple app nodes share a database.
+
+Questions appear:
+
+- Where is session state?
+
+- What if one app server fails?
+
+- What if the database is slow?
+
+- Are all app servers seeing the same data?
+
+## Distributed Services
+
+- [Client]
+
+- |
+
+- v
+
+- [API Gateway]
+
+- |
+
+- +--> [User Service]
+
+- +--> [Order Service]
+
+- +--> [Payment Service]
+
+- +--> [Notification Service]
+
+- |
+
+- +--> [Databases]
+
+- +--> [Caches]
+
+- +--> [Message Queue]
+
+Now services communicate over the network.
+
+Questions appear:
+
+- How does Order Service find Payment Service?
+
+- What if Payment Service times out?
+
+- What if Notification Service consumes duplicate events?
+
+- What if one service is old version and another is new version?
+
+- What if a network partition separates services?
+
+## Replicated Data with Partition
+
+- [Client A] → [Node 1]
+
+- |
+
+- | network partition
+
+- v
+
+- [Node 2] ← [Client B]
+
+Node 1 and Node 2 cannot communicate.
+
+Both may still receive client requests.
+
+Now the system must decide:
+
+- allow writes on both and reconcile later?
+
+- block writes on one side?
+
+- serve stale reads?
+
+- refuse service to preserve consistency?
+
+This is the core CAP intuition.
+
+# Step-by-Step Request Flow
+
+Let us trace a request through a distributed system and examine uncertainty.
+
+## Scenario: Create Task
+
+API:
+
+POST /v1/tasks
+
+Architecture:
+
+- [Client]
+
+- |
+
+- v
+
+- [Load Balancer]
+
+- |
+
+- v
+
+- [API Server]
+
+- |
+
+- v
+
+- [Task Service]
+
+- |
+
+- +--> [Database Primary]
+
+- +--> [Cache]
+
+- +--> [Message Queue]
+
+## Step 1: Client Sends Request
+
+Client sends:
+
+- {
+
+- "title": "Study distributed systems"
+
+- }
+
+with an idempotency key:
+
+Idempotency-Key: task_create_987
+
+## Step 2: Load Balancer Routes Request
+
+Load balancer chooses API Server 2.
+
+If API Server 2 is unhealthy, it should choose another server.
+
+## Step 3: API Server Validates Auth
+
+API Server calls Auth Service or validates token.
+
+If Auth Service times out:
+
+- API Server should not assume auth failed forever,
+
+- it should retry if safe,
+
+- or return a clear error,
+
+- and protect downstream load.
+
+## Step 4: API Server Calls Task Service
+
+Task Service receives request.
+
+It checks idempotency key.
+
+If key already exists, return previous result.
+
+If not, continue.
+
+## Step 5: Task Service Writes to Database Primary
+
+Database commit succeeds.
+
+Now the task exists.
+
+## Step 6: Task Service Tries to Invalidate Cache
+
+Cache invalidation may fail.
+
+If it fails:
+
+- some reads may be stale,
+
+- TTL may eventually fix it,
+
+- event-based invalidation may retry.
+
+## Step 7: Task Service Publishes Event
+
+Task Service publishes:
+
+TaskCreated
+
+to a message queue.
+
+If publish fails:
+
+- task exists but downstream systems may not know,
+
+- outbox pattern can help,
+
+- retry/event reconciliation may be needed.
+
+## Step 8: Task Service Responds to API Server
+
+Response may be lost.
+
+API Server times out.
+
+API Server retries with same idempotency key.
+
+Task Service sees key already processed and returns original success.
+
+No duplicate task is created.
+
+## Step 9: API Server Responds to Client
+
+Client sees task created.
+
+If the original response had arrived, no retry occurs.
+
+If not, idempotency saved the system.
+
+## Key Lesson
+
+At several steps, the system faced unknown outcomes:
+
+- Auth timeout,
+
+- cache invalidation failure,
+
+- event publish failure,
+
+- response loss.
+
+Distributed systems design is about handling those unknowns safely.
+
+# Simple Example: Two-Node Key-Value Store
+
+Let us build a tiny distributed system mentally.
+
+Suppose we have two nodes, A and B, storing the same key:
+
+user:42:name
+
+Initially:
+
+- A: "Alice"
+
+- B: "Alice"
+
+Now a client updates the name to “Alice Smith” on A.
+
+- A: "Alice Smith"
+
+- B: "Alice"
+
+If replication is asynchronous, B may lag.
+
+A read from B may return old data.
+
+Possible policies:
+
+- Read only from A:
+
+- strong consistency,
+
+- A is single point of failure.
+
+- Read from A or B:
+
+- higher availability,
+
+- possible stale reads.
+
+- Require both A and B to acknowledge write:
+
+- stronger durability/consistency,
+
+- if B fails, write may fail.
+
+- Read from majority:
+
+- with more nodes, can balance consistency and availability.
+
+This tiny example contains many real distributed database trade-offs.
+
+# Practical Example: Distributed Session Store
+
+Recall Chapter 8: multiple app servers need shared session state.
+
+A distributed session store is a distributed system.
+
+Suppose sessions are stored in a cache cluster with replicas.
+
+Architecture:
+
+- [App Server 1] --\\
+
+- [App Server 2] ---+--> [Session Store]
+
+- [App Server 3] --/          |
+
+- +--> [Replica]
+
+Questions:
+
+- If a session is written to one node, can another app server read it immediately?
+
+- What if the session store node fails?
+
+- What if replication lags?
+
+- What if a user logs out but a stale replica still has the session?
+
+- What if the session store is partitioned?
+
+Possible choices:
+
+- strong consistency for login/logout,
+
+- short TTL for sessions,
+
+- versioned session records,
+
+- revocation list,
+
+- fallback to re-authentication.
+
+This shows that even a “simple” session store has distributed systems trade-offs.
+
+# Practical Example: Global User Profile Service
+
+Suppose users are served from multiple regions.
+
+A user in Europe updates their profile.
+
+A user in Asia reads it shortly after.
+
+Options:
+
+- Single global primary:
+
+- simpler consistency,
+
+- higher latency for distant reads/writes,
+
+- region failure affects everyone.
+
+- Regional replicas:
+
+- lower latency,
+
+- replication lag,
+
+- stale reads possible,
+
+- conflict resolution needed if concurrent writes.
+
+- Strongly consistent global database:
+
+- safer,
+
+- potentially higher latency,
+
+- complex operations.
+
+- Eventual consistency with user-specific routing:
+
+- route a user’s reads/writes to their home region,
+
+- replicate to other regions,
+
+- tolerate temporary staleness elsewhere.
+
+There is no universally correct answer.
+
+Requirements decide.
+
+# Scaling Example
+
+Distributed systems often scale by adding nodes.
+
+But scaling changes the problems.
+
+## Scale 1: One Node
+
+[Node]
+
+Simple.
+
+Single point of failure.
+
+Limited capacity.
+
+## Scale 2: Two Nodes
+
+[Node A] <--> [Node B]
+
+Now questions appear:
+
+- Who is primary?
+
+- How do they detect failure?
+
+- What if network between them fails?
+
+- Do both accept writes?
+
+- How is data replicated?
+
+## Scale 3: Cluster of Many Nodes
+
+[Node 1] [Node 2] [Node 3] [Node 4] [Node 5]
+
+Now you may need:
+
+- service discovery,
+
+- leader election,
+
+- partitioning,
+
+- replication,
+
+- quorums,
+
+- failure detectors,
+
+- monitoring,
+
+- operational tooling.
+
+Scaling adds capacity, but also adds distributed systems complexity.
+
+## Important Scaling Insight
+
+Adding nodes does not automatically make a system scalable.
+
+The data model, consistency requirements, and coordination strategy must support distribution.
+
+Example:
+
+If all nodes must lock a single global row for every request, adding nodes may increase contention.
+
+# Failure Scenario
+
+Let us examine common distributed failures.
+
+## Failure 1: Network Partition
+
+Architecture:
+
+[Node Group A]   X   [Node Group B]
+
+Group A cannot talk to Group B.
+
+Possible behaviors:
+
+- Group A continues, Group B blocks writes:
+
+- availability for A, consistency risk for B.
+
+- Both groups block writes:
+
+- consistency preserved, availability reduced.
+
+- Both groups accept writes and reconcile later:
+
+- high availability, conflict resolution required.
+
+The right choice depends on data criticality.
+
+## Failure 2: Slow Dependency
+
+A service is not down, but it is slow.
+
+Example:
+
+Payment Service latency rises from 100 ms to 5 s
+
+Effects:
+
+- API threads wait longer,
+
+- connection pools fill,
+
+- timeouts increase,
+
+- retries may amplify load,
+
+- user experience degrades.
+
+Mitigations:
+
+- timeouts,
+
+- circuit breakers,
+
+- load shedding,
+
+- fallbacks,
+
+- rate limiting,
+
+- separate thread/connection pools.
+
+We will study these deeply in reliability chapters, but the distributed intuition is:
+
+Slow is often more dangerous than dead.
+
+A dead server can be removed.
+
+A slow server can hold resources while pretending to work.
+
+## Failure 3: Duplicate Request
+
+Client retries after timeout.
+
+Server may process twice.
+
+Mitigation:
+
+- idempotency keys,
+
+- unique constraints,
+
+- state machines,
+
+- deduplication stores.
+
+## Failure 4: Stale Service Discovery
+
+A service registry still lists an old instance.
+
+Client calls dead node.
+
+Mitigation:
+
+- health checks,
+
+- short TTLs,
+
+- client retries to another instance,
+
+- circuit breaking,
+
+- registry failover.
+
+## Failure 5: Clock Skew
+
+Two nodes assign timestamps.
+
+Due to clock drift, order appears wrong.
+
+Mitigation:
+
+- use logical clocks or sequence numbers,
+
+- leader-based ordering,
+
+- version vectors,
+
+- avoid relying solely on wall-clock time.
+
+## Failure 6: Split Brain
+
+Two nodes think they are primary.
+
+Both accept writes.
+
+Mitigation:
+
+- quorum-based leadership,
+
+- fencing tokens,
+
+- majority requirements,
+
+- manual intervention policies,
+
+- careful failover design.
+
+## Failure 7: Retry Storm
+
+A dependency fails.
+
+Many clients retry simultaneously.
+
+Load multiplies.
+
+Mitigation:
+
+- exponential backoff,
+
+- jitter,
+
+- retry budgets,
+
+- circuit breakers,
+
+- load shedding.
+
+## Failure 8: Partial Write
+
+A system writes to database and cache.
+
+Database succeeds, cache fails.
+
+Now copies disagree.
+
+Mitigation:
+
+- TTL safety net,
+
+- event-based invalidation,
+
+- reconciliation jobs,
+
+- outbox pattern,
+
+- avoid unnecessary copies.
+
+# Trade-Offs
+
+Distributed systems are a collection of trade-offs.
+
+Let us make them explicit.
+
+## Trade-Off 1: Consistency vs Availability
+
+Strong consistency:
+
+- safer,
+
+- easier reasoning,
+
+- may reject requests during partitions,
+
+- may increase latency.
+
+High availability:
+
+- serves more requests,
+
+- may return stale data,
+
+- may require conflict resolution.
+
+Ask:
+
+What is worse: showing old data or refusing service?
+
+For payments, refusing or carefully blocking may be better.
+
+For social likes, showing stale data may be fine.
+
+## Trade-Off 2: Latency vs Consistency
+
+A strongly consistent global system may need to wait for distant replicas.
+
+That increases latency.
+
+An eventually consistent local replica can respond faster but may be stale.
+
+Ask:
+
+Can users tolerate slightly old data for faster response?
+
+## Trade-Off 3: Simplicity vs Scale
+
+A single primary database is simpler.
+
+A sharded, replicated, multi-region system is more scalable but much more complex.
+
+Do not distribute prematurely.
+
+But do not ignore future scale if requirements make it likely.
+
+## Trade-Off 4: Coordination vs Autonomy
+
+More coordination:
+
+- safer agreement,
+
+- less conflict,
+
+- slower,
+
+- more failure dependencies.
+
+Less coordination:
+
+- faster,
+
+- more autonomous,
+
+- higher risk of inconsistency.
+
+Example:
+
+Leader-based writes are easier to reason about but create a leader dependency.
+
+Multi-primary writes are more available but require conflict resolution.
+
+## Trade-Off 5: Synchronous Replication vs Asynchronous Replication
+
+Synchronous replication:
+
+- stronger durability/consistency,
+
+- higher write latency,
+
+- replica failures may block writes.
+
+Asynchronous replication:
+
+- lower write latency,
+
+- better availability,
+
+- possible data loss/lag.
+
+## Trade-Off 6: Retries vs Fail Fast
+
+Retries:
+
+- can recover from transient failures,
+
+- can amplify load.
+
+Fail fast:
+
+- protects system,
+
+- gives clear errors,
+
+- may reduce successful completions.
+
+Good systems combine:
+
+- limited retries,
+
+- backoff,
+
+- circuit breakers,
+
+- clear failure responses.
+
+## Trade-Off 7: Idempotency Cost vs Safety
+
+Making operations idempotent may require:
+
+- extra storage,
+
+- unique constraints,
+
+- status checks,
+
+- complexity.
+
+But without idempotency, retries can cause duplicate side effects.
+
+For important operations, the cost is usually worth it.
+
+# Common Beginner Mistakes
+
+## Mistake 1: Thinking Distributed Means Automatically Better
+
+Distributed systems can improve scale and availability, but they add complexity.
+
+They are not free.
+
+## Mistake 2: Ignoring Partial Failure
+
+Beginners imagine:
+
+Server is up or down
+
+Real systems have:
+
+up, down, slow, unreachable by some nodes, stale, overloaded, misconfigured
+
+## Mistake 3: No Timeouts
+
+No timeout means a request can hang and consume resources.
+
+## Mistake 4: Blind Retries
+
+Retrying without backoff, jitter, or idempotency can make failures worse.
+
+## Mistake 5: Assuming Response Loss Means Failure
+
+A timeout does not prove the operation failed.
+
+It means the outcome is unknown.
+
+## Mistake 6: Using Wall-Clock Time as Truth
+
+Clocks drift.
+
+Use sequence numbers or leader ordering when correctness depends on order.
+
+## Mistake 7: Overusing Distributed Locks
+
+Locks become bottlenecks and failure sources.
+
+Prefer designs that reduce contention.
+
+## Mistake 8: Creating a Distributed Monolith
+
+If every service must be deployed together and failure in one stops all, distribution gave you complexity without benefit.
+
+## Mistake 9: Ignoring Observability
+
+Distributed systems are hard to debug without request IDs, logs, metrics, and traces.
+
+## Mistake 10: Copying Big Tech Architectures
+
+Large companies solve problems at massive scale with large teams.
+
+Your system may not need multi-region active-active consistency.
+
+Understand the problem first.
+
+# Deep Dive
+
+Now we go deeper into a few essential distributed concepts.
+
+## Deep Dive 1: The Three-State Outcome Model
+
+For any remote operation, think in three outcomes:
+
+- 1. Success
+
+- 2. Failure
+
+- 3. Unknown
+
+Examples:
+
+| Event | Interpretation |
+| --- | --- |
+| 200 OK | Success |
+| 400 Bad Request | Failure, do not retry |
+| 500 Internal Server Error | Maybe failure, maybe retry depending |
+| Timeout | Unknown |
+| Connection reset | Unknown |
+| Duplicate response | Possibly success happened more than once |
+
+Beginners often design binary success/failure.
+
+Distributed engineers design for unknown.
+
+## Deep Dive 2: Timeout Budgets
+
+Suppose total user-facing latency target is 300 ms.
+
+You can allocate a budget:
+
+- Client to edge: 30 ms
+
+- Edge to API: 20 ms
+
+- API processing: 30 ms
+
+- Auth call: 30 ms
+
+- Task service call: 80 ms
+
+- Database call: 80 ms
+
+- Response serialization: 20 ms
+
+- Buffer: 30 ms
+
+If one component consumes too much budget, the end-to-end target fails.
+
+Timeout budgets help prevent:
+
+- nested timeouts that are too long,
+
+- uncontrolled latency,
+
+- retry amplification.
+
+## Deep Dive 3: Deadline Propagation in Practice
+
+A request carries a deadline:
+
+Deadline = start_time + 300 ms
+
+Each service checks remaining time before doing expensive work.
+
+If remaining time is too small, it may:
+
+- fail fast,
+
+- skip non-critical work,
+
+- use cached data,
+
+- return partial result,
+
+- defer to async processing.
+
+This is how large systems protect tail latency.
+
+## Deep Dive 4: Idempotency Keys Across Services
+
+An idempotency key should be:
+
+- unique per logical operation,
+
+- generated by client or upstream service,
+
+- stored with request hash,
+
+- scoped to user/tenant/API,
+
+- expired after some time.
+
+Example:
+
+Idempotency-Key: usr_42_task_create_2026_10_05_001
+
+Server stores:
+
+key → response
+
+Retry returns stored response.
+
+If same key arrives with different body, return conflict.
+
+## Deep Dive 5: Circuit Breaker Intuition
+
+A circuit breaker stops calling a failing dependency for a while.
+
+States:
+
+- Closed:
+
+- normal calls
+
+- Open:
+
+- dependency failing, fail fast
+
+- Half-open:
+
+- test with limited traffic
+
+You will study circuit breakers deeply in reliability chapters, but distributed intuition is:
+
+If a dependency is slow or failing, repeatedly calling it can make the whole system worse.
+
+## Deep Dive 6: Bulkhead Intuition
+
+A bulkhead isolates resources so one failure does not consume everything.
+
+Example:
+
+Payment calls get separate thread pool from analytics calls
+
+If analytics is slow, payments can continue.
+
+Again, deeper treatment later.
+
+## Deep Dive 7: Eventual Consistency and Convergence
+
+Eventual consistency does not mean “never consistent.”
+
+It means:
+
+If updates stop, replicas will eventually converge.
+
+Convergence can happen through:
+
+- replication,
+
+- anti-entropy repairs,
+
+- version vectors,
+
+- last-writer-wins,
+
+- CRDTs,
+
+- application reconciliation.
+
+Beginners should not promise eventual consistency for data where temporary divergence harms users.
+
+## Deep Dive 8: Conflict Resolution
+
+If two nodes accept writes concurrently, conflicts appear.
+
+Common strategies:
+
+- last-writer-wins using timestamps,
+
+- version vectors,
+
+- application-specific merge,
+
+- CRDTs,
+
+- manual resolution,
+
+- prevent concurrent writes with leader/quorum.
+
+Example:
+
+Two users edit the same document offline.
+
+When they reconnect, the system must merge or choose.
+
+Conflict resolution is a data modeling and product design problem, not just a database problem.
+
+## Deep Dive 9: Two-Phase Commit, Lightly
+
+Two-phase commit, or 2PC, is a protocol for making distributed transactions atomic.
+
+Simplified:
+
+- Prepare phase:
+
+- Coordinator asks participants: can you commit?
+
+- Commit phase:
+
+- If all say yes, coordinator tells all to commit.
+
+- If any says no, coordinator tells all to abort.
+
+Advantages:
+
+- strong atomicity across nodes.
+
+Disadvantages:
+
+- coordinator can become bottleneck,
+
+- blocking during failures,
+
+- complexity,
+
+- latency.
+
+Beginner takeaway:
+
+Distributed transactions are possible but expensive. Prefer designs that avoid them when possible.
+
+## Deep Dive 10: Sagas, Lightly
+
+A saga breaks a multi-step workflow into local transactions with compensating actions.
+
+Example:
+
+- Reserve inventory
+
+- Charge payment
+
+- Ship order
+
+If payment fails:
+
+Release inventory
+
+Sagas are useful in microservices and distributed workflows.
+
+You will see them again in service architecture chapters.
+
+For now, understand:
+
+When you cannot use one database transaction, you may need explicit compensation logic.
+
+# Active Learning Checks
+
+Pause and think before reading answers.
+
+## Think About It
+
+Question:
+
+Why is a timeout different from an error response?
+
+Answer direction:
+
+An error response usually tells you the operation failed.
+
+A timeout means you do not know whether the operation failed, succeeded but response was lost, or is still running.
+
+The outcome is unknown.
+
+## Predict
+
+Question:
+
+A service calls a database. The database commits the write. The response is lost. The service retries.
+
+If the operation is not idempotent, what may happen?
+
+Answer direction:
+
+The retry may create a duplicate record or duplicate side effect.
+
+## Find the Failure
+
+Question:
+
+Two app servers can both reach the database primary.
+
+One app server cannot reach the cache cluster.
+
+What kind of failure is this?
+
+Answer direction:
+
+Partial failure.
+
+The system is not fully down, but one dependency path is broken for one node.
+
+## Find the Bottleneck
+
+Question:
+
+A distributed system has:
+
+- low CPU,
+
+- low memory,
+
+- high latency,
+
+- many timeouts to a downstream service,
+
+- downstream service error rate high.
+
+Where is the likely bottleneck?
+
+Answer direction:
+
+The downstream service or network path to it.
+
+Adding more upstream app servers may worsen the problem by increasing retries and load.
+
+## Compare
+
+Question:
+
+Which is better for a payment service during a network partition?
+
+Option A:
+
+Continue accepting payments from both sides and reconcile later
+
+Option B:
+
+Block payments unless consensus can be reached
+
+Answer direction:
+
+For payments, Option B is often safer because duplicate or conflicting charges are harmful.
+
+Option A may be acceptable for non-critical data like social likes.
+
+The answer depends on requirements.
+
+## Design This
+
+Question:
+
+You have three nodes storing a user’s session.
+
+The user logs out on Node 1.
+
+Node 2 and Node 3 may not know yet.
+
+What problem can occur?
+
+Answer direction:
+
+A request routed to Node 2 or Node 3 may still see the old session and treat the user as logged in.
+
+This is a consistency and revocation problem.
+
+Mitigations:
+
+- strong consistency for logout,
+
+- versioned sessions,
+
+- revocation list,
+
+- short TTL,
+
+- route session reads to authoritative node.
+
+# Architecture Exercise
+
+## Weak Design
+
+A beginner designs a distributed order system:
+
+- [API Server]
+
+- |
+
+- v
+
+- [Order Service]
+
+- |
+
+- +--> [Payment Service]
+
+- +--> [Inventory Service]
+
+- +--> [Notification Service]
+
+Rules:
+
+- no timeouts,
+
+- no retries,
+
+- no idempotency,
+
+- no circuit breakers,
+
+- no request IDs,
+
+- synchronous calls to all services,
+
+- if Notification Service fails, order fails,
+
+- if Payment Service is slow, API server waits indefinitely.
+
+## Your Task
+
+Identify the distributed systems problems.
+
+Ask:
+
+- What happens if Payment Service times out?
+
+- What happens if API retries after timeout?
+
+- What happens if Notification Service is down?
+
+- What happens if one service becomes slow?
+
+- How do you debug a failed order?
+
+- What happens during a network partition?
+
+## Hint 1 — Requirements Hint
+
+Clarify:
+
+- Which operations must succeed together?
+
+- Which side effects can happen later?
+
+- What is acceptable latency?
+
+- What is unacceptable duplication?
+
+## Hint 2 — Architecture Hint
+
+Separate critical synchronous work from asynchronous side effects.
+
+Payment and inventory may need immediate coordination.
+
+Notification and analytics can be asynchronous.
+
+## Hint 3 — Reliability Hint
+
+Add:
+
+- timeouts,
+
+- retries with backoff/jitter,
+
+- idempotency keys,
+
+- circuit breakers,
+
+- dead-letter queues,
+
+- request IDs,
+
+- monitoring.
+
+## Hint 4 — Consistency Hint
+
+Avoid pretending all services can update in one perfect transaction.
+
+Use sagas, outbox events, status states, and reconciliation.
+
+## Improved Design Direction
+
+- [Client]
+
+- |
+
+- v
+
+- [API Gateway]
+
+- |
+
+- v
+
+- [Order Service]
+
+- |
+
+- +--> [Payment Service]  (sync, timeout, idempotent)
+
+- +--> [Inventory Service] (sync or reserve via saga)
+
+- +--> [Message Queue]
+
+- |
+
+- +--> [Notification Worker]
+
+- +--> [Analytics Worker]
+
+Order state machine:
+
+- created
+
+- reserved_inventory
+
+- payment_pending
+
+- paid
+
+- fulfillment_pending
+
+- completed
+
+- failed
+
+- cancelled
+
+Add:
+
+- idempotency key for order creation,
+
+- payment idempotency,
+
+- timeouts,
+
+- circuit breakers,
+
+- outbox events,
+
+- request IDs,
+
+- alerts.
+
+This is more robust, though still not complete.
+
+# Design Exercise: Distributed Counter
+
+Design a simple counter service that supports:
+
+- increment(counter_id)
+
+- get_count(counter_id)
+
+Requirements:
+
+- high read traffic,
+
+- high write traffic,
+
+- occasional lost messages are acceptable for analytics,
+
+- exact count is nice but not legally critical,
+
+- system uses multiple nodes.
+
+Explore consistency trade-offs.
+
+## Step 1: Clarify Requirements
+
+Questions:
+
+- Does count need to be exact at all times?
+
+- Can reads be stale?
+
+- Can increments be duplicated?
+
+- Can increments be lost?
+
+- What is acceptable latency?
+
+- How many nodes?
+
+- Is there a leader?
+
+Assume:
+
+- eventual accuracy is acceptable,
+
+- duplicates are harmful but not catastrophic,
+
+- high throughput matters,
+
+- stale reads are okay for a few seconds.
+
+## Step 2: Naive Single-Node Design
+
+[Client] → [Counter Node]
+
+Simple.
+
+But single point of failure and capacity limit.
+
+## Step 3: Replicated Leader Design
+
+- [Client]
+
+- |
+
+- v
+
+- [Load Balancer]
+
+- |
+
+- +--> [Leader Counter Node]
+
+- +--> [Follower Counter Node 1]
+
+- +--> [Follower Counter Node 2]
+
+Writes go to leader.
+
+Reads can go to leader or followers.
+
+Leader replicates increments to followers.
+
+Advantages:
+
+- simpler ordering,
+
+- easier exactness,
+
+- read scaling via followers.
+
+Disadvantages:
+
+- leader bottleneck,
+
+- leader failure requires election,
+
+- follower reads may be stale.
+
+## Step 4: Partitioned Counter Design
+
+For very high write throughput, shard counter updates.
+
+Example:
+
+- counter:page_views:article_123:bucket_0
+
+- counter:page_views:article_123:bucket_1
+
+- ...
+
+- counter:page_views:article_123:bucket_9
+
+Increment chooses a bucket.
+
+Read sums buckets.
+
+Advantages:
+
+- spreads write load,
+
+- avoids one hot key.
+
+Disadvantages:
+
+- reads more expensive,
+
+- duplicates still matter,
+
+- eventual consistency.
+
+## Step 5: Idempotency
+
+If duplicate increments are harmful, include event IDs:
+
+- {
+
+- "event_id": "evt_123",
+
+- "counter_id": "article_123",
+
+- "delta": 1
+
+- }
+
+Consumers store processed event IDs or use deduplication windows.
+
+If exactness is not critical, duplicates may be tolerated.
+
+## Step 6: Failure Cases
+
+| Failure | Effect | Mitigation |
+| --- | --- | --- |
+| Leader dies | Writes pause | elect new leader |
+| Follower lag | stale reads | read leader for critical views, or accept staleness |
+| Duplicate message | count too high | idempotency/deduplication |
+| Lost message | count too low | at-least-once delivery, reconciliation |
+| Hot counter | one node overloaded | bucketing/sharding |
+| Network partition | replicas diverge | choose CP or AP policy |
+
+## Hint System
+
+If you want to try before reading further:
+
+### Hint 1 — Requirements Hint
+
+Ask whether exact count is required.
+
+### Hint 2 — Architecture Hint
+
+Use leader for ordering or buckets for throughput.
+
+### Hint 3 — Scaling Hint
+
+Hot counters need partitioning/bucketing.
+
+### Hint 4 — Reliability Hint
+
+Duplicates and losses must be explicitly handled.
+
+## Final Solution Direction
+
+A reasonable design for high-throughput non-critical counter:
+
+- Clients
+
+- |
+
+- v
+
+- Ingestion Layer
+
+- |
+
+- v
+
+- Message Queue / Event Log
+
+- |
+
+- +--> Counter Workers by bucket
+
+- |
+
+- v
+
+- Distributed Cache / DB
+
+Reads:
+
+- GET /counters/article_123
+
+- |
+
+- v
+
+- API sums bucket counts from cache
+
+Properties:
+
+- eventual consistency,
+
+- high write throughput,
+
+- hot-key mitigation via buckets,
+
+- idempotent or deduplicated events if needed,
+
+- monitoring for drift and lag.
+
+If exact count is required, use a strongly consistent leader or transactional store, accepting lower scale and higher complexity.
+
+# Practice Questions
+
+Try answering without rereading.
+
+## Conceptual Questions
+
+- What is a distributed system?
+
+- What is a node?
+
+- What is a cluster?
+
+- What is a network partition?
+
+- What is partial failure?
+
+- Why are remote calls different from local calls?
+
+- What is latency?
+
+- What is bandwidth?
+
+- What is a timeout?
+
+- What is deadline propagation?
+
+- What is a retry storm?
+
+- What is exponential backoff?
+
+- What is jitter?
+
+- What is idempotency?
+
+- What is service discovery?
+
+- What is leader election?
+
+- What is split brain?
+
+- What is a distributed lock?
+
+- What is a lease?
+
+- What is fencing token?
+
+- What is consistency?
+
+- What is strong consistency?
+
+- What is eventual consistency?
+
+- What is read-your-own-writes?
+
+- What is monotonic reads?
+
+- What does CAP stand for?
+
+- What is PACELC, lightly?
+
+- What is a quorum?
+
+- Why are clocks unreliable?
+
+- What is a distributed monolith?
+
+## Scenario Questions
+
+### Question 1
+
+A service times out calling a database.
+
+Can you conclude the write failed?
+
+Answer direction:
+
+No. The outcome is unknown. The write may have succeeded but response was lost.
+
+### Question 2
+
+A system has many nodes. One node can reach the database, another cannot.
+
+What is this?
+
+Answer direction:
+
+Partial failure or network partition affecting one node.
+
+### Question 3
+
+A dependency is slow, not down. Why is this dangerous?
+
+Answer direction:
+
+It can hold threads, connections, and memory, causing resource exhaustion and cascading delays.
+
+### Question 4
+
+Clients retry a non-idempotent POST after timeout.
+
+What risk appears?
+
+Answer direction:
+
+Duplicate side effects, such as double payment or duplicate order.
+
+### Question 5
+
+During a network partition, a system chooses to keep serving stale reads.
+
+Is it prioritizing consistency or availability?
+
+Answer direction:
+
+Availability, at the cost of strong consistency.
+
+## Design Questions
+
+### Question 1
+
+Why might global ordering reduce throughput?
+
+Answer direction:
+
+Global ordering often prevents parallel processing because all messages must follow one sequence.
+
+### Question 2
+
+How can you preserve ordering while scaling?
+
+Answer direction:
+
+Partition by entity key, such as user_id or order_id, so messages for the same entity are ordered but different entities can be processed in parallel.
+
+### Question 3
+
+Why should you avoid distributed locks unless necessary?
+
+Answer direction:
+
+They create bottlenecks, failure modes, contention, and complexity. Prefer designs with ownership, idempotency, queues, or single-writer patterns.
+
+# Interview Questions
+
+These are common beginner-to-intermediate system design interview questions.
+
+## Question 1
+
+Interviewer: What makes a system distributed?
+
+Good answer direction:
+
+A system is distributed when multiple independent machines communicate over a network to provide a service. They do not share memory or a perfect clock, and they can fail partially.
+
+## Question 2
+
+Interviewer: What is partial failure?
+
+Good answer direction:
+
+Partial failure means some components are healthy while others are slow, unreachable, or broken. Unlike single-machine failure, the system may continue running with degraded or inconsistent behavior.
+
+## Question 3
+
+Interviewer: Why are timeouts important?
+
+Good answer direction:
+
+Timeouts prevent requests from hanging indefinitely and consuming resources. They also help define latency budgets and allow the system to retry, fail fast, or degrade gracefully.
+
+## Question 4
+
+Interviewer: What is the danger of retrying a timed-out request?
+
+Good answer direction:
+
+A timeout means the outcome is unknown. The operation may have succeeded. Retrying a non-idempotent operation can create duplicate side effects, such as double payments.
+
+## Question 5
+
+Interviewer: Explain CAP theorem simply.
+
+Good answer direction:
+
+During a network partition, a distributed system cannot simultaneously provide strong consistency and full availability. It must choose whether to block some requests to preserve consistency or serve possibly stale data to remain available.
+
+## Question 6
+
+Interviewer: What is eventual consistency?
+
+Good answer direction:
+
+Eventual consistency means replicas may temporarily diverge but will converge if no new writes occur. It improves availability and scale but allows stale reads.
+
+## Question 7
+
+Interviewer: When is eventual consistency acceptable?
+
+Good answer direction:
+
+When users can tolerate slightly stale data and the benefits of availability/latency/scale outweigh correctness risks. Examples: likes, view counts, feeds, non-critical catalog data.
+
+## Question 8
+
+Interviewer: When is strong consistency necessary?
+
+Good answer direction:
+
+When stale or conflicting data can cause harm, such as payments, account balances, inventory reservation, permission changes, or legal records.
+
+## Question 9
+
+Interviewer: What is service discovery?
+
+Good answer direction:
+
+Service discovery is how components find healthy network addresses of other components. It can use static config, DNS, registries, or platform-provided mechanisms. It is important because distributed systems have dynamic nodes.
+
+## Question 10
+
+Interviewer: Why are distributed locks difficult?
+
+Good answer direction:
+
+They must handle holder crashes, network partitions, expiration, clock skew, and stale holders. Poorly designed locks can become bottlenecks or allow multiple holders to act simultaneously.
+
+## Question 11
+
+Interviewer: What is a distributed monolith?
+
+Good answer direction:
+
+A system split into multiple services that still must be deployed or fail together. It has the complexity of distributed systems without the benefits of independent scalability or deployment.
+
+## Question 12
+
+Interviewer: How do you design for unknown outcomes in distributed systems?
+
+Good answer direction:
+
+Use idempotency, status tracking, retries with backoff, timeouts, reconciliation, observability, and clear state machines. Assume messages can be delayed, lost, or duplicated.
+
+# Self-Check
+
+Ask yourself honestly:
+
+- Can I explain what makes a system distributed?
+
+- Can I explain partial failure with an example?
+
+- Can I explain why a timeout is different from a failure response?
+
+- Can I explain why retries need idempotency?
+
+- Can I describe service discovery?
+
+- Can I explain leader election at a high level?
+
+- Can I compare strong and eventual consistency?
+
+- Can I explain CAP intuitively without memorizing slogans?
+
+- Can I explain why distributed locks are difficult?
+
+- Can I identify a distributed monolith?
+
+- Can I reason about success, failure, and unknown outcomes?
+
+- Can I choose between consistency and availability for a given use case?
+
+If you can answer most of these, you have the foundation needed for reliability and fault tolerance.
+
+If not, review:
+
+- partial failure,
+
+- timeouts and retries,
+
+- idempotency,
+
+- consistency models,
+
+- and CAP intuition.
+
+# DSA/Backend/Coding Connection
+
+Distributed systems connect to many programming and algorithmic ideas.
+
+| Programming Concept | Distributed Systems Connection |
+| --- | --- |
+| Function call | Remote call, but with latency and unknown outcomes |
+| Exception handling | Failure handling, timeouts, retries |
+| Hash map | Distributed hash tables, key-value stores |
+| Queue | Message brokers, work distribution |
+| Lock/mutex | Distributed locks, contention |
+| State machine | Order workflows, saga states |
+| Graph | Service dependencies, network topology |
+| Trees/indexes | Distributed databases, partitioning |
+| Consistent hashing | Load balancing, sharding, cache distribution |
+| Vector clocks/logical clocks | Ordering concurrent events |
+| Producer-consumer | Queues and event-driven systems |
+| Memoization/caching | Distributed caches, stale data trade-offs |
+
+For example, a local lock protects shared memory in one process.
+
+A distributed lock attempts to protect shared state across machines, but now the lock service itself can fail, network messages can delay, and clock skew can cause surprises.
+
+A local queue passes objects between threads.
+
+A distributed message queue passes serialized messages across machines with retries, duplicates, ordering partitions, and dead-letter handling.
+
+System design often takes familiar programming concepts and asks:
+
+What happens when this crosses an unreliable network?
+
+That question changes everything.`,
+    },
+    {
+      slug: "chapter-11-reliability-fault-tolerance-and-disaster-recovery",
+      title: "Chapter 11 — Reliability, Fault Tolerance, and Disaster Recovery",
+      summary: "Users do not care that your database had a bad day.",
+      difficulty: "beginner",
+      estimatedMinutes: 66,
+      order: 10,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should understand:", "why failure must be treated as normal, not exceptional,", "the difference between reliability, availability, and durability,", "what a single point of failure is, including hidden ones,", "what redundancy is and when it actually helps,", "what active-active and active-passive mean,", "what failover is and why it is risky,", "how health checks support failure detection,", "how to set timeouts and retry policies safely,", "what retry storms and retry amplification are,", "what a circuit breaker is and how its states work,", "what bulkheads are and how they isolate failures,"],
+      prerequisites: [],
+      whereItFits: "Users do not care that your database had a bad day.",
+      keyTakeaways: ["Failure is routine; reliability is engineered, not hoped for.", "We built the full toolkit:", "Accept & classify: failure-at-scale math; reliability vs availability vs durability; detect/mitigate/recover/degrade for every component.", "Structure: find SPOFs (including certs, DNS, regions, humans); redundancy active-active/passive; N+1; independence; failover with quorum, fencing, lag-aware RPO, routing, failback.", "Contain: shallow-vs-deep health checks; timeouts from p99 and budgets; safe retries (transient, idempotent, bounded, jitter, budgets, single-layer); per-dependency circuit breakers with fallbacks; bulkheads sized by concurrency ≈ rate × latency.", "Protect capacity: rate limits (fixed/sliding/token/leaky, fail-open vs closed); load shedding by priority; graceful degradation via dependency tiering and honest fallbacks; backpressure/admission control.", "Survive disasters: RPO/RTO chosen by business, met by sync/async replication, PITR, isolated immutable backups, 3-2-1, and measured restore drills.", "Prove it: chaos experiments with blast-radius limits, game days, runbooks, mitigate-first incident response, blameless postmortems.", "The opening cascade — optional recs killing checkout — is defeated not by one magic component but by the stack: timeout → bulkhead → breaker → fallback → tiering, with shedding and honest UX behind it.", "Detect fast, contain small, degrade honestly, recover provably."],
+      selfAssessment: [],
+      content: `# Chapter 11 — Reliability, Fault Tolerance, and Disaster Recovery
+
+In Chapter 10, you learned that distributed systems fail in messy ways.
+
+Machines fail independently.
+
+Networks delay, drop, reorder, and duplicate messages.
+
+A timeout does not tell you whether an operation happened.
+
+A dependency can be slow instead of dead.
+
+Some parts of a system can work while other parts are broken.
+
+That chapter taught you to expect failure.
+
+This chapter teaches you to design for failure.
+
+Knowing that failure happens is not enough.
+
+You must now learn the concrete engineering tools that keep a system working when parts of it break:
+
+- redundancy,
+
+- failover,
+
+- health checks,
+
+- timeouts,
+
+- retries,
+
+- circuit breakers,
+
+- bulkheads,
+
+- rate limiting,
+
+- load shedding,
+
+- graceful degradation,
+
+- backpressure,
+
+- backups,
+
+- disaster recovery.
+
+This is the chapter where failure-first thinking becomes a practical skill.
+
+## Why This Matters
+
+Users do not care that your database had a bad day.
+
+They care that:
+
+- their payment went through,
+
+- their message was delivered,
+
+- their file was not lost,
+
+- the app works when they open it.
+
+Reliability is the product.
+
+A clever architecture that collapses when one component fails is worse than a boring architecture that survives.
+
+There is also a mathematical reason failure matters more as systems grow.
+
+Suppose one server fails, on average, once every 3 years.
+
+That sounds rare.
+
+Now suppose your system has 1,000 servers.
+
+- 1,000 servers × 1 failure per 3 years
+
+- ≈ 333 failures per year
+
+- ≈ almost 1 failure per day
+
+At scale, failure is not an emergency.
+
+It is a daily event.
+
+If your system cannot tolerate routine failure, it cannot operate at scale.
+
+And even small systems face failure:
+
+- a bad deployment,
+
+- an expired certificate,
+
+- a full disk,
+
+- an accidental deletion,
+
+- a cloud region outage.
+
+The size of the system changes the frequency, not the necessity, of failure planning.
+
+## Prerequisites
+
+Before this chapter, you should understand:
+
+- clients, servers, requests, and responses,
+
+- databases, replication, and replication lag,
+
+- caching and cache failure behavior,
+
+- load balancers and health checks,
+
+- message queues, retries, and idempotency,
+
+- partial failure, timeouts, and consistency trade-offs from Chapter 10.
+
+If you have read Chapters 1–10, you are ready.
+
+# Start With a Real-World Problem
+
+Let us watch a healthy system destroy itself.
+
+An online store has this architecture:
+
+- [Clients]
+
+- |
+
+- v
+
+- [Load Balancer]
+
+- |
+
+- +--> [API Server 1]
+
+- +--> [API Server 2]
+
+- +--> [API Server 3]
+
+- |
+
+- +--> [Product Database]
+
+- +--> [Recommendation Service]
+
+The product page shows:
+
+- product details from the database,
+
+- a "You may also like" section from the Recommendation Service.
+
+Recommendations are nice to have.
+
+They are not essential.
+
+One afternoon, the Recommendation Service becomes slow.
+
+It does not crash.
+
+It just starts responding in 8 seconds instead of 80 milliseconds.
+
+The API servers have no timeout on that call.
+
+Or rather, the timeout is 30 seconds, which might as well be infinity.
+
+Here is what happens next.
+
+Each API server has a pool of 200 worker threads.
+
+Normally, a request finishes in 100 ms, so 200 threads handle plenty of traffic.
+
+Now every product-page request holds a thread for 8 seconds waiting for recommendations.
+
+New requests arrive faster than threads free up.
+
+Within a minute:
+
+- All 200 threads on Server 1 are waiting on recommendations.
+
+- All 200 threads on Server 2 are waiting on recommendations.
+
+- All 200 threads on Server 3 are waiting on recommendations.
+
+Now something terrible happens.
+
+The API servers cannot process any request.
+
+Not product pages.
+
+Not login.
+
+Not checkout.
+
+Not the health check endpoint.
+
+The load balancer's health checks start timing out.
+
+The load balancer marks servers unhealthy and removes them.
+
+The site is down.
+
+The database is perfectly healthy.
+
+The API servers are perfectly healthy.
+
+The only broken thing is an optional feature.
+
+But an optional, slow dependency consumed a shared resource — threads — and took the entire system with it.
+
+This is called a cascading failure.
+
+A small failure in one component spreads and causes a much larger failure.
+
+Now ask yourself:
+
+- Why did a slow recommendation service block checkout?
+
+- Why did one dependency get access to all threads?
+
+- Why was there no short timeout?
+
+- Why did the system keep calling a service that was clearly failing?
+
+- Could the product page have been served without recommendations?
+
+Every one of those questions maps to a tool in this chapter:
+
+- timeouts,
+
+- bulkheads,
+
+- circuit breakers,
+
+- fallbacks and graceful degradation.
+
+The outage was not caused by the slow service.
+
+It was caused by a design that let one slow service matter too much.
+
+That is what reliability engineering prevents.
+
+# Intuition
+
+Think about how a ship is built.
+
+A ship's hull is divided into watertight compartments.
+
+If the hull is breached in one compartment, water fills that compartment only.
+
+The doors between compartments are sealed.
+
+The ship stays afloat.
+
+These compartments are called bulkheads, and software borrowed the name.
+
+Now think about a hospital.
+
+A hospital cannot lose power during surgery.
+
+So it has:
+
+- grid power as the normal source,
+
+- backup generators,
+
+- battery systems for the gap before generators start,
+
+- regular tests where the power is deliberately switched to prove the backups work.
+
+Notice three ideas:
+
+- Redundancy: more than one way to get power.
+
+- Automatic switching: failover without a human running to the basement.
+
+- Testing: a backup that has never been tested is a hope, not a plan.
+
+Finally, think about a spare tire in a car.
+
+The spare is useless if:
+
+- it is flat,
+
+- it is locked in a trunk you cannot open,
+
+- or you never learned how to change a tire.
+
+Reliability engineering is the same:
+
+Redundant parts, fast detection, safe switching, controlled degradation, and regular practice.
+
+The core mindset shift is this:
+
+Beginners ask:
+
+"How do I make this system work?"
+
+Reliability engineers ask:
+
+"This system will break somewhere. How do I make sure it breaks small?"
+
+# Core Concept
+
+We will build reliability in a practical order:
+
+- Accept failure is normal
+
+- ↓
+
+- Find single points of failure
+
+- ↓
+
+- Add redundancy and failover
+
+- ↓
+
+- Detect failure with health checks
+
+- ↓
+
+- Contain failure with timeouts, retries, breakers, bulkheads
+
+- ↓
+
+- Protect capacity with rate limits, load shedding, backpressure
+
+- ↓
+
+- Degrade gracefully instead of collapsing
+
+- ↓
+
+- Prepare for disasters with backups and recovery plans
+
+- ↓
+
+- Test everything
+
+Let us go step by step.
+
+## 1. Failure Is Normal
+
+### Simple explanation
+
+Every component fails eventually. A reliable system is designed so that component failure does not become system failure.
+
+### What actually fails in real systems
+
+| Failure Source | Examples |
+| --- | --- |
+| Hardware | Disk death, memory errors, power loss, network card failure |
+| Software | Bugs, memory leaks, deadlocks, crashes |
+| Network | Partitions, packet loss, DNS failure, latency spikes |
+| Dependencies | Payment provider down, email API rate limiting, cloud service outage |
+| Humans | Bad deployment, wrong config, accidental deletion, expired certificate |
+| Load | Traffic spike, retry storm, hot key, queue overload |
+| Environment | Region outage, data center cooling failure, fiber cut |
+
+Two lessons from this table:
+
+First, most outages are not exotic hardware failures. They are deployments, configuration changes, and overload. Humans and load break systems more often than disks do.
+
+Second, failure frequency grows with the number of components. From the introduction:
+
+- 1,000 servers, each failing once per 3 years
+
+- ≈ 1 failure per day somewhere in the fleet
+
+### Practical use
+
+Design question shift:
+
+- Wrong: "What if the database fails?" said with fear, as if it were unlikely.
+
+- Right: "When the database fails, what exactly happens to each user-facing feature?"
+
+Write that answer down for every dependency. That document is the beginning of a reliability design.
+
+## 2. Reliability vs Availability vs Durability
+
+You met these terms in Chapter 3. Let us sharpen them, because reliability engineering targets all three differently.
+
+| Property | Question It Answers | Example of Violation |
+| --- | --- | --- |
+| Availability | Is the system responding? | Site returns 503 for an hour |
+| Reliability | Does it behave correctly and dependably? | Site responds fast but sometimes loses saved tasks |
+| Durability | Does committed data survive failures? | Database confirms a write, then loses it on crash |
+
+A system can be:
+
+- available but unreliable (fast, wrong answers),
+
+- reliable but unavailable (correct, but down),
+
+- available and reliable but not durable (works until the disk dies).
+
+### Practical use
+
+Different tools target different properties:
+
+- Availability: redundancy, failover, load shedding.
+
+- Reliability: idempotency, timeouts, circuit breakers, correct failure handling.
+
+- Durability: replication, write-ahead logs, backups, restore testing.
+
+When someone says "make it more reliable," ask which property they actually mean.
+
+## 3. Failure-First Thinking: Detect, Mitigate, Recover, Degrade
+
+For every significant component, answer four questions:
+
+- 1. DETECT:    How do we find out it failed? How fast?
+
+- 2. MITIGATE:  How do we stop the failure from spreading?
+
+- 3. RECOVER:   How do we restore full function?
+
+- 4. DEGRADE:   What do users experience while it is broken?
+
+Example: distributed cache fails.
+
+- DETECT:   Cache error rate and latency metrics; connection failures in logs.
+
+- MITIGATE: Circuit breaker opens; stop hammering cache; rate-limit expensive endpoints.
+
+- RECOVER:  Cache cluster restarts or fails over; warm cache gradually.
+
+- DEGRADE:  Serve reads from database with reduced capacity; some pages slower;
+
+- non-critical features disabled.
+
+### Practical use
+
+If you cannot answer all four questions for a component, your design has a gap.
+
+Most beginners can answer RECOVER ("restart it").
+
+Most outages happen because DETECT, MITIGATE, and DEGRADE were never designed.
+
+## 4. Single Points of Failure
+
+### Simple explanation
+
+A single point of failure, or SPOF, is a component whose failure stops the whole system.
+
+### Formal term
+
+Single point of failure.
+
+### How to find them
+
+Walk the request path and ask of each box: "If this dies, does everything stop?"
+
+[Client] → [DNS] → [One Load Balancer] → [One App Server] → [One Database]
+
+In this diagram:
+
+- the load balancer is a SPOF,
+
+- the app server is a SPOF,
+
+- the database is a SPOF,
+
+- DNS may be a SPOF if you use one fragile provider.
+
+### Hidden SPOFs
+
+Beginners find the obvious boxes and stop. Experienced engineers look for the hidden ones:
+
+| Hidden SPOF | Example |
+| --- | --- |
+| One region | All servers healthy, but the whole cloud region goes down |
+| One certificate | TLS cert expires; every client rejects the site |
+| One secret/credential | API key revoked; all calls to a provider fail |
+| One DNS provider | Provider outage; nobody can resolve your domain |
+| One shared dependency | Every service uses the same auth service; it dies; everything dies |
+| One queue | All background work flows through one broker with no replica |
+| One person | Only one engineer knows how to restore the database |
+| One config file | A single bad push breaks every server at once |
+
+### Practical use
+
+For each SPOF, decide deliberately:
+
+- remove it (add redundancy),
+
+- reduce its blast radius (isolate it),
+
+- or accept it consciously because requirements are modest.
+
+A small internal tool with one server may be fine. A payment platform with one database is not.
+
+The mistake is not having SPOFs. The mistake is not knowing you have them.
+
+## 5. Redundancy
+
+### Simple explanation
+
+Redundancy means having more than one of a component, so one can fail while others continue.
+
+### Formal term
+
+Redundancy.
+
+### Two main modes
+
+#### Active-active
+
+All instances serve traffic at the same time.
+
+- [Load Balancer]
+
+- |
+
+- +--> [App Server 1]  (serving)
+
+- +--> [App Server 2]  (serving)
+
+- +--> [App Server 3]  (serving)
+
+If Server 2 dies, the others absorb its traffic.
+
+Advantages:
+
+- full use of capacity,
+
+- no switching delay,
+
+- failure is naturally absorbed.
+
+Requirements:
+
+- instances must be interchangeable — this is why statelessness from Chapter 8 matters,
+
+- enough headroom to survive losing instances.
+
+#### Active-passive
+
+One instance serves; a standby waits.
+
+- [Primary Database]  (accepting writes)
+
+- |
+
+- | replication
+
+- v
+
+- [Standby Database]  (waiting)
+
+If the primary dies, the standby is promoted.
+
+Advantages:
+
+- simpler for stateful components like databases,
+
+- avoids conflicting writers.
+
+Disadvantages:
+
+- standby capacity is idle cost,
+
+- failover takes time,
+
+- the standby might be stale.
+
+### The headroom rule: N+1
+
+If you need 3 servers to handle peak traffic, running exactly 3 is not redundancy.
+
+If one dies, the remaining 2 cannot carry peak.
+
+- Needed for peak: N = 3
+
+- Run: N + 1 = 4
+
+Now any one server can die and the system still meets peak demand.
+
+This is called N+1 redundancy. Critical systems may use N+2 or spread across multiple zones so losing an entire zone still leaves N.
+
+### The independence rule
+
+Redundancy only helps if failures are independent.
+
+Two servers in the same rack sharing one power supply are not truly redundant.
+
+Two replicas in the same region do not protect against region failure.
+
+Two backups on the same disk do not protect against disk failure.
+
+Ask:
+
+"What single event could take out all of my copies at once?"
+
+That question exposes correlated failures. We will do the math in the Deep Dive.
+
+### Practical use
+
+- Stateless app servers: active-active across zones, N+1 or better.
+
+- Databases: primary plus replicas, ideally in different zones.
+
+- Load balancers: use a managed, internally redundant service, or run a pair.
+
+- Queues and caches: clustered/replicated configurations.
+
+- Backups: separate storage, separate location, separate failure domain.
+
+## 6. Failover
+
+### Simple explanation
+
+Failover is switching work from a failed component to a healthy one.
+
+### Formal term
+
+Failover.
+
+### The four steps of failover
+
+- 1. DETECT:  Notice the primary is unhealthy.
+
+- 2. DECIDE:  Confirm it is really failed (not just a network blip).
+
+- 3. PROMOTE: Make the standby the new primary.
+
+- 4. ROUTE:   Send traffic to the new primary.
+
+Every step has failure modes.
+
+### Detection risk
+
+Too fast: a brief network hiccup triggers an unnecessary failover, which itself causes disruption.
+
+Too slow: users suffer errors while the system waits.
+
+Typical approach: require several consecutive failed checks over a window, not a single failure.
+
+### Decision risk: split brain
+
+From Chapter 10: if the old primary is actually alive but unreachable, and you promote the standby, you now have two primaries accepting writes.
+
+Data diverges. Reconciliation is painful or impossible.
+
+Mitigations:
+
+- require a majority (quorum) of cluster nodes to agree before promotion,
+
+- fencing: block the old primary from accepting writes (for example, with fencing tokens or by cutting its access),
+
+- conservative automatic policies plus human confirmation for risky cases.
+
+### Promotion risk: data loss window
+
+With asynchronous replication, the standby may be behind.
+
+- Replication lag at moment of failure: 5 seconds
+
+- Committed writes in that 5-second window: potentially lost on promotion
+
+This is a real trade-off, not a bug:
+
+- asynchronous replication → fast writes, possible data loss on failover,
+
+- synchronous replication → slower writes, little or no loss.
+
+For payments, you may accept latency. For analytics, you may accept loss.
+
+### Routing risk
+
+Clients, connection pools, DNS caches, and service discovery may keep pointing at the dead primary.
+
+Failover is not complete until traffic actually reaches the new primary. Test this.
+
+### Automatic vs manual failover
+
+| Approach | Pros | Cons |
+| --- | --- | --- |
+| Automatic | Fast, works at 3 AM, no human delay | Can fail over wrongly; split-brain risk if poorly designed |
+| Manual | Human judgment; safer for ambiguous failures | Slow; humans make mistakes under pressure |
+
+Common pattern: automatic failover for well-understood cases (server instance death), manual or guarded failover for ambiguous cases (whole-region network weirdness).
+
+### Failback
+
+After the old primary is repaired, do you switch back?
+
+Failback is another risky operation. Often the repaired node returns as a replica, and you fail back later during a calm, planned window — or never, because the new primary is fine.
+
+### Practical use
+
+Write the failover runbook before the failure:
+
+- who or what detects,
+
+- what confirms failure,
+
+- exact promotion steps,
+
+- how routing updates,
+
+- how to verify success,
+
+- what data loss is possible and acceptable.
+
+## 7. Health Checks for Failure Detection
+
+You learned liveness and readiness in Chapter 8. Here is the reliability perspective.
+
+### Recap
+
+- Liveness: is the process alive? Failure → restart it.
+
+- Readiness: can it serve traffic right now? Failure → remove from load balancer rotation, do not restart.
+
+### The deep-check trap
+
+A tempting readiness check:
+
+/health/ready checks: database + cache + auth + search + queue
+
+Now the search service has a hiccup.
+
+Every app server fails readiness.
+
+The load balancer removes all servers.
+
+Total outage — caused by an optional dependency.
+
+This is the cascading failure story again, this time triggered by the health check itself.
+
+### Better pattern
+
+- Liveness: extremely shallow. Process responds → alive.
+
+- Readiness: check only what is truly required to serve the core path (for example, primary DB reachability), and even then consider whether degraded service beats no service.
+
+- Dependency health: monitor separately, alert separately, and let feature-level degradation handle optional dependencies.
+
+### Tuning
+
+| Parameter | Too Aggressive | Too Lenient |
+| --- | --- | --- |
+| Check interval | Overhead, false alarms | Slow detection |
+| Failure threshold | Flapping during blips | Dead server serves errors for a long time |
+| Timeout | GC pause = "death" | Slow servers stay in rotation |
+
+A reasonable starting point: check every 5 seconds, fail after 3 consecutive failures, timeout 2 seconds, require 2 successes to return. Tune with data.
+
+## 8. Timeouts and Deadline Budgets
+
+From Chapter 10: every remote call needs a timeout. Here is how to choose values.
+
+### Setting a timeout
+
+A timeout should reflect:
+
+- the dependency's normal latency (say p99 = 200 ms),
+
+- a margin for variance (say 2×),
+
+- the caller's total budget.
+
+- Dependency p99: 200 ms
+
+- Timeout: 400–500 ms
+
+Not 30 seconds. A 30-second timeout on a 200 ms dependency is not a timeout; it is a resource leak waiting to happen.
+
+### The budget rule
+
+Nested timeouts must fit inside the caller's budget.
+
+Wrong:
+
+- User-facing budget: 1 s
+
+- API → Service A timeout: 5 s
+
+- Service A → DB timeout: 5 s
+
+The user gave up long before the timeouts fire. Work continues for nobody.
+
+Right: propagate a deadline (Chapter 10). Each layer checks remaining time and fails fast when the budget is exhausted.
+
+### Timeouts everywhere
+
+Not just service calls:
+
+- database queries (statement timeouts),
+
+- cache reads,
+
+- lock acquisition,
+
+- queue publishing,
+
+- connection pool checkout,
+
+- TLS handshakes.
+
+A wait without a limit is a future outage.
+
+## 9. Retries: Powerful and Dangerous
+
+Retries fix transient failures. Retries also cause outages. Both statements are true.
+
+### Rules for safe retries
+
+- Retry only transient failures: timeouts, connection resets, 503s, brief 429s with Retry-After.
+
+- Never retry permanent failures: 400 validation, 401/403 auth, 404, business rule rejections. Retrying will not change the answer.
+
+- Retry only idempotent operations — or make them idempotent first (Chapter 4 and 9). A retried non-idempotent payment is a double charge.
+
+- Limit attempts: typically 2–3 retries, not 10.
+
+- Backoff with jitter: 100 ms → 200 ms → 400 ms, plus randomness.
+
+- Respect the deadline: no retry if the budget is exhausted.
+
+### Retry amplification
+
+This is the subtle killer. Retries multiply across layers.
+
+- Client retries up to 3 attempts
+
+- API retries up to 3 attempts per call to Service A
+
+- Service A retries up to 3 attempts per call to Service B
+
+Worst case, one user action produces:
+
+3 × 3 × 3 = 27 attempts hitting Service B
+
+Service B is already struggling. Now it receives 27× traffic. It dies completely.
+
+This is a retry storm.
+
+Mitigations:
+
+- retry at one layer only (usually the edge or the client, not every hop),
+
+- retry budgets: cap retries as a fraction of total requests, for example 10%; when retries exceed the budget, stop retrying,
+
+- circuit breakers (next section) so retries stop when a dependency is clearly down.
+
+### Practical use
+
+Document your retry policy per dependency:
+
+- Payment provider:
+
+- retry on: timeout, 503
+
+- attempts: 2
+
+- backoff: 500 ms × 2 + jitter
+
+- idempotency: provider idempotency key required
+
+- budget: retries ≤ 10% of payment calls
+
+## 10. Circuit Breakers
+
+### The problem
+
+A dependency is failing consistently. Every request still tries it, waits for a timeout, maybe retries, and fails.
+
+This wastes threads and time, adds load to a struggling dependency, and delays every user response.
+
+### Simple explanation
+
+A circuit breaker notices repeated failures and temporarily stops calling the dependency, failing fast instead.
+
+### Formal term
+
+Circuit breaker.
+
+The name comes from electrical breakers: when current is dangerous, the breaker trips and stops the flow.
+
+### The three states
+
+- CLOSED (normal)
+
+- Requests pass through.
+
+- Failures are counted.
+
+- If failure rate exceeds threshold → OPEN
+
+- OPEN (tripped)
+
+- Requests fail immediately without calling the dependency.
+
+- Optional fallback runs instead.
+
+- After a cooldown (e.g., 30 s) → HALF-OPEN
+
+- HALF-OPEN (probing)
+
+- A few test requests are allowed through.
+
+- If they succeed → CLOSED
+
+- If they fail → OPEN (wait again)
+
+Diagram:
+
+- failure rate > threshold
+
+- CLOSED ----------------------------> OPEN
+
+- ^                                   |
+
+- | test requests succeed             | cooldown expires
+
+- |                                   v
+
+- +-------------- HALF-OPEN <---------+
+
+- |
+
+- | test request fails
+
+- v
+
+- OPEN
+
+### Concrete configuration example
+
+- Window: last 20 requests or 10 seconds
+
+- Open when: ≥ 50% failures in window
+
+- Open duration: 30 seconds
+
+- Half-open: allow 3 probe requests
+
+- Close when: all 3 probes succeed
+
+### Why this helps
+
+- Failing fast frees threads and connections instantly.
+
+- The struggling dependency gets breathing room to recover.
+
+- Users get a fast fallback instead of a slow error.
+
+### One breaker per dependency
+
+Do not use one global breaker. The Recommendation Service failing should not trip the breaker for the Payment Service.
+
+- [API Server]
+
+- |
+
+- +--> [Breaker: Recommendations] --> Recommendation Service
+
+- +--> [Breaker: Payments]        --> Payment Service
+
+- +--> [Breaker: Search]          --> Search Service
+
+### What happens while the breaker is open?
+
+This is the design question beginners skip. The breaker must be paired with a fallback (section 12). Opening a breaker without deciding the fallback just converts slow failures into fast failures. Useful, but incomplete.
+
+## 11. Bulkheads
+
+### The problem
+
+In the opening story, recommendations consumed all threads. One dependency starved everything else.
+
+### Simple explanation
+
+A bulkhead gives each dependency its own limited resource pool, so one failing dependency can only exhaust its own pool.
+
+### Formal term
+
+Bulkhead pattern.
+
+### Example
+
+Instead of one shared pool of 200 threads:
+
+- [API Server: 200 threads total]
+
+- |
+
+- +--> Payments pool:        50 threads
+
+- +--> Product catalog pool: 100 threads
+
+- +--> Recommendations pool:  30 threads
+
+- +--> Everything else:       20 threads
+
+Now the Recommendation Service goes slow.
+
+Its 30 threads fill up and block.
+
+New recommendation calls fail fast (pool full).
+
+Payments still have 50 threads. Catalog still has 100.
+
+The site stays up. The "You may also like" section shows a fallback.
+
+### Bulkheads apply to more than threads
+
+| Resource | Bulkhead Example |
+| --- | --- |
+| Thread pools | Separate pool per dependency |
+| DB connection pools | Separate pools for checkout vs reporting queries |
+| HTTP connection pools | Per-provider connection limits |
+| Queues | Separate queues for critical vs bulk work (Chapter 9) |
+| Instances | Dedicated server fleet for critical endpoints |
+| Rate limits | Per-tenant quotas so one tenant cannot starve others |
+
+### Sizing trade-off
+
+Small pools isolate better but may throttle a dependency during legitimate bursts. Size pools from real traffic: expected concurrency plus headroom, with a hard cap that protects the rest of the system.
+
+## 12. Fallbacks
+
+### Simple explanation
+
+A fallback is what the system does instead when the normal path fails.
+
+### Common fallback types
+
+| Fallback | Example |
+| --- | --- |
+| Cached (possibly stale) data | Show last-known product price with "price may have changed" |
+| Default/empty result | Recommendations unavailable → show popular items instead |
+| Reduced functionality | Search down → browse categories only |
+| Cached page | Serve yesterday's rendered homepage |
+| Defer to queue | Notification provider down → enqueue for later (Chapter 9) |
+| Honest failure | Checkout cannot proceed → clear error, do not fake success |
+
+### The honesty rule
+
+Fallbacks must not lie about correctness-critical operations.
+
+- Showing a stale recommendation is fine.
+
+- Showing a stale account balance as if it were current is not.
+
+- Returning "payment successful" without confirmation is never acceptable.
+
+For critical writes, the correct fallback is usually a clear, retryable failure — not a fabricated success.
+
+## 13. Rate Limiting
+
+### Simple explanation
+
+Rate limiting caps how many requests a client (or the system itself) may make in a period.
+
+### Why it belongs in reliability
+
+Rate limiting protects capacity:
+
+- stops one abusive client from consuming everyone's resources,
+
+- stops buggy clients in retry loops from melting the backend,
+
+- keeps external provider calls inside contract limits,
+
+- preserves fairness across tenants.
+
+### The four classic algorithms
+
+#### Fixed window
+
+Count requests per calendar window (e.g., per minute). Over the limit → reject.
+
+- Limit: 100 requests/minute
+
+- 12:00:00–12:00:59 → count resets at 12:01:00
+
+Problem: boundary bursts. A client sends 100 requests at 12:00:59 and 100 more at 12:01:00 — 200 requests in 2 seconds, both windows "legal."
+
+#### Sliding window
+
+Count requests in the trailing window (last 60 seconds from now). Smooths the boundary problem. More state or approximation required.
+
+#### Token bucket
+
+A bucket holds tokens, refilled at a steady rate. Each request consumes a token. No tokens → reject.
+
+- Bucket capacity: 100 tokens
+
+- Refill rate: 10 tokens/second
+
+- Sustained allowed rate: 10 rps.
+
+- Burst allowed: up to 100 at once (if bucket is full).
+
+This is the most common choice: it permits bursts but bounds the average.
+
+#### Leaky bucket
+
+Requests enter a queue that drains at a fixed rate. Output is perfectly smooth; excess is dropped or delayed.
+
+Good for protecting a downstream that cannot tolerate bursts at all (e.g., a provider with a hard rate cap).
+
+### Responding to limited clients
+
+- HTTP/1.1 429 Too Many Requests
+
+- Retry-After: 5
+
+Tell clients when to come back. Well-behaved clients back off.
+
+### Where limits live
+
+- API gateway / edge (per IP, per key),
+
+- application (per user, per tenant, per endpoint),
+
+- worker pools (per provider).
+
+Expensive endpoints deserve tighter limits than cheap ones (Chapter 4).
+
+### Distributed rate limiting, briefly
+
+With many app servers, per-server counters are approximate. A shared counter store (e.g., a cache with atomic increments) gives a global limit — at the cost of a network hop and a new dependency. Decide whether approximate local limits are good enough; often they are.
+
+### Fail open or fail closed?
+
+If the rate limiter itself breaks:
+
+- Fail open (allow traffic): preserves availability, risks overload.
+
+- Fail closed (reject traffic): protects backend, blocks legitimate users.
+
+Public read APIs often fail open with alerts. Payment or abuse-sensitive endpoints may fail closed. Decide per endpoint, not globally.
+
+## 14. Load Shedding
+
+### Simple explanation
+
+When the system is overloaded, deliberately reject some work so the rest succeeds.
+
+### Formal term
+
+Load shedding.
+
+### The counterintuitive truth
+
+Under extreme overload, trying to serve everyone serves no one:
+
+- queues grow without bound,
+
+- every request times out,
+
+- retries multiply traffic,
+
+- the system does enormous work and completes almost nothing.
+
+Shedding 20% of requests may let the other 80% succeed quickly.
+
+- Capacity: 1,000 rps
+
+- Incoming: 1,500 rps
+
+- Option A: accept all → everything queues → effective success ≈ 0
+
+- Option B: accept 950, reject 550 fast → 950 happy users
+
+### Shed by priority
+
+Not all traffic is equal:
+
+| Priority | Example | Under Overload |
+| --- | --- | --- |
+| Critical | Login, checkout, payment confirmation | Protect at all costs |
+| Important | Browsing, task list | Serve if capacity allows |
+| Deferrable | Notifications, exports | Delay via queue |
+| Disposable | Analytics events, prefetch, background sync | Drop first |
+
+### Shedding signals
+
+Shed when: queue length exceeds a threshold, p99 latency breaches a limit, CPU saturates, or a deadline has already expired (do not start work whose result nobody will wait for).
+
+### Response
+
+Fast and honest:
+
+- HTTP/1.1 503 Service Unavailable
+
+- Retry-After: 2
+
+A fast rejection is a gift compared to a 30-second timeout.
+
+## 15. Graceful Degradation
+
+### Simple explanation
+
+When parts fail, keep the core working and reduce or disable the rest.
+
+### Formal term
+
+Graceful degradation.
+
+### Dependency tiering
+
+Make degradation decisions in advance by classifying dependencies:
+
+| Tier | Meaning | Failure Behavior |
+| --- | --- | --- |
+| Tier 1: Critical | Core cannot work without it (primary DB, auth) | Fail the affected core operations honestly; trigger failover |
+| Tier 2: Important but degradable | Cache, search | Bypass with reduced performance; serve fallback results |
+| Tier 3: Optional | Recommendations, analytics, badges | Hide the feature; never affect core |
+
+The opening outage happened because a Tier 3 dependency was treated like Tier 1 by the thread pool.
+
+### Degradation examples
+
+Video site during a recommendations outage:
+
+- playback: normal (core),
+
+- search: falls back to cached popular results,
+
+- homepage: served from cache,
+
+- recommendations section: hidden,
+
+- upload: accepted, processing delayed via queue.
+
+E-commerce during database stress:
+
+- browse: cached catalog pages,
+
+- search: degraded index or category browse,
+
+- cart: works from session store,
+
+- checkout: only if inventory can be verified; otherwise pause with honest message,
+
+- reviews/ratings: hidden.
+
+### The UX rule
+
+Degraded is not broken. Tell users the truth briefly ("Recommendations are temporarily unavailable") rather than spinning forever.
+
+## 16. Backpressure and Admission Control
+
+### Simple explanation
+
+Backpressure means pushing back on incoming work when you cannot keep up, instead of silently accumulating it.
+
+You met this with queues in Chapter 9. Generalize it:
+
+| Mechanism | How It Pushes Back |
+| --- | --- |
+| Bounded queues | Queue full → producer blocks or gets rejected |
+| Admission control | Decide at the door whether to accept a request at all |
+| 429/503 + Retry-After | Tell clients to slow down |
+| Connection limits | Refuse excess connections instead of accepting and starving all |
+| Worker pull model | Workers take work only when ready (queues naturally do this) |
+
+### Admission control example
+
+Before accepting an expensive export job:
+
+- if queue_depth > 10,000: reject new export requests with 503
+
+- if estimated_wait > 10 minutes: tell the user honestly, let them decide
+
+The opposite of backpressure is unbounded acceptance: memory grows, latency grows, everything eventually fails. Bounded everything is a reliability principle.
+
+## 17. Cascading Failures: Putting the Story Together
+
+### Simple explanation
+
+A cascading failure is a small failure that triggers resource exhaustion, retries, and overload in other components until large parts of the system are down.
+
+### The classic chain
+
+- Dependency slows down
+
+- ↓
+
+- Callers' threads/connections fill up waiting
+
+- ↓
+
+- Callers become slow for ALL requests
+
+- ↓
+
+- Their callers time out and retry
+
+- ↓
+
+- Load multiplies
+
+- ↓
+
+- Health checks fail; instances removed
+
+- ↓
+
+- Remaining instances get MORE traffic
+
+- ↓
+
+- They fail too
+
+- ↓
+
+- Outage
+
+### The defense stack
+
+Each tool from this chapter cuts one link of the chain:
+
+| Chain Link | Defense |
+| --- | --- |
+| Waiting too long | Short timeouts + deadline budgets |
+| One dependency eats all resources | Bulkheads |
+| Calling a known-bad dependency | Circuit breaker |
+| Retry multiplication | Retry budgets, single-layer retries, jitter |
+| Overload accepting everything | Load shedding, admission control |
+| Optional feature blocking core | Dependency tiering + fallbacks |
+| Removing too many instances | Careful readiness checks, thresholds |
+
+No single tool prevents cascades. The combination does.
+
+## 18. Disaster Recovery: RPO and RTO
+
+Everything so far handles component failures. Now consider disasters: a whole region down, a corrupted database, an accidental deletion of a production table, ransomware in your storage.
+
+Two numbers define your disaster plan.
+
+### RPO: Recovery Point Objective
+
+How much data loss is acceptable, measured in time?
+
+- RPO = 0        → no committed data may be lost
+
+- RPO = 5 min    → losing the last 5 minutes of writes is acceptable
+
+- RPO = 24 hours → losing a day is acceptable
+
+RPO drives your replication/backup frequency:
+
+| Mechanism | Achievable RPO (roughly) |
+| --- | --- |
+| Synchronous replication to another region | ~0 |
+| Async replication | seconds (the lag) |
+| Continuous log shipping (PITR) | seconds–minutes |
+| Hourly snapshots | up to 1 hour |
+| Nightly backup | up to 24 hours |
+
+### RTO: Recovery Time Objective
+
+How long may the system be down before service is restored?
+
+- RTO = 1 minute  → automatic failover required
+
+- RTO = 1 hour    → rehearsed manual procedures may suffice
+
+- RTO = 1 day     → restore-from-backup workflows may suffice
+
+RTO drives your standby infrastructure and automation.
+
+### Requirements decide, not fashion
+
+| System | Sensible Targets |
+| --- | --- |
+| Payment ledger | RPO ≈ 0, RTO minutes |
+| Task tracker | RPO minutes, RTO ~1 hour |
+| Analytics warehouse | RPO hours, RTO hours (rebuild from sources) |
+| Cache | RPO irrelevant (rebuildable), RTO minutes |
+
+Notice the last row: a cache needs no data recovery at all because the database is the source of truth. Classify data before spending money protecting it.
+
+### Cost reality
+
+Halving RPO or RTO can multiply cost: cross-region replicas, hot standbys, continuous log shipping, rehearsed automation. Buy the targets the business actually needs.
+
+## 19. Backups
+
+### Simple explanation
+
+A backup is a separate copy of data kept so you can restore after loss or corruption.
+
+### Replication is not a backup
+
+Critical distinction:
+
+- Replication copies EVERYTHING — including mistakes.
+
+- DELETE FROM tasks;  → replicated to all replicas instantly.
+
+Replicas protect against hardware failure. Backups protect against logical failure: bad migrations, accidental deletes, corruption, malicious acts. You need both.
+
+### Backup types
+
+| Type | What It Copies | Trade-off |
+| --- | --- | --- |
+| Full | Everything | Slow/expensive to take; simple to restore |
+| Incremental | Changes since last backup | Cheap to take; restore needs the chain |
+| Differential | Changes since last full | Middle ground |
+| Snapshot | Point-in-time volume/image copy | Fast; often storage-system dependent |
+| Continuous log archive (PITR) | Every change log segment | Enables restore to any second, not just backup times |
+
+### Point-in-time recovery, conceptually
+
+- 1. Restore the most recent full backup (say, 02:00).
+
+- 2. Replay archived write logs from 02:00 to 14:37:29.
+
+- 3. Stop just BEFORE the accidental DELETE at 14:37:30.
+
+This is how you survive "someone dropped the table at 2:37 PM."
+
+### The 3-2-1 rule
+
+A classic guideline:
+
+- 3 copies of the data
+
+- 2 different storage types/media
+
+- 1 copy off-site (different failure domain)
+
+The off-site copy is what survives a region disaster or a compromised account deleting everything reachable.
+
+Also: backup copies should be immutable or access-restricted so the same credentials that run production cannot delete the backups.
+
+### Restore testing: the non-negotiable part
+
+A backup you have never restored is a rumor.
+
+Real failure stories share a pattern: backups existed for years; the first attempted restore was during the disaster; the restore failed (corrupt files, missing keys, wrong format, a step nobody remembered).
+
+Schedule regular restore drills:
+
+- Monthly: restore latest backup to a scratch environment
+
+- Verify: row counts, checksums, application boots, sample queries work
+
+- Measure: how long the restore took → that is your real RTO
+
+Your RTO is not what the plan says. It is what the last drill measured.
+
+## 20. Chaos Engineering and Game Days
+
+### Simple explanation
+
+Deliberately break things in a controlled way to prove the system survives — before reality does it uncontrolled.
+
+### Formal terms
+
+- Chaos engineering: controlled failure-injection experiments.
+
+- Game day: a scheduled team exercise simulating a failure.
+
+### Why it is necessary
+
+You built redundancy, failover, breakers, and fallbacks. Do they actually work?
+
+Untested reliability features rot silently:
+
+- the failover script references an old hostname,
+
+- the breaker threshold was never tuned,
+
+- the standby's credentials expired,
+
+- the runbook assumes a tool that was decommissioned.
+
+### Safe progression
+
+- 1. Staging: kill an app instance; verify LB reroutes.
+
+- 2. Staging: add 500 ms latency to a dependency; verify timeouts/fallbacks.
+
+- 3. Staging: fail the primary DB; verify promotion and routing.
+
+- 4. Production, controlled: during business hours, small blast radius,
+
+- one instance, with an abort switch and everyone watching.
+
+- 5. Game day: simulate a region failover with the on-call team using only runbooks.
+
+Rules: define a steady-state metric first (e.g., success rate ≥ 99.9%), limit blast radius, have an instant abort, never experiment on data you cannot restore.
+
+## 21. Runbooks and Incident Response, Briefly
+
+Tools handle seconds. Humans handle minutes. Prepare the humans too.
+
+### Runbook
+
+A step-by-step document for a known failure scenario:
+
+- Runbook: Primary database failover
+
+- Symptoms: write error rate spike, primary health check failing
+
+- 1. Confirm failure via dashboard X (avoid acting on a blip)
+
+- 2. Check replication lag on standby (data loss window)
+
+- 3. Execute promotion command Y
+
+- 4. Update routing via Z; verify writes succeed
+
+- 5. Announce in incident channel; note possible lost writes for reconciliation
+
+### Incident response shape
+
+Detect → Triage → MITIGATE FIRST → Communicate → Recover fully → Postmortem
+
+The key discipline: mitigate before diagnosing. Roll back the bad deploy, fail over, shed load — stop the bleeding. Root-cause analysis can happen after users are safe.
+
+And check the most common cause first: what changed recently? Deployments and config changes cause most outages.
+
+Postmortems should be blameless and produce concrete fixes ("add timeout to X", "alert on lag > 30 s"), not just narrative.
+
+Observability — the logs, metrics, and traces that make all of this possible — gets its own full treatment later in the course.
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| SPOF | Single point of failure: one component whose death stops everything |
+| Redundancy | Extra copies of a component so one can fail safely |
+| Active-active | All instances serve traffic simultaneously |
+| Active-passive | One serves; standby waits to take over |
+| N+1 | Run one more instance than peak requires |
+| Failover | Switching work from failed component to healthy one |
+| Failback | Returning work to the original component after repair |
+| Split brain | Two nodes both believing they are the primary |
+| Fencing | Blocking a stale primary/lock-holder from acting |
+| Circuit breaker | Fail fast instead of calling a known-failing dependency |
+| Bulkhead | Isolated resource pool per dependency |
+| Fallback | Alternative behavior when the normal path fails |
+| Rate limiting | Capping request frequency to protect capacity |
+| Token bucket | Rate limiter allowing bursts up to a capacity |
+| Load shedding | Deliberately rejecting work under overload |
+| Graceful degradation | Core keeps working; optional features reduced/hidden |
+| Backpressure | Pushing back on producers when consumers can't keep up |
+| Admission control | Deciding at the door whether to accept work |
+| Cascading failure | Small failure spreading into system-wide failure |
+| Retry storm | Retries multiplying load on a struggling dependency |
+| RPO | Maximum acceptable data loss, in time |
+| RTO | Maximum acceptable downtime duration |
+| PITR | Point-in-time recovery via log replay |
+| Restore drill | Practicing restoration to prove backups work |
+| Chaos engineering | Controlled failure injection to verify resilience |
+| Game day | Rehearsed team failure simulation |
+| Runbook | Written steps for handling a known failure |
+| Blast radius | How much of the system one failure can affect |
+
+# Mental Model
+
+- Failure is WHEN, not IF
+
+- ↓
+
+- Know your SPOFs and blast radii
+
+- ↓
+
+- Redundancy + tested failover for stateful cores
+
+- ↓
+
+- Per-dependency containment:
+
+- timeout → retry (bounded) → breaker → bulkhead → fallback
+
+- ↓
+
+- Capacity protection:
+
+- rate limit → admission control → load shed → backpressure
+
+- ↓
+
+- Degradation plan by dependency tier
+
+- ↓
+
+- Disaster plan: RPO/RTO → backups + PITR + restore drills
+
+- ↓
+
+- Practice: chaos experiments, game days, runbooks
+
+One sentence to remember:
+
+Detect fast, contain small, degrade honestly, recover provably.
+
+# Architecture Diagram
+
+Let us evolve an architecture for reliability, explaining each addition.
+
+## Stage 0: Everything Is a SPOF
+
+[Client] → [One LB] → [One App Server] → [One DB]
+
+Any box dies → outage. No backups mentioned → data at risk.
+
+## Stage 1: Redundant Stateless Tier
+
+- [Client]
+
+- |
+
+- v
+
+- [Managed/Redundant Load Balancer]
+
+- |
+
+- +--> [App Server 1]  (zone A)
+
+- +--> [App Server 2]  (zone B)
+
+- +--> [App Server 3]  (zone A)   ← N+1 headroom
+
+Why: stateless servers (Chapter 8) are interchangeable; spread across zones so one zone failure is survivable; health checks remove dead instances.
+
+New complexity: LB itself must be redundant (managed services usually are).
+
+## Stage 2: Database Redundancy and Failover
+
+- App Servers
+
+- |
+
+- +--> [Primary DB]  (zone A)
+
+- |
+
+- | replication
+
+- v
+
+- [Standby DB]  (zone B)
+
+Why: the DB is stateful, so active-passive with promotion. Async lag = your failover RPO; choose sync if loss is unacceptable.
+
+New complexity: promotion logic, split-brain protection, routing updates, lag monitoring.
+
+## Stage 3: Containment Inside Each App Server
+
+- [App Server]
+
+- |
+
+- +--> [Bulkhead: payments 50] --[Breaker]--> Payment Service
+
+- +--> [Bulkhead: catalog 100] -------------> Database
+
+- +--> [Bulkhead: recs 30]     --[Breaker]--> Recommendation Service
+
+- |
+
+- fallback: popular items
+
+Why: the opening story. Timeouts everywhere; breakers stop calling failing deps; bulkheads cap the damage; fallbacks keep pages useful.
+
+New complexity: pool sizing, breaker tuning, fallback logic to write and test.
+
+## Stage 4: Capacity Protection at the Edge
+
+- [Client] → [Edge: rate limiting + admission control]
+
+- |
+
+- v
+
+- [Load Balancer] → app tier
+
+- |
+
+- under overload: shed low-priority (503 + Retry-After)
+
+Why: retries and spikes must not convert a brownout into a blackout.
+
+## Stage 5: Disaster Recovery
+
+- REGION A (active)                REGION B (recovery)
+
+- [LB → App tier → Primary DB]  --->  [Standby DB / warm stack]
+
+- |                          ^
+
+- | log archive              | restore/PITR
+
+- v                          |
+
+- [Backups: immutable, off-site, separate account]
+
+Why: region loss, corruption, and human error are not covered by in-region redundancy. Backups are isolated so a compromised production account cannot delete them.
+
+New complexity: cross-region cost, replication lag, rehearsed failover runbooks, regular restore drills.
+
+Every stage added a failure it defends against and a complexity it introduces. That is the pattern of all reliability work.
+
+# Step-by-Step Request Flow
+
+## Flow A: Request During a Dependency Outage (Containment Working)
+
+Scenario: Recommendation Service is down. User opens a product page.
+
+- 1. Client → LB → App Server 2.
+
+- 2. App checks breaker for Recommendations: OPEN (tripped 20 s ago).
+
+- 3. App does NOT call Recommendations. Fallback path chosen instantly.
+
+- 4. App fetches product data: catalog bulkhead has free threads;
+
+- DB query has a 300 ms statement timeout; succeeds in 20 ms.
+
+- 5. Fallback: read "popular items" list from cache (2 ms).
+
+- 6. Response 200: product details + popular items, recommendations hidden.
+
+- 7. Total latency: ~80 ms. User barely notices.
+
+- 8. Meanwhile, breaker is HALF-OPEN on one probe request per cooldown;
+
+- when Recommendations recovers, probes succeed → breaker CLOSED → feature returns.
+
+Compare with the opening story: same dependency failure, no outage — because timeout, breaker, bulkhead, tiering, and fallback each did their job.
+
+## Flow B: Primary Database Failover
+
+- 1. Primary health checks fail 3 consecutive times (15 s window).
+
+- 2. Cluster coordinator checks quorum: majority agrees primary is unreachable.
+
+- 3. Fencing: old primary's write access is revoked (prevents split brain).
+
+- 4. Standby lag checked: 2 s behind → up to ~2 s of writes may be lost (known RPO).
+
+- 5. Standby promoted to primary.
+
+- 6. Routing updated (connection strings/service discovery); pools reconnect.
+
+- 7. Write smoke test succeeds; alerts fire; incident channel opened.
+
+- 8. Lost-write window logged for reconciliation (e.g., idempotent client retries
+
+- and outbox events let many "lost" operations be safely re-applied).
+
+- 9. Old primary repaired later, rejoins as a replica. Failback is a planned choice.
+
+# Simple Example
+
+Two stateless app servers behind a load balancer, shared session store (Chapter 8).
+
+Kill Server 1 at peak traffic.
+
+- Health check fails within ~15 s; LB removes it.
+
+- In-flight requests on Server 1 fail; clients retry GETs safely; retried POSTs carry idempotency keys (Chapter 4) so no duplicates.
+
+- Sessions live in the shared store → users stay logged in.
+
+- Server 2 alone must handle peak → this only works because we ran N+1.
+
+- Autoscaler launches a replacement; readiness gates traffic until warm.
+
+User-visible impact: a few seconds of errors for a fraction of requests. Not an outage.
+
+Now remove any one ingredient — shared sessions, N+1 headroom, idempotency — and re-run the scenario mentally. Each removal turns a non-event into an incident. That is how you audit a design.
+
+# Practical Example: Payment Provider Outage
+
+Your checkout depends on an external payment provider. It goes down for 20 minutes. This will happen; providers have outages.
+
+Design decisions in advance:
+
+- Timeout: provider p99 is 1.5 s → timeout 3 s, inside a 6 s checkout budget.
+
+- Retries: 1 retry on timeout, with the same provider idempotency key — a timeout might mean the charge succeeded (Chapter 10's "unknown" outcome). Never retry with a fresh key.
+
+- Breaker: opens after repeated failures; checkout fails fast with "payments temporarily unavailable, please try again shortly."
+
+- State machine: orders enter payment_pending, never paid, until confirmed. A reconciliation job later queries the provider by idempotency key to resolve unknowns — this catches charges that succeeded during timeouts.
+
+- Queue: confirmation emails and fulfillment events wait on PaymentConfirmed; nothing downstream acts on unconfirmed payments.
+
+- Honesty: never show "paid" without confirmation. Offer "we'll email you when payment completes" only if you truly built the pending flow.
+
+- Webhooks: provider recovery may deliver a burst of delayed callbacks — consumers are idempotent (Chapter 9), so replays are safe.
+
+Notice: most of this is decisions and states, not new infrastructure. Reliability is often design discipline, not more boxes.
+
+# Scaling Example
+
+Reliability economics change with scale.
+
+Failure frequency (from the intro): 1,000 servers ≈ daily failures. Automation (health checks, auto-replacement, autoscaling) stops being optional — humans cannot hand-fail-over daily events.
+
+Headroom math: peak needs 10 instances.
+
+- Run 10: any failure = degradation
+
+- Run 11 (N+1): survive one instance
+
+- Survive a zone (3 zones): run ~15, so any zone's 5 can vanish
+
+Redundancy cost is roughly the headroom fraction. N+1 at 10 instances = 10% overhead; at 2 instances = 50% overhead. Small systems pay proportionally more for redundancy — one reason tiny systems sometimes accept SPOFs consciously.
+
+Blast radius partitioning: at large scale, split into cells/shards so one failure affects 5% of users, not 100%. One queue per tenant group, one DB shard per user range (Chapter 6), independent fleets per critical path. Scale makes "contain small" both harder and more valuable.
+
+# Failure Scenario
+
+Ask of each: detect / mitigate / recover / degrade.
+
+1. Bad deployment. Error rate spikes 2 minutes after release. Detect: deploy-correlated alert. Mitigate: instant rollback (keep previous version deployable). Recover: fix forward later. Lesson: most outages are changes; make changes reversible.
+
+2. Certificate expiry. Every client rejects TLS. Detect: expiry-date alert 30 days out (this failure is scheduled — inexcusable to miss). Mitigate: automated renewal. Degrade: nothing helps once expired; prevention is the whole game.
+
+3. Retry storm after brief DB blip. DB recovers but app-tier retries keep it pinned. Mitigate: retry budgets + jitter + breakers; temporarily shed load to let it breathe.
+
+4. Split brain during network partition. Both DB nodes accept writes. Detect: divergent write logs / two primaries metric. Mitigate: quorum + fencing beforehand; after the fact, reconcile using version vectors/business rules — painful, sometimes lossy. This is why prevention beats cure.
+
+5. Accidental table deletion. Replicas faithfully replicate the DELETE. Recover: PITR to one second before the mistake. Degrade meanwhile: read-only mode on unaffected data. Prevent: permissions, review on destructive migrations, delayed replicas (a replica intentionally 1 hour behind can be a fast recovery source).
+
+6. Region outage. Everything in one region is gone. Recover: cross-region failover per runbook; RPO = replication lag; RTO = rehearsed time. If you never rehearsed it, your real RTO is "unknown, probably hours."
+
+7. Cache cluster loss. DB hit rate explodes (Chapter 7). Mitigate: breakers on cache, request coalescing, rate limits, serve stale where allowed; warm gradually — a cold cache under full traffic is its own outage.
+
+8. Queue backlog explosion. Consumers fell behind (Chapter 9). Mitigate: admission control on producers, scale consumers, shed disposable messages; protect critical queues via separate bulkheads.
+
+9. Slow-but-alive instance. Passes shallow health checks, serves 10-second responses. Detect: per-instance latency metrics, not just up/down. Mitigate: latency-aware LB or eject on p99; the "slow is worse than dead" lesson from Chapter 10.
+
+10. Backup found corrupt during the disaster. No mitigation exists at 3 AM. The only fix happened last month: restore drills. This scenario is why section 19 insisted.
+
+# Trade-Offs
+
+1. Redundancy vs cost. Every standby, headroom instance, and cross-region copy costs money. Buy redundancy per requirement: 99.9% needs less than 99.99%. Over-buying reliability is also a failure — of judgment.
+
+2. Sync vs async replication (recap with DR lens). Sync: RPO≈0, slower writes, replica trouble can block writes. Async: fast writes, failover may lose the lag window. Match to data criticality, per data class — payments sync, analytics async.
+
+3. Automatic failover vs manual. Auto: seconds of downtime, risk of wrong failover/split brain. Manual: safer judgment, minutes-to-hours of downtime. Common: auto for clear-cut instance death; guarded/manual for ambiguous partitions.
+
+4. Load shedding vs serving everyone. Rejecting requests feels wrong and is often right. A fast 503 to 20% beats timeouts for 100%. Trade-off: which users get shed — make it priority-based and explicit, not random cruelty.
+
+5. Fail fast vs patient retry. Breakers/timeouts give fast errors; sometimes the dependency would have answered in 200 more ms. Tune from latency distributions, not vibes.
+
+6. Degradation vs correctness. Stale recommendations: fine. Stale balances: not. Every fallback must be audited for honesty. When in doubt on money/permissions/inventory: fail honestly instead of serving stale.
+
+7. Deep health checks vs shallow. Deep checks catch more real problems but can eject the whole fleet over an optional dep (the trap in section 7). Shallow checks + separate dependency alerting + feature degradation usually wins.
+
+8. Chaos in production vs safety. Prod experiments find real bugs staging hides; they also risk real harm. Bound blast radius, abort switches, business hours, and never on unrecoverable data.
+
+# Common Beginner Mistakes
+
+- Designing only the happy path. No timeouts, no fallbacks, no failure answers. The opening story is the result.
+
+- Timeouts of 30 seconds on 100 ms dependencies. That is resource hoarding, not patience.
+
+- Retries at every layer. 3×3×3 = 27× load on the struggling component.
+
+- Retrying non-idempotent operations. Double charges, duplicate orders.
+
+- One global thread/connection pool. Any slow dependency starves everything. No bulkheads.
+
+- Readiness checks that depend on optional services. Search hiccups → whole fleet ejected → self-inflicted outage.
+
+- "We have replicas, so we're backed up." Replicas replicate your DELETE too. Backups + PITR are separate.
+
+- Never restoring a backup. Untested backup = hope. First real restore must not be during the disaster.
+
+- Redundancy in one failure domain. Three replicas, one rack/region/account. One event kills all three.
+
+- Automatic failover without fencing. Split brain writes divergent truths.
+
+- Accepting all work under overload. Unbounded queues turn brownouts into blackouts. Shed instead.
+
+- Treating optional features as critical. Recommendations must never be able to take down checkout. Tier your dependencies.
+
+- No headroom (running exactly N). First failure = capacity outage. N+1 minimum for anything that matters.
+
+- Reliability features never exercised. Breakers untuned, failover scripts stale, runbooks fictional. Chaos and game days or it didn't happen.
+
+# Deep Dive
+
+## Deep Dive 1: Availability Math — Series and Parallel
+
+Components in series (all must work) multiply availability:
+
+- LB 99.99% × App 99.9% × DB 99.9%
+
+- = 0.9999 × 0.999 × 0.999 ≈ 0.9979 → ~99.79%
+
+Chains are weaker than their weakest link — and every added mandatory hop makes it worse. This is the mathematical argument for fewer critical dependencies and for dependency tiering.
+
+Parallel redundancy (any one suffices), assuming independent failures:
+
+- Two servers, each 99% available:
+
+- P(both down) = 0.01 × 0.01 = 0.0001
+
+- Availability = 99.99%
+
+Two nines become four nines — if independent. Same rack power? Same region? Same bad config pushed to both? Independence collapses, and so does the math. Correlated failure is why zones, regions, accounts, and staged rollouts exist.
+
+## Deep Dive 2: Cascading Failure, with Numbers
+
+100 rps incoming; each request needs 1 recommendation call.
+
+Normal: recs 50 ms → concurrency ≈ 100 × 0.05 = 5 threads busy. Fine.
+
+Recs slows to 5 s: concurrency ≈ 100 × 5 = 500 threads needed. Pool is 200. Queue grows; latency for everything explodes; health checks (sharing the pool!) time out; instances ejected; survivors get 150 rps each...
+
+Now apply the stack: timeout 300 ms caps recs concurrency at ~30 (bulkhead size). Excess recs calls fail fast → breaker opens → concurrency ≈ 0. Catalog untouched. Same failure, contained by arithmetic you can do in an interview.
+
+Concurrency ≈ arrival rate × latency. This one formula (Little's Law, informally) predicts most thread-pool disasters.
+
+## Deep Dive 3: Circuit Breaker Tuning
+
+Too sensitive: one blip trips it; users lose a working feature. Too dull: 30 seconds of timeouts before tripping.
+
+Starting points: minimum request volume (don't trip on 2 of 3 requests), error-rate threshold ~50%, rolling 10 s window, 30 s open, 3 half-open probes. Count timeouts and 5xx as failures; do not count 4xx client errors — the dependency is healthy; the requests are bad. Per-dependency breakers, dashboarded state, alert on open.
+
+## Deep Dive 4: Bulkhead Sizing
+
+Use the concurrency formula. Payments: 20 rps × 0.4 s ≈ 8 concurrent → pool 25 (headroom). Recommendations: 100 rps × 0.05 s ≈ 5 → pool 30 caps its worst case. Sum of pools ≤ total threads, with slack. Revisit after latency changes — a dependency getting 10× slower silently needs 10× concurrency; the cap is what saves you.
+
+## Deep Dive 5: Rate Limiter Comparison in One Table
+
+| Algorithm | Burst Handling | Smoothness | State | Typical Use |
+| --- | --- | --- | --- | --- |
+| Fixed window | Boundary double-burst | Poor | Tiny counter | Cheap coarse limits |
+| Sliding window | Fair | Good | More (or approximated) | Public API fairness |
+| Token bucket | Allows burst ≤ capacity | Average bounded | 2 numbers | Most APIs; provider clients |
+| Leaky bucket | Absorbs into queue | Perfect output rate | Queue | Protecting hard-capped downstreams |
+
+## Deep Dive 6: RPO/RTO Worked Example
+
+Nightly full backup at 02:00; disaster at 18:00.
+
+RPO without logs: lose 16 hours. With continuous log archive: replay to 17:59:59 → lose ~seconds.
+
+RTO estimate: restore 500 GB at ~100 MB/s ≈ 5,000 s ≈ 83 min, + log replay + verification + routing ≈ plan ~2–3 hours. If the business needs RTO 5 min, nightly-backup restore cannot meet it — you need a warm standby and failover, not a faster backup. Targets choose architecture, not the reverse. And measure the drill, don't trust the estimate.
+
+## Deep Dive 7: The Failover Data-Loss Window
+
+Async lag 5 s at failure: committed-but-unreplicated writes are lost on promotion. Reduce the window: sync for critical tables only; lag monitoring with write-throttling when lag > threshold; after failover, reconcile using client idempotency keys and outbox replays — many "lost" writes are safely re-submittable. Publish the honest statement: "up to N seconds of writes may need re-submission" — that is an RPO the business signed for.
+
+## Deep Dive 8: Blast Radius and Cells
+
+Partition users into independent cells (app fleet + DB shard + queue per cell). One cell's failure affects 1/K of users. Costs: routing layer, per-cell ops, cross-cell features get harder. This is the large-scale endpoint of "contain small": make the architecture itself a bulkhead.
+
+## Deep Dive 9: Safe Chaos Experiment Template
+
+- Hypothesis: killing 1 of 4 API instances keeps success rate ≥ 99.9%
+
+- Steady-state metric: 5-min success rate
+
+- Blast radius: one instance, one zone, business hours
+
+- Abort: re-add instance / halt experiment if success < 99.5%
+
+- Run → observe → record → fix what broke → repeat monthly
+
+The experiment's value is the fixes it forces, not the killing.
+
+## Deep Dive 10: Dependency Tiering Worksheet
+
+For each dependency write one row: name / tier / timeout / retry policy / breaker? / bulkhead size / fallback / owner alert. This single table, filled honestly, prevents most cascading designs — and it is a superb interview artifact: drawing it is failure-first thinking made visible.
+
+# Active Learning Checks
+
+## Think About It
+
+Q: Why is a slow dependency often more dangerous than a dead one?
+
+A direction: A dead dependency fails fast and gets routed around. A slow one holds threads/connections for its full latency, exhausting shared resources — concurrency ≈ rate × latency — and drags healthy paths down with it.
+
+## Predict
+
+Q: Client retries ×3, gateway retries ×3, service retries ×3. The deepest dependency is struggling. What load does it see per user action, worst case?
+
+A direction: Up to 27 attempts. Retry amplification; fix with single-layer retries, budgets, jitter, breakers.
+
+## Find the Bottleneck
+
+Q: During an incident: DB healthy, CPU low everywhere, but all 200 threads per instance are BLOCKED waiting on an external API, and the readiness endpoint shares the pool. What fails next?
+
+A direction: Readiness times out → LB ejects all instances → total outage from an external slowdown. Fixes: bulkhead that API, short timeout, breaker, separate/shallow health endpoint.
+
+## Find the Failure
+
+Q: DELETE FROM orders WHERE ... runs without its WHERE on the primary. You have 3 healthy replicas and nightly backups, no log archive. What is your best recovery, and what does it cost?
+
+A direction: Replicas already deleted too. Restore last night's backup → lose up to ~24 h of orders (your real RPO). PITR would have cut loss to seconds. Also: a delayed replica would have helped; permissions/review should have prevented it.
+
+## Compare
+
+Q: During a partition, should a payments service (a) keep charging on both sides and reconcile, or (b) refuse charges until quorum?
+
+A direction: (b). Duplicate/conflicting charges are unacceptable; availability is the right sacrifice here. The opposite choice fits likes/view-counts. Requirements pick the CAP side (Chapter 10).
+
+## Design This
+
+Q: Recommendations are down. Design the product-page behavior.
+
+A direction: Tier 3 dep: 200–300 ms timeout, small bulkhead, breaker; fallback = cached popular items or hidden section; page still 200 with product data; alert + auto-recover via half-open probes. Never let recs touch checkout resources.
+
+# Architecture Exercise
+
+## Weak Design
+
+[Client] → [One Nginx VM] → [One App VM (sessions in memory)] → [One MySQL VM]
+
+Also: 30 s timeouts on all calls; retries ×5 at every layer; readiness checks call every dependency; nightly backup never restored; all VMs in one zone; recs/search/analytics called synchronously in-request from the shared pool.
+
+Task: rank the fixes; you cannot do everything at once.
+
+## Hints
+
+Hint 1 — Requirements: What availability does the business need? What data loss is tolerable? Rank by blast radius × likelihood.
+
+Hint 2 — Architecture: Cheapest big wins first: statelessness + second app instance + LB pair/managed LB; sessions to shared store (Ch 8).
+
+Hint 3 — Scaling/Containment: Timeouts to ~2×p99; retries only at edge with jitter; bulkheads + tiering so optional deps can't starve core; shallow readiness.
+
+Hint 4 — Reliability/DR: DB replica in another zone + tested failover runbook; backups off-zone + PITR; monthly restore drill; then chaos-test each claim.
+
+## Improved Direction
+
+- [Managed LB] → [App ×3 across 2 zones, stateless]
+
+- |  per-dep: timeout/breaker/bulkhead/fallback
+
+- +--> [Session cache (replicated)]
+
+- +--> [Primary DB zone A] --repl--> [Standby zone B]
+
+- +--> [Queue] → optional work async
+
+- [Backups: immutable, off-site] + [PITR logs] + [monthly restore drill]
+
+- [Edge rate limit + priority load shed] + [runbooks + game days]
+
+Ordered, justified, testable — not a shopping list of boxes.
+
+# Design Exercise: Degradation Plan for an E-Commerce Site During Database Failure
+
+Problem: The primary DB is unavailable; failover is in progress (est. 10 min). Define behavior per feature. Constraints: never fake payment success; never oversell inventory; keep revenue paths alive where honestly possible.
+
+## Steps
+
+1. Tier the features. Browse/search (Tier 2, cacheable) · product detail (Tier 2) · cart (session store, independent) · checkout (Tier 1: needs inventory + payment truth) · reviews/recs (Tier 3) · order history (Tier 1 data, but reads could degrade).
+
+2. Decide per feature.
+
+| Feature | During DB Outage |
+| --- | --- |
+| Homepage/browse | Serve cached pages (CDN/app cache); banner: "some info may be delayed" |
+| Search | Cached popular results or category browse; label degraded |
+| Product detail | Cached copy; hide "add to cart" if stock unverifiable or mark "availability confirmed at checkout" |
+| Cart | Works (session store) |
+| Checkout | Pause with honest message + notify-me; do NOT queue blind charges |
+| Recs/reviews | Hidden |
+| Order history | "Temporarily unavailable" (honest) rather than stale-as-fresh |
+
+3. Why not queue orders? Accepting orders without inventory verification risks overselling and charging for unfulfillable orders — correctness beats conversion here. A "reserve later" flow is possible only if the business accepts explicit backorder semantics; that's a product decision, not a default.
+
+4. Protect the recovery. While DB is down: shed disposable traffic, rate-limit aggressive refreshers, breakers open on DB paths so threads don't pile up; when DB returns, warm caches and ramp traffic — full cold-cache load can re-kill it (Ch 7).
+
+5. Comms + practice. Status banner, support macros; game-day this exact scenario quarterly.
+
+## Hints (if solving yourself first)
+
+- Requirements: which promises are legally/financially binding? Those define Tier 1.
+
+- Architecture: what already lives outside the DB (CDN, session cache)? That's your degraded surface.
+
+- Scaling: what happens at the moment of recovery? Cold caches + retry backlog.
+
+- Reliability: every fallback must pass the honesty audit — stale display ok, stale commitment never.
+
+Final solution: the table above + honest checkout pause + recovery ramp + rehearsal. Degradation designed in advance beats improvisation at 3 AM.
+
+# Practice Questions
+
+## Conceptual
+
+- Why is failure "normal" at scale? 2. Reliability vs availability vs durability? 3. What is a SPOF; name three hidden ones. 4. Active-active vs active-passive? 5. What is N+1 and why isn't N enough? 6. Why must redundant copies fail independently? 7. Four steps of failover? 8. What is split brain; two preventions? 9. Why can deep readiness checks cause outages? 10. How to pick a timeout value? 11. Which errors deserve retries; which never? 12. What is retry amplification? 13. Circuit breaker's three states? 14. Why per-dependency breakers? 15. What is a bulkhead; two resource types it applies to? 16. Fallback honesty rule? 17. Token bucket vs leaky bucket? 18. Fixed-window boundary problem? 19. Why can rejecting 20% of requests save the system? 20. What is dependency tiering? 21. RPO vs RTO in one sentence each? 22. Why isn't replication a backup? 23. What is PITR? 24. What is a restore drill; why mandatory? 25. What is a game day?
+
+## Scenario
+
+S1. Recs latency 50 ms→5 s; pool 200; 100 rps. Compute needed concurrency; predict the outage; name four fixes. (500 needed vs 200 → exhaustion; timeout/bulkhead/breaker/fallback.)
+
+S2. Async lag 8 s at primary death. State the RPO reality and two ways to shrink it. (≤8 s loss; sync-for-critical, lag-throttling; reconciliation via idempotency/outbox.)
+
+S3. Limit 100/min fixed-window; client bursts 100 at :59 and 100 at :01. Legal? Fix? (Legal-but-200-in-2 s; sliding or token bucket.)
+
+S4. All breakers open after a network blip; features gone though deps recovered. Diagnosis? (Half-open probes failing/too few; thresholds too twitchy; tune volume/window/probes.)
+
+S5. Restore drill: 500 GB takes 3 h; business RTO is 15 min. Conclusion? (Backup-restore can't meet RTO → warm standby + failover; targets choose architecture.)
+
+## Calculations
+
+C1. Series: 99.99% × 99.9% × 99.9% ≈ ? (~99.79%.) C2. Two independent 99% instances, either suffices → ? (99.99%.) C3. Peak needs 6 instances; survive one zone of 3 → run? (~9, N per zone 3 → losing 3 leaves 6.) C4. 3-layer ×3 retries → max attempts on deepest dep? (27.) C5. Backups every 6 h; failure at 5 h 59 m after last → worst-case loss? (~6 h; PITR reduces to log-shipping lag.)
+
+# Interview Questions
+
+Q1. "How do you make a system highly available?" Direction: define the target (99.9? 99.99?); remove SPOFs with redundancy across independent zones + N+1 headroom; stateless tier behind redundant LB; DB primary/standby with tested failover; containment (timeouts/breakers/bulkheads); shedding/degradation; backups+PITR with drills; measure and rehearse. Emphasize: availability is designed per requirement, not bought as a product.
+
+Q2. "A dependency is slow, not down. What happens and what do you do?" Direction: concurrency = rate × latency → pool exhaustion → cascade; short timeouts, bulkheads, breaker on latency too, fallback, shed; slow-is-worse-than-dead.
+
+Q3. "Explain circuit breaker states." Direction: closed counts failures; open fails fast + fallback + cooldown; half-open probes; per-dependency; don't count 4xx; pair with fallback.
+
+Q4. "Retries: when do they help, when do they cause outages?" Direction: transient + idempotent + bounded + backoff/jitter + budget; amplification 3³=27; single-layer retries; breakers stop retrying dead deps.
+
+Q5. "RPO vs RTO?" Direction: data-loss window vs downtime window; examples; targets pick mechanisms (sync repl / PITR / warm standby); drill-measured RTO is the real one.
+
+Q6. "We have three replicas. Are we safe from data loss?" Direction: no — replicas copy logical mistakes; need isolated immutable backups + PITR + restore tests; also correlated-failure domains.
+
+Q7. "What is load shedding and when is it right?" Direction: overload math (accept-all → zero goodput); priority tiers; fast 503+Retry-After; protect critical paths.
+
+Q8. "How do you prevent split brain?" Direction: quorum-majority promotion, fencing tokens/access revocation, conservative auto-failover; detection via divergent-primary metrics.
+
+Q9. "Design checkout behavior when the payment provider is down." Direction: timeout+same-key retry, breaker, pending state machine, reconciliation by idempotency key, honest UX, idempotent webhook consumers on recovery.
+
+Q10. "What would you do in the first 10 minutes of an outage?" Direction: mitigate before diagnose; check recent changes → rollback; dashboards for blast radius; failover/shed per runbook; communicate; postmortem after.
+
+Q11. "Why test failure in production?" Direction: staging lies (traffic, data, config drift); bounded blast radius, steady-state metric, abort switch; game days prove runbooks; untested reliability rots.
+
+# Self-Check
+
+Can you:
+
+- explain why slow beats dead in danger, using concurrency ≈ rate × latency?
+
+- list your architecture's SPOFs, including three non-server ones?
+
+- walk a DB failover with quorum, fencing, lag/RPO, routing, failback?
+
+- configure a breaker (window, threshold, cooldown, probes) and its fallback?
+
+- size a bulkhead from rps and p99?
+
+- compute retry amplification and name three storm defenses?
+
+- choose a rate-limit algorithm and defend fail-open vs closed for a given endpoint?
+
+- build a degradation table for a site you know, feature by feature, honestly?
+
+- state RPO/RTO for payments vs analytics and pick mechanisms to match?
+
+- explain why last night's untested backup is not a recovery plan?
+
+- write a five-line chaos experiment with steady-state and abort?
+
+Weak spots → reread: §8–12 (containment), §18–19 (DR), Deep Dives 1–2 and 6.
+
+# DSA/Backend/Coding Connection
+
+| Programming Concept | Reliability Connection |
+| --- | --- |
+| try/except/finally | timeouts, fallbacks, cleanup |
+| Bounded queue / semaphore | bulkheads, admission control |
+| Exponential backoff loop | retry policy with jitter |
+| State machine | breaker states; payment pending/paid flows |
+| Circuit-breaker as memoized failure state | fail-fast caching of "dependency is down" |
+| Token bucket ≈ rate-limiter with counter+timestamp | classic interview coding problem |
+| Little's Law (rate × latency) | pool sizing arithmetic |
+| Checksums / hashing | backup verification, corruption detection |
+| Idempotent function design | safe retries everywhere |
+| Unit tests / property tests | chaos experiments are tests at system scope |
+| Immutable data / append-only log | PITR, immutable backups, fencing |
+
+A token bucket is ~20 lines of code (tokens, last_refill, capacity, refill_rate) — implement it once and you will never forget the trade-off between burst and average. A breaker is a small state machine with a counter and a clock. Reliability patterns are ordinary data structures and state machines, promoted to architecture.`,
+    },
+    {
+      slug: "chapter-12-network-edge-and-infrastructure-components",
+      title: "Chapter 12 — Network Edge and Infrastructure Components",
+      summary: "Two reasons. First, physics. Your users are spread across the planet.",
+      difficulty: "beginner",
+      estimatedMinutes: 55,
+      order: 11,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should understand:", "what \"the edge\" means, and north-south vs east-west traffic,", "how DNS works in production as a traffic control point,", "DNS TTLs, routing policies, and why DNS failover is slow,", "what anycast is, conceptually,", "how a CDN actually works: edges, hits, misses, origins, cache keys, purging,", "why caching the wrong thing at a CDN is a security disaster,", "what origin shields and stale-while-revalidate do at the edge,", "the real difference between Layer 4 and Layer 7 load balancing,", "what an API gateway does that a load balancer does not,", "how reverse proxies, load balancers, and gateways overlap and differ,", "what a WAF is and what it cannot do,"],
+      prerequisites: [],
+      whereItFits: "Two reasons. First, physics. Your users are spread across the planet.",
+      keyTakeaways: ["The edge is where physics, exposure, and product contracts meet your code.", "DNS turns names into addresses and steers coarsely — cached, TTL-bound, slow to fail over; migrate with the TTL playbook; policies (weighted/latency/geo/failover) are your first control, never your fastest.", "Anycast steers at the routing layer; CDNs and DDoS networks live on it.", "CDNs fix distance and repetitive bytes: keys, TTLs, versioned URLs, shields, stale-while-revalidate — and the cardinal rule: never shared-cache personalized data.", "Reverse proxies and LBs concentrate TLS, connection hygiene, buffering, routing, health; L4 balances connections, L7 balances requests; they compose.", "API gateways manage the API-as-product: identity, quotas, versions, uniform observability — no business logic, no sole fine-grained authz, never a SPOF.", "WAFs, firewalls, SGs, VPCs, private subnets, NAT implement \"private by default, public only at the door\"; NAT's port math is Chapter 6 pooling in network form.", "TLS patterns are threat-model choices; certificates are automated or they are outages.", "Geo routing serves latency and residency — but locality of data is the real architecture.", "DDoS defense rents bigger pipes and hides origins."],
+      selfAssessment: [],
+      content: `# Chapter 12 — Network Edge and Infrastructure Components
+
+In Chapter 11, you learned how to keep systems alive through failure: redundancy, failover, timeouts, circuit breakers, bulkheads, load shedding, backups, and recovery plans.
+
+Now we zoom out and look at a part of the architecture we have been drawing for many chapters without fully opening it.
+
+Every request from a user crosses a journey before it reaches your application code:
+
+User → DNS → ... something ... → your server
+
+In Chapter 2, that "something" was mostly invisible.
+
+In Chapter 8, we introduced load balancers and reverse proxies.
+
+In Chapter 7, we mentioned CDNs as caches near users.
+
+In Chapter 11, we added rate limiting and firewalls to the picture.
+
+This chapter opens the whole box.
+
+You will learn each component that sits between users and your application servers, why it exists, what problem it solves, what happens if it fails, and when you should not add it at all.
+
+These components are collectively called the edge of the system — the boundary where the public internet meets your private infrastructure.
+
+## Why This Matters
+
+Two reasons.
+
+First, physics. Your users are spread across the planet. Light in fiber travels roughly 200 kilometers per millisecond. A user in India talking to a server in Virginia faces a round trip of about 200–250 ms before any software runs. TCP and TLS handshakes multiply that round trip. You cannot fix physics with better code. You fix it with placement — CDNs, edges, regional routing. Edge components are how architecture fights distance.
+
+Second, exposure. The moment your service has a public address, it is scanned, probed, and attacked — automatically, continuously, by bots. The edge is where you decide what is allowed to reach your application at all: firewalls, WAFs, rate limits, private subnets. Most of the internet should never be able to touch your database. The edge is how you enforce that.
+
+And a third, practical reason: interviews and incidents. "What happens when you type a URL" is a classic question, and the production answer is an edge story. When users report "the site is down," the fault is frequently at the edge — DNS, certificates, CDN config, WAF rules — not in your code. You cannot debug what you cannot name.
+
+## Prerequisites
+
+You should be comfortable with:
+
+- IP addresses, domain names, DNS basics, ports (Chapter 2),
+
+- HTTP, HTTPS, TLS, headers, status codes (Chapters 2 and 4),
+
+- caching, cache keys, TTL, invalidation (Chapter 7),
+
+- load balancers, reverse proxies, health checks, statelessness (Chapter 8),
+
+- timeouts, rate limiting, failure-first thinking (Chapters 10 and 11).
+
+If those are familiar, this chapter connects them into one production picture.
+
+# Start With a Real-World Problem
+
+TaskTracker has become a photo-heavy product used worldwide. Let us watch five problems appear, one per week, and let each problem demand its own component. We will not add a single box that a problem did not ask for.
+
+Week 1 — Distance. The app runs in one US data center. Users in India complain images take forever. You measure:
+
+- India user → US origin round trip: ~250 ms
+
+- Cold connection: TCP handshake (1 RTT) + TLS handshake (1 RTT)
+
+- + HTTP request (1 RTT) ≈ 3 × 250 = 750 ms
+
+- ...before the first image byte even starts traveling.
+
+A 2 MB photo then crawls across the ocean. The code is fast. The planet is slow. You need copies of content near users → CDN.
+
+Week 2 — Origin drowning. 95% of your bandwidth is images, CSS, and JavaScript — the same files, millions of times. Your origin servers spend their network capacity shipping static bytes instead of running your API. You need someone else to answer the repetitive requests → again CDN, plus a reverse proxy for efficient static serving and connection handling at home.
+
+Week 3 — Attack traffic. A bot flood sends 50,000 requests/second at your login endpoint, and a scanner finds your database's public IP and starts guessing passwords. Your app cannot tell bots from humans at that volume, and your database should never have been reachable at all. You need filtering before the app (WAF, rate limiting, DDoS absorption) and a network where the database has no public address (firewall / private subnet).
+
+Week 4 — Many services. You now have Tasks API, Photos API, and Payments API. Mobile clients complain about calling three hosts with three auth schemes. You want one front door that checks tokens, applies quotas, and routes /tasks, /photos, /payments to the right service → API gateway in front of a Layer 7 load balancer.
+
+Week 5 — Failover that isn't. You move the API to a new region and update DNS. Half the world keeps hitting the old region for a day. You learn the hard way that DNS is cached everywhere, TTLs are contracts, and DNS is a slow steering wheel, not a fast one.
+
+Five problems, five lessons. The edge is not decoration. Every component is an answer to a specific pain — and every component is also a new thing that can break. This chapter teaches both halves.
+
+# Intuition
+
+Think of a large airport.
+
+- The booking directory tells you which airport and terminal to go to. That is DNS: name → address. It is consulted before the journey, and its information can be stale if you printed it last week (TTL).
+
+- Local ticket offices in your city sell the same standard tickets so you don't travel to the hub for routine things. That is a CDN: standard, shareable content served near you.
+
+- The security checkpoint stops prohibited things before they reach the gates. That is the firewall and WAF: allow the acceptable, block the dangerous, occasionally annoy an innocent passenger (false positive).
+
+- The check-in desk verifies your identity and documents once, then issues you a boarding pass. That is the API gateway: authenticate at the boundary, attach context, route you onward.
+
+- Marshals direct arriving passengers to the shortest of several identical counters. That is the load balancer.
+
+- The staff-only corridors and locked doors are your private subnets — the public never walks there.
+
+- The receptionist who places outside calls on behalf of internal staff is NAT: insiders reach out; outsiders cannot dial in.
+
+- And the campus itself, with its fences and internal signage, is the VPC with its route tables.
+
+Nobody builds an international airport for a village airstrip. The art is matching the edge to the traffic — and this chapter ends with exactly that sizing discipline.
+
+One vocabulary pair to carry through:
+
+- North–south traffic: clients ↔ your system   (crosses the edge)
+
+- East–west traffic:   service ↔ service       (inside your system)
+
+CDN, DNS, WAF, gateway, load balancer: north–south tools. Service mesh (end of chapter): an east–west tool.
+
+# Core Concept
+
+## 1. The Edge, Defined
+
+### Simple explanation
+
+The edge is the set of components between the public internet and your application servers, plus the network boundary that decides what may cross.
+
+### What lives there
+
+| Component | One-line Job |
+| --- | --- |
+| DNS | Turn names into addresses; steer traffic coarsely |
+| CDN | Serve cacheable content from locations near users |
+| DDoS protection | Absorb/filter flood traffic before it reaches you |
+| WAF | Inspect HTTP for attack patterns; block them |
+| Firewall / security groups | Allow/deny network flows by address/port |
+| Load balancer (L4/L7) | Distribute traffic across healthy servers |
+| Reverse proxy | Receive requests on behalf of servers; terminate TLS, route, log |
+| API gateway | API-specific front door: auth, quotas, routing, transformation |
+| NAT | Let private machines initiate outbound connections |
+| VPC/subnets/routes | The private network fabric all of this sits in |
+
+### Practical use
+
+When a request fails, walk this list in order. When designing, add items only when a requirement demands them (section 18 sizes this).
+
+## 2. DNS in Production
+
+Chapter 2 taught DNS as a phonebook. In production it is also a steering wheel — a coarse, cached, slow-reacting one.
+
+### The resolution chain (conceptual)
+
+- Browser cache → OS cache → Recursive resolver (ISP or public)
+
+- → Root servers → TLD servers (.com) → Your authoritative DNS
+
+- → Answer: A/AAAA/CNAME + TTL
+
+Every layer may cache the answer for the TTL you set. You control the TTL; you do not control who obeys it perfectly (most do; some resolvers and clients over-cache).
+
+### TTL is a contract
+
+- TTL = 300 s    → changes propagate in ~minutes; more DNS queries
+
+- TTL = 86400 s  → changes may take ~a day; fewer queries
+
+Migration playbook (the Week-5 lesson, formalized):
+
+- 1. Days before the move: lower TTL to 300.
+
+- 2. Wait out the OLD TTL (24 h) so caches drain.
+
+- 3. Make the change; propagation now ~5 min.
+
+- 4. After stability: raise TTL again.
+
+### DNS routing policies
+
+Modern DNS services do more than one-name-one-IP:
+
+| Policy | Behavior | Use |
+| --- | --- | --- |
+| Simple | One record set | Basics |
+| Weighted | Split answers by weights (90/10) | Canary releases, gradual migrations |
+| Latency-based | Answer with the region giving the user lowest latency | Global apps |
+| Geolocation | Answer by user's geography | Data residency, regional products |
+| Failover | Health-checked primary; switch answer to backup | Coarse DR steering |
+| Multi-value | Return several healthy IPs | Client-side spread + rudimentary HA |
+
+### DNS limitations you must respect
+
+- Cached ⇒ slow failover. Even TTL=60 does not guarantee 60-second cutover everywhere. DNS failover RTO is minutes-to-hours, not seconds (Chapter 11: your RTO must be measured, and DNS alone rarely meets a tight one).
+
+- No ports, no paths. DNS cannot route /payments or port 8080. That is L7's job.
+
+- Health checks are from the DNS provider's viewpoint, not the user's — partial reachability (Chapter 10) can fool it.
+
+- Clients pin answers. Long-lived connections ignore new DNS answers until they reconnect.
+
+### Practical use
+
+DNS is your first and coarsest control: choose regions, weight migrations, publish failover targets. Do fine, fast steering with load balancers and gateways behind it.
+
+## 3. Anycast, Conceptually
+
+### Simple explanation
+
+Anycast means the same IP address is announced from many locations, and the internet's routing (BGP) delivers each user's packets to a nearby one.
+
+- 203.0.113.10 announced from: Mumbai, Frankfurt, Virginia, São Paulo
+
+- User in Mumbai → routed to Mumbai site (same IP!)
+
+### Why it matters
+
+- DNS-based geo steering depends on resolver location and caching; anycast steers at the network layer, per-packet-path, and fails over when a site withdraws its announcement — often faster than DNS.
+
+- CDNs and DDoS networks lean on anycast: floods get spread across many sites instead of hitting one origin.
+
+### Trade-off
+
+TCP sessions can break if routes flap mid-connection (packets suddenly land at a different site). Modern deployments manage this carefully; you just need the concept and the "network-layer vs name-layer steering" distinction.
+
+## 4. CDN: Content Delivery Network
+
+### The problem it solves
+
+Week 1 and 2: distance and repetitive bytes.
+
+### Simple explanation
+
+A CDN is a globally distributed cache. Providers run edge locations (PoPs) in many cities. Your content is cached there; users are steered to a nearby edge.
+
+### Formal terms
+
+- Edge / PoP: a caching site near users.
+
+- Origin: your source of truth for content (app server or object storage).
+
+- Hit: edge has a fresh copy → serves it; origin untouched.
+
+- Miss: edge fetches from origin, caches per your rules, then serves.
+
+### Flow
+
+- User (Mumbai) → nearest CDN edge (Mumbai)
+
+- HIT  → respond in ~20 ms RTT world
+
+- MISS → edge → origin (US) → cache per Cache-Control → respond
+
+- Next Mumbai user → HIT
+
+### What controls caching
+
+Your origin's headers are the contract (Chapter 7):
+
+- Cache-Control: public, max-age=31536000, immutable   ← versioned static assets
+
+- Cache-Control: public, max-age=60                    ← semi-static listings
+
+- Cache-Control: private, no-store                     ← personalized/secret data
+
+Plus CDN-specific controls: cache keys, TTL overrides, purge/invalidate APIs, surrogate keys/tags (purge "everything tagged product-123" in one call).
+
+### Cache keys at the edge
+
+The cache key decides what counts as "the same object." Typically: host + path + selected query params, optionally selected headers/cookies.
+
+Two disasters to know:
+
+- Key too small: you cache /api/me without user context → User B receives User A's profile. A data leak, not a bug. Personalized responses must be private, no-store (or keyed very deliberately).
+
+- Key too big: you Vary: Cookie everything → every user's cookies make a unique key → hit rate collapses → origin drowns anyway.
+
+### Origin shield
+
+An extra CDN caching tier in front of your origin: all edges miss to the shield; only the shield misses to you.
+
+100 edges MISS → 1 shield fetch → 1 origin fetch
+
+Protects origins from miss storms and thundering herds at global scale (Chapter 7's stampede, at CDN scale).
+
+### Stale-while-revalidate at the edge
+
+Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+Edge may serve up-to-5-minute-stale content instantly while refreshing in the background — availability and latency over freshness, when the data may be stale (Chapter 7 honesty rule).
+
+### What CDNs are bad at
+
+- Highly personalized responses (uncacheable or dangerous).
+
+- Instant global invalidation (purges take seconds-to-minutes; design versioned URLs so you rarely purge).
+
+- WebSockets/long-lived streams (some support exists; not the classic use).
+
+### Practical use
+
+Static assets, images, video segments, public API GETs with short TTLs, downloadable files. Version filenames (app.8f3a2b.js) + long TTL + immutable beats purge workflows.
+
+## 5. Reverse Proxy, in Production
+
+Chapter 8 defined it: a server that receives requests on behalf of backends. In production it earns its place by doing the boring, universal work so your app doesn't:
+
+| Job | Why at the proxy |
+| --- | --- |
+| TLS termination | Certificates in one place; app CPU freed |
+| Connection handling | Buffer slow clients; keep app workers for real work |
+| Compression (gzip/brotli) | Uniform, tuned once |
+| Static file serving | Efficient sendfile paths |
+| Routing by host/path | One entry, many backends |
+| Request IDs, access logs | Uniform observability at the boundary |
+| Header hygiene | Add X-Forwarded-For/Proto; strip hop-by-hop junk |
+| Basic limits | Body size caps, timeouts, header limits |
+
+Slow-client buffering deserves a note: without a proxy, a client on a terrible mobile link can hold an app worker for many seconds just uploading a body slowly. The proxy absorbs the slow bytes and forwards a complete, fast request inward. This is a bulkhead (Chapter 11) implemented as infrastructure.
+
+Trust rule (recap from Chapter 8): only honor X-Forwarded-* from your known proxies; from anyone else they are attacker-supplied lies.
+
+## 6. Load Balancer: Layer 4 vs Layer 7, Properly
+
+Chapter 8 introduced both. Now the working distinction.
+
+### L4 (transport)
+
+Sees IPs, ports, TCP/UDP. Forwards connections (or packets). Does not parse HTTP.
+
+- Client ──TCP──> L4 LB ──TCP──> Backend
+
+- (one connection, spliced/forwarded; contents opaque)
+
+- Pros: extremely fast, protocol-agnostic (any TCP: databases, gRPC, MQTT), can pass TLS through untouched (end-to-end encryption to backend).
+
+- Cons: no path/host routing, no header logic, health checks are crude (connect succeeds ≠ app healthy), per-connection balancing (a long-lived connection pins its backend).
+
+### L7 (application)
+
+Parses HTTP. Balances per request, routes by path/host/header/cookie, rewrites, retries safe methods, injects IDs, terminates TLS, does real health checks (GET /health/ready).
+
+- /api/tasks/*    → tasks-service pool
+
+- /api/payments/* → payments-service pool
+
+- Host: admin.…   → admin pool (stricter auth upstream)
+
+- Pros: all the intelligent behavior above.
+
+- Cons: more CPU, more config, more ways to misconfigure; TLS visibility means it can see plaintext (a security consideration, section 13).
+
+### They compose
+
+A common production stack is L4 in front, L7 behind (or a managed service that is both): L4 spreads across L7 proxy instances; L7 does per-request intelligence toward apps.
+
+### Practical use
+
+Choose L4 when you need raw throughput or TLS passthrough or non-HTTP protocols. Choose L7 when you need routing, retries, header logic, or HTTP-aware health. Most web systems want L7 at the app boundary.
+
+## 7. API Gateway
+
+### The problem it solves
+
+Week 4: many services, many clients, duplicated cross-cutting work.
+
+### Simple explanation
+
+An API gateway is an API-aware front door: one entry point that authenticates, authorizes coarsely, rate-limits, routes, and sometimes transforms requests/responses for a family of services.
+
+### Typical responsibilities
+
+| Responsibility | Example |
+| --- | --- |
+| Authentication | Validate JWT signature/expiry once at the door |
+| Coarse authorization | "This API key may call /photos but not /payments" |
+| Rate limiting / quotas | 100 req/min per key; 429 + Retry-After |
+| Routing & versioning | /v1/tasks → tasks v1 pool; /v2 → v2 pool |
+| Request/response shaping | Add correlation IDs; enforce body limits; CORS |
+| Aggregation (careful!) | One mobile call → fan out to 3 services → combined reply |
+| Observability | Uniform access logs, metrics, traces at the boundary |
+| Client contracts | API keys for partners, separate policies per client class |
+
+### Gateway vs load balancer vs reverse proxy
+
+They overlap; the honest table:
+
+| Question | Reverse proxy | Load balancer | API gateway |
+| --- | --- | --- | --- |
+| Primary intent | Represent servers; connection/TLS/log hygiene | Spread traffic across healthy instances | Manage an API product: identity, quotas, contracts |
+| Understands "an API client"? | No | No | Yes (keys, plans, scopes) |
+| Typical layer | L7 | L4 or L7 | L7 |
+| Can be the same box? | Often yes — one product may play all three roles |  |  |
+
+Do not fight taxonomy wars. Name the responsibilities you need, then pick something that does them.
+
+### Anti-patterns (important)
+
+- Business logic in the gateway. Pricing rules, order workflows, domain validation belong in services. The gateway becomes a second monolith nobody can deploy safely.
+
+- Fine-grained authz at the gateway only. "Can user 42 delete task 123?" requires resource ownership data — that check lives in the service (Chapter 4/14). Gateway does coarse gates; services do precise ones.
+
+- Mandatory aggregation. Aggregation cuts client round trips but couples the gateway to product shapes and creates fan-out latency/failure coupling (Chapter 10). Use sparingly, or per-client "backend-for-frontend" layers later in the course.
+
+- The gateway as SPOF. It is now on every request's path: it must be redundant, autoscaled, timeout-bounded, and load-shedding (all of Chapter 11 applies to the edge itself).
+
+## 8. WAF: Web Application Firewall
+
+### Simple explanation
+
+A WAF inspects HTTP requests (and sometimes responses) for attack patterns and blocks or challenges them before your app sees them.
+
+### What it checks
+
+- Known attack signatures: SQL injection (' OR 1=1-- in a param), XSS (<script> in inputs), path traversal (../../etc/passwd), known exploit paths (/wp-admin probes on a non-WordPress site).
+
+- Protocol anomalies: malformed headers, absurd sizes.
+
+- Rate-based rules: >2,000 req/5 min from one IP → block for a while.
+
+- Geo/IP allow-deny lists; bot management signals; managed rule sets updated by the provider.
+
+### Where it sits
+
+Usually at the edge (CDN/L7/gateway integrated), so bad requests die far from your servers.
+
+### What a WAF is not
+
+- Not a substitute for secure code. Parameterized queries, output encoding, authz — the WAF is defense in depth, a seatbelt, not the brakes.
+
+- Not free of cost: false positives. A legitimate JSON body containing SQL-like text (a code-snippet pastebin! our Chapter 3 example) can trip a rule and block real users. Tuning, allowlists, and "count mode first, block later" rollouts are the operational reality.
+
+### Practical use
+
+Managed rule sets in count mode → review matches → block confirmed classes → per-path exceptions where the product legitimately looks suspicious.
+
+## 9. Firewalls and Security Groups
+
+### Simple explanation
+
+Network-level allow/deny rules based on addresses, ports, and protocols — below HTTP. A WAF judges content; a firewall judges who may talk to whom at all.
+
+### Security groups (cloud-style, stateful)
+
+Attached to instances/services; stateful means return traffic for an allowed outbound/inbound flow is automatically permitted.
+
+Least-privilege example for a three-tier app:
+
+| Target | Allow Inbound From | Port |
+| --- | --- | --- |
+| Load balancer | 0.0.0.0/0 (the world) | 443 |
+| App servers | LB's security group only | 8080 |
+| Database | App servers' group only | 5432 |
+| Cache | App servers' group only | 6379 |
+| Admin SSH | Bastion/VPN group only | 22 |
+
+Read that table as a security architecture: the internet can only touch 443 on the LB. Everything else is reachable only from the previous tier. The Week-3 database scanner finds nothing to connect to.
+
+### Practical use
+
+Default-deny; open the minimum; reference groups, not brittle IP lists, so autoscaling doesn't break rules. Audit rules like code (a 0.0.0.0/0 → 5432 line is an incident waiting).
+
+## 10. VPC, Subnets, Route Tables
+
+### Simple explanation
+
+A VPC / virtual network is your private, isolated network inside a cloud. You carve it into subnets (IP ranges, usually per zone). Route tables decide where packets go.
+
+### Public vs private subnet — the actual definition
+
+A subnet is public if its route table sends internet-bound traffic to an internet gateway and its instances can have public addresses. It is private if it has no direct route to/from the internet.
+
+- Internet
+
+- |
+
+- [Internet Gateway]
+
+- |
+
+- ┌────────────────┴─────────────────┐
+
+- │ VPC 10.0.0.0/16                  │
+
+- │                                  │
+
+- │  Public subnet 10.0.1.0/24       │
+
+- │   [Load Balancer]  [NAT GW]      │
+
+- │        |                         │
+
+- │  Private subnet 10.0.11.0/24     │
+
+- │   [App servers]                  │
+
+- │        |                         │
+
+- │  Private subnet 10.0.21.0/24     │
+
+- │   [Database]  [Cache]            │
+
+- └──────────────────────────────────┘
+
+- Inbound: world → IGW → LB (public) → app (private) → DB (private). Security groups enforce each hop's allow-list.
+
+- Outbound from private apps (software updates, calling Stripe): via NAT (next section). The DB typically needs no outbound internet at all.
+
+- Admin access: through a bastion host or VPN into the private network — never a public IP on the database.
+
+### Practical use
+
+This layout is the single highest-leverage security decision in a typical cloud system, and it is nearly free. "Private by default, public only at the door" is the rule.
+
+## 11. NAT, Conceptually
+
+### Simple explanation
+
+NAT (Network Address Translation) rewrites addresses/ports on packets as they cross a boundary. The common cloud case: many private machines share one public IP for outbound connections.
+
+### How outbound works
+
+- App 10.0.11.5:51000 → api.stripe.com:443
+
+- NAT rewrites source → 203.0.113.9:40001
+
+- Reply comes to 203.0.113.9:40001 → NAT maps back → 10.0.11.5:51000
+
+The NAT keeps a translation table. Outsider-initiated connections to 203.0.113.9 have no mapping → dropped. That is the "receptionist" property: insiders dial out; nobody dials in.
+
+### The failure you will actually meet: port exhaustion
+
+A NAT IP has ~65,536 ports per destination endpoint. If 200 app servers each open thousands of connections to the same database endpoint through one NAT:
+
+200 × 400 = 80,000 > ~65k → new connections fail mysteriously
+
+Symptoms: intermittent connect timeouts to one specific destination while everything else works. Fixes: more NAT IPs, connection pooling (Chapter 6!), or private connectivity that bypasses NAT for that destination. NAT is where Chapter 6's pooling advice becomes network reality.
+
+## 12. TLS Termination Patterns
+
+Where does encryption end? Four patterns, four trade-offs:
+
+- A) Terminate at edge, plaintext inside private network
+
+- Client ==TLS==> [LB/Proxy] --HTTP--> App
+
+- + simplest, cheapest, full L7 features
+
+- – inside traffic readable if network compromised; relies on VPC isolation
+
+- B) Terminate at edge, re-encrypt to origin
+
+- Client ==TLS==> [LB] ==TLS==> App
+
+- + defense in depth; still L7-capable at LB
+
+- + two cert domains to manage; more CPU
+
+- C) L4 passthrough
+
+- Client ==TLS=====================> App (LB never decrypts)
+
+- + true end-to-end; LB can't see content
+
+- – no L7 routing/headers/WAF at that hop; certs on every backend
+
+- D) mTLS inside (often via mesh)
+
+- Edge as B, plus both sides present certs service-to-service
+
+- + strong identity + encryption east–west
+
+- – certificate lifecycle machinery (rotation, trust bundles)
+
+### Practical use
+
+Small system: A is defensible inside a properly isolated VPC. Compliance-sensitive: B or D. Passthrough when the LB must not read content. Whatever you choose, automate certificate renewal (ACME/Let's Encrypt or managed certs) and alert on expiry 30 days out — Chapter 11's scheduled-failure lesson.
+
+## 13. Geographic Routing and Data Residency
+
+### Why route geographically
+
+- Latency: serve users from a nearby region (DNS latency-based answers or anycast).
+
+- Residency: laws/policies may require EU users' data to stay in EU regions. This is a requirement (Chapter 3), not an optimization — it constrains where you may store and process, and thus your whole data architecture (Chapter 6 shard-by-region hints).
+
+- Failover: steer away from an unhealthy region — remembering DNS's slow, cached nature; tight RTOs need warmer standby paths than DNS alone.
+
+### The catch that bites everyone
+
+Geo routing gets the request to a nearby region; it does not magically make the data local. If EU users hit Dublin but every write still crosses to a Virginia primary, you saved little. Real geographic architecture is a data placement problem (replication, home regions, consistency — Chapters 6 and 10), of which routing is only the front door.
+
+## 14. DDoS Protection, Conceptually
+
+### Two families
+
+- Volumetric / L3-L4 floods: raw packet/bandwidth floods (e.g., amplification floods). Your 10 Gbps link cannot out-muscle 1 Tbps. Defense: a network bigger than the attack — anycast absorption and scrubbing at provider scale, upstream of you.
+
+- Application / L7 floods: plausible-looking HTTP requests (login spam, expensive-search spam). Defense: WAF rate rules, bot detection, challenges, caching (a CDN hit costs the attacker nothing to receive but costs you nothing to serve), gateway quotas, and Chapter 11 load shedding.
+
+### Hide the origin
+
+If attackers can reach your origin IP directly, they bypass the CDN/WAF entirely. Therefore:
+
+- Origin security groups accept traffic only from the CDN/LB ranges (or a private link).
+
+- Do not leak origin IPs (old DNS records, outbound email headers, error pages).
+
+- Keep an origin-rotation plan if a leak happens.
+
+### Practical use
+
+For most teams: turn on the provider's DDoS layer, put everything behind CDN/LB, lock origin ingress, rate-limit expensive endpoints, and rehearse shedding. You are renting a bigger fire hose, not building one.
+
+## 15. Service Mesh, Lightly (East–West)
+
+### Simple explanation
+
+A service mesh puts a small sidecar proxy next to every service instance. All service-to-service calls flow through these proxies, which enforce policy uniformly.
+
+- [Service A] ⇄ [sidecar] ==mTLS== [sidecar] ⇄ [Service B]
+
+- \\                 /
+
+- control plane (policies, certs, config)
+
+### What it gives you
+
+- Automatic mTLS and service identity (section 12-D without app code).
+
+- Uniform retries, timeouts, circuit breaking at the infrastructure layer (Chapter 11 patterns, centrally configured).
+
+- Traffic splitting for canaries; per-route metrics and traces for free.
+
+### What it costs
+
+- An extra proxy hop per call (latency, CPU).
+
+- A distributed system under your distributed system: control plane upgrades, sidecar versions, debugging "is it the app or the proxy?"
+
+- Real operational maturity required.
+
+### The honest guidance
+
+Three services and five engineers? You do not need a mesh; a gateway, good client libraries, and Chapter 11 discipline suffice. Fifty services, many teams, strict mTLS mandates? A mesh starts paying for itself. A mesh moves reliability policy from code to platform — it does not remove the need to understand the policy.
+
+## 16. Cloud Mapping (Concept First, Names Second)
+
+You now know the concepts; provider names are just labels. A short crosswalk so job posts and docs become readable:
+
+| Generic concept | AWS example | Azure example | GCP example |
+| --- | --- | --- | --- |
+| DNS with routing policies | Route 53 | Azure DNS (+ Traffic Manager) | Cloud DNS |
+| CDN | CloudFront | Azure CDN / Front Door | Cloud CDN |
+| L7 LB / reverse proxy | ALB | Application Gateway | Cloud Load Balancing (HTTP/S) |
+| L4 LB | NLB | Azure Load Balancer | Network LB |
+| API gateway | API Gateway | API Management | Apigee / API Gateway |
+| WAF | AWS WAF | Azure WAF | Cloud Armor |
+| Virtual network / subnets | VPC | VNet | VPC |
+| NAT egress | NAT Gateway | Azure NAT Gateway | Cloud NAT |
+| Managed TLS certs | ACM | App Service certs / Key Vault | Managed certs |
+| DDoS layer | Shield | DDoS Protection | Cloud Armor (DDoS) |
+
+Do not memorize this table. Notice that every column has the same rows — the architecture is portable; the SKUs are not.
+
+## 17. Which Edge for Which System?
+
+The sizing discipline, so you never draw a cargo-cult diagram:
+
+| System | Sensible edge |
+| --- | --- |
+| Internal tool, 50 users | DNS → one small LB/reverse proxy (TLS) → app in private subnet; DB private; backups. No CDN, no gateway, no WAF, no mesh. |
+| Public content site | DNS + CDN (static) + managed TLS + basic WAF + LB → stateless apps → private DB |
+| Public API product | Above + API gateway (keys, quotas, versions) + rate-based WAF rules + DDoS layer |
+| Global media platform | Above + multi-PoP CDN with origin shield + geo/latency DNS + multi-region origins + origin hiding |
+| Large microservices estate | Above + (evaluate) mesh for east–west mTLS/policy; per-service ingress where teams need it |
+
+Every added box must cite the requirement it serves and the failure it introduces (Chapter 11's audit). If you cannot cite both, delete the box.
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| Edge | Components between internet and your apps |
+| North–south / east–west | Client↔system traffic / service↔service traffic |
+| PoP / edge location | A CDN site near users |
+| Origin | The source the CDN fetches from |
+| Cache key | What makes two requests "the same object" at a cache |
+| Purge / invalidate | Remove cached content before TTL expiry |
+| Surrogate key / tag | Label on cached objects for group purge |
+| Origin shield | Extra CDN tier protecting the origin from misses |
+| Anycast | Same IP announced from many sites; routing picks nearest |
+| TTL (DNS) | How long an answer may be cached |
+| Weighted / latency / geo / failover DNS | Answer-selection policies |
+| L4 LB | Connection-level (TCP/UDP) distribution |
+| L7 LB | HTTP-aware, per-request routing |
+| Reverse proxy | Front server acting on behalf of backends |
+| API gateway | API product front door: identity, quotas, routing |
+| WAF | HTTP attack-pattern filter |
+| Security group | Stateful instance-level network allow-list |
+| VPC / VNet | Your isolated cloud network |
+| Public / private subnet | Has / lacks direct internet routing |
+| Internet gateway | VPC's door to the internet |
+| Route table | Per-subnet "where do packets go" rules |
+| NAT | Address/port translation; private→internet egress |
+| TLS termination / passthrough / re-encrypt | Where encryption ends |
+| mTLS | Both sides authenticate with certificates |
+| DDoS scrubbing | Filtering flood traffic upstream |
+| Origin hiding | Only edge ranges may reach origin |
+| Sidecar / service mesh | Per-instance proxy + control plane for east–west policy |
+| False positive (WAF) | Legitimate request blocked as an attack |
+
+# Mental Model
+
+- Name → Address        : DNS (cached, coarse, slow steering)
+
+- Near → Far            : CDN / anycast (physics fix)
+
+- Bad → Blocked         : DDoS layer, WAF, firewalls (exposure fix)
+
+- One door → Many healthy servers : LB (L4 connections / L7 requests)
+
+- API as a product      : Gateway (identity, quotas, contracts)
+
+- Private by default    : VPC, private subnets, NAT out, SG allow-lists
+
+- Encrypt with intent   : termination pattern chosen, certs automated
+
+- East–west policy      : mesh only when scale/teams justify it
+
+And the audit sentence for every box:
+
+"Which requirement forces this component, and which new failure does it introduce?"
+
+# Architecture Diagram
+
+Evolution, with justification per stage (Weeks 1–5 made structural):
+
+## Stage 0 — Naked origin (what not to ship)
+
+[User] → [Public VM: app + DB, one IP, HTTP]
+
+Every problem from the story lives here.
+
+## Stage 1 — Name, TLS, one door
+
+- [User] → DNS → [Managed LB/reverse proxy :443, TLS]
+
+- |
+
+- [App servers, private subnet]
+
+- |
+
+- [DB, private subnet, SG: apps-only]
+
+Adds: cert automation, health checks, slow-client buffering, network isolation. New failures: LB config, cert expiry (automated), DNS TTL discipline.
+
+## Stage 2 — Content near users
+
+- [User] → DNS → [CDN] --miss--> [LB → apps / object storage origin]
+
+- |
+
+- hit → user (origin untouched)
+
+Adds: latency fix, origin bandwidth offload, edge WAF/rate hooks. New failures: cache-key mistakes, purge lag, stale content, origin-IP leakage.
+
+## Stage 3 — API product door
+
+- [User] → DNS → CDN/WAF → [L7 LB] → [API Gateway]
+
+- ├─ /tasks   → tasks pool
+
+- ├─ /photos  → photos pool
+
+- └─ /payments→ payments pool
+
+Adds: one auth/quota/version surface; per-service routing; uniform edge logs/IDs. New failures: gateway as SPOF/overload point → make it redundant, bounded, shedding (Ch 11 applied to the edge).
+
+## Stage 4 — Global, private, hardened
+
+- [Anycast/Geo DNS + DDoS layer]
+
+- /            \\
+
+- [Region A edge stack]   [Region B edge stack]
+
+- |                        |
+
+- VPC A (public LB tier /  VPC B (same shape)
+
+- private apps / DB+NAT)   ...
+
+- Origins accept ONLY edge ranges; DB never public; certs automated;
+
+- cross-region data plan per Ch 6/10 (routing ≠ data locality!)
+
+Each stage answered a stated pain; each stage's new failure modes are named. That is the whole discipline.
+
+# Step-by-Step Request Flow
+
+## Flow A — A production API call, end to end
+
+\`GET https://api.tasktracker.example/v1/tasks?status=open\` from Mumbai; origin in Virginia.
+
+- 1. DNS: resolver answers with latency-based record → nearest edge IP.
+
+- (Cached? TTL honored? Failure here = "site not found", Ch 2.)
+
+- 2. TCP+TLS to the NEARBY edge: RTT ~20 ms → handshakes ~60 ms total,
+
+- not ~750 ms to Virginia. Physics paid locally.
+
+- 3. DDoS layer: volumetric junk already absorbed upstream.
+
+- 4. WAF: signature + rate rules pass this request.
+
+- (Failure mode: false positive → 403 on legit traffic; tune/count-mode.)
+
+- 5. CDN: /v1/tasks is per-user → Cache-Control: private, no-store → PASS-THROUGH.
+
+- (A "hit" here would be a data leak — key design, Ch 7.)
+
+- 6. Edge → origin over a REUSED warm connection (no per-request handshake).
+
+- 7. L7 LB at origin: health-checked pool; picks app instance; injects X-Request-ID.
+
+- 8. Gateway: validates JWT, applies per-key quota (429 if over), routes /v1/tasks.
+
+- 9. App (private subnet): fine-grained authz (owner=42?), cache-aside, DB query
+
+- with statement timeout; SGs ensured only LB could reach it.
+
+- 10. Response outward: gateway adds quota headers; proxy compresses; edge forwards;
+
+- user sees ~200 ms total dominated by the ONE ocean crossing, not three.
+
+Every stage has a purpose, a failure, and a knob. That is how you should read any edge diagram — including your own.
+
+## Flow B — Image download, hit vs miss
+
+- GET https://cdn.example/img/p/123.v7.jpg   (versioned URL, max-age=1y, immutable)
+
+- HIT (99% after warm):
+
+- Mumbai edge has it → ~20 ms world → done. Origin cost: zero.
+
+- MISS (first view in region):
+
+- edge → origin shield (maybe HIT there) → object storage origin
+
+- → cache at shield & edge → serve.
+
+- Purge needed? Rarely: new image = new URL (v8). Purge is for emergencies,
+
+- and it takes seconds–minutes globally — never design correctness on purge speed.
+
+# Simple Example
+
+A blog: 100,000 image views/day, 1 MB average.
+
+- Without CDN: origin egress = 100 GB/day, every viewer pays full-distance RTTs.
+
+- With CDN at 95% hit: origin egress = 5 GB/day (20× less),
+
+- most viewers ~20–40 ms from edge.
+
+Two headers did most of the work: versioned URLs + public, max-age=31536000, immutable. Total new infrastructure: none you operate — you rented the CDN. This is the cheapest big win in edge engineering.
+
+# Practical Example
+
+Global photo platform (our Chapter 3 numbers): 2M DAU, ~3 TB/day of image views, uploads ~60 GB/day, auth-heavy API.
+
+Edge design, requirement by requirement:
+
+- Latency for views → CDN, versioned image URLs, long TTLs; origin shield so 100 PoPs don't stampede storage (Ch 7).
+
+- Origin bandwidth → 90% view hit rate ⇒ origin serves ~300 GB/day, not 3 TB (Ch 3 math, now realized).
+
+- Uploads → not through the API edge: presigned direct-to-storage uploads (Ch 4/9), API only records intent + completion; keeps big bytes off gateway/LB paths.
+
+- API → gateway with JWT validation + per-key quotas; per-user responses private, no-store at CDN (pass-through only).
+
+- Security → WAF managed rules (count→block), rate rule on login; SGs: storage/API origins accept only edge ranges; DB private, apps-only; NAT for egress with pooling to avoid port exhaustion.
+
+- TLS → managed certs at edge, re-encrypt to origin (pattern B) for defense in depth.
+
+- Availability → geo/latency DNS across two regions, with the Chapter 11 caveat: DNS failover is minutes-scale; data replication plan (Ch 6) sets the real RPO/RTO.
+
+- DDoS → provider layer + origin hiding + shedding plan.
+
+Notice what is absent: no service mesh (a handful of services), no aggregation layer, no exotic routing. Requirements drew this diagram, not fashion.
+
+# Scaling Example
+
+Where edge capacity actually comes from:
+
+- Hit-rate leverage (dominant): origin load ≈ traffic × miss-rate. 10,000 rps at 95% hit = 500 rps origin. Improve keys/TTLs before buying origin servers (Ch 7 arithmetic, now at the edge).
+
+- Handshake amortization: edge↔origin connection reuse turns per-user handshakes into a few warm pipes; TLS CPU concentrates at edges built for it.
+
+- Fan-in protection: origin shield collapses N-edge misses into ~1 fetch per object per TTL — global stampede control.
+
+- Absorption: anycast + provider scrubbing spreads floods across sites; your origin never negotiates with the flood.
+
+- The new bottleneck moves inward: once the edge is right, the next limit is usually the DB (Ch 6) or a hot key (Ch 7) — measure per-stage (Ch 3 budgets) so you scale the true culprit.
+
+Cost note: CDN egress is typically far cheaper than origin egress, and origin egress is often the priciest line in a media bill — hit rate is a financial metric too.
+
+# Failure Scenario
+
+Detect / mitigate / recover / degrade, edge edition (Ch 11 habit):
+
+1. DNS mischange / provider outage. Site "not found" though servers are healthy. Detect: external synthetic checks from many networks. Mitigate: change process (lower TTL first, review), secondary DNS provider for critical domains. Degrade: nothing app-side helps — this failure is above your app; treat DNS as a Tier-1 dependency with its own runbook.
+
+2. CDN caches personalized data. User B sees User A's /api/me. Detect: canary accounts + cache-key audit. Mitigate: kill-switch purge + set private, no-store at origin and CDN default-deny for API paths. Recover: purge, fix keys, add regression test asserting no shared-cache storage of user paths. This is a security incident, not a cache bug.
+
+3. Expired certificate. Every client refuses TLS. Detect: expiry alerts at T-30/T-7 (a scheduled failure). Mitigate: automated renewal; recovery: issue+deploy cert. No graceful degradation exists — prevention is the entire game (Ch 11).
+
+4. WAF false positive wave. Legit pastebin/JSON posts blocked after a rule update. Detect: 403 spike correlated with rule change; user reports. Mitigate: rule → count mode / path exception; recover: tuned rule; lesson: rollout rules in count mode first.
+
+5. Gateway overload / SPOF. One gateway instance saturates; all APIs fail together. Mitigate: gateway is stateless+redundant+autoscaled with its own timeouts/breakers/shedding — Chapter 11 applied to the door itself. Degrade: per-client quotas protect the many from the few.
+
+6. Origin unreachable; edges healthy. Static content fine (hits), dynamic 5xx. Degrade: stale-while-revalidate where honest; honest errors on writes; status page. Recover: origin failover per Ch 11; edges shield users from the blast meanwhile.
+
+7. LB health-check flapping. Pool shrinks/expands; capacity oscillates. Same medicine as Ch 8/11: shallow liveness, sane thresholds, consecutive counts; don't let readiness depend on optional deps.
+
+8. NAT port exhaustion. Intermittent connect timeouts to one destination (payments provider). Detect: NAT metrics (port allocation errors). Mitigate: pooling to that endpoint, more NAT IPs, or private link. A pure Chapter 6 lesson wearing a network costume.
+
+9. Origin IP leaked; DDoS bypasses CDN. Origin saturates despite "we have DDoS protection". Mitigate: SG allow only edge ranges (should've been default); rotate origin IP; hunt the leak (old DNS, mail headers).
+
+10. Geo-failover loop. Health check flaps; DNS swings users between regions; caches cold on each swing → latency spikes everywhere. Mitigate: hysteresis (require sustained failure), minimum dwell times; remember DNS is not a fast switch — warm standby paths for tight RTOs.
+
+# Trade-Offs
+
+1. CDN vs origin-only. CDN: latency+cost+DDoS wins; costs: staleness, purge lag, key-design risk, config surface. Public cacheable content: almost always yes. Personalized APIs: pass-through, not cache.
+
+2. Gateway vs plain LB. Gateway adds identity/quotas/contracts — worth it for multi-client API products; for one first-party app, an L7 LB + app-level auth is simpler and one less SPOF to feed.
+
+3. Central gateway vs per-service ingress. Central: uniform policy, one audit point, one blast radius. Per-service: team autonomy, smaller blast radius, policy drift risk. Org size and Chapter 13 boundaries decide, not taste.
+
+4. TLS A vs B vs C vs D. Simplicity/CPU vs defense-in-depth vs passthrough opacity vs identity machinery. Pick per compliance and threat model; write the choice down; automate certs regardless.
+
+5. DNS steering vs anycast vs L7 routing. DNS: cheap, coarse, cached-slow. Anycast: fast network-level, provider-dependent. L7: precise per-request, but only after traffic reaches you. Real systems layer all three at different granularities.
+
+6. WAF strictness vs false positives. Stricter = fewer attacks through, more legit users blocked. Count-mode rollouts + per-path exceptions buy both.
+
+7. Mesh vs libraries. Platform-uniform policy and mTLS vs an extra hop, a control plane, and debugging indirection. Below ~dozens of services, libraries+gateway usually win.
+
+8. Edge features vs edge as Tier-1. Every feature you enable at the edge (WAF, gateway, geo rules) makes the edge more critical. Budget Chapter 11 discipline for the edge itself: redundancy, bounded work, shedding, drills.
+
+# Common Beginner Mistakes
+
+- Caching personalized responses at shared edges. The /api/me leak. Keys and private/no-store are security controls.
+
+- Vary: Cookie (or per-user headers) on static assets. Hit rate → ~0; you built an expensive pass-through.
+
+- Believing DNS failover is fast. TTLs + rogue caches + pinned connections ⇒ minutes–hours. Tight RTO needs warmer paths.
+
+- Changing DNS without lowering TTL first. The Week-5 day-long split brain of traffic.
+
+- Public database / 0.0.0.0/0:5432. The Week-3 scanner's gift. Private subnets + SG allow-lists are near-free.
+
+- Trusting X-Forwarded-For from anyone. Spoofable unless stripped/set by your known proxies.
+
+- Business logic in the gateway. The second monolith; deploy fear; ownership fog.
+
+- WAF as the security strategy. Seatbelt, not brakes; and untuned rules block your users.
+
+- "TLS terminates at LB, so we're encrypted" — while origins accept the whole internet. Termination pattern ≠ origin hiding.
+
+- Manual cert renewal. A calendar invite is not a reliability mechanism.
+
+- Mesh for three services. You adopted a distributed system to manage a distributed system you don't have yet.
+
+- Drawing every box from every blog post. No requirement cited, no failure named — cargo-cult edge. Delete boxes until each one earns its place.
+
+# Deep Dive
+
+## Deep Dive 1 — TTL Migration Playbook, with Numbers
+
+Current TTL 86,400; cutover Friday.
+
+- Mon: TTL → 300 (answer content unchanged)
+
+- Tue–Thu: old 24 h caches drain; resolvers now re-ask every ~5 min
+
+- Fri: flip answer; ~95%+ of traffic follows within ~5–15 min
+
+- Mon: TTL → 3600+ for steady state
+
+Residual stragglers (pinned connections, over-caching clients) are why you keep the old origin serving/redirecting for a grace period. Migrations are overlaps, not switches.
+
+## Deep Dive 2 — Cache-Key Anatomy
+
+A deliberate key for a public, localized listing:
+
+key = host + path + whitelist(query: page, sort) + whitelist(header: accept-language→bucketed{en,fr,other})
+NOT in key: cookies, auth header, analytics params (strip them)
+
+Two rules: whitelist, never blacklist (unknown params must not silently fork or poison keys), and normalize/bucket high-cardinality inputs (languages → few buckets) or hit rate dies. Personalized ⇒ not cacheable, full stop.
+
+## Deep Dive 3 — Origin Shield Math
+
+100 PoPs, object TTL 60 s, 10,000 rps spread evenly, cold object:
+
+- No shield: up to 100 simultaneous origin fetches per expiry (per object)
+
+- Shield:    ≤ ~1 fetch per TTL per object; edges miss to shield
+
+That's Chapter 7's request-coalescing implemented as topology. Cost: an extra internal hop on misses; benefit: origins survive viral moments.
+
+## Deep Dive 4 — L4 vs L7 on the Wire
+
+L4: sees SYN → 203.0.113.9:443, picks backend, splices; TLS bytes are opaque; one client connection = one backend for its lifetime (long-lived gRPC streams pin!). L7: terminates TLS, reads GET /v1/tasks, per request picks a backend, can retry a failed idempotent GET on another instance, injects X-Request-ID. This is why "gRPC through an L4 LB doesn't balance well" — connections, not requests, are being balanced.
+
+## Deep Dive 5 — Choosing a TLS Pattern, as a Threat Model
+
+Ask: who might read the internal segment? Pattern A trusts VPC isolation + SGs; if your threat model includes compromised neighbors/insiders on the network, choose B or D. Compliance frameworks often mandate encryption in transit everywhere ⇒ B/D. Write the assumption next to the diagram; auditors and future-you both need it.
+
+## Deep Dive 6 — NAT Port Math
+
+One NAT IP → one destination (IP:port): ~64k usable ephemeral ports; TIME_WAIT holds ports after close.
+
+3,000 new conns/s to same endpoint × 60 s TIME_WAIT ≈ 180k port-seconds > 64k ⇒ exhaustion
+
+Fixes ranked: pool/reuse connections (Ch 6), add NAT IPs, private-link the destination. The symptom fingerprint — one destination failing, others fine — is the diagnostic gold.
+
+## Deep Dive 7 — Packet Walk: Internet → Private App
+
+- 1. Client → IGW (dest: LB public IP:443)
+
+- 2. LB (public subnet) terminates TLS, picks app 10.0.11.5:8080
+
+- 3. VPC local route delivers within VPC; SG(app) allows src=SG(LB):8080 ✔
+
+- 4. App → DB 10.0.21.9:5432; SG(DB) allows src=SG(app) ✔
+
+- 5. App → internet (updates): route 0.0.0.0/0 → NAT (public subnet) → IGW;
+
+- NAT maps source; reply unmapped-inbound is impossible ✔
+
+Five lines that explain 80% of "why can't my server reach X / why is X reachable?!" tickets.
+
+## Deep Dive 8 — Gateway Aggregation, Costed
+
+Mobile home screen needs user + unread-count + 3 recs:
+
+- Client-direct: 3 RTTs (or 3 parallel) + 3 auth checks + chatty mobile radio
+
+- Gateway /home: 1 client RTT; gateway fans out 3 east–west calls (fast DC network)
+
+- Cost: gateway now knows "home screen" (product coupling); tail latency = slowest
+
+- of 3 (Ch 10); needs per-call timeouts + partial-response policy
+
+Rule: aggregate stable, high-value screens; always define partial-failure behavior ("recs missing → omit section", Ch 11 tiering) — never let aggregation make an optional dep Tier-1.
+
+## Deep Dive 9 — Anycast vs Geo-DNS, Side by Side
+
+|  | Geo/latency DNS | Anycast |
+| --- | --- | --- |
+| Steering layer | Name resolution | Packet routing (BGP) |
+| Reaction to site loss | TTL-bound (minutes+) | Route withdrawal (often seconds) |
+| Granularity | Per-resolver, cached | Per-path, live |
+| Session stability | Stable per answer | Can flap mid-TCP (managed in practice) |
+| Who runs it | You, at your DNS provider | Providers/CDNs mostly |
+
+Use DNS for coarse policy (residency, region choice, weighted migrations); rely on anycast/edges for fast reachability. They complement; neither replaces L7 precision behind them.
+
+# Active Learning Checks
+
+## Think About It
+
+Q: Why can't excellent code fix an India→Virginia latency complaint, and what can? A: ~250 ms RTT is fiber physics; handshakes multiply it. Placement fixes it: CDN hits locally, edge TLS termination nearby, warm edge↔origin pipes, regional origins for dynamic paths.
+
+## Predict
+
+Q: You set Cache-Control: public, max-age=3600 on /api/me (returns the caller's profile). What happens at the CDN? A: First user's profile is cached under a shared key; for up to an hour, other users receive it. A data breach via header. Correct: private, no-store.
+
+## Find the Bottleneck
+
+Q: CDN hit rate 40% on images; origin egress saturating; keys include all query params, and marketing appends ?utm_... uniquely per campaign. A: Key explosion — every utm variant is a distinct object. Strip/whitelist params; hit rate → 95%+; origin egress collapses ~10×+.
+
+## Find the Failure
+
+Q: Everything healthy; only connections to api.payments.com intermittently timeout from private subnets; NAT shows port-allocation errors. A: NAT port exhaustion to one destination (Deep Dive 6). Pool connections, add NAT IPs, or private-link it.
+
+## Compare
+
+Q: One first-party web app, one team: gateway or L7 LB + in-app auth? A: LB + in-app auth. No multi-client API product ⇒ gateway's identity/quota/contract value is low; skip the extra SPOF. Revisit when partners/mobile variants arrive.
+
+## Design This
+
+Q: Place components: (a) EU data must stay in EU; (b) static images slow in Asia; (c) DB password-guessing from internet; (d) three APIs, three auth schemes; (e) 1 Tbps flood. A: (a) geo DNS + EU region + residency-aware data placement; (b) CDN; (c) private subnet + SG apps-only (and rotate that credential!); (d) API gateway; (e) provider DDoS/anycast + origin hiding + L7 rate rules.
+
+# Architecture Exercise
+
+## Weak Design
+
+[Users] → HTTP → [One public VM: app + PostgreSQL + uploaded files on disk]
+
+Also: hardcoded IP in the mobile app; TLS "later"; DB listens on 0.0.0.0:5432; no CDN; admin SSH open to the world.
+
+Task: produce a staged fix plan with justifications, not a box shopping list.
+
+## Hints
+
+Hint 1 — Requirements: availability target? audience geography? data sensitivity? These pick the stages you actually need.
+
+Hint 2 — Architecture (door first): DNS name (kill hardcoded IP) → managed TLS at LB/reverse proxy → app private. Cert automation from day one.
+
+Hint 3 — Isolation: VPC; public subnet = LB (+NAT); private = app; DB private, SG apps-only; SSH via bastion/VPN; files → object storage + CDN (Ch 5/7).
+
+Hint 4 — Reliability/Scale: second app instance + health checks (Ch 8/11); CDN for images with versioned URLs; WAF count-mode; backups off-box (Ch 11); then stop — no gateway/mesh until a requirement appears.
+
+## Improved Direction
+
+- DNS → [Managed LB :443, auto-cert] → [App ×2, private]
+
+- |                          ├─ SG: from LB only
+
+- [CDN] ← object storage          └─ [DB private, SG apps-only]
+
+- NAT for egress; bastion for admin; WAF(count→block); backups+drills
+
+Each line cites its problem; each new failure (cert, cache keys, LB config) is named with its mitigation. That is a design, not a diagram.
+
+# Design Exercise: Edge for a Global Media Platform
+
+Problem: 5M DAU worldwide; ~10 TB/day image/video-segment views; authenticated API ~2,000 peak rps; uploads ~500 GB/day; EU residency for EU users; 99.9% availability; frequent press-driven spikes; modest team (6 engineers). Design the edge (data-layer internals are Chapters 6/10 territory — state your assumptions about them).
+
+## Steps
+
+1. Requirements → forces. Distance+10 TB/day ⇒ CDN mandatory. Residency ⇒ geo DNS + EU region + EU-only storage for EU users. Spikes ⇒ origin shield + shedding + autoscaled edge tiers. Small team ⇒ managed services; no mesh; minimal custom gateway logic.
+
+2. Shape.
+
+- [Geo/latency DNS + provider DDoS]
+
+- ├── EU region edge:  CDN/WAF → L7 LB → Gateway → apps(private) → EU DB/storage
+
+- └── US region edge:  same shape, US data
+
+- CDN: versioned media URLs, long TTL, origin shield; API paths private/no-store
+
+- Uploads: presigned direct-to-storage (bypass API edge); completion event → queue (Ch 9)
+
+- Origins: SG allow only CDN/LB ranges; NAT egress; pooled provider connections
+
+- TLS: managed certs at edge; re-encrypt to origin (pattern B)
+
+3. Numbers check. 90% media hit ⇒ origin ~1 TB/day vs 10 TB — the business case for the CDN in one line. 2,000 rps API through gateway: stateless, ×3 instances + headroom (Ch 11 N+1), per-key quotas, login rate rule.
+
+4. Failure plan (per Ch 11). Region loss ⇒ DNS steer (minutes-scale; state honest RTO) + cross-region data plan assumed from Ch 6 (async replicas ⇒ RPO=lag). Origin down ⇒ stale-while-revalidate on media (honest), honest API errors. WAF misfire ⇒ count-mode rollout + fast exception path. Certs ⇒ automation + T-30 alerts.
+
+5. What we deliberately omitted. Service mesh (6 engineers, ~4 services); global active-active writes (residency + consistency cost, Ch 10); custom aggregation (start with per-service APIs; revisit a /home BFF later if mobile demands it).
+
+## Hints (if solving first)
+
+- Requirements: which bytes are shareable vs personal? That single split draws most of this diagram.
+
+- Architecture: uploads through your gateway is the classic self-inflicted bandwidth wound — presign around it.
+
+- Scaling: hit-rate and shield before origin servers; NAT/pooling for provider calls.
+
+- Reliability: the edge is now Tier-1 — give it redundancy, budgets, shedding, drills.
+
+Final solution: the shape above, with numbers and omissions defended. The omissions are the senior part of the answer.
+
+# Practice Questions
+
+## Conceptual
+
+- Edge vs origin? 2. North–south vs east–west? 3. Why is DNS a slow failover tool? 4. TTL migration playbook steps? 5. Weighted vs latency vs geo vs failover DNS? 6. Anycast vs geo-DNS steering layers? 7. CDN hit vs miss vs pass-through? 8. What is a cache key; two ways to get it wrong? 9. Why is Vary: Cookie on assets bad? 10. What does an origin shield solve? 11. stale-while-revalidate at edge — when honest? 12. L4 vs L7: unit of balancing? 13. Why do long-lived gRPC streams pin L4 backends? 14. Reverse proxy's slow-client buffering benefit? 15. Gateway vs LB vs reverse proxy intents? 16. Two gateway anti-patterns? 17. WAF vs firewall vs secure code roles? 18. What is a WAF false positive; rollout practice? 19. Stateful SG meaning? 20. Public vs private subnet definition? 21. NAT's inbound vs outbound property? 22. NAT port exhaustion fingerprint? 23. Four TLS patterns and one trade-off each? 24. Why hide the origin; two leak vectors? 25. When does a mesh earn its cost?
+
+## Scenario
+
+S1. Mobile app hardcodes origin IP; you must migrate regions. Pain and fix? (No steering; app release cycle to change. DNS name + TTL discipline; keep old origin redirecting during grace.) S2. After enabling CDN, users see each other's dashboards. Cause, immediate action, permanent fix? (Shared caching of personalized data; purge+disable cache on API paths now; private,no-store + key audit + regression canaries.) S3. One destination intermittently unreachable from private subnets; NAT errors. (Port exhaustion; pool/add IPs/private-link.) S4. WAF update blocks a legit code-snippet endpoint. (False positive; count-mode/exception; staged rollouts.) S5. "We have a CDN" but origin saturates during a flood. (Origin IP reachable directly; SG allow only edge ranges; rotate IP; find leak.)
+
+## Calculations
+
+C1. 20 TB/day views, 92% hit ⇒ origin egress? (1.6 TB/day.) C2. RTT 240 ms; cold TCP+TLS1.3+HTTP ≈ 3 RTT ⇒ pre-byte wait? Near-edge RTT 15 ms? (~720 ms vs ~45 ms.) C3. 2,500 new conns/s to one endpoint via one NAT IP; 60 s port hold ⇒ steady ports? Verdict? (150k > ~64k ⇒ exhaustion; pool!)
+
+# Interview Questions
+
+Q1. "What happens when you type a URL — production version?" Direction: Ch 2 core, then edge stages with purpose+failure each: cached DNS w/ TTL & policy → nearest edge (anycast/geo) → DDoS/WAF → CDN hit-or-pass (keys!) → warm edge→origin pipe → L7 LB health/route → gateway auth/quota → private app → SG-guarded DB → response outward; name where latency and failures live.
+
+Q2. "How does a CDN work and how do you invalidate?" Direction: PoPs, keys, TTL contract, hit/miss/shield; versioned URLs > purges; purge APIs/tags with propagation lag; never cache personalized; private,no-store.
+
+Q3. "L4 vs L7 load balancing?" Direction: connections vs requests; passthrough vs termination; routing/health/retries at L7; gRPC pinning at L4; composition L4→L7.
+
+Q4. "API gateway vs load balancer — when each?" Direction: intent table; identity/quotas/contracts vs distribution; anti-patterns (business logic, fine authz, SPOF); small system ⇒ skip gateway.
+
+Q5. "WAF vs firewall vs secure code?" Direction: content patterns vs network allow-lists vs correctness; defense in depth; false-positive operations.
+
+Q6. "Design public/private subnets for a three-tier app." Direction: the diagram + SG table + NAT egress + bastion; DB never public; near-free biggest security win.
+
+Q7. "TLS termination options and trade-offs?" Direction: A/B/C/D with threat-model reasoning; cert automation; mTLS↔mesh link.
+
+Q8. "Why is DNS failover slow, and what do you do for a 1-minute RTO?" Direction: TTL/caches/pinned conns; lower-TTL playbook for planned moves; warm standby + L7/anycast steering + rehearsed runbook for tight RTO; DNS as coarse layer only.
+
+Q9. "How do you mitigate DDoS?" Direction: volumetric vs L7; provider absorption/anycast; origin hiding + SG edge-only; WAF rate rules; caching economics; shedding; rehearsal.
+
+Q10. "When would you adopt a service mesh?" Direction: east–west mTLS/policy at many-services scale; costs (hop, control plane, debugging); libraries+gateway below that; policy knowledge still required.
+
+# Self-Check
+
+Can you:
+
+- narrate the full production request path with a purpose and a failure per stage?
+
+- run the TTL migration playbook and explain residual stragglers?
+
+- design a CDN cache key (whitelist, bucketing) and explain the two disasters?
+
+- explain gRPC-through-L4 pinning and the L4→L7 composition?
+
+- fill the gateway/LB/reverse-proxy intent table from memory?
+
+- draw the VPC diagram with SG allow-lists and trace one packet each way?
+
+- diagnose NAT port exhaustion from its fingerprint and rank three fixes?
+
+- choose TLS A/B/C/D from a stated threat model?
+
+- explain why "we have a CDN" failed against a direct-to-origin flood?
+
+- defend omitting a gateway or mesh for a given system?
+
+Weak spots → reread: §2–4 (DNS/CDN), §6–7 (LB/gateway), §10–12 (network/TLS), Deep Dives 2, 4, 6, 7.
+
+# DSA/Backend/Coding Connection
+
+| Programming Concept | Edge Connection |
+| --- | --- |
+| Hash map / key design | CDN cache keys; whitelist = schema for keys |
+| Consistent hashing | CDN/LB distribution across nodes |
+| Trie / longest-prefix match | Route tables, path routing (/v1/tasks/*) |
+| State machine | TCP/TLS handshakes; connection lifecycle |
+| Token bucket | WAF/gateway rate rules (Ch 11 code exercise) |
+| Queue / buffering | Proxy slow-client buffering; backpressure at doors |
+| Memoization + TTL | Edge caching, stale-while-revalidate |
+| Middleware chain | Proxy→gateway→app handler pipelines |
+| Allowlist validation | SG rules; cache-key whitelists; WAF exceptions |
+| Graph | Network topology; anycast/BGP paths; dependency maps |
+| Serialization/parsing | Header rewriting; X-Forwarded-* trust boundaries |
+
+Implement a token bucket (Ch 11) and a tiny reverse proxy that adds X-Request-ID and strips untrusted X-Forwarded-For — two small programs that make this chapter permanent.`,
+    },
+    {
+      slug: "chapter-13-monoliths-microservices-and-service-boundaries",
+      title: "Chapter 13 — Monoliths, Microservices, and Service Boundaries",
+      summary: "Two failure stories, both real patterns you will meet in industry.",
+      difficulty: "beginner",
+      estimatedMinutes: 50,
+      order: 12,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should understand:", "what a monolith actually is, and why \"monolith = bad\" is a myth,", "the genuine pains that appear when monoliths grow,", "what a modular monolith is and why it is the right default for most teams,", "what microservices actually are — independence, not smallness,", "the two prices of microservices: network reality and organizational machinery,", "what bounded contexts are and how to find service boundaries,", "the \"four alones\" independence test for a candidate service,", "why each service must own its data, and why a shared database is an anti-pattern,", "synchronous vs asynchronous service communication, and how to choose,", "why distributed transactions are hard, and how sagas replace them,", "compensation, saga isolation gaps, and semantic locks,"],
+      prerequisites: [],
+      whereItFits: "Two failure stories, both real patterns you will meet in industry.",
+      keyTakeaways: ["The architecture question is not \"monolith or microservices\" as identity — it is a trade: independence for teams/components, paid for with network failure, distributed data, and organizational machinery.", "Monolith: one deploy; superpowers = local ACID, atomic refactor, simple ops. Right default for small teams/unclear domains. Pains appear with growth: deploy contention, scale mismatch, blast radius, ownership blur — measure them.", "Modular monolith: enforced seams + schema ownership + internal outbox; most design benefits, no network price; pre-cut extraction plan. The strategic default.", "Microservices: independently deployable capability services owning their data; test with the four alones; pay Ch 10's network price and the ops-maturity price; gate on the checklist.", "Boundaries: bounded contexts (the three \"User\" models); find via events, change-together, data affinity, teams, volatility/scale; start coarse; merge is allowed.", "Data: database per service; shared DB is the independence killer; access via API / event-carried copies (labeled lag) / read-models+warehouse.", "Comms: sync where must-know-now (full Ch 11 stack; tail math warns); async events/commands elsewhere (Ch 9 machinery); hybrid is the real design.", "Transactions: avoid 2PC; sagas with compensations, durable orchestrator state, isolation-gap handling via semantic locks/timeouts, and designed compensation-failure paths; outbox under everything.", "Contracts: additive evolution, tolerant readers, expand–contract, consumer-driven tests; share schemas, not god-libs.", "Org: Conway's law — shape teams to the architecture; one capability per team; platform paved road; don't split finer than teams."],
+      selfAssessment: [],
+      content: `# Chapter 13 — Monoliths, Microservices, and Service Boundaries
+
+In Chapter 12, you learned how to design the edge of a system: DNS, CDNs, load balancers, gateways, firewalls, and private networks. You can now control what reaches your application and how.
+
+This chapter turns inward and asks a question that generates more arguments than almost any other in software:
+
+Should the application itself be one big program, or many small services?
+
+You have already seen hints of both worlds. Chapter 9's queues decoupled workers from APIs. Chapter 10 warned you that every network hop adds partial failure. Chapter 11 gave you tools to survive those failures. Chapter 12's gateway routed /tasks, /photos, /payments to different services — as if the decision to have separate services was already made.
+
+It is not already made. It is the decision this chapter teaches you to make.
+
+Let me state the thesis up front, because the industry often teaches the opposite:
+
+Microservices are not automatically better. They are a trade: you buy independence for teams and components, and you pay for it with network failure, distributed data problems, and operational machinery. If you do not need the independence, you are paying the price for nothing.
+
+The goal is not to make you pro-monolith or pro-microservices. It is to make you able to look at a system, a team, and a set of requirements, and justify the architecture — including the justification for keeping things together.
+
+## Why This Matters
+
+Two failure stories, both real patterns you will meet in industry.
+
+Story A — the premature split. A three-engineer startup builds a task app as twelve microservices because a conference talk said so. Adding one field to a task now touches five repositories, three event schemas, and a deploy ordering document. A user-facing bug takes two days to trace because nobody wired up distributed tracing. All twelve services share one database anyway, so every schema migration still requires a meeting. They have the costs of distribution with none of the independence. This is a distributed monolith, and it is the most common microservices outcome for small teams.
+
+Story B — the monolith that earned its split. A forty-engineer company runs a well-structured monolith. It works — but every deploy carries twenty teams' changes in one train; one team's bad migration blocks everyone's release; the video-processing module needs expensive GPU machines while the API needs cheap ones, and scaling means replicating everything; a memory leak in reporting OOMs the checkout path. Here, specific, measurable forces are pushing pieces apart. Extracting those pieces — carefully, one at a time — buys real relief.
+
+Same technology label ("microservices"), opposite judgments. The skill is telling the stories apart. Interviews probe exactly this: not "do you know microservices," but "when would you not use them, and why?"
+
+## Prerequisites
+
+You should be comfortable with:
+
+- APIs, idempotency, versioning (Chapter 4),
+
+- databases, transactions, schemas (Chapters 5–6),
+
+- queues, events, outbox, sagas at intro level (Chapter 9),
+
+- partial failure, timeouts, consistency trade-offs (Chapter 10),
+
+- circuit breakers, bulkheads, degradation (Chapter 11),
+
+- gateways and service discovery basics (Chapters 10 and 12).
+
+This chapter uses those tools; it does not re-teach them.
+
+# Start With a Real-World Problem
+
+TaskTracker is now a business. Eight engineers, one codebase, one deployment, one PostgreSQL database. Inside the code there are clear areas: identity, tasks/projects, billing, notifications, and a media module that generates thumbnails and previews for attachments.
+
+Three concrete pains arrive:
+
+Pain 1 — Deploy contention. Billing ships a critical fix on Tuesday. To release it, they must deploy everything, including media's half-finished refactor. So releases become a scheduled "train": batch everyone's changes, deploy twice a day, and if anything is bad, roll back all of it. Twenty changes per train; one bad change punishes nineteen innocent ones. Mean time to ship a one-line fix: hours.
+
+Pain 2 — Scaling mismatch. Thumbnail generation is CPU-heavy and bursty. The API is I/O-light and steady. To keep up with a media spike, ops replicates the whole application ×10 — paying for ten copies of billing, identity, and everything else just to get ten copies of the thumbnail code.
+
+Pain 3 — Blast radius. A reporting query loads a huge result into memory. The process OOMs. Tasks, login, billing — all die together, because they share one process.
+
+Now the temptation: "Split everything into microservices!"
+
+But look closer. Each pain has a specific shape:
+
+- Pain 2 is about one module with a different resource profile — and it is already asynchronous (Chapter 9 made thumbnailing a queued job). Extracting just that worker is a small, low-risk move.
+
+- Pain 1 is about release independence — which might be solved by better CI, feature flags, and deploy discipline before any split.
+
+- Pain 3 is about isolation — which bulkheads and separate worker pools (Chapter 11) can partly fix inside one process.
+
+The mature response is not a philosophy. It is a sequence:
+
+- Make the monolith modular (enforce boundaries in-process).
+
+- Fix what process discipline can fix.
+
+- Extract the ONE piece with the strongest, measured force (media workers).
+
+- Re-evaluate. Extract again only when a new force justifies it.
+
+That sequence — and the machinery to do the extractions safely — is this chapter.
+
+# Intuition
+
+Picture a restaurant kitchen.
+
+One big kitchen, one head chef (the monolith). Ingredients are in one fridge (one database). The chef changes the whole menu at once (one deployment). Communication is shouting across the counter — instant, reliable (in-process calls). If the chef gets sick, the restaurant closes (blast radius). If ten customers arrive, you clone the entire kitchen, not just the grill station (scaling mismatch).
+
+Specialized commissaries (microservices). One makes sauces, one bakes bread, one grills proteins. Each has its own fridge and its own schedule (data ownership, independent deploy). They coordinate by delivery contracts and phone calls (APIs and events) — which can be late, lost, or duplicated (Chapter 10). A dish that spans three commissaries needs a coordination protocol with undo steps (a saga): if the grill fails after the sauce was made, someone must cancel the sauce order (compensation). And you now need a logistics office, drivers, and tracking (platform team, CI/CD, tracing, on-call).
+
+The commissaries win when the operation is big enough that independent schedules and specialized equipment outweigh logistics costs. For a six-table bistro, one good kitchen wins every time.
+
+And one more intuition, which turns out to be a law: the kitchens will mirror your org chart. If you have one team, you will naturally build one kitchen. If you have three teams that never talk, you will build three commissaries with bad contracts between them. This is Conway's law, and we will use it deliberately rather than suffer it accidentally.
+
+# Core Concept
+
+## 1. What a Monolith Actually Is
+
+### Simple explanation
+
+A monolith is an application whose parts are deployed together as one unit. One build artifact, one release, one (logical) process type — typically replicated behind a load balancer, talking to one database.
+
+[Clients] → [Load Balancer] → [Monolith ×N — all modules inside] → [One DB]
+
+### What the label does not mean
+
+- Not "badly structured." A monolith can be beautifully modular.
+
+- Not "unscalable." Stateless monoliths scale horizontally fine (Chapter 8) — you just scale all of it together.
+
+- Not "old." Most successful products start here, and many never need to leave.
+
+### What it is genuinely great at
+
+| Strength | Why |
+| --- | --- |
+| Simplicity | One repo, one deploy, one thing to debug |
+| Local ACID transactions | Create order + decrement stock + write audit in one DB transaction (Chapter 5). This is a superpower distribution takes away. |
+| Fast, reliable calls | In-process function calls: nanoseconds, no partial failure |
+| Easy refactoring | Change a module interface and all callers atomically in one commit |
+| Simple testing | End-to-end tests run in one process |
+| Low ops burden | One pipeline, one dashboard, one on-call target |
+
+### Practical use
+
+For a small team, an unclear domain, or an early product, the monolith's superpowers (especially local transactions and atomic refactoring) dominate. Default to it. The burden of proof is on splitting.
+
+## 2. The Real Pains of a Growing Monolith
+
+These are the legitimate forces — the ones worth measuring before any split.
+
+- Deploy contention. Many teams, one artifact → release trains, batched risk, coupled rollbacks (our Pain 1).
+
+- Scaling mismatch. One module's resource profile (CPU/GPU/memory) differs wildly; you must replicate everything to scale one thing (Pain 2).
+
+- Blast radius. One module's crash/leak/deadlock takes down all modules (Pain 3).
+
+- Ownership blur. Everyone edits everything; no clear on-call boundary; reviews bottleneck.
+
+- Technology lock-in. One runtime/version for all; upgrading a framework is a whole-org event.
+
+- Build/test drag. CI time and test suites grow with the whole codebase, slowing every team.
+
+### Practical use
+
+Write down which pains you actually have, with numbers (deploys/week blocked, cost of mismatched replicas, incidents caused by cross-module blast radius). These numbers are your split justification — and your prioritization order. No numbers, no split.
+
+## 3. The Modular Monolith: The Middle Path
+
+### Simple explanation
+
+One deployable application, but internally divided into modules with enforced boundaries: each module owns its tables, exposes an explicit interface, and other modules may only call that interface — never its tables, never its internals.
+
+- [ Monolith (one deploy) ]
+
+- ├─ identity   ── owns schema: identity.*
+
+- ├─ tasks      ── owns schema: tasks.*
+
+- ├─ billing    ── owns schema: billing.*
+
+- ├─ media      ── owns schema: media.*
+
+- └─ notifications ─ owns schema: notifications.*
+
+- Rules (enforced by code review, package structure, or tooling):
+
+- • cross-module calls go through the module's public interface
+
+- • NO cross-module SQL / table reads
+
+- • each module's events are published via an internal outbox
+
+### Why this is the strategic default
+
+- You get most of microservices' design benefits — clear ownership, bounded models, independent evolution of internals — without the network.
+
+- Cross-module operations can still be local transactions when needed.
+
+- Refactoring a boundary is a commit, not a migration.
+
+- And crucially: a well-modularized monolith is a pre-cut microservices plan. When a force finally justifies extraction, the seam already exists. Extracting a module with a clean interface and its own schema is a project; extracting a ball of mud is an archaeology expedition.
+
+### Practical use
+
+Adopt this now, whatever your size. Enforce seams with package/module structure, internal APIs, schema-per-module, lint rules against cross-schema queries. "Modular first" is the single highest-leverage architectural habit in this chapter.
+
+## 4. What Microservices Actually Are
+
+### Simple explanation
+
+Microservices are independently deployable services, each built around a business capability, each owning its data, communicating over the network via APIs and events.
+
+- [Clients] → [API Gateway]
+
+- ├─ Orders svc    → Orders DB
+
+- ├─ Payments svc  → Payments DB
+
+- ├─ Inventory svc → Inventory DB
+
+- └─ Notify svc    → Notify DB
+
+- ▲
+
+- [Event bus] ← outbox publishers / consumers
+
+### The defining property is independence, not size
+
+"Micro" is a misleading name. A service can be sizable and still be a good service; a tiny service can be a terrible one. The test is whether it can live alone — the four alones:
+
+| Alone | Question | If NO… |
+| --- | --- | --- |
+| Deploy alone | Can I ship my service without coordinating releases with others? | It's a module, not a service |
+| Own data alone | Do I exclusively own my storage; others access via my API/events? | Shared-DB coupling (section 6) |
+| Fail alone | If I'm down, do others degrade rather than cascade? (Ch 11) | Temporal coupling too tight |
+| Scale alone | Can I add capacity for my load without replicating others? | No scaling benefit realized |
+
+A candidate "service" that fails these tests is a distributed monolith fragment. Run this test on every box in every diagram you draw.
+
+### The two prices
+
+Price 1 — the network. Every former function call becomes Chapter 10: latency, timeouts, unknown outcomes, duplicates, partial failure. Every former transaction becomes a saga (section 9). Every former join becomes a cross-service query problem (section 11).
+
+Price 2 — the organization. You now need, per service: CI/CD, infra-as-code, secrets, dashboards, alerts, runbooks, on-call — plus shared: tracing with correlation IDs, a service catalog, contract testing, a gateway/broker platform. This is real headcount. If you cannot staff it, you cannot afford the architecture (section 14's checklist).
+
+## 5. Service Boundaries: Bounded Contexts
+
+### The problem
+
+Where do you cut? The worst cuts are technical ("a UI service, a DB service") or per-table CRUD ("TaskService, CommentService, LabelService" — our Story A). Those produce chatty chains and distributed monoliths.
+
+### Simple explanation
+
+Cut along business capabilities whose model and language are self-consistent — a bounded context: a region of the system where a word means one specific thing, with its own rules and data.
+
+### The canonical example: "User" is not one thing
+
+The same human is three different models in three contexts:
+
+- Identity context   → User      { user_id, email, password_hash, mfa, sessions }
+
+- Billing context    → Customer  { customer_id, user_id(ref), tax_id, plan, payment_methods }
+
+- Notify context     → Recipient { user_id(ref), device_tokens, channels, quiet_hours, opt_ins }
+
+Trying to build one god-User shared by all three is the classic mistake: every context's change becomes everyone's change; the model bloats; ownership vanishes. Bounded contexts say: let each context model the human as it needs, linked by a shared identifier, kept in sync by events (UserEmailChanged → billing/notify update their copies).
+
+### How to find boundaries in practice
+
+- Follow the business workflows and domain events. "Order placed," "Payment captured," "Restaurant accepted," "Driver assigned." Clusters of tightly-related events/commands suggest a context.
+
+- Change-together = live-together. If two things always change in the same ticket, keep them in one service. Split along seams where change is independent.
+
+- Data affinity. Entities that must be transactionally consistent together are strong candidates for one service (keeps local ACID).
+
+- Team ownership. A service should map to one team's cognitive load and on-call (section 13).
+
+- Volatility & scale isolation. Isolate the piece that changes fastest or scales differently (our media worker).
+
+- Start coarse. Two or three services beat twelve. Merge is allowed; boundaries evolve as the domain teaches you.
+
+## 6. Data Ownership: Database per Service
+
+### The rule
+
+Each service exclusively owns its data. No other service reads or writes its tables. Access is via the owner's API (for queries/commands) or its events (for copies).
+
+### The anti-pattern: the shared database
+
+- [Orders svc] ───┐
+
+- [Payments svc] ─┼──→ [ ONE shared DB ]   ← coupling lives here
+
+- [Inventory svc]─┘
+
+Why this destroys the whole point:
+
+- Schema is a hidden contract. Orders adds a column; Payments' ORM breaks. Every migration is a cross-team negotiation — you kept the deploy train, just moved it into the DB.
+
+- No independent deploy (fails the four alones).
+
+- No technology/scale freedom per service.
+
+- Business rules bypass. Payments writes straight into Orders' tables, skipping Orders' invariants. Now nobody knows what's true.
+
+The shared DB gives you microservices' network costs with monolith's coupling. It is the single most reliable predictor of a failed microservices effort.
+
+### "But I need their data!"
+
+Three legitimate patterns:
+
+- API call for fresh, small reads (accept latency + availability coupling; Ch 11 protections).
+
+- Event-carried copies. Owner publishes CustomerUpdated; you keep a local, clearly-labeled copy for your own reads/joins. Duplication is not a sin here — it's the design. You must accept lag and label freshness honestly (Ch 7/10).
+
+- Read models / warehouse for cross-cutting queries and analytics (section 11).
+
+Each datum has one source of truth (its owner); every copy has a freshness policy and a reconciliation story (Ch 5's polyglot persistence, now at service scale).
+
+## 7. Communication: Synchronous
+
+### What it is
+
+Service A calls Service B and waits — REST/HTTP or gRPC (Ch 4). Request–response.
+
+### When it's right
+
+- You genuinely need the answer now to proceed (reserve stock before confirming; charge before shipping).
+
+- Queries where staleness is unacceptable.
+
+### What it costs
+
+- Temporal coupling: B must be up at the moment A asks. A's availability becomes ≤ B's (Ch 11 series math).
+
+- Latency chains: A→B→C→D adds up; tails multiply (Deep Dive 3).
+
+- Cascade risk: B slow ⇒ A's pools fill ⇒ … (Ch 11's opening story, now inter-service).
+
+### Non-negotiable protections (all from Ch 11, now mandatory)
+
+Per-dependency timeouts inside a propagated deadline budget; bounded, jittered retries only on idempotent ops; circuit breakers; bulkheads per dependency; a designed fallback/degradation for each call. A synchronous call without this stack is an outage scheduled for later.
+
+## 8. Communication: Asynchronous
+
+### What it is
+
+Service A publishes an event ("this happened") or sends a command ("do this") to a broker (Ch 9); consumers process when they can. A does not wait.
+
+### What it buys
+
+- Loose coupling: B down? Events buffer; B catches up. A's availability decoupled from B's.
+
+- Buffering & independent scale (Ch 9).
+
+- Natural fan-out: one OrderConfirmed → fulfillment, notifications, analytics, search-index — adding a consumer requires zero change to Orders.
+
+### What it costs
+
+- Eventual consistency — the UI must tolerate "processing…" states.
+
+- Duplicates, ordering, lag, DLQs — all of Chapter 9's machinery, now load-bearing.
+
+- Debugging difficulty — flows span time and services; tracing/correlation IDs are mandatory (section 15).
+
+### Two styles of async coordination
+
+- Choreography: each service reacts to events and emits its own; no central coordinator. Decentralized, easy to start; harder to see/monitor the overall flow; cycles and hidden coupling can creep.
+
+- Orchestration: a saga orchestrator explicitly commands each step and handles failures. Clear flow, central monitoring; the orchestrator is a component you must make reliable.
+
+Rule of thumb: choreography for simple 2–3 step reactions; orchestration once flows have branching, timeouts, and compensations (next section).
+
+### The decision guide
+
+| Need | Prefer |
+| --- | --- |
+| Answer required to proceed now | Sync (with full Ch 11 stack) |
+| Fresh read, small | Sync query |
+| "This happened" fact, many reactors | Async event |
+| Deferrable/retryable work | Async command/job |
+| Long-running, multi-step business flow | Async saga (orchestrated) |
+| Fan-out to growing consumers | Async event |
+
+Real systems are hybrid: sync where the user waits, async everywhere else. Our request flow below shows exactly that.
+
+## 9. Distributed Transactions and Sagas
+
+### Why the monolith's superpower breaks
+
+"Create order + reserve stock + charge payment" was one ACID transaction. Across three services with three databases, there is no local transaction. Options:
+
+2PC (recap Ch 10): a coordinator asks all to prepare, then commit. It gives atomicity but: coordinator is a SPOF; participants hold locks while waiting (blocking); a crash between phases leaves dangling prepared transactions; latency and availability suffer. Avoid for typical business flows.
+
+### The saga
+
+A saga is a sequence of local transactions, each with a defined compensating action that semantically undoes it if a later step fails.
+
+- T1: Reserve inventory      C1: Release inventory
+
+- T2: Charge payment         C2: Refund payment
+
+- T3: Confirm order          C3: (mark cancelled / notify)
+
+- Happy:  T1 → T2 → T3 → done
+
+- Fail at T2:  T1 → T2✗ → C1 → order FAILED
+
+- Fail at T3:  T1 → T2 → T3✗ → C2 → C1 → order FAILED
+
+Compensations run backward from the last successful step. This is semantic undo, not ACID rollback: the refund is a new transaction; the reservation existed for a while and was visible.
+
+### The isolation gap (the part beginners miss)
+
+Between T1 and C1, stock was reserved — other users saw "unavailable." Between T2 and C2, money was charged. Sagas do not give isolation. You must design for intermediate states:
+
+- Semantic locks / status flags: order is PENDING_PAYMENT, stock is RESERVED (pending) — UI and other logic treat these honestly, not as final.
+
+- Timeouts: restaurant hasn't accepted in 5 min → auto-cancel saga, release reservation.
+
+- Commutative/low-risk ordering: do the most likely to fail / hardest to compensate step early (charge before irreversible fulfillment).
+
+### Compensations can fail too
+
+Refund API down? Compensation must be retried with backoff, idempotent, and finally DLQ'd + alerted + reconciled (Ch 9/11). A saga engine persists its state so a crashed orchestrator resumes; a reconciliation job sweeps stuck sagas. "It compensates automatically" is only true if you built and tested the failure paths.
+
+### Outbox is the backbone (recap Ch 9, now central)
+
+Each step's local transaction writes its state and an outbox event atomically; a publisher relays to the bus. This is what makes "state changed" and "world informed" consistent across services. Every saga step, every event-carried copy, rides on outbox.
+
+## 10. Cross-Service Queries and Reporting
+
+"No joins across services" sounds fatal until you learn the three patterns:
+
+- API composition. The page needs order + payment status + customer name → caller (or a composition layer/BFF) fetches from each owner's API in parallel, with per-call timeouts and partial-response rules (Ch 11 tiering: customer name missing? render without it). Fine for small fan-outs; tail latency = slowest call.
+
+- CQRS read models (Ch 5, now fed by events). Subscribe to owners' events; build a denormalized, query-shaped store ("order search view"). Fast reads, no runtime coupling; lag is the price — label it ("updated seconds ago") and never use it for correctness-critical decisions.
+
+- Warehouse/analytics. Owners export events/CDC to a warehouse; analysts join there, off the production path. Operational dashboards must not fan out queries across every service's DB (Ch 6's cross-shard storm lesson, at service scale).
+
+Never solve reporting by granting cross-service DB access. That's the shared-DB anti-pattern wearing a BI costume.
+
+## 11. Contracts and Versioning
+
+In a monolith, a caller and callee change in one commit. Across services, they change independently — so the contract (API shape, event schema, semantics) is the product.
+
+Rules that keep independence real:
+
+- Backward-compatible by default: add optional fields; never remove/rename/retype in place; consumers use the tolerant reader (ignore unknown fields).
+
+- Expand–contract for breaking changes: publish v2 alongside v1 → migrate consumers → verify v1 usage → retire v1 on an announced sunset (Ch 4 deprecation). Same for DB migrations inside a service: add column → dual-write/backfill → switch reads → drop old.
+
+- Events are contracts too. OrderConfirmed's schema is depended on by strangers; version topics for breaking changes; additive evolution otherwise.
+
+- Consumer-driven contract tests (lightly): each consumer publishes its expectations; provider CI runs them, so a breaking change fails the provider's build before deploy — the cross-repo safety net that replaces the monolith's atomic commit.
+
+- Share contracts, not internals. A shared god-library of domain code re-couples services (upgrade lockstep = distributed monolith). Share thin, versioned schema/clients; duplicate business logic freely — duplication is cheaper than coupling here.
+
+## 12. Teams: Conway's Law
+
+"Organizations design systems that mirror their own communication structures." — Conway
+
+If three teams build a compiler, you get a three-pass compiler. If your teams are siloed, your services will have bad contracts at the silo boundaries.
+
+Use it deliberately (the inverse Conway maneuver): shape teams to the architecture you want.
+
+- One service (or small group of related services) per team, end-to-end: build, run, on-call. "You build it, you run it" makes ownership real.
+
+- Don't split finer than your teams. 3 engineers running 12 services = 4 on-call rotations per person — Story A's drowning.
+
+- Platform team owns the paved road: gateway, broker, CI/CD templates, tracing, secrets, deploy tooling — so product teams pay a toll, not a construction cost, for the ops machinery.
+
+- Team boundaries are boundary candidates: a seam nobody staffs is a seam nobody maintains.
+
+## 13. BFF, Lightly
+
+A Backend-for-Frontend is a thin, per-client-type composition layer (mobile-BFF, web-BFF) at the edge: it aggregates the 3–5 service calls a screen needs into one client-shaped response, with partial-failure rules. It's the disciplined version of Ch 12's "aggregation, careful!" — keep product-shaping here, business rules in services. Adopt when mobile/web needs genuinely diverge; skip for one client.
+
+## 14. When Microservices Help vs Hurt
+
+### They help when (most of these are true)
+
+- Multiple teams need independent release cadence (measured deploy contention).
+
+- Components have different scale/resource profiles (measured mismatch).
+
+- Blast-radius isolation is a stated requirement (measured incidents).
+
+- Domain boundaries are understood and stable (you've run the modular monolith a while).
+
+- You can staff the maturity checklist below.
+
+### They hurt when
+
+- Small team, early/unclear domain (boundaries will be wrong; re-cutting distributed systems is expensive).
+
+- The workflow is transaction-heavy and you'd saga-ify everything for no independence gain.
+
+- Ops maturity is missing (no tracing, no per-team on-call, manual deploys).
+
+- The split is per-table/layer, or motivated by fashion/résumé.
+
+### The operational maturity checklist (gate before splitting)
+
+- □ CI/CD per service; infra as code; automated rollback
+
+- □ Centralized logs + metrics + distributed tracing with correlation IDs
+
+- □ Service catalog with owners; on-call + runbooks per team
+
+- □ Gateway/broker/secrets/deploy platform (paved road)
+
+- □ Contract tests; schema/versioning discipline
+
+- □ Ch 11 stack standardized: timeouts/retries/breakers/bulkheads/shedding
+
+- □ Saga/outbox/DLQ/reconciliation patterns proven in at least one flow
+
+Missing boxes? The modular monolith wins until you build them. This checklist is the honest answer to "are we ready for microservices?"
+
+## 15. Observability Is Not Optional Here
+
+One process gave you one stack trace. Ten services give you a distributed mystery unless you build:
+
+- Correlation/trace IDs propagated through gateway → sync calls → event headers → consumers (Ch 9/12), so one user action is one trace across time and queues.
+
+- Per-service golden signals (rate/errors/duration) + dependency maps + saga state dashboards (stuck sagas, DLQ depth, consumer lag).
+
+- Contract/version dashboards (who still calls v1?).
+
+If you can't answer "where did order 123 get stuck?" in minutes, you're not ready to split further.
+
+## 16. The Strangler-Fig Migration Path
+
+Named for the vine that grows around a tree until the tree is gone. Never big-bang rewrite. Extract incrementally behind the gateway (Ch 12):
+
+- 1. Modularize in-process; pick the highest-force seam (e.g., media workers).
+
+- 2. Build the new service beside the monolith; it owns its data (new store).
+
+- 3. Gateway routes a slice: /media/jobs → new service; rest → monolith.
+
+- 4. Migrate data expand–contract: backfill + outbox/CDC dual-run; verify parity
+
+- (shadow traffic / dark-launch reads, compare outputs).
+
+- 5. Shift traffic gradually (weighted routing, Ch 12 DNS/gateway); keep instant rollback.
+
+- 6. Cut over writes; keep old module read-only for a grace period; then delete it.
+
+- 7. Re-measure pains. Stop, or pick the next seam.
+
+- [Clients] → [Gateway]
+
+- ├─ 95% /api/*  → [Monolith (modules shrinking)]
+
+- └─  5% /media/* → [Media svc + own store]   ← grow this %
+
+Each extraction is reversible, evidence-driven, and bounded. The monolith shrinks; it is never "rewritten."
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| Monolith | One deployable unit containing all modules |
+| Modular monolith | One deploy, enforced internal module boundaries + schema ownership |
+| Microservice | Independently deployable service around a capability, owning its data |
+| Distributed monolith | Split services that still deploy/fail/scale together — costs without benefits |
+| Bounded context | A region where a model/language is self-consistent; boundary candidate |
+| Four alones | Deploy / own-data / fail / scale alone — the independence test |
+| Database per service | Exclusive data ownership; access via API/events |
+| Shared-DB anti-pattern | Multiple services writing one DB — hidden coupling |
+| Temporal coupling | Sync caller needs callee up right now |
+| Choreography | Async flow via mutual event reactions, no coordinator |
+| Orchestration | Central saga coordinator commands steps |
+| Saga | Sequence of local transactions + compensations |
+| Compensation | Semantic undo of a completed step |
+| Isolation gap | Saga intermediate states are visible; design for them |
+| Semantic lock | Status flag (RESERVED/PENDING) marking non-final state |
+| Outbox | Atomic state+event write; relay to bus |
+| Event-carried copy | Local replica fed by owner's events; labeled lag |
+| API composition | Assemble a view from several owners' APIs, with partial rules |
+| CQRS read model | Query-shaped store built from events |
+| Tolerant reader | Consumer ignores unknown fields |
+| Expand–contract | Add new alongside old → migrate → retire old |
+| Consumer-driven contract test | Consumer expectations run in provider CI |
+| Conway's law | Systems mirror org communication; inverse maneuver uses it |
+| BFF | Per-client-type composition layer at the edge |
+| Strangler fig | Incremental extraction behind routing, never big-bang |
+| Paved road / platform team | Shared machinery so product teams pay toll, not construction |
+
+# Mental Model
+
+- Forces measured? (deploy contention / scale mismatch / blast radius / ownership)
+
+- │ no → Modular monolith. Stop. Enjoy local ACID.
+
+- ▼ yes
+
+- Modularize first (seams + schema ownership + outbox)
+
+- ▼
+
+- Maturity checklist passed?
+
+- │ no → Build platform/observability. Still monolith.
+
+- ▼ yes
+
+- Pick ONE seam with strongest force → four-alones test
+
+- ▼
+
+- Extract via strangler (gateway slice, expand–contract data, parity, gradual shift)
+
+- ▼
+
+- Comms: sync where must-know-now (Ch11 stack); async events/sagas elsewhere
+
+- Data: owner + outbox → bus → copies/read-models; no shared DB, ever
+
+- ▼
+
+- Re-measure. Merge if wrong. Extract again only on new evidence.
+
+Refrain to carry: independence is the benefit; network + organization is the price; buy only what you need.
+
+# Architecture Diagram
+
+## Stage 0 — Monolith (fine!)
+
+[Clients] → [LB] → [Monolith ×N: identity|tasks|billing|media|notify] → [One DB]
+
+One deploy, local ACID, simple ops. Pains appear only with growth (§2).
+
+## Stage 1 — Modular monolith (the strategic default)
+
+- [ Monolith ]
+
+- ├─ identity ─ schema identity.*   ┐
+
+- ├─ tasks    ─ schema tasks.*      │ interface-only calls;
+
+- ├─ billing  ─ schema billing.*    │ no cross-schema SQL;
+
+- ├─ media    ─ schema media.*      │ internal outbox per module
+
+- └─ notify   ─ schema notify.*     ┘
+
+Pre-cut seams; still one deploy; still local transactions when needed.
+
+## Stage 2 — First justified extraction (hybrid)
+
+- [Clients] → [Gateway/LB]
+
+- ├─ /api/*      → [Modular monolith] → [Core DB]
+
+- └─ media jobs  → [Queue] → [Media workers ×M] → [Object storage]
+
+- monolith publishes jobs via outbox; workers own media store
+
+Why media first: already async (Ch 9), different resource profile (Pain 2), clean seam. Smallest move, biggest relief.
+
+## Stage 3 — Full microservices (only when forces + maturity say so)
+
+- [Clients] → [Gateway]
+
+- ├─ Orders    → Orders DB      ┐
+
+- ├─ Payments  → Payments DB    │ each: outbox → [Event bus] → consumers
+
+- ├─ Inventory → Inventory DB   │ (notify, fulfillment, read-models, warehouse)
+
+- └─ Notify    → Notify DB      ┘
+
+Four alones hold per box; Ch 11 stack on every sync edge; sagas span the flow.
+
+## The anti-pattern to recognize on sight
+
+- [Orders]──┐
+
+- [Payments]─┼→ [ ONE DB ]   ✗ deploy-coupled, schema-coupled, invariant-bypassed
+
+- [Inventory]┘
+
+# Step-by-Step Request Flow
+
+## Flow A — Place order (hybrid sync/async), with failure notes
+
+- 1. Client → Gateway: POST /orders  (Idempotency-Key: ord_42_001)   [Ch4]
+
+- 2. Gateway: authN coarse, quota; route → Orders.                   [Ch12]
+
+- 3. Orders: local TX { order PENDING; outbox(OrderCreated) } COMMIT. [Ch5/9]
+
+- 4. Orders → Inventory.reserve  SYNC
+
+- timeout 300ms in 1.5s budget; breaker; bulkhead; retry×1 idempotent.
+
+- ✗ down → breaker open → order REJECTED fast, honest 503; no partial state. [Ch10/11]
+
+- 5. Orders → Payments.charge  SYNC (provider idempotency key = order_id)
+
+- ✗ declined → saga compensation: Inventory.release; order FAILED.  [§9]
+
+- ✗ timeout → UNKNOWN (Ch10): do NOT re-charge with new key;
+
+- mark PENDING_PAYMENT; reconcile by querying provider with same key.
+
+- 6. Orders: local TX { order CONFIRMED; outbox(OrderConfirmed) } COMMIT.
+
+- 7. Outbox relay → bus → Notify, Fulfillment, Read-model, Warehouse (async).
+
+- duplicates → idempotent consumers; failures → retry/DLQ.        [Ch9]
+
+- 8. Response 201 { order_id, status: CONFIRMED }; fulfillment proceeds async.
+
+Sync only where the user waits (reserve, charge); everything deferrable is async. Every sync edge carries the Ch 11 stack; every state change rides an outbox.
+
+## Flow B — Saga with compensation failure (the path you must design)
+
+- T1 reserve ✓ → T2 charge ✗ (declined)
+
+- → orchestrator (persisted state) commands C1 release
+
+- → C1 Inventory.release ✗ TIMEOUT
+
+- → retry w/ backoff+jitter ×N (idempotent: release(order_id))
+
+- → still failing → DLQ + PAGE alert; saga state = COMPENSATION_STUCK
+
+- → meanwhile semantic lock holds: stock shows RESERVED(pending) — honest UI
+
+- → reconciliation job (or human runbook) completes release; saga → FAILED(final)
+
+The orchestrator's state is durable, so a crash resumes here, not restarts. "Automatic compensation" is true only because retries, DLQ, alerts, and reconciliation were built and drilled (Ch 11).
+
+## Flow C — Cross-service read (order detail page)
+
+- BFF/composer: parallel GET Orders/123, Payments/status?order=123, Customers/42
+
+- per-call 200ms timeouts; partial rules: customer missing → omit name block;
+
+- payments slow → show "status updating" (honest), never block whole page.
+
+- Heavy search/listing → CQRS read model (event-fed, labeled lag), not fan-out. [§10]
+
+# Simple Example
+
+TaskTracker, 8 engineers. Do not split into TaskService/CommentService/UserService. Instead: modular monolith with schemas per module; then extract only media workers (already queued, CPU-heavy, clean interface). Result: API stays one deploy with local ACID for tasks+comments; media scales ×M independently on cheap spot workers; deploy train pain is measured — if it persists and grows with headcount, the next seam (perhaps billing, with its own compliance cadence) becomes the candidate. Evidence, one seam at a time.
+
+# Practical Example
+
+E-commerce, ~30 engineers, forces measured (deploy trains, media scale, blast radius). Services and ownership:
+
+| Service | Owns | Sync calls (guarded) | Events out |
+| --- | --- | --- | --- |
+| Identity | users, creds, sessions | — | UserUpdated |
+| Catalog | products, prices, media refs | — | ProductUpdated |
+| Orders | orders, status | Inventory.reserve, Payments.charge | OrderCreated/Confirmed/Failed |
+| Inventory | stock, reservations | — | StockReserved/Released |
+| Payments | payments, provider refs | provider API | PaymentCaptured/Failed |
+| Notify | templates, recipient copies | — | (consumes) |
+| Read-model/Search | denormalized views | — | (consumes all) |
+
+"User" is three bounded models (§5). Order flow = Flow A/B. Reporting = warehouse from events, never cross-DB joins. Contracts versioned; consumer-driven tests in provider CI. Platform team owns gateway/broker/tracing/paved road. This is what earned microservices look like.
+
+# Scaling Example
+
+Organizational math. 40 engineers, ~20 PRs/day, monolith CI 25 min, trains 2×/day ⇒ ~10 changes/train; one bad change rolls back 10; a one-line fix waits hours. After extracting the 2 highest-contention seams: those teams ship on their own cadence (minutes), trains shrink for the rest. Measure deploys/week and lead-time before/after — that's the ROI.
+
+Resource math. Transcode: 50 GPU-hours/day bursty; API: 4 vCPU steady. Monolith scaling replicates API+everything ×10 to get media capacity ⇒ paying ~10× for non-media. Extract media workers ⇒ scale only them, on spot/GPU nodes. This is Pain 2 converted into a budget line.
+
+Tail math (why chains hurt). Each service p99 = 100 ms, independent. A 5-hop sync chain is under 100 ms only if all five are: 0.99⁵ ≈ 0.951 ⇒ ~4.9% of requests exceed 100 ms even though each hop is "1% slow." Ten hops ⇒ ~9.6%. Sync chains manufacture tail latency; async removes the chain from the user's wait. (Deep Dive 3.)
+
+# Failure Scenario
+
+Detect/mitigate/recover/degrade (Ch 11 habit), service edition:
+
+1. Inventory slow → Orders cascade. Pools fill; checkout dies. Mitigate: per-dep bulkhead+breaker+timeout; degrade: reject new orders fast, honest 503; recover: Inventory scale. The Ch 11 opening story, inter-service.
+
+2. Payments timeout after capture. UNKNOWN (Ch 10). Never re-charge fresh; PENDING_PAYMENT + reconcile by provider idempotency key; idempotent webhooks on recovery.
+
+3. Duplicate OrderConfirmed. Notify sends twice / Fulfillment ships twice. Mitigate: idempotent consumers (processed-event table / business key), Ch 9.
+
+4. Orchestrator crash mid-saga. Durable saga state + resume; reconciliation sweep for stuck; alert on saga age.
+
+5. Compensation fails (refund API down). Retry/backoff/idempotent → DLQ + page + runbook; semantic lock keeps UI honest meanwhile.
+
+6. Breaking event schema. Consumers crash on new required field. Prevent: additive-only + tolerant reader + consumer-driven contract tests in provider CI; version topics for true breaks.
+
+7. Distributed monolith deploy. "Independent" services must ship in order; rollback cascades. Diagnose with four alones; fix: remove shared DB, break sync chains with events, or merge back — merging is a valid outcome.
+
+8. Shared-DB migration locks another team. Orders' ALTER locks Payments' hot table. This is why §6 exists; migrate to per-service ownership via expand–contract + outbox backfill.
+
+9. Reporting fan-out storm. Dashboard queries every service's DB at once ⇒ Ch 6 cross-shard storm at service scale. Fix: warehouse/read-models; rate-limit admin paths.
+
+10. Ownership ping-pong. Incident bounces between teams; nobody owns the flow. Fix: saga/flow owner, trace IDs, dependency map, runbook per flow — org design is architecture (§12).
+
+# Trade-Offs
+
+1. Monolith vs microservices. Simplicity+local ACID+atomic refactor vs independence+isolation+targeted scale. Decide by measured forces + maturity, not fashion. Default monolith; burden of proof on split.
+
+2. Modular monolith as the hedge. Most design benefits, none of the network price; pre-cut seams make later extraction cheap. The dominant strategy for most teams most of the time.
+
+3. Shared DB vs per-service. Shared keeps joins/transactions but destroys independence (the whole point). Per-service buys independence, costs sagas/copies/read-models. If you can't give up the shared DB, you're not ready to split.
+
+4. Sync vs async. Sync: immediate truth, temporal coupling, tail chains. Async: decoupling/buffering/fan-out, eventual consistency + Ch 9 machinery. Hybrid is the real answer; place each edge deliberately.
+
+5. Strong vs eventual (saga isolation). Sagas expose intermediate states; semantic locks/status flags are the honest mitigation. If a flow truly needs ACID isolation end-to-end, keep it in one service/DB — that's a boundary signal, not a saga problem.
+
+6. Orchestration vs choreography. Visibility/control + a coordinator to run vs decentralization + emergent complexity. Simple reactions → choreography; branching/compensating flows → orchestration.
+
+7. Coarse vs fine granularity. Fewer, capability-sized services: fewer contracts, easier flows. Nano-services: chattiness, distributed monolith risk. Start coarse; split on evidence; merge is allowed.
+
+8. Strangler vs rewrite. Incremental: reversible, continuous value, slower total. Big-bang: frozen features, high risk, famous failures. Strangler, essentially always.
+
+# Common Beginner Mistakes
+
+- Microservices by default for a small team/unclear domain — Story A.
+
+- Nano-services per table/entity (TaskService/CommentService) ⇒ chatty chains, no capability ownership.
+
+- Shared database — the independence killer; deploy train reborn as schema meetings.
+
+- Distributed monolith — fails four alones; costs without benefits; detect and merge/fix.
+
+- Splitting by technical layer (UI-svc / DB-svc) — every feature crosses every service.
+
+- God shared library of domain code — lockstep upgrades re-couple everything; share thin contracts instead.
+
+- No contracts/versioning discipline — breaking changes ambush consumers; no tolerant readers; no contract tests.
+
+- Sagas without compensation design — no retries/idempotency/DLQ/reconciliation for the undo path; no durable orchestrator state.
+
+- Ignoring the isolation gap — treating RESERVED/PENDING as final; overselling, double-shipping, angry users.
+
+- No tracing/correlation across async — "where is order 123?" becomes archaeology.
+
+- Splitting before understanding the domain — wrong seams are expensive to re-cut across networks; modularize in-process first, learn, then extract.
+
+- Big-bang rewrite — the strangler exists because rewrites fail; incremental or not at all.
+
+# Deep Dive
+
+## Deep Dive 1 — Bounded "User," concretely
+
+Identity.User{email,password_hash,mfa}; Billing.Customer{tax_id,plan,payment_methods}; Notify.Recipient{device_tokens,quiet_hours,opt_ins}. Shared user_id links them; UserEmailChanged event updates copies. No shared table; each evolves alone. This one example explains bounded contexts better than any definition.
+
+## Deep Dive 2 — The four-alones audit, as a checklist you run on a diagram
+
+For each box: (a) last 10 deploys — any required another service's deploy? (b) does any other service read/write its tables? (c) if it's down 10 min, do others degrade or die? (d) can you 2× it alone? Any "no" ⇒ not a service yet. Run this on your own diagrams; it finds distributed monoliths instantly.
+
+## Deep Dive 3 — Fan-out tail math
+
+P(hop < 100 ms) = 0.99. Chain of k independent hops: 0.99^k. k=5 ⇒ 95.1% (≈4.9% slow); k=10 ⇒ 90.4% (≈9.6% slow). Fan-out to m parallel deps: P(all fast) = 0.99^m — same penalty. This is why Ch 11 budgets/deadlines and async-first design matter more as service count grows, and why "each service is fast" ≠ "the request is fast."
+
+## Deep Dive 4 — Semantic locks, worked
+
+Stock row: available=8, reserved_pending=2. UI: "8 available" (honest); checkout reserves via local TX moving 1→pending; saga confirm ⇒ decrement available+pending; saga cancel ⇒ pending→available. Timeout sweeper releases pendings older than T. This is how you get practical isolation without distributed locks (Ch 10's warning) — state flags + timeouts + idempotent sweeps.
+
+## Deep Dive 5 — Expand–contract extraction, with outbox backfill
+
+Add new store; monolith module dual-writes old+new via outbox; backfill history idempotently; shadow-read new, compare parity metrics; gateway shifts reads gradually; then writes; old module read-only grace; delete. Every step reversible; parity dashboard gates each shift. This is §16's mechanics at data level.
+
+## Deep Dive 6 — A consumer-driven contract, concretely
+
+Notify declares: "OrderConfirmed must include order_id, recipient_id, template_id; I ignore extras." Provider CI runs this pact; a PR renaming recipient_id fails Orders' build pre-deploy. This replaces the monolith's atomic-commit safety with a cross-repo test — the cheapest insurance in microservices.
+
+## Deep Dive 7 — Distributed-monolith detection sheet
+
+Symptoms: deploy ordering docs; shared DB; lockstep library upgrades; sync chains where any dep down kills all; one team on-calls everything; "integration environment" needed for every change. Any two ⇒ run the four alones; fix seams or merge. Merging is engineering, not defeat.
+
+## Deep Dive 8 — Strangler cutover mechanics
+
+Gateway weighted route 5%→25%→100% with instant rollback; dark-launch reads (call new, ignore result, compare); parity SLO gates promotion; keep old path warm through grace; feature-flag kill switch per route. Ch 12's routing + Ch 11's reversibility, applied to architecture change itself.
+
+# Active Learning Checks
+
+## Think About It
+
+Q: Why does a shared database defeat the entire purpose of microservices? A: Independence is the benefit. Shared schema couples deploys/migrations/invariants; you keep network costs and lose the benefit ⇒ distributed monolith.
+
+## Predict
+
+Q: Checkout synchronously calls 5 services, each p99=100 ms, independent. What fraction of requests exceeds 100 ms? A: 1−0.99⁵ ≈ 4.9%. Chains manufacture tails; async removes them from the user's wait.
+
+## Find the Bottleneck
+
+Q: 40 engineers, one artifact, 2 trains/day, 25-min CI, one bad change rolls back 10. What's the bottleneck and the first move? A: Release coupling. First: measure lead-time; improve CI/flags/trains; modularize seams; extract the top-contention seam only when evidence persists.
+
+## Find the Failure
+
+Q: Orchestrator crashes after T1 reserve, before T2 charge. What must exist so this isn't stuck forever? A: Durable saga state + resume on restart; timeout sweeper + reconciliation; semantic lock keeps stock honest meanwhile; alerts on saga age.
+
+## Compare
+
+Q: Refund flow: choreography vs orchestration? A: Branching, timeouts, compensations, auditability ⇒ orchestration (visible state, central retries/DLQ). Choreography fine for a 2-step "event→react" without undo.
+
+## Design This
+
+Q: Notification platform boundaries? A: One capability: templates, recipient copies (event-fed), channel senders, provider adapters, delivery log. Don't split per-channel into services initially — modules/senders scale via worker pools (Ch 9/11); extract a channel only on distinct scale/compliance force. Four alones or it's a module.
+
+# Architecture Exercise
+
+## Weak Design
+
+3 engineers; 12 services (Task, Comment, Label, User, Session, Auth, …); one shared DB; sync chains everywhere; no tracing; deploys require an ordering doc; a "common" lib pins all versions.
+
+Task: diagnose with the four alones; produce a right-sizing plan.
+
+## Hints
+
+H1 Requirements: any measured force for splitting? (None — small team, CRUD domain.) ⇒ default applies. H2 Architecture: collapse to modular monolith (schemas per module, interface-only calls, internal outbox). Keep one async extraction if a real profile differs (e.g., thumbnail workers). H3 Scaling: worker pool scales independently via queue (Ch 9); API scales ×N stateless (Ch 8) — no per-entity services needed. H4 Reliability/Org: one on-call, one pipeline; add tracing/flags now so a future split is cheap; delete the god-lib.
+
+## Improved Direction
+
+- [Clients] → [LB/Gateway]
+
+- ├─ /api/* → [Modular monolith: identity|tasks|billing|notify] → [Core DB, schema-per-module]
+
+- └─ media jobs → [Queue] → [Media workers ×M] → [Object store + media DB]
+
+Twelve boxes become two deployables; independence tests pass where it matters; the option to extract later is preserved by seams. Right-sizing is the skill.
+
+# Design Exercise: Food Delivery Service Boundaries
+
+Problem: 6 teams (~35 engineers); riders, restaurants, customers; order→accept→prepare→pickup→deliver; payments; live location; ~50k orders/day peak bursts; forces: deploy contention between payments/compliance and core product; location updates are write-heavy (≈10k writes/s peak) vs everything else; notification fan-out spikes. Design boundaries, data ownership, comms, and the order saga. Say what you won't split.
+
+## Steps
+
+1. Workflows/events → contexts. OrderPlaced, RestaurantAccepted/Rejected, PaymentAuthorized/Captured, CourierAssigned, PickedUp, Delivered, Cancelled; LocationUpdated (high-rate stream). Cluster by change-together + data affinity + team.
+
+2. Services & ownership (coarse, capability-sized):
+
+| Service | Owns | Notes |
+| --- | --- | --- |
+| Identity | users/creds; Courier/Customer/Recipient copies elsewhere | bounded "User" (§5) |
+| Catalog & Menu | restaurants, menus, prices | one context; don't split menu from catalog |
+| Orders | order state machine, saga orchestration | flow owner |
+| Payments | auth/capture/refunds, provider refs | compliance cadence ⇒ justified independence |
+| Dispatch | courier assignment, matching | geo queries; consumes location stream |
+| Location ingest | high-rate rider pings, short-TTL current positions | justified split: 10k w/s profile, Ch 6 write-path patterns; feeds Dispatch via events/cache |
+| Notify | templates, recipient copies, channel senders | modules per channel, worker pools (Ch 9) — not per-channel services |
+
+3. Comms map. Sync (guarded, Ch 11): Orders→Payments.authorize at checkout; Orders→Catalog price check. Async: everything else via outbox→bus (OrderPlaced→Dispatch/Notify; Accepted→Orders; LocationUpdated→Dispatch read-model). Saga orchestrated by Orders:
+
+- T1 authorize payment      C1 void/refund
+
+- T2 restaurant accept (timeout 5m)  C2 cancel + notify restaurant
+
+- T3 assign courier         C3 unassign
+
+- T4 pickup → T5 deliver    (post-pickup failures → support flow, not auto-refund)
+
+- Fail T2 ⇒ C1; semantic locks: order PENDING_ACCEPT, payment AUTHORIZED(hold) — honest UI.
+
+- Compensation failures ⇒ retry/idempotent → DLQ + reconcile (Flow B).
+
+4. Scale/isolation. Location ingest scales alone (write-optimized, TTL store, Ch 6/7); Dispatch reads current positions from a geo read-model, not by querying ingest per match; Notify scales workers by queue depth; Payments deploys on its own合规 cadence. Four alones verified per box.
+
+5. What we won't split. Menu≠Catalog; Pricing stays in Orders/Catalog until a force appears; no per-channel notify services; no "DB service." 7 services for 6 teams ≈ one capability per team — right-sized.
+
+6. Read/reporting. Customer order page = API composition with partial rules; ops dashboards = event-fed read models + warehouse; never cross-DB joins.
+
+## Hints (if solving first)
+
+H1: list domain events first; boundaries fall out of event clusters. H2: data affinity + transaction needs keep order+its state machine together; payments separates on compliance cadence. H3: the 10k w/s stream is the measured force ⇒ location ingest is the earned split; everything else stays coarse. H4: the saga's accept-timeout and compensation-failure paths are the design, not the happy path.
+
+Final solution: the table + comms map + saga + explicit non-splits. The non-splits and the measured justification for location/payments are the senior parts of the answer.
+
+# Practice Questions
+
+## Conceptual
+
+- What defines a monolith? 2. Three genuine monolith pains with metrics? 3. What is a modular monolith and why default? 4. What defines a microservice (independence, not size)? 5. State the four alones. 6. What is a bounded context; the "User" example? 7. Six boundary-finding heuristics? 8. Why is shared DB an anti-pattern? 9. Three legitimate ways to get another service's data? 10. Temporal coupling? 11. The mandatory Ch 11 stack on sync edges? 12. Choreography vs orchestration? 13. Saga vs 2PC? 14. What is compensation; why semantic? 15. The isolation gap; semantic locks? 16. Why must compensations be idempotent+retried+DLQ'd? 17. Outbox's role across services? 18. Three cross-service query patterns? 19. Tolerant reader + expand–contract? 20. Consumer-driven contract tests? 21. Conway's law + inverse maneuver? 22. What is a BFF; when? 23. The maturity checklist (name 5)? 24. Strangler steps? 25. Distributed-monolith symptoms?
+
+## Scenario
+
+S1. 4 engineers, unclear domain, investor wants "microservices." Response? (Modular monolith; measure forces; maturity gate; extract on evidence — burden of proof on split.) S2. Orders and Payments share a DB; Payments' migration locks Orders. Diagnosis + fix? (Shared-DB coupling; per-service ownership via expand–contract+outbox backfill.) S3. Checkout p95 doubled after splitting into 6 sync hops. Why + two fixes? (Tail multiplication 0.99^k; async where deferrable; budgets/deadlines; collapse chattiest seam.) S4. Refund compensation fails repeatedly. Design the path. (Idempotent retry/backoff → DLQ + page + reconciliation; semantic lock honest meanwhile; durable saga state.) S5. "Independent" services need a deploy-order doc. Verdict + action? (Distributed monolith; four-alones audit; remove shared DB/sync chains or merge.)
+
+## Calculations
+
+C1. 8 sync hops, each p99=50 ms independent ⇒ P(all<50)? (0.99⁸≈92.3% ⇒ ~7.7% exceed.) C2. 30 PRs/day, trains 3×/day ⇒ changes/train; rollback blast? (10; one bad rolls back 10 — the deploy-contention metric.)
+
+# Interview Questions
+
+Q1. "Monolith vs microservices — how do you choose?" Direction: independence is the benefit, network+org is the price; measured forces (deploy contention, scale mismatch, blast radius, ownership) + maturity checklist; default modular monolith; burden of proof on split; merge is valid.
+
+Q2. "When would you not use microservices?" Direction: small team, unclear domain, transaction-heavy flows, missing ops maturity, fashion-driven; Story A; modular monolith hedge.
+
+Q3. "How do you find service boundaries?" Direction: bounded contexts via domain events/workflows; change-together; data affinity/transaction needs; team ownership; volatility/scale isolation; start coarse; four alones.
+
+Q4. "Why database per service? What if you need their data?" Direction: independence; shared-DB anti-pattern; API calls / event-carried copies (labeled lag) / read-models+warehouse; one source of truth per datum.
+
+Q5. "How do you handle a transaction across services?" Direction: avoid 2PC (blocking/SPOF); saga = local TXs + compensations; orchestration for branching; durable state; isolation gap + semantic locks; compensation failure paths (retry/idempotent/DLQ/reconcile); outbox backbone.
+
+Q6. "Sync vs async between services?" Direction: decision table; sync needs Ch 11 stack + tail math; async needs Ch 9 machinery + eventual consistency; hybrid placement.
+
+Q7. "What is a distributed monolith; how do you detect and fix?" Direction: four alones fail; symptoms (deploy order, shared DB, lockstep libs, sync cascades); fix seams or merge; merging is engineering.
+
+Q8. "How do you migrate a monolith to services safely?" Direction: modularize first; strangler via gateway slices; expand–contract data + outbox backfill; shadow/parity gates; weighted shift + instant rollback; delete old after grace; re-measure.
+
+Q9. "How do you do reporting across services?" Direction: API composition (partial rules) for pages; CQRS read models (lag honesty) for lists/search; warehouse via events/CDC for analytics; never cross-DB access.
+
+Q10. "How do contracts evolve without breaking consumers?" Direction: additive + tolerant reader; expand–contract + sunset; versioned event topics; consumer-driven contract tests in provider CI; share schemas not domain libs.
+
+Q11. "What ops maturity is required before splitting?" Direction: the checklist; platform/paved road; tracing/correlation across async; per-team on-call+runbooks; contract tests; Ch 11 stack standard; saga/outbox/DLQ proven once.
+
+# Self-Check
+
+Can you:
+
+- state the trade and the default, with the burden of proof?
+
+- list the four monolith pains with metrics and the four alones?
+
+- explain bounded contexts using the three "User" models?
+
+- defend database-per-service and name three legitimate data-access patterns?
+
+- place sync vs async on a flow and recite the Ch 11 stack for sync edges?
+
+- compute fan-out tail penalty and explain its design consequence?
+
+- walk a saga including compensation failure, durable state, and semantic locks?
+
+- explain outbox's role and expand–contract extraction with parity gates?
+
+- run the maturity checklist and say "not yet" when it fails?
+
+- detect a distributed monolith and propose fix-or-merge?
+
+- outline the strangler with rollback at every step?
+
+Weak spots → reread: §3–6 (modular/independence/data), §9 (sagas/isolation), §11/16 (contracts/strangler), Deep Dives 2–5.
+
+# DSA/Backend/Coding Connection
+
+| Programming Concept | Service-Architecture Connection |
+| --- | --- |
+| Encapsulation / private fields | Database per service; interface-only access |
+| Coupling & cohesion | Bounded contexts; change-together heuristic |
+| Interface / abstract type | API & event contracts; tolerant reader |
+| Dependency graph / cycles | Service dependency maps; cycle = distributed-monolith smell |
+| Topological sort | Deploy/dependency ordering — if you need one, independence failed |
+| State machine | Saga orchestrator; order lifecycle; semantic locks |
+| Transactions / rollback | Saga compensations (semantic, not ACID) |
+| Idempotent functions | Safe retries & compensations everywhere |
+| Producer–consumer / queues | Async events; outbox relay |
+| Fan-out probability (0.99^k) | Tail-latency math for sync chains |
+| Single-writer principle | One owner per datum; copies via events |
+| Refactoring across a module boundary | Expand–contract; strangler extraction |
+
+Write a tiny saga orchestrator as a state machine with persisted state, timeouts, and idempotent compensations — ~150 lines that make §9 permanent. Then run the four-alones audit on a real open-source microservices demo; you will find at least one distributed-monolith fragment, and naming it is the skill.`,
+    },
+    {
+      slug: "chapter-14-security-fundamentals-for-backend-systems",
+      title: "Chapter 14 — Security Fundamentals for Backend Systems",
+      summary: "Because the failures are architectural, not cosmetic.",
+      difficulty: "beginner",
+      estimatedMinutes: 48,
+      order: 13,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should understand:", "security as a requirement: confidentiality, integrity, availability, plus authentication, authorization, auditability,", "trust boundaries and why \"internal\" does not mean \"trusted\",", "authentication factors, MFA, SSO, and the authN vs authZ distinction,", "how to store passwords correctly (slow, salted KDFs) and why fast hashes fail,", "session security: cookie flags, rotation, fixation, logout/revocation,", "tokens: opaque vs JWT, claims, signing, expiry, refresh rotation, revocation, theft,", "OAuth 2.0 / OIDC conceptually: delegation, authorization code + PKCE, scopes,", "authorization models: ownership, RBAC, ABAC; deny-by-default; least privilege,", "IDOR and why opaque IDs are not authorization,", "the API security checklist: validation, mass assignment, data exposure, errors, headers,", "injection, XSS, CSRF, SSRF — conceptually, and their architectural defenses,"],
+      prerequisites: [],
+      whereItFits: "Because the failures are architectural, not cosmetic.",
+      keyTakeaways: ["Security is a property of the architecture, placed at boundaries: where identity, permission, data, and secrets cross.", "Requirements & boundaries: CIA + authN/authZ/audit; four-question threat modeling; never trust the client; internal ≠ trusted.", "Identity: slow salted KDFs; session rotation + cookie flags + server revocation; short JWTs + rotating refresh + reuse detection + denylist; OAuth code+PKCE/OIDC for delegation; MFA/step-up/SSO.", "Permission: deny by default; ownership→RBAC→ABAC/ReBAC; object authZ in the owning service; opaque IDs are not authZ; cache attributes, not \"allowed.\"", "API surface: validation allowlists, mass-assignment-safe binding, DTO responses, rate limits, safe errors, headers; injection/XSS/CSRF/SSRF defenses are architectural (parameterize, encode, SameSite+tokens, egress policy).", "Data & secrets: hashing vs encryption vs encoding; transit/rest/field layers; envelope+KMS+crypto-shred; vault+workload identity+rotation; never log secrets; privacy minimization/retention/deletion incl backups.", "Network/supply chain: private subnets, mTLS zero trust, per-service creds, egress control; dependencies/SBOM/signing/CI least-priv; config-as-code.", "Abuse & proof: rate limits/postures, stuffing/enumeration defenses, reset design; hash-chained audit; tests/drills/review per control.", "ShareBox's five links are five boundary failures; the fixes are five boundary designs. That is the whole chapter.", "Verify identity server-side. Authorize every object. Keep credentials short and revocable. Protect data and secrets at every crossing. Assume breach; keep the damage small. Prove it."],
+      selfAssessment: [],
+      content: `# Chapter 14 — Security Fundamentals for Backend Systems
+
+In Chapter 13, you learned where to draw service boundaries, who owns which data, and how services talk to each other. You ended with a question hanging over every boundary you drew:
+
+Who is allowed to cross this boundary, with what identity, and what protects the data on the other side?
+
+That is security. And notice where it lives: in the boundaries, the data ownership, the contracts, the edge, the caches, the queues, the logs. Security is not a scan you run at the end. It is a property of the architecture, the same way reliability was a property of the architecture in Chapter 11.
+
+This chapter teaches security at the level a backend/system designer needs: how identity flows, how permissions are enforced, how secrets and data are protected, how abuse is contained, and how all of that shows up in your diagrams and decisions. It does not teach exploitation. You will learn what attacks are, conceptually, so you can design against them — not how to perform them.
+
+One refrain for the whole chapter:
+
+Never trust the client. Verify identity server-side. Authorize every object access. Protect data at rest, in transit, and in use. Assume breach, and design so one leak stays small.
+
+## Why This Matters
+
+Because the failures are architectural, not cosmetic.
+
+A missing WHERE user_id = ? is an authorization bug that exposes every user's data. A 30-day JWT with no revocation turns one stolen token into a month-long breach. A log line containing an Authorization header turns your log vendor into an attack surface. A "private" backup bucket that is actually public defeats encryption-at-rest marketing. A fast password hash turns a leaked database into cracked passwords in hours, which then unlock other sites via credential stuffing.
+
+None of these are exotic exploits. They are design decisions — about identity lifetime, about where authorization is enforced, about what crosses trust boundaries, about what you store and log. That is exactly the level this course operates at.
+
+And the stakes compound: breaches destroy trust, trigger legal duties, and — per Chapter 11 — are availability incidents too. Security and reliability share tools (rate limits, blast radius, least privilege, drills) because they share a mindset: assume something will go wrong; make the damage small.
+
+## Prerequisites
+
+You should be comfortable with:
+
+- HTTP, cookies, headers, TLS, status codes (Chapters 2, 4, 12),
+
+- sessions and statelessness (Chapter 8),
+
+- APIs, idempotency, mass assignment hints (Chapter 4),
+
+- databases, password_hash columns, PII minimization (Chapter 5),
+
+- caching dangers for authZ (Chapter 7),
+
+- rate limiting, fail-open/closed, certs, blast radius (Chapters 11–12),
+
+- service boundaries, gateway coarse vs service fine authZ, data ownership (Chapters 12–13).
+
+This chapter connects those into a security architecture.
+
+# Start With a Real-World Problem
+
+ShareBox is a file-sharing startup. Users upload files, get a link, share it. Six engineers, moving fast. Let us walk one incident, link by link, and map each link to a section of this chapter.
+
+Link 1 — Enumeration + missing ownership. Files have sequential IDs: /files/1001, /files/1002. The endpoint checks login but not ownership: any logged-in user can fetch any ID. An attacker writes a loop over IDs and downloads thousands of private files. (§8–9: object-level authorization; IDOR.)
+
+Link 2 — Long-lived bearer token. The mobile app uses a JWT valid for 30 days, with no revocation list. A token stolen from one device works for a month, even after the user "logs out" (logout only clears the app's local copy). (§6: token lifetime and revocation.)
+
+Link 3 — Secrets in logs. Debug logging records full request headers, including Authorization: Bearer …. Logs ship to a third-party vendor with broad access. The attacker who phished one engineer's log account now harvests live tokens. (§16: never log secrets; §15: least-privilege access.)
+
+Link 4 — "Encrypted at rest," public backups. The database disk is encrypted. Nightly dumps go to an object-storage bucket that — through one misconfiguration — is public. Encryption at rest did not help: the dumps were plaintext files in a public bucket. (§14: encryption scope; §17: backup access control; Chapter 11's isolated backups.)
+
+Link 5 — Fast password hashes. Passwords were stored as unsalted SHA-256. The leaked dump is cracked at billions of guesses/second. Reused passwords unlock users' email and banking via credential stuffing. (§4: slow salted KDFs; §20: stuffing defenses.)
+
+Five links, one breach. Every link is a design choice, and every fix in this chapter is architectural: where authorization runs, how long credentials live, what crosses trust boundaries, what you store and log, who can reach backups.
+
+ShareBox will return as the design exercise. By the end, you will be able to draw its security architecture and defend every line.
+
+# Intuition
+
+Think of a secure office building.
+
+- Getting a badge at reception after showing ID = authentication: proving who you are.
+
+- Each door checking your badge for that room = authorization: proving you may enter here, every time, at the door — not once at reception.
+
+- The guard does not trust you shouting "I'm the CEO!" = never trust the client; identity is verified, not claimed.
+
+- Visitor logs and cameras = audit: who went where, when; tamper-evident.
+
+- The vault for sensitive files = encryption; the vault key is itself kept in a bigger vault = key management / envelope encryption.
+
+- Need-to-know access, even for staff = least privilege; a cleaner's badge opens closets, not the server room.
+
+- Staff corridors are not "trusted" just because they're inside = zero trust: internal doors still check badges.
+
+- Shredding old records on schedule = retention and deletion.
+
+- And when a badge is reported lost, reception deactivates it now = revocation — the thing ShareBox's 30-day JWT could not do.
+
+Notice: none of this is "a scanner at the end." It is how the building is designed. Same for software.
+
+# Core Concept
+
+## 1. Security as a Requirement
+
+### The classic triad, plus three
+
+| Property | Meaning | Example violation |
+| --- | --- | --- |
+| Confidentiality | Only authorized parties read data | IDOR leaks private files |
+| Integrity | Data/actions are not tampered with | Mass assignment sets is_admin=true |
+| Availability | System usable when needed (Ch 11) | DDoS / abuse takes it down |
+| Authentication (authN) | Verifying who | Forged identity |
+| Authorization (authZ) | Verifying may they | Logged-in user reads others' data |
+| Auditability | Proving what happened | No logs; breach undetectable |
+
+### Threat modeling, in four questions (keep it simple)
+
+- What are we building? (data flows, trust boundaries — draw them)
+
+- What can go wrong? (per flow: spoofing, tampering, disclosure, DoS, elevation)
+
+- What are we going to do about it? (a control per threat, placed in the architecture)
+
+- Did we do a good job? (tests, drills, review — Ch 11's "prove it" habit)
+
+You do not need a formal methodology. You need the habit of asking these per flow, at design time. That is the exercise at the end.
+
+### Practical use
+
+Write security NFRs next to performance NFRs (Ch 3): "authZ on every object access," "access tokens ≤ 15 min," "no secrets in logs," "backups isolated + encrypted," "audit all admin actions." Requirements drive design; "we'll do security later" is how ShareBox happened.
+
+## 2. Trust Boundaries: Never Trust the Client
+
+### Simple explanation
+
+A trust boundary is a line where data/control crosses from less-trusted to more-trusted. Every crossing must be validated and authorized.
+
+- [Browser/App]  ──boundary──▶ [Edge/Gateway] ──boundary──▶ [Service] ──boundary──▶ [DB]
+
+- untrusted                  coarse checks                fine authZ            least-priv creds
+
+### Rules
+
+- Identity is derived server-side from a verified session/token — never from a client-supplied user_id, role, or is_admin (Ch 4 mass assignment).
+
+- Validate everything crossing a boundary: schema, types, lengths, ranges, allowlists (§10–11).
+
+- Internal ≠ trusted. A compromised service or a spoofed internal call must not get god-mode. Authenticate and authorize every hop (zero trust, §18) — this is why Chapter 13's per-service data ownership matters: blast radius.
+
+- Assume breach: design so one leaked credential/token/service stays small (least privilege, short lifetimes, segmentation).
+
+## 3. Authentication Overview
+
+### Factors
+
+| Factor | Example |
+| --- | --- |
+| Something you know | password, PIN |
+| Something you have | phone (TOTP), hardware key, passkey |
+| Something you are | biometric (device-local) |
+
+MFA = two or more factors. It defeats password-only attacks (stuffing, phishing of passwords) because the attacker lacks the second factor. Step-up auth = require MFA only for sensitive actions (change email, payout) — usability trade-off (§Trade-offs).
+
+SSO: one identity provider authenticates; many apps trust it (via OIDC/SAML, §7). Reduces password sprawl; concentrates risk — protect the IdP like Tier-1 (Ch 11).
+
+### authN vs authZ, the distinction that matters most
+
+|  | authN | authZ |
+| --- | --- | --- |
+| Question | Who are you? | May you do this to this object? |
+| Where | Edge/gateway (coarse) + service | Service, per request, per object |
+| Failure | 401 | 403 (or 404 to hide existence, Ch 4) |
+| Common bug | none | "authenticated ⇒ allowed" (ShareBox Link 1) |
+
+Being logged in is not permission. This single sentence prevents the most common API breach.
+
+## 4. Password Storage
+
+### Threat model
+
+Assume the user table will leak (ShareBox Link 5). Password storage must make a leak useless: attackers must not recover passwords, and must not use them elsewhere.
+
+### The rules
+
+- Never plaintext. Never reversible encryption. You never need to read a password, only verify it.
+
+- Never fast hashes (MD5/SHA-1/SHA-256), salted or not. GPUs do billions/sec.
+
+- Use a slow, salted password KDF: Argon2id (preferred), scrypt, or bcrypt.
+
+- Salt: random per-user value, stored with the hash → defeats rainbow tables and makes identical passwords hash differently.
+
+- Work factor: tuned so one hash ≈ 100–300 ms on your hardware. Legit login: one hash. Attacker: billions of guesses × 100 ms each = economically hopeless.
+
+- Memory-hard (Argon2/scrypt) also defeats GPU/ASIC parallelism.
+
+- Pepper (optional): a server-side secret key mixed in, stored in KMS not the DB → a DB-only leak is offline-uncrackable without the pepper. Defense in depth.
+
+- Verify by re-hashing the candidate with the stored salt/params and constant-time comparing.
+
+- On parameter upgrade, re-hash transparently at next successful login.
+
+- Breach response: force reset, invalidate sessions, notify (§20).
+
+### Login-side defenses (the other half)
+
+- Rate limit per account + per IP + global (Ch 11 token bucket); exponential backoff / lockout-with-care (avoid DoS-locking victims).
+
+- Generic errors: "invalid email or password" — no user enumeration (§20).
+
+- Breached-password check at signup/reset (k-anonymity range lookup concept) → reject known-compromised passwords.
+
+- MFA / passkeys → password alone insufficient.
+
+- Credential stuffing defense: device/IP signals, step-up challenges, breached-password rejection (§20).
+
+### Practical use
+
+users.password_hash stores the KDF output string (algorithm + params + salt + hash). Never log it, never return it in any API response (Ch 4 DTO allowlist).
+
+## 5. Sessions (Server-Side)
+
+### How it works (recap Ch 8, now security lens)
+
+Login verifies credentials → server creates a session record in a shared store → issues a random session ID (≥ 128 bits entropy) in a cookie → each request the server looks up the session → identity derived server-side.
+
+### Cookie flags (non-negotiable for browser sessions)
+
+| Flag | Purpose |
+| --- | --- |
+| Secure | only sent over HTTPS |
+| HttpOnly | JavaScript cannot read it → blunts XSS token theft |
+| SameSite=Lax (or Strict) | not sent on cross-site requests → blunts CSRF (§12) |
+| Path/Domain scoped | minimal scope |
+
+### Lifecycle rules
+
+- Rotate the session ID on login and on privilege change → defeats session fixation (attacker pre-sets a known ID; if you keep it post-login, their ID becomes authenticated).
+
+- Idle timeout + absolute timeout (e.g., 30 min idle / 12 h absolute).
+
+- Logout = delete the server-side session (not just clear the cookie). This is revocation — the thing JWTs struggle with (§6).
+
+- On password change/reset: invalidate all other sessions.
+
+- Session store is now Tier-1 (Ch 11): replicate, timeout, degrade honestly (force re-login) — never "fail open" to anonymous.
+
+### CSRF note
+
+Cookies are auto-sent by the browser → cross-site forged requests (§12). SameSite + CSRF tokens + Origin checks are the defense. Bearer-header APIs are less CSRF-prone but more XSS-exposed if tokens live in JS-readable storage (§6).
+
+## 6. Tokens: Opaque, JWT, Refresh, Revocation
+
+### Opaque vs self-contained
+
+|  | Opaque token | JWT (self-contained) |
+| --- | --- | --- |
+| Looks like | random string | header.payload.signature (base64url) |
+| Validation | lookup at auth server / store | verify signature locally + claims |
+| Revocation | easy (delete record) | hard (valid until exp unless extra machinery) |
+| Scaling | store dependency (Ch 8/11) | CPU-local, no per-request store hop |
+| Contents | none client-readable | payload is readable by anyone — never put secrets in it |
+
+JWT = signed, not encrypted. Signature proves issuer + integrity, not confidentiality. Treat the payload as public.
+
+### Claims to verify (every request)
+
+iss (expected issuer), aud (this API), exp/nbf (time, small clock skew), sub (user), signature with pinned algorithm allowlist and the issuer's key (JWKS by kid). Never accept alg=none; never let the token choose the algorithm (algorithm-confusion attacks). Cache JWKS with rotation (Ch 7 TTL discipline).
+
+### Lifetime pattern (the ShareBox Link 2 fix)
+
+- Access token: 5–15 minutes. Short blast radius if stolen.
+
+- Refresh token: days–weeks, rotating. Stored securely (HttpOnly cookie for web; Keychain/Keystore for mobile). Each use issues a new refresh and invalidates the old.
+
+- Reuse detection: if an old refresh is presented again → theft signal → revoke the whole token family, force re-login.
+
+- Revocation strategies for access tokens: short life (primary); denylist jti until exp for logout/ban (tiny: rate × TTL); or per-user token_version claim checked against a store (hybrid: local verify + one cheap lookup when needed).
+
+- Logout must actually revoke (refresh family + denylist), not just clear client storage.
+
+### Storage & theft
+
+Bearer = whoever bears it. Web: prefer HttpOnly cookie (or BFF, Deep Dive 3); if SPA holds tokens, keep access in memory, refresh via HttpOnly cookie — not localStorage (XSS reads it). Mobile: OS secure storage. Bind tokens to client where possible (mTLS-bound / DPoP concept) so a stolen token alone is insufficient. Detect anomalies (impossible travel, device change) → step-up.
+
+## 7. OAuth 2.0 / OIDC, Conceptually
+
+### The problem it solves
+
+Delegation without sharing passwords. "Let this app read my photos" should not mean giving it your Google password. OAuth is the valet key: limited scope, limited life, revocable.
+
+### Roles
+
+Resource owner (user), client (the app), authorization server (IdP), resource server (the API). OIDC adds an ID token (who the user is) on top of OAuth's access token (what the app may do) — that is "Login with Google."
+
+### Authorization Code + PKCE (the flow to know)
+
+- 1. Client generates code_verifier (random); challenge = hash(verifier).
+
+- 2. Redirect user to IdP: /authorize?client_id&redirect_uri&scope&state&code_challenge
+
+- (state = CSRF protection; redirect_uri must EXACTLY match registered allowlist)
+
+- 3. User authenticates at IdP (client never sees the password); consent to scopes.
+
+- 4. IdP redirects back: ?code=…&state=…  (client verifies state)
+
+- 5. Client POSTs code + code_verifier to /token (back channel).
+
+- 6. IdP returns access_token (+ id_token for OIDC, + refresh if allowed).
+
+Why PKCE: the front-channel code could be intercepted (e.g., mobile custom scheme); without the verifier it is useless. Public clients (mobile/SPA) cannot keep a secret, so PKCE replaces it. Use code+PKCE always; never implicit; never password grant.
+
+### Scopes & machine clients
+
+Scopes limit what the access token may do (photos.read, not photos.delete). For server-to-server with no user: client credentials grant, ideally with mTLS-bound tokens (§18). Validate aud/iss/scopes at the API; coarse at gateway, fine at service (Ch 12–13).
+
+## 8. Authorization: Ownership, RBAC, ABAC
+
+### The rule
+
+Authorize every request, at the resource, deny by default. Gateway does coarse gates (valid token? scope? quota?); the service does the precise check because only it owns the object (Ch 13 data ownership).
+
+### Models, in evolution order
+
+| Model | Rule | Use when |
+| --- | --- | --- |
+| Ownership | object.owner_id == caller.id | user-owned resources (tasks, files) |
+| RBAC | role → permissions (admin may delete any) | staff/admin tiers; coarse |
+| ABAC | attributes/context (dept, time, device, resource tags) | fine, contextual policies |
+| ReBAC (brief) | relationships (editor of folder containing file) | sharing/collaboration graphs |
+
+Start with ownership; add RBAC for staff; add ABAC/ReBAC when sharing/context demands. Least privilege: default deny; grant the minimum; per-service DB credentials scoped to their schema (Ch 13) so a compromised service cannot read others' tables.
+
+### Caching authZ (Ch 7 danger, recap)
+
+Cache roles/attributes with short TTL if needed; check resource ownership at action time (or cache with version/invalidation on grant changes). Never cache "allowed" for long — revoked permissions must take effect fast (ShareBox-class risk).
+
+## 9. IDOR: The #1 API Bug
+
+Insecure Direct Object Reference: the API takes an object ID and forgets the ownership/permission check. ShareBox Link 1.
+
+GET /files/1002   → authenticated ✓, ownership ✗ → leak
+
+Fix: WHERE id = ? AND owner_id = ? (or a grant-table check) on every read/write/list. Opaque IDs (UUIDs) reduce enumeration but are NOT authorization — a leaked/shared ID still must be checked. Test explicitly: can user A read/modify B's object by swapping IDs? Add it to your test suite; alert on 403/404 spikes (enumeration signal, §20).
+
+## 10. The API Security Checklist
+
+Per endpoint (Ch 4 contracts, now security):
+
+- HTTPS only + HSTS; certs automated (Ch 11–12).
+
+- authN verified server-side; identity derived, not claimed.
+
+- authZ per object (§8–9), deny by default.
+
+- Input validation: schema, types, lengths, ranges, allowlists; reject unknown fields or ignore explicitly.
+
+- Mass assignment prevention: bind only allowlisted fields; server derives user_id, role, created_at, status transitions. Never let the body set is_admin.
+
+- Response allowlist (DTO): never return password_hash, internal notes, tokens, other users' fields. Excessive data exposure is a breach even with authZ.
+
+- Rate limits/quotas per user/IP/key/endpoint (Ch 11); expensive endpoints tighter.
+
+- Safe errors: no stack traces/SQL; generic auth errors; correlation ID for support (Ch 11).
+
+- Security headers (browser): Content-Security-Policy, X-Content-Type-Options: nosniff, Referrer-Policy, frame-ancestors; CORS is not auth — it controls browser read access, the server must still authZ.
+
+- Audit security-relevant events (§16).
+
+## 11. Injection: Never Concatenate Untrusted into Interpreters
+
+### Concept
+
+Attacker-supplied data becomes code in an interpreter: SQL, shell, OS path, template, log, NoSQL query.
+
+### Defenses (architectural)
+
+- SQL: parameterized queries / prepared statements always; ORM safely. Values are parameters, never string-built. Identifiers (ORDER BY column, table names) cannot be parameterized → allowlist them. (ShareBox-class bug: ORDER BY \${req.sort}.)
+
+- Shell: avoid shell; use argument arrays; never interpolate user input into commands.
+
+- Path: allowlist + canonicalize; reject ...
+
+- NoSQL/LDAP/template: same principle — structured APIs, not string building.
+
+- Log injection: encode newlines/control chars; structured logs (§16).
+
+- Defense in depth: WAF (Ch 12) as seatbelt, not brakes; least-priv DB user so even a successful injection reads little (Ch 13).
+
+Principle: untrusted data is data, never code. Parameterize values; allowlist identifiers.
+
+## 12. XSS and CSRF, Conceptually
+
+### XSS (Cross-Site Scripting)
+
+Attacker script runs in your origin in a victim's browser (stored in a comment, or reflected in a page). It can read JS-readable tokens, act as the user.
+
+Defenses: output encoding by context (HTML/attr/JS/URL); CSP to restrict script sources; HttpOnly cookies so tokens aren't JS-readable; sanitize rich text with a proven allowlist sanitizer; never innerHTML untrusted.
+
+### CSRF (Cross-Site Request Forgery)
+
+Browser auto-sends cookies cross-site → a malicious page triggers a state-changing request as the logged-in user.
+
+Defenses: SameSite=Lax/Strict; CSRF token (synchronizer or double-submit) on state-changing cookie-auth requests; check Origin/Referer; use GET safely (Ch 4). Bearer-header APIs are less CSRF-prone (header not auto-sent) but shift risk to XSS token theft — hence storage rules (§6).
+
+## 13. SSRF: When Your Server Fetches Attacker URLs
+
+### Concept
+
+Your server fetches a user-supplied URL (image fetch, PDF render, webhook delivery — Ch 4!). Attacker points it at internal targets: cloud metadata (169.254.169.254), admin panels, databases. Metadata can return instance credentials → full compromise.
+
+### Defenses (layers)
+
+- Allowlist destinations where possible (webhook hosts registered/verified).
+
+- Block private/link-local/loopback ranges (RFC1918, 169.254.0.0/16, ::1, etc.) after DNS resolution (rebinding defense: resolve then check, pin the IP).
+
+- Egress proxy with policy; no arbitrary outbound from app subnets (Ch 12 NAT/SG).
+
+- Harden metadata (session-token style, IMDSv2-like) so a bare GET can't steal creds.
+
+- Least-priv instance role so even stolen creds are small (Ch 11 blast radius).
+
+- Presigned direct uploads (Ch 4/9) avoid server-side arbitrary fetch entirely.
+
+## 14. Encryption: In Transit, At Rest, Field-Level
+
+### Hashing vs encryption vs encoding (the table people get wrong)
+
+|  | Reversible? | Key? | Use |
+| --- | --- | --- | --- |
+| Encoding (base64) | yes, no key | no | representation, not security |
+| Hashing / KDF | no | (pepper optional) | passwords, integrity, IDs |
+| Encryption | yes, with key | yes | confidentiality of data you must read back |
+
+### Layers
+
+- In transit: TLS everywhere external; internal per Ch 12 pattern (A/B/D). mTLS for service identity (§18).
+
+- At rest: disk/DB/storage encryption protects stolen media, not a public bucket or an over-privileged app. Access control still required (ShareBox Link 4).
+
+- Field-level: encrypt high-sensitivity fields (SSN, bank details, reset tokens at rest as hashes) in the app before storage. Trade-off: breaks querying/indexing on those fields; use deterministic encryption or blind indexes only when needed, carefully.
+
+### Envelope encryption + KMS (the scalable pattern)
+
+- DEK (data key) encrypts the data.
+
+- KEK (master key, in KMS/HSM) encrypts the DEK.
+
+- Store encrypted DEK beside ciphertext.
+
+- Decrypt: KMS unwrap DEK (cache it) → decrypt data.
+
+- Rotate KEK = re-wrap DEKs only (not re-encrypt all data).
+
+- Crypto-shred = delete a user's DEK → their data (incl. backups) unreadable (§17).
+
+KMS gives audit, access control, rotation, and keeps keys out of app code/DB. Cache DEKs to avoid a KMS call per read (scaling, below).
+
+## 15. Secrets Management
+
+### Rules
+
+- No secrets in code, repos, images, URLs, logs, client bundles. Env vars are a delivery mechanism, not a vault; committed .env is a breach.
+
+- Secret manager / KMS as source of truth; apps fetch at runtime with workload identity (no static bootstrap secret where possible).
+
+- Short-lived, issued credentials (DB creds issued per service/session, Ch 13 least privilege) beat long-lived static passwords.
+
+- Rotation with dual-key/dual-credential windows (accept old+new, then retire old) → zero-downtime (Deep Dive 8).
+
+- Least privilege per secret: service A's DB user reads only A's schema; CI can deploy but not read prod secrets.
+
+- Leak detection: secret scanning in repos/CI/logs; on leak → rotate immediately, purge, audit usage (ShareBox Link 3).
+
+- CI/CD: mask secrets, no secrets in build args/images, pin actions, least-priv deploy roles (§19).
+
+## 16. Audit and Security Logging
+
+### What to log (security events, full fidelity)
+
+authN success/failure, authZ denials, privilege/role changes, admin actions, data exports/deletions, secret access, config changes, token issuance/refresh/reuse-detection. Fields: who (verified identity), what (action + object), when, where (IP/device), result, correlation/trace ID (Ch 11/13).
+
+### What NEVER to log
+
+Passwords, tokens, Authorization/Cookie headers, session IDs, reset tokens, full PII, payment data. Redact at the logging library, allowlist fields, test it. ShareBox Link 3 is this rule violated.
+
+### Tamper evidence & access
+
+Append-only, hash-chained entries (each includes hash of previous) shipped to a separate account with write-only ingest and restricted read; retention per policy; alert on gaps. Audit logs are themselves sensitive → least-privilege access, encryption.
+
+### Volume
+
+Security events: full. High-volume reads: sample for ops, but keep security-relevant denials/admin full. Cost is a trade-off (§Trade-offs).
+
+## 17. Privacy and Data Protection
+
+- PII inventory: know what personal data you hold, where, why (data map across services/copies, Ch 13).
+
+- Minimization & purpose limitation: collect only what you need; don't store full card numbers — use provider tokens (Ch 5).
+
+- Retention schedules + deletion pipelines: soft→hard delete (Ch 5); the backup problem: backups can't be selectively edited → crypto-shred per-user DEK (§14) or backup expiry + tombstone replay on restore.
+
+- Anonymization vs pseudonymization: anonymized = irreversibly non-identifiable (out of scope); pseudonymized = still personal data (key exists). Don't confuse them.
+
+- Rights as APIs: access/export/delete endpoints with authZ + audit; compliance (GDPR-style) is a requirement (Ch 3), not legal advice here.
+
+- Copies: every event-carried copy/read-model/warehouse (Ch 13) inherits retention/deletion duties — track them in the data map.
+
+## 18. Network and Service-to-Service Security
+
+- Recap Ch 12: private subnets, SG allow-lists, NAT egress, origin hiding, TLS patterns, cert automation.
+
+- Zero trust east–west: every service call authenticated (mTLS service identity) and authorized (service allow-list + user context). Gateway verifies user token → passes identity context; service A calls B with its own mTLS identity + user context (token exchange / on-behalf-of); B authorizes both the service and the user. No "internal therefore trusted."
+
+- Per-service DB credentials scoped to schema (Ch 13) → compromised service reads little.
+
+- Egress control (SSRF, exfiltration); admin access via bastion/VPN + MFA; no public DB.
+
+- Segmentation = blast radius (Ch 11): cells/tenants so one compromise stays small.
+
+## 19. Supply Chain and Secure Deployment
+
+- Dependencies: lockfiles, pinned versions, automated vuln scanning + patch SLAs (patching is reliability, Ch 11); SBOM (inventory of components) so you can answer "are we affected?" in minutes.
+
+- Images/artifacts: minimal base images, scan, sign/verify provenance; no secrets in layers.
+
+- CI/CD: least-priv roles, masked secrets, protected branches, review for infra/config changes; rollback ready (Ch 11).
+
+- Config as code: review security-relevant config (bucket policies, SG rules, CORS, cookie flags) like code — ShareBox Link 4 was a config bug.
+
+- Secure defaults: frameworks' safe defaults on; debug off in prod; error pages generic.
+
+## 20. Abuse and Availability Security
+
+- Rate limiting (Ch 11 algorithms) per user/IP/key/endpoint; fail-open vs closed per endpoint (public reads open+alert; payments/auth closed).
+
+- Credential stuffing: breached-password rejection, MFA/passkeys, device/IP signals, step-up challenges, generic errors + uniform timing.
+
+- Enumeration: generic auth/reset responses ("if an account exists, we sent email"); opaque IDs plus authZ; alert on 403/404 spikes.
+
+- Password reset design (a classic weak point):
+
+- token: ≥128-bit random, single-use, TTL ~15 min, stored as a hash (like a password),
+
+- rate limit per account+IP; generic response; notify the user of the change;
+
+- on success: invalidate all other sessions/tokens; audit.
+
+- Scraping/DoS: WAF/bot rules + CDN absorption + shedding (Ch 11–12); security and reliability share these tools.
+
+- Webhooks out (Ch 4): SSRF defenses (§13), signatures, retries, idempotency (Ch 9).
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| authN / authZ | who you are / what you may do |
+| Trust boundary | line where validation/authZ must occur |
+| MFA / step-up | multiple factors; extra factor for sensitive acts |
+| SSO / IdP | one provider authenticates many apps |
+| KDF / salt / pepper | slow password hash; per-user random; server-side secret |
+| Session fixation | attacker pre-sets session ID; fix = rotate on login |
+| Cookie flags | Secure/HttpOnly/SameSite protections |
+| Opaque token / JWT | random lookup token / signed self-contained token |
+| Claims / JWKS / kid | token fields / issuer key set / key ID |
+| Refresh rotation / reuse detection | new refresh each use; old reuse ⇒ revoke family |
+| Denylist / token_version | revocation machinery for short-lived tokens |
+| OAuth / OIDC / PKCE / scopes | delegation / identity layer / code-binding / permissions |
+| RBAC / ABAC / ReBAC | role / attribute / relationship authorization |
+| IDOR | missing object-level authZ |
+| Mass assignment | client binds forbidden fields |
+| DTO / response allowlist | shape responses to expose only intended fields |
+| Injection / parameterize / allowlist identifiers | data-as-code bug; values as params; identifiers allowlisted |
+| XSS / CSP / output encoding | script in your origin; script policy; context encoding |
+| CSRF / SameSite / CSRF token | forged cookie request; cookie policy; synchronizer |
+| SSRF / metadata hardening | server fetches attacker URL; protect instance creds |
+| Envelope encryption / DEK / KEK / KMS | data key wrapped by master key in key service |
+| Crypto-shred | delete key ⇒ data unreadable incl backups |
+| Secret manager / workload identity / rotation | vault; no static bootstrap; dual-key rollover |
+| Audit hash chain / WORM | tamper-evident append-only logs |
+| PII / minimization / retention / anonymization | personal data; collect less; delete on schedule; irreversible |
+| Zero trust / mTLS / token exchange | verify every hop; mutual TLS; pass user context |
+| SBOM / provenance / signing | component inventory; origin proof; artifact verification |
+| Credential stuffing / enumeration | reused breached creds; probing existence |
+| Fail-open / fail-closed | limiter/auth failure posture per endpoint |
+
+# Mental Model
+
+- Per request:
+
+- TLS → edge coarse (authN, scope, quota, WAF) → service:
+
+- verify identity → validate input (allowlist) → authZ per object (deny default)
+
+- → least-priv data access → DTO response → audit → safe errors
+
+- Per credential:
+
+- short life → rotate → revoke on logout/change/theft → detect reuse/anomaly
+
+- Per datum:
+
+- classify → minimize → encrypt (transit/rest/field) → least-priv access
+
+- → retention + deletion (crypto-shred for backups) → track copies
+
+- Per boundary:
+
+- never trust client; internal ≠ trusted; mTLS + authZ every hop; least-priv creds
+
+- Per secret:
+
+- vault → workload identity → short-lived → rotate → never log
+
+- Prove it:
+
+- tests (IDOR, mass assignment, headers), drills (leak, reset abuse), review (config)
+
+Refrain: security is where identity, permission, data, and secrets cross boundaries — design those crossings.
+
+# Architecture Diagram
+
+## Trust-boundary map
+
+- [Browser/App] ──TLS──▶ [CDN/WAF/Gateway]
+
+- untrusted            coarse: authN, scope, quota, bot
+
+- │ identity context (verified)
+
+- ▼
+
+- [Service] ── fine authZ per object ──▶ [DB: per-service creds]
+
+- │  validate allowlist                least privilege
+
+- │  DTO response
+
+- ├──▶ [KMS/Secrets] (workload identity, short-lived)
+
+- ├──▶ [Audit sink: separate acct, hash-chain, redacted]
+
+- └──mTLS+authZ──▶ [Other service] (zero trust)
+
+## Session login flow
+
+- POST /login (HTTPS) → verify KDF → rotate session ID → store session (shared store)
+
+- → Set-Cookie: Secure; HttpOnly; SameSite=Lax → CSRF token issued
+
+- → each request: lookup session → identity → authZ per object → audit
+
+- logout: DELETE session server-side (+ CSRF token invalid)
+
+## JWT + refresh rotation
+
+- login → access(10m, signed) + refresh(rotating, HttpOnly/secure storage)
+
+- request → verify sig(alg allowlist, JWKS kid) + iss/aud/exp → service authZ
+
+- expiry → POST /refresh (old refresh) → new access + NEW refresh; old invalidated
+
+- old refresh reused ⇒ THEFT ⇒ revoke family + denylist jti + force re-login + audit
+
+- logout ⇒ revoke refresh family + denylist access jti until exp
+
+## OAuth code + PKCE
+
+- client: verifier→challenge; redirect /authorize(state, challenge, exact redirect_uri)
+
+- user authenticates at IdP (client never sees password); consent scopes
+
+- IdP → redirect ?code&state (client checks state)
+
+- client → /token (code + verifier, back channel) → access(+id_token)
+
+- API validates iss/aud/scope; gateway coarse, service fine
+
+## Envelope encryption
+
+- data ──DEK──▶ ciphertext ; DEK ──KEK(KMS)──▶ wrapped DEK (stored beside)
+
+- read: KMS unwrap (cache DEK) → decrypt
+
+- rotate KEK: re-wrap DEKs ; crypto-shred: delete user DEK → unreadable incl backups
+
+# Step-by-Step Request Flow
+
+## Flow A — Browser session: login → request → logout (failure notes per step)
+
+1. POST /login over HTTPS. Rate limit per acct+IP; generic error; breached-pw check.
+   ✗ stuffing → step-up/MFA; ✗ enumeration → uniform response/timing.
+2. Verify Argon2id (constant-time). ✗ wrong → generic 401, audit failure.
+3. ROTATE session ID (fixation defense); store session (idle+absolute TTL).
+4. Set-Cookie Secure/HttpOnly/SameSite=Lax; issue CSRF token.
+5. GET /tasks/123: lookup session → identity=42 (server-derived).
+   ✗ no session → 401. CSRF token required on state-changing cookie requests.
+6. authZ: WHERE id=123 AND owner_id=42 (or grant). ✗ → 403/404 + audit denial + alert spike.
+7. DTO response (no password_hash/internal fields). Audit read if sensitive.
+8. POST /logout: DELETE server session; clear cookie. ✗ store down → fail closed (re-login), never anonymous.
+9. Password change elsewhere ⇒ invalidate all other sessions.
+
+## Flow B — Mobile JWT: refresh rotation + reuse detection
+
+- 1. Login → access 10m + refresh R1 (secure storage).
+
+- 2. API: verify alg allowlist + JWKS(kid) + iss/aud/exp/nbf; sub=42; service authZ per object.
+
+- 3. exp → POST /refresh with R1 → access' + R2; R1 invalidated (stored hash).
+
+- 4. Attacker replays R1 (stolen earlier) → reuse detected → revoke family {R1,R2,…},
+
+- denylist active access jti, force re-login, audit + notify user.
+
+- 5. Logout → revoke family + denylist. Stolen access dies within ≤10m even if refresh missed.
+
+## Flow C — "Login with Google" (OIDC code+PKCE)
+
+- 1. App: verifier/challenge; state; redirect to Google (exact registered redirect_uri).
+
+- 2. User authenticates at Google; consent. App never sees password.
+
+- 3. Redirect ?code&state; app verifies state (CSRF). ✗ mismatch → abort.
+
+- 4. Back-channel /token with code+verifier → access + id_token.
+
+- 5. Validate id_token (iss/aud/exp/nonce) → create local session (Flow A) or issue own tokens.
+
+- ✗ redirect_uri misconfig / open redirect → code theft; allowlist exact URIs.
+
+# Simple Example
+
+TaskTracker endpoints, before → after:
+
+| Before (ShareBox-class) | After |
+| --- | --- |
+| GET /tasks/{id} login-only, sequential id | opaque id + owner_id check; 403/404 + audit |
+| POST /tasks binds body user_id,is_admin | DTO allowlist; server derives owner/role |
+| returns full row incl password_hash join | DTO response allowlist |
+| no rate limit | token bucket per user/IP; 429+Retry-After |
+| logs full headers | redacted structured logs; correlation ID |
+| 30-day JWT, client-side logout | 10m access + rotating refresh; server revocation |
+| SHA-256 passwords | Argon2id + salt (+pepper in KMS); breached-pw check |
+
+Each row is a boundary crossing fixed. That is the chapter in one table.
+
+# Practical Example
+
+Multi-service e-commerce (Ch 13), security lens:
+
+- Edge: TLS+HSTS, WAF count→block, gateway verifies user JWT (alg/iss/aud/exp), coarse scope+quota, injects verified identity context; strips client-supplied identity headers.
+
+- Services: fine authZ per object (Orders checks owner; Payments checks order linkage); DTO responses; per-service DB creds scoped to schema; input allowlists; mass-assignment-safe.
+
+- East–west: mTLS service identity + token exchange (user context); B authorizes service and user; no implicit internal trust; egress proxy (SSRF).
+
+- Secrets: vault + workload identity; short-lived DB creds; dual-key rotation; CI masked, least-priv.
+
+- Data: field-level encrypt bank details (envelope/KMS); backups isolated+encrypted, separate account; retention + crypto-shred for deletion rights; data map tracks event copies.
+
+- Audit: hash-chained sink, separate account, redacted; alert on authZ-denial spikes, refresh reuse, admin actions, secret access.
+
+- Abuse: rate limits per endpoint; fail-closed on payments/auth; credential-stuffing defenses; password reset per §20.
+
+Every Ch 13 boundary now has an identity, a permission, a secret posture, and an audit trail. That is security in the architecture.
+
+# Scaling Example
+
+Security costs at 10k rps, and how to pay them:
+
+- Session lookups: 10k/s on the session store → Tier-1 dependency (Ch 8/11): replicate, timeout, fail closed. JWT local verify shifts cost to CPU (µs–ms) + cached JWKS; revocation via short life + tiny denylist.
+
+- Denylist size = logout/ban rate × access TTL. 5k logouts/hour × 10 min ⇒ ~833 live entries — trivial. Short access life makes revocation cheap.
+
+- authZ data: ownership check is one indexed query (Ch 6); cache roles short-TTL; never cache "allowed" long (Ch 7). Grant changes invalidate.
+
+- KMS: per-read KMS call is expensive → envelope + cached DEKs; rotate KEK re-wraps DEKs only.
+
+- Audit: security events full (~1% of traffic); ops reads sampled; hash-chain ingest append-only; retention tiers.
+
+- Rate limiting: distributed counter (Ch 11) or approximate local + global; per-endpoint postures.
+
+- BFF/token-handler for web: keeps tokens server-side, cookie session at edge → revocation easy, XSS can't read tokens; one extra hop, worth it for first-party web.
+
+# Failure Scenario
+
+Detect / mitigate / recover / degrade:
+
+1. Stolen access token. Detect: anomaly (device/geo), user report. Mitigate: denylist jti, revoke refresh family, step-up. Recover: re-login; audit. Degrade: short TTL already bounds damage. 2. Refresh replay. Reuse detection ⇒ family revoke + notify + audit. Never "just issue another." 3. Session fixation. Rotate on login/privilege change; test it. 4. IDOR enumeration. authZ per object; opaque IDs; rate limit; alert 403/404 spikes; audit denials. 5. SQLi via ORDER BY \${sort}. Allowlist identifiers; parameterize values; least-priv DB user; WAF seatbelt. 6. Mass assignment is_admin. DTO allowlist; server-derived fields; audit role changes; test it. 7. Secrets in logs. Redaction at library + tests; scanning; on leak: rotate, purge, restrict log access, audit usage. 8. Public backup bucket. Block-public-access + encryption + separate account + inventory scans; config-as-code review. 9. SSRF webhook → metadata. Allowlist/block private after resolve; egress proxy; IMDSv2-style; least-priv instance role; rotate creds. 10. Expired cert. Automation + T-30/T-7 alerts (Ch 11 scheduled failure). 11. Rate limiter fail-open abuse. Per-endpoint posture; auth/payments fail closed; alert on limiter errors. 12. OAuth redirect misconfig. Exact allowlist; no open redirects; state+PKCE; monitor.
+
+# Trade-Offs
+
+1. Security vs usability. MFA everywhere = friction; step-up for sensitive acts balances. Passkeys reduce friction and raise security — prefer when possible. 2. Sessions vs JWTs (the big one). Sessions: easy revocation, store dependency. JWT: stateless scale, hard revocation. Hybrid (short access + rotating refresh + denylist) or BFF for web gets most of both. Choose by revocation needs, not fashion. 3. Short vs long token life. Short = small blast radius + refresh churn; long = ShareBox Link 2. Short access + rotating refresh is the default. 4. Encryption scope vs performance/queryability. Field-level protects sensitive fields but breaks indexing; encrypt what must be read back, hash what must only be verified, minimize what you store. 5. Audit completeness vs privacy/cost. Full security events, sampled ops reads; redact PII; retention tiers; audit logs are sensitive too. 6. Least privilege vs velocity. Per-service creds/policies slow initial setup; platform paved road (Ch 13) pays the toll so teams keep moving. 7. Fail-open vs closed. Public reads open+alert; auth/payments closed. Per endpoint, written down. 8. Opaque IDs vs enumeration. Opaque reduces probing but is not authZ; never substitute one for the other. 9. Central policy vs per-service enforcement. Central authoring/audit, service-side enforcement (only owner knows the object). Gateway-only fine authZ = IDOR factory.
+
+# Common Beginner Mistakes
+
+- "We have HTTPS, so we're secure." Transport only; authZ/secrets/at-rest remain.
+
+- JWT as a 30-day session with client-side logout (ShareBox Link 2).
+
+- Tokens in localStorage with XSS present; use HttpOnly cookie/BFF or memory+cookie-refresh.
+
+- authN at gateway, no object authZ in service → IDOR.
+
+- Sequential IDs as "security"; opaque IDs without ownership checks.
+
+- SHA-256/fast hashes for passwords; no salt; no work factor.
+
+- Rolling your own crypto; accepting token-chosen algorithms / alg=none.
+
+- Trusting the internal network; no mTLS/authZ east–west; shared god DB creds.
+
+- Secrets in committed env files, images, URLs, logs.
+
+- Logging Authorization/Cookie/PII (ShareBox Link 3).
+
+- CORS treated as authorization; client-side role checks.
+
+- Mass assignment: binding user_id/role/is_admin from body.
+
+- Security as a final pen-test instead of per-boundary design.
+
+- Password reset: long-lived reusable tokens stored plaintext, no rate limit, enumerable responses.
+
+- "Encrypted at rest" with public buckets / over-privileged apps.
+
+# Deep Dive
+
+## Deep Dive 1 — JWT verification checklist
+
+Pin alg allowlist; fetch JWKS by kid with cached rotation; verify signature before reading claims; check iss, aud, exp, nbf (small skew); require sub; reject alg=none/confusion; never trust unverified payload; denylist jti for revocation; log verification failures (attack signal).
+
+## Deep Dive 2 — Refresh rotation, concretely
+
+Store hash(refresh) + family id + device meta. On refresh: mark old used, issue new in same family. If a used refresh appears ⇒ theft ⇒ revoke family + denylist access + notify. Bind to device where possible; absolute family expiry; audit every rotation/reuse.
+
+## Deep Dive 3 — Sessions vs JWT vs BFF matrix
+
+| Client | Prefer | Why |
+| --- | --- | --- |
+| First-party web/SPA | BFF: tokens server-side, HttpOnly cookie session | revocation easy; XSS can't read tokens; CSRF handled |
+| Native mobile | short JWT + rotating refresh in Keychain/Keystore | offline verify; secure storage |
+| Partner/server | OAuth client-credentials + mTLS-bound tokens | machine identity, scopes, rotation |
+| Internal service | mTLS + token exchange (user context) | zero trust, least priv |
+
+## Deep Dive 4 — Envelope + crypto-shred, steps
+
+Per-user (or per-object) DEK; wrap with KMS KEK; store wrapped DEK; cache unwrapped DEK with TTL. Delete request ⇒ delete DEK ⇒ ciphertext (incl backups) unreadable; tombstone metadata; audit. Solves Ch 5/11 backup-deletion problem elegantly.
+
+## Deep Dive 5 — Password reset, full design
+
+128-bit random token; store hash; single-use; 15-min TTL; rate limit acct+IP; generic response; notify email; on success invalidate all sessions/refresh families; audit; SSRF-safe email links; no token in logs/URLs beyond the one necessary (prefer POST form for the actual reset).
+
+## Deep Dive 6 — SSRF defense layers
+
+Register/verify webhook hosts; resolve-then-check-and-pin IP; block private/link-local/loopback; egress proxy policy; IMDSv2-style metadata; least-priv instance role; presigned uploads avoid fetch; alert on blocked egress.
+
+## Deep Dive 7 — authZ evolution
+
+Ownership → RBAC (staff) → ABAC (context) → ReBAC (sharing graphs). Central policy authoring + service enforcement; cache attributes short-TTL, check object at action time; invalidate on grant change; test A→B swaps; audit denials.
+
+## Deep Dive 8 — Zero-downtime secret rotation
+
+Dual-accept window: issue new cred/key, accept old+new, migrate clients, retire old, audit. KMS KEK rotation re-wraps DEKs; DB creds issued short-lived via workload identity (no static secret to rotate). CI masked; scanning catches regressions.
+
+## Deep Dive 9 — Audit hash chain schema
+
+{seq, ts, actor, action, object, ip, result, trace_id, prev_hash, hash}; append-only ingest to separate account; alert on gaps; restricted read; retention tiers; redaction tested. Tamper-evident, not tamper-proof — pair with access control.
+
+# Active Learning Checks
+
+## Think About It
+
+Q: Why is "we use HTTPS" not a security architecture? A: It protects transport only. authZ, secrets, at-rest access, token lifetime, logging, abuse remain — ShareBox had HTTPS and still breached.
+
+## Predict
+
+Q: 30-day JWT, user clicks logout (client clears storage). Token stolen earlier. What happens? A: Still valid for up to 30 days; logout didn't revoke. Fix: short access + rotating refresh + server revocation/denylist.
+
+## Find the Failure
+
+Q: GET /files/1002 returns another user's file to a logged-in attacker. Name the bug and the one-line fix. A: IDOR / missing object authZ. WHERE id=? AND owner_id=? (or grant check) on every access.
+
+## Find the Bottleneck
+
+Q: 10k rps, every request does a session-store lookup; store latency spikes. Effect and two fixes? A: Tier-1 dependency cascade (Ch 11). Replicate/timeout/fail-closed; or JWT local verify + cached JWKS + tiny denylist; or BFF with cached session.
+
+## Compare
+
+Q: First-party web: cookie session vs JWT in localStorage? A: Cookie session (or BFF): HttpOnly blocks XSS theft, revocation easy, CSRF handled via SameSite+token. localStorage JWT is XSS-readable and hard to revoke.
+
+## Design This
+
+Q: Password reset flow. A: §20/Deep Dive 5: random single-use 15-min token stored hashed; rate limit; generic response; notify; invalidate sessions on success; audit; no enumeration.
+
+# Architecture Exercise
+
+## Weak Design
+
+- GET /users/{id}/orders      → login-only, sequential id, no ownership, no rate limit
+
+- POST /users/{id}/profile    → binds body {role, is_admin, user_id}
+
+- POST /login                 → SHA-256, distinct "user not found" vs "wrong password"
+
+- Logs                        → full request headers incl Authorization
+
+- Tokens                      → 30-day JWT, client-side logout
+
+- Backups                     → "encrypted DB" dumps in public bucket
+
+Task: fix per boundary, prioritized.
+
+## Hints
+
+H1 Requirements: authZ per object; short credentials; no secrets in logs; isolated backups; slow KDFs. H2 Architecture: gateway coarse + service fine authZ; DTO allowlists; server-derived identity/role; session or short-JWT+refresh with revocation. H3 Data/secrets: Argon2id+salt(+pepper/KMS); vault+workload identity; backups private+encrypted+separate account; field-level for sensitive. H4 Abuse/audit: rate limits (fail-closed auth); generic errors; reset per §20; redacted hash-chained audit; tests for IDOR/mass assignment/headers.
+
+## Improved Direction
+
+The Simple Example table + Practical Example architecture, applied endpoint-by-endpoint, with tests proving each fix. Prioritize: object authZ + mass assignment (active leak) → credential lifetime/revocation → secrets/logging → backups → KDF upgrade at next login → abuse/audit.
+
+# Design Exercise: Secure ShareBox (Threat Model + Architecture)
+
+Problem: redesign ShareBox security end-to-end. Users upload/share files; web + mobile + partner API; sensitive documents; 6 engineers. Produce: assets, attackers, trust boundaries, per-flow controls, auth choices, data protection, abuse/audit.
+
+## Steps
+
+1. Four questions. Building: upload/store/share/download, accounts, sharing. Wrong: enumeration/IDOR, token theft, secrets in logs, public backups, cracked passwords, SSRF via preview/webhooks, abuse/scraping. Do: controls below. Good: tests + drills + review.
+
+2. Assets & attackers. Assets: file contents, share links, credentials/tokens, PII, backups, secrets. Attackers: anonymous scanners, malicious logged-in user, token thief, compromised engineer/log account, malicious partner. Boundaries: client→edge, edge→service, service→storage/DB, service→service, CI→prod, backups.
+
+3. Auth choices (the compare exercise).
+
+| Client | Choice | Why |
+| --- | --- | --- |
+| Web | BFF + HttpOnly cookie session | revocation, XSS-safe, CSRF handled |
+| Mobile | 10-min JWT + rotating refresh (secure storage) | offline verify, reuse detection |
+| Partner | OAuth client-credentials + mTLS-bound tokens, scopes | machine identity, least priv |
+
+4. Per-flow controls.
+
+- Upload: presigned PUT (Ch 4/9), short TTL, size/type limits, server derives owner; async malware scan (Ch 9) before "ready".
+
+- IDs: opaque; ownership/grant check on every access (IDOR fix).
+
+- Share links: capability tokens — ≥128-bit random, expiring, revocable, optional password, no listing; download via short-lived presigned GET after grant check.
+
+- Download: authZ → presigned GET (minutes); audit sensitive reads.
+
+- Preview/webhooks: SSRF layers (§13).
+
+5. Data protection. Envelope encryption per-user DEK (KMS); backups encrypted, private, separate account, isolated creds; retention + crypto-shred for deletion rights; data map tracks copies; DTO responses; no secrets in logs (redaction tested).
+
+6. Secrets/ops. Vault + workload identity; short-lived storage/DB creds; dual-key rotation; CI least-priv, masked, scanning; config-as-code review (bucket policies!); cert automation.
+
+7. Abuse/audit. Rate limits per endpoint (fail-closed auth); credential-stuffing defenses; generic errors; reset per §20; hash-chained audit sink separate account; alert on denial spikes, refresh reuse, admin actions, secret access, blocked egress.
+
+8. Prove it. Tests: A→B IDOR swaps, mass assignment, cookie flags, JWT alg/claims, reset single-use/TTL, SSRF blocks, log redaction. Drills: token leak, log-account compromise, public-bucket detection. Review: config diffs.
+
+## Hints (if solving first)
+
+H1: assets + boundaries first; controls attach to crossings. H2: opaque IDs ≠ authZ; capability links are bearer secrets — treat like tokens. H3: short lifetimes everywhere (access, presign, share, reset) make revocation cheap. H4: the backup/public-bucket and log-leak links are access control failures, not encryption failures.
+
+Final solution: the above, with the auth table and per-flow controls. The senior parts: capability-link treatment, crypto-shred for backups, redaction tested, and proof per control.
+
+# Practice Questions
+
+## Conceptual
+
+- CIA + authN/authZ/audit? 2. Trust boundary rules? 3. authN vs authZ table? 4. Why slow salted KDFs; salt vs pepper? 5. Cookie flags and purposes? 6. Session fixation fix? 7. Opaque vs JWT trade-offs? 8. JWT claims to verify; why payload is public? 9. Access/refresh lifetimes; rotation; reuse detection? 10. Revocation strategies? 11. OAuth roles; code+PKCE why; scopes? 12. OIDC vs OAuth? 13. Ownership/RBAC/ABAC/ReBAC when? 14. IDOR fix; opaque IDs role? 15. Mass assignment fix? 16. API checklist (name 6)? 17. Injection principle; identifier allowlist? 18. XSS vs CSRF defenses? 19. SSRF layers? 20. Hashing vs encryption vs encoding? 21. Envelope DEK/KEK/KMS; crypto-shred? 22. Secrets rules; rotation? 23. Audit what/never; hash chain? 24. Privacy: minimization/retention/deletion incl backups? 25. Zero trust east–west; fail-open/closed?
+
+## Scenario
+
+S1. 30-day JWT, client logout, stolen token. Fix? (short access + rotating refresh + denylist/family revoke; server logout.) S2. GET /files/{id} login-only. Bug + fix + test? (IDOR; owner/grant check; A→B swap test; alert spikes.) S3. Logs contain Authorization headers; vendor account phished. Immediate + permanent? (rotate/revoke tokens, purge, restrict; redaction at library + tests + scanning.) S4. "Encrypted DB" but public plaintext dumps. Why encryption didn't help + fix? (access control failure; private+encrypted+separate account+config review.) S5. Webhook fetch hits metadata, creds stolen. Layers? (allowlist/block private after resolve, egress proxy, IMDSv2, least-priv role, rotate.)
+
+## Calculations
+
+C1. 5k logouts/hour, access TTL 10 min ⇒ live denylist entries? (~833; short life makes revocation cheap.) C2. KDF tuned 100 ms/hash ⇒ guesses/s/core vs SHA-256 (billions)? (~10/s/core; attacker economics collapse; memory-hard defeats GPUs.)
+
+# Interview Questions
+
+Q1. "authN vs authZ?" Who vs may; where each runs; 401 vs 403/404; "logged in ≠ allowed." Q2. "Sessions vs JWT — choose and defend." Revocation vs stateless; hybrid short+refresh+denylist; BFF for web; storage rules; scaling math. Q3. "How do you store passwords?" Argon2id/scrypt/bcrypt, salt, work factor ~100–300 ms, pepper/KMS, constant-time, upgrade at login, breached check, rate limit, MFA. Q4. "Explain OAuth code+PKCE." Roles, delegation, front/back channels, state, PKCE binding, exact redirect allowlist, scopes; OIDC id_token; never implicit/password grant. Q5. "Prevent IDOR?" Object authZ per request at owner service; opaque IDs辅助; tests; audit/alert; gateway-only authZ is the bug. Q6. "Design secure password reset." Random single-use 15-min hashed token; rate limit; generic; notify; invalidate sessions; audit; no enumeration. Q7. "Secrets management?" Vault, workload identity, short-lived, dual-key rotation, least priv, never in code/logs/images/URLs, scanning, CI masking. Q8. "Service-to-service security?" mTLS identity + authZ + token exchange user context; per-service creds; zero trust; egress control; segmentation. Q9. "Encryption at rest vs field-level vs hashing?" Layers; envelope/KMS; crypto-shred; hash passwords; encryption≠access control (public bucket). Q10. "How do you threat model?" Four questions; assets/boundaries; per-flow controls; proof (tests/drills/review); ShareBox walkthrough. Q11. "Rate limiting & credential stuffing?" Algorithms/postures; breached check, MFA, signals, generic errors/timing; enumeration alerts; reset design.
+
+# Self-Check
+
+Can you:
+
+- place authN/authZ on a diagram and say where each runs and why?
+
+- defend a password-storage scheme with salt/work-factor/pepper and login-side defenses?
+
+- walk session login with rotation/flags/revocation and JWT refresh with reuse detection?
+
+- explain code+PKCE and why implicit/password grants are out?
+
+- fix an IDOR and a mass-assignment endpoint and write the tests?
+
+- list SSRF layers and the injection principle?
+
+- draw envelope encryption and explain crypto-shred for deletion rights?
+
+- specify secrets rotation with zero downtime and log redaction with tests?
+
+- design a password-reset flow end-to-end?
+
+- choose auth per client (web BFF / mobile JWT / partner client-creds) and defend it?
+
+- run the four threat-model questions on ShareBox and attach a control per crossing?
+
+Weak spots → reread: §4–7 (credentials), §8–10 (authZ/API), §13–17 (SSRF/data/secrets/audit/privacy), Deep Dives 1–5.
+
+# DSA/Backend/Coding Connection
+
+| Programming Concept | Security Connection |
+| --- | --- |
+| Slow KDF / work factor | attacker economics (10/s vs billions/s) |
+| Constant-time compare | timing-safe verification |
+| HMAC / signature verify | JWT/session/share-link integrity |
+| Allowlist validation / schema | input boundaries, identifier allowlists |
+| Typed DTOs / serialization allowlist | mass-assignment & exposure prevention |
+| State machine | OAuth flow, refresh rotation, reset single-use |
+| TTL caches | JWKS, denylist, DEK cache, share links |
+| Token bucket | rate limiting / abuse (Ch 11) |
+| Append-only hash chain | tamper-evident audit |
+| Key hierarchy (envelope) | DEK/KEK, rotation, crypto-shred |
+| Capability references (unguessable) | share links, presigned URLs, reset tokens |
+| Idempotency | refresh rotation, reset single-use, webhook retries |
+| Parameterized queries as typed interfaces | injection prevention |
+
+Implement: a token-bucket limiter; a refresh-rotation store with reuse detection; a redaction middleware with tests; an envelope-encrypt/decrypt helper with DEK caching. Four small programs that make this chapter permanent.`,
+    },
+    {
+      slug: "chapter-15-observability-operations-and-incident-management",
+      title: "Chapter 15 — Observability, Operations, and Incident Management",
+      summary: "Because in a distributed system, users report symptoms, not causes.",
+      difficulty: "beginner",
+      estimatedMinutes: 41,
+      order: 14,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should understand:", "monitoring vs observability, and why distributed systems need the latter,", "the three pillars — logs, metrics, traces — and the question each answers,", "the four golden signals and the RED / USE methods,", "structured logging, levels, context, correlation IDs, redaction, and cost,", "metric types, percentiles, why averages lie, and cardinality,", "spans, trace context propagation across HTTP and queues, and sampling,", "profiling, lightly,", "how to correlate logs, metrics, and traces into one investigation,", "dashboards designed for 3 AM,", "alerting on symptoms, severity, page vs ticket, and alert fatigue,", "SLI, SLO, SLA, error budgets, and burn-rate alerts,"],
+      prerequisites: [],
+      whereItFits: "Because in a distributed system, users report symptoms, not causes.",
+      keyTakeaways: ["Observability makes a distributed system's state visible; operations makes running it safe.", "Emit: structured logs (redacted, IDs), RED/USE metrics (histograms, bounded labels), traces (propagated across sync+async), exemplars.", "Correlate: trace_id joins; change markers; one request, three views.", "Visualize: 3AM dashboards (symptom→scope→layer→change→next).", "Alert: symptoms, burn-rate, severity, runbook links; fight fatigue.", "SLOs: precise SLI, error budget, burn alerts, policy — reliability as a number.", "Operate: health checks tuned; canary/flags/rollback; incident roles; mitigate first; blameless postmortems; capacity/load/chaos tests.", "Debug: scope→change→layer→trace→compare→mitigate→verify→learn.", "The green dashboard becomes a nine-minute fix. That is the point.", "Metrics tell you something is wrong. Logs tell you what. Traces tell you where. Changes tell you why. SLOs tell you whether to act. And mitigate first."],
+      selfAssessment: [],
+      content: `# Chapter 15 — Observability, Operations, and Incident Management
+
+In Chapter 14, you learned to secure the boundaries: verify identity, authorize every object, keep credentials short and revocable, protect data and secrets, and emit audit events. You ended with a promise: a secure, reliable system you cannot see into is still a mystery.
+
+This chapter keeps that promise.
+
+Chapter 11 gave you the tools to survive failure. Chapter 13 gave you services, queues, and sagas that span machines and time. Chapter 14 gave you security events worth watching. But none of those help if, at 3 AM, you cannot answer:
+
+Is the system healthy right now? Which requests are slow, and where is the time going? What changed just before this started? Is this bad enough to wake someone up? What do we do first?
+
+That is observability and operations. It is the discipline of making a system's internal state visible from its outputs, and then running it safely: alerting, deploying, responding to incidents, learning, and planning capacity.
+
+This chapter completes Part III. After it, you will have the full engineering toolkit — and Part IV will use all of it to design real systems.
+
+One refrain:
+
+Metrics tell you something is wrong. Logs tell you what happened. Traces tell you where it went wrong. Changes tell you why. And SLOs tell you whether it matters enough to act.
+
+## Why This Matters
+
+Because in a distributed system, users report symptoms, not causes.
+
+"The app is slow" could be DNS, a cold cache, a missing index, a retry storm, a bad deploy, a hot shard, a saturated connection pool, or a slow dependency. Chapter 12's edge, Chapter 6's database, Chapter 9's queues, Chapter 13's services — every one can be the culprit. Without telemetry, you guess. With telemetry, you walk a method.
+
+And because most outages are changes (Chapter 11). Deployments, config flips, feature flags, migrations. If you cannot correlate "when did this start?" with "what changed then?", you will spend hours on root cause while users suffer. Operations is the discipline of making changes safe and reversible, and making the system tell you when a change went wrong.
+
+Finally, because reliability is a budget, not a vibe. "The site seems fine" is not an engineering statement. "We have consumed 60% of this month's error budget in 4 days" is. SLOs turn reliability into a number that decides when to ship features and when to stop and fix. That is how mature teams operate.
+
+## Prerequisites
+
+You should be comfortable with:
+
+- request flow, edge, services, databases, caches, queues (Chapters 2–13),
+
+- latency percentiles, capacity, availability nines (Chapter 3),
+
+- health checks, cascading failures, mitigate-first, runbooks (Chapters 8, 11),
+
+- correlation IDs and tracing requirements across async flows (Chapters 9, 13),
+
+- audit logging and redaction (Chapter 14).
+
+This chapter turns those into a working operational practice.
+
+# Start With a Real-World Problem
+
+The Green Dashboard Incident.
+
+TaskTracker's dashboard is green. Average latency: 80 ms. Error rate: 0.2%. CPU: 40%. Everything looks healthy.
+
+Support tickets say otherwise: "Saving a task takes 8 seconds. Sometimes it times out." Not all users — a subset. The team opens the dashboard. Green. They SSH into a server and grep logs. Millions of lines, no request IDs, no way to tie a log line to a user's complaint. They restart a server. Nothing changes. They add more servers. The database gets worse (Chapter 6/8's lesson, learned the hard way). Six hours pass.
+
+Eventually someone notices: a deploy two days ago added a "comment count" feature. For each task in a list, it issues a separate query. Users with many tasks get an N+1 explosion (Chapter 6). The average stayed green because most users have few tasks. The p99 for one endpoint, for heavy tenants, was catastrophic.
+
+Every missing capability in that story maps to a section of this chapter:
+
+- Average-only metrics hid the tail → percentiles (§4–5).
+
+- No per-endpoint/tenant breakdown → labels and cardinality discipline (§4).
+
+- No request IDs in logs → structured logging + correlation (§3, §8).
+
+- No trace → distributed tracing (§6) would have shown the N+1 spans in one picture.
+
+- "What changed?" took six hours → change markers + deployment safety (§14).
+
+- Adding servers made it worse → the debugging method (§18) and Chapter 11.
+
+- No alert fired → symptom-based alerting on SLO burn (§10–12).
+
+The system was not unobservable because it was broken. It was unobservable because nobody designed it to be seen. This chapter fixes that.
+
+# Intuition
+
+Think of a hospital patient.
+
+- Vital signs — heart rate, temperature, blood pressure — are metrics. Cheap, continuous, numeric. They tell you something is wrong, fast. They do not tell you why.
+
+- The patient chart and nurse notes are logs. Discrete events with context: "14:02, administered medication X, patient reported nausea." They tell you what happened.
+
+- A tracer dye injected and imaged as it flows through the body is a trace. It follows one request through every organ and shows where it got stuck.
+
+- The monitor wall is a dashboard. The alarms are alerts — and if every alarm beeps for every minor fluctuation, staff start ignoring them (alert fatigue), which is how real patients die.
+
+- Triage is incident response: stabilize first, diagnose second (Chapter 11's mitigate-first).
+
+- The morbidity & mortality conference is the postmortem: blameless, timeline-driven, focused on system fixes, not shame.
+
+- And "the patient must be stable 99.9% of the time" is an SLO — a target that tells you when to act.
+
+A hospital does not bolt monitors on after the patient crashes. Monitoring is designed in. Same for software.
+
+# Core Concept
+
+## 1. Monitoring vs Observability
+
+### Simple explanation
+
+Monitoring checks known failure modes: "is CPU > 90%? is the process up?" Observability lets you ask new questions you did not predict: "why are saves slow for tenant X on endpoint Y after deploy Z?"
+
+### Formal terms
+
+- Monitoring: predefined checks and dashboards.
+
+- Observability: the ability to infer internal state from emitted telemetry, explored interactively.
+
+### Why distributed systems need observability
+
+Chapter 10's partial failure means the failure you get is not the failure you planned for. Known checks catch known problems. Unknown problems require rich, correlated telemetry you can slice.
+
+### The three pillars, and the question each answers
+
+| Pillar | Shape | Answers | Example |
+| --- | --- | --- | --- |
+| Metrics | numeric time series | Is something wrong? How much? How fast? | p99 latency, error rate, queue depth |
+| Logs | discrete events | What happened, in detail? | "task 123 save failed: DB timeout, trace_id=abc" |
+| Traces | causal request graphs | Where did this request spend time / fail? | gateway→auth→task→DB waterfall |
+
+You need all three, correlated. Metrics alone = green dashboard incident. Logs alone = grep archaeology. Traces alone = no aggregate view.
+
+## 2. The Golden Signals, RED, and USE
+
+### The four golden signals (per service)
+
+| Signal | Question | Example metric |
+| --- | --- | --- |
+| Latency | How long? (separate success vs error latency!) | p50/p95/p99 request duration |
+| Traffic | How much demand? | requests/sec, messages/sec |
+| Errors | How many fail? | 5xx rate, explicit failures, wrong-content |
+| Saturation | How full? | CPU, pool usage, queue depth, disk |
+
+### RED (for request-driven services)
+
+Rate, Errors, Duration. Instrument every endpoint with these three. That alone prevents the green dashboard.
+
+### USE (for resources)
+
+Utilization, Saturation, Errors. For DB, pools, queues, disks, CPU. Tells you which resource is the bottleneck.
+
+### Practical use
+
+Every service gets RED. Every resource gets USE. Dashboards and alerts build on these. Do not start with vanity metrics (total users, uptime since boot).
+
+## 3. Logs
+
+### Simple explanation
+
+A log is a timestamped record of a discrete event.
+
+### Structured, not prose
+
+Bad: User 42 saved task 123 in 210ms Good (structured):
+
+- {
+
+- "ts": "2026-10-05T10:30:00Z",
+
+- "level": "info",
+
+- "service": "task-svc",
+
+- "instance": "task-7f9c",
+
+- "trace_id": "abc123",
+
+- "span_id": "def456",
+
+- "user_id": 42,
+
+- "tenant_id": "acme",
+
+- "endpoint": "POST /v1/tasks",
+
+- "event": "task_saved",
+
+- "task_id": 123,
+
+- "duration_ms": 210
+
+- }
+
+Now you can filter by tenant, endpoint, trace_id, duration. The green dashboard becomes a five-minute query.
+
+### Levels, used honestly
+
+debug (verbose, sampled/off in prod), info (normal events), warn (recoverable anomaly), error (failed operation). Do not log everything at error — that is how alert fatigue starts.
+
+### Context and correlation
+
+Every log carries trace_id, span_id, service, instance, version, and the relevant domain IDs. This is Chapter 13's requirement made concrete.
+
+### Redaction (Chapter 14, non-negotiable)
+
+Never log passwords, tokens, Authorization/Cookie, session IDs, reset tokens, full PII, payment data. Redact at the logging library; allowlist fields; test it. The ShareBox log leak was this rule violated.
+
+### Aggregation, sampling, retention, cost
+
+Ship to a central store (Ch 12's edge does not exempt you). Sample high-volume debug/info; keep all errors and security events (Ch 14). Retention tiers: hot (searchable, days), warm (weeks), cold (archive, compliance). Logs are often the largest observability bill — volume is a design decision (§Scaling).
+
+## 4. Metrics
+
+### Simple explanation
+
+A metric is a numeric measurement over time, cheap to store and aggregate, with labels for slicing.
+
+### Types
+
+| Type | Meaning | Example |
+| --- | --- | --- |
+| Counter | monotonically increasing | http_requests_total{endpoint,status} |
+| Gauge | value that goes up/down | db_pool_in_use, queue_depth |
+| Histogram | distribution in buckets | http_request_duration_seconds_bucket{le=0.1} |
+
+Use rates of counters (rate(...[5m])), not raw totals. Raw totals reset on restart and hide trends.
+
+### Labels and cardinality
+
+Labels let you slice: endpoint, method, status, region, instance. Cardinality = number of unique label combinations = number of time series.
+
+Safe: endpoint (10) × status (6) × instance (50) = 3,000 series. Fine. Fatal: add user_id (1,000,000) → 3,000,000,000 series. The metrics backend dies. Never put unbounded IDs (user_id, task_id, trace_id, email) in metric labels. Those belong in logs/traces.
+
+### Percentiles, and why averages lie
+
+100 requests: 99 at 10 ms, 1 at 10,000 ms. Average ≈ 110 ms — green. One user waited 10 s. p99 = 10,000 ms. The tail is the experience for your heaviest users (often your biggest customers).
+
+Report p50 (typical), p95, p99. Alert on the tail, not the mean. (Deep Dive 1: you cannot average percentiles across instances — merge histograms.)
+
+### Pull vs push (concept)
+
+Pull: backend scrapes endpoints (Prometheus-style). Push: apps emit to a collector (StatsD/OTel-style). Both work; know which your platform uses. The architectural point: metrics are aggregate, cheap, always-on.
+
+## 5. Percentiles, Properly
+
+### Histograms
+
+A histogram counts observations into buckets: ≤10ms: 900, ≤50ms: 950, ≤100ms: 980, ≤500ms: 995, ≤1s: 999, ≤10s: 1000. From buckets you compute approximate percentiles.
+
+### The aggregation trap
+
+Instance A p99 = 100 ms; instance B p99 = 900 ms. Average = 500 ms. Wrong. Percentiles are not averaging-friendly. Merge the underlying histograms, then compute the percentile of the merged distribution. This is why histograms (not pre-computed gauges) are the right metric type for latency.
+
+### Exemplars
+
+Modern systems attach a sample trace_id to a histogram bucket (an exemplar). Click a p99 spike → jump to an actual slow trace. This is the bridge from "something is wrong" to "where."
+
+## 6. Traces
+
+### Simple explanation
+
+A trace follows one request across every service, queue, and dependency it touches, as a tree of spans.
+
+### Span anatomy
+
+- {
+
+- "trace_id": "abc123",
+
+- "span_id": "def456",
+
+- "parent_span_id": "aaa111",
+
+- "service": "task-svc",
+
+- "operation": "db.query",
+
+- "start": "...", "duration_ms": 210,
+
+- "attributes": {"db.statement": "SELECT ...", "tenant": "acme"},
+
+- "status": "ok",
+
+- "events": [{"ts": "...", "name": "pool_wait", "ms": 180}]
+
+- }
+
+### The waterfall (the picture that solves the green dashboard)
+
+- trace abc123 — POST /v1/tasks (heavy tenant)
+
+- gateway            |█| 2ms
+
+- auth             | █| 5ms
+
+- task-svc         |████████████████████| 240ms
+
+- cache GET      |█| 1ms (miss)
+
+- DB: tasks      |██| 15ms
+
+- DB: count c1   |█| 8ms   ┐
+
+- DB: count c2   |█| 8ms   │ N+1: 25 separate
+
+- ...            |...      │ count queries
+
+- DB: count c25  |█| 8ms   ┘
+
+- queue publish  |█| 3ms
+
+- worker       (async, linked) |████| 80ms
+
+One picture. The N+1 is visible. Six hours of grep become one trace.
+
+### Context propagation — including queues
+
+- HTTP: propagate traceparent headers (W3C) or equivalent; each hop creates a child span.
+
+- Queues (Ch 9/13): inject trace context into message headers; consumer creates a span linked to the producer span. The async gap is real time, not latency — model it as a link, not a blocking child. Without this, the trace dies at the queue and the worker is invisible. This is the most common tracing gap.
+
+### Sampling
+
+At 10k rps you cannot keep every trace. Head sampling: decide at the start (e.g., 1%). Tail sampling: decide at the end — keep all errors and slow traces, sample the rest. Tail sampling is what you want for debugging (Deep Dive 5). Always keep security-relevant traces (Ch 14).
+
+### What traces are not
+
+Not aggregate metrics (use metrics for "how many"). Not full logs (spans carry key attributes, not payloads). They are the where.
+
+## 7. Profiling, Lightly
+
+### Simple explanation
+
+A profiler shows where CPU time or memory goes inside one process.
+
+- CPU flame graph: wide bars = hot functions. Find the expensive loop/serializer.
+
+- Memory profile: what allocates; find leaks (Ch 11's OOM blast radius).
+
+Use when metrics say "CPU high" or "memory grows" and traces say "time is in-process, not a dependency." Continuous profiling (always-on, low overhead) is increasingly standard; know it exists.
+
+## 8. Correlation: One Request, Three Views
+
+The power is in joining:
+
+- Metric: p99 for POST /tasks spiked at 14:02 (exemplar trace_id=abc123)
+
+- ↓ click
+
+- Trace abc123: slow span = 25 DB count queries (N+1)
+
+- ↓ trace_id filter
+
+- Logs: task-svc logs for abc123 show deploy version v2.3.1, tenant=acme
+
+- ↓ change marker
+
+- Deploy v2.3.1 at 13:58 added comment-count feature
+
+- ↓
+
+- Mitigate: rollback / flag off. Fix: batch the counts.
+
+IDs are the glue: trace_id in logs and spans; exemplars from metrics to traces; version/deploy markers on dashboards. Without IDs, three pillars are three silos.
+
+## 9. Dashboards
+
+### Design for 3 AM
+
+A dashboard should answer, in order:
+
+- Is users' experience bad? (SLO burn, error rate, p99 by endpoint)
+
+- Which service/endpoint/tenant/region? (labels, breakdowns)
+
+- Which layer? (golden signals per layer: edge, app, cache, DB, queue, dependency)
+
+- What changed? (deploy/config/flag markers on the time axis)
+
+- Where to next? (links to traces, logs, runbooks)
+
+### Standard layouts
+
+- Service overview: RED + saturation + SLO burn + dependency health + change markers.
+
+- Dependency map: who calls whom, error/latency per edge (Ch 13).
+
+- Capacity trends: pool usage, queue depth, disk, growth (weeks/months).
+
+- Business canaries: orders/min, signups/min, saves/min. A drop here is an incident even if tech metrics are green.
+
+Avoid vanity dashboards (total users, uptime since boot). They comfort executives; they do not debug.
+
+## 10. Alerting
+
+### Alert on symptoms, not causes
+
+Page on user-visible harm: SLO burn, error rate, p99 breach, business canary drop. Do not page on "CPU 80%" — high CPU with happy users is fine; low CPU with failing users is not. Causes go on dashboards and tickets.
+
+### Severity and routing
+
+| Severity | Example | Route |
+| --- | --- | --- |
+| SEV1 | site down / data loss / security breach | page immediately, all-hands |
+| SEV2 | major feature degraded, budget burning fast | page on-call |
+| SEV3 | minor degradation, no budget threat | ticket, business hours |
+
+### Alert fatigue is a reliability problem
+
+If every alert pages, people silence their phones. Then the real page is missed. Rules:
+
+- Every page must be actionable and urgent.
+
+- Deduplicate and group related alerts (one incident → one page, not 50).
+
+- Every alert links a runbook (§19).
+
+- Review pages monthly: delete or downgrade anything that was not actionable.
+
+- Use burn-rate alerts (§12) instead of raw thresholds for SLOs.
+
+### Page vs ticket
+
+If a human must act now, page. If it can wait, ticket. "Disk 80%" is a ticket; "disk 95% and filling" is a page.
+
+## 11. SLI, SLO, SLA
+
+### Definitions
+
+- SLI (Indicator): the measured number. "fraction of requests with status < 500 and latency < 300 ms."
+
+- SLO (Objective): the internal target. "99.9% of requests meet the SLI over a rolling 30 days."
+
+- SLA (Agreement): the external contract with consequences. "99.5% or we refund credits." SLA is usually looser than SLO (buffer).
+
+### Worked example
+
+Login API: SLI = successful logins / total logins (exclude client errors like wrong password — those are not service failures). SLO = 99.9% over 30 days.
+
+- 30 days = 43,200 minutes
+
+- 0.1% budget = 43.2 minutes of "bad" time per 30 days
+
+That 43.2 minutes is your error budget. It is a number you spend, not a vibe.
+
+### Choosing targets
+
+Do not pick 99.999% because it sounds impressive. Each nine costs ~10× (Ch 11). Pick based on user needs and cost. A login API at 99.9% may be right; an internal tool at 99% may be fine. Write the SLI precisely (what counts as success, what window, what exclusions).
+
+## 12. Error Budgets and Burn-Rate Alerts
+
+### The budget
+
+If SLO = 99.9% over 30 days, you may be "bad" for 43.2 minutes. Consume it slowly and ship features. Consume it fast and stop.
+
+### Burn rate
+
+Burn rate = how fast you are consuming the budget relative to steady consumption.
+
+- Budget: 43.2 min over 720 hours → 0.06 min/hour at burn rate 1×
+
+- Burn rate 14.4× for 1 hour → 14.4 × 0.06 = 0.864 min ≈ 2% of budget in 1 hour → PAGE
+
+- Burn rate 6× for 6 hours → 6 × 6 × 0.06 = 2.16 min ≈ 5% of budget → PAGE
+
+- Burn rate 1× for 3 days → 10% of budget → ticket
+
+Multi-window burn-rate alerts (fast burn short window + slow burn long window) catch both sudden outages and slow leaks without paging on every blip. This is the mature alternative to "error rate > 1% for 5 min."
+
+### Error-budget policy
+
+Write it down before the incident:
+
+- If budget remaining > 50%: normal feature velocity.
+
+- If 10–50%: increase review, pause risky changes.
+
+- If < 10% or exhausted: freeze non-reliability features; focus on fixes.
+
+- Exception: security fixes always ship.
+
+This turns "should we ship?" from an argument into a policy. It also aligns product and engineering: reliability is a shared budget.
+
+## 13. Health Checks, Operationally
+
+Recap Chapters 8/11, now tuned:
+
+- Liveness: shallow. Process responds → alive. Failure → restart. Never depend on optional deps.
+
+- Readiness: can serve traffic? Config loaded, pools ready, critical deps reachable. Failure → remove from rotation, do not restart.
+
+- Startup: for slow-booting apps; gates liveness/readiness until initialized (cold starts, Ch 8).
+
+Tuning: consecutive failures (e.g., 3), sane timeouts, hysteresis to avoid flapping. The deep-check trap (Ch 11): readiness that checks search+recs+analytics will eject your whole fleet over an optional dep. Check only what the core path truly needs; degrade the rest (Ch 11 tiering).
+
+## 14. Deployment Safety
+
+Most outages are changes. Make changes safe and reversible.
+
+| Strategy | How | Trade-off |
+| --- | --- | --- |
+| Rolling | replace instances gradually | mixed versions briefly; rollback = redeploy |
+| Canary | small % traffic to new version, analyze metrics, then promote | needs analysis + auto-rollback; best default for risk |
+| Blue-green | two full environments, switch router | instant switch/rollback; double capacity cost |
+| Feature flags | deploy code dark, enable per %/tenant | decouples deploy from release; flags need cleanup |
+| Kill switch | instant disable of a feature/path | the emergency brake |
+
+### The operational rules
+
+- Change markers on every dashboard (deploy, config, flag, migration). "What changed?" must be one glance.
+
+- Canary analysis: compare canary vs baseline error rate/latency over a window; auto-rollback on breach (Deep Dive 7).
+
+- Rollback ready: previous artifact deployable in one command; DB migrations expand–contract (Ch 13) so rollback is possible.
+
+- Deploys observable: version label on metrics/logs/traces; alert on canary regression.
+
+- Freeze windows around known peaks (Ch 11); error-budget policy gates risky changes (§12).
+
+## 15. Incident Response
+
+### The lifecycle
+
+Detect → Triage → MITIGATE FIRST → Communicate → Resolve → Learn
+
+Mitigate before diagnose (Ch 11). Roll back the deploy, flip the flag, fail over, shed load, scale the bottleneck. Stop the bleeding. Root cause can wait until users are safe.
+
+### Roles (for anything beyond a tiny incident)
+
+- Incident Commander (IC): coordinates, decides, does not debug.
+
+- Operations/tech lead: hands on keyboard, executes mitigations.
+
+- Communications: status page, stakeholders, support.
+
+- Scribe: timeline (feeds postmortem).
+
+Small team? One person wears hats, but the discipline remains: write the timeline, communicate on a cadence, mitigate first.
+
+### Severity and communication
+
+SEV1: page, open a channel, status update every 15–30 min even if "still investigating." SEV2: on-call, updates hourly. Silence is worse than bad news — users and support need to know you know.
+
+### Mitigation menu (from Ch 11)
+
+Rollback, flag off, failover, shed low-priority load, scale the true bottleneck, disable a degradable feature, rate-limit abusive traffic. Pick the fastest reversible action.
+
+## 16. Postmortems
+
+### Blameless, system-focused
+
+Humans make mistakes; the system should make mistakes survivable. "Who deployed?" is the wrong question. "Why did the system allow a bad deploy to reach 100% without canary analysis?" is right.
+
+### Anatomy
+
+- Summary: impact, duration, users affected, budget consumed.
+
+- Timeline: detect, triage, mitigate, resolve (with timestamps).
+
+- Contributing factors: not one "root cause" — usually several (missing index + no canary + alert on avg + no runbook).
+
+- Action items: concrete, owned, dated, tracked to completion. "Add p99-by-endpoint alert" beats "be more careful."
+
+- What went well: keep it.
+
+### Track completion
+
+An untracked action item is a wish. Review monthly. Repeat incidents with the same cause are a process failure, not a people failure.
+
+## 17. Capacity Planning and Load Testing
+
+### Capacity planning
+
+Use trends (weeks/months) of traffic, pool usage, queue depth, disk, cost. Project growth; keep N+1 headroom (Ch 11). Plan for known peaks (Ch 3 peak factor). Capacity is a forecast, not a surprise.
+
+### Load testing types
+
+| Test | Question |
+| --- | --- |
+| Baseline | meets SLO at expected load? |
+| Stress | where does it break, and how? (graceful?) |
+| Spike | survives sudden 5×? (cold starts, Ch 8) |
+| Soak | leaks over hours? (memory, connections) |
+
+Load test against realistic data and traffic shape (Ch 3 read/write ratio, hot keys). Test failure too (Ch 11 chaos): kill an instance, add dependency latency, fail the primary. Verify your observability during the test — that is the point.
+
+## 18. Debugging Distributed Systems: The Method
+
+A repeatable walk, not vibes:
+
+- 1. SCOPE: one user/tenant/endpoint/region, or all? When did it start?
+
+- 2. CHANGE: correlate start time with deploy/config/flag/migration/traffic.
+
+- 3. LAYER: walk golden signals per layer — edge → app → cache → DB → queue → dependency.
+
+- 4. TRACE: pull a slow/failing request (exemplar); find the slow/error span.
+
+- 5. COMPARE: same endpoint, healthy vs unhealthy tenant/instance; what differs?
+
+- 6. MITIGATE: fastest reversible action (rollback/flag/scale/shed/failover).
+
+- 7. VERIFY: metrics recover; users confirm.
+
+- 8. LEARN: postmortem; action items.
+
+### The green dashboard, solved in minutes
+
+Scope: heavy tenants, POST /tasks, started ~14:00. Change: deploy 13:58. Layer: DB query count per request up; app CPU fine. Trace: 25 count spans. Compare: light tenants 1 query. Mitigate: flag off. Verify: p99 recovers. Learn: batch counts; add p99-by-endpoint alert; add canary analysis.
+
+That is the method. It works because the telemetry was designed to support it.
+
+## 19. On-Call and Runbooks
+
+### Sustainable on-call
+
+Rotation size matters: a 2-person rotation is burnout. Page budget: if on-call is paged nightly, fix the system, not the people. Escalation path; comp time; handoff notes.
+
+### Runbook anatomy
+
+- Title: Primary DB failover
+
+- Symptoms: write error spike; primary health failing
+
+- Impact: writes fail; reads may continue
+
+- Dashboards: [links]
+
+- Recent changes: [link]
+
+- Mitigation steps: 1... 2... 3... (exact commands)
+
+- Verification: write smoke test; metrics recover
+
+- Escalation: [who, when]
+
+Every page links a runbook. If a page has no runbook, write one after the first occurrence. Runbooks are tested in game days (Ch 11).
+
+## 20. Security and Business Signals
+
+### Security events as observability (Ch 14)
+
+Alert on: authZ-denial spikes (enumeration), refresh-token reuse (theft), secret access anomalies, admin actions, blocked egress (SSRF), config changes (public bucket!). These are incidents, not just audit rows.
+
+### Business canaries
+
+Orders/min, signups/min, saves/min, payments/min. A drop is an incident even when tech metrics are green — maybe the bug is logical, not technical. Business metrics are the ultimate symptom alert.
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| Monitoring / observability | known checks / ability to ask new questions |
+| Three pillars | logs (what), metrics (how much), traces (where) |
+| Golden signals | latency, traffic, errors, saturation |
+| RED / USE | rate/errors/duration (services); utilization/saturation/errors (resources) |
+| Structured log | machine-queryable event with fields |
+| Correlation / trace ID | glue across logs/metrics/traces |
+| Counter / gauge / histogram | metric types |
+| Cardinality | unique label combinations; keep bounded |
+| Percentile / p99 | tail experience; never average percentiles |
+| Exemplar | trace sample attached to a metric bucket |
+| Span / trace | one operation / one request's causal tree |
+| Context propagation | passing trace IDs across hops and queues |
+| Head / tail sampling | decide at start / keep errors+slow at end |
+| Flame graph | CPU profile visualization |
+| SLI / SLO / SLA | measured number / internal target / external contract |
+| Error budget | allowed badness (e.g., 43.2 min/30d at 99.9%) |
+| Burn rate | speed of budget consumption; multi-window alerts |
+| Symptom alert | user-visible harm, not cause |
+| Alert fatigue | too many pages → ignored pages |
+| Liveness / readiness / startup | alive / can serve / initialized |
+| Rolling / canary / blue-green | gradual / small%+analysis / two-env switch |
+| Feature flag / kill switch | decouple release / emergency disable |
+| Change marker | deploy/config/flag annotation on dashboards |
+| IC / ops / comms / scribe | incident roles |
+| Mitigate first | stop bleeding before root cause |
+| Blameless postmortem | system-focused learning |
+| MTTD / MTTR | mean time to detect / recover |
+| Baseline / stress / spike / soak | load test types |
+| Runbook | exact steps for a known failure |
+| Business canary | orders/min etc. as symptom signal |
+
+# Mental Model
+
+- Emit (logs+metrics+traces, IDs everywhere, redacted)
+
+- ↓
+
+- Collect (aggregate, sample, retain by tier)
+
+- ↓
+
+- Correlate (trace_id joins; exemplars; change markers)
+
+- ↓
+
+- Visualize (3AM dashboards: symptom → scope → layer → change → next)
+
+- ↓
+
+- Alert (symptoms, burn-rate, severity, runbook links)
+
+- ↓
+
+- Respond (mitigate first, roles, communicate)
+
+- ↓
+
+- Learn (blameless postmortem, tracked actions)
+
+- ↓
+
+- Plan (capacity trends, load+chaos tests, budget policy)
+
+And the debugging mantra: scope → change → layer → trace → compare → mitigate → verify → learn.
+
+# Architecture Diagram
+
+## Stage 0 — Blind
+
+[App] → [DB]     (no telemetry; users are the monitoring)
+
+## Stage 1 — Logs + metrics
+
+- [App instances]
+
+- ├─ structured logs (trace_id, redacted) ─▶ [Log store]
+
+- └─ metrics (RED+USE, bounded labels) ────▶ [Metrics backend] ─▶ [Dashboards/Alerts]
+
+## Stage 2 — Traces across sync + async
+
+- [Gateway] ─traceparent─▶ [Service] ─message headers─▶ [Queue] ─link─▶ [Worker]
+
+- spans to [Trace backend]; exemplars link metrics→traces
+
+## Stage 3 — Full operational loop
+
+- Telemetry ─▶ Dashboards + SLO burn alerts ─▶ On-call (runbooks)
+
+- ─▶ Incident (IC/ops/comms/scribe, mitigate first)
+
+- ─▶ Postmortem (tracked actions) ─▶ Capacity/chaos/load tests ─▶ back to design
+
+- Change markers (deploy/config/flag) annotated on every dashboard.
+
+# Step-by-Step Request Flow
+
+## Flow A — One request, what each pillar records
+
+- 1. Gateway: metric http_requests_total{endpoint,status}; span "gateway"; log with trace_id.
+
+- 2. Auth: child span; metric auth latency; log success/failure (no tokens!).
+
+- 3. Task svc: RED metrics; spans for cache/DB/queue; structured log (tenant, task_id, duration).
+
+- 4. Cache: span 1ms miss; metric hit/miss.
+
+- 5. DB: span 210ms (the slow one); metric pool_in_use, query latency.
+
+- 6. Queue publish: span; inject trace context into message headers.
+
+- 7. Worker: linked span (async gap modeled); log with same trace_id; metric job duration.
+
+- 8. Response: gateway log + metric status/duration; exemplar on p99 bucket → trace abc123.
+
+Now "why was this slow?" is: metric spike → exemplar → trace → slow span → logs → change marker. Minutes.
+
+## Flow B — Alert → incident → mitigation timeline
+
+- 14:02 deploy v2.3.1 (change marker)
+
+- 14:05 p99 POST /tasks burns budget at 14.4× → PAGE (runbook link)
+
+- 14:07 IC opens channel; comms posts status; scribe starts timeline
+
+- 14:09 scope: heavy tenants; layer: DB query count up; trace: N+1 spans
+
+- 14:11 MITIGATE: feature flag off (fastest reversible)
+
+- 14:13 verify p99 recovers; comms updates
+
+- 14:20 resolve; schedule postmortem
+
+- Next day: blameless postmortem; actions: batch counts, p99-by-endpoint alert, canary analysis
+
+Mitigate at 14:11, root cause confirmed later. Users safe first.
+
+# Simple Example
+
+Instrument one endpoint:
+
+- counter  http_requests_total{endpoint="/v1/tasks",method="POST",status}
+
+- histogram http_request_duration_seconds{endpoint,method}  (buckets 10ms..10s)
+
+- gauge    db_pool_in_use{service}
+
+- log      {trace_id, span_id, tenant, endpoint, event, duration_ms, version}  (redacted)
+
+- span     POST /v1/tasks → cache → DB → queue (context in headers)
+
+Five lines of instrumentation. The green dashboard incident becomes impossible.
+
+# Practical Example
+
+The opening incident, solved with the method (§18):
+
+- Scope: metrics sliced by endpoint and tenant → heavy tenants, POST /tasks, started 14:00.
+
+- Change: marker at 13:58, deploy v2.3.1.
+
+- Layer: DB query count per request up; app CPU fine; pool usage up.
+
+- Trace: exemplar → 25 count spans (N+1).
+
+- Compare: light tenants 1 query; heavy 25.
+
+- Mitigate: flag off at 14:11.
+
+- Verify: p99 recovers; budget stops burning.
+
+- Learn: batch counts; add p99-by-endpoint alert; canary analysis would have caught it at 5% traffic.
+
+Six hours → nine minutes. That is the ROI of observability.
+
+# Scaling Example
+
+Telemetry volume is a design decision:
+
+- Logs: 10k rps × 1KB = 10MB/s ≈ 864GB/day.
+
+- Levers: sample debug/info (1%), keep all errors+security; structured fields; retention tiers.
+
+- Traces: 10k rps × 2KB × 100% = 20MB/s.
+
+- Levers: head-sample 1% (100 traces/s) + tail-keep 100% errors/slow.
+
+- Metrics: 10 endpoints × 6 status × 50 instances = 3,000 series (fine).
+
+- Add user_id (1M) → 3B series → backend dies. Cardinality is a budget.
+
+Cost levers: sampling, retention tiers, bounded labels, exemplars instead of full traces, aggregate security events. Observability is not "log everything forever." It is "emit enough to answer the questions, at a cost you can afford."
+
+# Failure Scenario
+
+Detect / mitigate / recover / degrade:
+
+1. No logs / no IDs. Users are the monitoring. Fix: structured logs + trace_id everywhere. 2. Secrets in logs (Ch 14). Rotate, purge, restrict; redaction at library + tests. 3. Alert storm. 50 pages for one incident → fatigue. Fix: symptom alerts, grouping, burn-rate, monthly page review. 4. Trace dies at queue. Worker invisible. Fix: inject context into message headers; consumer linked span. 5. Averages-only dashboard. Green while p99 suffers. Fix: histograms, p95/p99 by endpoint/tenant. 6. SLO too loose. 99% "fine" while users suffer. Fix: SLI tied to user experience; tighten with cost awareness. 7. No rollback. Bad deploy stuck. Fix: previous artifact ready; expand–contract migrations; flags. 8. Customer-discovered incident. No symptom alerts. Fix: SLO burn + business canaries. 9. Cardinality explosion. Metrics backend OOMs. Fix: bounded labels; IDs in logs/traces, not metrics. 10. Head sampling hides the one failing request. Fix: tail sampling keeps errors/slow; security traces always.
+
+# Trade-Offs
+
+1. Log volume vs cost/privacy. Full fidelity vs bill and PII risk. Sample debug; keep errors/security; redact; tier retention. 2. Trace sampling vs visibility. 100% expensive; 1% may miss the bug. Tail sampling: keep errors+slow, sample rest. 3. Cardinality vs debuggability. Per-user metrics would be great and fatal. Bounded labels; IDs in logs/traces. 4. Strict alerts vs fatigue. Page on everything → ignored. Symptom + burn-rate + severity + runbooks. 5. Deploy speed vs safety. Canary/analysis slows releases; catches regressions at 5%. Feature flags decouple. 6. SLO tightness vs velocity. Each nine costs ~10× (Ch 11). Pick user-need targets; budget policy aligns ship/fix. 7. Retention vs cost/compliance. Hot days, warm weeks, cold archive; security/audit longer (Ch 14). 8. Build vs buy platform. Managed observability reduces ops burden; cost and lock-in. Small teams: buy the paved road (Ch 13).
+
+# Common Beginner Mistakes
+
+- Averages only; no p95/p99.
+
+- Logs without trace_id/tenant/endpoint/version.
+
+- No trace propagation across queues (worker invisible).
+
+- Alerting on causes (CPU) not symptoms (SLO burn).
+
+- Paging on everything → fatigue → missed real page.
+
+- user_id/trace_id in metric labels → cardinality explosion.
+
+- No runbooks; every page is archaeology.
+
+- No change markers; "what changed?" takes hours.
+
+- SLO without a budget policy; it is decoration.
+
+- Blame postmortems; no tracked action items.
+
+- Head sampling that drops the one failing trace.
+
+- Observability as an afterthought; users as monitoring.
+
+- Vanity dashboards (total users) instead of golden signals.
+
+- Averaging percentiles across instances instead of merging histograms.
+
+# Deep Dive
+
+## Deep Dive 1 — Why you cannot average p99s
+
+A: 100 reqs, p99=10ms. B: 100 reqs, p99=900ms. Average=455ms — meaningless. Merge histograms (sum bucket counts), then compute p99 of the 200. This is why latency metrics must be histograms, not pre-computed gauges.
+
+## Deep Dive 2 — Cardinality budget
+
+Safe series ≈ endpoints(10) × methods(4) × status(6) × instances(50) = 12,000. Add user_id(1M) → 12B. Rule: labels must be bounded and low-cardinality; unbounded IDs live in logs/traces. Set a per-service series budget; alert on it.
+
+## Deep Dive 3 — Trace propagation across queues
+
+Producer injects traceparent into message headers. Consumer extracts, creates a span linked to producer span (async gap is real time, not latency). Without this, the trace ends at publish and the worker is a mystery — the most common tracing gap in event-driven systems (Ch 9/13).
+
+## Deep Dive 4 — Burn-rate math
+
+99.9%/30d → 43.2 min budget. Burn 14.4× over 1h = 2% of budget → page. Burn 6× over 6h = 5% → page. Burn 1× over 3d = 10% → ticket. Multi-window catches fast outages and slow leaks without paging on blips.
+
+## Deep Dive 5 — Tail sampling
+
+Buffer spans until trace completes; decide: keep if any error, duration > threshold, or security-relevant; else sample 1%. You keep the interesting traces at a fraction of the cost. Head sampling decides too early and drops the bug.
+
+## Deep Dive 6 — The debugging decision tree
+
+Scope (who/what/when) → change correlation → layer walk (golden signals per layer) → exemplar trace → slow/error span → compare healthy/unhealthy → mitigate (fastest reversible) → verify → learn. Print it; put it in every runbook.
+
+## Deep Dive 7 — Canary analysis
+
+Compare canary vs baseline error rate/p99 over 10 min at 5% traffic. Auto-rollback if canary error rate > baseline + threshold or p99 > SLO. The green dashboard deploy would have been rolled back at 14:03, automatically, before most users noticed.
+
+## Deep Dive 8 — Runbook + roles timeline
+
+Runbook: symptoms, impact, dashboards, recent changes, exact mitigation steps, verification, escalation. Roles: IC decides, ops executes, comms updates, scribe logs. The Flow B timeline is what this looks like in practice.
+
+# Active Learning Checks
+
+## Think About It
+
+Q: Why can the dashboard be green while users suffer? A: Averages hide tails; aggregates hide subsets. p99 by endpoint/tenant + exemplars + traces reveal the heavy-tenant N+1.
+
+## Predict
+
+Q: You add user_id as a metric label. What happens? A: Cardinality explodes (millions of series); metrics backend degrades/dies. IDs belong in logs/traces.
+
+## Find the Bottleneck
+
+Q: p95 up, error rate normal, CPU normal, DB connections high. Where? A: Pool saturation / slow queries / missing index / leak / long transactions (Ch 6). Trace → DB span; check pool wait; query plan.
+
+## Find the Failure
+
+Q: Traces end at queue publish; workers invisible. Cause and fix? A: No context in message headers. Inject traceparent; consumer linked span.
+
+## Compare
+
+Q: Page on "CPU > 80%" vs "SLO burn 14.4× for 1h"? A: CPU is a cause; may be fine. Burn is user harm; actionable. Page on symptoms; CPU on dashboards/tickets.
+
+## Design This
+
+Q: SLO for a login API. A: SLI = successful logins / total (exclude wrong-password client errors). SLO 99.9%/30d → 43.2 min budget. Burn-rate alerts (14.4×/1h, 6×/6h page; 1×/3d ticket). Policy: <10% freeze non-reliability. Runbook + dashboard.
+
+# Architecture Exercise
+
+## Weak Design
+
+- [App] → [DB]
+
+- - no traces; logs unstructured, no IDs
+
+- - metrics: averages only; alert on CPU>80% pages
+
+- - no change markers; deploy = replace all at once
+
+- - no runbooks; no SLO; postmortems blame
+
+Task: design the minimum viable observability + operational loop.
+
+## Hints
+
+H1 Requirements: what questions must you answer at 3AM? (symptom, scope, layer, change, where). H2 Architecture: structured logs + trace_id; RED histograms + USE gauges; traces with queue propagation; exemplars. H3 Alerting: symptom + burn-rate; severity; runbook links; page review. H4 Operations: canary + flags + rollback; change markers; incident roles; blameless postmortem; capacity/chaos tests.
+
+## Improved Direction
+
+The Stage 1–3 diagrams + Flow B timeline + §12 policy. Minimum viable: RED histograms by endpoint, structured logs with trace_id (redacted), traces across sync+async, SLO burn alerts with runbooks, canary+rollback, change markers. That is the floor, not the ceiling.
+
+# Design Exercise: Observability + SLO for the Login API
+
+Problem: TaskTracker login API, 100k DAU, peak ~115 rps (Ch 3). Design SLI/SLO, alerts, dashboards, runbook, and incident plan.
+
+## Steps
+
+1. SLI. Successful logins / total logins; success = 2xx with valid session/token; exclude 4xx client errors (wrong password is not service failure). Latency SLI: p99 < 500 ms for successful logins.
+
+2. SLO. 99.9% success over rolling 30 days → 43.2 min budget. Latency SLO: 99% of successful logins < 500 ms.
+
+3. Metrics. RED by endpoint/status; histogram latency; USE for DB pool, session store, auth dependency; business canary logins/min.
+
+4. Dashboards. Symptom (burn, error rate, p99) → scope (region/instance/version) → layer (DB pool, session store, dependency) → change markers → links to traces/logs/runbook.
+
+5. Alerts. Burn 14.4×/1h and 6×/6h → page (runbook). Burn 1×/3d → ticket. Business canary drop > 30% → page. Security: authZ-denial spike, refresh reuse (Ch 14) → page. CPU/disk → ticket.
+
+6. Runbook. Symptoms; impact; dashboards; recent changes; mitigation menu (rollback, flag, failover session store, shed load, scale DB pool); verification; escalation.
+
+7. Incident plan. SEV1 if login down; IC/ops/comms/scribe; status updates every 15 min; mitigate first; postmortem with tracked actions.
+
+8. Prove it. Load test at 115 rps + spike 5×; chaos: kill instance, add DB latency, fail session store; verify alerts fire and runbook works (Ch 11 game day).
+
+## Hints (if solving first)
+
+H1: define success precisely; exclude client errors. H2: histograms, not averages; bounded labels. H3: burn-rate, not raw thresholds. H4: every page links a runbook; test it.
+
+Final solution: the above. The senior parts: precise SLI, budget policy, runbook links, and proof via load/chaos tests.
+
+# Practice Questions
+
+## Conceptual
+
+- Monitoring vs observability? 2. Three pillars and questions? 3. Golden signals? 4. RED vs USE? 5. Structured log fields? 6. Why redact (Ch 14)? 7. Counter/gauge/histogram? 8. Why averages lie? 9. Why not average percentiles? 10. Cardinality; safe vs fatal labels? 11. Span anatomy? 12. Propagation across queues? 13. Head vs tail sampling? 14. Exemplars? 15. Profiling when? 16. Dashboard 3AM order? 17. Symptom vs cause alerts? 18. Page vs ticket? 19. SLI/SLO/SLA? 20. Error budget math? 21. Burn-rate multi-window? 22. Budget policy? 23. Liveness/readiness/startup? 24. Rolling/canary/blue-green/flags? 25. Mitigate first; roles; postmortem; load test types; runbook anatomy?
+
+## Scenario
+
+S1. Green dashboard, heavy tenants slow. Diagnosis path? (p99 by endpoint/tenant → exemplar → trace N+1 → change marker → flag off.) S2. Traces end at queue. Fix? (headers + linked span.) S3. 50 pages one incident. Fix? (symptom alerts, grouping, burn-rate, review.) S4. Metrics backend OOM after adding user_id label. Fix? (bounded labels; IDs in logs/traces.) S5. Bad deploy reached 100% before detection. Fix? (canary analysis + auto-rollback + change markers + flags.)
+
+## Calculations
+
+C1. 99.9%/30d budget minutes? (43.2.) C2. 10k rps × 1KB logs/day? (864GB; sample debug, keep errors.) C3. 10 endpoints × 6 status × 50 instances series? Add 1M users? (3,000; 3B — fatal.)
+
+# Interview Questions
+
+Q1. "Three pillars?" Logs what, metrics how much, traces where; correlate via IDs/exemplars; green dashboard story. Q2. "Why averages lie?" Tail math; p95/p99; merge histograms; exemplars. Q3. "Design SLO/alerts for login." Precise SLI, 99.9%/30d, burn-rate multi-window, policy, runbook, proof. Q4. "Debug slow request across services." Scope→change→layer→trace→compare→mitigate→verify→learn. Q5. "Trace across queues?" Inject headers; linked span; async gap; most common gap. Q6. "Error budget policy?" Budget math; burn alerts; freeze/ship gates; security exception. Q7. "Canary vs blue-green?" Small%+analysis+auto-rollback vs two-env instant switch; cost/risk. Q8. "Fix alert fatigue?" Symptom alerts, severity, grouping, runbooks, monthly page review. Q9. "Cardinality explosion?" Bounded labels; IDs in logs/traces; series budget. Q10. "Postmortem?" Blameless, timeline, contributing factors, tracked actions; mitigate first.
+
+# Self-Check
+
+Can you:
+
+- explain the three pillars and correlate them with IDs/exemplars?
+
+- instrument an endpoint with RED + histogram + structured log + span?
+
+- explain why averages lie and why you cannot average p99s?
+
+- compute a cardinality budget and name fatal labels?
+
+- propagate trace context across a queue and model the async gap?
+
+- design an SLI/SLO with burn-rate alerts and a budget policy?
+
+- tune health checks and avoid the deep-check trap?
+
+- choose canary vs blue-green vs flags and set auto-rollback?
+
+- run an incident with roles, mitigate-first, and comms cadence?
+
+- write a blameless postmortem with tracked actions?
+
+- walk the debugging method on the green dashboard?
+
+- design minimum viable observability for a bare system?
+
+Weak spots → reread: §3–8 (pillars/correlation), §10–12 (alerts/SLO), §14–18 (deploy/incident/debug), Deep Dives 1–7.
+
+# DSA/Backend/Coding Connection
+
+| Programming Concept | Observability Connection |
+| --- | --- |
+| Histogram / quantile estimation | latency percentiles; merge buckets |
+| Sampling / reservoir | trace sampling; tail decisions |
+| Hash / UUID | trace/span IDs; correlation |
+| Time-series / windowed aggregation | rates, burn-rate windows |
+| Graph / tree | trace span trees; dependency maps; flame graphs |
+| Queue / pipeline | telemetry collection; backpressure (Ch 9) |
+| Token bucket | sampling rate; alert rate limiting |
+| State machine | incident lifecycle; deploy states |
+| Set / cardinality estimation | label budgets; HyperLogLog concept |
+| Append-only log | audit (Ch 14); change markers |
+| Idempotency | alert dedup; incident actions |
+
+Implement: a histogram with mergeable buckets; a tail-sampler (keep errors/slow); a structured logger with redaction tests; a burn-rate calculator. Four small programs that make this chapter permanent.`,
+    },
+    {
+      slug: "chapter-16-designing-real-systems-beginner-level",
+      title: "Chapter 16 — Designing Real Systems — Beginner Level",
+      summary: "Because the most common failure in system design — in interviews and in production — is jumping to boxes.",
+      difficulty: "beginner",
+      estimatedMinutes: 22,
+      order: 15,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should be able to:", "run the full design framework on a small system without prompting,", "clarify scope and state assumptions before drawing anything,", "estimate traffic, storage, and bandwidth to justify decisions,", "design APIs and data models from access patterns,", "evolve an architecture from tiny to scaled, adding each component only when a requirement forces it,", "trace the important request flows, including failure paths,", "choose storage, caching, and async processing with reasons,", "identify the bottleneck and the single points of failure,", "attach security and observability to the design, not after it,", "explain the trade-offs of every major choice,", "and recognize the patterns that repeat across different products."],
+      prerequisites: [],
+      whereItFits: "Because the most common failure in system design — in interviews and in production — is jumping to boxes.",
+      keyTakeaways: ["Five systems, one method. Clarify → requirements → estimate → API → data → architecture → flow → deep dive → scale → fail → secure → observe → trade-offs → final. Every box earned by a requirement; every design evolved from tiny; every write idempotent; every object ownership-checked; every read-heavy path cached; every slow path queued. The products differ; the framework does not. That repetition is the skill.", "Method over memorized diagrams.", "Estimate before boxes.", "Read-heavy → cache; slow work → queue; big bytes → object storage.", "302 when analytics matter; 301 when pure scale.", "Codes: counter/random + unique constraint; handle collisions.", "Presigned + multipart keep bytes off your API.", "Priority queues protect critical notifications.", "Idempotency on every retryable write.", "Ownership checks prevent IDOR everywhere."],
+      selfAssessment: [],
+      content: `# Chapter 16 — Designing Real Systems — Beginner Level
+
+Part III is complete. You now have the full toolkit:
+
+- Foundations (Ch 1–5): clients, servers, web, requirements, APIs, data.
+
+- Scaling (Ch 6–9): databases, caching, app servers, queues.
+
+- Distribution & operations (Ch 10–15): partial failure, reliability, edge, service boundaries, security, observability.
+
+Until now, you learned each tool mostly in isolation. Part IV changes the task. You will no longer ask "what is a cache?" You will ask "given this product, what should the whole system look like, and why?"
+
+This is the skill interviews test and the skill the job requires. And it is built the same way any skill is built: repetition of one method until it becomes automatic.
+
+This chapter designs five real systems, end to end, using the same framework every time:
+
+- URL Shortener
+
+- Pastebin / Code Share
+
+- File Upload Service
+
+- Notification Service
+
+- Simple Chat System
+
+Do not read them as five architectures to memorize. Read them as five repetitions of one thinking process. By the fifth, you should be predicting each step before you read it.
+
+## Why This Matters
+
+Because the most common failure in system design — in interviews and in production — is jumping to boxes.
+
+A candidate is asked to design a URL shortener and immediately draws Kafka, Redis, Kubernetes, and twelve microservices. They never asked how many links, how many reads, whether links expire, or whether analytics matter. The diagram is impressive and wrong.
+
+The framework prevents this. It forces you to earn every box. A URL shortener at 1,000 links/day needs one server and a database. The same product at 100 million redirects/day needs caching and replicas. The requirements choose the architecture — not your familiarity with tools.
+
+This chapter trains that discipline on five systems small enough to fully understand, so the method transfers to the larger systems in Chapter 17.
+
+## Prerequisites
+
+Chapters 1–15. Specifically you will reuse:
+
+- estimation (Ch 3), API design and idempotency (Ch 4), data modeling (Ch 5),
+
+- database scaling (Ch 6), caching and hot keys (Ch 7), stateless scaling (Ch 8),
+
+- queues, retries, DLQ, idempotent consumers (Ch 9),
+
+- partial failure and consistency (Ch 10), reliability tools (Ch 11),
+
+- edge/CDN/presigned concepts (Ch 12), boundaries (Ch 13),
+
+- security: IDOR, SSRF, XSS, secrets (Ch 14), observability (Ch 15).
+
+No new theory is introduced here. Everything is application.
+
+# Start With a Real-World Problem
+
+Two teams build the same "simple" link shortener.
+
+Team A draws boxes first. Microservices, a message bus, a cache, a shard router. They ship. Then reality arrives:
+
+- They never estimated reads. Redirects are 100× writes. The database melts on day one.
+
+- They used a hash of the long URL for the code. Two different URLs collide; one silently overwrites the other.
+
+- They returned 301 Moved Permanently. Browsers cached it. Now analytics are wrong and a mistyped target can never be fixed.
+
+- No rate limit on creation. A bot creates 10 million links.
+
+- No ownership checks. Anyone can delete anyone's link by guessing an ID.
+
+Team B asks questions first. Reads ≫ writes. Links are immutable once created. Analytics matter. They choose: a counter-based code (no collisions), 302 (analytics + editable target), cache-aside for hot links, async click events, rate-limited creation, ownership checks. One server and a database at launch; cache and replicas added when metrics demand.
+
+Same product. Same tools available. The difference is method. Team A memorized an architecture; Team B ran the framework. This chapter makes you Team B.
+
+# Intuition
+
+Designing a system is like being an architect handed "build a house."
+
+You do not draw walls first. You ask: who lives here? How many? Budget? Climate? Will they add rooms later? The answers constrain the design. A studio and a family home are both "houses"; the requirements differ, so the structures differ.
+
+The framework is that questionnaire, made repeatable. And like an architect who has designed many houses, you get faster by designing many systems — not by memorizing one perfect blueprint. Five repetitions here; five harder ones next chapter; then the method is yours.
+
+# Core Concept
+
+## 1. The Framework (Use It Every Time)
+
+| Step | What it produces | Taught in |
+| --- | --- | --- |
+| 1. Clarify | scope, users, out-of-scope, assumptions | Ch 3 |
+| 2. Functional requirements | the verbs the system must do | Ch 3 |
+| 3. Non-functional requirements | scale, latency, availability, durability, consistency | Ch 3 |
+| 4. Capacity estimation | RPS, storage, bandwidth, read/write ratio | Ch 3 |
+| 5. API design | endpoints, contracts, idempotency | Ch 4 |
+| 6. Data model | entities, keys, access patterns, storage choice | Ch 5 |
+| 7. High-level architecture | the boxes, each justified | Ch 6–13 |
+| 8. Request flow | step-by-step for the important paths | Ch 2, 10 |
+| 9. Deep dive | the one or two hard parts | — |
+| 10. Scaling | what breaks at 10×, what you add | Ch 6–9 |
+| 11. Failure handling | SPOFs, detection, mitigation, degradation | Ch 10–11 |
+| 12. Security | authN/authZ, input, secrets, abuse | Ch 14 |
+| 13. Observability | golden signals, SLO, alerts, canaries | Ch 15 |
+| 14. Trade-offs | why this and not that | all |
+| 15. Final architecture | the cleaned-up, justified design | — |
+
+## 2. How to Use This Chapter
+
+For each system: attempt the design yourself first, then read. Use the hint system (Requirements → Architecture → Scaling → Reliability) if stuck. Watch the evolution ladder every design follows:
+
+- tiny: client → app → DB
+
+- → add cache (read-heavy)
+
+- → add LB + stateless replicas (traffic)
+
+- → add queue + workers (slow/async work)
+
+- → add replicas/shards/CDN (scale)
+
+- → attach security + observability throughout
+
+Every added box must cite the requirement that forces it (Ch 12's sizing discipline).
+
+## 3. Design 1 — URL Shortener (The Template)
+
+1. Clarify. Create short links; redirect; optional custom alias; optional expiry; basic click analytics; authenticated management. Out of scope: full spam/malware engine (mention it). Assume anonymous creation allowed.
+
+2. Functional. Create link; redirect code→URL; list/delete own links; view stats; expire links.
+
+3. Non-functional. Read-heavy (assume 100:1). Redirect p99 < 100 ms. High availability (redirects are the product). Links durable once created. Eventual consistency acceptable for analytics; strong for link creation (no lost links, no silent overwrite).
+
+4. Estimate.
+
+- Creates: 1M/day → ~12/s avg, ~60/s peak (5×)
+
+- Redirects: 100M/day → ~1,160/s avg, ~5,800/s peak
+
+- Storage: ~500 B/link → 500 MB/day → ~180 GB/yr → ~1 TB over 5 yr
+
+- Key space: base62, 7 chars → 62^7 ≈ 3.5 trillion (centuries of headroom)
+
+- Bandwidth: redirects are headers (~500 B) → ~50 GB/day (small)
+
+Conclusion: read-heavy, small rows, tiny bandwidth. Cache is the main lever; one database is fine for years.
+
+5. API.
+
+- POST   /v1/links            {url, custom_alias?, expires_at?} → 201 {code, short_url}
+
+- GET    /{code}              → 302 Location: <long_url>
+
+- GET    /v1/links/{code}     (auth, owner) metadata
+
+- GET    /v1/links?cursor=    (auth) list
+
+- DELETE /v1/links/{code}     (auth, owner)
+
+- GET    /v1/links/{code}/stats
+
+Creation uses an idempotency key (Ch 4) so retries don't mint duplicates.
+
+6. Data model. Access pattern is lookup-by-code → key-value shape.
+
+- links: short_code(PK) | long_url | owner_id? | created_at | expires_at | deleted_at
+
+- clicks: event stream (async) → aggregated stats store
+
+SQL or KV both work; KV is natural. Unique constraint on short_code (and on custom alias).
+
+7. Architecture (evolution).
+
+- tiny:   [Client] → [App] → [DB]
+
+- scale:  [Client] → [LB] → [App ×N] → [Cache] → [DB primary + replicas]
+
+- analytics: redirect → [Queue] → [Click workers] → [Stats store]
+
+8. Request flow (redirect).
+
+- GET /abc123 → LB → app → cache hit? yes → 302
+
+- no → DB lookup → cache set → 302
+
+- → publish click event (async, non-blocking)
+
+- expired/deleted → 404/410
+
+9. Deep dive — code generation.
+
+| Method | Pros | Cons |
+| --- | --- | --- |
+| Hash(long URL)截取 | dedups same URL | collisions; must check-and-retry |
+| Counter + base62 | unique, no collision | sequential/guessable; needs distributed ID generator |
+| Random 7 chars | unguessable | collision check + retry (rare at 3.5T space) |
+
+Choose counter (with a range-allocating ID generator, Ch 10) or random-with-unique-constraint. Custom alias → unique constraint → 409 on conflict.
+
+Deep dive — 301 vs 302. 301 = browser caches → less load, but analytics lost and target unchangeable. 302 = every click reaches us → accurate analytics, editable target, more load. Analytics matter here → 302.
+
+10. Scaling. Cache hot links (traffic is Zipf-distributed: few links get most clicks) → 90%+ hit rate. Read replicas. Shard by code hash only if a single primary can't hold writes/storage (years away at 1 TB). Rate-limit creation.
+
+11. Failure. Cache down → DB spike → coalescing + rate limit (Ch 7). DB down → serve from cache/replica, degrade honestly. Viral link → hot key → local cache/replication (Ch 7). Collision → unique constraint + retry.
+
+12. Security. Validate target scheme (block javascript:, data:); phishing/malware checks (async); rate-limit creation; ownership checks on manage/delete (IDOR, Ch 14); random codes reduce enumeration.
+
+13. Observability. Redirect p99, cache hit rate, create rate, error rate, click-event lag; business canary redirects/min.
+
+14. Trade-offs. 301 vs 302; hash vs counter vs random; KV vs SQL; cache TTL vs freshness; sync vs async analytics; single DB vs shard.
+
+15. Final.
+
+- [Client] → [LB] → [Stateless App ×N]
+
+- ├─ [Cache] (hot codes)
+
+- ├─ [DB primary + replicas] (links)
+
+- └─ [Queue] → [Click workers] → [Stats store]
+
+- Rate-limited creation; ownership checks; 302; async analytics.
+
+## 4. Design 2 — Pastebin / Code Share
+
+Same shape as the shortener; the deltas are payload size, expiry, and abuse.
+
+Clarify/FR/NFR. Create paste (text up to ~1 MB); retrieve by id; optional language, expiry, visibility (public/unlisted/private); delete. Read-heavy (~10:1). Durable until expiry. p99 read < 150 ms.
+
+Estimate. 100k pastes/day × 10 KB = 1 GB/day; 30-day expiry → ~30 GB steady. Reads 1M/day ≈ 12/s. Small.
+
+API. POST /pastes {content, language, ttl, visibility} → {id, url}; GET /pastes/{id} (rendered) and /raw; DELETE.
+
+Data/storage. Metadata in DB; body in DB text column for small pastes, object storage for large. KV-with-TTL is natural if expiry is the main lifecycle. Trade-off: DB gives querying/listing; KV gives native TTL; object storage gives cheap large bodies.
+
+Architecture. [Client] → [LB] → [App] → [Cache] → [DB + object storage]; CDN for public raw pastes.
+
+Deep dive — expiry. Native TTL (KV) vs cron sweep (DB expires_at index). Burn-after-read = delete on first read (a nice feature; needs atomic read-and-delete).
+
+Scaling/failure. Cache hot pastes; expired → 410; storage down → degrade; abuse flood → rate limit + size caps.
+
+Security. XSS in rendered pastes is the headline risk (Ch 14): output-encode, sanitize, CSP, serve raw with text/plain + nosniff. Private-paste authZ (IDOR). Rate limit; size limits. People paste secrets — consider secret-detection warnings.
+
+Observability/trade-offs. Read p99, cache hit, expiry-sweep lag; DB vs KV vs object storage; TTL vs sweep; rendered vs raw caching.
+
+## 5. Design 3 — File Upload Service
+
+The delta: bytes dominate. Keep them off your API servers.
+
+Clarify/FR/NFR. Upload files (MB–GB); download; metadata; access control; async virus scan + thumbnails. Bandwidth-heavy; durable; upload resumable.
+
+Estimate. 1M uploads/day × 5 MB = 5 TB/day; downloads 10× → 50 TB/day egress. Egress is the cost. Storage grows fast → lifecycle policies.
+
+API.
+
+- POST /v1/uploads            {filename, size, type} → {upload_id, presigned URL(s)}
+
+- (client PUTs bytes directly to storage)
+
+- POST /v1/uploads/{id}/complete
+
+- GET  /v1/files/{id}         → metadata + presigned GET
+
+- multipart: initiate / part URLs / complete
+
+Data. Metadata DB (owner, size, type, status, storage key); bytes in object storage. Never store bytes in the DB (Ch 5).
+
+Architecture.
+
+- [Client] ─presigned PUT─▶ [Object Storage]
+
+- [Client] → [App] (metadata only) → [DB]
+
+- └─ [Queue] → [Scan/Thumbnail workers] → update status
+
+- [Client] ─presigned GET / CDN─▶ [Storage]
+
+Deep dive — presigned URLs. Short-TTL, scoped (one object, one method), issued after authZ. Multipart for large/resumable uploads. Dedup by content hash. Virus scan gates "ready" status (Ch 9 async).
+
+Request flow. Intent → presign → direct upload → complete → queue scan/thumbnail → status ready → download via presigned GET/CDN.
+
+Scaling/failure. Bandwidth is the bottleneck, not RPS → CDN + direct-to-storage. Interrupted upload → resumable multipart. Worker crash → idempotent retry (Ch 9). Storage down → honest error.
+
+Security. Presign scoping; content-type/size limits; ownership (IDOR); malware gating; SSRF if you ever fetch remote URLs (Ch 14); no secrets in URLs beyond the signature.
+
+Observability/trade-offs. Upload success rate, egress cost, scan lag, storage growth; direct vs proxied upload; sync vs async processing; dedup vs privacy.
+
+## 6. Design 4 — Notification Service
+
+The delta: fan-out, providers, priorities, retries.
+
+Clarify/FR/NFR. Send email/push/SMS; templates; user preferences/opt-outs; priority (password-reset ≫ marketing); delivery status; retries; no duplicate sends.
+
+Estimate. 10M/day ≈ 116/s avg, ~580/s peak. Providers rate-limited (e.g., SMS 50/s) → workers must throttle.
+
+API. POST /v1/notifications {user, type, channels, data, priority, idempotency_key} → 202 + status URL; provider webhooks for delivery receipts.
+
+Data. notifications (status, idempotency key); per-channel delivery rows; templates; preferences.
+
+Architecture.
+
+- [Service] → [Notification API] → [DB]
+
+- ├─ [critical queue] → [email/push/SMS workers] → providers
+
+- ├─ [normal queue]   → ...
+
+- └─ [bulk queue]     → ...
+
+- failures → retry/backoff → [DLQ]
+
+- provider webhooks → status updates (idempotent)
+
+Deep dive. Fan-out: one event → many users/channels (Ch 9). Per-provider token bucket (Ch 11). Idempotent sends (Ch 9) so retries/webhooks don't double-send. Priority queues so marketing never blocks password resets.
+
+Failure. Provider down → backoff/DLQ; backlog → shed bulk, protect critical; duplicate → idempotency.
+
+Security. No secrets in push payloads; enforce opt-out; template injection; rate limit; provider credentials in vault (Ch 14).
+
+Observability/trade-offs. Queue depth by priority, delivery latency, provider error rate, DLQ size; sync vs async; per-channel queues vs shared; at-least-once + idempotency vs exactly-once.
+
+## 7. Design 5 — Simple Chat System
+
+The delta: real-time connections, presence, ordering.
+
+Clarify/FR/NFR. 1:1 and small group messages; history; delivery/read receipts; presence; offline delivery. Low latency; per-conversation ordering; durable messages.
+
+Estimate. 1M DAU × 20 msg = 20M/day ≈ 231/s avg, ~1,157/s peak; 200 B/msg → 4 GB/day.
+
+API. WebSocket connect (auth); send message; GET /conversations/{id}/messages?cursor; receipts; presence.
+
+Data. messages by (conversation_id, seq); conversations; participants; read state; presence (TTL).
+
+Architecture.
+
+- [Client] ⇄WS⇄ [WS Gateway] (holds connection)
+
+- ↕ [user→gateway map]
+
+- [Client] → [Message API] → [DB] → fan-out to online participants via their gateways
+
+- └─ offline → [Queue] → push
+
+- presence: heartbeats → TTL store
+
+Deep dive. Gateways are stateful connections but message logic stays stateless (Ch 8): a map routes user→gateway. Ordering: per-conversation sequence numbers. Delivery: at-least-once + client dedup by message id. Presence: heartbeat + TTL, not a permanent flag.
+
+Request flow. Send → persist → ack → fan-out to online (via gateways) / offline (push) → receipts update read state.
+
+Failure. Gateway crash → clients reconnect elsewhere; messages persisted before ack; offline queue; duplicates deduped.
+
+Security. Auth on WS connect; conversation-membership authZ (IDOR); rate limit; (E2EE noted, out of scope).
+
+Observability/trade-offs. Message latency, delivery lag, connection count, fan-out lag; WS vs polling; push vs pull fan-out; ordering vs throughput.
+
+## 8. What Repeated (The Point of the Chapter)
+
+Across all five:
+
+- Read-heavy → cache. Shortener, pastebin, file metadata.
+
+- Slow/side-effect work → queue. Analytics, scans, notifications, offline push.
+
+- Big bytes → object storage + presigned + CDN. Files, large pastes.
+
+- Ownership checks everywhere. IDOR is the recurring bug.
+
+- Idempotency on every write that can retry. Creates, sends, uploads.
+
+- Evolution ladder, not a big diagram. Each box earned by a requirement.
+
+The framework is the constant; the products are the variables. That is what "automatic" means.
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| base62 | 0-9a-zA-Z alphabet for compact codes |
+| custom alias | user-chosen short code; unique constraint |
+| 301 vs 302 | permanent (cached) vs temporary (re-hit) redirect |
+| Zipf / hot key | few items get most traffic |
+| burn-after-read | delete on first read |
+| presigned URL | time-limited, scoped storage access |
+| multipart upload | split large file into parts; resumable |
+| dedup by hash | store once per content hash |
+| fan-out | one event → many deliveries |
+| priority queue | critical work never blocked by bulk |
+| DLQ | quarantine for repeatedly failing messages |
+| WebSocket | persistent bidirectional connection |
+| presence | online/offline via heartbeat + TTL |
+| per-conversation seq | ordering within a conversation |
+| at-least-once + dedup | practical delivery guarantee |
+| evolution ladder | tiny → cache → replicas → queue → shards/CDN |
+
+# Mental Model
+
+- Clarify → FR → NFR → Estimate → API → Data → Architecture → Flow
+
+- → Deep dive → Scale → Fail → Secure → Observe → Trade-offs → Final
+
+And the ladder: start tiny; add a box only when a number or a failure forces it. Five repetitions make it a reflex.
+
+# Failure Scenarios (Cross-System)
+
+| Failure | Where | Mitigation (chapter) |
+| --- | --- | --- |
+| Cache down → DB spike | shortener/pastebin | coalescing, rate limit (7) |
+| Hot key (viral link/poll) | all read-heavy | local cache/replication (7) |
+| Duplicate create/send | all writes | idempotency (4, 9) |
+| Provider down | notifications | backoff/DLQ/priority (9, 11) |
+| Interrupted upload | files | resumable multipart |
+| Gateway crash | chat | reconnect + persisted-before-ack (8, 9) |
+| IDOR | all | ownership checks (14) |
+| XSS in rendered content | pastebin | encode/CSP/nosniff (14) |
+| Egress cost explosion | files | CDN + lifecycle (12) |
+
+# Trade-Offs (Cross-System)
+
+| Decision | A | B | Choose by |
+| --- | --- | --- | --- |
+| Redirect | 301 (cache, no analytics) | 302 (analytics, editable) | analytics need |
+| Code | hash (dedup, collisions) | counter/random (unique) | collision tolerance |
+| Body storage | DB (query) | KV/object (TTL/size) | access pattern |
+| Upload | proxied (control) | presigned (bandwidth) | byte volume |
+| Processing | sync (simple) | async (responsive) | latency budget |
+| Delivery | push (fast) | pull (simple) | real-time need |
+| Consistency | strong (creates) | eventual (analytics) | correctness need |
+
+# Common Beginner Mistakes
+
+- Boxes before questions.
+
+- No estimation; cache/shards added "because scale."
+
+- Hash codes without collision handling.
+
+- 301 when analytics matter.
+
+- Bytes through the API server.
+
+- No idempotency on retryable writes.
+
+- No ownership checks (IDOR).
+
+- Rendered user content without encoding (XSS).
+
+- Marketing sharing a queue with password resets.
+
+- Treating WS gateways as fully stateless (connection map needed).
+
+- No expiry/cleanup plan.
+
+- No rate limit on creation/send.
+
+- Memorizing the final diagram instead of the method.
+
+# Deep Dive
+
+1. Code-space math. 62^7 ≈ 3.5T; at 1M/day ≈ 9,600 years. Random collision prob with 1B keys ≈ 1B/3.5T ≈ 0.03% per insert → unique constraint + retry suffices.
+
+2. Presigned mechanics. Server authZ → signs (object, method, expiry) → client talks to storage directly → complete callback verifies size/type → async scan. Bytes never touch your API.
+
+3. WS routing. Gateway holds connection; a user→gateway map (TTL) routes fan-out. Gateway crash → map entry expires → client reconnects → map updated. Message logic stateless.
+
+4. Fan-out math. 1 event × 1,000 recipients = 1,000 deliveries. Async + batch + priority; never synchronous in the request path.
+
+5. Expiry strategies. Native TTL (KV) vs indexed sweep (DB) vs lazy-expire-on-read. Combine lazy + sweep for correctness and cost.
+
+# Active Learning Checks
+
+Think. Why does the shortener need cache but the notification service needs queues? (Read-heavy vs slow side-effects.) Predict. You return 301 and later fix a mistyped target. What happens? (Browsers cached the old target; can't fix.) Find the bottleneck. File service RPS low but users complain. (Egress bandwidth, not RPS.) Find the failure. Notification webhook delivered twice. (Idempotent consumer dedups.) Compare. Chat push vs pull fan-out. (Push = low latency, connection mgmt; pull = simpler, laggy.) Design this. Add burn-after-read to pastebin. (Atomic read-and-delete; idempotent; 410 after.)
+
+# Architecture Exercise
+
+Weak design (shortener). Microservices + Kafka + sharded DB at launch; hash codes; 301; no rate limit; no ownership; sync analytics in the redirect path.
+
+Hints. H1: estimate first (read-heavy, small). H2: one app + DB + cache; async analytics. H3: counter/random codes; 302. H4: rate limit + ownership + collision handling.
+
+Improved. The Design 1 final diagram, with each box justified by a number.
+
+# Design Exercise: Simple Poll / Voting System
+
+Problem. Create a poll; vote; view results; prevent double-voting; optional expiry. ~10k polls/day, some viral.
+
+Steps. FR: create/vote/results/close. NFR: read-heavy results; viral hot polls; no double votes. Estimate: votes ≫ creates; results cacheable with short TTL. API: POST /polls, POST /polls/{id}/votes (idempotency key / voter token), GET /polls/{id}/results. Data: polls, options, votes (unique per voter+poll); results aggregate. Architecture: app + DB + cache; hot-poll counters bucketed (Ch 6/7); results cached 1–5 s (eventual). Failure: hot key → bucketing; duplicate vote → unique constraint; cache down → DB + rate limit. Security: voter dedup (token/account), rate limit, ownership for close. Observability: vote rate, cache hit, hot-poll skew. Trade-offs: strong vote count vs cached results; account vs anonymous dedup.
+
+Hints. H1: is double-voting prevented by account or token? H2: unique constraint is the source of truth; cache is a view. H3: viral poll = hot key → bucket counters. H4: results may be eventually consistent; votes must not be lost.
+
+Final. App + DB (unique votes) + bucketed counters + short-TTL results cache; idempotent vote; rate-limited; ownership on close.
+
+# Practice Questions
+
+Conceptual. 1. Why estimate before boxes? 2. 301 vs 302? 3. Three code-gen methods and trade-offs? 4. Why presigned uploads? 5. Why priority queues for notifications? 6. Why per-conversation ordering? 7. Why idempotency on creates/sends/votes? 8. Why ownership checks everywhere? 9. Why cache read-heavy but queue slow work? 10. What repeats across all five?
+
+Per-system. Shortener: collision handling; analytics async. Pastebin: XSS + expiry. Files: multipart + scan gating. Notifications: provider throttling + DLQ. Chat: gateway map + presence TTL.
+
+# Interview Questions
+
+- "Design a URL shortener." (Run the framework; 302; cache; async analytics; collision handling.)
+
+- "Design Pastebin." (Storage choice; expiry; XSS.)
+
+- "Design file upload." (Presigned; multipart; async scan; egress.)
+
+- "Design a notification service." (Queues/priority/providers/idempotency/DLQ.)
+
+- "Design simple chat." (WS gateway map; ordering; receipts; offline.)
+
+- "How do you prevent duplicate votes/sends?" (Unique constraint + idempotency.)
+
+- "What breaks at 10× for each?" (Cache/hot key; egress; provider limits; fan-out.)
+
+- "Why not microservices here?" (Ch 13: no force; small team.)
+
+- "Where is the SPOF and the bottleneck?" (Per system.)
+
+- "What would you add first when it grows?" (The ladder, justified by metrics.)
+
+# Self-Check
+
+Can you run all 15 steps on each of the five systems without looking? Can you say what breaks at 10× and what you'd add first? Can you defend 302, presigned, priority queues, and per-conversation ordering? Can you spot IDOR/XSS/hot-key/duplicate risks in each? If yes, the framework is becoming automatic. If not, re-run one design from a blank page.
+
+# DSA/Backend/Coding Connection
+
+| Concept | Use here |
+| --- | --- |
+| Hash map / unique constraint | codes, dedup votes/sends |
+| Counter + base62 | code generation |
+| LRU/TTL cache | hot links/pastes/results |
+| Bucketed counters | hot polls/likes |
+| Queue + worker | analytics/scans/notifications |
+| Token bucket | provider throttling |
+| Sequence numbers | chat ordering |
+| Cursor pagination | history/lists |
+| Bloom filter (concept) | dedup at scale |`,
+    },
+    {
+      slug: "chapter-17-designing-real-systems-intermediate-level",
+      title: "Chapter 17 — Designing Real Systems — Intermediate Level",
+      summary: "Because the naive design works at small scale — and then fails catastrophically at a boundary you did not model.",
+      difficulty: "beginner",
+      estimatedMinutes: 25,
+      order: 16,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["By the end of this chapter, you should be able to:", "recognize when skew, not average load, is the real problem,", "compare fan-out on write, fan-out on read, and hybrid models with numbers,", "design high-rate ingest pipelines separate from transactional storage,", "use geospatial indexes (grid, geohash, quadtree/S2) and understand their trade-offs,", "design state machines and sagas with timeouts, compensations, and semantic locks,", "design async media pipelines and reason about CDN-first bandwidth architecture,", "explain inverted indexes, sharding, ranking, and autocomplete structures,", "classify which data needs strong consistency and which may be eventual,", "analyze what breaks at 10× and 100× for each system,", "and defend the dominant cost driver: storage, egress, compute, or writes."],
+      prerequisites: [],
+      whereItFits: "Because the naive design works at small scale — and then fails catastrophically at a boundary you did not model.",
+      keyTakeaways: ["Same framework, harder shapes. Skew defeats averages (feed). Write streams must not share transactional storage (ride, delivery). Multi-owner actions need sagas with timeouts, durable state, semantic locks, and compensation-failure paths (delivery). Pipelines turn heavy work into async stages with status (video, search). And the dominant cost is often egress or compute, not RPS (video, search). Classify consistency per data type; analyze 10× and 100×; attach security and observability during design. The method is now yours.", "Shape beats size: skew, streams, multi-step, pipelines, cost.", "Fan-out on write is O(followers); celebrities break it.", "Hybrid push/pull + active-only fan-out is the standard answer.", "Never mix high-rate location writes with transactional data.", "Geo indexes trade simplicity (grid) vs balance (adaptive); query neighbors.", "Rank matches by ETA, not distance.", "Atomic claims prevent double-assignment; prefer over locks.", "State machines make transitions legal, idempotent, and auditable.", "Auth-then-capture makes rejections free."],
+      selfAssessment: [],
+      content: `# Chapter 17 — Designing Real Systems — Intermediate Level
+
+In Chapter 16, you ran the framework five times on small systems. The method should now feel familiar: clarify, estimate, API, data, architecture, flow, deep dive, scale, fail, secure, observe, trade-offs, final.
+
+The systems in this chapter use the same framework. What changes is the shape of the problem.
+
+Beginner systems fail because of size — too many requests for one server. Intermediate systems fail because of shape:
+
+- Skew: one user has 50 million followers; everyone else has 200.
+
+- Write rate: 100,000 drivers ping location every 4 seconds — 25,000 writes/second, forever.
+
+- Multi-step consistency: an order spans payment, restaurant, and courier; any step can fail after others succeeded.
+
+- Pipelines: a video must be uploaded, transcoded, segmented, and distributed before anyone can watch.
+
+- Dominant cost that isn't RPS: petabytes of egress, CPU-hours of encoding, index freshness.
+
+Five systems, five new shapes:
+
+- Social Media Feed — skew and fan-out
+
+- Ride Booking — write-rate streams and geospatial matching
+
+- Food Delivery — multi-step sagas and real-world timeouts
+
+- Video Streaming — pipelines and bandwidth
+
+- Search / Autocomplete — indexes and freshness
+
+Attempt each design before reading. The framework is identical; only the deep dives get harder.
+
+## Why This Matters
+
+Because the naive design works at small scale — and then fails catastrophically at a boundary you did not model.
+
+Fan-out on write is brilliant until a celebrity joins. Writing driver locations to your database is fine until you have 100,000 drivers. Charging before the restaurant accepts is fine until the restaurant rejects. These are not bugs; they are architectural assumptions meeting reality.
+
+Interviewers probe exactly this: "What happens when a user with 50 million followers posts?" They are testing whether you modeled the shape, not just the average.
+
+## Prerequisites
+
+Chapters 1–16, especially: estimation (3), caching and hot keys (7), queues and outbox (9), consistency (10), reliability (11), CDN/edge (12), sagas and boundaries (13), security (14), observability (15), and the framework repetitions (16).
+
+# Start With a Real-World Problem
+
+Three teams, three shapes, one lesson.
+
+Circle (social feed). Fan-out on write: when you post, we write your post into every follower's feed list. Works beautifully for a year. Then a celebrity with 50 million followers joins and posts once.
+
+50,000,000 feed writes ÷ 50,000 writes/s capacity ≈ 1,000 seconds ≈ 17 minutes
+
+One post occupies the entire fan-out pipeline for 17 minutes. Everyone else's feed stops updating. The average follower count is 200 — the average was never the problem. Skew was.
+
+Ride (location). 100,000 drivers ping every 4 seconds → 25,000 writes/s, each also updating an index. Written to the same relational database as trips and payments. The database spends all its I/O on location churn; trip writes time out. Write rate and workload mixing were the problem.
+
+Delivery (order). Customer charged → restaurant tablet is offline → order never accepted → customer charged for food that never existed. No compensation, no timeout. Multi-step consistency was the problem.
+
+Three systems, three shapes. This chapter teaches you to see the shape before you draw the boxes.
+
+# Intuition
+
+Beginner design asks: "How many requests per second?"
+
+Intermediate design asks four more questions:
+
+- Is the load evenly spread? (skew: celebrities, viral videos, hot queries)
+
+- Is it a stream or a transaction? (location pings vs. trip records)
+
+- Does one business action span multiple owners? (saga)
+
+- What is the dominant cost? (egress, compute, writes, storage — not always RPS)
+
+Answer those, and the architecture almost draws itself.
+
+# Core Concept
+
+## 1. The Framework (Unchanged)
+
+- Clarify → FR → NFR → Estimate → API → Data → Architecture → Flow
+
+- → Deep dive → Scale (10×/100×) → Fail → Secure → Observe → Trade-offs → Final
+
+New at this level: the estimate must include skew and write streams; the deep dive is where the design lives; consistency classification per data type is mandatory.
+
+## 2. Design 1 — Social Media Feed
+
+Clarify. Post; follow; read a feed of followed users' posts; like/comment; media referenced. Chronological or ranked. Private accounts exist.
+
+FR. Create post; follow/unfollow; read feed (paginated); like; delete.
+
+NFR. Feed read p99 < 200 ms. Feed eventual (seconds acceptable). Posts durable. Must survive celebrity skew. Read-heavy.
+
+Estimate.
+
+- 50M DAU × 5 feed reads/day = 250M reads/day ≈ 2,900/s avg, ~14,500/s peak
+
+- Posts: 5M/day ≈ 58/s avg, ~290/s peak
+
+- Avg followers: 200 → fan-out writes = 5M × 200 = 1B/day ≈ 11,600/s avg, ~58,000/s peak
+
+- Celebrity: 50M followers → ONE post = 50M writes
+
+- Feed storage: active users × 1,000 items × 100 B ≈ single-digit TB
+
+The fan-out write rate is 200× the post rate. That is the design driver.
+
+API.
+
+- POST /v1/posts
+
+- GET  /v1/feed?cursor=&limit=20
+
+- POST /v1/users/{id}/follow
+
+- POST /v1/posts/{id}/like
+
+Data.
+
+- posts(post_id, author_id, media_ref, created_at)
+
+- follows(follower_id, followee_id)  — indexed both directions
+
+- feed_items(user_id, post_id, score) — materialized, capped per user
+
+- likes/counters — bucketed for hot posts (Ch 7)
+
+- media → object storage + CDN
+
+Architecture.
+
+- WRITE: post → posts DB → outbox → [fan-out queue] → workers → feed store (per-user list)
+
+- READ:  feed API → feed cache (post IDs) → hydrate from post cache → rank → return
+
+- CELEBRITY: skip fan-out; merge their recent posts at READ time (pull)
+
+Flow (read). Cursor → fetch precomputed ID list → hydrate posts (batch) → merge celebrity posts (pull) → filter visibility → rank → return. Fan-out lag means a post may appear seconds late — acceptable, and label it.
+
+Deep dive — fan-out models.
+
+| Model | Write cost | Read cost | Celebrity | Storage |
+| --- | --- | --- | --- | --- |
+| Push (on write) | O(followers) | O(1) | ✗ breaks | high |
+| Pull (on read) | O(1) | O(following) merge | ✓ fine | low |
+| Hybrid | O(followers) for normal | O(1) + small merge | ✓ | medium |
+
+Hybrid rules: push for authors below a follower threshold (e.g., 100k); pull for celebrities; push only to active users (seen in 30 days) — inactive feeds are built on demand. This kills the 17-minute problem and most wasted writes.
+
+Scaling. 10×: feed cache hit rate is everything; shard feed store by user_id; scale fan-out workers; tune celebrity threshold. 100×: regional feed replicas; push only to active; tiered storage; separate hot-post counters.
+
+Failure. Fan-out lag → stale feed (degrade honestly). Feed store down → fall back to pull mode (slower but alive). Post DB down → reads from cache, writes fail honestly. Hot post → bucketed counters.
+
+Consistency. Post create: strong. Feed: eventual. Like counts: eventual. Follow/unfollow: read-your-own-writes.
+
+Security. Visibility filter at read time (fan-out must never deliver private posts to non-followers); ownership on delete (IDOR); rate-limit posting; async spam/abuse.
+
+Observability. Feed p99, fan-out lag (the key SLO), cache hit, celebrity pull latency.
+
+Trade-offs. Push vs pull vs hybrid; chronological vs ranked (compute); store IDs vs full posts; active-only fan-out; freshness vs cost.
+
+## 3. Design 2 — Ride Booking
+
+Clarify. Rider requests; match nearby driver; driver accepts; trip lifecycle; live location; fare; payment; rating.
+
+FR. Request, match, accept, start, complete, track, pay, rate.
+
+NFR. Match in seconds. No double-assignment (strong). Location may be seconds stale. Payment idempotent. City-level availability.
+
+Estimate.
+
+- 1M rides/day ≈ 12/s avg, ~60/s peak
+
+- 100k active drivers × ping every 4s = 25,000 location writes/s   ← dominant
+
+- Location: 25k/s × 100 B = 2.5 MB/s ≈ 216 GB/day (keep current + sampled history)
+
+- Trips: 1M/day × 1 KB = 1 GB/day
+
+Never write location pings to the transactional database. That single decision defines this architecture.
+
+API.
+
+- POST /v1/ride-requests {pickup, drop} → estimate + request_id
+
+- POST /v1/ride-requests/{id}/accept    (driver, atomic claim)
+
+- POST /v1/trips/{id}/start | /complete
+
+- PUT  /v1/drivers/{id}/location        (high-rate; stream ingest)
+
+- GET  /v1/trips/{id}                   (status + driver position)
+
+Data.
+
+- riders, drivers, trips(state machine), payments  → relational (strong)
+
+- current driver position → in-memory geo store, TTL ~30s, keyed by cell
+
+- location history → stream → time-series/columnar (sampled, cheap)
+
+Architecture.
+
+- [Driver app] → [Location ingest] → [Stream]
+
+- ├→ [Current-position geo store] (TTL)
+
+- └→ [History store] (sampled)
+
+- [Rider] → [Matching svc] → geo query (nearby available) → offer → atomic claim
+
+- → [Trips DB state machine] → outbox → notifications/payment
+
+Deep dive — geospatial index.
+
+| Structure | How | Trade-off |
+| --- | --- | --- |
+| Fixed grid | map → cells; neighbors = 9 cells | simple, fast; unbalanced (dense vs rural) |
+| Geohash | lat/lon → hierarchical string; prefix = cell | range query by prefix; boundary neighbors needed |
+| Quadtree / S2 | adaptive subdivision; dense areas split finer | balanced; more complex |
+
+Query = expanding rings of cells around pickup; filter available; rank by ETA (not straight-line distance).
+
+Deep dive — no double-assign. Two riders can match the same driver. Use an atomic claim: conditional update (UPDATE drivers SET status='busy' WHERE id=? AND status='available') or a single-writer-per-driver partition. Prefer this over distributed locks (Ch 10).
+
+Trip state machine. REQUESTED → MATCHED → EN_ROUTE → IN_PROGRESS → COMPLETED | CANCELLED. Every transition guarded (only legal moves), idempotent, persisted with outbox events.
+
+Scaling. 10×: shard by city/region (natural geographic partition); per-city geo store and matching workers. 100×: cell-based architecture (Ch 11 blast radius); downsample history; separate ingest pipeline; multi-region.
+
+Failure. Driver offline → TTL removes them. Matching down → queue + honest error. Payment provider down → pending + reconciliation. GPS drift → sanity checks. Offer timeout → next driver.
+
+Consistency. Assignment/payment: strong. Location: eventual. Fare estimate: approximate.
+
+Security. Location is sensitive PII (Ch 14): minimize retention, encrypt, strict authZ; rider sees only their trip's driver; rate limit.
+
+Observability. Match latency and success rate, ingest lag, driver availability, trip-state distribution.
+
+Trade-offs. Ping frequency vs freshness/cost; grid vs adaptive; offer-one vs batch; ETA accuracy vs compute.
+
+## 4. Design 3 — Food Delivery
+
+Clarify. Browse menu; order; restaurant accepts/prepares; courier assigned/picks up/delivers; payment; refunds; notifications.
+
+FR. Menu, cart, order, accept/reject, dispatch, track, pay, refund.
+
+NFR. Money correct. Extreme meal-time spikes. Minutes-scale dispatch acceptable. Strong order state.
+
+Estimate.
+
+- 500k orders/day ≈ 6/s avg, peak 10× (lunch/dinner) ≈ 60/s
+
+- Menu reads 100:1 → 50M/day ≈ 580/s avg, ~5,800/s peak (cacheable)
+
+- 50k couriers × ping every 5s = 10,000 writes/s (same pattern as rides)
+
+Services (Ch 13). Identity · Catalog/Menu · Orders (saga orchestrator) · Payments · Dispatch · Location ingest · Notifications.
+
+Deep dive — the order saga.
+
+- T1 create order (PENDING)            C1 cancel order
+
+- T2 authorize payment (hold)          C2 void authorization
+
+- T3 restaurant accept (timeout 5 min) C3 cancel + notify restaurant
+
+- T4 assign courier                    C4 unassign
+
+- T5 pickup → T6 deliver → capture payment
+
+- Restaurant rejects → C2 void, notify customer (never captured)
+
+- No courier in time → cancel + void, or delay with honest ETA
+
+- Post-delivery failure → support flow, not auto-refund
+
+Semantic locks (Ch 13): PENDING_ACCEPT, AUTHORIZED(hold), item reserved. UI shows truth; other logic respects non-final states. Compensations are idempotent, retried, DLQ'd, reconciled — and the orchestrator's state is durable so a crash resumes.
+
+Auth-then-capture is the key money decision: authorize at order, capture at delivery. Rejecting a restaurant then costs nothing.
+
+Menu availability. Cache menus aggressively (read-heavy) but verify at accept time — items go out of stock mid-order.
+
+Dispatch. Geospatial like rides, plus batching (one courier, multiple orders) and prep-time prediction so the courier arrives when food is ready.
+
+Scaling. 10×: autoscale for meal spikes + queue buffering; shard by city; menu CDN; separate location ingest. 100×: read models for order history; warehouse for analytics; per-city cells.
+
+Failure. Restaurant tablet offline → timeout, auto-cancel, void. Courier no-show → reassign. Capture fails after delivery → reconciliation + support. Stuck saga → sweep + alert.
+
+Consistency. Money/order state: strong. Menu cache: eventual but verified. ETA: approximate.
+
+Security. Never store card data — provider tokens (Ch 5/14). AuthZ on orders; address PII minimization; refund-abuse detection.
+
+Observability. Order success rate, stuck saga count, accept-timeout rate, dispatch latency, refund rate. Business canary: orders/min.
+
+Trade-offs. Auth vs immediate charge; auto-cancel vs wait; batched vs dedicated courier; orchestration vs choreography (Ch 13).
+
+## 5. Design 4 — Video Streaming
+
+Clarify. Upload; transcode to multiple qualities; adaptive playback; thumbnails; global delivery.
+
+FR. Upload, process, playback, seek, quality adaptation, view counts.
+
+NFR. Startup < 2 s; minimal rebuffering; processing may take minutes (async); massive egress.
+
+Estimate — the number that defines the architecture.
+
+- 10M DAU × 30 min/day at 3 Mbps
+
+- = 3 Mbps × 1,800 s = 5,400 Mb = 675 MB per user per day
+
+- × 10M users = 6.75 PB/day
+
+- Average bandwidth ≈ 78 GB/s ≈ 625 Gbps; peak ~1.9 Tbps
+
+- Uploads: 500k/day × 500 MB = 250 TB/day raw
+
+- Renditions (5 qualities) ≈ 1.5× raw → ~600 TB/day stored
+
+No origin can serve 625 Gbps. The CDN is not an optimization; it is the architecture. Origin egress must be a few percent.
+
+Pipeline.
+
+- [Client] ─presigned multipart─▶ [Raw object storage]
+
+- → [Queue] → [Transcode workers: split → encode segments → merge]
+
+- → [Segments + manifest (HLS .m3u8 / DASH .mpd)] → [Object storage]
+
+- → [CDN] → [Player: measures bandwidth, picks rendition per segment]
+
+Deep dive — why segments (2–10 s).
+
+- Seek = fetch one segment, not the whole file.
+
+- Adaptive bitrate = switch quality at a segment boundary as bandwidth changes.
+
+- Caching = small immutable objects with versioned URLs → near-perfect CDN keys (Ch 12).
+
+Transcoding. CPU/GPU-heavy; parallelize per segment (split-and-merge); spot instances; priority queue; idempotent jobs with durable state (Ch 9).
+
+Scaling. 10×: origin shield (Ch 12) so 100 PoPs don't stampede storage; pre-warm trending titles. 100×: multi-CDN; regional origins; cold-storage tiers for old content; per-title encoding to cut bitrate at equal quality.
+
+Failure. Worker crash → retry, job state persists. CDN miss storm → shield + coalescing. Corrupt upload → validate, mark failed. Storage down → uncached playback fails honestly.
+
+Consistency. Availability eventual (processing). View counts approximate/eventual. Upload durable.
+
+Security. Presigned scoping; signed URLs/cookies for playback authZ; DRM license server conceptually; moderation async; hotlink protection.
+
+Observability. Startup time, rebuffer ratio (the QoE metric that matters), CDN hit rate, transcode lag, errors by rendition/device.
+
+Trade-offs. Pre-transcode all vs on-demand for rare titles; rendition count vs storage/compute; newer codec (compute up, bandwidth down); multi-CDN cost vs resilience.
+
+## 6. Design 5 — Search / Autocomplete
+
+Clarify. Search documents/products; autocomplete while typing; ranked results; near-real-time updates.
+
+FR. Index; query; prefix-complete; rank; filter; paginate.
+
+NFR. Query p99 < 100 ms; autocomplete p99 < 50 ms; freshness seconds–minutes; read-heavy.
+
+Estimate.
+
+- 100M queries/day ≈ 1,160/s avg, ~5,800/s peak
+
+- Autocomplete: ~5 keystrokes/query → 500M/day ≈ 5,800/s avg, ~29,000/s peak  ← 5× query load
+
+- Corpus: 100M docs × 2 KB = 200 GB; index ~1–2×
+
+- Updates: 1M/day
+
+Autocomplete is a different workload (5× volume, tighter latency) → separate service.
+
+Deep dive — inverted index.
+
+- Forward:  doc1 → [system, design, cache]
+
+- Inverted: "system" → [doc1, doc7, doc9...]   (+ positions, freq)
+
+- "design" → [doc1, doc3, doc7...]
+
+- Query "system design": tokenize/normalize → intersect postings → rank (BM25 + signals) → top-K
+
+Sharding: by document (each shard indexes its own docs; query fans out, merge top-K) — standard. Term-sharding exists but complicates phrase/ ranking.
+
+Deep dive — autocomplete. Trie of prefixes with precomputed top-K completions per node (by popularity); or edge n-grams in the index. Hot prefixes are Zipf-distributed → cache aggressively. Personalization optional, layered on top.
+
+Indexing pipeline. Source DB → outbox/CDC (Ch 13) → queue → indexers build segments → merge → publish new index version. Near-real-time; the primary DB remains the source of truth, never the index (Ch 13 read models).
+
+Scaling. 10×: replicas per shard for read throughput; hot-query cache; separate autocomplete tier. 100×: hot/warm index tiers; query routing; per-tenant isolation.
+
+Failure. Shard down → replica or honest partial results. Index lag → stale results, labeled. Typos → edit-distance "did you mean". Hot query → cache.
+
+Consistency. Eventual. Never use search results for correctness-critical decisions (inventory, permissions).
+
+Security. AuthZ filtering at query time — private documents must not leak through search (a classic breach); query-injection hygiene; rate limits; PII care in query logs (Ch 14).
+
+Observability. Query/autocomplete p99, zero-result rate (quality signal), index lag, cache hit, shard skew.
+
+Trade-offs. Doc vs term sharding; trie vs n-gram; freshness vs indexing cost; ML re-rank vs latency.
+
+## 7. What Is New at This Level
+
+| Shape | Systems | Answer |
+| --- | --- | --- |
+| Skew | feed, video, search | hybrid push/pull, hot-key bucketing, caching |
+| Write streams | ride, delivery | separate ingest → stream → specialized stores |
+| Multi-step consistency | delivery, ride | sagas, semantic locks, state machines |
+| Pipelines | video, search | async stages, durable job state, status |
+| Non-RPS cost | video (egress), search (compute) | CDN-first, encoding/index efficiency |
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| Fan-out on write / read | push to followers vs merge at read |
+| Hybrid fan-out | push normal, pull celebrity; active-only |
+| Geohash / S2 / quadtree | hierarchical / adaptive geo cells |
+| Atomic claim | conditional update preventing double-assign |
+| Semantic lock | non-final status flag (PENDING/AUTHORIZED) |
+| Auth-then-capture | hold money now, take it later |
+| Segment / manifest | video chunk / playlist of renditions |
+| ABR | adaptive bitrate switching per segment |
+| Rebuffer ratio | QoE metric: time stalled / time watched |
+| Inverted index | term → document list |
+| BM25 | text relevance scoring |
+| Document sharding | each shard indexes its docs; merge top-K |
+| Trie top-K | precomputed completions per prefix |
+| Edge n-gram | prefix tokens in the index |
+| Zero-result rate | search quality signal |
+| CDC / outbox | change feed for indexing/read models |
+
+# Mental Model
+
+- Ask the four shape questions:
+
+- skew? → hybrid + bucketing + cache
+
+- stream? → separate ingest + specialized store
+
+- multi-owner action? → saga + semantic locks + durable state
+
+- dominant cost? → attack that (CDN / encoding / index), not RPS
+
+- Then run the framework as usual.
+
+# 10× / 100× Analysis
+
+| System | Breaks at 10× | Breaks at 100× | Dominant cost |
+| --- | --- | --- | --- |
+| Feed | fan-out workers, feed cache misses | celebrity writes, inactive-user waste | writes + storage |
+| Ride | location ingest, geo store | city-level isolation, history volume | writes |
+| Delivery | meal spikes, dispatch latency | saga volume, cross-city ops | compute + ops |
+| Video | origin egress, transcode queue | multi-CDN, storage tiers | egress |
+| Search | autocomplete QPS, index lag | shard replicas, index tiers | compute + memory |
+
+# Failure Scenarios (Cross-System)
+
+| Failure | System | Mitigation |
+| --- | --- | --- |
+| Celebrity post saturates fan-out | feed | hybrid pull + threshold |
+| Feed store down | feed | fall back to pull (degraded latency) |
+| Double driver assignment | ride | atomic claim / single writer |
+| Location store lag | ride/delivery | TTL + honesty; matching uses stale-tolerant ETA |
+| Restaurant never accepts | delivery | timeout → saga compensation → void |
+| Compensation fails | delivery | idempotent retry → DLQ → reconcile (Ch 13) |
+| Transcode worker crash | video | durable job state + idempotent retry |
+| CDN miss storm | video | origin shield + coalescing (Ch 12) |
+| Shard down | search | replica or honest partial results |
+| Private doc leaks via search | search | authZ filter at query time (Ch 14) |
+
+# Trade-Offs (Cross-System)
+
+| Decision | A | B | Choose by |
+| --- | --- | --- | --- |
+| Feed | push (fast read) | pull (cheap write) | skew profile |
+| Geo index | fixed grid (simple) | adaptive (balanced) | density variance |
+| Money | charge now | auth-then-capture | rejection likelihood |
+| Video | pre-transcode all | on-demand rare titles | long-tail economics |
+| Search freshness | seconds (costly) | minutes (cheap) | product need |
+| Consistency | strong (money/state) | eventual (feeds/counts/search) | correctness cost |
+
+# Common Beginner Mistakes
+
+- Modeling averages, ignoring skew.
+
+- Synchronous fan-out inside the post request.
+
+- Writing location pings into the transactional DB.
+
+- Straight-line distance instead of ETA for matching.
+
+- Assigning a driver without an atomic claim.
+
+- Charging before the restaurant accepts.
+
+- Sagas without timeouts, durable state, or compensation-failure paths.
+
+- Serving video from origin "with a CDN in front" but no shield/versioned keys.
+
+- Treating the search index as the source of truth.
+
+- No authZ filter in search (private docs leak).
+
+- Autocomplete sharing the query tier (5× load, tighter latency).
+
+- No consistency classification per data type.
+
+# Deep Dive
+
+1. Fan-out math. 50M followers ÷ 50k writes/s = 1,000 s. Hybrid: celebrity posts pulled at read time (merge ~20 recent posts) → constant cost. Threshold tuning is a product decision.
+
+2. Geo neighbor query. Geohash prefix gives a cell; the true neighborhood needs the 8 adjacent cells (boundary problem). Expanding rings until K candidates found; rank by ETA.
+
+3. Atomic claim. UPDATE ... WHERE status='available' returns rows-affected; 0 means lost the race. Single-writer-per-driver partition avoids locks entirely (Ch 10).
+
+4. Saga timeouts. Restaurant accept has a deadline; the orchestrator persists timers; on expiry it runs compensations. Crash → resume from durable state; sweeper reconciles stuck sagas.
+
+5. Segment mechanics. Manifest lists renditions; player picks per segment based on measured throughput; immutable segment URLs → CDN-friendly; seek = one GET.
+
+6. Index merge. Each shard returns top-K; coordinator merges to global top-K. Deep pagination is expensive → use search-after cursors (Ch 4).
+
+7. Trie top-K. Store the K most popular completions at each prefix node, updated by a periodic popularity job. Memory-bound; shard by prefix range.
+
+8. Hot-key bucketing (reused everywhere). Split a hot counter into N buckets; write to a random bucket; read sums. Used for likes, view counts, poll votes, inventory shards.
+
+# Active Learning Checks
+
+Think. Why does fan-out-on-write fail only for celebrities? (Write cost is O(followers); skew, not average.) Predict. 50M followers at 50k writes/s? (~17 minutes for one post.) Find the bottleneck. Ride DB CPU pegged, trips timing out. (Location writes mixed into transactional DB.) Find the failure. Charged, restaurant rejected. (Auth-then-capture + compensation voids; never capture on reject.) Compare. Document vs term sharding. (Doc: simple merge, standard; term: complex phrase/ranking.) Design this. Autocomplete at 29k rps, p99 < 50 ms. (Separate tier; trie top-K or n-grams; aggressive hot-prefix cache; replicas.)
+
+# Architecture Exercise
+
+Weak feed design. Synchronous fan-out in the post request; all authors pushed including celebrities; feed built by SQL joins at read; no cache; likes as a single row counter.
+
+Hints. H1: estimate fan-out writes (200× posts) and skew. H2: async outbox → workers; hybrid celebrity pull. H3: materialized capped feed lists + cache; bucketed counters. H4: fan-out lag SLO; pull fallback when feed store is down.
+
+Improved. The Design 1 architecture, with active-only fan-out and a tuned celebrity threshold.
+
+# Design Exercise: Ticket Booking / Flash Sale
+
+Problem. 100,000 tickets for a hot event; 5 million users arrive in the first minute. No overselling. Payment may fail. Fair-ish access.
+
+Steps.
+
+- FR/NFR: browse event; reserve seat/hold; pay; confirm; release expired holds. Strong inventory (no oversell); spike tolerance; idempotent payment.
+
+- Estimate: 5M arrivals/min ≈ 83k rps at the edge; only ~100k inventory operations matter. Event page is static → CDN. The spike is a queueing problem, not a database problem.
+
+- Architecture: CDN event page → waiting room (tokenized admission) → rate-limited booking API → inventory service (per-event single writer or bucketed allocation) → hold with TTL → payment (idempotent) → confirm; saga compensation releases holds.
+
+- Deep dive: inventory hot key → pre-partition inventory into buckets; atomic decrement; hold TTL (e.g., 10 min) with a sweeper; never oversell even under retries.
+
+- Failure: payment timeout → unknown outcome (Ch 10) → reconcile by idempotency key; hold expiry → release; queue overflow → honest "sold out / try later".
+
+- Security/abuse: bot mitigation, per-account limits, one hold per user, authZ on confirmation.
+
+- Observability: admission rate, hold conversion, oversell count (must be zero), payment failures, queue depth.
+
+Hints. H1: is overselling unacceptable? (Yes → strong inventory.) H2: smooth the spike before it reaches the DB. H3: hot event = hot key → bucket/shard inventory. H4: holds must expire and compensations must be idempotent.
+
+Final. CDN + waiting room + bucketed atomic inventory + TTL holds + idempotent payment + saga release + reconciliation. The database never sees 83k rps.
+
+# Practice Questions
+
+Conceptual. 1. Four shape questions? 2. Push vs pull vs hybrid with numbers? 3. Why separate location ingest? 4. Grid vs geohash vs quadtree? 5. Atomic claim vs distributed lock? 6. Auth-then-capture rationale? 7. Semantic locks and the isolation gap? 8. Why video segments? 9. Why CDN-first for video? 10. Inverted index and doc sharding? 11. Trie top-K vs n-grams? 12. Consistency classification per system?
+
+Per-system 10×. State the first bottleneck and the first fix for each of the five.
+
+# Interview Questions
+
+- "Design a news feed." (Hybrid fan-out with numbers; active-only; feed cache; lag SLO.)
+
+- "Design Uber." (Location stream separate; geo index; atomic claim; trip state machine; city sharding.)
+
+- "Design food delivery." (Saga with accept timeout; auth-then-capture; dispatch; compensations.)
+
+- "Design YouTube/Netflix." (Bandwidth math; segment pipeline; ABR; CDN + shield; QoE metrics.)
+
+- "Design search/autocomplete." (Inverted index; doc sharding; separate autocomplete tier; freshness; authZ filter.)
+
+- "A celebrity posts — what breaks?" (Fan-out math; hybrid.)
+
+- "How do you prevent double-assigning a driver?" (Atomic claim / single writer.)
+
+- "How do you avoid overselling tickets?" (Bucketed atomic inventory + TTL holds + idempotent payment.)
+
+- "What's the dominant cost in video?" (Egress; CDN hit rate is a financial metric.)
+
+- "Which data can be eventually consistent?" (Classify per system with reasons.)
+
+# Self-Check
+
+Can you run the framework on all five without looking? Can you produce the fan-out math, the location-write math, and the video-bandwidth math from memory? Can you draw the delivery saga including a failing compensation? Can you explain segments, ABR, inverted indexes, and trie top-K in plain language? Can you name the dominant cost and first bottleneck for each? If yes, you are ready for the final chapter.
+
+# DSA/Backend/Coding Connection
+
+| Concept | Use here |
+| --- | --- |
+| Fan-out complexity O(followers) | feed model choice |
+| Spatial hashing / trees (quadtree) | geo matching |
+| CAS / conditional update | atomic driver claim, inventory |
+| State machine | trips, orders, saga |
+| Queue + durable job state | transcode, index, fan-out |
+| Inverted index / postings intersection | search |
+| Trie + top-K heap | autocomplete |
+| Merge K sorted lists | shard top-K merge |
+| Bucketed counters | hot likes/views/votes |
+| Edit distance | spell correction |`,
+    },
+    {
+      slug: "chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment",
+      title: "Chapter 18 — Advanced Patterns, Interview Method, and Final Readiness Assessment",
+      summary: "Because the failure mode at this level is not ignorance — it is over-application.",
+      difficulty: "beginner",
+      estimatedMinutes: 69,
+      order: 17,
+      tags: "system-design,backend,architecture,scalability",
+      learningObjectives: ["The thirteen advanced patterns, when each applies, and when each is a mistake.", "How to choose between alternatives with numbers, not preference.", "A repeatable, time-boxed interview process.", "How to communicate reasoning rather than recite diagrams.", "How to handle unknowns and mid-interview requirement changes.", "How to self-assess across fourteen competencies.", "How to complete a full capstone design independently."],
+      prerequisites: [],
+      whereItFits: "Because the failure mode at this level is not ignorance — it is over-application.",
+      keyTakeaways: ["The advanced patterns are branches in a decision tree, not items in a checklist. Hotspots, fan-out, consistency, locks, rate limits, idempotency, ordering, dedup, partitioning, multi-region, DR, and cost each answer a specific question — and each introduces a failure mode and a bill.", "The interview is the same framework you have run ten times, spoken aloud under time pressure: clarify, estimate, model, design, trace, deep-dive, scale, fail, secure, observe, defend. Communication and selection carry more signal than vocabulary.", "Finally, readiness is measurable. Fourteen competencies, scored honestly, tell you whether to practice, revise, or interview — and the capstone proves it.", "Selection beats collection.", "Every pattern must cite the problem it solves and the cost it adds.", "Skew, not averages, breaks large systems.", "Fan-out cost = events × recipients; control it with hybrid + budgets.", "Eventual consistency needs session guarantees to be usable.", "Prefer single-writer/CAS/unique constraints over distributed locks.", "If you lock, fence."],
+      selfAssessment: [],
+      content: `# Chapter 18 — Advanced Patterns, Interview Method, and Final Readiness Assessment
+
+You have finished seventeen chapters. You know the components, the failure modes, the trade-offs, and you have run the design framework ten times on real systems.
+
+This final chapter does three things:
+
+- Section A consolidates the advanced patterns that appear across every large system — hotspots, fan-out, consistency, locks, rate limiting, idempotency, ordering, deduplication, partitioning, multi-region, disaster recovery, and cost.
+
+- Section B teaches the interview method itself: how to run a 45-minute design conversation, communicate reasoning, handle unknowns, and adapt when requirements change.
+
+- Sections C–E give you mock problems, a hint system, and a final assessment that classifies whether you are ready — with a capstone design you must complete independently.
+
+The thesis of this chapter:
+
+At this level, the skill is selection and justification, not vocabulary. Anyone can name twelve technologies. Very few can explain why a system needs three of them, what they cost, and what breaks without them.
+
+## Why This Matters
+
+Because the failure mode at this level is not ignorance — it is over-application. A candidate who knows consistent hashing, Bloom filters, CRDTs, and multi-region active-active will often draw all of them for a URL shortener. That is not seniority; it is a pattern collection. Seniority is choosing the boring design that meets the requirements and explaining exactly what would force you to change it.
+
+## Prerequisites
+
+Chapters 1–17. This chapter assumes the framework is already familiar and consolidates rather than re-teaches.
+
+# Start With a Real-World Problem
+
+Two candidates are asked: "Design a URL shortener."
+
+Candidate A immediately draws: an API gateway, three microservices, Kafka, Redis Cluster, a sharded Cassandra ring with consistent hashing, a Bloom filter for collision checks, and multi-region active-active with CRDT counters. Twelve minutes in, they have not asked a single question. When asked "how many links?", they say "billions, obviously." When asked "what happens if the cache fails?", they say "we have replicas."
+
+Candidate B asks: How many links created per day? Read:write ratio? Do links expire? Do we need click analytics? Custom aliases? Then estimates: 1M creates/day, 100M redirects/day, ~12 writes/s and ~1,160 reads/s average, ~1 TB over five years. They say: "One service, one database, cache-aside for hot codes. No sharding — a single primary handles this for years. 302 rather than 301 because analytics matter. Async click events. Here's what I'd add at 10×, and here's the metric that would tell me to add it."
+
+Candidate B is hired. Not because they know less — because they selected instead of collected.
+
+The production version of this story is worse: a team adopts multi-region active-active for a product with 5,000 users. Now they have conflict-resolution bugs, tripled infrastructure cost, and a team that spends its time on replication instead of features. Over-engineering is a real, expensive failure.
+
+This chapter trains selection.
+
+# Intuition
+
+A junior engineer's toolbox is a list: "I know Redis, Kafka, sharding, CRDTs."
+
+A senior engineer's toolbox is a decision tree: "What is the access pattern? Where is the skew? What must be consistent? What is the dominant cost? What fails first?" — and each answer eliminates most of the list.
+
+The patterns below are not additions to your vocabulary. They are branches in that tree. For each one, learn the question that selects it and the question that rejects it.
+
+# Section A — Advanced System Design Patterns
+
+Each pattern follows the same shape: problem → mechanism → use when → avoid when → cost it introduces.
+
+## A1. Hotspots
+
+Problem. Average load is fine; one key, partition, tenant, or row is saturated.
+
+Types. Hot key (viral post), hot partition (bad shard key), hot tenant (whale customer), hot row (global counter), hot range (monotonic timestamp keys).
+
+Detection. Per-key/per-shard metrics; skew ratio = max / median. Averages hide this entirely (Ch 7, 17).
+
+Mitigations.
+
+| Technique | How |
+| --- | --- |
+| Bucketed counters | write to random bucket of N; read sums N |
+| Local cache + short TTL | absorb reads in-process |
+| Key replication | copy hot key across nodes; read any |
+| Dedicated shard | isolate the whale tenant |
+| Request coalescing | one fetch, many waiters (Ch 7) |
+| Per-tenant rate limits | contain the noisy neighbor |
+| Precompute | materialize the hot result |
+
+Numbers. 10,000 rps on one key while the cluster serves 100,000 → one node dies. Bucket into 16 → ~625 rps per bucket.
+
+Use when skew is structural and sustained. Avoid when a short-TTL cache already absorbs it — don't re-architect for a transient.
+
+Cost. Read-side aggregation complexity; more keys; bucket-count tuning.
+
+## A2. Fan-out
+
+Problem. One action produces N downstream operations; N can be enormous.
+
+Cost formulas.
+
+- Feed writes    = posts × followers
+
+- Notifications  = events × recipients × channels
+
+- Aggregation    = 1 client request × M service calls
+
+Controls. Async queues; batching; priority lanes; active-only recipients; per-event fan-out budgets; backpressure; hybrid push/pull (Ch 17).
+
+Failure. A celebrity's 50M-delivery job starves everyone else → separate lanes by size/priority; never fan out synchronously in the request path.
+
+Use when the product is inherently one-to-many. Avoid synchronous fan-out always.
+
+Cost. Write amplification, queue depth, lag SLOs, duplicate handling.
+
+## A3. Eventual Consistency and Session Guarantees
+
+Definition. Replicas converge if writes stop. Not "never consistent" — temporarily divergent.
+
+Session guarantees make eventual consistency usable:
+
+| Guarantee | Meaning |
+| --- | --- |
+| Read-your-writes | you see your own update |
+| Monotonic reads | you never go back in time |
+| Monotonic writes | your writes apply in order |
+| Writes-follow-reads | causality is preserved |
+
+Implementation. Version tokens; route recent-writer reads to primary; sticky routing to a caught-up replica; client-side echo of just-written data (Ch 6, 7, 10).
+
+Acceptable: feeds, counts, search, recommendations, analytics. Unacceptable: money, inventory commit, permissions, uniqueness.
+
+Conflict resolution. Last-write-wins (clock danger, Ch 10), version vectors, CRDTs (counters/sets), application merge.
+
+Cost. UX complexity, reconciliation, harder testing.
+
+## A4. Distributed Locks (and Why to Avoid Them)
+
+Problem. Two nodes must not do the same thing simultaneously.
+
+Why locks fail. Holder pauses (GC), network partitions, lease expires while work continues → two actors believe they hold the lock.
+
+The fix if you must lock: lease + fencing token — a monotonically increasing token per acquisition; the storage rejects writes bearing stale tokens.
+
+Better alternatives (in order):
+
+- Single-writer partitioning — one owner per entity; no lock needed.
+
+- Atomic conditional update (CAS) — UPDATE … WHERE status='available'.
+
+- Unique constraint — the database arbitrates.
+
+- Idempotency + queue — duplicates become harmless.
+
+Use when coarse, rare, off the critical path (e.g., a batch leader), with fencing. Avoid when per-request, high-throughput, or correctness-critical without fencing.
+
+Rule of thumb: if correctness depends on the lock, you need fencing — and once you have fencing, you often no longer need the lock.
+
+## A5. Rate Limiting Algorithms
+
+| Algorithm | Behavior | Weakness |
+| --- | --- | --- |
+| Fixed window | count per calendar window | boundary double-burst |
+| Sliding log | exact trailing window | memory heavy |
+| Sliding counter | weighted approximation | slight inaccuracy |
+| Token bucket | burst up to capacity, bounded average | needs 2 counters |
+| Leaky bucket | perfectly smooth output | queue/latency |
+
+Numbers. Capacity 100, refill 10/s → sustained 10 rps, burst 100.
+
+Distributed limiting. Local approximate (cheap, imprecise) vs shared counter (INCR+TTL, precise, extra hop + dependency) vs key-sticky routing. Choose by how costly over-admission is.
+
+Dimensions. Per user / IP / API key / tenant / endpoint; expensive endpoints tighter.
+
+Response. 429 + Retry-After + quota headers. Fail-open vs fail-closed per endpoint (Ch 11, 14): public reads open+alert; auth/payments closed.
+
+## A6. Idempotency Keys
+
+Mechanism.
+
+- Client sends Idempotency-Key: <uuid> (per logical operation)
+
+- Server stores: key, request_hash, response, status, expiry (24h–7d)
+
+- same key + same hash  → replay stored response
+
+- same key + diff hash  → 409 Conflict
+
+- in-flight             → mark processing; return 409/202 (never execute twice)
+
+Rules. Scope to user/tenant/endpoint. Persist with a unique constraint (not cache-only). Pass an idempotency key to external providers too (payments). Expire keys, but keep longer than your retry window.
+
+Natural idempotency. PUT/DELETE semantics, unique business keys, state-machine guards (only PENDING → PAID).
+
+Use for every retryable write with side effects. Cost: storage, one extra lookup, TTL policy.
+
+## A7. Ordering Guarantees
+
+Global ordering serializes everything → throughput collapses. Per-key ordering (partition by entity id) is the standard: order within a conversation/order/account, parallelism across them.
+
+Handling out-of-order delivery anyway:
+
+- Sequence numbers; apply only if version > stored.
+
+- Idempotent upserts (commutative where possible).
+
+- Resequencing buffer; or "prerequisite missing → retry later".
+
+Platform note. A partition is the unit of order; consumer parallelism ≤ partition count (Ch 9).
+
+Ask first: does ordering matter globally, per entity, or not at all? Most systems need only per-entity.
+
+## A8. Deduplication
+
+Exact. Dedup table keyed by message_id with a TTL window longer than your maximum redelivery window. Content hash for files.
+
+Bloom filter as a pre-check. Probabilistic set: no false negatives, some false positives. "Definitely new" → skip the expensive lookup; "maybe seen" → confirm exactly.
+
+Numbers. ~10 bits/key at ~1% FP → 1B keys ≈ 1.25 GB in memory, versus 100+ GB for an exact set.
+
+Fuzzy. SimHash/MinHash for near-duplicate text; perceptual hashes for images.
+
+Use when at-least-once delivery, retries, or user re-submits. Cost: memory, window sizing, FP handling.
+
+## A9. Data Partitioning Strategies
+
+| Strategy | Strength | Weakness |
+| --- | --- | --- |
+| Hash | even spread | no range queries; resharding moves data |
+| Range | range scans, archival | hot ranges (monotonic keys!) |
+| Directory/lookup | flexible placement, whale isolation | extra hop; directory is critical |
+| Tenant | isolation, compliance | whale tenants |
+| Geo | latency, residency | cross-region consistency |
+| Composite (tenant+time) | matches real access | complexity |
+| Consistent hashing | minimal reshuffle on membership change | eventual mapping consistency |
+
+Selection rule. Match the dominant access pattern; keep transactions single-shard; avoid monotonic keys as a range shard key; plan resharding via expand–contract (Ch 6, 13).
+
+## A10. Multi-Region Architecture
+
+| Model | Latency | Complexity | RTO/RPO |
+| --- | --- | --- | --- |
+| Active-passive | high for far users | low | minutes / replication lag |
+| Active-active | low everywhere | high (conflicts) | seconds / ~0 with sync |
+
+Data placement options.
+
+- Single global primary — simple consistency, slow distant writes.
+
+- Regional primaries + async replication — fast, needs conflict resolution.
+
+- Strongly consistent global database — simple semantics, latency cost.
+
+- Home-region per user — route each user to their home; replicate reads elsewhere. Often the best compromise.
+
+Non-negotiables. Residency requirements (Ch 12/14); rehearsed failover; DNS is a slow steering wheel.
+
+Multi-region is a data problem first, a routing problem second. Never adopt active-active without a written conflict-resolution story.
+
+## A11. Disaster Recovery Strategies
+
+| Strategy | RTO | RPO | Cost |
+| --- | --- | --- | --- |
+| Backup & restore | hours | last backup / PITR point | $ |
+| Pilot light (core running) | tens of minutes | replication lag | $$ |
+| Warm standby | minutes | lag | $$$ |
+| Active-active | seconds | ~0 | $$$$ |
+
+Most teams need backups + PITR more than multi-region: human error and corruption are far more common than region loss (Ch 11).
+
+Mandatory: isolated/immutable backups, restore drills, game days, written runbooks. Your real RTO is what the last drill measured.
+
+## A12. Consistency Trade-offs (Classification)
+
+| Data | Consistency | Why |
+| --- | --- | --- |
+| Money, ledger | strong + idempotent | correctness is legal |
+| Inventory commit | strong | overselling |
+| Permissions | strong, short cache | revoked access must bite |
+| Order/trip state | strong transitions | invalid states |
+| Feed, search, counts | eventual (seconds) | UX tolerates |
+| Analytics | eventual (minutes+) | approximate is fine |
+
+CAP/PACELC recap. During a partition choose consistency or availability; otherwise choose latency or consistency. Real systems are mixed: strong core, eventual periphery.
+
+## A13. Cost as a Design Constraint
+
+Drivers. Compute, storage, egress (often the killer), replication factor, cross-AZ/region traffic, observability ingestion, and headcount.
+
+Levers. CDN hit rate; compression; lifecycle tiering; right-sizing; spot for workers; log/trace sampling; fewer replicas for non-critical data; batching.
+
+Unit economics make trade-offs concrete:
+
+- cost per 1,000 requests
+
+- cost per active user per month
+
+- cost per GB delivered
+
+If a design halves latency but triples cost per user, that is a business decision, not an engineering one — say so explicitly.
+
+Over-engineering has a cost too: complexity → incidents → headcount.
+
+# Section B — The System Design Interview Method
+
+## B1. The Time-Boxed Structure (45 minutes)
+
+- 0–5    Clarify scope, users, out-of-scope
+
+- 5–10   Functional + non-functional requirements, assumptions
+
+- 10–15  Estimation (traffic, storage, bandwidth, ratio)
+
+- 15–20  API design + data model
+
+- 20–30  High-level architecture + one request flow traced
+
+- 30–40  Deep dive (interviewer steers) + bottlenecks + scaling
+
+- 40–45  Failures, security, observability, trade-offs, summary
+
+Scale proportionally for 60 minutes. Never skip the first 15 minutes — they are what distinguishes candidates.
+
+## B2. The 17-Step Framework
+
+- clarify → scope → FR → NFR → estimate → APIs → data model → architecture
+
+- → request flows → deep dive → bottlenecks → scaling → failures → security
+
+- → observability → trade-offs → summary
+
+Same framework you used ten times. The interview is simply the framework, spoken aloud, under time pressure.
+
+## B3. Communication: Reasoning, Not Scripts
+
+Phrases that show thinking (adapt, don't memorize):
+
+- "Let me clarify scope — are we including X, or focusing on Y?"
+
+- "I'll assume 10M DAU. If that's off by 10×, the piece that changes is Z."
+
+- "Read:write is about 100:1, so caching is my main lever, not sharding."
+
+- "This is the bottleneck because each request fans out to four queries."
+
+- "I'd avoid microservices here — the team is small and the domain is one capability."
+
+- "The trade-off is freshness versus load; I chose a 30-second TTL because…"
+
+- "If you now require strong consistency, I'd move this read to the primary and accept the latency."
+
+Narrate decisions, not boxes. "I'm adding a queue because transcode takes minutes and the user shouldn't wait" beats drawing a queue silently.
+
+## B4. Handling Unknowns
+
+- Ask once, briefly.
+
+- If unanswered, state an assumption and proceed.
+
+- Mark its sensitivity: "This assumption matters because it decides whether we need sharding."
+
+- Never freeze. Momentum with explicit assumptions beats paralysis.
+
+## B5. When the Interviewer Changes Requirements
+
+This is a test, not an interruption.
+
+- 1. Acknowledge the change explicitly.
+
+- 2. Identify what breaks in the current design.
+
+- 3. Adapt incrementally — don't restart.
+
+- 4. State the new trade-off.
+
+Example: "Now require read-your-own-writes." → "Then replica reads are unsafe right after a write. I'd route post-write reads to the primary for a few seconds, or carry a version token. Cost: more primary load."
+
+## B6. Prioritization Under Time
+
+- Design the core flow end-to-end before optimizing anything.
+
+- Depth beats breadth: one well-defended deep dive > five shallow boxes.
+
+- Ask the interviewer where to go deeper — that is collaboration, not weakness.
+
+- Leave 3–5 minutes for failures, trade-offs, and a summary. Those minutes carry disproportionate signal.
+
+## B7. What Interviewers Actually Score
+
+| Signal | Evidence |
+| --- | --- |
+| Problem decomposition | clarifying questions, scope control |
+| Requirements discipline | FR/NFR stated, assumptions explicit |
+| Quantitative reasoning | estimates that drive decisions |
+| Design correctness | coherent architecture, traced flow |
+| Depth | one component explored rigorously |
+| Trade-off articulation | alternatives named, choice defended |
+| Failure thinking | SPOFs, degradation, recovery |
+| Communication | drives the session, responds to hints |
+
+## B8. Common Interview Mistakes
+
+- Architecture before requirements.
+
+- Too many boxes; no justification.
+
+- Microservices for a small team/domain.
+
+- "Use Kafka" without naming the decoupling problem.
+
+- "Use Redis" without identifying the read pattern.
+
+- Skipping the data model.
+
+- No estimation.
+
+- No failure scenarios.
+
+- No security or observability.
+
+- No cost awareness.
+
+- Over-engineering for imaginary scale.
+
+- No trade-offs — presenting one option as inevitable.
+
+- Confusing scalability with performance; availability with reliability.
+
+- Reciting a memorized diagram.
+
+- Drawing in silence; ignoring hints; arguing instead of adapting.
+
+# Section C — Mock Design Problems
+
+Attempt each before reading solutions. For each: the prompt, what it truly tests, the numbers to estimate, and the crux.
+
+## Beginner (Ch 16 reps)
+
+| # | Prompt | Tests | Crux |
+| --- | --- | --- | --- |
+| 1 | URL shortener | read-heavy design | code generation + collisions; 301 vs 302; cache |
+| 2 | Pastebin | storage + lifecycle | TTL/expiry; size limits; XSS on render |
+| 3 | File upload service | bandwidth separation | presigned + multipart; async scan; metadata vs bytes |
+| 4 | Notification service | async + providers | priority queues; retries/DLQ; idempotent sends |
+| 5 | Simple chat | real-time | WS gateway map; per-conversation order; offline delivery |
+
+## Intermediate (Ch 17 reps)
+
+| # | Prompt | Tests | Crux |
+| --- | --- | --- | --- |
+| 6 | Social feed | skew | hybrid fan-out; celebrity math; feed cache |
+| 7 | Ride booking | write streams + geo | separate location ingest; atomic claim; trip state machine |
+| 8 | Food delivery | multi-step consistency | saga + accept timeout; auth-then-capture |
+| 9 | Video platform | bandwidth + pipeline | segments/ABR; CDN-first; transcode jobs |
+| 10 | Search/autocomplete | indexes | inverted index; doc sharding; separate autocomplete tier |
+
+## Advanced (new)
+
+11. Multi-region chat. Tests: ordering + placement + presence. Estimate: messages/s, cross-region RTT. Crux: home-region per conversation; per-conversation ordering preserved within its home; presence via TTL; offline fan-out; failover moves ownership with fencing. Avoid global ordering and multi-master message writes without a conflict story.
+
+12. Notification platform at 100M/day. Tests: throughput + provider constraints. Estimate: ~1,160/s avg, ~6,000/s peak; per-provider quotas. Crux: priority lanes; per-provider token buckets; idempotent sends; template/preference service; delivery receipts via idempotent webhooks; DLQ + replay; per-tenant fairness.
+
+13. Payments with idempotency and reconciliation. Tests: correctness under unknown outcomes. Crux: client idempotency key + provider key; append-only ledger; state machine PENDING → AUTHORIZED → CAPTURED/FAILED; timeouts are unknown, never re-charge with a fresh key; reconciliation job matches provider records; refunds as separate compensating entries; exactly-once effect via idempotency, not exactly-once delivery.
+
+14. Live analytics ingestion at 1M events/s. Tests: stream architecture. Estimate: 1M/s × 500 B = 500 MB/s ≈ 43 TB/day. Crux: append-only log → stream processors → windowed aggregation; at-least-once + dedup; late/out-of-order events via event-time windows and watermarks; idempotent sinks; raw to cheap object storage, aggregates to a query store; sampling for exploratory queries.
+
+15. Collaborative document editing (conceptual). Tests: concurrency semantics. Crux: per-document single-writer/sequencer (simple, needs presence + reconnect) or CRDT/OT for concurrent merges (complex, offline-friendly); versioning and snapshots; presence via heartbeats; permission checks on every operation. Choose single-writer unless offline/concurrent editing is a hard requirement.
+
+# Section D — The Hint System
+
+Use this ladder for every practice problem. Do not read the solution first.
+
+- Hint 1 — Requirements: What must be clarified? What is out of scope?
+
+- Hint 2 — Architecture: Which component does the core flow need?
+
+- Hint 3 — Scaling:      What breaks first at 10×? What is the dominant cost?
+
+- Hint 4 — Reliability:  What fails, and what does the user see?
+
+- Then: your design. Only then compare with a reference.
+
+Worked example — Problem 13 (payments):
+
+- H1: Is double-charging unacceptable? Are refunds required? What is the retry window?
+
+- H2: A ledger + state machine + idempotency store; provider calls with their own key.
+
+- H3: Volume is modest; the hard part is correctness, not throughput. Reconciliation is a batch job.
+
+- H4: Timeout after capture → unknown → reconcile, never re-charge. Provider outage → pending + honest UX.
+
+If your design contains those four answers, it is correct regardless of box count.
+
+# Section E — Final Readiness Assessment
+
+## E1. The Fourteen Competencies
+
+Score each 0 / 1 / 2: 0 = cannot do it; 1 = can with guidance; 2 = can independently and defend it.
+
+| # | Competency | Test question |
+| --- | --- | --- |
+| 1 | Requirements thinking | Can you produce FR/NFR and scope for an unfamiliar product in 5 minutes? |
+| 2 | Estimation | Can you derive RPS, storage, bandwidth, and ratio from user counts? |
+| 3 | API design | Can you define endpoints, errors, pagination, idempotency? |
+| 4 | Data modeling | Can you choose entities, keys, indexes, and storage by access pattern? |
+| 5 | Architecture | Can you draw a coherent high-level design with every box justified? |
+| 6 | Request flow | Can you trace a request end-to-end including failure branches? |
+| 7 | Scaling | Can you name the first bottleneck at 10× and the fix? |
+| 8 | Caching | Can you place a cache, design keys/TTL/invalidation, and handle stampede? |
+| 9 | Async processing | Can you decide sync vs async and design retries/DLQ/idempotency? |
+| 10 | Reliability | Can you find SPOFs and design detection/mitigation/degradation? |
+| 11 | Security | Can you place authN/authZ, protect data/secrets, and name abuse defenses? |
+| 12 | Observability | Can you define SLI/SLO, alerts, and a debugging path? |
+| 13 | Trade-offs | Can you name alternatives and defend your choice with numbers? |
+| 14 | Communication | Can you drive a 45-minute design conversation clearly? |
+
+Total: 28 points.
+
+## E2. Classification
+
+| Score | Gate | Classification |
+| --- | --- | --- |
+| ≥ 22 | no 0 in #1, #2, #4, #13 | INTERVIEW PRACTICE READY |
+| 14–21 | — | BEGINNER READY |
+| < 14 | or any 0 in #1, #2, #4, #13 | NEEDS TARGETED REVISION |
+
+Meaning:
+
+- INTERVIEW PRACTICE READY — you can design independently; now do timed mocks and refine communication.
+
+- BEGINNER READY — concepts are solid; you need guided reps before timed interviews.
+
+- NEEDS TARGETED REVISION — specific foundations are missing; revise those chapters before more mocks.
+
+## E3. Revision Map
+
+| Weak competency | Revise |
+| --- | --- |
+| 1, 2 | Ch 3 |
+| 3 | Ch 4 |
+| 4 | Ch 5 |
+| 5, 6 | Ch 1, 2, 12, 13 |
+| 7 | Ch 6, 8 |
+| 8 | Ch 7 |
+| 9 | Ch 9 |
+| 10 | Ch 10, 11 |
+| 11 | Ch 14 |
+| 12 | Ch 15 |
+| 13 | Ch 18 §A + trade-off sections of every chapter |
+| 14 | Ch 18 §B + timed mocks (Ch 16–17 problems) |
+
+## E4. The Capstone (Complete Independently)
+
+Design a global photo-sharing platform for 50 million monthly active users. Users upload photos, organize albums, follow others, and browse a feed. Photos may be private, shared with specific people, or public. Mobile and web clients. EU users' data must remain in the EU. Target 99.9% availability.
+
+Required deliverables (all fourteen):
+
+- Clarifying questions + explicit scope
+
+- Functional requirements
+
+- Non-functional requirements
+
+- Capacity estimates (traffic, storage, bandwidth, read/write ratio)
+
+- API design (upload, feed, sharing, permissions)
+
+- Data model + storage choices
+
+- High-level architecture diagram
+
+- Two traced request flows (upload; feed read) including failures
+
+- Deep dive of your choice (fan-out, upload pipeline, or permissions)
+
+- Scaling plan: first bottleneck at 10× and the fix
+
+- Failure handling: SPOFs, degradation, recovery
+
+- Security: authZ on private photos, sharing links, secrets, abuse
+
+- Observability: SLIs/SLOs, alerts, business canary
+
+- Trade-offs: at least five defended decisions
+
+Hints (only if stuck):
+
+- H1 Requirements: Is the feed chronological or ranked? Are private photos in the feed? What is the upload size limit?
+
+- H2 Architecture: Bytes never touch your API — presigned direct-to-storage; metadata separate; async derivatives.
+
+- H3 Scaling: Compute media egress; CDN hit rate is the financial lever. Feed fan-out follows Ch 17 hybrid.
+
+- H4 Reliability: Upload must be durable before "success"; feed may be eventually consistent; residency constrains placement.
+
+Reference numbers to check your work against:
+
+- MAU 50M → assume 40% DAU = 20M DAU
+
+- API: 20M × 30 req/day = 600M/day ≈ 6,900/s avg, ~35,000/s peak
+
+- Uploads: 2% of DAU × 1 photo × 3 MB = 400k uploads/day ≈ 1.2 TB/day raw
+
+- Derivatives ~1.5× → ~3 TB/day stored → ~1 PB/year (lifecycle tiers required)
+
+- Media egress: ~20 TB/day; at 90% CDN hit → ~2 TB/day origin
+
+- Feed reads: 20M × 5 = 100M/day ≈ 1,160/s avg, ~5,800/s peak
+
+- Metadata: 400k rows/day × 1 KB ≈ 400 MB/day (small; shard by user later)
+
+Reference solution sketch (compare only after attempting):
+
+- [Client] ──presigned multipart──▶ [Object Storage (regional)]
+
+- [Client] → [Edge/CDN/WAF] → [Gateway] → [API ×N stateless]
+
+- ├─ [Metadata DB: shard by user_id; regional for EU]
+
+- ├─ [Cache: photo/feed/permission metadata]
+
+- └─ [Queue] → [scan/resize workers] → derivatives
+
+- [Feed] hybrid fan-out (push normal, pull celebrity, active-only) → feed store
+
+- [Reads] CDN versioned URLs + origin shield; private photos → authZ + short-lived signed GET
+
+- [Security] ownership/grant checks on every read; share links = expiring capability tokens
+
+- [DR] warm standby in-region + isolated immutable backups + PITR + drills
+
+- [Observe] upload success rate, feed p99, CDN hit rate, derivative lag, authZ denial spikes
+
+Defended trade-offs to look for: presigned vs proxied upload (bandwidth); eventual feed vs strong upload commit; hybrid vs pure fan-out (skew); home-region vs global active-active (residency + conflicts); CDN versioned URLs vs purge workflows; single primary + replicas vs early sharding (metadata is small).
+
+Score yourself with E1. Any competency you could not produce independently points to a chapter in E3.
+
+# Important Terminology
+
+| Term | Plain Explanation |
+| --- | --- |
+| Skew ratio | max/median load; reveals hotspots |
+| Fencing token | monotonic token that invalidates stale lock holders |
+| CAS | compare-and-swap / conditional update |
+| Session guarantees | read-your-writes, monotonic reads/writes |
+| CRDT | conflict-free replicated data type |
+| Bounded staleness | guaranteed maximum lag |
+| Bloom filter | probabilistic set; no false negatives |
+| Resequencing | buffering to restore order |
+| Home region | user's authoritative region |
+| Pilot light / warm standby | DR levels between backup and active-active |
+| Watermark | event-time progress marker for late data |
+| Unit economics | cost per request/user/GB |
+| Exactly-once effect | idempotency, not exactly-once delivery |
+
+# Mental Model
+
+- Requirements → numbers → shape (skew? stream? multi-step? cost?)
+
+- → select the MINIMUM pattern set that satisfies them
+
+- → name what each costs and what fails without it
+
+- → state what would force a change at 10×
+
+Selection, not collection.
+
+# Trade-Offs (Advanced Summary)
+
+| Decision | Choose A when | Choose B when |
+| --- | --- | --- |
+| Lock vs single-writer | rare coarse coordination | per-entity high throughput |
+| Strong vs eventual | money/permissions | feeds/counts/search |
+| Global vs per-key order | truly global invariant | per-entity semantics |
+| Exact dedup vs Bloom+exact | small key space | huge key space |
+| Hash vs range partition | uniform key lookups | range scans/archival |
+| Active-passive vs active-active | cost/simplicity | latency mandate + conflict story |
+| Backup vs warm standby | hours RTO acceptable | minutes RTO required |
+| Sync vs async | user needs the answer | work is slow/bursty |
+
+# Common Mistakes at This Level
+
+- Collecting patterns instead of selecting.
+
+- Multi-region without a conflict or residency story.
+
+- Distributed locks on the hot path without fencing.
+
+- Exactly-once claims without idempotency.
+
+- Global ordering "to be safe."
+
+- Dedup windows shorter than retry windows.
+
+- Ignoring egress and observability cost.
+
+- No unit economics in trade-off discussion.
+
+- Interview: skipping estimation and jumping to boxes.
+
+- Interview: silence, no narration, ignoring hints.
+
+- Interview: restarting when requirements change.
+
+- Treating the capstone as reading rather than doing.
+
+# Active Learning Checks
+
+Think. Why is "we use exactly-once delivery" usually the wrong claim? (Duplicates are normal; you need idempotent effects.) Predict. 1B dedup keys: exact set vs Bloom at 1% FP? (~100+ GB vs ~1.25 GB.) Find the failure. Lease expires while the holder is paused; it resumes and writes. (Fencing token rejects the stale write.) Find the bottleneck. 1M events/s ingestion; the query store melts. (Aggregate in-stream; write raw to cheap storage; don't index everything.) Compare. Home-region vs active-active for EU residency. (Home-region satisfies placement with far less conflict complexity.) Design this. Payments timeout after capture. (Unknown → reconcile by idempotency key; never re-charge fresh.)
+
+# Practice Questions
+
+- State the four shape questions and what each selects.
+
+- Give three hotspot mitigations and their costs.
+
+- Derive fan-out write volume for 5M posts/day at 200 followers.
+
+- When is eventual consistency unacceptable? Three examples.
+
+- Why prefer CAS over a distributed lock?
+
+- Token bucket: capacity 200, refill 20/s — sustained and burst?
+
+- Design an idempotency record and its conflict rules.
+
+- Why does global ordering limit throughput?
+
+- Bloom filter: which error is impossible?
+
+- Choose a partition strategy for time-series IoT data and justify.
+
+- Multi-region: what must exist before active-active?
+
+- Which DR level meets RTO 5 minutes?
+
+- Classify consistency for six data types.
+
+- Name three cost levers and their trade-offs.
+
+- Run the 45-minute interview timeline from memory.
+
+# Interview Questions (Meta-Level)
+
+- "Walk me through how you approach a design problem." (The framework, time-boxed.)
+
+- "Defend your choice of X over Y." (Numbers, cost, failure modes.)
+
+- "What changes at 10×?" (Name the first bottleneck and the metric that reveals it.)
+
+- "What would you remove from this design?" (Justify minimalism.)
+
+- "Now require strong consistency." (Adapt incrementally, state the cost.)
+
+- "Where does this design cost the most?" (Unit economics.)
+
+- "What breaks first, and what does the user see?" (Degradation, honesty.)
+
+- "What did you deliberately not build?" (Scope control, maturity.)
+
+# Self-Check
+
+Can you run the 45-minute structure without notes? Can you defend five trade-offs with numbers on any system from Chapters 16–17? Can you complete the capstone's fourteen deliverables independently? Can you name, for each advanced pattern, the question that selects it and the question that rejects it?
+
+If yes — you are interview practice ready. If not, the revision map tells you exactly where to go.
+
+# DSA/Backend/Coding Connection
+
+| Concept | Pattern |
+| --- | --- |
+| Hashing / consistent hashing | partitioning, cache rings |
+| CAS / atomic ops | claim, inventory, lock-free correctness |
+| Probabilistic structures | Bloom filters for dedup |
+| Heaps / top-K | trending, autocomplete, merge |
+| Sliding windows / watermarks | rate limits, stream aggregation |
+| State machines | payments, orders, sagas |
+| Idempotent functions | exactly-once effect |
+| Version vectors / CRDTs | conflict resolution |
+| Graph of dependencies | failure blast radius |
+| Cost complexity | unit economics of design |
+
+# Course Close
+
+The goal set in Chapter 1 was:
+
+You can independently design, explain, critique, and improve a backend system.
+
+Not "you know Redis and Kafka." You now know what problem each component solves, where it belongs, how it scales, what fails, and what it costs — and you have practiced that reasoning on ten systems plus a capstone.
+
+Keep it sharp with one timed mock per week, scored against the fourteen competencies.
+
+Next: the four appendices — the design checklist, the capacity formula sheet, the glossary, and the pattern catalog — as the reference material that accompanies this book.
+
+End of Chapter 18.
+
+# Appendices
+
+Reference material for the book System Design from Absolute Beginner to Interview Ready. These four appendices complete the course. They are designed to be printed, kept beside you during design work, and used under interview time pressure.
+
+# Appendix A — The System Design Checklist
+
+## A1. How to Use This
+
+In an interview: run the checklist top to bottom, aloud, time-boxed (see A10). Do not skip steps 1–4.
+
+In real design work: run it as a review document. Every step must produce an artifact (a number, a list, a diagram, a decision). If a step produces nothing, the design has a hole.
+
+In practice: design first from a blank page, then audit against this checklist. The gaps you find are your revision list.
+
+## A2. The Full Checklist
+
+### Step 1 — Clarify the problem
+
+- [ ] What is the system for, in one sentence?
+
+- [ ] Who uses it (humans, apps, other services, partners)?
+
+- [ ] What is explicitly out of scope?
+
+- [ ] What are the 2–3 core user journeys?
+
+Artifact: a scope statement and an out-of-scope list.
+
+### Step 2 — Functional requirements
+
+- [ ] List the verbs the system must support (create, read, update, delete, search, notify…).
+
+- [ ] Mark which are core vs. nice-to-have.
+
+Artifact: 5–10 bullet FRs.
+
+### Step 3 — Non-functional requirements
+
+- [ ] Scale (users, requests, data).
+
+- [ ] Latency target (p95/p99, not "fast").
+
+- [ ] Availability target (99.9%? 99.99%?).
+
+- [ ] Durability (may committed data ever be lost?).
+
+- [ ] Consistency per data type (strong vs. eventual).
+
+- [ ] Security/privacy/residency constraints.
+
+- [ ] Cost constraints.
+
+Artifact: an NFR table with numbers.
+
+### Step 4 — Capacity estimation
+
+- [ ] DAU from MAU (state the assumption).
+
+- [ ] Requests/day → average RPS → peak RPS (state peak factor).
+
+- [ ] Read/write ratio.
+
+- [ ] Storage per record → per day → per year → retention steady state.
+
+- [ ] Bandwidth: ingress and egress; peak.
+
+- [ ] Any write amplification (fan-out, indexes, replicas).
+
+Artifact: a numbers block (Appendix B formulas).
+
+### Step 5 — API design
+
+- [ ] Endpoints for each core verb.
+
+- [ ] Request/response shapes; pagination for lists.
+
+- [ ] Status codes and a consistent error format.
+
+- [ ] AuthN method; authZ rule per endpoint.
+
+- [ ] Idempotency for retryable writes.
+
+- [ ] Rate limits and quotas.
+
+- [ ] Sync vs. async (202 + status endpoint) for slow work.
+
+Artifact: an endpoint table.
+
+### Step 6 — Data model
+
+- [ ] Entities and relationships.
+
+- [ ] Primary keys; uniqueness constraints.
+
+- [ ] Access patterns first, then indexes.
+
+- [ ] Storage choice justified (relational / KV / document / object / search / time-series).
+
+- [ ] What must be transactional together (keep it in one store).
+
+- [ ] Retention, deletion, archival.
+
+Artifact: schema sketch + access-pattern list + storage decision.
+
+### Step 7 — High-level architecture
+
+- [ ] Draw the boxes.
+
+- [ ] Every box cites the requirement that forces it.
+
+- [ ] Mark stateful vs. stateless components.
+
+- [ ] Mark the source of truth for each datum.
+
+Artifact: a diagram you can defend line by line.
+
+### Step 8 — Request flows
+
+- [ ] Trace one core write end to end.
+
+- [ ] Trace one core read end to end.
+
+- [ ] Mark timeouts, retries, and failure branches on each hop.
+
+Artifact: two numbered flows.
+
+### Step 9 — Deep dive
+
+- [ ] Pick the hardest part (the interviewer usually chooses).
+
+- [ ] Explore it rigorously: algorithm, data structure, concurrency, failure.
+
+Artifact: one component explained in depth.
+
+### Step 10 — Bottlenecks and scaling
+
+- [ ] What breaks first at 10×? At 100×?
+
+- [ ] What metric reveals it?
+
+- [ ] What is the fix, in order (optimize → cache → replicas → partition)?
+
+- [ ] What is the dominant cost (RPS, storage, egress, compute)?
+
+Artifact: a bottleneck ladder with triggers.
+
+### Step 11 — Failure handling
+
+- [ ] List single points of failure (including hidden ones: certs, DNS, region, credentials, one person).
+
+- [ ] For each critical dependency: detect / mitigate / recover / degrade.
+
+- [ ] Timeouts, retries (bounded, jittered, idempotent), circuit breakers, bulkheads.
+
+- [ ] Load shedding and graceful degradation plan.
+
+- [ ] Backups, PITR, restore drills; RPO/RTO.
+
+Artifact: a failure table.
+
+### Step 12 — Security
+
+- [ ] AuthN at the edge; authZ per object in the owning service.
+
+- [ ] Input validation (allowlists); mass-assignment-safe binding.
+
+- [ ] Response allowlists (no over-exposure).
+
+- [ ] Secrets in a vault; never in code/logs/URLs.
+
+- [ ] Encryption in transit and at rest; sensitive fields.
+
+- [ ] Rate limits and abuse defenses.
+
+- [ ] Audit logging (and what must never be logged).
+
+Artifact: a control per trust boundary.
+
+### Step 13 — Observability
+
+- [ ] SLIs and SLOs for the core journeys.
+
+- [ ] Golden signals per service (latency, traffic, errors, saturation).
+
+- [ ] Logs (structured, redacted), metrics, traces with correlation IDs across queues.
+
+- [ ] Alerts on symptoms; runbooks.
+
+- [ ] One business canary (orders/min, uploads/min, redirects/min).
+
+Artifact: an SLO + alert list.
+
+### Step 14 — Trade-offs
+
+- [ ] For each major decision: alternative named, why rejected, what it costs.
+
+- [ ] What you deliberately did not build.
+
+- [ ] What would force a change later.
+
+Artifact: 5+ defended decisions.
+
+### Step 15 — Summarize
+
+- [ ] Restate the design in 60 seconds.
+
+- [ ] Name the top 2 risks and the next evolution step.
+
+## A3. The Four Shape Questions (Ask Before Drawing)
+
+| Question | If yes → |
+| --- | --- |
+| Is load skewed? | hybrid fan-out, bucketing, hot-key caching, tenant isolation |
+| Is it a stream, not transactions? | separate ingest → log → specialized stores |
+| Does one action span multiple owners? | saga + semantic locks + durable state + compensations |
+| Is the dominant cost not RPS? | attack egress/compute/storage directly (CDN, encoding, tiering) |
+
+## A4. Failure-First Mini Checklist
+
+For every box, ask:
+
+- What happens if it is down?
+
+- What happens if it is slow (worse than down)?
+
+- What happens if it is partitioned from some peers but not others?
+
+- What happens if the response is lost after the work succeeded?
+
+- What happens if the message/request is delivered twice?
+
+- What does the user see in each case?
+
+If you cannot answer #4 and #5, you need idempotency. If you cannot answer #2, you need timeouts and bulkheads.
+
+## A5. Security Quick Checklist
+
+- [ ] Identity derived server-side, never from client-supplied fields.
+
+- [ ] Ownership/grant check on every object read and write (IDOR).
+
+- [ ] Passwords: slow salted KDF; never fast hashes.
+
+- [ ] Tokens short-lived; refresh rotating; logout revokes server-side.
+
+- [ ] Parameterized queries; allowlist identifiers.
+
+- [ ] Output encoding for user content (XSS); SameSite + CSRF tokens for cookie auth.
+
+- [ ] No arbitrary server-side URL fetch without SSRF controls.
+
+- [ ] Backups private, encrypted, isolated; access reviewed.
+
+- [ ] No secrets/tokens/PII in logs.
+
+## A6. Observability Quick Checklist
+
+- [ ] Can I trace one user action across every service and queue?
+
+- [ ] Do I have p95/p99, not just averages?
+
+- [ ] Do I alert on user-visible symptoms, not every cause?
+
+- [ ] Is there a runbook for each page?
+
+- [ ] Can I answer "where is order 123 stuck?" in minutes?
+
+## A7. Trade-Off Prompts
+
+Use these to generate the trade-off section on any problem:
+
+- SQL vs. NoSQL — by access pattern, not fashion.
+
+- Cache vs. direct read — freshness vs. load.
+
+- Strong vs. eventual consistency — correctness vs. availability/latency.
+
+- Sync vs. async — immediacy vs. resilience.
+
+- Push vs. pull fan-out — write cost vs. read cost.
+
+- Monolith vs. services — simplicity vs. independence.
+
+- Single region vs. multi-region — cost/complexity vs. latency/resilience.
+
+- Precompute vs. on-demand — storage/compute vs. freshness.
+
+- Strong security vs. usability — friction vs. risk.
+
+- Simplicity vs. headroom — cost now vs. cost later.
+
+## A8. Red Flags (Stop and Fix)
+
+| Red flag | Fix |
+| --- | --- |
+| No numbers anywhere | estimate before continuing |
+| A box with no stated purpose | delete it or justify it |
+| "Exactly-once delivery" | replace with at-least-once + idempotency |
+| Distributed lock on the hot path | single-writer / CAS / unique constraint |
+| Shared database across services | database per service |
+| Global ordering "to be safe" | per-entity ordering |
+| AuthN only, no object authZ | add ownership checks |
+| Retries at every layer | one layer + budget + jitter |
+| No failure discussion | run A4 |
+| No cost discussion | name the dominant cost |
+
+## A9. The One-Page Card
+
+- 1. What is it? Who uses it? What is out of scope?
+
+- 2. What must it do? How well (numbers)?
+
+- 3. How much traffic, data, bandwidth? Read:write?
+
+- 4. What shape: skew / stream / multi-step / cost?
+
+- 5. APIs + data model from access patterns.
+
+- 6. Simplest architecture that meets it. Every box justified.
+
+- 7. Trace a write and a read, including failures.
+
+- 8. Deep dive one hard part.
+
+- 9. What breaks at 10x? What metric tells me? What do I add?
+
+- 10. What fails? What does the user see? How do we recover?
+
+- 11. Who may do what to which object? Where are secrets?
+
+- 12. How do I know it is healthy? What is the SLO?
+
+- 13. What did I choose against, and why? What did I not build?
+
+## A10. Interview Time-Box (45 Minutes)
+
+| Minutes | Steps |
+| --- | --- |
+| 0–5 | Clarify, scope |
+| 5–10 | FR, NFR, assumptions |
+| 10–15 | Estimation |
+| 15–20 | API + data model |
+| 20–30 | Architecture + one traced flow |
+| 30–40 | Deep dive + bottlenecks + scaling |
+| 40–45 | Failures, security, observability, trade-offs, summary |
+
+For 60 minutes, extend the deep dive and scaling sections; never extend by skipping the first 15 minutes.
+
+# Appendix B — Capacity Estimation Formula Sheet
+
+## B1. Constants
+
+- 1 minute          = 60 s
+
+- 1 hour            = 3,600 s
+
+- 1 day             = 86,400 s        (~100,000 s for mental math)
+
+- 1 month (30 days) = 2,592,000 s
+
+- 1 year            = 31,536,000 s    (~31.5 M s)
+
+- 1 day             = 1,440 minutes
+
+## B2. Data Units
+
+- 1 byte = 8 bits
+
+- 1 KB = 1,000 B      (decimal; use for estimation)
+
+- 1 MB = 1,000 KB
+
+- 1 GB = 1,000 MB
+
+- 1 TB = 1,000 GB
+
+- 1 PB = 1,000 TB
+
+- 1 KiB = 1,024 B     (binary; use only when precision matters)
+
+- 1 Mbps = 125 KB/s
+
+- 1 Gbps = 125 MB/s
+
+Rule: stay in one system per calculation and say which you used.
+
+## B3. Traffic
+
+- DAU              = MAU × activity_ratio            (state the ratio, e.g. 40%)
+
+- Requests/day     = DAU × requests_per_user_per_day
+
+- Average RPS      = Requests/day ÷ 86,400
+
+- Peak RPS         = Average RPS × peak_factor       (2x–5x typical; 10x+ for events)
+
+- Read RPS         = Total RPS × read_fraction
+
+- Write RPS        = Total RPS × write_fraction
+
+Peak factor guidance: steady internal tool 2×; consumer app 3–5×; business-hours app 5–10×; flash sale/ticket release 10×+.
+
+## B4. Concurrency (Little's Law)
+
+Concurrency = Arrival rate × Latency
+
+Uses:
+
+- Threads needed        = RPS × avg_request_seconds
+
+- DB connections needed = DB_QPS × avg_query_seconds
+
+- Workers needed        = jobs_per_second × seconds_per_job
+
+Example: 100 rps × 5 s (slow dependency) = 500 concurrent → a 200-thread pool collapses.
+
+## B5. Storage
+
+- Row size          = sum of field sizes (state assumptions)
+
+- Storage/day       = new_records_per_day × row_size
+
+- Storage/year      = Storage/day × 365
+
+- Steady state      = Storage/day × retention_days     (for expiring data)
+
+- Total footprint   = raw × index_overhead × replication_factor
+
+- (index overhead ~1.1–1.5; replication = number of copies)
+
+- Backups           = separate; full + incremental chain, kept off-domain
+
+## B6. Bandwidth
+
+- Ingress/day  = writes/day × avg_request_payload
+
+- Egress/day   = reads/day  × avg_response_payload
+
+- Average MB/s = total_MB_per_day ÷ 86,400
+
+- Peak MB/s    = average × peak_factor
+
+- Origin egress = total_egress × (1 − CDN_hit_rate)
+
+Media:
+
+- Bytes per stream = bitrate_bps × duration_seconds ÷ 8
+
+- Total egress     = viewers × bytes_per_stream
+
+Example: 3 Mbps × 1,800 s ÷ 8 = 675 MB per 30-minute view.
+
+## B7. Fan-Out and Amplification
+
+- Feed writes/day   = posts/day × average_followers
+
+- Deliveries/day    = events/day × recipients × channels
+
+- DB queries/sec    = API_RPS × queries_per_request
+
+- Retry amplification = attempts ^ layers        (3^3 = 27)
+
+## B8. Caching
+
+- DB load = total_reads × (1 − hit_rate)
+
+- Cache memory ≈ keys × (value_size + per_key_overhead) × 1.2
+
+- Miss storm size ≈ concurrent_requests_for_same_key_at_expiry
+
+Example: 10,000 rps at 95% hit → 500 rps to the database (20× reduction).
+
+## B9. Queues and Workers
+
+- Workers needed = arrival_rate × service_time
+
+- Lag growth/s   = arrival_rate − service_rate
+
+- Drain time     = backlog ÷ (service_rate − arrival_rate)
+
+- Dedup window   > max_redelivery_window
+
+## B10. Availability
+
+Downtime = (1 − availability) × period
+
+| Availability | Per year | Per month (30d) | Per day |
+| --- | --- | --- | --- |
+| 99% | 3.65 days | 7.2 hours | 14.4 min |
+| 99.9% | 8.76 hours | 43.2 min | 1.44 min |
+| 99.99% | 52.6 min | 4.32 min | 8.64 s |
+| 99.999% | 5.26 min | 25.9 s | 0.86 s |
+
+Composition:
+
+- Series (all must work):  A_total = A1 × A2 × A3
+
+- Parallel (any suffices): A_total = 1 − (1 − A)^n     [independent failures only]
+
+Two independent 99% components in parallel → 99.99%. In series → 98.01%.
+
+## B11. Latency Reference Numbers
+
+| Operation | Order of magnitude |
+| --- | --- |
+| L1 cache reference | ~1 ns |
+| RAM reference | ~100 ns |
+| NVMe SSD random read | ~10–100 µs |
+| HDD seek | ~10 ms |
+| Same-datacenter RTT | ~0.5 ms |
+| Cross-AZ (same region) | ~1–2 ms |
+| Cross-continent RTT | ~100–250 ms |
+| Redis GET (same DC) | ~0.2–1 ms |
+| Indexed DB query | ~1–10 ms |
+| TLS 1.3 handshake | 1 RTT |
+| TCP handshake | 1 RTT |
+
+Cold HTTPS request ≈ 3 RTTs before first byte. At 250 ms RTT that is ~750 ms; at 20 ms, ~60 ms. This is why CDNs exist.
+
+## B12. Tail Latency Under Fan-Out
+
+P(all k hops fast) = p^k
+
+Each hop 99% under 100 ms → 5 hops: 0.99⁵ ≈ 95.1% (≈4.9% slow); 10 hops ≈ 90.4%.
+
+## B13. Key Spaces and Probabilistic Structures
+
+- base62^n keys:  62^7 ≈ 3.5 × 10^12
+
+- Collision probability per random insert ≈ existing_keys ÷ key_space
+
+- Bloom filter bits ≈ 9.6 × n  for 1% false-positive rate (~10 bits/key)
+
+- 1B keys ≈ 1.25 GB (Bloom) vs 100+ GB (exact set)
+
+## B14. Network Limits
+
+- NAT ports per IP per destination ≈ 64,000
+
+- Ports in use ≈ new_connections_per_second × TIME_WAIT_seconds
+
+Example: 2,500 new conn/s × 60 s = 150,000 > 64,000 → exhaustion. Fix with pooling.
+
+## B15. Cost / Unit Economics
+
+- Cost per 1,000 requests = (compute + storage + egress + observability) ÷ (requests ÷ 1,000)
+
+- Cost per DAU per month  = monthly_total ÷ DAU
+
+- Cost per GB delivered   = egress_spend ÷ GB_delivered
+
+Cache hit rate, compression, and tiering are financial levers, not just performance levers.
+
+## B16. Worked Example (Photo Platform)
+
+- Given: 50M MAU; assume 40% DAU; 30 requests/user/day; 90% reads; peak 5x
+
+- DAU              = 50M × 0.40 = 20M
+
+- Requests/day     = 20M × 30 = 600M
+
+- Average RPS      = 600M ÷ 86,400 ≈ 6,944
+
+- Peak RPS         ≈ 34,700
+
+- Read RPS (avg)   ≈ 6,250 ; Write RPS (avg) ≈ 694
+
+- Uploads/day      = 2% of DAU = 400,000
+
+- Raw storage/day  = 400,000 × 3 MB = 1.2 TB
+
+- With derivatives ≈ 3 TB/day → ~1.1 PB/year  (lifecycle tiers required)
+
+- Metadata/day     = 400,000 × 1 KB = 400 MB → ~146 GB/year (small)
+
+- Media egress/day = 20 TB
+
+- Origin egress    = 20 TB × (1 − 0.90) = 2 TB/day
+
+- Feed reads/day   = 20M × 5 = 100M → ~1,157/s avg, ~5,800/s peak
+
+- Fan-out writes   = posts/day × avg_followers (state assumptions; use hybrid for skew)
+
+## B17. Common Estimation Mistakes
+
+- Using registered users instead of active users.
+
+- Assuming uniform traffic (no peak factor).
+
+- Counting requests but not bytes.
+
+- Ignoring write amplification (fan-out, indexes, replicas).
+
+- Forgetting retention (steady state ≠ yearly growth).
+
+- False precision ("37.42 servers").
+
+- Not stating assumptions.
+
+- Ignoring queries-per-request when sizing the database.
+
+- Sizing threads/connections without Little's Law.
+
+- Ignoring egress cost in media systems.
+
+# Appendix C — Glossary
+
+Terms across Chapters 1–18. Chapter references in the last column.
+
+## A
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| ACID | Atomicity, Consistency, Isolation, Durability — transaction guarantees | 5 |
+| Active-active | All instances/regions serve traffic simultaneously | 11, 18 |
+| Active-passive | One serves; standby waits to take over | 11, 18 |
+| Adaptive bitrate (ABR) | Player switches video quality per segment based on bandwidth | 17 |
+| Admission control | Deciding at the door whether to accept work | 11 |
+| Allowlist | Permit only enumerated values/fields/destinations | 14 |
+| Anycast | Same IP announced from many sites; routing picks the nearest | 12 |
+| API | Contract defining how components communicate | 1, 4 |
+| API gateway | API-aware front door: identity, quotas, routing, contracts | 12 |
+| At-least-once | Delivery may duplicate but not lose; needs idempotency | 9 |
+| At-most-once | Delivery may lose but not duplicate | 9 |
+| Audit log | Tamper-evident record of who did what, when, from where | 14 |
+| AuthN | Authentication — verifying who you are | 14 |
+| AuthZ | Authorization — verifying what you may do to which object | 14 |
+| Availability | Fraction of time the system is usable | 3, 11 |
+| Autoscaling | Adding/removing instances automatically based on load | 8 |
+
+## B
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Backoff | Increasing delay between retries (usually exponential + jitter) | 9, 11 |
+| Backpressure | Signaling producers to slow down when consumers lag | 9, 11 |
+| Base62 | 0-9a-zA-Z alphabet used for compact short codes | 16 |
+| BFF | Backend-for-Frontend; per-client-type composition layer | 12, 13 |
+| Blast radius | How much of the system one failure can affect | 11 |
+| Bloom filter | Probabilistic set; no false negatives, some false positives | 18 |
+| Blue-green | Two environments; switch traffic to the new one | 15 |
+| Bounded staleness | Guaranteed maximum replication/read lag | 18 |
+| Bulkhead | Isolated resource pool per dependency to contain failure | 11 |
+| Burn-after-read | Content deleted on first read | 16 |
+
+## C
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Cache-aside | App checks cache; on miss reads DB and populates cache | 7 |
+| Cache key | Identifier determining what counts as the same cached object | 7, 12 |
+| Canary | Release to a small traffic slice before full rollout | 15 |
+| CAP | During a partition, choose consistency or availability | 10 |
+| Capacity | Maximum load sustainable while meeting requirements | 3 |
+| CAS | Compare-and-swap; atomic conditional update | 17, 18 |
+| CDC | Change data capture; stream of database changes | 13, 17 |
+| CDN | Globally distributed cache serving content near users | 7, 12 |
+| Cell architecture | Independent user partitions limiting blast radius | 11, 18 |
+| Choreography | Async flow via mutual event reactions, no coordinator | 13 |
+| Circuit breaker | Fail fast instead of calling a known-failing dependency | 11 |
+| Client | The party that sends a request | 1 |
+| Clock skew | Divergence between machine clocks; unsafe for ordering | 10 |
+| Cold start | Latency before a new instance is ready to serve | 8 |
+| Compensation | Semantic undo of a completed saga step | 13 |
+| Concurrency | Number of operations in flight (rate × latency) | 11, App B |
+| Connection pooling | Reusing bounded DB connections | 6 |
+| Consistency | What readers see relative to writes across replicas | 10 |
+| Consistent hashing | Mapping that minimizes reshuffling when nodes change | 6, 18 |
+| Consumer | Component that reads and processes messages | 9 |
+| Correlation ID | Identifier linking logs/traces across services and queues | 13, 15 |
+| CQRS | Separate write model from read model | 5, 13 |
+| CRDT | Conflict-free replicated data type; merges without coordination | 18 |
+| Credential stuffing | Reusing breached credentials across sites | 14 |
+| CSRF | Forged request riding auto-sent cookies | 14 |
+| Cursor pagination | Opaque pointer to the next page; stable for large sets | 4 |
+
+## D
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| DAU / MAU | Daily / monthly active users | 3 |
+| Dead-letter queue | Quarantine for messages that repeatedly fail | 9 |
+| Deadline propagation | Passing the remaining time budget down the call chain | 10, 11 |
+| Deduplication | Detecting and suppressing repeated messages/data | 9, 18 |
+| Denormalization | Duplicating data to speed reads; costs update complexity | 5 |
+| Dependency tiering | Classifying dependencies critical / degradable / optional | 11 |
+| Distributed lock | Cross-node mutual exclusion; needs fencing to be safe | 10, 18 |
+| Distributed monolith | Services that still deploy/fail/scale together | 13 |
+| DLQ | See dead-letter queue | 9 |
+| DNS | Maps names to addresses; cached, coarse traffic steering | 2, 12 |
+| Durability | Committed data survives failures | 3, 5 |
+
+## E–F
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Edge | Components between the internet and your applications | 12 |
+| Egress | Outbound data transfer; often the dominant cost | 12, 17 |
+| Envelope encryption | Data key encrypted by a master key in a KMS | 14 |
+| Event | Message stating something happened | 9 |
+| Eventual consistency | Replicas converge if writes stop | 10 |
+| Eviction | Removing cache entries to reclaim memory (LRU/LFU/TTL) | 7 |
+| Exactly-once effect | Achieved via idempotency, not delivery guarantees | 9, 18 |
+| Expand–contract | Add new alongside old → migrate → retire old | 13, 14 |
+| Failover | Switching work from a failed component to a healthy one | 11 |
+| Fan-out | One action producing many downstream operations | 9, 17 |
+| Fault tolerance | Continuing to operate despite component failure | 11 |
+| Fencing token | Monotonic token rejecting stale lock holders' writes | 10, 18 |
+| Foreign key | Column referencing a row in another table | 5 |
+| Four alones | Deploy / own-data / fail / scale alone — service test | 13 |
+
+## G–I
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Geohash | Hierarchical string encoding of coordinates | 17 |
+| Golden signals | Latency, traffic, errors, saturation | 15 |
+| Graceful degradation | Core keeps working; optional features reduced | 11 |
+| Health check | Liveness (alive?) / readiness (can serve?) probe | 8, 11 |
+| Hit rate | Fraction of cache requests served from cache | 7 |
+| Horizontal scaling | Adding more machines | 8 |
+| Hot key / partition | One key or shard receiving disproportionate load | 7, 18 |
+| Idempotency | Repeating an operation has the same effect as once | 4, 9 |
+| Idempotency key | Client-supplied key enabling safe retries | 4, 18 |
+| IDOR | Missing object-level authorization; the top API bug | 14 |
+| Index (DB) | Structure accelerating lookups; costs writes and space | 5, 6 |
+| Inverted index | Term → document list; the core search structure | 17 |
+| Isolation gap | Saga intermediate states are visible to others | 13 |
+
+## J–L
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Jitter | Randomness added to retry delays to avoid synchronization | 9, 11 |
+| JWT | Signed, self-contained token; payload is readable, not secret | 14 |
+| KDF | Key derivation function; slow salted password hashing | 14 |
+| KMS | Managed key service for encryption keys | 14 |
+| Latency | Time to complete an operation | 3 |
+| Leader election | Choosing one node to coordinate | 10 |
+| Lease | Lock with expiry; renew to retain ownership | 10 |
+| Leaky bucket | Rate limiter producing perfectly smooth output | 11, 18 |
+| Least privilege | Grant only the minimum access required | 13, 14 |
+| Liveness | Probe indicating the process is alive | 8 |
+| Load balancer | Distributes traffic across healthy instances (L4/L7) | 8, 12 |
+| Load shedding | Deliberately rejecting work under overload | 11 |
+
+## M–O
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Manifest | Video playlist listing renditions and segments | 17 |
+| Mass assignment | Binding forbidden fields from client input | 4, 14 |
+| Message broker | System storing and delivering messages | 9 |
+| Microservice | Independently deployable service owning its data | 13 |
+| Modular monolith | One deploy with enforced internal module boundaries | 13 |
+| Monotonic reads | Never observing older data after newer data | 10 |
+| mTLS | Mutual TLS; both sides present certificates | 12, 14 |
+| Multipart upload | Splitting a large upload into resumable parts | 16 |
+| N+1 query | One query plus one per row; a common bottleneck | 6 |
+| NAT | Address translation enabling private egress | 12 |
+| Negative caching | Caching the absence of data | 7 |
+| NFR | Non-functional requirement: how well, not what | 3 |
+| Orchestration | Central coordinator driving saga steps | 13 |
+| Outbox | Writing state and event atomically, then relaying | 9, 13 |
+
+## P–R
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| PACELC | Partition: A or C; else: latency or consistency | 10 |
+| Partitioning | Splitting data into pieces (hash/range/tenant/geo) | 6, 18 |
+| Peak factor | Multiplier from average to peak load | 3 |
+| Percentile (p95/p99) | Latency below which 95%/99% of requests fall | 3 |
+| PITR | Point-in-time recovery by replaying logs | 11 |
+| Poison message | Message that repeatedly fails processing | 9 |
+| Presigned URL | Time-limited, scoped storage access | 16 |
+| Primary / replica | Writer node / copied read node | 6 |
+| Producer | Component that sends messages | 9 |
+| Pub/Sub | One message delivered to many subscribers | 9 |
+| Quorum | Minimum nodes required for a read/write decision | 10 |
+| Rate limiting | Capping request frequency to protect capacity | 11, 18 |
+| Read-your-writes | A user always sees their own recent write | 6, 10 |
+| Readiness | Probe indicating the instance can serve traffic | 8 |
+| Reconciliation | Background job resolving unknown/inconsistent outcomes | 13, 18 |
+| RED | Requests, Errors, Duration — service metrics method | 15 |
+| Replication lag | Delay before a replica reflects a write | 6 |
+| Resharding | Moving data to a new shard layout | 6 |
+| Retry budget | Cap on retries as a fraction of total requests | 11 |
+| Reverse proxy | Front server acting on behalf of backends | 8, 12 |
+| RPO / RTO | Max acceptable data loss / downtime | 11 |
+| RPS / QPS | Requests / queries per second | 3 |
+
+## S
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Saga | Sequence of local transactions with compensations | 13 |
+| Salt / pepper | Per-user random / server-side secret added to password hashing | 14 |
+| Scalability | Ability to handle growth by adding resources | 3 |
+| Semantic lock | Status flag marking a non-final state (PENDING/RESERVED) | 13 |
+| Service discovery | Finding healthy addresses of other services | 10 |
+| Service mesh | Sidecar proxies enforcing east–west policy | 12 |
+| Session fixation | Attacker pre-sets a session ID; fixed by rotating on login | 14 |
+| Shard key | Field determining which shard holds a row | 6 |
+| Skew | Uneven load distribution; max/median ratio | 17, 18 |
+| SLI / SLO / SLA | Indicator / objective / agreement | 15 |
+| SPOF | Single point of failure | 11 |
+| SSRF | Server fetches an attacker-chosen URL | 14 |
+| Stampede | Many simultaneous cache misses hitting the database | 7 |
+| Stateless | No required local state between requests | 8 |
+| Sticky session | Routing a user to the same server; a workaround | 8 |
+| Strangler fig | Incremental extraction of a monolith behind routing | 13 |
+
+## T–Z
+
+| Term | Definition | Ch |
+| --- | --- | --- |
+| Throughput | Work completed per unit time | 3 |
+| Timeout | Maximum wait for a dependency | 10, 11 |
+| Token bucket | Rate limiter allowing bursts up to capacity | 11, 18 |
+| Tombstone | Marker for deleted data pending compaction | 5 |
+| Trace / span | End-to-end request record / one operation within it | 15 |
+| Trade-off | Giving up one benefit to gain another | 1 |
+| Trie | Prefix tree used for autocomplete | 17 |
+| TTL | Time to live; expiry for cached or stored data | 7 |
+| Two-phase commit | Distributed atomic commit; blocking and complex | 10, 13 |
+| USE | Utilization, Saturation, Errors — resource method | 15 |
+| Vertical scaling | Making one machine bigger | 8 |
+| VPC / subnet | Isolated cloud network / its address ranges | 12 |
+| WAF | Web application firewall; HTTP attack-pattern filter | 12 |
+| WAL | Write-ahead log enabling durability and PITR | 5, 11 |
+| Watermark | Event-time progress marker handling late data | 18 |
+| Webhook | Server-to-client callback; needs signatures and retries | 4, 9 |
+| WebSocket | Persistent bidirectional connection | 16 |
+| Write amplification | Extra writes caused by indexes, replicas, fan-out | 6, 18 |
+| XSS | Attacker script executing in your origin | 14 |
+| Zero trust | Authenticate and authorize every hop, including internal | 14 |
+| Zipf | Distribution where few items receive most traffic | 16, 17 |
+
+# Appendix D — Common Architecture Patterns
+
+Each pattern: the problem it solves, its shape, when to use it, when not to, and what it introduces.
+
+## D1. Foundational
+
+### Client–Server
+
+Problem: one program must serve many users.
+
+[Client] -> [Server] -> [Database]
+
+Use: always the starting point. Not: nothing simpler exists. Introduces: network failure, a shared data bottleneck. (Ch 1–2)
+
+### Layered / Three-Tier
+
+Problem: mixing presentation, logic, and storage becomes unmaintainable.
+
+[Presentation] -> [Application] -> [Data]
+
+Use: nearly all business systems. Not: ultra-low-latency paths where layers add hops. Introduces: mapping overhead between layers. (Ch 5, 13)
+
+### Load-Balanced Stateless Tier
+
+Problem: one app server is a capacity limit and a SPOF.
+
+[Clients] -> [LB] -> [App x N] -> [Shared session/cache] -> [DB]
+
+Use: any system needing horizontal scale or availability. Not: single-instance internal tools. Introduces: state externalization, LB as a new critical component, downstream connection pressure. (Ch 8)
+
+## D2. Data Patterns
+
+### Cache-Aside
+
+Problem: repeated expensive reads.
+
+- App -> Cache (hit -> return)
+
+- miss -> DB -> populate cache -> return
+
+Use: read-heavy, tolerable staleness. Not: strongly consistent or rarely-read data. Introduces: invalidation, staleness, stampede, hot keys. (Ch 7)
+
+### Read/Write Split with Replicas
+
+Problem: reads overwhelm the primary.
+
+writes -> Primary --replication--> Replicas <- reads
+
+Use: read-heavy with acceptable lag. Not: write-bound systems. Introduces: replication lag, read-your-writes handling, failover complexity. (Ch 6)
+
+### Sharded Data Tier
+
+Problem: one node cannot hold the data or write rate.
+
+Router -> Shard A | Shard B | Shard C
+
+Use: after optimization, caching, and replicas are exhausted. Not: early. Introduces: shard-key choice, cross-shard queries/transactions, resharding. (Ch 6)
+
+### Bucketed Counters
+
+Problem: one hot counter row/key saturates a node.
+
+write -> random bucket of N ; read -> sum N buckets
+
+Use: likes, views, votes, inventory under skew. Not: low-traffic counters. Introduces: read aggregation, bucket tuning. (Ch 7, 17, 18)
+
+### Object Storage + Metadata DB
+
+Problem: large files bloat the database.
+
+bytes -> Object storage ; metadata -> DB (storage_key)
+
+Use: photos, video, documents, backups. Not: tiny values needing transactions. Introduces: two-system consistency (upload succeeded, metadata failed). (Ch 5, 16)
+
+## D3. Asynchronous Patterns
+
+### Work Queue + Workers
+
+Problem: slow or bursty work blocks the request path.
+
+API -> Queue -> Workers -> DB/external
+
+Use: email, thumbnails, reports, indexing. Not: when the user needs the result now. Introduces: duplicates, retries, DLQ, lag, status tracking. (Ch 9)
+
+### Publish/Subscribe (Event-Driven)
+
+Problem: many services must react to one fact.
+
+Producer -> Topic -> Consumer A | B | C
+
+Use: growing consumer set, decoupling. Not: request-response semantics. Introduces: eventual consistency, schema evolution, ordering, debugging difficulty. (Ch 9, 13)
+
+### Transactional Outbox
+
+Problem: state commits but the event is lost (or vice versa).
+
+TX { write state ; write outbox } -> relay -> broker
+
+Use: any service publishing events about its own state. Not: non-transactional stores. Introduces: relay component, duplicate publishes, table cleanup. (Ch 9, 13)
+
+### Saga (Orchestrated)
+
+Problem: a business action spans services with no shared transaction.
+
+Orchestrator: T1 -> T2 -> T3 ; on failure: C2 -> C1
+
+Use: orders, bookings, payments across owners. Not: single-database operations. Introduces: compensation design, isolation gap, durable state, reconciliation. (Ch 13, 17)
+
+### CQRS + Read Model
+
+Problem: cross-service joins and heavy queries.
+
+owners' events -> projector -> query-shaped read store
+
+Use: feeds, search, dashboards, listings. Not: correctness-critical reads. Introduces: lag, projection maintenance, rebuilds. (Ch 5, 13, 17)
+
+### Async Media/Index Pipeline
+
+Problem: heavy multi-stage processing.
+
+ingest -> queue -> stage workers -> status -> publish
+
+Use: transcoding, scanning, indexing. Not: instant-result operations. Introduces: job state, idempotent stages, partial-failure status. (Ch 17)
+
+## D4. Edge Patterns
+
+### CDN + Origin Shield
+
+Problem: distance and repetitive bytes; miss storms.
+
+User -> Edge (hit) ; miss -> Shield -> Origin
+
+Use: static/media/public cacheable content. Not: personalized responses. Introduces: cache-key risk, purge lag, origin-hiding requirement. (Ch 12, 17)
+
+### API Gateway
+
+Problem: many clients and services duplicating identity/quota logic.
+
+Clients -> Gateway (authN, quota, route) -> Services
+
+Use: multi-client API products. Not: one first-party app. Introduces: a critical hop; must be redundant and bounded. (Ch 12)
+
+### Backend-for-Frontend
+
+Problem: mobile and web need different shapes; chatty clients.
+
+- Mobile -> Mobile BFF -> services
+
+- Web    -> Web BFF    -> services
+
+Use: divergent client needs. Not: a single client type. Introduces: product coupling at the edge; partial-response rules. (Ch 13)
+
+### Presigned Direct Upload
+
+Problem: large bytes saturate API servers.
+
+API signs -> Client PUTs to storage -> API completes -> async processing
+
+Use: any file upload of meaningful size. Not: tiny payloads needing validation first. Introduces: signing/scoping discipline, completion verification. (Ch 16)
+
+## D5. Scale and Resilience Patterns
+
+### Hybrid Fan-Out
+
+Problem: push is cheap to read but explodes for celebrities.
+
+- normal authors -> push to active followers
+
+- celebrities    -> pull and merge at read time
+
+Use: feeds, timelines, notifications with skew. Not: uniform small audiences. Introduces: threshold tuning, merge logic, two paths to test. (Ch 17)
+
+### Stream Ingest + Specialized Stores
+
+Problem: high-rate telemetry overwhelms transactional storage.
+
+devices -> ingest -> log -> current-state store (TTL) + history store
+
+Use: location, metrics, IoT, clickstream. Not: low-rate business records. Introduces: two stores, freshness semantics, retention policy. (Ch 17, 18)
+
+### Waiting Room / Admission Control
+
+Problem: a spike vastly exceeds capacity (flash sale).
+
+CDN page -> waiting room tokens -> rate-limited booking -> inventory
+
+Use: ticketing, launches, enrolment spikes. Not: steady traffic. Introduces: fairness policy, token security, honest UX. (Ch 17)
+
+### Cell-Based Architecture
+
+Problem: one failure affects everyone.
+
+Router -> Cell 1 (app+DB+queue) | Cell 2 | Cell 3
+
+Use: large multi-tenant systems needing blast-radius limits. Not: small systems. Introduces: routing layer, per-cell operations, cross-cell features. (Ch 11, 18)
+
+### Multi-Region Active-Passive
+
+Problem: region loss.
+
+Region A (active) --replication--> Region B (standby)
+
+Use: most systems needing DR. Not: when seconds-level RTO is mandatory. Introduces: replication lag (RPO), rehearsed failover (RTO). (Ch 11, 18)
+
+### Home-Region (Multi-Region with Ownership)
+
+Problem: global latency plus residency, without conflict chaos.
+
+user -> home region (authoritative) ; replicas elsewhere for reads
+
+Use: global products with data-residency rules. Not: truly global concurrent writes. Introduces: ownership routing, migration of home region, cross-region reads. (Ch 18)
+
+### Service Mesh
+
+Problem: uniform east–west mTLS, retries, and telemetry across many services.
+
+Svc A <-> sidecar ==mTLS== sidecar <-> Svc B
+
+Use: many services, many teams, strict policy. Not: three services and six engineers. Introduces: extra hop, control plane, debugging indirection. (Ch 12, 13)
+
+## D6. Migration Pattern
+
+### Strangler Fig
+
+Problem: a monolith must evolve without a risky rewrite.
+
+Gateway routes: 95% -> monolith ; 5% -> new service (grow the slice)
+
+Use: every extraction. Not: big-bang rewrites. Introduces: dual running, parity verification, expand–contract data migration. (Ch 13)
+
+## D7. Pattern Selection Table
+
+| Problem | First pattern to consider |
+| --- | --- |
+| One server is a limit/SPOF | Load-balanced stateless tier |
+| Repeated expensive reads | Cache-aside |
+| Reads overwhelm the primary | Read replicas |
+| Writes/storage exceed one node | Sharding (after optimization) |
+| Slow/bursty side work | Work queue + workers |
+| Many reactors to one fact | Pub/Sub |
+| State + event must be atomic | Transactional outbox |
+| Action spans services | Saga |
+| Cross-service queries | CQRS read model |
+| Large files | Object storage + presigned upload |
+| Global static/media traffic | CDN + origin shield |
+| Many clients, one API product | API gateway (+ BFF if shapes diverge) |
+| Audience skew | Hybrid fan-out + bucketing |
+| High-rate telemetry | Stream ingest + specialized stores |
+| Extreme spike | Waiting room + admission control |
+| Blast radius too large | Cell architecture |
+| Region loss | Active-passive (or home-region) |
+| Monolith extraction | Strangler fig |
+
+## D8. Anti-Patterns
+
+| Anti-pattern | Why it fails |
+| --- | --- |
+| Shared database across microservices | Destroys independent deployment |
+| Distributed monolith | Network costs without independence |
+| Nano-services per table | Chatty chains, no capability ownership |
+| Synchronous fan-out in the request path | One big audience blocks everyone |
+| Global ordering by default | Throughput collapse |
+| Distributed locks on the hot path | Contention and stale-holder corruption |
+| Cache as source of truth | Data loss on eviction/failure |
+| Replicas as backups | Replicates deletions and corruption |
+| Untested failover/backups | Reliability that exists only on paper |
+| Multi-region active-active without a conflict story | Divergent truth |
+| Gateway containing business logic | A second monolith nobody can deploy |
+| AuthN without object authZ | IDOR breaches |
+
+## Book Complete
+
+Eighteen chapters and four appendices. The course goal was never vocabulary; it was this:
+
+What problem exists → why a component is needed → where it belongs → how it works → how it scales → what can fail → what trade-off it introduces.
+
+Next step: take Mock Problem 1 (URL shortener, Chapter 18 §C) under a 45-minute timer, design it from a blank page using the Appendix A time-box, then score yourself against the fourteen competencies in Chapter 18 §E1. That single rep tells you exactly which chapter to revisit.`,
+    },
       ],
     },
   ],
@@ -40186,6 +53981,15 @@ const pathSteps: { part: string; title: string; subtitle: string; order: number;
   { part: "Part 1 - System Design", title: "Chapter 7 — Caching", subtitle: "Part of Part 1 - System Design · Beginner", order: 6, tutorialSlug: "chapter-7-caching" },
   { part: "Part 1 - System Design", title: "Chapter 8 — Scaling Application Servers and Load Balancing", subtitle: "Part of Part 1 - System Design · Beginner", order: 7, tutorialSlug: "chapter-8-scaling-application-servers-and-load-balancing" },
   { part: "Part 1 - System Design", title: "Chapter 9 — Asynchronous Systems and Message Queues", subtitle: "Part of Part 1 - System Design · Beginner", order: 8, tutorialSlug: "chapter-9-asynchronous-systems-and-message-queues" },
+  { part: "Part 1 - System Design", title: "Chapter 10 — Distributed Systems Fundamentals", subtitle: "Part of Part 1 - System Design · Beginner", order: 9, tutorialSlug: "chapter-10-distributed-systems-fundamentals" },
+  { part: "Part 1 - System Design", title: "Chapter 11 — Reliability, Fault Tolerance, and Disaster Recovery", subtitle: "Part of Part 1 - System Design · Beginner", order: 10, tutorialSlug: "chapter-11-reliability-fault-tolerance-and-disaster-recovery" },
+  { part: "Part 1 - System Design", title: "Chapter 12 — Network Edge and Infrastructure Components", subtitle: "Part of Part 1 - System Design · Beginner", order: 11, tutorialSlug: "chapter-12-network-edge-and-infrastructure-components" },
+  { part: "Part 1 - System Design", title: "Chapter 13 — Monoliths, Microservices, and Service Boundaries", subtitle: "Part of Part 1 - System Design · Beginner", order: 12, tutorialSlug: "chapter-13-monoliths-microservices-and-service-boundaries" },
+  { part: "Part 1 - System Design", title: "Chapter 14 — Security Fundamentals for Backend Systems", subtitle: "Part of Part 1 - System Design · Beginner", order: 13, tutorialSlug: "chapter-14-security-fundamentals-for-backend-systems" },
+  { part: "Part 1 - System Design", title: "Chapter 15 — Observability, Operations, and Incident Management", subtitle: "Part of Part 1 - System Design · Beginner", order: 14, tutorialSlug: "chapter-15-observability-operations-and-incident-management" },
+  { part: "Part 1 - System Design", title: "Chapter 16 — Designing Real Systems — Beginner Level", subtitle: "Part of Part 1 - System Design · Beginner", order: 15, tutorialSlug: "chapter-16-designing-real-systems-beginner-level" },
+  { part: "Part 1 - System Design", title: "Chapter 17 — Designing Real Systems — Intermediate Level", subtitle: "Part of Part 1 - System Design · Beginner", order: 16, tutorialSlug: "chapter-17-designing-real-systems-intermediate-level" },
+  { part: "Part 1 - System Design", title: "Chapter 18 — Advanced Patterns, Interview Method, and Final Readiness Assessment", subtitle: "Part of Part 1 - System Design · Beginner", order: 17, tutorialSlug: "chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment" },
 ]
 
 async function main() {
@@ -40215,8 +54019,8 @@ async function main() {
 
   const path = await db.learningPath.upsert({
     where: { slug: "system-design-path" },
-    create: { slug: "system-design-path", title: "System Design Roadmap", tagline: "The complete roadmap for System Design - all chapters in order.", description: "Follow the course exactly as written: system design foundations, web and backend systems, and requirements and capacity thinking. Each step is one chapter of the System Design subject.", icon: "Network", color: "oklch(0.68 0.2 30)", difficulty: 'beginner', estimatedHours: 6, published: true },
-    update: { title: "System Design Roadmap", tagline: "The complete roadmap for System Design - all chapters in order.", description: "Follow the course exactly as written: system design foundations, web and backend systems, and requirements and capacity thinking. Each step is one chapter of the System Design subject.", icon: "Network", color: "oklch(0.68 0.2 30)", difficulty: 'beginner', estimatedHours: 6 },
+    create: { slug: "system-design-path", title: "System Design Roadmap", tagline: "The complete roadmap for System Design - all chapters in order.", description: "Follow the course exactly as written: foundations, scaling core backend systems, distributed systems and reliability, and real system design practice. Each step is one chapter of the System Design subject.", icon: "Network", color: "oklch(0.68 0.2 30)", difficulty: 'beginner', estimatedHours: 17, published: true },
+    update: { title: "System Design Roadmap", tagline: "The complete roadmap for System Design - all chapters in order.", description: "Follow the course exactly as written: foundations, scaling core backend systems, distributed systems and reliability, and real system design practice. Each step is one chapter of the System Design subject.", icon: "Network", color: "oklch(0.68 0.2 30)", difficulty: 'beginner', estimatedHours: 17 },
   })
   await db.learningPathPart.deleteMany({ where: { pathId: path.id } })
   await db.learningPathStep.deleteMany({ where: { pathId: path.id } })
