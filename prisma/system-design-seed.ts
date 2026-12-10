@@ -16,6 +16,7 @@ const subject = {
   color: "oklch(0.68 0.2 30)",
   category: "Backend",
   order: 10,
+  status: "COMPLETE",
   modules: [
     {
       slug: "part-1-system-design",
@@ -53996,8 +53997,8 @@ async function main() {
   const domain = await db.domain.findUnique({ where: { slug: "backend-systems" } })
   const srec = await db.subject.upsert({
     where: { slug: subject.slug },
-    create: { slug: subject.slug, name: subject.name, tagline: subject.tagline, description: subject.description, icon: subject.icon, color: subject.color, category: subject.category, order: subject.order, published: true, domainId: domain?.id ?? null },
-    update: { name: subject.name, tagline: subject.tagline, description: subject.description, icon: subject.icon, color: subject.color, category: subject.category, order: subject.order, domainId: domain?.id ?? null },
+    create: { slug: subject.slug, name: subject.name, tagline: subject.tagline, description: subject.description, icon: subject.icon, color: subject.color, category: subject.category, order: subject.order, status: subject.status, published: true, domainId: domain?.id ?? null },
+    update: { name: subject.name, tagline: subject.tagline, description: subject.description, icon: subject.icon, color: subject.color, category: subject.category, order: subject.order, status: subject.status, domainId: domain?.id ?? null },
   })
   console.log(`  ✓ Subject: ${srec.name}`)
 
