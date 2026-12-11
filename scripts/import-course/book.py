@@ -465,6 +465,7 @@ def parse_book(docx_path: Path, start_after: str | None = None) -> tuple[list[Tu
     n = len(items)
     while i < n:
         it = items[i]
+        mcq_zone = False
         # ---------------- duplicate-segment skip ----------------
         if skip_until_kind is not None and it.kind == "head" and it.level == 1:
             pm = PART_HEAD_RE.match(it.text)
@@ -529,13 +530,15 @@ def parse_book(docx_path: Path, start_after: str | None = None) -> tuple[list[Tu
                 num = int(cm.group(1) if cm else pm2.group(1))
                 title = f"{kind} {num} — {cm.group(2) if cm else pm2.group(2)}"
                 if cur is not None and cur.kind == kind and cur.number == num:
-                    info.append(f"{kind} {num} duplicated in book: skipping repeat segment")
+                    info.append(f"{kind} {num} duplicated in book: replacing earlier segment with this one")
                     end_tutorial()
+                    if tutorials and tutorials[-1] is cur:
+                        removed = tutorials.pop()
+                        for m in modules:
+                            if removed.seq in m["parts"]:
+                                m["parts"].remove(removed.seq)
                     cur = None
-                    skip_until_kind = kind
-                    skip_until_number = num
-                    i += 1
-                    continue
+                    # fall through to create the new (richer/later) tutorial
                 new_tutorial(kind, num, title, str(docx_path), cur_unit)
                 cur_section = ""
                 pending_output = False

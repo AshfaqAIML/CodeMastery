@@ -1,0 +1,33 @@
+{
+  "course": {
+    "slug": "agentic-ai",
+    "name": "Agentic AI",
+    "tagline": "Build autonomous AI agents - from foundations and planning to tool use, memory, and real-world agent systems.",
+    "description": "A hands-on course on agentic AI engineering: how AI agents work, how they plan and reason, use tools and memory, call APIs, and how to build reliable real-world agent systems with Python and LLMs. Each chapter explains concepts from first principles with practical examples and projects.",
+    "icon": "Bot",
+    "color": "oklch(0.72 0.19 295)",
+    "category": "AI/ML",
+    "order": 61,
+    "status": "COMPLETE"
+  },
+  "path": {
+    "slug": "agentic-ai-path",
+    "title": "Agentic AI Roadmap",
+    "tagline": "The complete roadmap for Agentic AI - all chapters in order.",
+    "description": "Follow the course in order: agentic AI foundations, core agent concepts, prompt engineering and LLM fundamentals, and building real AI agents with OpenAI APIs and Python.",
+    "icon": "Bot",
+    "color": "oklch(0.72 0.19 295)",
+    "difficulty": "beginner",
+    "estimatedHours": 20
+  },
+  "domain": "artificial-intelligence",
+  "codeLang": "python",
+  "defaultTags": [
+    "agentic-ai",
+    "ai-agents",
+    "llm",
+    "python",
+    "artificial-intelligence"
+  ],
+  "minutesDefault": 30
+}
