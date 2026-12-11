@@ -790,8 +790,10 @@ def generate_seed(articles: list[Article], units: list[dict], cfg: dict, seed_pa
     L: list[str] = []
     A = L.append
     A('import { PrismaClient } from "@prisma/client"')
+    A('import { PrismaPg } from "@prisma/adapter-pg"')
+    A('import "dotenv/config"')
     A("")
-    A("const db = new PrismaClient()")
+    A('const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) })')
     A("")
     A("// ============================================================")
     A(f'// {course.get("name") or subject_slug} - imported by scripts/import-course/pipeline.py')
