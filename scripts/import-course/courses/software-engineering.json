@@ -1,0 +1,33 @@
+{
+  "course": {
+    "slug": "software-engineering",
+    "name": "Software Engineering",
+    "tagline": "Learn how real software is planned, built, tested, and maintained - from requirements to architecture and quality.",
+    "description": "A practical Software Engineering course covering the full software lifecycle: processes and SDLC models, requirements engineering, project planning and management, analysis and design, UML, architecture, implementation standards, and quality practices. Each chapter uses clear examples and real-world scenarios.",
+    "icon": "Cog",
+    "color": "oklch(0.68 0.16 230)",
+    "category": "Software Engineering",
+    "order": 20,
+    "status": "COMPLETE"
+  },
+  "path": {
+    "slug": "software-engineering-path",
+    "title": "Software Engineering Roadmap",
+    "tagline": "The complete roadmap for Software Engineering - all chapters in order.",
+    "description": "Follow the course in order: software engineering foundations, processes and models, requirements, planning and management, design and architecture, UML, and implementation practices.",
+    "icon": "Cog",
+    "color": "oklch(0.68 0.16 230)",
+    "difficulty": "beginner",
+    "estimatedHours": 20
+  },
+  "domain": "software-engineering",
+  "codeLang": "text",
+  "defaultTags": [
+    "software-engineering",
+    "sdlc",
+    "requirements",
+    "design",
+    "architecture"
+  ],
+  "minutesDefault": 30
+}
