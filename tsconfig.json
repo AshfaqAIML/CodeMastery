@@ -45,6 +45,7 @@
     "skills",
     "Module",
     "tests/e2e",
-    "scripts"
+    "scripts",
+    "tools"
   ]
 }

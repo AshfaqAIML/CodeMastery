@@ -28,8 +28,9 @@ services:
     depends_on:
       - postgres
     restart: unless-stopped
-    # After the container starts, run the seed once to populate content:
-    #   docker compose exec app bun run db:seed
+    # After the container starts, seed the content once (idempotent upserts):
+    #   docker compose exec app bun run db:seed           # base catalog (stub subjects, paths)
+    #   docker compose exec app bun run db:seed:courses   # all complete courses (content/*/*/seed.ts)
 
   # ---------- PostgreSQL 16 ----------
   postgres:

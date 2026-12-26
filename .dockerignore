@@ -19,7 +19,10 @@ coverage
 .pnp
 README.md
 docs
-worklog.md
 tests
 examples
-download
+archive
+tools
+# keep course seeds in the image, skip heavy source books
+content/*/source
+mini-services

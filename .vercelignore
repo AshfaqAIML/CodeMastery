@@ -16,6 +16,16 @@ prisma/*.sqlite-journal
 # Local uploads (use S3-compatible storage in prod)
 uploads/
 
+# Content library (course seeds + source books — DB is seeded from a local
+# checkout, never from the Vercel build context)
+content/
+# Content tooling (Python/DOCX import pipelines run locally)
+tools/
+# Dev artifacts kept for reference only
+archive/
+mini-services/
+examples/
+
 # Test artifacts
 tests/
 playwright-report/
@@ -26,7 +36,6 @@ playwright.config.ts
 
 # Screenshots & tooling
 tool-results/
-download/
 agent-ctx/
 
 # Docs (kept on GitHub, not needed in the deployed bundle)

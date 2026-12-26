@@ -14,7 +14,8 @@ cd codemastery
 bun install          # or npm install
 cp .env.example .env
 bun run db:push      # creates SQLite DB at db/custom.db
-bun run prisma/seed.ts   # optional: seed CS content
+bun run db:seed              # base catalog (domains, 51 subjects, intro lessons, paths)
+bun run db:seed:courses       # all 37 complete courses (content/<domain>/<slug>/seed.ts)
 bun run dev          # starts on http://localhost:3000
 ```
 
@@ -29,7 +30,9 @@ bun run dev          # starts on http://localhost:3000
 | `bun run db:generate`   | Regenerate Prisma Client                  |
 | `bun run db:migrate`    | Create + apply a migration (dev)          |
 | `bun run db:reset`      | Drop + recreate DB (destructive)          |
-| `bun run prisma/seed.ts`| Seed sample CS content                    |
+| `bun run db:seed`       | Seed the base catalog (`prisma/seed.ts`)   |
+| `bun run db:seed:courses` | Seed all complete courses from `content/`  |
+| `bun run content:manifest` | Regenerate `content/manifest.json`       |
 
 ## Database GUI
 

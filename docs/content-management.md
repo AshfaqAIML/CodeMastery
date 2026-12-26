@@ -2,7 +2,28 @@
 
 Tutorials are **Markdown** stored in the database, making the knowledge base fully portable.
 
+The repository's content sources of truth are:
+
+1. **`prisma/seed.ts`** — the base catalog: domains, 51 catalog subjects with their
+   intro lessons, base learning paths, and achievements.
+2. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course
+   (37 courses). Run all of them with `bun run db:seed:courses`, or one with
+   `bun content/<domain>/<course>/seed.ts`.
+
+See [`content/README.md`](../content/README.md) for the content-library organization,
+[`content/catalog.md`](../content/catalog.md) for the live-site ↔ repository inventory,
+and [`tools/import-course/README.md`](../tools/import-course/README.md) for the
+DOCX/CodeVerse import pipelines that generate new course seeds.
+
 ## Authoring
+
+### Via the import pipelines (bulk, recommended for new courses)
+
+- **DOCX books** → `tools/import-course/pipeline.py` (article + meta-box format) or
+  `tools/import-course/book.py` (plain-chapter format) → writes a course seed into
+  `content/<domain>/<course>/seed.ts`.
+- **CodeVerse book JSONs** → `tools/import-course/codverse.py` — reads
+  `content/<domain>/<course>/source/book.json` + `course.json`, writes the seed.
 
 ### Via the admin dashboard
 

@@ -84,6 +84,18 @@ The platform combines:
 
 ---
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Browse view](docs/screenshots/browse_full.png) | ![Tutorial reader](docs/screenshots/tutorial-rich-content.png) |
+| Browse subjects & categories | Tutorial with code highlighting & callouts |
+
+More screenshots: [`docs/screenshots/`](docs/screenshots/) and the visual audit set in
+[`docs/audit-screenshots/`](docs/audit-screenshots/).
+
+---
+
 ## Architecture
 
 ```
@@ -122,6 +134,41 @@ Every external service is behind an interface:
 Swapping a provider is a single env var change — no code changes required.
 
 See [`docs/architecture.md`](docs/architecture.md) for the full breakdown.
+
+---
+
+## Repository Structure
+
+```
+CodeMastery/
+├── src/                     # Next.js 16 application (SPA views, API routes, lib)
+├── public/                  # static assets (logo, certificate seals, manifest)
+├── prisma/                  # DB schema (PG + SQLite) and the base catalog seed
+│   ├── schema.prisma
+│   ├── schema.sqlite.prisma
+│   └── seed.ts              # domains + 51 catalog subjects + base paths + achievements
+├── content/                 # ★ COURSE LIBRARY — one directory per course
+│   ├── README.md            # organization rules + how to add a course
+│   ├── catalog.md           # full inventory, cross-checked with the live site
+│   ├── manifest.json         # machine-readable index (bun run content:manifest)
+│   └── <domain>/<course-slug>/
+│       ├── README.md        # course card (status, size, source, notes)
+│       ├── seed.ts           # idempotent Prisma upsert for this course
+│       ├── course.json       # import-pipeline configuration
+│       └── source/           # original book JSON / live-site export
+├── tools/                   # content import pipelines (maintainer-facing)
+│   └── import-course/       # pipeline.py, book.py, codverse.py, registry
+├── scripts/                 # app/DB maintenance + content-library tooling
+├── modules/                 # standalone modules (certificate-generator)
+├── tests/                   # vitest unit tests + Playwright e2e tests
+├── docs/                    # documentation, work log, audit screenshots
+├── archive/                 # dev artifacts kept for reference (prompts, generated files)
+└── examples/, mini-services/  # self-hosting examples / reserved namespace
+```
+
+All 37 complete courses live under `content/<domain>/<slug>/` grouped by the same
+domains the website shows. The full cross-reference between the repository and the
+live platform is [`content/catalog.md`](content/catalog.md).
 
 ---
 
@@ -169,8 +216,9 @@ cp .env.example .env
 # 4. Apply database schema
 bun run db:push      # or: npx prisma db push
 
-# 5. (Optional) Seed sample CS content
-bun run prisma/seed.ts
+# 5. Seed content (idempotent)
+bun run db:seed              # base catalog: domains, 51 subjects, intro lessons, paths
+bun run db:seed:courses       # all 37 complete courses from content/<domain>/<slug>/seed.ts
 
 # 6. Start dev server
 bun run dev          # or: npm run dev
@@ -380,13 +428,22 @@ See [`docs/backup-restore.md`](docs/backup-restore.md).
 
 ## Content Management
 
-Tutorials are Markdown stored in the database. They can be:
+Tutorials are Markdown stored in the database. They come from the **content library**:
 
-- Authored in the admin dashboard
-- Bulk-imported from JSON (`POST /api/admin/import`)
-- Exported to JSON (`GET /api/admin/export`) for portability/migration
+- **Course seeds** — `content/<domain>/<course>/seed.ts`, idempotent Prisma upserts;
+  run one course or all of them (`bun run db:seed:courses`).
+- **Import pipelines** — DOCX/Word books and CodeVerse book JSONs are converted to
+  seeds by `tools/import-course/` (`pipeline.py`, `book.py`, `codverse.py`).
+- **Admin dashboard** — author/edit subjects, modules, tutorials, quizzes.
+- **Portability** — bulk-import from JSON (`POST /api/admin/import`), export everything
+  (`GET /api/admin/export`).
 
-See [`docs/content-management.md`](docs/content-management.md).
+The inventory of every course (live site ↔ repository) is
+[`content/catalog.md`](content/catalog.md); the machine-readable index is
+[`content/manifest.json`](content/manifest.json) (regenerate with `bun run content:manifest`).
+
+See [`docs/content-management.md`](docs/content-management.md) and
+[`content/README.md`](content/README.md) for the full workflows.
 
 ---
 
