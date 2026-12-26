@@ -1,0 +1,148 @@
+# CodeMastery Course Catalog
+
+> The complete inventory of every course in this repository, cross-checked against
+> the live platform on **2026-12-27** (`https://code-mastery-inky.vercel.app`).
+> Machine-readable version: [`manifest.json`](./manifest.json) — regenerate with `bun run content:manifest`.
+
+**Live site totals:** 78 subjects · 1,204 tutorials · 32 learning paths · 12 domains.
+**Repository totals:** 37 complete courses + 51 catalog subjects · 1,628 + 88 lessons.
+
+## Complete courses (published on the live site)
+
+Each course lives at `content/<domain>/<slug>/` with its seed, config, source and README.
+
+| # | Course | Domain | Modules | Lessons | Repo directory | Source |
+|---|--------|--------|---------|---------|-----------------|--------|
+| 1 | Agentic AI | artificial-intelligence | 1 | 30 (+1 base-catalog intro) | `content/artificial-intelligence/agentic-ai/` | DOCX import pipeline |
+| 2 | AI From Scratch | artificial-intelligence | 2 | 17 | `content/artificial-intelligence/ai-from-scratch/` | CodeVerse book JSON |
+| 3 | AI/ML Handbook Volume 1 | artificial-intelligence | 7 | 73 | `content/artificial-intelligence/ai-ml-handbook-volume-1/` | CodeVerse book JSON |
+| 4 | AI/ML Handbook Volume 2 | artificial-intelligence | 5 | 52 | `content/artificial-intelligence/ai-ml-handbook-volume-2/` | CodeVerse book JSON |
+| 5 | AI/ML Engineering Mastery Handbook | artificial-intelligence | 9 | 102 | `content/artificial-intelligence/aiml-engineer/` | CodeVerse book JSON |
+| 6 | From Neurons to GPT | artificial-intelligence | 3 | 31 | `content/artificial-intelligence/from-neurons-to-gpt/` | CodeVerse book JSON |
+| 7 | Machine Learning Foundations | artificial-intelligence | 1 | 7 | `content/artificial-intelligence/machine-learning-foundations/` | CodeVerse book JSON |
+| 8 | Advanced Backend and System Design | backend-systems | 2 | 16 | `content/backend-systems/advanced-backend-and-system-design/` | CodeVerse book JSON |
+| 9 | Backend Development and Databases | backend-systems | 2 | 15 | `content/backend-systems/backend-development-and-databases/` | CodeVerse book JSON |
+| 10 | Backend Engineering to AI Systems | backend-systems | 7 | 75 | `content/backend-systems/backend-engineering-to-ai-systems/` | CodeVerse book JSON |
+| 11 | System Design | backend-systems | 1 | 18 | `content/backend-systems/system-design/` | DOCX import pipeline |
+| 12 | Advanced Python | computer-science | 7 | 48 | `content/computer-science/advanced-python/` | DOCX import pipeline |
+| 13 | Complete JavaScript for Absolute Beginners | computer-science | 9 | 62 | `content/computer-science/complete-javascript-for-absolute-beginners/` | DOCX import pipeline |
+| 14 | Computer Networking | computer-science | 1 | 18 | `content/computer-science/computer-networking/` | live-site export (recovered) |
+| 15 | Computer Science Foundations | computer-science | 9 | 36 | `content/computer-science/computer-science-foundations/` | DOCX import pipeline |
+| 16 | CPP For DSA | computer-science | 1 | 20 | `content/computer-science/cpp-for-dsa/` | DOCX import pipeline |
+| 17 | Logic Building with C++ | computer-science | 25 | 25 | `content/computer-science/logic-building-cpp/` | live-site export (recovered) |
+| 18 | Operating Systems | computer-science | 1 | 16 | `content/computer-science/operating-systems/` | live-site export (recovered) |
+| 19 | Python DSA | computer-science | 3 | 30 | `content/computer-science/python-dsa/` | CodeVerse book JSON |
+| 20 | Backend Developer Interview Mastery | interview-preparation | 4 | 43 | `content/interview-preparation/backend-developer-interview-mastery/` | CodeVerse book JSON |
+| 21 | Fresher to Job-Ready Data Analyst | interview-preparation | 4 | 47 | `content/interview-preparation/fresher-to-job-ready-data-analyst/` | CodeVerse book JSON |
+| 22 | Master English Easily | interview-preparation | 4 | 40 | `content/interview-preparation/master-english-easily/` | CodeVerse book JSON |
+| 23 | English | software-engineering | 1 | 5 | `content/software-engineering/english/` | CodeVerse book JSON |
+| 24 | Python Backend Development | software-engineering | 3 | 30 | `content/software-engineering/python-backend-development/` | CodeVerse book JSON |
+| 25 | Python Backend Foundation | software-engineering | 1 | 10 | `content/software-engineering/python-backend-foundation/` | CodeVerse book JSON |
+| 26 | Complete Python | software-engineering | 6 | 69 | `content/software-engineering/python-engineering/` | CodeVerse book JSON |
+| 27 | Software Engineering | software-engineering | 1 | 13 | `content/software-engineering/software-engineering/` | DOCX import pipeline |
+| 28 | CSS | web-development | 5 | 51 | `content/web-development/css-design-systems/` | CodeVerse book JSON |
+| 29 | HTML | web-development | 4 | 37 | `content/web-development/html-foundations/` | CodeVerse book JSON |
+| 30 | JavaScript | web-development | 5 | 54 | `content/web-development/javascript-mastery/` | CodeVerse book JSON |
+| 31 | JavaScript for Web Development Master Book | web-development | 3 | 35 | `content/web-development/javascript-web-development-master-book/` | CodeVerse book JSON |
+
+Notes:
+- `agentic-ai` = 30 seed lessons + 1 base-catalog intro lesson (kept on the live site).
+- `operating-systems`, `system-design`, `software-engineering` course seeds remove the
+  superseded base-catalog stub modules when seeding, so a fresh database matches the live
+  site (see each course README).
+- `logic-building-cpp` was recovered from the live site — its seed was never committed here.
+
+## Catalog subjects (stubs, seeded by `prisma/seed.ts`)
+
+These 51 subjects make up the visible course catalog. Most are `COMING_SOON` placeholders
+with 1–5 introductory lessons; four of them are also complete courses (see table above).
+
+| Subject | Category | Lessons (base seed) | On live site |
+|---------|----------|---------------------|---------------|
+| Computer Fundamentals | Foundations | 1 | yes |
+| C Programming | Programming | 4 | yes |
+| Python | Programming | 5 | yes |
+| Data Structures | Data | 4 | yes |
+| Algorithms | Data | 4 | yes |
+| Operating Systems | Systems | 4 (live shows 16 — complete course replaces the stub) | yes |
+| SQL | Data | 3 | yes |
+| JavaScript | Programming | 3 | yes |
+| Machine Learning | AI/ML | 4 | yes |
+| DBMS | Data | 3 | yes |
+| System Design | Career | 3 (live shows 18 — complete course replaces the stub) | yes |
+| Deep Learning | AI/ML | 2 | yes |
+| LLMs & Prompt Engineering | AI/ML | 3 | yes |
+| Computer Networks | Systems | 3 | yes |
+| C++ | Programming | 2 | yes |
+| Java | Programming | 2 | yes |
+| TypeScript | Programming | 2 | yes |
+| Technical Interview Prep | Career | 2 | yes |
+| Computer Architecture | Systems | 1 | yes |
+| Web Development | Web | 1 | yes |
+| Software Engineering | Systems | 2 (live shows 13 — complete course replaces the stub) | yes |
+| Programming | Programming | 1 | yes |
+| Object-Oriented Programming | Programming | 1 | yes |
+| Backend Development | Web | 1 | yes |
+| Frontend Development | Web | 1 | yes |
+| Mobile Development | Web | 1 | yes |
+| Data Science | Data | 1 | yes |
+| Mathematics for Computing & AI | Programming | 1 | yes |
+| Computer Vision | AI/ML | 1 | yes |
+| Natural Language Processing | AI/ML | 1 | yes |
+| Generative AI | AI/ML | 1 | yes |
+| AI Agents | AI/ML | 1 | yes |
+| Agentic AI | AI/ML | 1 (live shows 31 — complete course replaces the stub) | yes |
+| MLOps | AI/ML | 1 | yes |
+| Data Engineering | Data | 1 | yes |
+| Big Data | Data | 1 | yes |
+| Cloud Computing | Cloud | 1 | yes |
+| DevOps | Cloud | 1 | yes |
+| Cybersecurity | Security | 1 | yes |
+| Distributed Systems | Systems | 1 | yes |
+| Software Architecture | Systems | 1 | yes |
+| DevSecOps | Security | 1 | yes |
+| Testing & Quality Engineering | Career | 1 | yes |
+| Git, GitHub & Developer Tools | Career | 1 | yes |
+| Programming Language Theory | Programming | 1 | yes |
+| Compiler Design | Systems | 1 | yes |
+| Parallel & High-Performance Computing | Systems | 1 | yes |
+| Embedded Systems & IoT | Systems | 1 | yes |
+| Blockchain & Web3 | Systems | 1 | yes |
+| UI/UX & Product Engineering | Career | 1 | yes |
+| Projects & Practical Engineering | Career | 1 | yes |
+
+## Courses in the repository but not published on the live site
+
+| Course | Domain | Lessons | Note |
+|--------|--------|---------|------|
+| AI From Scratch: Volume 1 - Foundations | artificial-intelligence | 52 | Ready-to-run seed; not seeded into production. Run `bun content/artificial-intelligence/ai-from-scratch-vol1-foundations/seed.ts` to publish. |
+| AI From Scratch: Volume 2 - Deep Learning | artificial-intelligence | 58 | Ready-to-run seed; not seeded into production. Run `bun content/artificial-intelligence/ai-from-scratch-vol2-deep-learning/seed.ts` to publish. |
+| AI From Scratch: Volume 3 - Language | artificial-intelligence | 45 | Ready-to-run seed; not seeded into production. Run `bun content/artificial-intelligence/ai-from-scratch-vol3-language/seed.ts` to publish. |
+| AI From Scratch: Volume 4 - Large Language Models | artificial-intelligence | 68 | Ready-to-run seed; not seeded into production. Run `bun content/artificial-intelligence/ai-from-scratch-vol4-llms/seed.ts` to publish. |
+| AI From Scratch: Volume 5 - Agents | artificial-intelligence | 137 | Ready-to-run seed; not seeded into production. Run `bun content/artificial-intelligence/ai-from-scratch-vol5-agents/seed.ts` to publish. |
+| AI From Scratch: Volume 6 - Production | artificial-intelligence | 143 | Ready-to-run seed; not seeded into production. Run `bun content/artificial-intelligence/ai-from-scratch-vol6-production/seed.ts` to publish. |
+
+These six volumes cover the full “AI From Scratch” curriculum. The live site instead shows
+the condensed single `ai-from-scratch` course (17 lessons). The volume seeds are preserved
+here so the content is not lost.
+
+## Learning paths (32 on the live site)
+
+Base paths (5) are created by `prisma/seed.ts`; 27 course roadmaps are created by the
+individual course seeds. Full list lives in the site API: `/api/paths`.
+
+## Known limitations
+
+1. **Quiz answer keys (logic-building-cpp).** The live site has 24 quizzes for this course,
+   but the public API deliberately hides correct answers and explanations, and the original
+   source was never committed. The recovered seed imports the 25 lessons; quiz metadata is
+   preserved in `content/computer-science/logic-building-cpp/source/live-export.json`.
+   Restore answer keys from the original course material to complete the recovery.
+2. **Live-site data quirk.** The production database still contains an *empty*
+   `fundamentals` module ("Engineering Practices", 0 lessons) under Software Engineering
+   and an unused `completed` domain. A fresh seed from this repository does not recreate
+   them (they are prod artifacts). Safe to clean up in production if desired.
+3. **No per-course URLs.** The web app is a single-page app with in-memory navigation;
+   subjects have no deep-link URLs. The deep-linkable reference for each course is the
+   public API endpoint `/api/subjects/<slug>`.
+

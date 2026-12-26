@@ -1,0 +1,92 @@
+# CodeMastery Content Library
+
+This directory is the **source of truth for every course** on the CodeMastery platform
+(`https://code-mastery-inky.vercel.app`). One directory per course, grouped by domain,
+each self-contained with its seed, import configuration, source material and documentation.
+
+```
+content/
+├── README.md            ← you are here (organization rules)
+├── catalog.md           ← full course inventory, cross-checked with the live site
+├── manifest.json        ← machine-readable index (bun run content:manifest)
+├── artificial-intelligence/   ← domain groups
+│   ├── agentic-ai/
+│   │   ├── README.md    ← course card: status, counts, source, notes
+│   │   ├── seed.ts      ← idempotent Prisma upsert (subject → modules → tutorials → path)
+│   │   ├── course.json  ← import-pipeline configuration
+│   │   └── source/      ← original book JSON (or live-site export for recovered courses)
+│   └── ...
+├── backend-systems/
+├── computer-science/
+├── interview-preparation/
+├── software-engineering/
+└── web-development/
+```
+
+## How the platform gets its content
+
+The website renders content from its database (Neon Postgres on Vercel), **not** from these
+files directly. This library produces that database content:
+
+```
+DOCX book ──▶ tools/import-course/pipeline.py ─┐
+CodeVerse book ──▶ tools/import-course/codverse.py ─┤──▶ content/<domain>/<slug>/seed.ts ──▶ Postgres ──▶ /api/* ──▶ site
+plain-chapter book ──▶ tools/import-course/book.py ─┘
+```
+
+1. `bun run db:seed` — bootstraps the **base catalog** (`prisma/seed.ts`): domains,
+   51 catalog subjects with their intro lessons, base learning paths, achievements.
+2. `bun run db:seed:courses` — runs **every course seed** in this library
+   (`scripts/seed-all-courses.ts`), in domain/slug order.
+3. Every seed is an **idempotent upsert** — safe to re-run any time; it never duplicates.
+
+Seeds are pointed at the database from `DATABASE_URL` in `.env` (Postgres in production,
+SQLite for local development — see `docs/local-development.md`).
+
+## Directory naming rules
+
+- Domain directories use the platform's domain slugs (`computer-science`, `web-development`, …).
+- Course directories use the subject slug exactly as it appears in the URL/API
+  (`/api/subjects/<slug>`) — never invent new spellings.
+- A course is added under the domain shown on the live site. When in doubt, check
+  `GET /api/subjects/<slug>` → `domain.slug`.
+
+## Adding a new course (checklist)
+
+1. **Prepare the source.** Put the book/source material in
+   `content/<domain>/<slug>/source/` (or keep it out of git if it is binary DOCX — see
+   `tools/import-course/README.md`).
+2. **Create `course.json`** in the course directory — subject record (slug, name, tagline,
+   description, icon, color, category, order, status), learning-path record, optional units.
+   Copy an existing course directory as a template.
+3. **Generate the seed** with the matching import pipeline (see `tools/import-course/README.md`),
+   or write `seed.ts` by hand following the same upsert pattern.
+4. **Write the course `README.md`** (copy an existing one; keep the table format).
+5. **Verify:** `bunx tsc --noEmit --skipLibCheck content/<domain>/<slug>/seed.ts`
+6. **Seed & check:** `bun content/<domain>/<slug>/seed.ts`, then
+   `bun tools/import-course/check-seed-db.ts content/<domain>/<slug>/seed.ts`.
+7. **Regenerate the manifest:** `bun run content:manifest`, and update `catalog.md`.
+
+New domain directories can be added freely — the manifest and the seed runner discover
+them automatically. No structural change is needed to add courses.
+
+## Conventions learned from the audit (2026-12-27)
+
+- **Status:** `COMPLETE` requires > 10 published tutorials; it is declared in the seed
+  (`status:` field) and in `course.json` so regeneration is faithful.
+  `scripts/setup-course-status.ts` is a status-only safety net (it no longer moves
+  subjects into a "Completed" domain — that experiment was reverted).
+- **Superseded stubs:** when a full course replaces a base-catalog stub
+  (`operating-systems`, `system-design`, `software-engineering`), the course seed removes
+  the superseded modules so a fresh database matches the live site.
+- **Kept stubs:** `agentic-ai` keeps its base-catalog intro module — base + course = the
+  live content (31 lessons).
+- **Quizzes:** quiz answer keys live only in the database (the API never exposes them).
+  When recovering content from the live site, quiz answers cannot be exported — see
+  `content/computer-science/logic-building-cpp/README.md`.
+
+## What is NOT here
+
+- **The base catalog** (51 stub subjects with intro lessons) lives in `prisma/seed.ts`.
+  Those subjects are listed in `catalog.md` and in `manifest.json` under `catalogSubjects`.
+- **This application's code** lives in `src/` — see the top-level `README.md`.

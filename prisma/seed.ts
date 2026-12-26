@@ -108,6 +108,82 @@ const domains = [
     color: "oklch(0.75 0.16 85)",
     order: 4,
   },
+  // --- Domains added from the live site audit (2026-12-27): these existed in
+  // --- the production database but were missing from this seed, which left
+  // --- freshly seeded databases without them (courses got domainId: null).
+  {
+    slug: "backend-systems",
+    name: "Backend Systems",
+    tagline: "Backend Systems",
+    description: "Backend Systems",
+    icon: "Server",
+    color: "oklch(0.62 0.13 200)",
+    order: 0,
+  },
+  {
+    slug: "web-development",
+    name: "Web Development",
+    tagline: "HTML, CSS, JavaScript, and modern web frameworks.",
+    description: "HTML, CSS, JavaScript, and modern web frameworks.",
+    icon: "Globe",
+    color: "oklch(0.8 0.16 75)",
+    order: 0,
+  },
+  {
+    slug: "interview-preparation",
+    name: "Interview Preparation",
+    tagline: "Land your dream job — interview prep, communication, and career skills.",
+    description:
+      "Courses focused on interview preparation, career readiness, communication skills, and landing your dream job.",
+    icon: "Trophy",
+    color: "oklch(0.75 0.16 85)",
+    order: 0,
+  },
+  {
+    slug: "data-engineering",
+    name: "Data Engineering",
+    tagline: "Data Engineering",
+    description: "Data Engineering",
+    icon: "Database",
+    color: "oklch(0.7 0.13 200)",
+    order: 0,
+  },
+  {
+    slug: "cloud-devops",
+    name: "Cloud & DevOps",
+    tagline: "Cloud & DevOps",
+    description: "Cloud & DevOps",
+    icon: "Cloud",
+    color: "oklch(0.7 0.13 220)",
+    order: 0,
+  },
+  {
+    slug: "cybersecurity",
+    name: "Cybersecurity",
+    tagline: "Cybersecurity",
+    description: "Cybersecurity",
+    icon: "Shield",
+    color: "oklch(0.68 0.2 30)",
+    order: 0,
+  },
+  {
+    slug: "mobile-development",
+    name: "Mobile Development",
+    tagline: "Mobile Development",
+    description: "Mobile Development",
+    icon: "Smartphone",
+    color: "oklch(0.65 0.2 305)",
+    order: 0,
+  },
+  {
+    slug: "completed",
+    name: "Completed",
+    tagline: "Courses that are fully built and ready to learn.",
+    description: "All completed courses with 10+ tutorials, ready for students.",
+    icon: "CheckCircle",
+    color: "oklch(0.65 0.18 145)",
+    order: 99,
+  },
 ]
 
 // Mapping from subject slug → domain slug. Keeps each Subject block
@@ -133,7 +209,7 @@ const subjectDomain: Record<string, string> = {
   "system-design": "software-engineering",
   "web-development": "software-engineering",
   "software-engineering": "software-engineering",
-  "interview-prep": "software-engineering",
+  "interview-prep": "interview-preparation",
 
   // --- NEW SUBJECTS — added in ADD-COURSES-1 ---
   // computer-science domain
@@ -146,20 +222,20 @@ const subjectDomain: Record<string, string> = {
   "embedded-systems-and-iot": "computer-science",
 
   // software-engineering domain
-  "backend-development": "software-engineering",
-  "frontend-development": "software-engineering",
+  "backend-development": "backend-systems",
+  "frontend-development": "web-development",
   "mobile-development": "software-engineering",
-  "cloud-computing": "software-engineering",
-  "devops": "software-engineering",
-  "devsecops": "software-engineering",
-  "software-architecture": "software-engineering",
+  "cloud-computing": "cloud-devops",
+  "devops": "cloud-devops",
+  "devsecops": "cybersecurity",
+  "software-architecture": "backend-systems",
   "testing-and-quality-engineering": "software-engineering",
   "git-github-and-developer-tools": "software-engineering",
-  "distributed-systems": "software-engineering",
+  "distributed-systems": "backend-systems",
   "ui-ux-and-product-engineering": "software-engineering",
   "projects-and-practical-engineering": "software-engineering",
   "blockchain-and-web3": "software-engineering",
-  "cybersecurity": "software-engineering",
+  "cybersecurity": "cybersecurity",
 
   // artificial-intelligence domain
   "computer-vision": "artificial-intelligence",
@@ -167,12 +243,12 @@ const subjectDomain: Record<string, string> = {
   "generative-ai": "artificial-intelligence",
   "ai-agents": "artificial-intelligence",
   "agentic-ai": "artificial-intelligence",
-  "mlops": "artificial-intelligence",
+  "mlops": "data-engineering",
 
   // data-science domain
   "data-science": "data-science",
-  "data-engineering": "data-science",
-  "big-data": "data-science",
+  "data-engineering": "data-engineering",
+  "big-data": "data-engineering",
 }
 
 // ============================================================
