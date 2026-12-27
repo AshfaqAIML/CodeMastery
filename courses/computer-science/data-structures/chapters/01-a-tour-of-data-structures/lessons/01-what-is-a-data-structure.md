@@ -106,7 +106,7 @@ The example performs four jobs:
 - It adds another mark.
 - It changes a stored value and then visits all values.
 
-A Python list is implemented as a dynamic array. A **dynamic array** is an array-like structure that can grow when more space is needed. We will study arrays properly in the next lesson and return to dynamic arrays later.
+Python's built-in list behaves as a growable sequence and is commonly implemented as a dynamic array in standard Python implementations. A **dynamic array** is an array-like structure that can grow when more space is needed. We will study arrays properly in the next lesson and return to dynamic arrays later.
 
 Do not worry about memorising the Python syntax. Focus on the jobs the program performs and the arrangement that makes those jobs possible.
 
