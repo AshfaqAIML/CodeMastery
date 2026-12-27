@@ -15,7 +15,7 @@
 <path d="M110 500 L900 500" fill="none" stroke="#2563eb" stroke-width="4"/>
 <path d="M110 525 C220 475 350 450 480 435 S760 405 900 390" fill="none" stroke="#16a34a" stroke-width="4"/>
 <path d="M110 520 C240 475 370 420 500 365 S760 260 900 200" fill="none" stroke="#d97706" stroke-width="4"/>
-<path d="M110 530 C230 500 350 465 480 420 S760 315 900 250" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M110 530 C230 500 350 455 480 390 S760 220 900 160" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 6"/>
 <path d="M110 530 C300 520 440 485 560 420 S760 250 900 130" fill="none" stroke="#dc2626" stroke-width="4"/>
 <rect x="615" y="105" width="285" height="158" rx="14" fill="#fff" stroke="#cbd5e1"/>
 <line x1="640" y1="135" x2="690" y2="135" stroke="#2563eb" stroke-width="4"/><text x="705" y="141" class="legend">O(1) constant</text>
