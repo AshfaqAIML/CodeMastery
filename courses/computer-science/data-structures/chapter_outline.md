@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 2 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,12 +41,12 @@ Learners who complete the course will be able to:
   - …plus 2 more lesson objectives recorded in the chapter file.
 - **Concepts:** what a data structure is; arrays, lists, stacks and queues, trees previews; choosing structures.
 - **Lessons:**
-  - 1. What Is a Data Structure? *(planned)*
+  - 1. What Is a Data Structure? *(completed)*
   - 2. Arrays *(published)*
   - 3. Linked Lists *(published)*
   - 4. Stacks and Queues *(published)*
   - 5. Trees and Binary Search Trees *(published)*
-  - 6. Choosing Structures: A First Taste *(planned)*
+  - 6. Choosing Structures: A First Taste *(completed)*
 - **Practical work:** Learners match six real scenarios to their natural structure and defend each pairing in one sentence.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
