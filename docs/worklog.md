@@ -1695,3 +1695,18 @@ Work Log:
 
 Stage Summary:
 - Prompts 03, 04 and 05 complete for all 42 coming-soon catalog stubs: canonical course trees, README + chapter_outline generation contracts, and the full curriculum design report, all generated deterministically from tools/courses/curricula/*.ts. Files touched: tools/courses/curricula/* (10 files), tools/courses/plan-stub-courses.ts, courses/** (2,371 new files for the 42 stubs), docs/CURRICULUM_DESIGN_REPORT.md, docs/COURSE_MIGRATION_MAP.md, docs/worklog.md, courses/README.md + 10 domain READMEs.
+
+---
+Task ID: PROMPT06-QUALITY-AUDIT
+Agent: Principal Architect (main)
+Task: Repository-wide curriculum and Markdown quality audit (Prompt 06)
+
+Work Log:
+- Built tools/courses/audit-library.ts — audits the complete canonical library (79 courses: 37 extracted + 42 designed stubs) across ten check families: inventory, chapter sequence + 25-chapter limit, lesson sequence/unique titles/no small files, frontmatter + ID patterns (COURSE-CHnn / COURSE-CHnn-Lnn, unique library-wide), chapter→lesson link resolution, status conventions, title/heading agreement, chapter_outline agreement with disk, extracted-content counts vs content/manifest.json, and stub published-lesson preservation vs prisma/seed-subjects-* (count + verbatim content head).
+- Audit-tool calibration (important, documented): published lesson bodies are preserved VERBATIM from authored seeds — their first heading is free-form by the lossless contract — so the H1/frontmatter agreement check correctly applies only to programme-generated planned files; extracted outlines list lessons as "Title — description", so outline agreement matches on the title part. Both behaviours are audit rules, not content changes.
+- Results (docs/CURRICULUM_QUALITY_AUDIT.md + docs/COURSE_STRUCTURE_VALIDATION.json): 79/79 courses PASS — 0 failures, 0 duplicate IDs library-wide, 0 catalog mismatches. Totals: 10 domains, 668 chapters, 3,524 lessons, 1,168 published lessons preserved verbatim; max chapters per course 25 (logic-building-cpp, at the programme ceiling); all chapter/lesson numbering sequential; all internal links resolve; statuses follow the planned/in-progress/review/completed/published conventions.
+- Companion component checks: bun tools/courses/extract-content.ts --verify → 37 courses / 181 chapters / 1,628 lessons, 0 failures (extracted-content preservation independent proof). bun vitest run → 31/31 unit tests pass across 6 files. bunx tsc --noEmit after prisma generate → clean (pre-check errors were missing generated Prisma types in a fresh install, resolved by generating the client; no source changes needed).
+- Known limitations recorded honestly in the audit report (quiz answer keys for logic-building-cpp unrecovered; two production DB artifacts documented in content/catalog.md; verbatim-import editorial artifacts flagged for future cleanup).
+
+Stage Summary:
+- Prompt 06 complete: full-library audit passes 79/79 with both deliverables produced. The report does not claim manuscript completion for planned content — statuses reflect reality by design. Files touched: tools/courses/audit-library.ts, docs/CURRICULUM_QUALITY_AUDIT.md, docs/COURSE_STRUCTURE_VALIDATION.json, docs/worklog.md.
