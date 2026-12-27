@@ -140,9 +140,20 @@ The Vercel build runs `prisma db push` (creates tables) but **does not seed** co
 # 1. Temporarily point DATABASE_URL at your production Neon/Supabase DB:
 export DATABASE_URL="postgresql://...your-production-connection-string..."
 
-# 2. Run the seed:
-bun run db:seed
+# 2. Run the three seeds, in this order (each one is an idempotent upsert):
+bun run db:seed            # base catalog: domains, subjects, intro lessons, paths, achievements
+bun run db:seed:courses    # all complete courses from content/<domain>/<course>/seed.ts
+bun run db:seed:outlines   # chapter-title previews for the 42 designed coming-soon courses
 ```
+
+The final seed (`scripts/seed-course-outlines.ts`) publishes the designed
+chapter and lesson structure of every coming-soon course — real chapter
+titles, real lesson titles, and an honest *coming soon* page per planned
+lesson — without any full educational content. Already-published intro
+lessons are moved into their designed chapter and are never rewritten. It is
+self-healing: re-run it any time (e.g. after re-running the base seed) with
+`bun run db:seed:outlines`, or audit what is live with
+`bun scripts/seed-course-outlines.ts --verify`.
 
 You'll see output like:
 ```
@@ -153,7 +164,8 @@ You'll see output like:
 🎉 Seed complete: { subjects: 36, modules: 42, tutorials: 137, ... }
 ```
 
-Now visit your Vercel URL — the homepage and Browse page will show all the seeded content.
+Now visit your Vercel URL — the homepage and Browse page will show all the seeded
+content, and every coming-soon course page will show its full chapter outline.
 
 > **Alternative**: If you can't run the seed locally, you can trigger it as a Vercel **deploy hook** or add a one-time script. See [Vercel docs: Running scripts](https://vercel.com/docs/functions/run-scripts).
 

@@ -1725,3 +1725,17 @@ Work Log:
 
 Stage Summary:
 - Programme Prompts 01–07 complete for the current state of the platform: master inventory, canonical architecture, 42 designed curricula, generation contracts, full-library audit passing 79/79, verified synchronisation and live-site regression, and the final report. Files touched: docs/CODEMASTERY_RESTRUCTURING_FINAL_REPORT.md, docs/worklog.md.
+
+---
+Task ID: OUTLINE-PREVIEWS-AND-README
+Agent: Principal Architect (main)
+Task: Publish chapter-title previews for the 42 coming-soon courses to the live site; professionalize the root README
+
+Work Log:
+- Built scripts/seed-course-outlines.ts — the chapter-outline preview seed. Publishes the designed curriculum of each coming-soon course (source of truth tools/courses/curricula/*.ts) to the website database: one module per designed chapter ("Chapter N - <Title>", purpose as summary, plan-stub difficulty curve), the real lesson titles as tutorials with an honest coming-soon page (objective + chapter context, never full content), moves each of the 65 published intro lessons into its designed chapter (updates moduleId + order ONLY — content, slug, quizzes, progress untouched), and deletes superseded stub modules once empty. Idempotent and self-healing (restores the outline after a base-seed re-run). Modes: default seed, --dry-run (read-only plan + content-safety checks), --verify (full structural + published-content audit), --only. Supports PostgreSQL (PrismaPg, production) and local SQLite (plain client).
+- Local verification (SQLite replica of the base catalog): dry-run counts match the audit documentation exactly (487 chapters, 1,831 planned lessons, 65 published moves, 0 content mismatches); seed + --verify 42/42 PASS; idempotent re-run stable (491 modules, 1,906 tutorials, 0 duplicate slugs); self-heal test (base-seed re-run then outline re-run) converges to the same state, verify 42/42 PASS.
+- Added db:seed:outlines to package.json; documented the three-step seed chain (db:seed -> db:seed:courses -> db:seed:outlines) in README.md, docs/deployment-vercel.md (3.5) and docs/content-management.md; corrected the base-catalog subject count to 46 in docs/content-management.md.
+- Rewrote README.md professionally: verified course-library section (10 domains, 79 courses, 668 chapters, 3,524 lessons, status definitions), canonical content pipeline, updated repository structure (courses/, tools/courses/, content/), tightened all setup/deployment/API sections, removed informal formatting, kept every working technical instruction and doc link.
+
+Stage Summary:
+- Repository side complete. Live-site rollout (production seed + verification) recorded in the next entry.

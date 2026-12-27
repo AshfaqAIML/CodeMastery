@@ -23,6 +23,7 @@
     "db:seed:sqlite": "DATABASE_URL='file:./db/custom.db' bun run prisma/seed.ts",
     "vercel-build": "prisma generate && next build && node scripts/copy-standalone.mjs",
     "db:seed:courses": "bun scripts/seed-all-courses.ts",
+    "db:seed:outlines": "bun scripts/seed-course-outlines.ts",
     "content:manifest": "bun scripts/build-content-manifest.ts"
   },
   "dependencies": {

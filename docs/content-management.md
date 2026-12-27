@@ -4,11 +4,18 @@ Tutorials are **Markdown** stored in the database, making the knowledge base ful
 
 The repository's content sources of truth are:
 
-1. **`prisma/seed.ts`** — the base catalog: domains, 51 catalog subjects with their
+1. **`prisma/seed.ts`** — the base catalog: domains, 46 catalog subjects with their
    intro lessons, base learning paths, and achievements.
 2. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course
    (37 courses). Run all of them with `bun run db:seed:courses`, or one with
    `bun content/<domain>/<course>/seed.ts`.
+3. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
+   the designed chapter and lesson structure of the 42 coming-soon courses
+   (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
+   as a live curriculum preview, with an honest *coming soon* page per planned
+   lesson and no full content. Run it with `bun run db:seed:outlines`; verify the
+   live outline with `bun scripts/seed-course-outlines.ts --verify`. It is
+   idempotent and self-healing (re-run it after re-running the base seed).
 
 See [`content/README.md`](../content/README.md) for the content-library organization,
 [`content/catalog.md`](../content/catalog.md) for the live-site ↔ repository inventory,
