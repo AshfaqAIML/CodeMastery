@@ -74,7 +74,7 @@ Learners who complete the course will be able to:
 
 ### Chapter 3 — Arrays and Dynamic Arrays
 
-- **Directory:** \`chapters/03-arrays-and-dynamic-arrays\`
+- **Directory:** `chapters/03-arrays-and-dynamic-arrays`
 - **Purpose:** Master contiguous storage, indexing, resizing and multidimensional layouts, then use workload and memory reasoning to choose arrays appropriately.
 - **Learning objectives:**
   - Explain zero-based index arithmetic and calculate addresses under stated assumptions.
