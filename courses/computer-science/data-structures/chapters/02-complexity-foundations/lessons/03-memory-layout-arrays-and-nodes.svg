@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">Simplified memory layout of an array and linked list</title>
+<desc id="desc">An array's elements occupy adjacent slots. Linked-list nodes may be scattered and are joined by references.</desc>
+<defs><style>
+.t{font:700 27px Arial,sans-serif;fill:#172554}.h{font:700 19px Arial,sans-serif;fill:#0f172a}.v{font:16px Arial,sans-serif;fill:#334155}.n{font:14px Arial,sans-serif;fill:#475569}.a{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#64748b"/></marker></defs>
+<rect width="1000" height="620" rx="22" fill="#f8fafc"/>
+<text x="500" y="48" class="t" text-anchor="middle">Two ways to organise data in memory</text>
+<g transform="translate(60,110)">
+<text x="400" y="0" class="h" text-anchor="middle">Array · contiguous block in the simplified model</text>
+<g transform="translate(65,40)">
+<rect x="0" y="0" width="150" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="150" y="0" width="150" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="300" y="0" width="150" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="450" y="0" width="150" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="75" y="34" class="v" text-anchor="middle">18</text><text x="225" y="34" class="v" text-anchor="middle">27</text><text x="375" y="34" class="v" text-anchor="middle">42</text><text x="525" y="34" class="v" text-anchor="middle">56</text>
+<text x="75" y="62" class="n" text-anchor="middle">index 0</text><text x="225" y="62" class="n" text-anchor="middle">index 1</text><text x="375" y="62" class="n" text-anchor="middle">index 2</text><text x="525" y="62" class="n" text-anchor="middle">index 3</text>
+<text x="300" y="110" class="n" text-anchor="middle">Adjacent slots; address = base + index × element size</text>
+</g></g>
+<line x1="60" y1="310" x2="940" y2="310" stroke="#cbd5e1" stroke-width="2"/>
+<g transform="translate(60,345)">
+<text x="400" y="0" class="h" text-anchor="middle">Linked list · nodes can be in different locations</text>
+<rect x="20" y="55" width="200" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="120" y="88" class="v" text-anchor="middle">Value: 18</text><text x="120" y="119" class="n" text-anchor="middle">Next: address B</text>
+<rect x="380" y="55" width="200" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="480" y="88" class="v" text-anchor="middle">Value: 27</text><text x="480" y="119" class="n" text-anchor="middle">Next: address C</text>
+<rect x="740" y="55" width="170" height="90" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/><text x="825" y="88" class="v" text-anchor="middle">Value: 42</text><text x="825" y="119" class="n" text-anchor="middle">Next: None</text>
+<path d="M225 100 H370" class="a" marker-end="url(#arr)"/><path d="M585 100 H730" class="a" marker-end="url(#arr)"/>
+<text x="120" y="177" class="n" text-anchor="middle">Address A</text><text x="480" y="177" class="n" text-anchor="middle">Address B</text><text x="825" y="177" class="n" text-anchor="middle">Address C</text>
+</g>
+<text x="500" y="585" class="n" text-anchor="middle">Illustrative layout only. Real addresses and runtime details vary by language and system.</text>
+</svg>
