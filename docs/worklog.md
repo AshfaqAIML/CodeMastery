@@ -1710,3 +1710,18 @@ Work Log:
 
 Stage Summary:
 - Prompt 06 complete: full-library audit passes 79/79 with both deliverables produced. The report does not claim manuscript completion for planned content — statuses reflect reality by design. Files touched: tools/courses/audit-library.ts, docs/CURRICULUM_QUALITY_AUDIT.md, docs/COURSE_STRUCTURE_VALIDATION.json, docs/worklog.md.
+
+---
+Task ID: PROMPT07-FINAL-VERIFICATION
+Agent: Principal Architect (main)
+Task: Website integration verification, GitHub synchronisation and final report (Prompt 07)
+
+Work Log:
+- Website integration verified: the site continues to serve from its database via content/ deployment seeds; courses/ + tools/ + docs/ are .vercelignore-excluded (confirmed) so the restructured library is GitHub-facing with zero deployment impact by design. Domain→Course→Chapter→Lesson presentation and Coming Soon indicators remain functional (live regression checks below).
+- Deployment verified (actual results, not assumptions): production build dpl_9zFc7qJ8BcNhauXkDCV9Dr4p for a09ea38 → READY; production build dpl_2gDYR1c1fAjvhF5xQ33mehCf for d5da8a9 → READY (queried via Vercel API with the commit SHAs matched from deployment metadata).
+- Live post-deploy regression: /api/health ok:true; homepage HTTP 200; /api/subjects 73 subjects with 0 retired stubs and all 42 stub courses + 31 complete courses present; subject detail spot check (c-programming) shows 2 modules / 4 published intro lessons intact.
+- Test evidence recorded: plan-stub-courses --verify 42/42 PASS; extract-content --verify 37 courses / 181 chapters / 1,628 lessons 0 failures; audit-library 79/79 PASS; vitest 31/31 unit tests pass; tsc --noEmit clean after prisma generate.
+- Wrote docs/CODEMASTERY_RESTRUCTURING_FINAL_REPORT.md — the programme's Prompt 07 deliverable: complete domain/course lists, status breakdown, architecture, preservation results, curriculum results, README/outline results, audit results, website integration, build/test evidence, commit hashes, and honest remaining limitations (planned manuscripts are generation specs; direct courses/ importer documented as the next integration milestone; legacy items documented).
+
+Stage Summary:
+- Programme Prompts 01–07 complete for the current state of the platform: master inventory, canonical architecture, 42 designed curricula, generation contracts, full-library audit passing 79/79, verified synchronisation and live-site regression, and the final report. Files touched: docs/CODEMASTERY_RESTRUCTURING_FINAL_REPORT.md, docs/worklog.md.
