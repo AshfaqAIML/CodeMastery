@@ -678,16 +678,17 @@ function domainReadme(domain: string, stubs: CourseModel[]): string {
   return L.join("\n")
 }
 
-function libraryReadme(stubs: CourseModel[]): string {
+function libraryReadme(): string {
   const p = join(COURSES_DIR, "README.md")
   let txt = readFileSync(p, "utf8")
   const perDomain = new Map<string, number>()
+  const stubs = allCourses()
   for (const dom of readdirSync(COURSES_DIR)) {
     const dc = join(COURSES_DIR, dom)
     try { if (!readdirSync(dc, { withFileTypes: true }).some((e) => e.isDirectory())) continue } catch { continue }
     perDomain.set(dom, readdirSync(dc).filter((s) => existsSync(join(dc, s, "README.md"))).length)
   }
-  txt = txt.replace(/- `([a-z-]+)\/` — (\d+) course\(s\)[^\n]*\n(    (?:- .+\n)*)?/g, "")
+  txt = txt.replace(/- `[a-z-]+\/` — \d+ course\(s\)[^\n]*\n/g, "")
   const block = [...perDomain.keys()].sort().map((d) => `- \`${d}/\` — ${perDomain.get(d)} course(s) (${stubs.filter((s) => s.domain === d).length} coming-soon with designed curricula)\n`).join("")
   return txt.trimEnd() + "\n\n" + block
 }
@@ -715,7 +716,7 @@ function generate(courses: CourseModel[]) {
     const stubs = allCourses(domain).filter((c) => c.domain === domain)
     writeFileSync(join(COURSES_DIR, domain, "README.md"), domainReadme(domain, stubs))
   }
-  writeFileSync(join(COURSES_DIR, "README.md"), libraryReadme(courses))
+  writeFileSync(join(COURSES_DIR, "README.md"), libraryReadme())
 }
 
 // ---------- verification ----------

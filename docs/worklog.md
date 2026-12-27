@@ -1676,3 +1676,22 @@ Work Log:
 
 Stage Summary:
 - Prompt 02 complete for all 37 content-backed courses (canonical library live on main); 42 coming-soon stubs pending Prompts 03–05 per the migration map. Files touched: courses/** (1890 new files, via merge), tools/courses/extract-content.ts, docs/COURSE_MIGRATION_MAP.md (provenance), docs/worklog.md.
+
+---
+Task ID: PROMPT03-05-STUB-CURRICULA
+Agent: Principal Architect (main)
+Task: Design curricula for all 42 coming-soon stubs and generate their canonical course trees (Prompts 03–05)
+
+Work Log:
+- Inspected current state: deletion task complete (verified live API — 73 subjects, 0 retired stubs), Prompt 01 (COURSE_CATALOG.md) and Prompt 02 (37-course canonical library, deployed dpl_6UwPRppj3sML1uWVpev8CSdKRn19 READY) complete; 42 stubs pending Prompts 03–05.
+- Built the curriculum design system: tools/courses/curricula/<domain>.ts (10 files, one per domain) is the single source of truth for the 42 professionally designed stub curricula; tools/courses/plan-stub-courses.ts generates all three programme deliverables from it:
+  - Prompt 03: docs/CURRICULUM_DESIGN_REPORT.md (design report + chapter-count summary for all courses).
+  - Prompt 04: chapters/NN-*/NN-*.md chapter planning docs (status planned) + lessons/NN-*.md — published intro lessons preserved VERBATIM from the prisma/seed-subjects-* deployment seeds (status published), planned lessons as full generation specs (overview, objectives, concepts, teaching sequence, examples, exercise, knowledge check, expected outcome, references).
+  - Prompt 05: README.md (course identity + generation contract) + chapter_outline.md (definitive syllabus with all required sections) per course; domain README indexes for all 10 domains (4 new: cloud-devops, cybersecurity, data-engineering, data-science); courses/README.md library index updated.
+- Hard validation enforced by the generator and passing for all 42 courses: ≤25 chapters, 3–8 lessons per chapter, unique lesson titles, meaningful scopes, and every published stub lesson placed exactly once in its original relative order (65 published intro lessons preserved across the library).
+- Design totals: 42 courses · 487 chapters · 1,900 planned lessons · 65 published intro lessons. Chapter counts respect the programme bands: 9–16 per course (16 = algorithms; 14 = data-structures, cybersecurity).
+- Verified: bun tools/courses/plan-stub-courses.ts --verify → 42/42 PASS (chapter/lesson counts, sequential numbering, no small/empty files, correct planned/published status flags). courses/ is .vercelignore-excluded (zero deployment impact by design); no content/, prisma/ or src/ files modified.
+- docs/COURSE_MIGRATION_MAP.md stub section updated to record Prompts 03–05 completion with design totals.
+
+Stage Summary:
+- Prompts 03, 04 and 05 complete for all 42 coming-soon catalog stubs: canonical course trees, README + chapter_outline generation contracts, and the full curriculum design report, all generated deterministically from tools/courses/curricula/*.ts. Files touched: tools/courses/curricula/* (10 files), tools/courses/plan-stub-courses.ts, courses/** (2,371 new files for the 42 stubs), docs/CURRICULUM_DESIGN_REPORT.md, docs/COURSE_MIGRATION_MAP.md, docs/worklog.md, courses/README.md + 10 domain READMEs.

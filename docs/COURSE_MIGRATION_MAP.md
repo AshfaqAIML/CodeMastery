@@ -86,14 +86,18 @@
 | JavaScript | web-development | `content/web-development/javascript-mastery/seed.ts` | `courses/web-development/javascript-mastery/` | Completed | 5 | 54 | seed + `source/book.json` (CodeVerse import) |
 | JavaScript for Web Development Master Book | web-development | `content/web-development/javascript-web-development-master-book/seed.ts` | `courses/web-development/javascript-web-development-master-book/` | Completed | 3 | 35 | seed + `source/book.json` (CodeVerse import) |
 
-## Coming-soon catalog stubs (42 + 4 superseded) — pending Prompts 03–05
+## Coming-soon catalog stubs (42 + 4 superseded) — Prompts 03–05 COMPLETE
 
 The 42 pure catalog stubs live in `prisma/seed-subjects-1..4.ts` with 1–5 introductory
-lessons each. Their canonical directories will be created under `courses/<domain>/<slug>/`
-as their professionally designed curricula are approved (programme Prompt 03) and their
-chapter/lesson planning files generated (Prompts 04–05). Four subjects exist both as stub
-and full course (`operating-systems`, `system-design`, `software-engineering`, `agentic-ai`)
-— the full course supersedes the stub; their extracted libraries are listed above.
+lessons each. **Their canonical directories now exist** under `courses/<domain>/<slug>/`,
+professionally designed (Prompt 03), with chapter/lesson planning files, `chapter_outline.md`
+and `README.md` generated (Prompts 04–05) from the single source of truth at
+`tools/courses/curricula/*.ts`. Published intro lessons are preserved verbatim inside the
+designed chapter 1 of each course. Design totals: 487 chapters / 1,900 planned lessons /
+65 published intro lessons. See `docs/CURRICULUM_DESIGN_REPORT.md` for the full design.
+Four subjects exist both as stub and full course (`operating-systems`, `system-design`,
+`software-engineering`, `agentic-ai`) — the full course supersedes the stub; their
+extracted libraries are listed above.
 
 | Course | Domain | Current source | Planned canonical path | Intro lessons |
 |---|---|---|---|---|
@@ -155,8 +159,9 @@ and full course (`operating-systems`, `system-design`, `software-engineering`, `
 | `software-engineering` | 5 | 6 |
 | `web-development` | 4 | 1 |
 
-The stub-only domains (`data-science`, `data-engineering`, `cloud-devops`, `cybersecurity`)
-receive their `courses/<domain>/README.md` index together with their first designed course.
+All four stub-only domains (`data-science`, `data-engineering`, `cloud-devops`,
+`cybersecurity`) now have their `courses/<domain>/README.md` index alongside their
+designed courses.
 The unused production domains `mobile-development` and `completed` hold no subjects and are
 not used by the new architecture.
 
