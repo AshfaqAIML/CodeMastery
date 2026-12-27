@@ -166,3 +166,4 @@ individual course seeds. Full list lives in the site API: `/api/paths`.
 3. **No per-course URLs.** The web app is a single-page app with in-memory navigation;
    subjects have no deep-link URLs. The deep-linkable reference for each course is the
    public API endpoint `/api/subjects/<slug>`.
+
