@@ -28,10 +28,9 @@ bun tools/courses/extract-content.ts          # regenerate (deterministic, idemp
 bun tools/courses/extract-content.ts --verify # audit the tree against content/manifest.json
 ```
 
-- `artificial-intelligence/` — 13 course(s)
-- `backend-systems/` — 4 course(s)
-- `computer-science/` — 8 course(s)
-- `interview-preparation/` — 3 course(s)
-- `software-engineering/` — 5 course(s)
-- `web-development/` — 4 course(s)
-
+- `artificial-intelligence/` — 13 course(s) (0 coming-soon with designed curricula)
+- `backend-systems/` — 4 course(s) (0 coming-soon with designed curricula)
+- `computer-science/` — 22 course(s) (14 coming-soon with designed curricula)
+- `interview-preparation/` — 3 course(s) (0 coming-soon with designed curricula)
+- `software-engineering/` — 5 course(s) (0 coming-soon with designed curricula)
+- `web-development/` — 5 course(s) (0 coming-soon with designed curricula)

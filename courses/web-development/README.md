@@ -1,6 +1,6 @@
 # Web Development
 
-> Domain `web-development` — canonical course library. 4 extracted courses.
+> Domain `web-development` — canonical course library. 4 extracted courses, 1 coming-soon course with designed curricula.
 
 | Course | ID | Chapters | Lessons | Directory |
 |---|---|---|---|---|
@@ -9,5 +9,10 @@
 | JavaScript | `JAVASCRIPT-MASTERY` | 5 | 54 | `javascript-mastery/` |
 | JavaScript for Web Development Master Book | `JAVASCRIPT-WEB-DEVELOPMENT-MASTER-BOOK` | 3 | 35 | `javascript-web-development-master-book/` |
 
-Coming-soon catalog stubs assigned to this domain will be added under `courses/web-development/` once their curricula are designed (programme Prompts 03–05). See `docs/COURSE_CATALOG.md` for the full plan and `docs/COURSE_MIGRATION_MAP.md` for provenance.
+## Coming-soon courses (curricula designed — Prompts 03–05)
 
+| Course | ID | Chapters | Lessons (published) | Directory |
+|---|---|---|---|---|
+| Frontend Development | `FRONTEND-DEVELOPMENT` | 12 | 49 (1) | `frontend-development/` |
+
+The coming-soon courses above have fully designed syllabi (`chapter_outline.md`), chapter planning files and lesson generation specs; their lesson manuscripts are written by future chapter-generation agents. See `docs/COURSE_CATALOG.md` for the master inventory and `docs/COURSE_MIGRATION_MAP.md` for provenance.
