@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">Fair benchmarking workflow</title>
+<desc id="desc">A process for defining a question, matching work and inputs, isolating setup, repeating timed runs, summarising and interpreting the result.</desc>
+<defs><style>
+.t{font:700 28px Arial,sans-serif;fill:#172554}.h{font:700 18px Arial,sans-serif;fill:#0f172a}.v{font:15px Arial,sans-serif;fill:#334155}.a{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#64748b"/></marker></defs>
+<rect width="1000" height="600" rx="22" fill="#f8fafc"/>
+<text x="500" y="48" class="t" text-anchor="middle">A fair benchmark is a controlled experiment</text>
+<rect x="70" y="110" width="360" height="105" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="250" y="148" class="h" text-anchor="middle">1 · Define the question</text><text x="250" y="180" class="v" text-anchor="middle">Which operation or full task is measured?</text>
+<rect x="570" y="110" width="360" height="105" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="750" y="148" class="h" text-anchor="middle">2 · Match the candidates</text><text x="750" y="180" class="v" text-anchor="middle">Same logical work and equivalent inputs</text>
+<path d="M435 162 H555" class="a" marker-end="url(#arr)"/><path d="M750 220 V280 H500" class="a" marker-end="url(#arr)"/>
+<rect x="320" y="290" width="360" height="95" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="500" y="326" class="h" text-anchor="middle">3 · Control the setup</text><text x="500" y="355" class="v" text-anchor="middle">Include or exclude setup consistently</text>
+<path d="M500 390 V430" class="a" marker-end="url(#arr)"/>
+<rect x="70" y="440" width="250" height="100" rx="15" fill="#fce7f3" stroke="#db2777" stroke-width="2"/><text x="195" y="477" class="h" text-anchor="middle">4 · Repeat timing</text><text x="195" y="506" class="v" text-anchor="middle">Use several runs</text>
+<path d="M330 490 H355" class="a" marker-end="url(#arr)"/>
+<rect x="370" y="440" width="250" height="100" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="495" y="477" class="h" text-anchor="middle">5 · Summarise</text><text x="495" y="506" class="v" text-anchor="middle">Report median and samples</text>
+<path d="M630 490 H655" class="a" marker-end="url(#arr)"/>
+<rect x="670" y="440" width="260" height="100" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="800" y="477" class="h" text-anchor="middle">6 · Interpret</text><text x="800" y="506" class="v" text-anchor="middle">Compare with theory; note limits</text>
+</svg>
