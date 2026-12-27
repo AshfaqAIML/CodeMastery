@@ -29,10 +29,12 @@ bun tools/courses/extract-content.ts --verify # audit the tree against content/m
 ```
 
 - `artificial-intelligence/` — 20 course(s) (0 coming-soon with designed curricula)
-- `backend-systems/` — 4 course(s) (0 coming-soon with designed curricula)
+- `backend-systems/` — 7 course(s) (0 coming-soon with designed curricula)
+- `cloud-devops/` — 2 course(s) (0 coming-soon with designed curricula)
 - `computer-science/` — 22 course(s) (0 coming-soon with designed curricula)
-- `data-engineering/` — 3 course(s) (3 coming-soon with designed curricula)
+- `cybersecurity/` — 2 course(s) (0 coming-soon with designed curricula)
+- `data-engineering/` — 3 course(s) (0 coming-soon with designed curricula)
 - `data-science/` — 3 course(s) (0 coming-soon with designed curricula)
-- `interview-preparation/` — 3 course(s) (0 coming-soon with designed curricula)
+- `interview-preparation/` — 4 course(s) (1 coming-soon with designed curricula)
 - `software-engineering/` — 11 course(s) (0 coming-soon with designed curricula)
 - `web-development/` — 5 course(s) (0 coming-soon with designed curricula)

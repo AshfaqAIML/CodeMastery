@@ -1,0 +1,61 @@
+---
+lesson_id: DISTRIBUTED-SYSTEMS-CH11-L03
+title: "The Design Document"
+chapter_id: DISTRIBUTED-SYSTEMS-CH11
+course_id: DISTRIBUTED-SYSTEMS
+status: planned
+order: 3
+---
+
+# The Design Document
+
+## Lesson Overview
+
+Planned lesson 3 of 3 in Chapter 11 (Capstone Project) of Distributed Systems. Write the design document with every decision and its trade-offs.
+
+## Learning Objectives
+
+By the end of this lesson, learners should be able to:
+- Write the design document with every decision and its trade-offs.
+- Connect this lesson's topic to what came before, in simple, everyday language.
+
+## Concepts to Be Explained
+
+- simulation — define it on first use, in plain language, before using it further.
+- system design — define it on first use, in plain language, before using it further.
+- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+
+## Teaching Sequence
+
+1. Open by connecting to the previous lesson (Simulate and Break It): why today's topic matters.
+2. Introduce simulation step by step with a concrete, everyday analogy.
+3. Work through a complete worked example, one small step at a time.
+4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
+5. Practise: the learner completes the exercise below before reading any answer guidance.
+6. Close with the knowledge check and the expected outcome.
+
+## Examples and Demonstrations
+
+Learners implement a simulated multi-node store and run a scripted failure gauntlet with a written post-mortem.
+ Demonstrations for this lesson focus on: Write the design document with every decision and its trade-offs.
+ Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+
+## Practical Exercise
+
+Work through a small, realistic example until you can write the design document with every decision and its trade-offs — then repeat it once from scratch, without help.
+
+## Knowledge Check
+
+- Can you, in your own words and without notes, write the design document with every decision and its trade-offs?
+- Restate simulation in one sentence a total beginner would understand.
+
+## Expected Learning Outcome
+
+After this lesson the learner can write the design document with every decision and its trade-offs, and is ready for the chapter's knowledge check and the next chapter.
+
+## References
+
+- Designing Data-Intensive Applications, by Martin Kleppmann — the modern practitioner's text.
+- Martin Kleppmann's 'Please Stop Calling Databases CP or AP' essay and related talks — for consistency clarity.
+- The Raft paper's published visualisations (raft.github.io) — the gentlest strong-consensus introduction.
+- The Distributed Systems lecture notes by Lindsey Kuper (where publicly available) for academic depth.
