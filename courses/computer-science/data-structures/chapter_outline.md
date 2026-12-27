@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 2 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 6 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -63,10 +63,10 @@ Learners who complete the course will be able to:
   - Run fair benchmarks and avoid the classic measurement mistakes.
 - **Concepts:** Big-O for operations; amortized cost; memory layout; benchmarking.
 - **Lessons:**
-  - 1. Measuring Work: Big-O for Structures *(planned)*
-  - 2. Amortized Cost in Plain Language *(planned)*
-  - 3. How Structures Live in Memory *(planned)*
-  - 4. Benchmarking Structures Yourself *(planned)*
+  - 1. Measuring Work: Big-O for Structures *(completed)*
+  - 2. Amortized Cost in Plain Language *(completed)*
+  - 3. How Structures Live in Memory *(completed)*
+  - 4. Benchmarking Structures Yourself *(completed)*
 - **Practical work:** Learners benchmark two structures across input sizes and plot the curves against their Big-O predictions.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (A Tour of Data Structures)
