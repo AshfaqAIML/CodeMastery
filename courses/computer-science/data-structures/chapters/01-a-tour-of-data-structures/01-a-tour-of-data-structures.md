@@ -3,7 +3,7 @@ chapter_id: DATA-STRUCTURES-CH01
 chapter_number: 1
 title: "A Tour of Data Structures"
 course_id: DATA-STRUCTURES
-status: in-progress
+status: completed
 difficulty: "beginner"
 order: 1
 ---
@@ -12,62 +12,83 @@ order: 1
 
 ## Chapter Overview
 
-See the whole zoo before studying each animal: what structures exist, the famous four the site already previews, and how to choose between them.
+This chapter introduces the purpose of data structures before examining the most familiar examples. Learners discover that the same information can be organised in different ways, and that each arrangement makes some operations easier than others.
 
 ## Why This Chapter Matters
 
-See the whole zoo before studying each animal: what structures exist, the famous four the site already previews, and how to choose between them. Everything else in Data Structures builds on the foundations laid here.
+Every program that handles collections of information must decide how to organise that information. That decision affects how quickly the program can find, add, remove, update and process items. This chapter gives learners the vocabulary and first decision-making habits needed for the rest of the course.
 
 ## Learning Objectives
 
 By the end of this chapter, learners should be able to:
-- Define a data structure as a contract of operations plus costs, with everyday analogies.
-- Explain how arrays store data side by side and what operations are instant versus expensive.
-- Explain how linked nodes trade random access for flexible insertion.
-- Explain the LIFO and FIFO disciplines and name real systems using each.
-- Explain how ordered trees keep searches short and what keeps them balanced.
-- Match four scenarios to structures using only operation-cost reasoning.
+
+- Define a data structure as an organised way to store data, together with its operations and their costs.
+- Identify the common operations: access, search, insert, delete, update and traverse.
+- Explain how arrays store data side by side and what operations are efficient.
+- Explain how linked nodes trade direct indexed access for flexible connections.
+- Explain the LIFO and FIFO disciplines and identify real systems that use each.
+- Explain how trees represent hierarchies and how ordered trees support searching.
+- Match practical scenarios to structures and defend the choice using operation requirements.
 
 ## Prerequisites
 
-None — the course starts from zero. Each lesson below states its own starting point.
+None. The course starts from zero. Each lesson introduces its own terminology and examples.
 
 ## Chapter Concepts
 
-1. what a data structure is
-2. arrays, lists, stacks and queues, trees previews
-3. choosing structures
+1. What a data structure is: data, organisation, operations and costs.
+2. Common operations: access, search, insertion, deletion, update and traversal.
+3. First examples: arrays, linked lists, stacks, queues and trees.
+4. Time and memory as design considerations.
+5. Choosing a structure from the work a program performs.
 
 ## Lessons
 
-1. [What Is a Data Structure?](./lessons/01-what-is-a-data-structure.md) — status: planned
-2. [Arrays](./lessons/02-arrays.md) — **published** (intro lesson live on the website, content preserved)
-3. [Linked Lists](./lessons/03-linked-lists.md) — **published** (intro lesson live on the website, content preserved)
-4. [Stacks and Queues](./lessons/04-stacks-and-queues.md) — **published** (intro lesson live on the website, content preserved)
-5. [Trees and Binary Search Trees](./lessons/05-trees-and-binary-search-trees.md) — **published** (intro lesson live on the website, content preserved)
-6. [Choosing Structures: A First Taste](./lessons/06-choosing-structures-a-first-taste.md) — status: planned
+1. [What Is a Data Structure?](./lessons/01-what-is-a-data-structure.md) — **completed**
+2. [Arrays](./lessons/02-arrays.md) — **published** (intro lesson live on the website; preserved verbatim)
+3. [Linked Lists](./lessons/03-linked-lists.md) — **published** (intro lesson live on the website; preserved verbatim)
+4. [Stacks and Queues](./lessons/04-stacks-and-queues.md) — **published** (intro lesson live on the website; preserved verbatim)
+5. [Trees and Binary Search Trees](./lessons/05-trees-and-binary-search-trees.md) — **published** (intro lesson live on the website; preserved verbatim)
+6. [Choosing Structures: A First Taste](./lessons/06-choosing-structures-a-first-taste.md) — **completed**
 
 ## Practical Activities
 
-Learners match six real scenarios to their natural structure and defend each pairing in one sentence.
+Learners work through six scenarios and explain the operation or rule that makes a structure suitable:
+
+1. Select a song by position in a playlist — consider an array or dynamic array.
+2. Serve help-desk tickets in arrival order — consider a queue.
+3. Reverse the most recent edit first — consider a stack.
+4. Represent folders inside folders — consider a tree.
+5. Insert or remove an item beside a node that is already known — consider a linked list, while accounting for the cost of finding a node.
+6. Search an ordered catalogue by key and range — consider a balanced ordered tree.
+
+Learners then design one small example that uses two different structures for two different jobs.
 
 ## Knowledge Check
 
-A learner has mastered this chapter when they can:
-- Can you, in your own words and without notes, define a data structure as a contract of operations plus costs, with everyday analogies?
-- Can you, in your own words and without notes, explain how arrays store data side by side and what operations are instant versus expensive?
-- Can you, in your own words and without notes, explain how linked nodes trade random access for flexible insertion?
-- Can you, in your own words and without notes, explain the LIFO and FIFO disciplines and name real systems using each?
+A learner has mastered this chapter when they can answer these questions without notes:
+
+- What is a data structure, and why is it more than a variable?
+- Which operations can a program perform on stored data?
+- Why can the same values be organised in different ways?
+- What is the difference between constant-time and linear-time growth?
+- Why should a program consider memory as well as speed?
+- Why does a queue fit arrival-order processing while a stack fits newest-first processing?
+- When does linked-list insertion take constant time, and what work may come before it?
+- What five questions help guide the choice of a data structure?
 
 ## Key Takeaways
 
-- what a data structure is — taught, practised and checked in this chapter.
-- arrays, lists, stacks and queues, trees previews — taught, practised and checked in this chapter.
-- choosing structures — taught, practised and checked in this chapter.
+- A data structure organises data so a program can perform useful operations.
+- Common operations include access, search, insertion, deletion, update and traversal.
+- No single structure is best for every operation.
+- Arrays, linked lists, stacks, queues and trees represent different storage or access rules.
+- Operation frequency, input size, ordering rules, time and memory all influence the choice.
+- A program can combine several structures, giving each one a specific responsibility.
 
 ## Further Reading
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+- Mark Allen Weiss, *Data Structures and Algorithm Analysis* — standard reference text.
+- Pat Morin, *Open Data Structures* — free online textbook with explanations and implementations: https://opendatastructures.org/
+- Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, *Introduction to Algorithms* — further theory and analysis.
+- The lesson manuscripts in this chapter, which form the primary learning sequence.
