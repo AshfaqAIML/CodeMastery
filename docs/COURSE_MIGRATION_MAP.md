@@ -156,3 +156,4 @@ The stub-only domains (`data-science`, `data-engineering`, `cloud-devops`, `cybe
 receive their `courses/<domain>/README.md` index together with their first designed course.
 The unused production domains `mobile-development` and `completed` hold no subjects and are
 not used by the new architecture.
+
