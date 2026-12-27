@@ -30,5 +30,4 @@ bun content/computer-science/computer-networking/seed.ts                        
 
 ## Notes
 
-- **Recovered course.** Seed generated on 2026-12-27 from the live site's public API (the source was never committed to GitHub). Not to be confused with the separate `computer-networks` catalog stub (3 intro lessons, COMING_SOON).
-
+- **Recovered course.** Seed generated on 2026-12-27 from the live site's public API (the source was never committed to GitHub). The former `computer-networks` catalog stub (3 intro lessons, COMING_SOON) was retired from the catalog on 2026-12-27 — this 18-lesson course is the networks offering.

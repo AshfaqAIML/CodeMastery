@@ -4,8 +4,9 @@
 > the live platform on **2026-12-27** (`https://code-mastery-inky.vercel.app`).
 > Machine-readable version: [`manifest.json`](./manifest.json) — regenerate with `bun run content:manifest`.
 
-**Live site totals:** 78 subjects · 1,204 tutorials · 32 learning paths · 12 domains.
-**Repository totals:** 37 complete courses + 51 catalog subjects · 1,628 + 88 lessons.
+**Live site totals:** 73 subjects · 1,191 tutorials · 32 learning paths · 12 domains
+(after the 2026-12-27 stub removal below; previously 78 subjects · 1,204 tutorials).
+**Repository totals:** 37 complete courses + 46 catalog subjects · 1,628 + 75 lessons.
 
 ## Complete courses (published on the live site)
 
@@ -54,31 +55,26 @@ Notes:
 
 ## Catalog subjects (stubs, seeded by `prisma/seed.ts`)
 
-These 51 subjects make up the visible course catalog. Most are `COMING_SOON` placeholders
+These 46 subjects make up the visible course catalog. Most are `COMING_SOON` placeholders
 with 1–5 introductory lessons; four of them are also complete courses (see table above).
 
 | Subject | Category | Lessons (base seed) | On live site |
 |---------|----------|---------------------|---------------|
-| Computer Fundamentals | Foundations | 1 | yes |
 | C Programming | Programming | 4 | yes |
-| Python | Programming | 5 | yes |
 | Data Structures | Data | 4 | yes |
 | Algorithms | Data | 4 | yes |
 | Operating Systems | Systems | 4 (live shows 16 — complete course replaces the stub) | yes |
 | SQL | Data | 3 | yes |
-| JavaScript | Programming | 3 | yes |
 | Machine Learning | AI/ML | 4 | yes |
 | DBMS | Data | 3 | yes |
 | System Design | Career | 3 (live shows 18 — complete course replaces the stub) | yes |
 | Deep Learning | AI/ML | 2 | yes |
 | LLMs & Prompt Engineering | AI/ML | 3 | yes |
-| Computer Networks | Systems | 3 | yes |
 | C++ | Programming | 2 | yes |
 | Java | Programming | 2 | yes |
 | TypeScript | Programming | 2 | yes |
 | Technical Interview Prep | Career | 2 | yes |
 | Computer Architecture | Systems | 1 | yes |
-| Web Development | Web | 1 | yes |
 | Software Engineering | Systems | 2 (live shows 13 — complete course replaces the stub) | yes |
 | Programming | Programming | 1 | yes |
 | Object-Oriented Programming | Programming | 1 | yes |
@@ -110,6 +106,31 @@ with 1–5 introductory lessons; four of them are also complete courses (see tab
 | Blockchain & Web3 | Systems | 1 | yes |
 | UI/UX & Product Engineering | Career | 1 | yes |
 | Projects & Practical Engineering | Career | 1 | yes |
+
+## Retired stub subjects (removed 2026-12-27)
+
+Five COMING_SOON stub subjects were retired from the catalog on **2026-12-27**
+(identified by their lesson counts — several near-duplicate names exist):
+
+| Retired stub | Domain | Lessons | Replaced / kept instead |
+|---|---|---|---|
+| Computer Fundamentals | computer-science | 1 | Kept: *Computer Science Foundations* (36 lessons, complete course) |
+| Python | computer-science | 5 | Kept: *Complete Python* (69), *Advanced Python* (48), *Python DSA* (30), *Python Backend Development/Foundation* |
+| JavaScript | computer-science | 3 | Kept: *Complete JavaScript for Absolute Beginners* (62), *JavaScript* (web-development, 54), *JavaScript Master Book* (35) |
+| Computer Networks | computer-science | 3 | Kept: *Computer Networking* (18 lessons, complete course, `computer-networking`) |
+| Web Development | software-engineering | 1 | Its single lesson was "HTML & CSS Basics"; the real *HTML* (37) and *CSS* (51) courses live in the web-development domain |
+
+Changes shipped with the removal:
+
+- `prisma/seed.ts` no longer creates these subjects (fresh databases never contain them).
+- Learning-path steps that linked the retired stubs were rewired to the real
+  courses: `python` → `python-engineering` (Complete Python), `javascript` →
+  `javascript-mastery`, `computer-networks` → `computer-networking`,
+  `web-development` → `html-foundations` (HTML).
+- `scripts/catalog-cleanup.ts` + `src/lib/catalog-cleanup.ts` bring an existing
+  database in line (rewires path steps, deletes the stubs' quizzes, deletes the
+  subjects). On production it runs automatically once via `src/instrumentation.ts`,
+  guarded by the PlatformSetting key `catalog.cleanup.retiredStubs.v1`.
 
 ## Courses in the repository but not published on the live site
 
@@ -145,4 +166,3 @@ individual course seeds. Full list lives in the site API: `/api/paths`.
 3. **No per-course URLs.** The web app is a single-page app with in-memory navigation;
    subjects have no deep-link URLs. The deep-linkable reference for each course is the
    public API endpoint `/api/subjects/<slug>`.
-
