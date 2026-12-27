@@ -141,6 +141,23 @@ function hasH2(content: string, re: RegExp): boolean {
   return new RegExp("^##\\s+" + re.source, "im").test(content)
 }
 
+// Some seed items (learning objectives, key takeaways, self-assessment
+// questions) pack a whole numbered list into one string
+// ("… and AI. 2. Describe …. 3. Convert …"). Split those into separate
+// bullets only when the parts form a consecutive 2..N numbered sequence;
+// every other string passes through unchanged (deterministic no-op).
+function splitEmbeddedList(raw: string): string[] {
+  const s = raw.replace(/\r?\n/g, " ").trim()
+  const parts = s.split(/(?<=[.!?])\s+(?=\d{1,2}\.\s)/)
+  if (parts.length < 2) return [s]
+  for (let i = 1; i < parts.length; i++) {
+    if (!parts[i].startsWith(`${i + 1}. `)) return [s]
+  }
+  return [parts[0], ...parts.slice(1)]
+    .map((p) => p.replace(/^\d{1,2}\.\s+/, "").trim())
+    .filter(Boolean)
+}
+
 // metadata fields can be strings, arrays-of-strings or nested objects in some
 // seeds — normalise everything to readable plain text
 function toText(v: unknown): string {
@@ -240,7 +257,7 @@ function lessonFile(
     }`
   )
   if (where && where !== summary) parts.push(`**Where this fits.** ${where}`)
-  const objs = (t.learningObjectives ?? []).map(toText).filter((x: string) => x.trim().length > 0)
+  const objs = (t.learningObjectives ?? []).map(toText).filter((x: string) => x.trim().length > 0).flatMap(splitEmbeddedList)
   if (objs.length) {
     parts.push("")
     parts.push("**Learning objectives.** By the end of this lesson you should be able to:")
@@ -263,7 +280,7 @@ function lessonFile(
     parts.push("")
   }
   if (!hasH2(body, /key takeaways?/i)) {
-    const kt = (t.keyTakeaways ?? []).map(toText).filter((x: string) => x.trim().length > 0)
+    const kt = (t.keyTakeaways ?? []).map(toText).filter((x: string) => x.trim().length > 0).flatMap(splitEmbeddedList)
     if (kt.length) {
       parts.push("## Key Takeaways (recorded)")
       parts.push("")
@@ -272,7 +289,7 @@ function lessonFile(
     }
   }
   if (!hasH2(body, /self[- ]?assessment|knowledge check/i)) {
-    const sa = (t.selfAssessment ?? []).map(toText).filter((x: string) => x.trim().length > 0)
+    const sa = (t.selfAssessment ?? []).map(toText).filter((x: string) => x.trim().length > 0).flatMap(splitEmbeddedList)
     if (sa.length) {
       parts.push("## Self-Assessment (recorded)")
       parts.push("")
@@ -638,7 +655,10 @@ function extract() {
       slugDir: c.slugDir,
       summary: toText(c.module.summary).trim(),
       lessons: c.lessons.map((l) => ({ no: l.no, title: toText(l.title), summary: toText(l.tutorial.summary).trim() })),
-      objectives: c.lessons.flatMap((l) => (l.tutorial.learningObjectives ?? []).map(toText).filter((x: string) => x.trim()).slice(0, 3)),
+      objectives: c.lessons
+        .flatMap((l) => (l.tutorial.learningObjectives ?? []).map(toText).filter((x: string) => x.trim()))
+        .flatMap(splitEmbeddedList)
+        .slice(0, 3),
     }))
 
     write(
