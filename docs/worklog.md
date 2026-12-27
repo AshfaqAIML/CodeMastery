@@ -1660,3 +1660,19 @@ Work Log:
 
 Stage Summary:
 - Prompt 01 now fully delivered: docs/COURSE_CATALOG.md + docs/course_catalog.json. Files touched: docs/COURSE_CATALOG.md, docs/worklog.md.
+
+---
+Task ID: PROMPT02-CANONICAL-LIBRARY
+Agent: Principal Architect (main)
+Task: Generate and land the canonical course library (Prompt 02)
+
+Work Log:
+- Continued branch courses/canonical-library (extractor + migration map from 18e7806..84fa8c2): ran `bun tools/courses/extract-content.ts` — deterministic lossless extraction of all 37 course seeds into courses/<domain>/<slug>/ (README.md, chapter_outline.md, chapters/NN-*/NN-*.md, lessons/NN-*.md): 181 chapters, 1628 lessons, 1890 files.
+- `--verify` audit: 37/37 PASS, 0 failures — chapter/lesson counts match content/manifest.json, sequential numbering, no empty files, every course has README + chapter_outline; max chapters 25 (logic-building-cpp, at the ceiling).
+- Extractor improvement: splitEmbeddedList() in tools/courses/extract-content.ts — seed objective/takeaway/self-assessment strings that pack a whole numbered list into one item now render as separate bullets, but only when the parts form a consecutive 2..N numbered sequence (deterministic no-op otherwise). Fixed the glued Learning Outcomes bullets in computer-science-foundations' chapter outline.
+- Content-quality artifacts preserved verbatim per the lossless contract, flagged for future editorial cleanup: glued numbered lists inside authored "Practice Questions" sections of two system-design lessons (13-chapter-13-monoliths-microservices, 11-chapter-11-reliability); the previously documented CONTENTS divider + placeholder tutorial in backend-engineering-to-ai-systems.
+- Committed tree on branch (430c950), pushed; merged to main with --no-ff (134e75f), pushed. courses/ is Vercel-deployment-excluded via .vercelignore — no website impact by design.
+- Deployment verification (actual result): production deploy dpl_6UwPRppj3sML1uWVpev8CSdKRn19 for 134e75f reached READY after a 61s build. Post-deploy spot checks: /api/health ok, homepage 200, /api/subjects 73 subjects with 0 retired stubs and all replacement courses intact.
+
+Stage Summary:
+- Prompt 02 complete for all 37 content-backed courses (canonical library live on main); 42 coming-soon stubs pending Prompts 03–05 per the migration map. Files touched: courses/** (1890 new files, via merge), tools/courses/extract-content.ts, docs/COURSE_MIGRATION_MAP.md (provenance), docs/worklog.md.
