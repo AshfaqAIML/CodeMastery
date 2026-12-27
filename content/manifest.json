@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26",
+ "generatedAt": "2026-12-27",
  "description": "Machine-readable index of the CodeMastery content library. Complete courses live under content/<domain>/<slug>/; the base catalog (domains, stub subjects, base paths, achievements) is bootstrapped by prisma/seed.ts. Regenerate with: bun run content:manifest",
  "domains": [
   {
@@ -61,8 +61,8 @@
   "web-development"
  ],
  "courseCount": 37,
- "catalogSubjectCount": 51,
- "totalLessons": 1716,
+ "catalogSubjectCount": 46,
+ "totalLessons": 1703,
  "courses": [
   {
    "slug": "agentic-ai",
@@ -659,28 +659,12 @@
  ],
  "catalogSubjects": [
   {
-   "slug": "computer-fundamentals",
-   "name": "Computer Fundamentals",
-   "category": "Foundations",
-   "order": 0,
-   "moduleCount": 1,
-   "tutorialCount": 1
-  },
-  {
    "slug": "c-programming",
    "name": "C Programming",
    "category": "Programming",
    "order": 1,
    "moduleCount": 2,
    "tutorialCount": 4
-  },
-  {
-   "slug": "python",
-   "name": "Python",
-   "category": "Programming",
-   "order": 2,
-   "moduleCount": 2,
-   "tutorialCount": 5
   },
   {
    "slug": "data-structures",
@@ -711,14 +695,6 @@
    "name": "SQL",
    "category": "Data",
    "order": 6,
-   "moduleCount": 1,
-   "tutorialCount": 3
-  },
-  {
-   "slug": "javascript",
-   "name": "JavaScript",
-   "category": "Programming",
-   "order": 7,
    "moduleCount": 1,
    "tutorialCount": 3
   },
@@ -763,14 +739,6 @@
    "tutorialCount": 3
   },
   {
-   "slug": "computer-networks",
-   "name": "Computer Networks",
-   "category": "Systems",
-   "order": 13,
-   "moduleCount": 1,
-   "tutorialCount": 3
-  },
-  {
    "slug": "cpp",
    "name": "C++",
    "category": "Programming",
@@ -807,14 +775,6 @@
    "name": "Computer Architecture",
    "category": "Systems",
    "order": 18,
-   "moduleCount": 1,
-   "tutorialCount": 1
-  },
-  {
-   "slug": "web-development",
-   "name": "Web Development",
-   "category": "Web",
-   "order": 19,
    "moduleCount": 1,
    "tutorialCount": 1
   },
