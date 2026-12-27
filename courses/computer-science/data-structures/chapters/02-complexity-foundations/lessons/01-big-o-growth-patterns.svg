@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">Common Big-O growth patterns</title>
+<desc id="desc">Conceptual graph comparing constant, logarithmic, linear, n log n and quadratic growth as input size increases.</desc>
+<defs><style>
+.t{font:700 28px Arial,sans-serif;fill:#172554}.s{font:15px Arial,sans-serif;fill:#475569}.axis{stroke:#334155;stroke-width:3}.grid{stroke:#cbd5e1;stroke-width:1;stroke-dasharray:5 6}.lab{font:16px Arial,sans-serif;fill:#334155}.legend{font:16px Arial,sans-serif;fill:#0f172a}
+</style></defs>
+<rect width="1000" height="650" rx="22" fill="#f8fafc"/>
+<text x="500" y="50" class="t" text-anchor="middle">How work grows as input size increases</text>
+<text x="500" y="80" class="s" text-anchor="middle">Conceptual curves only — not measured timings or exact scales.</text>
+<line x1="110" y1="540" x2="900" y2="540" class="axis"/>
+<line x1="110" y1="540" x2="110" y2="130" class="axis"/>
+<text x="510" y="602" class="lab" text-anchor="middle">Input size (n) increases →</text>
+<text x="42" y="340" class="lab" text-anchor="middle" transform="rotate(-90 42 340)">Relative amount of work →</text>
+<line x1="110" y1="440" x2="900" y2="440" class="grid"/><line x1="110" y1="340" x2="900" y2="340" class="grid"/><line x1="110" y1="240" x2="900" y2="240" class="grid"/><line x1="110" y1="140" x2="900" y2="140" class="grid"/>
+<path d="M110 500 L900 500" fill="none" stroke="#2563eb" stroke-width="4"/>
+<path d="M110 525 C220 475 350 450 480 435 S760 405 900 390" fill="none" stroke="#16a34a" stroke-width="4"/>
+<path d="M110 520 C240 475 370 420 500 365 S760 260 900 200" fill="none" stroke="#d97706" stroke-width="4"/>
+<path d="M110 530 C230 500 350 465 480 420 S760 315 900 250" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M110 530 C300 520 440 485 560 420 S760 250 900 130" fill="none" stroke="#dc2626" stroke-width="4"/>
+<rect x="615" y="105" width="285" height="158" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<line x1="640" y1="135" x2="690" y2="135" stroke="#2563eb" stroke-width="4"/><text x="705" y="141" class="legend">O(1) constant</text>
+<line x1="640" y1="165" x2="690" y2="165" stroke="#16a34a" stroke-width="4"/><text x="705" y="171" class="legend">O(log n) logarithmic</text>
+<line x1="640" y1="195" x2="690" y2="195" stroke="#d97706" stroke-width="4"/><text x="705" y="201" class="legend">O(n) linear</text>
+<line x1="640" y1="225" x2="690" y2="225" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 6"/><text x="705" y="231" class="legend">O(n log n)</text>
+<line x1="640" y1="255" x2="690" y2="255" stroke="#dc2626" stroke-width="4"/><text x="705" y="261" class="legend">O(n²) quadratic</text>
+<text x="115" y="565" class="s">Small</text><text x="870" y="565" class="s">Large</text>
+</svg>
