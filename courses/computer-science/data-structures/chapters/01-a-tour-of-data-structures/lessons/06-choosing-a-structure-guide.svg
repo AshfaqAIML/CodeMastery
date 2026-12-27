@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Five questions for choosing a data structure</title>
+  <desc id="desc">A vertical decision guide: identify operations, frequency, data size, ordering rules and time-memory trade-offs before choosing a data structure.</desc>
+  <defs>
+    <style>
+      .heading{font:700 29px Arial,sans-serif;fill:#172554}
+      .sub{font:16px Arial,sans-serif;fill:#475569}
+      .num{font:700 20px Arial,sans-serif;fill:#fff}
+      .q{font:700 19px Arial,sans-serif;fill:#0f172a}
+      .detail{font:15px Arial,sans-serif;fill:#334155}
+      .line{stroke:#94a3b8;stroke-width:3;fill:none;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="1000" height="760" rx="24" fill="#f8fafc"/>
+  <text x="500" y="54" class="heading" text-anchor="middle">Choose by understanding the work</text>
+  <text x="500" y="84" class="sub" text-anchor="middle">Answer these five questions before selecting a structure.</text>
+  <path d="M500 165 V610" class="line"/>
+  <g>
+    <rect x="185" y="120" width="630" height="92" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="230" cy="166" r="23" fill="#2563eb"/><text x="230" y="173" class="num" text-anchor="middle">1</text>
+    <text x="275" y="158" class="q">Which operations are required?</text>
+    <text x="275" y="184" class="detail">Access, search, insert, delete, update or process in order?</text>
+  </g>
+  <g>
+    <rect x="185" y="230" width="630" height="92" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="230" cy="276" r="23" fill="#15803d"/><text x="230" y="283" class="num" text-anchor="middle">2</text>
+    <text x="275" y="268" class="q">Which operations happen most often?</text>
+    <text x="275" y="294" class="detail">Make the common work efficient, not just the rare operation.</text>
+  </g>
+  <g>
+    <rect x="185" y="340" width="630" height="92" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <circle cx="230" cy="386" r="23" fill="#b45309"/><text x="230" y="393" class="num" text-anchor="middle">3</text>
+    <text x="275" y="378" class="q">How large can the data become?</text>
+    <text x="275" y="404" class="detail">Think about small collections and future growth.</text>
+  </g>
+  <g>
+    <rect x="185" y="450" width="630" height="92" rx="16" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+    <circle cx="230" cy="496" r="23" fill="#be185d"/><text x="230" y="503" class="num" text-anchor="middle">4</text>
+    <text x="275" y="488" class="q">What rules must the data follow?</text>
+    <text x="275" y="514" class="detail">Position, arrival order, newest-first, hierarchy or sorted order?</text>
+  </g>
+  <g>
+    <rect x="185" y="560" width="630" height="92" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <circle cx="230" cy="606" r="23" fill="#6d28d9"/><text x="230" y="613" class="num" text-anchor="middle">5</text>
+    <text x="275" y="598" class="q">What trade-offs can you accept?</text>
+    <text x="275" y="624" class="detail">Compare time, memory, simplicity and available libraries.</text>
+  </g>
+  <rect x="285" y="680" width="430" height="48" rx="14" fill="#0f172a"/>
+  <text x="500" y="710" font="700 18px Arial,sans-serif" fill="#fff" text-anchor="middle">Choose • Explain • Measure • Reconsider</text>
+</svg>
