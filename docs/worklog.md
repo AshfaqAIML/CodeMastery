@@ -1647,3 +1647,16 @@ Work Log:
 
 Stage Summary:
 - Upload bug fixed; digital seal available end-to-end (storage -> settings API -> PDF generator -> admin UI). All suites green. Files touched: certificates/settings/route.ts, certificates-admin.tsx, certificates/{settings,admin,pdf}.ts, generator {types,generate}.ts, schema x2, certificate-settings.spec.ts, worklog.md.
+
+---
+Task ID: PROMPT01-CATALOG-MD
+Agent: Principal Architect (main)
+Task: Complete Prompt 01 deliverable — missing docs/COURSE_CATALOG.md
+
+Work Log:
+- Audit found that commit c8d937b's message claimed docs/COURSE_CATALOG.md, but the file was never committed (git log --all shows no history for that path; only docs/course_catalog.json and scripts/build-course-catalog.ts landed).
+- Regenerated with `bun scripts/build-course-catalog.ts` — deterministic: docs/course_catalog.json came out byte-identical (no diff), docs/COURSE_CATALOG.md newly written (79 rows: 28 completed, 3 seeded coming-soon courses, 6 unpublished volumes, 42 pure stubs; 10 domains; 1703 seed lessons; 9-point reconciliation report).
+- Re-verified the live catalog via the public API (cache-busted): 73 subjects, 0 of the 5 retired stubs present (computer-fundamentals, python, javascript, computer-networks, web-development), replacement courses intact (Computer Science Foundations, Complete Python, JavaScript mastery, Computer Networking, HTML). Earlier deletion task confirmed complete on both repo and website.
+
+Stage Summary:
+- Prompt 01 now fully delivered: docs/COURSE_CATALOG.md + docs/course_catalog.json. Files touched: docs/COURSE_CATALOG.md, docs/worklog.md.
