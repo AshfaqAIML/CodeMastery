@@ -1028,7 +1028,6 @@ d.bark();
 Bundle data and methods; hide internal state with \`private\` and expose via getters/setters.
 
 ### Inheritance
-
 \`\`\`java
 public class Puppy extends Dog {
     public Puppy(String name) { super(name); }
@@ -1730,13 +1729,13 @@ Tests give you confidence to change code without breaking things. Different test
 ## The Test Pyramid
 
 \`\`\`
-        /\
-       /e2e\       few, slow, whole-system
-      /------\
-     /integration\  medium, multiple units together
-    /--------------\
-   /     unit        \ many, fast, single function
-  /--------------------\
+        /\\
+       /e2e\\       few, slow, whole-system
+      /------\\
+     /integration\\  medium, multiple units together
+    /--------------\\
+   /     unit        \\ many, fast, single function
+  /--------------------\\
 \`\`\`
 
 Most tests should be **unit** tests — fast, isolated, deterministic. A few integration tests verify pieces fit together. Very few end-to-end tests check critical user journeys.
