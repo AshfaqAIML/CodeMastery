@@ -118,7 +118,21 @@ const seedSrc = readFileSync(join(REPO, "prisma", "seed.ts"), "utf8")
 const domainsText = extractBalanced(seedSrc, "const domains", "[", "]")
 const domains = domainsText ? evalData(domainsText) : []
 const subjectsText = extractBalanced(seedSrc, "const subjects", "[", "]")
-const subjects = subjectsText ? evalData(subjectsText) : []
+let subjects: any[] = []
+if (subjectsText && /\.\.\.subjectsPart/.test(subjectsText)) {
+  // Base catalog split across prisma/seed-subjects-<n>.ts data files
+  // (prisma/seed.ts only spreads them; the block text lives in the data files).
+  for (const f of readdirSync(join(REPO, "prisma")).sort()) {
+    const m = f.match(/^seed-subjects-(\d+)\.ts$/)
+    if (!m) continue
+    const partSrc = readFileSync(join(REPO, "prisma", f), "utf8")
+    const partText = extractBalanced(partSrc, `const subjectsPart${m[1]}`, "[", "]")
+    if (!partText) throw new Error(`no subjectsPart${m[1]} array in prisma/${f}`)
+    subjects.push(...evalData(partText))
+  }
+} else {
+  subjects = subjectsText ? evalData(subjectsText) : []
+}
 
 const catalogSubjects = subjects.map((s: any) => ({
   slug: s.slug,

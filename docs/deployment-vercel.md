@@ -148,7 +148,7 @@ You'll see output like:
 ```
 🌱 Seeding CodeMastery content...
   ✓ 4 domains
-  ✓ Subject: Computer Fundamentals
+  ✓ Subject: C Programming
   ...
 🎉 Seed complete: { subjects: 36, modules: 42, tutorials: 137, ... }
 ```

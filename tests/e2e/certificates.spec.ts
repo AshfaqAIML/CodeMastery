@@ -25,11 +25,11 @@ async function signInWithContext(ctx: APIRequestContext, email: string, password
   expect([200, 302], "sign-in should redirect on success").toContain(signin.status())
 }
 
-/** Complete the single tutorial of web-development (auto-issues the certificate). */
-async function completeWebDevelopment(request: APIRequestContext) {
-  const subject = await (await request.get("/api/subjects/web-development")).json()
+/** Complete the single tutorial of frontend-development (auto-issues the certificate). */
+async function completeFrontendDevelopment(request: APIRequestContext) {
+  const subject = await (await request.get("/api/subjects/frontend-development")).json()
   const tutorialId = subject.data?.modules?.flatMap((m: any) => m.tutorials ?? [])[0]?.id
-  expect(tutorialId, "web-development should have a tutorial").toBeTruthy()
+  expect(tutorialId, "frontend-development should have a tutorial").toBeTruthy()
   const res = await request.post("/api/progress", {
     data: { tutorialId, percentRead: 100, completed: true, timeSpentSec: 90 },
   })
@@ -48,7 +48,7 @@ async function myCertificateNumber(request: APIRequestContext): Promise<string> 
 test.describe("Certificates", () => {
   test("issues a certificate when all tutorials are completed", async ({ request }) => {
     await registerAndSignIn(request, "Cert Issuer")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
 
     const issued = body.data?.certificateIssued
     expect(issued, "auto-issue should return the certificate").toBeTruthy()
@@ -60,9 +60,9 @@ test.describe("Certificates", () => {
 
   test("does not issue duplicates on re-completion", async ({ request }) => {
     await registerAndSignIn(request, "Cert Dupes")
-    await completeWebDevelopment(request)
+    await completeFrontendDevelopment(request)
 
-    const second = await completeWebDevelopment(request)
+    const second = await completeFrontendDevelopment(request)
     expect(second.data?.certificateIssued, "re-completion must not re-issue").toBeNull()
 
     const mine = await (await request.get("/api/me/certificates")).json()
@@ -71,7 +71,7 @@ test.describe("Certificates", () => {
 
   test("verifies a certificate publicly (VALID state)", async ({ request }) => {
     await registerAndSignIn(request, "Cert Verify")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
     const number = body.data.certificateIssued.number as string
 
     const api = await (await request.get(`/api/verify/${number}`)).json()
@@ -87,7 +87,7 @@ test.describe("Certificates", () => {
 
   test("renders the verify page on mobile viewports", async ({ request, browser }) => {
     await registerAndSignIn(request, "Cert Mobile")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
     const number = body.data.certificateIssued.number as string
 
     const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } })
@@ -110,7 +110,7 @@ test.describe("Certificates", () => {
 
   test("shows REVOKED and SUPERSEDED states", async ({ request }) => {
     await registerAndSignIn(request, "Cert States")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
     const number = body.data.certificateIssued.number as string
 
     await db.certificate.update({
@@ -129,7 +129,7 @@ test.describe("Certificates", () => {
 
   test("QR code encodes the verification URL and decodes", async ({ request }) => {
     await registerAndSignIn(request, "Cert QR")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
     const number = body.data.certificateIssued.number as string
 
     const qrRes = await request.get(`/api/certificates/${number}/qr`)
@@ -145,7 +145,7 @@ test.describe("Certificates", () => {
 
   test("downloads PDF via the download and generate endpoints", async ({ request }) => {
     await registerAndSignIn(request, "Cert PDF")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
     const number = body.data.certificateIssued.number as string
 
     const download = await request.get(`/api/certificates/${number}/download`)
@@ -157,7 +157,7 @@ test.describe("Certificates", () => {
 
     const generate = await request.post("/api/certificates/generate", {
       data: {
-        data: { courseName: "Web Development", subjectName: "web-development" },
+        data: { courseName: "Frontend Development", subjectName: "frontend-development" },
         options: { template: "classic" },
       },
     })
@@ -178,7 +178,7 @@ test.describe("Certificates", () => {
 
   test("enforces ownership and admin-only access", async ({ request, playwright }) => {
     await registerAndSignIn(request, "Cert Owner")
-    const body = await completeWebDevelopment(request)
+    const body = await completeFrontendDevelopment(request)
     const number = body.data.certificateIssued.number as string
 
     // Owner can read the detail endpoint
