@@ -19,10 +19,10 @@ async function registerAndSignIn(ctx: APIRequestContext, name: string) {
   return { email, name }
 }
 
-async function firstWebDevTutorial(ctx: APIRequestContext) {
-  const subject = await (await ctx.get("/api/subjects/web-development")).json()
+async function firstFrontendTutorial(ctx: APIRequestContext) {
+  const subject = await (await ctx.get("/api/subjects/frontend-development")).json()
   const tutorial = subject.data?.modules?.flatMap((m: any) => m.tutorials ?? [])[0]
-  expect(tutorial, "web-development should have a tutorial").toBeTruthy()
+  expect(tutorial, "frontend-development should have a tutorial").toBeTruthy()
   return { ...(tutorial as { id: string; slug: string; title: string }), subjectName: subject.data.name as string }
 }
 
@@ -103,7 +103,7 @@ test.describe("Access model: homepage states", () => {
 test.describe("Access model: content gating", () => {
   test("guest can read a PUBLIC tutorial but gets no progress", async ({ page }) => {
     const request = page.context().request
-    const tutorial = await firstWebDevTutorial(request)
+    const tutorial = await firstFrontendTutorial(request)
     await openTutorial(page, tutorial.subjectName, tutorial.title)
     await expect(page.getByText(/PREMIUM content/)).toHaveCount(0)
     const prog = await request.post("/api/progress", { data: { tutorialId: tutorial.id, percentRead: 50 } })
@@ -112,7 +112,7 @@ test.describe("Access model: content gating", () => {
 
   test("guest sees a lock screen for PREMIUM tutorials (content never served)", async ({ page }) => {
     const request = page.context().request
-    const tutorial = await firstWebDevTutorial(request)
+    const tutorial = await firstFrontendTutorial(request)
     await db.tutorial.update({ where: { id: tutorial.id }, data: { accessLevel: "PREMIUM" } })
     try {
       await openTutorial(page, tutorial.subjectName, tutorial.title)
@@ -127,7 +127,7 @@ test.describe("Access model: content gating", () => {
   test("trial user can read a PREMIUM tutorial", async ({ page }) => {
     const request = page.context().request
     await registerAndSignIn(request, "Trial Reader")
-    const tutorial = await firstWebDevTutorial(request)
+    const tutorial = await firstFrontendTutorial(request)
     await db.tutorial.update({ where: { id: tutorial.id }, data: { accessLevel: "PREMIUM" } })
     try {
       await openTutorial(page, tutorial.subjectName, tutorial.title, { signedIn: true })
@@ -196,7 +196,7 @@ test.describe("Access model: trial lifecycle", () => {
     await expect(page.getByRole("button", { name: /Unlock lifetime Premium/ })).toBeVisible()
 
     // Premium content now locked, and progress rejected server-side
-    const tutorial = await firstWebDevTutorial(request)
+    const tutorial = await firstFrontendTutorial(request)
     await db.tutorial.update({ where: { id: tutorial.id }, data: { accessLevel: "PREMIUM" } })
     try {
       await openTutorial(page, tutorial.subjectName, tutorial.title, { signedIn: true })
