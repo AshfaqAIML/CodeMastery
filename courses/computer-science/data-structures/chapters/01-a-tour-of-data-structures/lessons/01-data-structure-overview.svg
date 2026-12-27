@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">What a data structure does</title>
+  <desc id="desc">A flow diagram showing raw data organised by a data structure, used through operations, with time and memory costs to consider.</desc>
+  <defs>
+    <style>
+      .heading{font:700 28px Arial,sans-serif;fill:#172554}
+      .sub{font:16px Arial,sans-serif;fill:#334155}
+      .boxTitle{font:700 20px Arial,sans-serif;fill:#0f172a}
+      .body{font:16px Arial,sans-serif;fill:#334155}
+      .small{font:14px Arial,sans-serif;fill:#475569}
+      .arrow{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1000" height="620" rx="24" fill="#f8fafc"/>
+  <text x="500" y="52" class="heading" text-anchor="middle">A data structure connects data to useful work</text>
+  <text x="500" y="82" class="sub" text-anchor="middle">The same information can be organised in different ways.</text>
+  <rect x="55" y="155" width="220" height="170" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="165" y="192" class="boxTitle" text-anchor="middle">DATA</text>
+  <text x="165" y="229" class="body" text-anchor="middle">Names</text>
+  <text x="165" y="257" class="body" text-anchor="middle">Marks</text>
+  <text x="165" y="285" class="body" text-anchor="middle">Dates • Messages</text>
+  <path d="M285 240 H355" class="arrow" marker-end="url(#arrowhead)"/>
+  <rect x="370" y="135" width="265" height="210" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="502" y="174" class="boxTitle" text-anchor="middle">ORGANISATION</text>
+  <rect x="407" y="198" width="190" height="35" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="502" y="221" class="small" text-anchor="middle">Numbered sequence</text>
+  <rect x="407" y="242" width="190" height="35" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="502" y="265" class="small" text-anchor="middle">Connected items</text>
+  <rect x="407" y="286" width="190" height="35" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="502" y="309" class="small" text-anchor="middle">Hierarchy / order rule</text>
+  <path d="M645 240 H715" class="arrow" marker-end="url(#arrowhead)"/>
+  <rect x="730" y="155" width="215" height="170" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="837" y="192" class="boxTitle" text-anchor="middle">OPERATIONS</text>
+  <text x="837" y="229" class="body" text-anchor="middle">Access • Search</text>
+  <text x="837" y="257" class="body" text-anchor="middle">Insert • Delete</text>
+  <text x="837" y="285" class="body" text-anchor="middle">Update • Traverse</text>
+  <path d="M500 350 V405" class="arrow" marker-end="url(#arrowhead)"/>
+  <rect x="225" y="420" width="550" height="125" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="500" y="459" class="boxTitle" text-anchor="middle">MEASURE THE TRADE-OFFS</text>
+  <rect x="275" y="480" width="200" height="42" rx="10" fill="#fff" stroke="#c4b5fd"/>
+  <text x="375" y="507" class="body" text-anchor="middle">Time / work required</text>
+  <rect x="525" y="480" width="200" height="42" rx="10" fill="#fff" stroke="#c4b5fd"/>
+  <text x="625" y="507" class="body" text-anchor="middle">Memory required</text>
+  <text x="500" y="585" class="small" text-anchor="middle">A good choice fits the operations the program performs most often.</text>
+</svg>
