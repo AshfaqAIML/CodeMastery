@@ -1,0 +1,62 @@
+---
+lesson_id: COMPUTER-VISION-CH01-L04
+title: "How This Course Runs"
+chapter_id: COMPUTER-VISION-CH01
+course_id: COMPUTER-VISION
+status: planned
+order: 4
+---
+
+# How This Course Runs
+
+## Lesson Overview
+
+Planned lesson 4 of 4 in Chapter 1 (What Computer Vision Is) of Computer Vision. Map the course chapters onto the classical-to-modern learning path.
+
+## Learning Objectives
+
+By the end of this lesson, learners should be able to:
+- Map the course chapters onto the classical-to-modern learning path.
+- Connect this lesson's topic to what came before, in simple, everyday language.
+
+## Concepts to Be Explained
+
+- classical vs learned methods — define it on first use, in plain language, before using it further.
+- pixels to meaning — define it on first use, in plain language, before using it further.
+- pipeline thinking — define it on first use, in plain language, before using it further.
+- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+
+## Teaching Sequence
+
+1. Open by connecting to the previous lesson (The Pipeline of a Vision System): why today's topic matters.
+2. Introduce classical vs learned methods step by step with a concrete, everyday analogy.
+3. Work through a complete worked example, one small step at a time.
+4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
+5. Practise: the learner completes the exercise below before reading any answer guidance.
+6. Close with the knowledge check and the expected outcome.
+
+## Examples and Demonstrations
+
+Learners annotate a photo by hand with what a program would need to detect, and compare their notes with a pretrained model's output.
+ Demonstrations for this lesson focus on: Map the course chapters onto the classical-to-modern learning path.
+ Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+
+## Practical Exercise
+
+Work through a small, realistic example until you can map the course chapters onto the classical-to-modern learning path — then repeat it once from scratch, without help.
+
+## Knowledge Check
+
+- Can you, in your own words and without notes, map the course chapters onto the classical-to-modern learning path?
+- Restate classical vs learned methods in one sentence a total beginner would understand.
+
+## Expected Learning Outcome
+
+After this lesson the learner can map the course chapters onto the classical-to-modern learning path, and is ready for the chapter's knowledge check and the next chapter.
+
+## References
+
+- OpenCV official documentation and tutorials (docs.opencv.org) — the classical chapters.
+- PyTorch official tutorials on computer vision (pytorch.org/tutorials).
+- Szeliski's Computer Vision: Algorithms and Applications (free online draft at szeliski.org).
+- The Deep Learning course in this domain for the neural foundations this course reuses.

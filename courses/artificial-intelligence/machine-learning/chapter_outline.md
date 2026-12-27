@@ -1,0 +1,335 @@
+# Machine Learning — Chapter Outline
+
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published).
+> This outline is the definitive syllabus and chapter-generation specification for the course.
+
+## Course Overview
+
+From linear regression to neural networks. Learn how machines learn — supervised, unsupervised, and the math behind it. Teaching computers to learn from data. The course is designed as a complete beginner-to-competency journey: A Tour of Machine Learning → Data: The Raw Material → Your First Learning Algorithms → Classification, Properly → Evaluation, Properly → Neural Networks, Gently → Learning without Labels → The Practical Workflow → Pitfalls and Debugging → Machine Learning in the Wild → Capstone Project → Final Assessment and Next Steps.
+
+## Target Audience
+
+Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
+
+## Learning Philosophy
+
+Concepts progress from the easiest to the most advanced. Every lesson opens with why the topic matters, teaches it with an everyday analogy and a worked example, then checks understanding with an exercise and a knowledge check before moving on. Technical accuracy is never sacrificed for simplicity, and no term is used before it has been explained.
+
+## Prerequisites
+
+None — the course starts from zero.
+
+## Learning Outcomes
+
+Learners who complete the course will be able to:
+- Explain what learning from data means and which problems genuinely call for machine learning.
+- Train, evaluate and improve the core models — regression, classification, clustering — with honest measurements.
+- Run a real end-to-end workflow: question, data cleaning, split, baseline, model, evaluation and presentation.
+- Diagnose the classic failures — leakage, overfitting, imbalance — before they fool anyone.
+
+## Complete Chapter Index
+
+### Chapter 1 — A Tour of Machine Learning
+
+- **Directory:** `chapters/01-a-tour-of-machine-learning`
+- **Purpose:** Preview the whole craft through its four published pillars — the idea, regression, classification and evaluation — before the course rebuilds each from the ground up.
+- **Learning objectives:**
+  - Explain learning from data with everyday analogies and name the main task families.
+  - Explain how machine learning differs from ordinary programming and what it can realistically do.
+  - Explain fitting a line to data at preview level and what its errors mean.
+  - Explain predicting categories at preview level and the everyday problems it solves.
+  - …plus 2 more lesson objectives recorded in the chapter file.
+- **Concepts:** what learning means; regression preview; classification preview; evaluation preview.
+- **Lessons:**
+  - 1. What Is Machine Learning? *(planned)*
+  - 2. Introduction to Machine Learning *(published)*
+  - 3. Linear Regression *(published)*
+  - 4. Classification *(published)*
+  - 5. Model Evaluation and Cross-Validation *(published)*
+  - 6. How This Course Is Organized *(planned)*
+- **Practical work:** Learners classify five everyday apps as rule-based or learned, and hand-fit a line to a tiny scatter plot.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** none (course start)
+- **Expected competencies:** Can you, in your own words and without notes, explain learning from data with everyday analogies and name the main task families?
+
+### Chapter 2 — Data: The Raw Material
+
+- **Directory:** `chapters/02-data-the-raw-material`
+- **Purpose:** Learn the 80 percent of the craft: what learning-ready data looks like, how to clean it and how to split it without fooling yourself.
+- **Learning objectives:**
+  - Read tabular data as rows of examples and columns of features.
+  - Separate the inputs a model may see from the target it must predict.
+  - Handle missing values, typos and impossible values without inventing results.
+  - Split train, validation and test so the final score is genuinely unseen.
+- **Concepts:** features and labels; data cleaning; train/validation/test splits.
+- **Lessons:**
+  - 1. What Data Looks Like *(planned)*
+  - 2. Features and Labels *(planned)*
+  - 3. Cleaning Real Data *(planned)*
+  - 4. Splitting Data Honestly *(planned)*
+- **Practical work:** Learners turn a messy real spreadsheet into a modelling-ready table and defend every dropped row.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 1 (A Tour of Machine Learning)
+- **Expected competencies:** Can you, in your own words and without notes, read tabular data as rows of examples and columns of features?
+
+### Chapter 3 — Your First Learning Algorithms
+
+- **Directory:** `chapters/03-your-first-learning-algorithms`
+- **Purpose:** Own two simple models completely: nearest neighbours and linear regression, trained by hand before they are trained by library.
+- **Learning objectives:**
+  - Predict with the k closest examples and feel the distance-choice trade-offs.
+  - Fit a line with least squares by hand and interpret its coefficients.
+  - Explain the loss being minimised and how outliers can dominate it.
+  - Plot fits across model complexities and recognise both failure modes visually.
+- **Concepts:** k-nearest neighbours; linear regression; squared error; fit quality.
+- **Lessons:**
+  - 1. Nearest-Neighbour Learning *(planned)*
+  - 2. Linear Regression, Properly *(planned)*
+  - 3. Squared Error and What Minimising It Means *(planned)*
+  - 4. Seeing Underfit and Overfit *(planned)*
+- **Practical work:** Learners predict house prices by hand with kNN and a fitted line, then verify both with library code.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 2 (Data: The Raw Material)
+- **Expected competencies:** Can you, in your own words and without notes, predict with the k closest examples and feel the distance-choice trade-offs?
+
+### Chapter 4 — Classification, Properly
+
+- **Directory:** `chapters/04-classification-properly`
+- **Purpose:** Rebuild the published preview with working tools: logistic scoring, decision trees and honest classification metrics.
+- **Learning objectives:**
+  - Explain how a weighted score becomes a class probability and a decision.
+  - Grow, read and prune a tree and explain its splits in plain words.
+  - Compute the metrics and pick an operating point from real costs.
+  - Compare models on the same honest split and explain which errors matter where.
+- **Concepts:** logistic regression; decision trees; precision, recall, F1; threshold tuning.
+- **Lessons:**
+  - 1. Logistic Regression: Scoring into Categories *(planned)*
+  - 2. Decision Trees *(planned)*
+  - 3. Precision, Recall and the Trade-Off *(planned)*
+  - 4. Comparing Classifiers *(planned)*
+- **Practical work:** Learners train two classifiers on the same churn dataset and tune the decision threshold for a stated business cost.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 3 (Your First Learning Algorithms)
+- **Expected competencies:** Can you, in your own words and without notes, explain how a weighted score becomes a class probability and a decision?
+
+### Chapter 5 — Evaluation, Properly
+
+- **Directory:** `chapters/05-evaluation-properly`
+- **Purpose:** Take the published evaluation preview to professional depth: cross-validation, the confusion matrix and leakage detection.
+- **Learning objectives:**
+  - Use k-fold validation to spend data fairly and report variance with scores.
+  - Read every cell of the matrix and derive each metric from it.
+  - Interpret ranking quality across thresholds without jargon.
+  - Detect future information and target leaks that make scores too good to be true.
+- **Concepts:** cross-validation; confusion matrix; ROC and AUC; data leakage.
+- **Lessons:**
+  - 1. Cross-Validation, Properly *(planned)*
+  - 2. The Confusion Matrix *(planned)*
+  - 3. ROC and AUC, Gently *(planned)*
+  - 4. Leakage: The Silent Killer *(planned)*
+- **Practical work:** Learners break a pipeline with leakage deliberately, watch the score inflate, then fix it and document the honest score.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 4 (Classification, Properly)
+- **Expected competencies:** Can you, in your own words and without notes, use k-fold validation to spend data fairly and report variance with scores?
+
+### Chapter 6 — Neural Networks, Gently
+
+- **Directory:** `chapters/06-neural-networks-gently`
+- **Purpose:** Open the door to the deep side: one small network trained in the browser of understanding, before the Deep Learning course takes over.
+- **Learning objectives:**
+  - Compute a neuron's output by hand and see how layers stack into functions.
+  - Explain what nonlinearity adds and what depth buys.
+  - Train a small network on simple data and read its learning curve.
+  - Decide between classical and neural approaches with honest reasons.
+- **Concepts:** neurons and layers; gradient descent intuition; when to escalate to deep learning.
+- **Lessons:**
+  - 1. A Neuron as a Simple Calculator *(planned)*
+  - 2. Layers and Activation Functions *(planned)*
+  - 3. Training a Tiny Network *(planned)*
+  - 4. When to Reach for Neural Networks *(planned)*
+- **Practical work:** Learners train a tiny network on 2-D data and watch its decision boundary bend to fit the shape.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 5 (Evaluation, Properly)
+- **Expected competencies:** Can you, in your own words and without notes, compute a neuron's output by hand and see how layers stack into functions?
+
+### Chapter 7 — Learning without Labels
+
+- **Directory:** `chapters/07-learning-without-labels`
+- **Purpose:** Discover structure when no answers exist: clustering, dimensionality reduction and anomaly detection.
+- **Learning objectives:**
+  - Explain unsupervised learning and the questions it can honestly answer.
+  - Run k-means by hand on toy data, then on real data with a k-selection strategy.
+  - Compress many features into a few honest directions and plot them.
+  - Flag unusual examples with distance and density ideas and verify by hand.
+- **Concepts:** unsupervised learning; k-means; PCA intuition; anomaly detection.
+- **Lessons:**
+  - 1. Learning without Labels *(planned)*
+  - 2. Clustering with k-Means *(planned)*
+  - 3. Seeing Structure: PCA, Gently *(planned)*
+  - 4. Anomaly Detection *(planned)*
+- **Practical work:** Learners cluster a real customer dataset, name the clusters from their features and flag outliers.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 6 (Neural Networks, Gently)
+- **Expected competencies:** Can you, in your own words and without notes, explain unsupervised learning and the questions it can honestly answer?
+
+### Chapter 8 — The Practical Workflow
+
+- **Directory:** `chapters/08-the-practical-workflow`
+- **Purpose:** Assemble the craft into the professional loop from a real question to a presented result.
+- **Learning objectives:**
+  - Turn a vague want into a measurable prediction task.
+  - Chain transformations so validation and test data stay honestly untouched.
+  - Log every run's configuration and score so results are reproducible.
+  - Deliver a small end-to-end project with code, data notes and results.
+- **Concepts:** project framing; preprocessing pipelines; experiment tracking; mini-project.
+- **Lessons:**
+  - 1. Starting a Project: Question, Data, Model *(planned)*
+  - 2. Preprocessing Pipelines *(planned)*
+  - 3. Tracking Experiments *(planned)*
+  - 4. A Complete Mini-Project *(planned)*
+- **Practical work:** Learners run one complete mini-project end to end with every step logged and reproducible.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 7 (Learning without Labels)
+- **Expected competencies:** Can you, in your own words and without notes, turn a vague want into a measurable prediction task?
+
+### Chapter 9 — Pitfalls and Debugging
+
+- **Directory:** `chapters/09-pitfalls-and-debugging`
+- **Purpose:** Build the diagnostic instincts that separate practitioners from tutorial-followers.
+- **Learning objectives:**
+  - Beat a trivial baseline before celebrating any model's score.
+  - Work a checklist from data, through loss, to learning-rate causes.
+  - Handle rare-class problems with resampling and metric choices that reflect reality.
+  - Align evaluation with the real-world cost of each error type.
+- **Concepts:** baselines first; failing-model debugging; class imbalance; metric choice.
+- **Lessons:**
+  - 1. Baselines First *(planned)*
+  - 2. Debugging a Model That Won't Learn *(planned)*
+  - 3. Class Imbalance *(planned)*
+  - 4. Choosing the Metric That Matters *(planned)*
+- **Practical work:** Learners debug three deliberately broken modelling exercises and write the post-mortem for each.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 8 (The Practical Workflow)
+- **Expected competencies:** Can you, in your own words and without notes, beat a trivial baseline before celebrating any model's score?
+
+### Chapter 10 — Machine Learning in the Wild
+
+- **Directory:** `chapters/10-machine-learning-in-the-wild`
+- **Purpose:** Tour the shipped applications and their honest constraints: recommendations, text classification, forecasting and known failure modes.
+- **Learning objectives:**
+  - Explain how recommenders learn preferences and their feedback-loop risks.
+  - Ship a spam-or-ham style classifier with honest evaluation.
+  - Predict a time series with baselines and explain where it breaks.
+  - Study documented real-world ML failures and extract the lesson for each.
+- **Concepts:** recommenders; text classification; forecasting; real-world failures.
+- **Lessons:**
+  - 1. Recommendation Systems *(planned)*
+  - 2. Text Classification in Practice *(planned)*
+  - 3. Forecasting Numbers *(planned)*
+  - 4. Where ML Fails in Public *(planned)*
+- **Practical work:** Learners write a one-page design for a chosen real application and name its two biggest risks.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 9 (Pitfalls and Debugging)
+- **Expected competencies:** Can you, in your own words and without notes, explain how recommenders learn preferences and their feedback-loop risks?
+
+### Chapter 11 — Capstone Project
+
+- **Directory:** `chapters/11-capstone-project`
+- **Purpose:** Own the whole workflow on a real dataset the learner chooses, from question to presented, honest result.
+- **Learning objectives:**
+  - Pick data and a question with a defensible success metric.
+  - Run the full workflow and beat an honest baseline with documented steps.
+  - Present findings, limitations and next steps to a non-technical audience.
+- **Concepts:** end-to-end ownership; honest reporting; presentation.
+- **Lessons:**
+  - 1. Choose a Real Dataset and Question *(planned)*
+  - 2. Build and Evaluate *(planned)*
+  - 3. Present the Results *(planned)*
+- **Practical work:** Learners deliver a complete project: baseline, model, evaluation, failure analysis and presentation.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 10 (Machine Learning in the Wild)
+- **Expected competencies:** Can you, in your own words and without notes, pick data and a question with a defensible success metric?
+
+### Chapter 12 — Final Assessment and Next Steps
+
+- **Directory:** `chapters/12-final-assessment-and-next-steps`
+- **Purpose:** Verify every course outcome and route the learner to Deep Learning or Data Science by results.
+- **Learning objectives:**
+  - Self-assess every chapter against its objectives and list remaining weak spots.
+  - Pass a consolidated assessment sampling every chapter of the course.
+  - Continue into Deep Learning or Data Science with an honest self-read.
+- **Concepts:** consolidated assessment; self-assessment; further study.
+- **Lessons:**
+  - 1. Consolidated Self-Assessment *(planned)*
+  - 2. Mock Final Assessment *(planned)*
+  - 3. Where Machine Learning Takes You Next *(planned)*
+- **Practical work:** Learners complete the consolidated assessment and grade it against written answer guidance.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 11 (Capstone Project)
+- **Expected competencies:** Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
+
+## Course Progression Map
+
+```text
+START
+  ↓ 1. A Tour of Machine Learning
+  ↓ 2. Data: The Raw Material
+  ↓ 3. Your First Learning Algorithms
+  ↓ 4. Classification, Properly
+  ↓ 5. Evaluation, Properly
+  ↓ 6. Neural Networks, Gently
+  ↓ 7. Learning without Labels
+  ↓ 8. The Practical Workflow
+  ↓ 9. Pitfalls and Debugging
+  ↓ 10. Machine Learning in the Wild
+  ↓ 11. Capstone Project
+  ↓ 12. Final Assessment and Next Steps
+END (consolidated assessment)
+```
+
+## Practical Work
+
+Every chapter carries hands-on work (recorded in its chapter file):
+- Chapter 1: Learners classify five everyday apps as rule-based or learned, and hand-fit a line to a tiny scatter plot.
+- Chapter 2: Learners turn a messy real spreadsheet into a modelling-ready table and defend every dropped row.
+- Chapter 3: Learners predict house prices by hand with kNN and a fitted line, then verify both with library code.
+- Chapter 4: Learners train two classifiers on the same churn dataset and tune the decision threshold for a stated business cost.
+- Chapter 5: Learners break a pipeline with leakage deliberately, watch the score inflate, then fix it and document the honest score.
+- Chapter 6: Learners train a tiny network on 2-D data and watch its decision boundary bend to fit the shape.
+- Chapter 7: Learners cluster a real customer dataset, name the clusters from their features and flag outliers.
+- Chapter 8: Learners run one complete mini-project end to end with every step logged and reproducible.
+- Chapter 9: Learners debug three deliberately broken modelling exercises and write the post-mortem for each.
+- Chapter 10: Learners write a one-page design for a chosen real application and name its two biggest risks.
+- Chapter 11: Learners deliver a complete project: baseline, model, evaluation, failure analysis and presentation.
+- Chapter 12: Learners complete the consolidated assessment and grade it against written answer guidance.
+
+## Assessment Framework
+
+Assessment is continuous and layered: (1) every lesson ends with an exercise and a knowledge check; (2) every chapter ends with a consolidated knowledge check across its lessons; (3) the final chapter runs a consolidated course assessment that samples every chapter. A chapter is mastered when a learner can explain its concepts in their own words and pass its checks without notes.
+
+## Glossary Requirements
+
+Important Machine Learning terminology (for example: what learning means, regression preview, classification preview, evaluation preview, features and labels, data cleaning, train/validation/test splits, k-nearest neighbours) must be defined in simple language on first use. Every chapter ends with a key-terminology list; future chapter generation must keep that rule.
+
+## Learning Resources
+
+- An Introduction to Statistical Learning (statlearning.com) — free, the classic beginner-friendly text.
+- scikit-learn official documentation and examples (scikit-learn.org).
+- Kaggle's Intro to Machine Learning micro-course (kaggle.com/learn) — free practice with feedback.
+- The Machine Learning Foundations course in this repository for a first taste, and the AI/ML Handbooks for depth.
+- The course manuscripts themselves (`chapters/…/lessons/*.md`) — the primary, authoritative source.
+
+## Scope Boundaries
+
+This course teaches classical machine learning end to end. Neural networks belong to the Deep Learning course; LLM-based work belongs to the LLMs course. The Machine Learning Foundations course in this library is a lighter 7-lesson treatment of the same subject.
+
+## Chapter Completion Checklist
+
+A chapter is complete when:
+- its chapter file and every lesson file exist, and no lesson is a placeholder;
+- lesson numbering is sequential and matches this outline;
+- every planned lesson has been fully written (explanations, analogies, worked examples, exercises with answer guidance, common mistakes, summary, key terminology, assessment) and its `status` frontmatter moved to `completed`;
+- published lessons (if any) keep their content intact and their `published` status;
+- the chapter file's status is updated and its lesson list reflects reality.
+
+> Chapter count: **12** (programme limit is 25 — within limit).

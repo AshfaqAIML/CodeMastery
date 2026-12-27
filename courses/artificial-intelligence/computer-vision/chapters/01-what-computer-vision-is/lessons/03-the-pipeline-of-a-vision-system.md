@@ -1,0 +1,61 @@
+---
+lesson_id: COMPUTER-VISION-CH01-L03
+title: "The Pipeline of a Vision System"
+chapter_id: COMPUTER-VISION-CH01
+course_id: COMPUTER-VISION
+status: planned
+order: 3
+---
+
+# The Pipeline of a Vision System
+
+## Lesson Overview
+
+Planned lesson 3 of 4 in Chapter 1 (What Computer Vision Is) of Computer Vision. Name the stages from image capture to decision in real systems.
+
+## Learning Objectives
+
+By the end of this lesson, learners should be able to:
+- Name the stages from image capture to decision in real systems.
+- Connect this lesson's topic to what came before, in simple, everyday language.
+
+## Concepts to Be Explained
+
+- pipeline thinking — define it on first use, in plain language, before using it further.
+- pixels to meaning — define it on first use, in plain language, before using it further.
+- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+
+## Teaching Sequence
+
+1. Open by connecting to the previous lesson (Why Vision Is Hard for Computers): why today's topic matters.
+2. Introduce pipeline thinking step by step with a concrete, everyday analogy.
+3. Work through a complete worked example, one small step at a time.
+4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
+5. Practise: the learner completes the exercise below before reading any answer guidance.
+6. Close with the knowledge check and the expected outcome.
+
+## Examples and Demonstrations
+
+Learners annotate a photo by hand with what a program would need to detect, and compare their notes with a pretrained model's output.
+ Demonstrations for this lesson focus on: Name the stages from image capture to decision in real systems.
+ Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+
+## Practical Exercise
+
+Work through a small, realistic example until you can name the stages from image capture to decision in real systems — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (How This Course Runs).
+
+## Knowledge Check
+
+- Can you, in your own words and without notes, name the stages from image capture to decision in real systems?
+- Restate pipeline thinking in one sentence a total beginner would understand.
+
+## Expected Learning Outcome
+
+After this lesson the learner can name the stages from image capture to decision in real systems, and is ready for How This Course Runs.
+
+## References
+
+- OpenCV official documentation and tutorials (docs.opencv.org) — the classical chapters.
+- PyTorch official tutorials on computer vision (pytorch.org/tutorials).
+- Szeliski's Computer Vision: Algorithms and Applications (free online draft at szeliski.org).
+- The Deep Learning course in this domain for the neural foundations this course reuses.
