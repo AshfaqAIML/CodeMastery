@@ -19,6 +19,8 @@ uploads/
 # Content library (course seeds + source books — DB is seeded from a local
 # checkout, never from the Vercel build context)
 content/
+# Canonical course manuscript library (GitHub-facing; same rationale as content/)
+courses/
 # Content tooling (Python/DOCX import pipelines run locally)
 tools/
 # Dev artifacts kept for reference only
