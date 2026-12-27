@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 6 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 11 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -74,25 +74,25 @@ Learners who complete the course will be able to:
 
 ### Chapter 3 — Arrays and Dynamic Arrays
 
-- **Directory:** `chapters/03-arrays-and-dynamic-arrays`
-- **Purpose:** Master the default structure of daily programming: contiguous storage, indexing, resizing and multidimensional layouts.
+- **Directory:** \`chapters/03-arrays-and-dynamic-arrays\`
+- **Purpose:** Master contiguous storage, indexing, resizing and multidimensional layouts, then use workload and memory reasoning to choose arrays appropriately.
 - **Learning objectives:**
-  - Explain index arithmetic and predict the address of any element.
+  - Explain zero-based index arithmetic and calculate addresses under stated assumptions.
   - Contrast rectangular and jagged layouts and traverse each correctly.
-  - Implement a resizable array and explain amortised constant appends.
-  - Solve three representative array problems and analyse each solution's cost.
-  - …plus 1 more lesson objectives recorded in the chapter file.
-- **Concepts:** indexing; resizable arrays; multidimensional layout; cache locality.
+  - Implement a dynamic array and explain amortised constant appends.
+  - Solve representative array problems and analyse time and extra space.
+  - Explain cache locality and identify workloads where arrays are a strong choice.
+- **Concepts:** indexing; address arithmetic; insertion and deletion shifts; rectangular and jagged arrays; row-major layout; dynamic arrays; capacity and resizing; prefix sums; two pointers; cache locality.
 - **Lessons:**
-  - 1. Array Mechanics and Indexing *(planned)*
-  - 2. Multidimensional and Jagged Arrays *(planned)*
-  - 3. Dynamic Arrays and Resizing *(planned)*
-  - 4. Array Problem Walkthrough *(planned)*
-  - 5. When Arrays Win *(planned)*
-- **Practical work:** Learners implement a dynamic array from scratch, including growth doubling, and compare its amortised cost with theory.
-- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+  - 1. Array Mechanics and Indexing *(completed)*
+  - 2. Multidimensional and Jagged Arrays *(completed)*
+  - 3. Dynamic Arrays and Resizing *(completed)*
+  - 4. Array Problem Walkthrough *(completed)*
+  - 5. When Arrays Win *(completed)*
+- **Practical work:** Learners implement a dynamic array from scratch, test growth and boundary cases, solve array exercises using scans, two pointers and prefix sums, and defend structure choices.
+- **Assessment:** chapter knowledge check covers indexing, row-major offsets, jagged traversal, resizing, amortised analysis, array patterns and structure selection.
 - **Dependencies:** Chapter 2 (Complexity Foundations)
-- **Expected competencies:** Can you, in your own words and without notes, explain index arithmetic and predict the address of any element?
+- **Expected competencies:** Can you calculate array positions, implement a resizable array, solve common array tasks and justify when array-based storage fits a workload?
 
 ### Chapter 4 — Linked Lists in Depth
 
