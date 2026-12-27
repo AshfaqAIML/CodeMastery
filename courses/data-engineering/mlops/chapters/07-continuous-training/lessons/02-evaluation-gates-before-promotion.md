@@ -1,0 +1,61 @@
+---
+lesson_id: MLOPS-CH07-L02
+title: "Evaluation Gates before Promotion"
+chapter_id: MLOPS-CH07
+course_id: MLOPS
+status: planned
+order: 2
+---
+
+# Evaluation Gates before Promotion
+
+## Lesson Overview
+
+Planned lesson 2 of 4 in Chapter 7 (Continuous Training) of MLOps. Block promotion until the new model beats the champion on the gate.
+
+## Learning Objectives
+
+By the end of this lesson, learners should be able to:
+- Block promotion until the new model beats the champion on the gate.
+- Connect this lesson's topic to what came before, in simple, everyday language.
+
+## Concepts to Be Explained
+
+- retraining triggers — define it on first use, in plain language, before using it further.
+- evaluation gates — define it on first use, in plain language, before using it further.
+- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+
+## Teaching Sequence
+
+1. Open by connecting to the previous lesson (What Should Trigger Retraining): why today's topic matters.
+2. Introduce retraining triggers step by step with a concrete, everyday analogy.
+3. Work through a complete worked example, one small step at a time.
+4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
+5. Practise: the learner completes the exercise below before reading any answer guidance.
+6. Close with the knowledge check and the expected outcome.
+
+## Examples and Demonstrations
+
+Learners wire a scheduled retraining job with gates and write the runbook for its failures.
+ Demonstrations for this lesson focus on: Block promotion until the new model beats the champion on the gate.
+ Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+
+## Practical Exercise
+
+Work through a small, realistic example until you can block promotion until the new model beats the champion on the gate — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Levels of Automation, Honestly).
+
+## Knowledge Check
+
+- Can you, in your own words and without notes, block promotion until the new model beats the champion on the gate?
+- Restate retraining triggers in one sentence a total beginner would understand.
+
+## Expected Learning Outcome
+
+After this lesson the learner can block promotion until the new model beats the champion on the gate, and is ready for Levels of Automation, Honestly.
+
+## References
+
+- Machine Learning Engineering, by Andriy Burkov — a practical, compact reference.
+- Designing Machine Learning Systems, by Chip Huyen — the production-ML book.
+- Google's Rules of Machine Learning (developers.google.com/machine-learning/guides/rules-of-ml) — free, field-tested guidance.
+- MLflow documentation (mlflow.org) for tracking and pipeline hands-on work.

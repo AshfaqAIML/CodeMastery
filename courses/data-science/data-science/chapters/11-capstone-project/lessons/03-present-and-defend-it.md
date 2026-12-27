@@ -1,0 +1,61 @@
+---
+lesson_id: DATA-SCIENCE-CH11-L03
+title: "Present and Defend It"
+chapter_id: DATA-SCIENCE-CH11
+course_id: DATA-SCIENCE
+status: planned
+order: 3
+---
+
+# Present and Defend It
+
+## Lesson Overview
+
+Planned lesson 3 of 3 in Chapter 11 (Capstone Project) of Data Science. Present findings and withstand challenge from a non-technical audience.
+
+## Learning Objectives
+
+By the end of this lesson, learners should be able to:
+- Present findings and withstand challenge from a non-technical audience.
+- Connect this lesson's topic to what came before, in simple, everyday language.
+
+## Concepts to Be Explained
+
+- defensible findings — define it on first use, in plain language, before using it further.
+- end-to-end analysis — define it on first use, in plain language, before using it further.
+- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+
+## Teaching Sequence
+
+1. Open by connecting to the previous lesson (Do the Full Analysis): why today's topic matters.
+2. Introduce defensible findings step by step with a concrete, everyday analogy.
+3. Work through a complete worked example, one small step at a time.
+4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
+5. Practise: the learner completes the exercise below before reading any answer guidance.
+6. Close with the knowledge check and the expected outcome.
+
+## Examples and Demonstrations
+
+Learners deliver the full package: cleaned data, reproducible analysis, decision deck and a defence session.
+ Demonstrations for this lesson focus on: Present findings and withstand challenge from a non-technical audience.
+ Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+
+## Practical Exercise
+
+Work through a small, realistic example until you can present findings and withstand challenge from a non-technical audience — then repeat it once from scratch, without help.
+
+## Knowledge Check
+
+- Can you, in your own words and without notes, present findings and withstand challenge from a non-technical audience?
+- Restate defensible findings in one sentence a total beginner would understand.
+
+## Expected Learning Outcome
+
+After this lesson the learner can present findings and withstand challenge from a non-technical audience, and is ready for the chapter's knowledge check and the next chapter.
+
+## References
+
+- Python for Data Analysis, 3rd edition, by Wes McKinny — free online (wesmckinney.com/book) and authoritative for the pandas chapters.
+- Storytelling with Data, by Cole Nussbaumer Knaflic — for the communication chapters.
+- The Fresher to Job-Ready Data Analyst course in this repository for a career-oriented companion path.
+- The SQL and Machine Learning courses in this library for the specialisations this course hands off to.

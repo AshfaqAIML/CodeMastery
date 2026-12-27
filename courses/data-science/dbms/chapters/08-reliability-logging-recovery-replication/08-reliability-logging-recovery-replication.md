@@ -1,0 +1,71 @@
+---
+chapter_id: DBMS-CH08
+chapter_number: 8
+title: "Reliability: Logging, Recovery, Replication"
+course_id: DBMS
+status: planned
+difficulty: "intermediate"
+order: 8
+---
+
+# Chapter 8 — Reliability: Logging, Recovery, Replication
+
+## Chapter Overview
+
+Learn why databases survive crashes: write-ahead logging, checkpointing, backups and replication concepts.
+
+## Why This Chapter Matters
+
+This chapter builds directly on Transactions and Isolation (Chapter 7). Learn why databases survive crashes: write-ahead logging, checkpointing, backups and replication concepts. Later chapters assume everything taught here.
+
+## Learning Objectives
+
+By the end of this chapter, learners should be able to:
+- Explain how the log records intent before data changes and why that wins.
+- Explain redo and undo recovery from a crash, step by step.
+- Take a consistent backup and prove it by restoring it.
+- Explain primary/standby replication and what it does and does not guarantee.
+
+## Prerequisites
+
+Chapter 7 (Transactions and Isolation). Each lesson below states its own starting point.
+
+## Chapter Concepts
+
+1. write-ahead logging
+2. checkpoints
+3. backup and restore
+4. replication
+
+## Lessons
+
+1. [Write-Ahead Logging](./lessons/01-write-ahead-logging.md) — status: planned
+2. [Crash Recovery](./lessons/02-crash-recovery.md) — status: planned
+3. [Backup and Restore, Practiced](./lessons/03-backup-and-restore-practiced.md) — status: planned
+4. [Replication Concepts](./lessons/04-replication-concepts.md) — status: planned
+
+## Practical Activities
+
+Learners crash a database mid-transaction and watch the recovery replay, then restore a backup for real.
+
+## Knowledge Check
+
+A learner has mastered this chapter when they can:
+- Can you, in your own words and without notes, explain how the log records intent before data changes and why that wins?
+- Can you, in your own words and without notes, explain redo and undo recovery from a crash, step by step?
+- Can you, in your own words and without notes, take a consistent backup and prove it by restoring it?
+- Can you, in your own words and without notes, explain primary/standby replication and what it does and does not guarantee?
+
+## Key Takeaways
+
+- write-ahead logging — taught, practised and checked in this chapter.
+- checkpoints — taught, practised and checked in this chapter.
+- backup and restore — taught, practised and checked in this chapter.
+- replication — taught, practised and checked in this chapter.
+
+## Further Reading
+
+- Database System Concepts, by Silberschatz, Korth and Sudarshan — the standard reference text.
+- Use the Index, Luke (use-the-index-luke.com) — free, excellent on indexes and query plans.
+- PostgreSQL official documentation (postgresql.org/docs) — the open-source reference the course uses hands-on.
+- The SQL course in this domain for the query-language skills this course builds on.
