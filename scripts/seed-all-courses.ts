@@ -74,3 +74,25 @@ if (failed.length > 0) {
   process.exit(1)
 }
 console.log("  all course seeds applied ✓")
+
+// Final pass: point the affected base-path steps (prisma/seed.ts) at the
+// real replacement courses. The base seed runs before the course seeds, so
+// steps that reference course-only subjects (python-engineering,
+// html-foundations, javascript-mastery, computer-networking) can only be
+// linked now that all subjects exist. Idempotent — see src/lib/catalog-cleanup.ts.
+if (!process.env.DATABASE_URL) {
+  console.error("DATABASE_URL is not set — skipping learning-path step rewiring")
+  process.exit(1)
+}
+{
+  const { PrismaClient } = await import("@prisma/client")
+  const { PrismaPg } = await import("@prisma/adapter-pg")
+  const { rewirePathSteps } = await import("../src/lib/catalog-cleanup")
+  const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) })
+  try {
+    const rewired = await rewirePathSteps(db)
+    console.log(`  learning-path steps rewired: ${rewired}`)
+  } finally {
+    await db.$disconnect()
+  }
+}
