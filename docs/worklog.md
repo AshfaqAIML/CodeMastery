@@ -1739,3 +1739,20 @@ Work Log:
 
 Stage Summary:
 - Repository side complete. Live-site rollout (production seed + verification) recorded in the next entry.
+
+---
+Task ID: OUTLINE-PREVIEWS-PROD-ROLLOUT
+Agent: Principal Architect (main)
+Task: Production rollout and live verification of the chapter-outline previews
+
+Work Log:
+- Production client alignment: extended scripts/seed-course-outlines.ts to use the PrismaNeon adapter for Neon serverless Postgres (mirroring src/lib/db.ts, which is what production runs), PrismaPg for other PostgreSQL URLs, plain client for SQLite. Production DATABASE_URL obtained via the Vercel API + CLI (project-scoped token, team scope) and stored outside the repository with 0600 permissions; never printed, never committed.
+- Pre-flight dry run against the production database (read-only): 42 courses, ~1,831 preview lessons, ~65 published lesson moves; published-content check flagged exactly 1 pre-existing difference — c-programming/introduction-to-c (production copy is missing one double-quote inside a code span at char 2607; same length 5,538, different hash). Verified this artifact predates this task (identical mismatch before any write) and belongs to the known editorial-artifact class documented in the transformation final report. The seed never rewrites published lessons, so production content was left exactly as-is.
+- Staged rollout: seeded mobile-development alone, then verified live before proceeding (10 chapters / 38 lessons visible; published intro lesson intact; preview lesson page showing the honest coming-soon note and objectives).
+- Full rollout: all 42 coming-soon courses seeded — 487 chapter modules, 65 published intro lessons placed into their designed chapters, 1,831 preview lessons created, 42 superseded stub modules removed.
+- Production audit: bun scripts/seed-course-outlines.ts --verify against the production database: 41/42 pass; the single finding is the pre-existing c-programming content artifact described above (not caused or changed by this work).
+- Live verification sweep (API): 73 subjects (unchanged), /api/health ok, homepage HTTP 200; all 42 designed course structures match the design exactly (module titles, lesson titles and order); all published lessons from the pre-task snapshots still present with identical titles and summaries (mobile-development, sql, devops, ai-agents, c-programming, frontend-development); published content spot checks intact (sql/joins); complete courses untouched (agentic-ai 2 modules/31 lessons, python-engineering 6/69, software-engineering 2/13, english 1/5, statuses unchanged).
+- Vercel: push of commit cf76429 deployed as dpl_6DGy4HGp7VKznL6rjV7N5FPLh2yv -> READY (build verified via the Vercel API with the commit SHA matched).
+
+Stage Summary:
+- The 42 coming-soon courses now show their complete designed chapter structure on the live website as an honest preview (titles and objectives only, never fake content), while every piece of published content is preserved verbatim. Files touched in this stage: scripts/seed-course-outlines.ts (Neon adapter support), docs/worklog.md.

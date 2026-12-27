@@ -42,12 +42,15 @@
  * Database support:
  *   - PostgreSQL (DATABASE_URL=postgresql://…) via the PrismaPg adapter,
  *     identical to the other deployment seeds — this is the production path.
+ *   - Neon serverless Postgres via the PrismaNeon adapter (mirrors
+ *     src/lib/db.ts) when the URL points at neon.tech.
  *   - Local SQLite (DATABASE_URL=file:…) via a plain PrismaClient, so the
  *     script can be exercised against prisma/schema.sqlite.prisma in dev.
  */
 
 import { PrismaClient } from "@prisma/client"
 import { PrismaPg } from "@prisma/adapter-pg"
+import { PrismaNeon } from "@prisma/adapter-neon"
 import "dotenv/config"
 import { subjectsPart1 } from "../prisma/seed-subjects-1"
 import { subjectsPart2 } from "../prisma/seed-subjects-2"
@@ -155,6 +158,11 @@ function resolveLessonSlug(title: string, used: Set<string>): string {
 function createClient(): PrismaClient {
   const url = process.env.DATABASE_URL ?? ""
   if (url.startsWith("file:")) return new PrismaClient() // local SQLite dev
+  // Neon serverless Postgres — mirror the production client (src/lib/db.ts)
+  // so pooled endpoints and TLS behave identically.
+  if (url.startsWith("neon://") || /neon\.tech/.test(url)) {
+    return new PrismaClient({ adapter: new PrismaNeon({ connectionString: url }) })
+  }
   return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) })
 }
 
