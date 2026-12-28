@@ -37,6 +37,8 @@ By the end of this lesson, you should be able to:
 
 ## What does it mean when branches disagree?
 
+![Local and remote histories diverge after a shared base; fast-forward-only refuses, merge preserves both histories, and rebase replays local work as a new commit.](./04-diverged-history-strategies.svg)
+
 Imagine that you cloned a repository. Your local branch `main` and the remote-tracking branch `origin/main` initially point to the same commit.
 
 A teammate pushes a new commit to GitHub. You make a different commit locally before fetching.
