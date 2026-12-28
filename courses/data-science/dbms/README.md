@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 26 completed manuscripts · 18 planned lessons · site status: **coming soon**.
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 27 completed manuscripts · 17 planned lessons · site status: **coming soon**.
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -31,7 +31,7 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 7 are complete at manuscript level. Chapter 7 has four completed learner-facing manuscripts. Across the course, 26 lessons have completed manuscripts and 18 lessons remain `planned`; each planned file records what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 7 are complete at manuscript level. Chapter 8 is in progress: Lesson 1 is a completed learner-facing manuscript; Lessons 2–4 remain planned. Across the course, 27 lessons have completed manuscripts and 17 lessons remain `planned`; each planned file records what must be taught, in what sequence, with which activities.
 
 ## Chapter-Generation Instructions
 
