@@ -3,59 +3,149 @@ lesson_id: DATA-STRUCTURES-CH12-L03
 title: "Reading Library Documentation"
 chapter_id: DATA-STRUCTURES-CH12
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
 order: 3
 ---
 
 # Reading Library Documentation
 
-## Lesson Overview
+## Why this matters
 
-Planned lesson 3 of 4 in Chapter 12 (Choosing the Right Structure) of Data Structures. Predict a library structure's behaviour from its documented complexity.
+Professional programmers rarely build every data structure from scratch. They use standard libraries and third-party packages. But choosing a container by its name alone is risky. Documentation explains what operations are available, what they cost, how ordering works and which guarantees are provided.
 
-## Learning Objectives
+Reading documentation is the skill of turning a library's description and complexity table into a prediction about how your program will behave.
 
-By the end of this lesson, learners should be able to:
-- Predict a library structure's behaviour from its documented complexity.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+## Learning objectives
 
-## Concepts to Be Explained
+- Find the relevant section of official library documentation.
+- Read operation complexity and understand its qualifiers.
+- Identify ordering, invalidation, duplicate and error-handling rules.
+- Compare Python and C++ container guarantees without assuming they are identical.
 
-- time-space trade-offs — define it on first use, in plain language, before using it further.
-- operation analysis — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+## Read the contract
 
-## Teaching Sequence
+A library container has a **contract**: the behaviour that users can rely on. A contract may describe:
+- Which values it stores.
+- How items are accessed.
+- Whether duplicates are allowed.
+- Whether order is preserved or sorted.
+- Whether keys must be unique.
+- The complexity of common operations.
+- What happens when an operation fails.
+- Whether references, pointers or iterators remain valid after modification.
 
-1. Open by connecting to the previous lesson (Time-Space Trade-offs): why today's topic matters.
-2. Introduce time-space trade-offs step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+An **iterator** is an object used to move through a collection, similar to a bookmark that advances from one item to the next. Some operations can invalidate iterators, meaning an old iterator may no longer be safe to use.
 
-## Examples and Demonstrations
+![A checklist for extracting guarantees from library documentation.](./03-documentation-reading-checklist.svg)
 
-Learners work four real case studies end to end, presenting their structure choice and its complexity defence.
- Demonstrations for this lesson focus on: Predict a library structure's behaviour from its documented complexity.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+## Example: Python list and set
 
-## Practical Exercise
+The Python list documentation describes an ordered, mutable sequence. A list supports indexing and slicing, and can contain duplicates. The set documentation describes an unordered collection of distinct hashable objects, designed for membership testing and set operations.
 
-Work through a small, realistic example until you can predict a library structure's behaviour from its documented complexity — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Case Studies in Structure Choice).
+~~~python
+items = ["pear", "apple", "pear"]
+unique = set(items)
 
-## Knowledge Check
+print(items[0])          # positional access
+print("apple" in unique) # membership test
+print(unique)            # no promised sorted order
+~~~
 
-- Can you, in your own words and without notes, predict a library structure's behaviour from its documented complexity?
-- Restate time-space trade-offs in one sentence a total beginner would understand.
+Do not infer alphabetical order from a set's output. If order is required, sort explicitly.
 
-## Expected Learning Outcome
+Python's official documentation describes behaviour, while the Python wiki's complexity table gives common implementation costs. Treat implementation-specific complexity notes as guidance for the relevant Python implementation and version, not as a universal language guarantee.
 
-After this lesson the learner can predict a library structure's behaviour from its documented complexity, and is ready for Case Studies in Structure Choice.
+## Example: choosing a C++ container
 
-## References
+The C++ standard library offers several containers with different contracts.
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+| Container | Typical strength | Important detail |
+|---|---|---|
+| std::vector | Fast indexed access and compact storage | Insertion in the middle shifts elements; reallocation can invalidate references and iterators |
+| std::list | Insertion and deletion at a known position | No constant-time random indexing; extra node memory |
+| std::deque | Fast access by index and efficient operations at both ends | Storage is not one single contiguous block |
+| std::map | Ordered key-value lookup | Search, insertion and deletion are logarithmic |
+| std::unordered_map | Hash-based key-value lookup | Average constant-time operations; worst case can be linear |
+| std::priority_queue | Access to the largest element by default | Does not expose all elements in sorted order |
+
+A container's complexity is only one part of the contract. For example, a vector may be preferable to a list even when both can insert at a position, because vector's contiguous storage often gives better iteration performance. But vector's middle insertion requires shifting elements.
+
+## How to inspect documentation
+
+Use this repeatable process:
+
+1. Open the official documentation for the language and version you use.
+2. Confirm the container's purpose and supported value types.
+3. Find the exact operation you plan to call.
+4. Read its complexity, including words such as average, amortised, worst-case or logarithmic.
+5. Check ordering and duplicate rules.
+6. Check invalidation rules if you store iterators, references or pointers.
+7. Check exceptions, return values and boundary behaviour.
+8. Build a small test for assumptions that matter to your application.
+
+Do not rely on an old blog post when current official documentation is available. Version differences can change APIs, guarantees or implementation details.
+
+## Complexity words matter
+
+- **Average-case:** expected cost over a stated distribution or model.
+- **Worst-case:** an upper bound for the most expensive allowed input.
+- **Amortised:** a bound averaged over a sequence of operations, even if individual operations sometimes cost more.
+- **Constant time:** cost does not grow with input size under the stated model; it does not mean zero time.
+- **Invalidation:** an iterator, pointer or reference no longer refers safely to the expected element.
+
+For a hash map, “average constant time” does not mean every lookup is guaranteed O(1). Collisions can make an operation slower. For a dynamic array, append is often amortised O(1), but an individual append that triggers reallocation can take O(n).
+
+## Practical exercise
+
+For a small program that stores unique usernames and needs fast membership checks:
+
+1. Find the official Python documentation for set.
+2. Find the official C++ documentation for std::unordered_set.
+3. Record whether duplicates are stored.
+4. Record the stated complexity of membership testing.
+5. Identify whether order is guaranteed.
+6. Explain what you would use if sorted iteration became a requirement.
+
+### Answer guidance
+
+Both set abstractions store unique keys and support membership checks. Python set iteration order is not a sorted-order guarantee. C++ unordered containers do not maintain sorted order and describe average and worst-case complexity. If sorted iteration is required in C++, consider std::set; in Python, sort the values when producing the ordered output or use an appropriate maintained representation.
+
+## Common mistakes
+
+- Reading only the container name and not its contract.
+- Treating average-case complexity as a worst-case guarantee.
+- Assuming hash-based containers preserve sorted order.
+- Ignoring iterator and reference invalidation.
+- Copying complexity claims from another language or version.
+- Forgetting that a documented guarantee may be weaker than a particular observed implementation.
+
+## Summary
+
+Documentation is part of engineering, not an optional extra. Read the exact operation, complexity qualifiers, ordering rules, invalidation behaviour and version-specific details. Select a container based on its documented contract, then test the assumptions that matter to your program.
+
+## Key terminology
+
+- **Library:** Reusable code supplied by a language or package.
+- **Contract:** The behaviour and guarantees users can rely on.
+- **Iterator:** An object used to traverse a collection.
+- **Invalidation:** Loss of validity of an iterator, reference or pointer after a change.
+- **Average-case complexity:** Expected cost under a stated model.
+- **Worst-case complexity:** Maximum cost over allowed inputs.
+- **Amortised complexity:** Cost bound averaged across a sequence of operations.
+- **Container:** A library type that stores and organises values.
+
+## Knowledge assessment
+
+1. Why should you read the contract rather than infer behaviour from a container's name?
+2. What does average O(1) mean for a hash map?
+3. Why can one dynamic-array append take O(n)?
+4. What is iterator invalidation?
+5. Which C++ container maintains keys in sorted order: std::map or std::unordered_map?
+6. Why must documentation be checked for the language version in use?
+
+## Further reading
+
+- Python data structures: https://docs.python.org/3/tutorial/datastructures.html
+- Python built-in types: https://docs.python.org/3/library/stdtypes.html
+- C++ containers library: https://en.cppreference.com/w/cpp/container
+- C++ container requirements: https://eel.is/c++draft/containers
