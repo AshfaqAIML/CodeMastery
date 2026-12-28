@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+  <title id="title">Two-phase locking growing and shrinking phases</title>
+  <desc id="desc">A timeline shows a transaction acquiring shared and exclusive locks during its growing phase, reaching a lock point when it acquires its final lock, then releasing locks during the shrinking phase. The transaction acquires no new locks after the first release.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#475569"/></marker>
+    <style>
+      .heading{font:700 22px system-ui,sans-serif;fill:#0f172a}
+      .label{font:700 17px system-ui,sans-serif;fill:#0f172a}
+      .body{font:15px system-ui,sans-serif;fill:#334155}
+      .small{font:13px system-ui,sans-serif;fill:#475569}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .grow{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+      .shrink{fill:#fff7ed;stroke:#c2410c;stroke-width:2}
+      .point{fill:#f0fdf4;stroke:#15803d;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1080" height="560" rx="18" fill="#ffffff"/>
+  <text x="540" y="42" class="heading" text-anchor="middle">Two-Phase Locking (2PL)</text>
+  <text x="540" y="72" class="body" text-anchor="middle">A transaction acquires all required locks before it starts releasing any.</text>
+  <text x="55" y="132" class="label">Locks held</text>
+  <path d="M90 460 V160" class="line"/>
+  <path d="M90 460 H1010" class="line"/>
+  <text x="1008" y="491" class="small" text-anchor="end">Time →</text>
+  <path d="M120 455 L120 405 L250 405 L250 350 L380 350 L380 290 L510 290 L510 230 L620 230 L620 290 L750 290 L750 350 L880 350 L880 405 L970 405" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M620 230 L620 150" stroke="#15803d" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <circle cx="620" cy="230" r="8" class="point"/>
+  <rect x="145" y="170" width="310" height="65" rx="12" class="grow"/>
+  <text x="300" y="197" class="label" text-anchor="middle">Growing phase</text>
+  <text x="300" y="219" class="small" text-anchor="middle">Acquire locks; do not release</text>
+  <rect x="655" y="170" width="310" height="65" rx="12" class="shrink"/>
+  <text x="810" y="197" class="label" text-anchor="middle">Shrinking phase</text>
+  <text x="810" y="219" class="small" text-anchor="middle">Release locks; acquire no new locks</text>
+  <text x="620" y="130" class="label" text-anchor="middle">Lock point</text>
+  <text x="620" y="152" class="small" text-anchor="middle">Final lock acquired</text>
+  <text x="300" y="282" class="small" text-anchor="middle">Lock A</text>
+  <text x="430" y="322" class="small" text-anchor="middle">Lock B</text>
+  <text x="540" y="202" class="small" text-anchor="middle">Lock C</text>
+  <text x="680" y="322" class="small" text-anchor="middle">Release A</text>
+  <text x="810" y="382" class="small" text-anchor="middle">Release B</text>
+  <text x="925" y="435" class="small" text-anchor="middle">Release C</text>
+  <rect x="140" y="510" width="800" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="540" y="532" class="body" text-anchor="middle">After the first release, acquiring another lock would violate 2PL.</text>
+</svg>
