@@ -46,6 +46,8 @@ This is important: your laptop is not simply a live window into GitHub. It has i
 
 ## What is a remote name?
 
+![A developer's local repository is connected to a hosted remote using a local name such as origin. Push sends local commits to the remote; fetch updates remote-tracking references.](./01-local-remote-map.svg)
+
 A remote name is a short label Git uses for a repository address.
 
 The most common default name is `origin`. When you clone a repository, Git usually creates a remote named `origin` that points to the repository you cloned.
@@ -268,7 +270,7 @@ This indicates that local `main` is configured to track `origin/main`. The abbre
 You can also inspect the upstream of the current branch:
 
 ~~~bash
-git rev-parse --abbrev-ref --symbolic-full-name @{upstream}
+git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}'
 ~~~
 
 If Git says the branch has no upstream configured, that is not necessarily an error. A newly created local branch may not yet track a remote branch.
