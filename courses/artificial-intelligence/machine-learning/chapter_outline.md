@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 22 completed manuscripts, 22 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 26 completed manuscripts, 18 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -161,22 +161,26 @@ Learners who complete the course will be able to:
 ### Chapter 7 — Learning without Labels
 
 - **Directory:** `chapters/07-learning-without-labels`
-- **Purpose:** Discover structure when no answers exist: clustering, dimensionality reduction and anomaly detection.
+- **Purpose:** Discover structure when no answers exist: clustering, dimensionality reduction and anomaly detection, while learning to interpret unsupervised results carefully.
 - **Learning objectives:**
-  - Explain unsupervised learning and the questions it can honestly answer.
-  - Run k-means by hand on toy data, then on real data with a k-selection strategy.
-  - Compress many features into a few honest directions and plot them.
-  - Flag unusual examples with distance and density ideas and verify by hand.
-- **Concepts:** unsupervised learning; k-means; PCA intuition; anomaly detection.
+  - Explain the difference between supervised learning and unsupervised learning.
+  - Identify clustering, dimensionality reduction and anomaly detection as different tasks.
+  - Carry out k-means assignment and centroid updates by hand.
+  - Compare candidate cluster counts with inertia, silhouette, cluster size and domain interpretation.
+  - Explain principal components and cumulative explained variance.
+  - Scale numerical features thoughtfully and fit PCA without including test information.
+  - Explain distance-based and local-density anomaly detection.
+  - Distinguish outlier detection from novelty detection and review alerts responsibly.
+- **Concepts:** unlabelled data; unsupervised learning; clustering; k-means; centroids; inertia; elbow inspection; silhouette score; dimensionality reduction; Principal Component Analysis; principal components; explained variance; outlier detection; novelty detection; Local Outlier Factor; Isolation Forest; contamination and review thresholds.
 - **Lessons:**
-  - 1. Learning without Labels *(planned)*
-  - 2. Clustering with k-Means *(planned)*
-  - 3. Seeing Structure: PCA, Gently *(planned)*
-  - 4. Anomaly Detection *(planned)*
-- **Practical work:** Learners cluster a real customer dataset, name the clusters from their features and flag outliers.
+  - 1. Learning without Labels *(completed)*
+  - 2. Clustering with k-Means *(completed)*
+  - 3. Seeing Structure: PCA, Gently *(completed)*
+  - 4. Anomaly Detection *(completed)*
+- **Practical work:** Learners explore unlabelled customer or sensor data, compare k-means solutions, project a multi-feature dataset into two PCA components, and use a novelty detector to flag unusual new examples for review.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Neural Networks, Gently)
-- **Expected competencies:** Can you, in your own words and without notes, explain unsupervised learning and the questions it can honestly answer?
+- **Expected competencies:** Can you discover groups, compress a dataset and identify unusual observations without treating an algorithm's output as an unquestionable real-world label?
 
 ### Chapter 8 — The Practical Workflow
 
