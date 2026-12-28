@@ -130,7 +130,8 @@ Compare it with:
 -- Applies a function to the stored column
 SELECT order_id, ordered_on
 FROM orders
-WHERE EXTRACT(MONTH FROM ordered_on) = 6;
+WHERE EXTRACT(YEAR FROM ordered_on) = 2026
+  AND EXTRACT(MONTH FROM ordered_on) = 6;
 ~~~
 
 The second query asks PostgreSQL to calculate a month value from each date for the comparison. A plain index on `ordered_on` may not support that expression in the same direct way as the range condition. PostgreSQL can use an expression index when a workload justifies it, but the direct range form is usually the simpler starting point.
@@ -463,7 +464,8 @@ The primary key already supports the lookup. Compare row width and output requir
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT order_id, ordered_on
 FROM orders
-WHERE EXTRACT(MONTH FROM ordered_on) = 6;
+WHERE EXTRACT(YEAR FROM ordered_on) = 2026
+  AND EXTRACT(MONTH FROM ordered_on) = 6;
 
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT order_id, ordered_on
