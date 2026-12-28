@@ -161,6 +161,18 @@ Avoid opening a transaction and then waiting for a human to respond, downloading
 
 In PostgreSQL, `BEGIN` starts an explicit transaction block.
 
+Create two practice accounts before trying the transfer examples. The balance constraint prevents an account from being stored with a negative balance:
+
+```sql
+CREATE TABLE accounts (
+    account_id text PRIMARY KEY,
+    balance numeric(12, 2) NOT NULL CHECK (balance >= 0)
+);
+
+INSERT INTO accounts (account_id, balance)
+VALUES ('A-100', 2500.00), ('B-200', 1000.00);
+```
+
 The following example is deliberately small:
 
 ```sql
@@ -706,7 +718,23 @@ You have completed the lab when you can explain the outcomes without looking at 
 
 A user changes their email address and phone number in an account settings page. The application stores both values in the same customer row, so a single UPDATE may be enough.
 
-However, suppose the application also writes a row to a separate audit table. The application wants both the customer update and the audit record to exist together.
+For this example, extend the practice customer table and create an audit table first:
+
+```sql
+ALTER TABLE customers
+    ADD COLUMN email text,
+    ADD COLUMN phone text;
+
+CREATE TABLE customer_audit (
+    audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    customer_id integer NOT NULL REFERENCES customers(customer_id),
+    event_type text NOT NULL,
+    event_description text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+```
+
+Now both the customer update and the audit record can be tested in one transaction:
 
 ```sql
 BEGIN;
