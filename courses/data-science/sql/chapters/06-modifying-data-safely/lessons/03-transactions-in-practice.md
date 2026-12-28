@@ -130,6 +130,10 @@ The order of the steps is important:
 4. Commit only when the result is correct.
 5. Roll back instead when the result is wrong.
 
+The workflow is shown below. The important decision is to verify the result before choosing either COMMIT or ROLLBACK.
+
+![Safe transaction workflow from BEGIN through change and verification to COMMIT or ROLLBACK](../assets/safe-transaction-workflow.svg)
+
 ## A Transaction Can Contain Several Statements
 
 The real value of a transaction is that related changes can succeed or fail together.
