@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 49 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 52 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -288,9 +288,9 @@ Learners who complete the course will be able to:
   - Benchmark both structures against built-in equivalents and explain the gaps.
 - **Concepts:** integration; from-scratch implementation; benchmarking against built-ins.
 - **Lessons:**
-  - 1. Build a Dynamic Array Library *(planned)*
-  - 2. Build a Hash Map from Scratch *(planned)*
-  - 3. Benchmark and Compare Your Structures *(planned)*
+  - 1. Build a Dynamic Array Library *(completed)*
+  - 2. Build a Hash Map from Scratch *(completed)*
+  - 3. Benchmark and Compare Your Structures *(completed)*
 - **Practical work:** Learners build, test and benchmark a dynamic array and a hash map, then write a short comparison report.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 12 (Choosing the Right Structure)
