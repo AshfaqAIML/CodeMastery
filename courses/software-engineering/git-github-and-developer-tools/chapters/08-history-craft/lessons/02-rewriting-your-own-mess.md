@@ -37,7 +37,7 @@ By the end of this lesson, you should be able to:
 
 ## Prerequisites
 
-You should understand commit ancestry and safe rebasing from Lesson 1. You should have a disposable repository for the practical examples and know how to inspect the history with `git log).
+You should understand commit ancestry and safe rebasing from Lesson 1. You should have a disposable repository for the practical examples and know how to inspect the history with `git log`).
 
 ## Before editing history: protect the work
 
@@ -69,7 +69,7 @@ Suppose you want to review the last four commits on your current feature branch.
 git rebase -i HEAD~4
 ~~~
 
-Git opens a text editor showing a todo list. Each line normally begins with a command such as `pick) followed by the commit identifier and message.
+Git opens a text editor showing a todo list. Each line normally begins with a command such as `pick`) followed by the commit identifier and message.
 
 A simplified example:
 
@@ -84,7 +84,7 @@ The list is ordered from the oldest selected commit at the top to the newest at 
 
 Do not delete the commit identifier or edit its hash. Change the action word or reorder complete lines according to the intended result. Save and close the editor to begin the operation.
 
-The range matters. `HEAD~4) means the parent of the oldest commit in the selected four-commit sequence. If you choose the wrong boundary, you may rewrite too much or too little. Inspect the history first and practise with a disposable branch.
+The range matters. `HEAD~4`) means the parent of the oldest commit in the selected four-commit sequence. If you choose the wrong boundary, you may rewrite too much or too little. Inspect the history first and practise with a disposable branch.
 
 ## Understand the todo commands
 
@@ -92,18 +92,18 @@ Interactive rebase uses a small set of instructions.
 
 | Instruction | Meaning |
 |---|---|
-| `pick) | Keep the commit as a commit in the rewritten sequence. |
-| `reword) | Keep the change but edit its commit message. |
-| `edit) | Stop after applying the commit so you can amend it or change its contents. |
-| `squash) | Combine the commit with the previous picked commit and allow the combined message to be edited. |
-| `fixup) | Combine the commit with the previous commit and discard the fix-up commit's message. |
-| `drop) | Remove the commit's patch from the rewritten sequence. |
+| `pick`) | Keep the commit as a commit in the rewritten sequence. |
+| `reword`) | Keep the change but edit its commit message. |
+| `edit`) | Stop after applying the commit so you can amend it or change its contents. |
+| `squash`) | Combine the commit with the previous picked commit and allow the combined message to be edited. |
+| `fixup`) | Combine the commit with the previous commit and discard the fix-up commit's message. |
+| `drop`) | Remove the commit's patch from the rewritten sequence. |
 
 These instructions affect the commits selected for the rebase. They do not mean that Git has erased every copy of an old commit object immediately, but you should never rely on old objects as permanent storage.
 
 ## Reword a commit message
 
-A commit message should explain the meaningful change. If a commit message is vague, use `reword):
+A commit message should explain the meaningful change. If a commit message is vague, use `reword`):
 
 ~~~text
 pick 31aa111 Add report data model
@@ -185,7 +185,7 @@ Do not reorder commits simply because the messages look nicer alphabetically.
 
 ## Edit or split a commit
 
-The `edit) instruction tells Git to stop after replaying a commit. You can then change the files or the commit message and amend the commit.
+The `edit`) instruction tells Git to stop after replaying a commit. You can then change the files or the commit message and amend the commit.
 
 A simple sequence is:
 
@@ -215,7 +215,7 @@ Do not split a commit if the smaller pieces would leave the project in a mislead
 
 ## Drop a commit
 
-The `drop) instruction removes a selected commit from the rewritten sequence. Use it only when you are certain that the change is not needed or has been superseded.
+The `drop`) instruction removes a selected commit from the rewritten sequence. Use it only when you are certain that the change is not needed or has been superseded.
 
 Dropping a commit can also remove changes that later commits depend on. Inspect the patch before choosing this action:
 
@@ -330,7 +330,7 @@ Create a disposable repository and make at least five commits:
 Then:
 
 1. Create a backup branch.
-2. Run `git log --oneline) and identify the commit range.
+2. Run `git log --oneline`) and identify the commit range.
 3. Use interactive rebase to reword the vague message.
 4. Squash one related correction.
 5. Use fixup for a small follow-up correction.
@@ -383,7 +383,7 @@ Create a backup branch first, inspect the exact range, review the todo list and 
 
 1. What does interactive rebase allow you to change?
 2. Why should you create a backup branch before a complex rewrite?
-3. What does `pick) mean in the todo list?
+3. What does `pick`) mean in the todo list?
 4. What is the difference between squash and fixup?
 5. When should you use reword?
 6. Why can reordering commits cause problems?
