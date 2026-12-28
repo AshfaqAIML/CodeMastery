@@ -34,8 +34,9 @@ Chapter 7 (Transactions and Isolation). Each lesson below states its own startin
 
 1. write-ahead logging
 2. checkpoints
-3. backup and restore
-4. replication
+3. crash recovery and transaction visibility
+4. backup and restore
+5. replication
 
 ## Lessons
 
