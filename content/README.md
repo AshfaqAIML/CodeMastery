@@ -103,6 +103,10 @@ them automatically. No structural change is needed to add courses.
   the superseded modules so a fresh database matches the live site.
 - **Kept stubs:** `agentic-ai` keeps its base-catalog intro module — base + course = the
   live content (31 lessons).
+- **Outline previews:** `scripts/seed-course-outlines.ts` now preserves any existing
+  non-placeholder lesson with a matching title, moving it into the designed chapter
+  without replacing its authored body or creating a duplicate preview row. This keeps
+  canonical Markdown adapters safe when the outline preview seed is rerun.
 - **Quizzes:** quiz answer keys live only in the database (the API never exposes them).
   When recovering content from the live site, quiz answers cannot be exported — see
   `content/computer-science/logic-building-cpp/README.md`.
