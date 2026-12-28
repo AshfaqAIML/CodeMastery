@@ -26,7 +26,7 @@ By the end of this lesson, you should be able to:
 
 - Distinguish searching for filenames from searching inside file contents.
 - Use built-in editor search and command-line search.
-- Use ripgrep (`rg`` for recursive project searches.
+- Use ripgrep (`rg`) for recursive project searches.
 - Use `git grep` to search tracked repository content.
 - Use PowerShell `Select-String` and Windows `findstr` when ripgrep is unavailable.
 - Search case-insensitively, use literal patterns, filter file types and show context.
