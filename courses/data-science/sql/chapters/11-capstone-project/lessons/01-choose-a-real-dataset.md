@@ -160,7 +160,7 @@ CREATE TABLE sql_capstone.online_retail_raw (
 
 Then, in the psql terminal, run this client command on one line:
 
-~~~sql
+~~~psql
 \copy sql_capstone.online_retail_raw (invoice_no_text, stock_code_text, description_text, quantity_text, invoice_date_text, unit_price_text, customer_id_text, country_text) FROM 'C:/datasets/online_retail.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 ~~~
 
