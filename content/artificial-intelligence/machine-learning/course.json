@@ -1,0 +1,22 @@
+{
+  "course": {
+    "slug": "machine-learning",
+    "name": "Machine Learning",
+    "tagline": "Teaching computers to learn from data.",
+    "description": "From linear regression to neural networks. Learn how machines learn — supervised, unsupervised, and the math behind it. A complete 12-chapter, 48-lesson beginner-to-competency course.",
+    "icon": "Brain",
+    "color": "oklch(0.72 0.16 162)",
+    "category": "AI/ML",
+    "order": 8,
+    "status": "COMPLETE"
+  },
+  "domain": "artificial-intelligence",
+  "codeLang": "python",
+  "defaultTags": [
+    "machine-learning",
+    "artificial-intelligence",
+    "scikit-learn"
+  ],
+  "minutesDefault": 20,
+  "sourceType": "canonical-markdown"
+}
