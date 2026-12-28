@@ -244,3 +244,13 @@ Big-O describes how work or memory grows as input size grows. Learn O(1), O(log 
 - Pat Morin, *Open Data Structures*: https://opendatastructures.org/
 - MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/
 - Mark Allen Weiss, *Data Structures and Algorithm Analysis*.
+
+## Visual Learning Lab
+
+![Conceptual curves compare constant, logarithmic, linear and quadratic growth as input size increases.](./01-growth-curves.svg)
+
+![A nested loop repeats n operations for each of n outer iterations, producing n squared work.](./01-operation-counting.svg)
+
+![Best-case, average-case and worst-case analysis describe different input-dependent amounts of work.](./01-case-analysis.svg)
+
+**Explore in 3D:** [Open the Complexity Foundations 3D Lab](../complexity-3d-lab.html#growth). Change input size and highlight individual growth curves. The graph is normalised to compare curve shapes, not exact instruction counts.
