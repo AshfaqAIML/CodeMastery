@@ -207,7 +207,7 @@ Common endpoint symbols include:
 | Endpoint symbol | Introductory meaning |
 |---|---|
 | Circle (O) | Zero is allowed; participation is optional. |
-| Single bar | Exactly one at that endpoint. |
+| Single bar | One at that boundary; read it together with the other endpoint marker. |
 | Crow's foot (three-pronged mark) | Many at that endpoint. |
 | Circle plus single bar | Zero or one. |
 | Single bar plus crow's foot | One or many. |
