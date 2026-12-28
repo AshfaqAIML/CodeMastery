@@ -34,6 +34,9 @@ By the end of this lesson, you should be able to:
 
 ## What is the .git directory?
 
+
+![Map of a normal project directory and its .git folder, showing objects, refs, HEAD, index, config, logs and hooks.](./04-git-directory-map.svg)
+
 The **Git directory** is the place where Git stores the repository's internal data. In an ordinary project created with `git init`, it is usually the hidden `.git` folder next to your project files.
 
 A simplified layout might look like this:
