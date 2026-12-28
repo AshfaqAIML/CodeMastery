@@ -51,7 +51,7 @@ Learners who complete the course will be able to:
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
 - **Expected competencies:** Can you, in your own words and without notes, define a data structure as a contract of operations plus costs, with everyday analogies?
-- **Visual enhancement:** 12 original embedded SVG diagrams (two per lesson) plus a standalone interactive 3D playground for arrays, linked lists, stacks, queues and binary search trees.
+- **Visual enhancement:** 12 original embedded SVG diagrams plus a guided visual tutorial containing 36 step-by-step scenes (six per lesson) with synchronized explanations, learning goals, observations, takeaways and selected code/formula examples. Includes lesson navigation, progress, previous/next, replay, autoplay/pause and keyboard controls. The original optional Three.js 3D playground is retained separately.
 
 ### Chapter 2 — Complexity Foundations
 
