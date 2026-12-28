@@ -269,6 +269,8 @@ Do not write "neural networks are best" because one model achieved a larger scor
 
 ## A simple decision guide
 
+![A practical decision guide starts with a baseline, considers the data type and compares classical and neural models using validation evidence and deployment constraints.](./04-when-to-use-neural-networks.svg)
+
 | Situation | Reasonable first approach |
 |---|---|
 | Small structured table | Start with a baseline, logistic/linear model and tree-based model. |
