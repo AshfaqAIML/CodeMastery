@@ -94,6 +94,10 @@ Both designs contain repeated or calculated information. The difference is that 
 
 A design is not safe merely because someone calls it a cache or summary. The maintenance rules must actually work.
 
+The decision sequence is summarised in this diagram. It begins with measurement and ends with an explicit maintenance and verification plan.
+
+![A decision flow for denormalisation: start with normalised source tables, measure the actual query, improve the existing design when there is no measured bottleneck, and only create a narrow read structure when the benefit and freshness requirements are clear. The flow ends with refresh, reconciliation and rollback responsibilities.](./03-denormalisation-decision-flow.svg)
+
 ## Why a team might denormalise
 
 Denormalisation may be useful when all of these ideas are true:
