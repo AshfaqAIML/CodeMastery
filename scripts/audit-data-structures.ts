@@ -171,12 +171,15 @@ for (let chapterIndex = 0; chapterIndex < chapterDirs.length; chapterIndex++) {
       checkLocalTarget(file, image[2], "image")
     }
 
-    const markdownLinks = [...source.matchAll(/(?<!!)\[[^\]]+\]\(([^)]+)\)/g)]
+    const proseForLinks = source
+      .replace(/^\s*(\x60{3,}|~{3,})[^\n]*\n[\s\S]*?^\s*\1\s*$/gm, " ")
+      .replace(/\x60[^\x60]+\x60/g, " ")
+    const markdownLinks = [...proseForLinks.matchAll(/(?<!!)\[[^\]]+\]\(([^)]+)\)/g)]
     for (const markdownLink of markdownLinks) checkLocalTarget(file, markdownLink[1], "link")
 
     const headings = headingSet(parsed.body)
     const hasSummary = [...headings].some((h) => h.includes("summary") || h.includes("key takeaways"))
-    const hasTerminology = [...headings].some((h) => h.includes("key terminology") || h.includes("key terms"))
+    const hasTerminology = [...headings].some((h) => h.includes("terminology") || h.includes("key terms") || h.includes("glossary"))
     if (!published && (!hasSummary || !hasTerminology)) {
       warnings.push(relativePath + ": review summary/key-terminology heading coverage")
     }
