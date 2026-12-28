@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<title id="title">How a PostgreSQL index points to table rows</title>
+<desc id="desc">A separate B-tree index has upper internal pages and leaf pages. The leaf entries contain key values and tuple identifiers. Each TID points to a heap block and item in the table's separate heap storage.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+ </marker>
+</defs>
+<rect width="1120" height="700" rx="24" fill="#f8fafc"/>
+<text x="560" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#0f172a">An index is separate from the table heap</text>
+<text x="560" y="75" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#475569">Key values help locate row versions • TIDs point to physical heap items</text>
+
+<rect x="40" y="110" width="485" height="530" rx="18" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="282" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#312e81">Separate B-tree index relation</text>
+<text x="282" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#4338ca">Its own pages and ordered key entries</text>
+
+<rect x="186" y="195" width="194" height="42" rx="8" fill="#c7d2fe" stroke="#6366f1"/>
+<text x="283" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#312e81">Metapage</text>
+<path d="M283 237 V256" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="135" y="265" width="296" height="70" rx="10" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="283" y="290" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#4c1d95">Root / internal page</text>
+<text x="283" y="315" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#5b21b6">[ 12 | 27 | 42 | 58 ]</text>
+
+<path d="M283 335 V355 H145 V374" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M283 355 V374" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M283 355 H425 V374" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+<rect x="70" y="382" width="150" height="102" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="2"/>
+<text x="145" y="407" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3730a3">Leaf page A</text>
+<text x="145" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#312e81">12 → TID</text>
+<text x="145" y="456" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#312e81">27 → TID</text>
+
+<rect x="235" y="382" width="150" height="102" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="2"/>
+<text x="310" y="407" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3730a3">Leaf page B</text>
+<text x="310" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#312e81">42 → (2,3)</text>
+<text x="310" y="456" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#312e81">42 → (3,2)</text>
+
+<rect x="400" y="382" width="100" height="102" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="2"/>
+<text x="450" y="407" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#3730a3">Leaf C</text>
+<text x="450" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#312e81">58 → TID</text>
+
+<path d="M145 484 H490" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M310 484 H490" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M450 484 H490" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="283" y="525" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#3730a3">Leaf entries contain keys + row pointers</text>
+<text x="283" y="552" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#4338ca">Index pages are not table heap pages</text>
+<rect x="89" y="575" width="386" height="40" rx="8" fill="#e0e7ff"/>
+<text x="282" y="600" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#3730a3">The B-tree's own ordered map of keys</text>
+
+<rect x="590" y="110" width="490" height="530" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="835" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#065f46">Table heap relation</text>
+<text x="835" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#047857">Separate pages hold the actual row versions</text>
+
+<rect x="625" y="198" width="420" height="90" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="645" y="224" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#065f46">Heap block 2</text>
+<rect x="645" y="238" width="112" height="34" rx="6" fill="#d1fae5" stroke="#34d399"/>
+<text x="701" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#065f46">Item 1</text>
+<rect x="770" y="238" width="112" height="34" rx="6" fill="#d1fae5" stroke="#34d399"/>
+<text x="826" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#065f46">Item 2</text>
+<rect x="895" y="238" width="125" height="34" rx="6" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+<text x="957" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#065f46">Item 3</text>
+
+<rect x="625" y="316" width="420" height="90" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="645" y="342" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#065f46">Heap block 3</text>
+<rect x="645" y="356" width="112" height="34" rx="6" fill="#d1fae5" stroke="#34d399"/>
+<text x="701" y="378" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#065f46">Item 1</text>
+<rect x="770" y="356" width="112" height="34" rx="6" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+<text x="826" y="378" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#065f46">Item 2</text>
+<rect x="895" y="356" width="125" height="34" rx="6" fill="#d1fae5" stroke="#34d399"/>
+<text x="957" y="378" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#065f46">Item 3</text>
+
+<rect x="625" y="434" width="420" height="90" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="645" y="460" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#065f46">Heap block 8</text>
+<rect x="645" y="474" width="112" height="34" rx="6" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+<text x="701" y="496" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#065f46">Item 1</text>
+<rect x="770" y="474" width="112" height="34" rx="6" fill="#d1fae5" stroke="#34d399"/>
+<text x="826" y="496" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#065f46">Item 2</text>
+<rect x="895" y="474" width="125" height="34" rx="6" fill="#d1fae5" stroke="#34d399"/>
+<text x="957" y="496" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#065f46">Item 3</text>
+
+<text x="835" y="564" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#065f46">Rows can be on different heap pages</text>
+<text x="835" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#047857">Heap order is not automatically index-key order</text>
+
+<path d="M385 434 C485 434 515 255 625 255" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M385 455 C490 455 520 373 625 373" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M385 475 C490 475 515 491 625 491" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+<rect x="410" y="645" width="300" height="34" rx="8" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="560" y="667" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">TID = (heap block, item number)</text>
+<text x="560" y="695" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#64748b">Conceptual diagram only; actual index and page layouts are more detailed.</text>
+</svg>
