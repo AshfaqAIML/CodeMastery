@@ -26,7 +26,7 @@ const subject = {
     {
       "slug": "chapter-01",
       "title": "Chapter 1 — What SQL Is",
-      "summary": "* Meet the language of relational data through its three published pillars — querying, joining and aggregating — before the course rebuilds each properly.",
+      "summary": "Meet the language of relational data through its three published pillars — querying, joining and aggregating — before the course rebuilds each properly.",
       "order": 1,
       "difficulty": "beginner",
       "estimatedMinutes": 100,
@@ -81,7 +81,7 @@ const subject = {
     {
       "slug": "chapter-02",
       "title": "Chapter 2 — Your First Queries, Properly",
-      "summary": "* Rebuild the SELECT preview into fluent skill: projection, filtering, ordering and the NULL surprises every beginner meets.",
+      "summary": "Rebuild the SELECT preview into fluent skill: projection, filtering, ordering and the NULL surprises every beginner meets.",
       "order": 2,
       "difficulty": "beginner",
       "estimatedMinutes": 80,
@@ -127,7 +127,7 @@ const subject = {
     {
       "slug": "chapter-03",
       "title": "Chapter 3 — Joining Tables, Properly",
-      "summary": "* Take the published JOIN preview to confident practice: inner and outer joins, multi-table chains and self-joins.",
+      "summary": "Take the published JOIN preview to confident practice: inner and outer joins, multi-table chains and self-joins.",
       "order": 3,
       "difficulty": "beginner",
       "estimatedMinutes": 80,
@@ -173,7 +173,7 @@ const subject = {
     {
       "slug": "chapter-04",
       "title": "Chapter 4 — Aggregation, Properly",
-      "summary": "* Turn the published GROUP BY preview into analytical power: the core aggregates, grouping discipline and filtering groups.",
+      "summary": "Turn the published GROUP BY preview into analytical power: the core aggregates, grouping discipline and filtering groups.",
       "order": 4,
       "difficulty": "beginner",
       "estimatedMinutes": 80,
@@ -219,7 +219,7 @@ const subject = {
     {
       "slug": "chapter-05",
       "title": "Chapter 5 — Subqueries and CTEs",
-      "summary": "* Break complex questions into steps a human can read: subqueries, correlated queries and the WITH clauses professionals live in.",
+      "summary": "Break complex questions into steps a human can read: subqueries, correlated queries and the WITH clauses professionals live in.",
       "order": 5,
       "difficulty": "intermediate",
       "estimatedMinutes": 80,
@@ -265,7 +265,7 @@ const subject = {
     {
       "slug": "chapter-06",
       "title": "Chapter 6 — Modifying Data Safely",
-      "summary": "* Move from reading to writing: inserts, updates and deletes wrapped in the habits that prevent disasters.",
+      "summary": "Move from reading to writing: inserts, updates and deletes wrapped in the habits that prevent disasters.",
       "order": 6,
       "difficulty": "intermediate",
       "estimatedMinutes": 80,
@@ -311,7 +311,7 @@ const subject = {
     {
       "slug": "chapter-07",
       "title": "Chapter 7 — Designing Tables in Practice",
-      "summary": "* Create tables that keep data clean at the source: types, keys, constraints and the practical normalisation SQL authors need.",
+      "summary": "Create tables that keep data clean at the source: types, keys, constraints and the practical normalisation SQL authors need.",
       "order": 7,
       "difficulty": "intermediate",
       "estimatedMinutes": 80,
@@ -357,7 +357,7 @@ const subject = {
     {
       "slug": "chapter-08",
       "title": "Chapter 8 — Views, Indexes and Query Plans",
-      "summary": "* See what the engine sees: views that simplify, indexes that speed, and the query plan that tells the truth.",
+      "summary": "See what the engine sees: views that simplify, indexes that speed, and the query plan that tells the truth.",
       "order": 8,
       "difficulty": "intermediate",
       "estimatedMinutes": 80,
@@ -403,7 +403,7 @@ const subject = {
     {
       "slug": "chapter-09",
       "title": "Chapter 9 — Analytical SQL",
-      "summary": "* Unlock the reporting power: window functions, date logic, cohort and funnel patterns on real data.",
+      "summary": "Unlock the reporting power: window functions, date logic, cohort and funnel patterns on real data.",
       "order": 9,
       "difficulty": "intermediate",
       "estimatedMinutes": 80,
@@ -449,7 +449,7 @@ const subject = {
     {
       "slug": "chapter-10",
       "title": "Chapter 10 — SQL inside Applications",
-      "summary": "* Use SQL where it really lives: inside programs — safely, with parameters, and knowing when an ORM helps or hides.",
+      "summary": "Use SQL where it really lives: inside programs — safely, with parameters, and knowing when an ORM helps or hides.",
       "order": 10,
       "difficulty": "intermediate",
       "estimatedMinutes": 80,
@@ -495,7 +495,7 @@ const subject = {
     {
       "slug": "chapter-11",
       "title": "Chapter 11 — Capstone Project",
-      "summary": "* Answer real questions with real data end to end: load, clean, query, analyse and present.",
+      "summary": "Answer real questions with real data end to end: load, clean, query, analyse and present.",
       "order": 11,
       "difficulty": "advanced",
       "estimatedMinutes": 60,
@@ -532,7 +532,7 @@ const subject = {
     {
       "slug": "chapter-12",
       "title": "Chapter 12 — Final Assessment and Next Steps",
-      "summary": "* Verify every outcome and hand the learner to the DBMS or Data Science course for the next layer.",
+      "summary": "Verify every outcome and hand the learner to the DBMS or Data Science course for the next layer.",
       "order": 12,
       "difficulty": "advanced",
       "estimatedMinutes": 60,
