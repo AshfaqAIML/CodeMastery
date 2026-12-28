@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Composite and covering index design</title>
+  <desc id="desc">The left side shows a composite B-tree ordered first by customer ID and then by descending order date. The right side separates search key columns from included payload columns for a covering index.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172b4d; }
+      .h { font-size: 27px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #536780; }
+      .head { font-size: 19px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; fill: #536780; }
+      .panel { fill: #f8fafc; stroke: #cad5e2; stroke-width: 1.6; rx: 16; }
+      .key { fill: #e7f0fc; stroke: #4672a5; stroke-width: 1.8; rx: 8; }
+      .payload { fill: #eaf6ef; stroke: #438363; stroke-width: 1.8; rx: 8; }
+      .row { fill: #ffffff; stroke: #cbd6e2; stroke-width: 1.2; rx: 6; }
+      .group { fill: #f0f5fb; stroke: #9fb5cd; stroke-width: 1.2; rx: 8; }
+      .arrow { stroke: #4672a5; stroke-width: 2.5; fill: none; }
+      .green { stroke: #438363; stroke-width: 2.5; fill: none; }
+    </style>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4672a5"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#438363"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="780" fill="#ffffff"/>
+  <text x="600" y="48" text-anchor="middle" class="h">One index can be ordered and covered</text>
+  <text x="600" y="78" text-anchor="middle" class="sub">Composite key columns determine search order; INCLUDE columns carry extra query values</text>
+
+  <rect x="45" y="112" width="660" height="590" class="panel"/>
+  <text x="375" y="150" text-anchor="middle" class="head">A. Composite key order</text>
+  <text x="375" y="178" text-anchor="middle" class="sub">Index on (customer_id, ordered_on DESC)</text>
+  <rect x="90" y="205" width="270" height="56" class="key"/>
+  <text x="225" y="239" text-anchor="middle" class="label">Key 1: customer_id</text>
+  <path d="M375 233 L405 233" class="arrow" marker-end="url(#arr)"/>
+  <rect x="415" y="205" width="245" height="56" class="key"/>
+  <text x="537" y="239" text-anchor="middle" class="label">Key 2: ordered_on DESC</text>
+  <text x="93" y="300" class="small">Sorted lexicographically: group by customer first, then sort each group by date.</text>
+
+  <rect x="90" y="325" width="570" height="95" class="group"/>
+  <text x="110" y="352" class="label">Customer 17</text>
+  <rect x="110" y="365" width="155" height="38" class="row"/>
+  <text x="187" y="389" text-anchor="middle" class="body">2026-04-12</text>
+  <rect x="280" y="365" width="155" height="38" class="row"/>
+  <text x="357" y="389" text-anchor="middle" class="body">2026-03-29</text>
+  <rect x="450" y="365" width="155" height="38" class="row"/>
+  <text x="527" y="389" text-anchor="middle" class="body">2026-02-03</text>
+
+  <rect x="90" y="435" width="570" height="95" class="group"/>
+  <text x="110" y="462" class="label">Customer 42</text>
+  <rect x="110" y="475" width="155" height="38" class="row"/>
+  <text x="187" y="499" text-anchor="middle" class="body">2026-04-18</text>
+  <rect x="280" y="475" width="155" height="38" class="row"/>
+  <text x="357" y="499" text-anchor="middle" class="body">2026-04-07</text>
+  <rect x="450" y="475" width="155" height="38" class="row"/>
+  <text x="527" y="499" text-anchor="middle" class="body">2026-03-21</text>
+
+  <rect x="90" y="545" width="570" height="95" class="group"/>
+  <text x="110" y="572" class="label">Customer 58</text>
+  <rect x="110" y="585" width="155" height="38" class="row"/>
+  <text x="187" y="609" text-anchor="middle" class="body">2026-04-10</text>
+  <rect x="280" y="585" width="155" height="38" class="row"/>
+  <text x="357" y="609" text-anchor="middle" class="body">2026-01-19</text>
+  <text x="375" y="670" text-anchor="middle" class="small">A lookup for customer 42 reaches its group, then reads by date.</text>
+
+  <rect x="735" y="112" width="420" height="590" class="panel"/>
+  <text x="945" y="150" text-anchor="middle" class="head">B. Covering index</text>
+  <text x="945" y="178" text-anchor="middle" class="sub">ON (customer_id, ordered_on DESC)</text>
+
+  <rect x="785" y="220" width="320" height="105" class="key"/>
+  <text x="945" y="250" text-anchor="middle" class="label">SEARCH KEY</text>
+  <text x="945" y="280" text-anchor="middle" class="body">customer_id</text>
+  <text x="945" y="304" text-anchor="middle" class="body">ordered_on DESC</text>
+
+  <path d="M945 326 L945 375" class="arrow" marker-end="url(#arr)"/>
+  <text x="965" y="356" class="small">INCLUDE</text>
+
+  <rect x="785" y="385" width="320" height="145" class="payload"/>
+  <text x="945" y="417" text-anchor="middle" class="label">PAYLOAD VALUES</text>
+  <text x="945" y="451" text-anchor="middle" class="body">order_id</text>
+  <text x="945" y="478" text-anchor="middle" class="body">status</text>
+  <text x="945" y="505" text-anchor="middle" class="body">total</text>
+
+  <path d="M945 531 L945 578" class="green" marker-end="url(#arrGreen)"/>
+  <rect x="785" y="588" width="320" height="70" fill="#ffffff" stroke="#438363" stroke-width="2" rx="10"/>
+  <text x="945" y="615" text-anchor="middle" class="label">Possible index-only scan</text>
+  <text x="945" y="640" text-anchor="middle" class="small">Visibility map must allow heap access to be skipped</text>
+
+  <text x="600" y="746" text-anchor="middle" class="small">Conceptual teaching diagram — actual PostgreSQL index pages contain additional metadata and implementation details</text>
+</svg>
