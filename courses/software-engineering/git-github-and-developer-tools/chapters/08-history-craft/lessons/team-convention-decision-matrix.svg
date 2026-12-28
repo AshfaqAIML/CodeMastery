@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+<title id="title">Team Git conventions decision map</title>
+<desc id="desc">A team history policy records five areas: branch and commit naming, pull request merge strategy, history rewrite safety, review and repository protections, and release tags and versioning. Each area has an explicit decision and a written reason.</desc>
+<rect width="1080" height="560" rx="24" fill="#f5f7fb"/>
+<text x="540" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">A team policy turns preferences into shared rules</text>
+<g font-family="Arial,sans-serif">
+<rect x="60" y="100" width="440" height="110" rx="14" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="88" y="136" font-size="19" font-weight="700" fill="#174a6e">1. NAMES AND MESSAGES</text>
+<text x="88" y="166" font-size="15" fill="#183b56">Branch prefixes, issue IDs, commit subjects</text>
+<text x="88" y="189" font-size="14" fill="#35566f">Decision: how do we label work?</text>
+<rect x="580" y="100" width="440" height="110" rx="14" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="608" y="136" font-size="19" font-weight="700" fill="#24563a">2. MERGE STRATEGY</text>
+<text x="608" y="166" font-size="15" fill="#244c35">Merge commit, squash or rebase merge</text>
+<text x="608" y="189" font-size="14" fill="#42634d">Decision: what history do we preserve?</text>
+<rect x="60" y="250" width="440" height="110" rx="14" fill="#fff4e5" stroke="#bb7a24" stroke-width="2"/>
+<text x="88" y="286" font-size="19" font-weight="700" fill="#825117">3. HISTORY SAFETY</text>
+<text x="88" y="316" font-size="15" fill="#64471f">Private rebases, shared branches, force-push</text>
+<text x="88" y="339" font-size="14" fill="#795c36">Decision: what may be rewritten?</text>
+<rect x="580" y="250" width="440" height="110" rx="14" fill="#f1ecfb" stroke="#6b59a6" stroke-width="2"/>
+<text x="608" y="286" font-size="19" font-weight="700" fill="#493b7c">4. REVIEWS AND PROTECTION</text>
+<text x="608" y="316" font-size="15" fill="#4b4370">Approvals, tests, protected main branch</text>
+<text x="608" y="339" font-size="14" fill="#625987">Decision: what must pass before merge?</text>
+<rect x="320" y="400" width="440" height="95" rx="14" fill="#14213d"/>
+<text x="540" y="437" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">5. RELEASES AND TAGS</text>
+<text x="540" y="466" text-anchor="middle" font-size="15" fill="#e2e8f0">Versioning, tag signing, approval and release notes</text>
+</g>
+<g stroke="#64748b" stroke-width="2.5" fill="none">
+<path d="M280 210 V230 H540 V390"/>
+<path d="M800 210 V230 H540"/>
+<path d="M280 360 V380 H540"/>
+<path d="M800 360 V380 H540"/>
+</g>
+<rect x="125" y="510" width="830" height="32" rx="10" fill="#e9eef2"/>
+<text x="540" y="531" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#34495a">Record each decision, the reason, exceptions and who maintains the policy.</text>
+</svg>
