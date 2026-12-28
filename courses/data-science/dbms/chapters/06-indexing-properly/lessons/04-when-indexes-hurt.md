@@ -517,6 +517,10 @@ The restore command is shown as a reference only. Rebuilding an index consumes r
 
 Use the same sequence when reviewing one index or a whole table.
 
+![A safe index-review workflow showing workload measurement, read and write costs, constraint and usage checks, and the decision to keep, refine or cautiously remove an index](./04-index-review-workflow.svg)
+
+The side panels distinguish routine VACUUM cleanup from an evidence-based REINDEX operation. The central path is a decision process, not an instruction to remove any index with a low scan count.
+
 ### Step 1: identify the workload
 
 Collect representative queries. Include:
