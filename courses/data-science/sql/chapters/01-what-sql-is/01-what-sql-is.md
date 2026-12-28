@@ -3,7 +3,7 @@ chapter_id: SQL-CH01
 chapter_number: 1
 title: "What SQL Is"
 course_id: SQL
-status: in-progress
+status: completed
 difficulty: "beginner"
 order: 1
 ---
@@ -12,7 +12,7 @@ order: 1
 
 ## Chapter Overview
 
-Meet the language of relational data through its three published pillars — querying, joining and aggregating — before the course rebuilds each properly.
+This chapter introduces relational databases, tables, rows, and columns, then previews the three SQL skills learners will develop throughout the course: querying, joining, and aggregation.
 
 ## Why This Chapter Matters
 
@@ -38,11 +38,15 @@ None — the course starts from zero. Each lesson below states its own starting 
 
 ## Lessons
 
-1. [What Is a Database?](./lessons/01-what-is-a-database.md) — status: planned
+1. [What Is a Database?](./lessons/01-what-is-a-database.md) — **completed**
 2. [SELECT and WHERE](./lessons/02-select-and-where.md) — **published** (intro lesson live on the website, content preserved)
 3. [JOINs](./lessons/03-joins.md) — **published** (intro lesson live on the website, content preserved)
 4. [GROUP BY and Aggregations](./lessons/04-group-by-and-aggregations.md) — **published** (intro lesson live on the website, content preserved)
-5. [How This Course Runs](./lessons/05-how-this-course-runs.md) — status: planned
+5. [How This Course Runs](./lessons/05-how-this-course-runs.md) — **completed**
+
+## Completion Status
+
+The two original planned lessons are now complete. The three existing introductory lessons remain marked **published** and their manuscript content has been preserved. Chapter 1 is complete as learner-facing content; this does not by itself publish the two new lessons or mark the full SQL course as live.
 
 ## Practical Activities
 

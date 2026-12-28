@@ -3,7 +3,7 @@ chapter_id: SQL-CH02
 chapter_number: 2
 title: "Your First Queries, Properly"
 course_id: SQL
-status: planned
+status: completed
 difficulty: "beginner"
 order: 2
 ---
@@ -39,10 +39,14 @@ Chapter 1 (What SQL Is). Each lesson below states its own starting point.
 
 ## Lessons
 
-1. [SELECT, Properly](./lessons/01-select-properly.md) — status: planned
-2. [WHERE and Its Operators](./lessons/02-where-and-its-operators.md) — status: planned
-3. [ORDER BY and LIMIT](./lessons/03-order-by-and-limit.md) — status: planned
-4. [NULL: The Missing Value](./lessons/04-null-the-missing-value.md) — status: planned
+1. [SELECT, Properly](./lessons/01-select-properly.md) — **completed**
+2. [WHERE and Its Operators](./lessons/02-where-and-its-operators.md) — **completed**
+3. [ORDER BY and LIMIT](./lessons/03-order-by-and-limit.md) — **completed**
+4. [NULL: The Missing Value](./lessons/04-null-the-missing-value.md) — **completed**
+
+## Completion Status
+
+All four planned lessons are now complete as learner-facing manuscripts. The lessons build progressively from choosing result columns to filtering, sorting, limiting, and handling missing values. Chapter 2 is complete as course content; this does not publish the full SQL course or change its live website status.
 
 ## Practical Activities
 

@@ -73,7 +73,7 @@ const UNPUBLISHED_COURSES = new Set([
   "ai-from-scratch-vol6-production",
 ])
 
-const PENDING_PUBLICATION_COURSES = new Set(["data-structures"])
+const PENDING_PUBLICATION_COURSES = new Set(["data-structures", "sql"])
 
 const SITE = "https://code-mastery-inky.vercel.app"
 
@@ -122,7 +122,7 @@ for (const c of manifest.courses) {
     chapters: c.moduleCount,
     lessons: c.tutorialCount,
     contentAvailability: pendingPublication
-      ? "Complete canonical Markdown course (14 chapters, 59 lessons); seed prepared but not yet run against the live database"
+      ? `Complete canonical Markdown course (${c.moduleCount} chapters, ${c.tutorialCount} lessons); seed prepared but not yet run against the intended database`
       : c.sourceType === "codverse-book" || c.sourceType === "live-site-export"
         ? `Complete (${c.sourceType}; seed + source)`
         : c.sourceType === "canonical-markdown"
@@ -174,7 +174,7 @@ md.push("> (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](.
 md.push(`> Generated from \`content/manifest.json\` (${manifest.generatedAt}) with`)
 md.push("> `bun scripts/build-course-catalog.ts`. Live-site state verified 2026-12-27.")
 md.push("")
-md.push("**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures remains Coming Soon until its database seed is applied.")
+md.push("**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures and SQL remain Coming Soon until their database seeds are applied.")
 md.push(`**Repository:** ${totalCourses} course directories (${completedCourses} completed on site + ${pendingPublicationCourses} ready for publication + 3 coming-soon courses with real content + ${unpublishedVolumes} unpublished volumes),`)
 md.push(`+ ${manifest.catalogSubjectCount} base-catalog entries (${pendingPublicationCourses + 4} overlaps with complete course seeds; ${pureStubs} pure stubs).`)
 md.push(`**Totals:** ${rows.length} catalog rows · ${domains.length} domains · ${manifest.totalLessons} lessons in course seeds.`)
@@ -243,11 +243,11 @@ md.push("   `prisma/seed-subjects-1..4.ts`. Verified via the public API (cache-b
 md.push("   `content/manifest.json`.")
 md.push("2. **Repository-only courses.** The six `ai-from-scratch-vol1..6` volumes (403 lessons")
 md.push("   combined) exist as ready-to-run seeds but are not seeded into production.")
-md.push("3. **Slug overlap (by design).** Five subjects share a catalog stub and a complete course seed:")
-md.push("   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai` and `data-structures`.")
+md.push("3. **Slug overlap (by design).** Six subjects share a catalog stub and a complete course seed:")
+md.push("   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai`, `data-structures` and `sql`.")
 md.push("   The first four are already seeded and their full courses replace or extend the stub content.")
-md.push("   `agentic-ai` keeps its base-catalog intro lesson (30+1). `data-structures` is prepared")
-md.push("   but remains a live Coming Soon stub until its dedicated database seed is run.")
+md.push("   `agentic-ai` keeps its base-catalog intro lesson (30+1). `data-structures` and `sql`")
+md.push("   are prepared but remain live Coming Soon stubs until their dedicated database seeds are run.")
 md.push("4. **Retired stub subjects (2026-12-27).** Five stubs were removed from site and repo,")
 md.push("   identified by lesson counts (near-duplicate names exist): `computer-fundamentals` (1),")
 md.push("   `python` (5), `javascript` (3), `computer-networks` (3) — computer-science domain — and")

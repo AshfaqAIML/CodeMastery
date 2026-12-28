@@ -4,12 +4,12 @@
 > repository, as required by the Master Repository Transformation Programme
 > (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](./course_catalog.json).
 > Generated from `content/manifest.json` (2026-12-28) with
-> `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures publication remains pending.
+> `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures and SQL publication remain pending.
 
-**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures remains a four-lesson Coming Soon stub until its database seed is applied.
-**Repository:** 38 course directories (28 already complete on site + 1 ready for publication + 3 coming-soon courses with real content + 6 unpublished volumes)
-+ 46 base-catalog entries (5 overlaps with complete-course seeds; 41 pure stubs),
-**Totals:** 79 catalog rows · 10 domains · 1762 lessons in course seeds.
+**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures and SQL remain Coming Soon until their database seeds are applied.
+**Repository:** 39 course directories (28 already complete on site + 2 ready for publication + 3 coming-soon courses with real content + 6 unpublished volumes)
++ 46 base-catalog entries (6 overlaps with complete-course seeds; 40 pure stubs),
+**Totals:** 79 catalog rows · 10 domains · 1809 lessons in course seeds.
 
 ## Identification conventions
 
@@ -84,7 +84,7 @@
 | `MLOPS` | MLOps | data-engineering | `mlops` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=mlops` · `/api/subjects/mlops` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/data-engineering/mlops` |
 | `DATA-SCIENCE` | Data Science | data-science | `data-science` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=data-science` · `/api/subjects/data-science` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/data-science/data-science` |
 | `DBMS` | DBMS | data-science | `dbms` | Coming Soon | 1 | 3 | Intro stub only (3 intro lessons); full curriculum pending | `/?s=dbms` · `/api/subjects/dbms` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/data-science/dbms` |
-| `SQL` | SQL | data-science | `sql` | Coming Soon | 1 | 3 | Intro stub only (3 intro lessons); full curriculum pending | `/?s=sql` · `/api/subjects/sql` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/data-science/sql` |
+| `SQL` | SQL | data-science | `sql` | Ready for publication (complete seed prepared; database seed pending) | 12 | 47 | Complete canonical Markdown course (12 chapters, 47 lessons); seed prepared but not yet run against the intended database | `/?s=sql` · `/api/subjects/sql` | `content/data-science/sql` | `courses/data-science/sql` |
 | `BACKEND-DEVELOPER-INTERVIEW-MASTERY` | Backend Developer Interview Mastery | interview-preparation | `backend-developer-interview-mastery` | Completed | 4 | 43 | Complete (codverse-book; seed + source) | `/?s=backend-developer-interview-mastery` · `/api/subjects/backend-developer-interview-mastery` | `content/interview-preparation/backend-developer-interview-mastery` | `courses/interview-preparation/backend-developer-interview-mastery` |
 | `FRESHER-TO-JOB-READY-DATA-ANALYST` | Fresher to Job-Ready Data Analyst | interview-preparation | `fresher-to-job-ready-data-analyst` | Completed | 4 | 47 | Complete (codverse-book; seed + source) | `/?s=fresher-to-job-ready-data-analyst` · `/api/subjects/fresher-to-job-ready-data-analyst` | `content/interview-preparation/fresher-to-job-ready-data-analyst` | `courses/interview-preparation/fresher-to-job-ready-data-analyst` |
 | `INTERVIEW-PREP` | Technical Interview Prep | interview-preparation | `interview-prep` | Coming Soon | 1 | 2 | Intro stub only (2 intro lessons); full curriculum pending | `/?s=interview-prep` · `/api/subjects/interview-prep` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/interview-preparation/interview-prep` |
@@ -139,7 +139,7 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
 - **JavaScript** (web-development, 5 chapters / 54 lessons) — `javascript-mastery`
 - **JavaScript for Web Development Master Book** (web-development, 3 chapters / 35 lessons) — `javascript-web-development-master-book`
 
-## Ready for publication (1, prepared but not yet applied to the live database)
+## Ready for publication (2, prepared but not yet applied to the live database)
 
 - **Data Structures** (computer-science, 14 chapters / 59 lessons) — `data-structures`.
   The 55 new canonical manuscripts are prepared for seeding. Its four original live
@@ -147,6 +147,13 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
   are preserved by the seed without replacing their tutorial content, quizzes or learner
   progress. Until the seed is run against the production database and the website is verified,
   the public site should continue to be described as Coming Soon for this course.
+
+- **SQL** (data-science, 12 chapters / 47 lessons) — `sql`.
+  The 44 new canonical manuscripts are loaded from `courses/data-science/sql/`; the three
+  original live introductions (SELECT and WHERE, JOINs, and GROUP BY and Aggregations) are
+  preserved by their existing tutorial IDs. Its dedicated seed and read-only audit are prepared.
+  The public subject remains Coming Soon until the seed is deliberately run and the live routes
+  are verified.
 
 ## Unpublished volumes (6, complete manuscripts kept in the repository)
 
@@ -160,7 +167,7 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
 The live site instead shows the condensed single `ai-from-scratch` course (17 lessons).
 The volume seeds are preserved so the content is not lost. See `content/catalog.md`.
 
-## Coming-soon catalog stubs (41 pure stubs)
+## Coming-soon catalog stubs (40 pure stubs)
 
 Each stub shows on the live site as a coming-soon card with 1–5 introductory lessons;
 full curricula are designed per Prompt 03 of the transformation programme.
@@ -218,10 +225,11 @@ full curricula are designed per Prompt 03 of the transformation programme.
    `content/manifest.json`.
 2. **Repository-only courses.** The six `ai-from-scratch-vol1..6` volumes (403 lessons
    combined) exist as ready-to-run seeds but are not seeded into production.
-3. **Slug overlap (by design).** Five subjects overlap between the base catalog and complete-course seed packages:
-   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai` and `data-structures`. The course
+3. **Slug overlap (by design).** Six subjects overlap between the base catalog and complete-course seed packages:
+   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai`, `data-structures` and `sql`. The course
    seed supersedes the stub's modules on seeding so the site shows the full course only.
-   `agentic-ai` additionally keeps the stub's base-catalog intro lesson (30+1). Data Structures has a prepared seed but remains Coming Soon until its database seed is applied.
+   `agentic-ai` additionally keeps the stub's base-catalog intro lesson (30+1). Data Structures and SQL
+   have prepared seeds but remain Coming Soon until their database seeds are applied.
 4. **Retired stub subjects (2026-12-27).** Five stubs were removed from site and repo,
    identified by lesson counts (near-duplicate names exist): `computer-fundamentals` (1),
    `python` (5), `javascript` (3), `computer-networks` (3) — computer-science domain — and

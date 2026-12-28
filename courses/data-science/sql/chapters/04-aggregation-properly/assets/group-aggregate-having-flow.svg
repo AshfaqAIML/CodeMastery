@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Logical stages of grouped SQL filtering</title>
+  <desc id="desc">Input rows pass through a WHERE row filter, are collected into groups, summarised by aggregate functions, and then a HAVING condition keeps only qualifying groups.</desc>
+  <defs>
+    <style>
+      .head{font:700 25px Arial,sans-serif;fill:#172554}
+      .sub{font:16px Arial,sans-serif;fill:#475569}
+      .boxhead{font:700 19px Arial,sans-serif;fill:#0f172a}
+      .body{font:15px Arial,sans-serif;fill:#334155}
+      .small{font:14px Arial,sans-serif;fill:#475569}
+      .arrow{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .step{stroke-width:2;rx:14}
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="430" rx="20" fill="#f8fafc"/>
+  <text x="42" y="52" class="head">WHERE filters rows; HAVING filters groups</text>
+  <text x="42" y="82" class="sub">A simplified logical model for understanding an aggregate query.</text>
+
+  <rect x="35" y="145" width="205" height="165" class="step" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="137" y="184" text-anchor="middle" class="boxhead">Source rows</text>
+  <text x="137" y="220" text-anchor="middle" class="body">orders table</text>
+  <text x="137" y="250" text-anchor="middle" class="small">one row per order</text>
+  <text x="137" y="278" text-anchor="middle" class="small">user_id · total</text>
+
+  <path d="M240 228 H282" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="292" y="145" width="205" height="165" class="step" fill="#fef3c7" stroke="#d97706"/>
+  <text x="394" y="184" text-anchor="middle" class="boxhead">WHERE</text>
+  <text x="394" y="220" text-anchor="middle" class="body">Keep qualifying rows</text>
+  <text x="394" y="250" text-anchor="middle" class="small">total &gt;= 500</text>
+  <text x="394" y="278" text-anchor="middle" class="small">row-level condition</text>
+
+  <path d="M497 228 H539" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="549" y="145" width="205" height="165" class="step" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="651" y="184" text-anchor="middle" class="boxhead">GROUP BY</text>
+  <text x="651" y="220" text-anchor="middle" class="body">Collect rows by user</text>
+  <text x="651" y="250" text-anchor="middle" class="small">one group per user_id</text>
+  <text x="651" y="278" text-anchor="middle" class="small">define the result grain</text>
+
+  <path d="M754 228 H796" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="806" y="145" width="165" height="165" class="step" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="888" y="184" text-anchor="middle" class="boxhead">Aggregate</text>
+  <text x="888" y="220" text-anchor="middle" class="body">COUNT · SUM</text>
+  <text x="888" y="250" text-anchor="middle" class="small">one summary</text>
+  <text x="888" y="278" text-anchor="middle" class="small">per group</text>
+
+  <path d="M971 228 H1000" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="1010" y="145" width="155" height="165" class="step" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="1087" y="184" text-anchor="middle" class="boxhead">HAVING</text>
+  <text x="1087" y="220" text-anchor="middle" class="body">Keep groups</text>
+  <text x="1087" y="250" text-anchor="middle" class="small">SUM(total)</text>
+  <text x="1087" y="278" text-anchor="middle" class="small">&gt; 1000</text>
+
+  <text x="137" y="356" text-anchor="middle" class="small">Input</text>
+  <text x="394" y="356" text-anchor="middle" class="small">Before grouping</text>
+  <text x="651" y="356" text-anchor="middle" class="small">Group formation</text>
+  <text x="888" y="356" text-anchor="middle" class="small">Summary values</text>
+  <text x="1087" y="356" text-anchor="middle" class="small">After grouping</text>
+  <text x="42" y="399" class="sub">Use WHERE for an individual row rule. Use HAVING for a rule about a completed group.</text>
+</svg>

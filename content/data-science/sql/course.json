@@ -1,0 +1,23 @@
+{
+  "course": {
+    "slug": "sql",
+    "name": "SQL",
+    "tagline": "The language of relational data.",
+    "description": "A complete beginner-to-competent SQL course covering database foundations, querying, joins, aggregation, subqueries, safe data changes, schema design, indexes, analytical SQL, application integration, a real-data capstone, and a final assessment. Includes 12 chapters and 47 lessons.",
+    "icon": "Database",
+    "color": "oklch(0.75 0.16 85)",
+    "category": "Data",
+    "order": 6,
+    "status": "COMPLETE"
+  },
+  "domain": "data-science",
+  "codeLang": "sql",
+  "defaultTags": [
+    "sql",
+    "postgresql",
+    "database",
+    "data-science"
+  ],
+  "minutesDefault": 20,
+  "sourceType": "canonical-markdown"
+}

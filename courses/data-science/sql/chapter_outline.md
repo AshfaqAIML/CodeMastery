@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 44 completed manuscripts, 0 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,11 +41,11 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** databases and tables; SELECT, JOIN and GROUP BY previews.
 - **Lessons:**
-  - 1. What Is a Database? *(planned)*
+  - 1. What Is a Database? *(completed)*
   - 2. SELECT and WHERE *(published)*
   - 3. JOINs *(published)*
   - 4. GROUP BY and Aggregations *(published)*
-  - 5. How This Course Runs *(planned)*
+  - 5. How This Course Runs *(completed)*
 - **Practical work:** Learners install a real database, load a sample dataset, and run their first three queries in the first hour.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
@@ -62,10 +62,10 @@ Learners who complete the course will be able to:
   - Explain three-valued logic and write filters that survive NULLs.
 - **Concepts:** SELECT and aliases; WHERE operators; ORDER BY and LIMIT; NULL semantics.
 - **Lessons:**
-  - 1. SELECT, Properly *(planned)*
-  - 2. WHERE and Its Operators *(planned)*
-  - 3. ORDER BY and LIMIT *(planned)*
-  - 4. NULL: The Missing Value *(planned)*
+  - 1. SELECT, Properly *(completed)*
+  - 2. WHERE and Its Operators *(completed)*
+  - 3. ORDER BY and LIMIT *(completed)*
+  - 4. NULL: The Missing Value *(completed)*
 - **Practical work:** Learners answer ten real questions from a sample database, predicting each result before running it.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (What SQL Is)
@@ -82,10 +82,10 @@ Learners who complete the course will be able to:
   - Join a table to itself for trees, pairs and sequences.
 - **Concepts:** inner joins; outer joins; multi-table joins; self joins.
 - **Lessons:**
-  - 1. INNER JOIN, Properly *(planned)*
-  - 2. LEFT and RIGHT Joins *(planned)*
-  - 3. Joins across Three or More Tables *(planned)*
-  - 4. Self Joins and Hierarchies *(planned)*
+  - 1. INNER JOIN, Properly *(completed)*
+  - 2. LEFT and RIGHT Joins *(completed)*
+  - 3. Joins across Three or More Tables *(completed)*
+  - 4. Self Joins and Hierarchies *(completed)*
 - **Practical work:** Learners write eight join queries against a four-table schema and detect the row-count mistake in each wrong attempt.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 2 (Your First Queries, Properly)
@@ -102,10 +102,10 @@ Learners who complete the course will be able to:
   - Spot the classic errors: hidden grouping, mixed grain and silent NULLs.
 - **Concepts:** aggregate functions; GROUP BY; HAVING; aggregation pitfalls.
 - **Lessons:**
-  - 1. The Five Core Aggregates *(planned)*
-  - 2. GROUP BY Deep Dive *(planned)*
-  - 3. HAVING: Filtering Groups *(planned)*
-  - 4. Aggregation Pitfalls *(planned)*
+  - 1. The Five Core Aggregates *(completed)*
+  - 2. GROUP BY Deep Dive *(completed)*
+  - 3. HAVING: Filtering Groups *(completed)*
+  - 4. Aggregation Pitfalls *(completed)*
 - **Practical work:** Learners answer five summary questions, including one with a deliberately tempting wrong answer.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Joining Tables, Properly)
@@ -122,10 +122,10 @@ Learners who complete the course will be able to:
   - Choose between the two forms on clarity and cost, with reasons.
 - **Concepts:** scalar and list subqueries; correlated subqueries; common table expressions.
 - **Lessons:**
-  - 1. Subquery Fundamentals *(planned)*
-  - 2. Correlated Subqueries *(planned)*
-  - 3. CTEs for Readable Queries *(planned)*
-  - 4. Subqueries versus Joins *(planned)*
+  - 1. Subquery Fundamentals *(completed)*
+  - 2. Correlated Subqueries *(completed)*
+  - 3. CTEs for Readable Queries *(completed)*
+  - 4. Subqueries versus Joins *(completed)*
 - **Practical work:** Learners rewrite three nested-monster queries as readable CTE pipelines and peer-review them.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Aggregation, Properly)
@@ -142,10 +142,10 @@ Learners who complete the course will be able to:
   - Adopt the preview-then-commit workflow professionals use before any write.
 - **Concepts:** INSERT; UPDATE and DELETE; transactions in practice; safe-change habits.
 - **Lessons:**
-  - 1. INSERT, Single and Bulk *(planned)*
-  - 2. UPDATE and DELETE, Safely *(planned)*
-  - 3. Transactions in Practice *(planned)*
-  - 4. Safe-Change Habits *(planned)*
+  - 1. INSERT, Single and Bulk *(completed)*
+  - 2. UPDATE and DELETE, Safely *(completed)*
+  - 3. Transactions in Practice *(completed)*
+  - 4. Safe-Change Habits *(completed)*
 - **Practical work:** Learners perform a batch update inside a transaction, verify with a SELECT, then roll back on purpose.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 5 (Subqueries and CTEs)
@@ -162,10 +162,10 @@ Learners who complete the course will be able to:
   - Split tables at the right grain without over-engineering.
 - **Concepts:** data types; primary and foreign keys; constraints; practical normalisation.
 - **Lessons:**
-  - 1. Choosing Data Types *(planned)*
-  - 2. Keys That Mean Something *(planned)*
-  - 3. Constraints and Defaults *(planned)*
-  - 4. Practical Normalisation for SQL Authors *(planned)*
+  - 1. Choosing Data Types *(completed)*
+  - 2. Keys That Mean Something *(completed)*
+  - 3. Constraints and Defaults *(completed)*
+  - 4. Practical Normalisation for SQL Authors *(completed)*
 - **Practical work:** Learners convert a messy spreadsheet into clean tables and enforce the rules with constraints.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Modifying Data Safely)
@@ -182,10 +182,10 @@ Learners who complete the course will be able to:
   - Trade read speed against write cost and stop indexing everything.
 - **Concepts:** views; indexes in action; query plans; when indexes hurt.
 - **Lessons:**
-  - 1. Views: Named, Saved Queries *(planned)*
-  - 2. What an Index Does to Your Query *(planned)*
-  - 3. Reading a Query Plan *(planned)*
-  - 4. When Indexes Hurt *(planned)*
+  - 1. Views: Named, Saved Queries *(completed)*
+  - 2. What an Index Does to Your Query *(completed)*
+  - 3. Reading a Query Plan *(completed)*
+  - 4. When Indexes Hurt *(completed)*
 - **Practical work:** Learners create a view, add an index to a slow query, and prove the speed-up in the plan before and after.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Designing Tables in Practice)
@@ -202,10 +202,10 @@ Learners who complete the course will be able to:
   - Count step-by-step progression through a product flow.
 - **Concepts:** window functions; dates and times; cohort analysis; funnel queries.
 - **Lessons:**
-  - 1. Window Functions, Properly *(planned)*
-  - 2. Dates and Times without Fear *(planned)*
-  - 3. Cohort Analysis *(planned)*
-  - 4. Funnel Queries *(planned)*
+  - 1. Window Functions, Properly *(completed)*
+  - 2. Dates and Times without Fear *(completed)*
+  - 3. Cohort Analysis *(completed)*
+  - 4. Funnel Queries *(completed)*
 - **Practical work:** Learners build a monthly cohort retention report and a signup-funnel query on a real event table.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (Views, Indexes and Query Plans)
@@ -222,10 +222,10 @@ Learners who complete the course will be able to:
   - Implement keyset pagination and prefix search that scale.
 - **Concepts:** parameterised queries; injection prevention; connecting from code; ORM trade-offs.
 - **Lessons:**
-  - 1. Connecting and Querying from Code *(planned)*
-  - 2. Parameterised Queries and Injection *(planned)*
-  - 3. ORMs and When to Drop to SQL *(planned)*
-  - 4. Pagination and Search, Done Right *(planned)*
+  - 1. Connecting and Querying from Code *(completed)*
+  - 2. Parameterised Queries and Injection *(completed)*
+  - 3. ORMs and When to Drop to SQL *(completed)*
+  - 4. Pagination and Search, Done Right *(completed)*
 - **Practical work:** Learners write a small program that queries the database safely, then break it with an injection attempt and watch it fail.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 9 (Analytical SQL)
@@ -241,13 +241,13 @@ Learners who complete the course will be able to:
   - Summarise findings for a non-SQL audience with honest caveats.
 - **Concepts:** end-to-end analysis; defensible queries; presentation.
 - **Lessons:**
-  - 1. Choose a Real Dataset *(planned)*
-  - 2. Answer the Real Questions *(planned)*
-  - 3. Present the Analysis *(planned)*
+  - 1. Choose a Real Dataset *(completed)*
+  - 2. Answer the Real Questions *(completed)*
+  - 3. Present the Analysis *(completed)*
 - **Practical work:** Learners deliver a query portfolio: a loaded dataset, ten documented queries and a findings summary.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 10 (SQL inside Applications)
-- **Expected competencies:** Can you, in your own words and without notes, pick data with questions worth answering and load it cleanly?
+- **Expected competencies:** Can you select and load suitable data, answer ten defined questions with validated queries, and present findings with honest caveats?
 
 ### Chapter 12 — Final Assessment and Next Steps
 
@@ -259,13 +259,13 @@ Learners who complete the course will be able to:
   - Continue into the DBMS or Data Science course with reasons.
 - **Concepts:** consolidated assessment; self-assessment; further study.
 - **Lessons:**
-  - 1. Consolidated Self-Assessment *(planned)*
-  - 2. Mock Final Assessment *(planned)*
-  - 3. Where SQL Takes You Next *(planned)*
+  - 1. Consolidated Self-Assessment *(completed)*
+  - 2. Mock Final Assessment *(completed)*
+  - 3. Where SQL Takes You Next *(completed)*
 - **Practical work:** Learners complete the consolidated assessment and grade it against written answer guidance.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 11 (Capstone Project)
-- **Expected competencies:** Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
+- **Expected competencies:** Can you review and evidence your SQL skills, complete a course-wide mock assessment, and choose a reasoned next learning path?
 
 ## Course Progression Map
 

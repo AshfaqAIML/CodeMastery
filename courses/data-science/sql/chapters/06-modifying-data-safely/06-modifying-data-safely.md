@@ -3,7 +3,7 @@ chapter_id: SQL-CH06
 chapter_number: 6
 title: "Modifying Data Safely"
 course_id: SQL
-status: planned
+status: completed
 difficulty: "beginner"
 order: 6
 ---
@@ -39,10 +39,15 @@ Chapter 5 (Subqueries and CTEs). Each lesson below states its own starting point
 
 ## Lessons
 
-1. [INSERT, Single and Bulk](./lessons/01-insert-single-and-bulk.md) — status: planned
-2. [UPDATE and DELETE, Safely](./lessons/02-update-and-delete-safely.md) — status: planned
-3. [Transactions in Practice](./lessons/03-transactions-in-practice.md) — status: planned
-4. [Safe-Change Habits](./lessons/04-safe-change-habits.md) — status: planned
+1. [INSERT, Single and Bulk](./lessons/01-insert-single-and-bulk.md) — **completed**
+2. [UPDATE and DELETE, Safely](./lessons/02-update-and-delete-safely.md) — **completed**
+3. [Transactions in Practice](./lessons/03-transactions-in-practice.md) — **completed**
+4. [Safe-Change Habits](./lessons/04-safe-change-habits.md) — **completed**
+
+
+## Completion Status
+
+All four planned lessons are now complete as learner-facing manuscripts. The chapter covers single and bulk inserts, staged CSV imports, duplicate handling, safe updates and deletes, transactions and savepoints, and a preview-verify-commit workflow. Chapter 6 is complete as course content; this does not publish the full SQL course or change its live website status.
 
 ## Practical Activities
 

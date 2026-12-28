@@ -2,7 +2,8 @@
 // CodeMastery — Stub-Course Curriculum Planner (Transformation Prompts 03–05)
 // =============================================================================
 // Turns the professionally designed curricula (tools/courses/curricula/*.ts)
-// into the programme's three deliverables for the 42 coming-soon catalog stubs:
+// into planning deliverables for coming-soon catalog stubs. Courses with a full
+// canonical publication package are protected and skipped by generation:
 //
 //   Prompt 03  docs/CURRICULUM_DESIGN_REPORT.md   (--report)
 //   Prompt 04  courses/<domain>/<slug>/chapters/**  (--generate)
@@ -70,6 +71,23 @@ const DOMAIN_DATA: Record<string, PlannedCourse[]> = {
 const ROOT = join(import.meta.dir, "../..")
 const COURSES_DIR = join(ROOT, "courses")
 const DOCS_DIR = join(ROOT, "docs")
+const CONTENT_DIR = join(ROOT, "content")
+
+// Do not regenerate a designed stub over a full canonical course. Such a
+// package owns its manuscript files and is maintained through its publication
+// adapter, not through the coming-soon curriculum planner.
+function hasCompletePublicationPackage(course: Pick<CourseModel, "domain" | "slug">): boolean {
+  const dir = join(CONTENT_DIR, course.domain, course.slug)
+  const seedPath = join(dir, "seed.ts")
+  const configPath = join(dir, "course.json")
+  if (!existsSync(seedPath) || !existsSync(configPath)) return false
+  try {
+    const config = JSON.parse(readFileSync(configPath, "utf8"))
+    return config.course?.status === "COMPLETE"
+  } catch {
+    return false
+  }
+}
 
 // ---------- seed subjects (the published stubs) ----------
 const allSeeds: SeedSubject[] = [...subjectsPart1, ...subjectsPart2, ...subjectsPart3, ...subjectsPart4] as SeedSubject[]
@@ -682,7 +700,7 @@ function libraryReadme(): string {
   const p = join(COURSES_DIR, "README.md")
   let txt = readFileSync(p, "utf8")
   const perDomain = new Map<string, number>()
-  const stubs = allCourses()
+  const stubs = allCourses().filter((course) => !hasCompletePublicationPackage(course))
   for (const dom of readdirSync(COURSES_DIR)) {
     const dc = join(COURSES_DIR, dom)
     try { if (!readdirSync(dc, { withFileTypes: true }).some((e) => e.isDirectory())) continue } catch { continue }
@@ -713,7 +731,7 @@ function generate(courses: CourseModel[]) {
   // domain READMEs (all domains touched by the generated set)
   for (const [domain, list] of Object.entries(DOMAIN_DATA)) {
     if (!courses.some((c) => c.domain === domain)) continue
-    const stubs = allCourses(domain).filter((c) => c.domain === domain)
+    const stubs = allCourses(domain).filter((c) => c.domain === domain && !hasCompletePublicationPackage(c))
     writeFileSync(join(COURSES_DIR, domain, "README.md"), domainReadme(domain, stubs))
   }
   writeFileSync(join(COURSES_DIR, "README.md"), libraryReadme())
@@ -759,9 +777,19 @@ const args = process.argv.slice(2)
 const mode = args[0] ?? "--verify"
 const domainArg = args.includes("--domain") ? args[args.indexOf("--domain") + 1] : undefined
 const courseArg = args.includes("--course") ? args[args.indexOf("--course") + 1] : undefined
-const courses = allCourses(domainArg).filter((c) => !courseArg || c.slug === courseArg)
+const requestedCourses = allCourses(domainArg).filter((c) => !courseArg || c.slug === courseArg)
+const protectedCourses = requestedCourses.filter(hasCompletePublicationPackage)
+if (mode !== "--report") {
+  for (const course of protectedCourses) {
+    console.log(`skip ${course.domain}/${course.slug}: complete canonical publication package exists; the stub planner will not overwrite it.`)
+  }
+}
+const courses = mode === "--report" ? requestedCourses : requestedCourses.filter((course) => !protectedCourses.includes(course))
 
-if (courses.length === 0) { console.error("No courses matched the filters."); process.exit(1) }
+if (courses.length === 0 && mode !== "--report") {
+  console.log("No stub courses need generation or verification; complete publication packages were left untouched.")
+  process.exit(0)
+}
 console.log(`planning ${courses.length} stub course${courses.length === 1 ? "" : "s"}${domainArg ? ` in domain ${domainArg}` : ""}`)
 
 if (mode === "--report") {

@@ -166,4 +166,3 @@ All four stub-only domains (`data-science`, `data-engineering`, `cloud-devops`,
 designed courses.
 The unused production domains `mobile-development` and `completed` hold no subjects and are
 not used by the new architecture.
-

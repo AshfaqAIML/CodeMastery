@@ -3,7 +3,7 @@ chapter_id: SQL-CH12
 chapter_number: 12
 title: "Final Assessment and Next Steps"
 course_id: SQL
-status: planned
+status: completed
 difficulty: "advanced"
 order: 12
 ---
@@ -12,11 +12,11 @@ order: 12
 
 ## Chapter Overview
 
-Verify every outcome and hand the learner to the DBMS or Data Science course for the next layer.
+Review all course outcomes, complete a full mock assessment, and choose a reasoned next path into DBMS or Data Science.
 
 ## Why This Chapter Matters
 
-This chapter builds directly on Capstone Project (Chapter 11). Verify every outcome and hand the learner to the DBMS or Data Science course for the next layer. Later chapters assume everything taught here.
+This chapter closes the SQL learning sequence. It helps learners judge their own skill with evidence, test their understanding across all twelve chapters, and choose the next subject based on the problems they want to solve.
 
 ## Learning Objectives
 
@@ -37,20 +37,20 @@ Chapter 11 (Capstone Project). Each lesson below states its own starting point.
 
 ## Lessons
 
-1. [Consolidated Self-Assessment](./lessons/01-consolidated-self-assessment.md) — status: planned
-2. [Mock Final Assessment](./lessons/02-mock-final-assessment.md) — status: planned
-3. [Where SQL Takes You Next](./lessons/03-where-sql-takes-you-next.md) — status: planned
+1. [Consolidated Self-Assessment](./lessons/01-consolidated-self-assessment.md) — status: completed
+2. [Mock Final Assessment](./lessons/02-mock-final-assessment.md) — status: completed
+3. [Where SQL Takes You Next](./lessons/03-where-sql-takes-you-next.md) — status: completed
 
 ## Practical Activities
 
-Learners complete the consolidated assessment and grade it against written answer guidance.
+Learners complete a twelve-chapter competency review, attempt a 100-mark mock assessment with practical SQL tasks, grade their work using written guidance, and produce a next-step plan for DBMS or Data Science.
 
 ## Knowledge Check
 
-A learner has mastered this chapter when they can:
-- Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
-- Can you, in your own words and without notes, pass a consolidated assessment sampling every chapter of the course?
-- Can you, in your own words and without notes, continue into the DBMS or Data Science course with reasons?
+A learner has completed this chapter when they can:
+- Review each chapter outcome and support skill ratings with evidence.
+- Attempt and mark a course-wide assessment that includes query writing and safe database operations.
+- Identify remaining skill gaps and choose a reasoned next course or project.
 
 ## Key Takeaways
 
@@ -60,7 +60,6 @@ A learner has mastered this chapter when they can:
 
 ## Further Reading
 
-- SQLBolt (sqlbolt.com) — free interactive lessons for first practice.
-- PostgreSQL Tutorial (postgresqltutorial.com) — practical hands-on reference.
-- SQL Antipatterns, by Bill Karwin — for the design and query pitfalls chapters.
-- The DBMS course in this domain for the engine internals this course deliberately leaves out.
+- PostgreSQL Documentation: [Tutorial](https://www.postgresql.org/docs/current/tutorial.html), [SQL Commands](https://www.postgresql.org/docs/current/sql-commands.html), and [Performance Tips](https://www.postgresql.org/docs/current/performance-tips.html).
+- The DBMS course in this domain for storage, transactions, concurrency, optimisation, and recovery.
+- The Data Science course in this domain for programming, statistics, analysis, and modelling.

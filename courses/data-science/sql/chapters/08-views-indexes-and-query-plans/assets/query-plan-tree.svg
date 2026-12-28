@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">How to read a PostgreSQL query plan tree</title>
+  <desc id="desc">A query plan tree with Limit at the root, Sort below it, and Seq Scan as the leaf operation. The scan emits filtered rows, Sort orders them, and Limit returns the requested number. A note explains that child nodes are read before parent nodes.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f5f8fc; }
+      .node { fill: #ffffff; stroke: #486581; stroke-width: 2.5; rx: 16; }
+      .root { fill: #d9eafd; stroke: #2463a6; stroke-width: 3; rx: 16; }
+      .leaf { fill: #e4f4ea; stroke: #23734a; stroke-width: 2.5; rx: 16; }
+      .title { font: 700 27px Arial, sans-serif; fill: #102a43; }
+      .nodeText { font: 700 22px Arial, sans-serif; fill: #243b53; }
+      .detail { font: 16px Arial, sans-serif; fill: #486581; }
+      .arrow { fill: none; stroke: #52657a; stroke-width: 3; }
+      .arrowHead { fill: #52657a; }
+      .step { font: 700 18px Arial, sans-serif; fill: #0b5cab; }
+      .note { font: 17px Arial, sans-serif; fill: #334e68; }
+      .small { font: 15px Arial, sans-serif; fill: #627d98; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" class="arrowHead"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="760"/>
+  <text x="600" y="58" text-anchor="middle" class="title">Read the plan from the leaves toward the root</text>
+  <text x="600" y="92" text-anchor="middle" class="detail">Example shape: find open tickets, sort by creation time, return the first 10</text>
+
+  <rect class="root" x="390" y="145" width="420" height="100"/>
+  <text x="600" y="185" text-anchor="middle" class="nodeText">Limit</text>
+  <text x="600" y="216" text-anchor="middle" class="detail">Returns at most 10 rows</text>
+  <text x="840" y="180" class="step">ROOT</text>
+
+  <path class="arrow" d="M600 245 V300" marker-end="url(#arrow)"/>
+  <rect class="node" x="390" y="315" width="420" height="100"/>
+  <text x="600" y="355" text-anchor="middle" class="nodeText">Sort</text>
+  <text x="600" y="386" text-anchor="middle" class="detail">Orders surviving rows by created_at</text>
+
+  <path class="arrow" d="M600 415 V470" marker-end="url(#arrow)"/>
+  <rect class="leaf" x="390" y="485" width="420" height="115"/>
+  <text x="600" y="528" text-anchor="middle" class="nodeText">Seq Scan</text>
+  <text x="600" y="558" text-anchor="middle" class="detail">Reads table rows and tests status = 'open'</text>
+  <text x="600" y="581" text-anchor="middle" class="small">LEAF — supplies rows to the Sort node</text>
+
+  <rect x="70" y="180" width="245" height="150" rx="14" fill="#ffffff" stroke="#9fb3c8" stroke-width="2"/>
+  <text x="192" y="218" text-anchor="middle" class="step">How to read it</text>
+  <text x="95" y="257" class="note">1. Start at the bottom.</text>
+  <text x="95" y="287" class="note">2. Follow rows upward.</text>
+
+  <rect x="885" y="335" width="245" height="165" rx="14" fill="#ffffff" stroke="#9fb3c8" stroke-width="2"/>
+  <text x="1007" y="374" text-anchor="middle" class="step">Important</text>
+  <text x="910" y="414" class="note">Parents consume</text>
+  <text x="910" y="442" class="note">rows from their</text>
+  <text x="910" y="470" class="note">child operations.</text>
+
+  <rect x="70" y="645" width="1060" height="70" rx="12" fill="#eaf1f8" stroke="#9fb3c8" stroke-width="1.5"/>
+  <text x="600" y="674" text-anchor="middle" class="note">The actual plan may use an index scan, bitmap scan, or another operation.</text>
+  <text x="600" y="700" text-anchor="middle" class="small">This diagram explains the tree structure, not a guaranteed plan for every query.</text>
+</svg>

@@ -14,9 +14,9 @@
     "domains": 10,
     "completeCourses": 28,
     "unpublishedVolumes": 6,
-    "pureStubs": 41,
-    "seedLessons": 1762,
-    "pendingPublicationCourses": 1
+    "pureStubs": 40,
+    "seedLessons": 1809,
+    "pendingPublicationCourses": 2
   },
   "domains": [
     "computer-science",
@@ -638,14 +638,14 @@
       "domain": "data-science",
       "name": "SQL",
       "slug": "sql",
-      "status": "Coming Soon",
-      "siteStatus": "COMING_SOON",
+      "status": "Ready for publication (complete seed prepared; database seed pending)",
+      "siteStatus": "COMING_SOON (awaiting database seed)",
       "websiteUrl": "/?s=sql",
       "apiRef": "/api/subjects/sql",
-      "existingPath": "prisma/seed-subjects-*.ts (base catalog)",
-      "chapters": 1,
-      "lessons": 3,
-      "contentAvailability": "Intro stub only (3 intro lessons); full curriculum pending",
+      "existingPath": "content/data-science/sql",
+      "chapters": 12,
+      "lessons": 47,
+      "contentAvailability": "Complete canonical Markdown course (12 chapters, 47 lessons); seed prepared but not yet run against the intended database",
       "proposedPath": "courses/data-science/sql"
     },
     {

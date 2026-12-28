@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">Window function partitions preserve detail rows</title>
+  <desc id="desc">Two customer partitions show order rows sorted by date. Each row retains its order amount and receives a running total calculated only within its customer partition.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f5f8fc; }
+      .title { font: 700 26px Arial, sans-serif; fill: #102a43; }
+      .sub { font: 16px Arial, sans-serif; fill: #486581; }
+      .panelA { fill: #eaf3ff; stroke: #4b83bd; stroke-width: 2; rx: 14; }
+      .panelB { fill: #edf7ef; stroke: #4d9664; stroke-width: 2; rx: 14; }
+      .headA { fill: #d3e6fb; }
+      .headB { fill: #d9efdf; }
+      .headText { font: 700 18px Arial, sans-serif; fill: #243b53; }
+      .cell { font: 16px Arial, sans-serif; fill: #243b53; }
+      .sum { font: 700 16px Arial, sans-serif; fill: #0b5cab; }
+      .label { font: 700 18px Arial, sans-serif; fill: #334e68; }
+      .note { font: 16px Arial, sans-serif; fill: #486581; }
+      .arrow { stroke: #627d98; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="620"/>
+  <text x="550" y="48" text-anchor="middle" class="title">PARTITION BY customer_id</text>
+  <text x="550" y="78" text-anchor="middle" class="sub">Each customer is calculated separately; every order row stays in the result.</text>
+
+  <rect class="panelA" x="55" y="125" width="465" height="325"/>
+  <rect class="headA" x="55" y="125" width="465" height="58" rx="14"/>
+  <text x="287" y="162" text-anchor="middle" class="headText">Customer 101 — Partition A</text>
+  <text x="95" y="220" class="label">Order date</text>
+  <text x="260" y="220" class="label">Order total</text>
+  <text x="390" y="220" class="label">Running total</text>
+  <path d="M80 235 H495" class="arrow"/>
+  <text x="95" y="272" class="cell">Jan 03</text><text x="260" y="272" class="cell">120.00</text><text x="400" y="272" class="sum">120.00</text>
+  <text x="95" y="322" class="cell">Jan 10</text><text x="260" y="322" class="cell">80.00</text><text x="400" y="322" class="sum">200.00</text>
+  <text x="95" y="372" class="cell">Feb 05</text><text x="260" y="372" class="cell">200.00</text><text x="400" y="372" class="sum">400.00</text>
+  <text x="95" y="420" class="note">The running total restarts at 120.00.</text>
+
+  <rect class="panelB" x="580" y="125" width="465" height="325"/>
+  <rect class="headB" x="580" y="125" width="465" height="58" rx="14"/>
+  <text x="812" y="162" text-anchor="middle" class="headText">Customer 102 — Partition B</text>
+  <text x="620" y="220" class="label">Order date</text>
+  <text x="785" y="220" class="label">Order total</text>
+  <text x="915" y="220" class="label">Running total</text>
+  <path d="M605 235 H1020" class="arrow"/>
+  <text x="620" y="272" class="cell">Jan 04</text><text x="785" y="272" class="cell">150.00</text><text x="925" y="272" class="sum">150.00</text>
+  <text x="620" y="322" class="cell">Jan 12</text><text x="785" y="322" class="cell">150.00</text><text x="925" y="322" class="sum">300.00</text>
+  <text x="620" y="372" class="cell">Feb 08</text><text x="785" y="372" class="cell">90.00</text><text x="925" y="372" class="sum">390.00</text>
+  <text x="620" y="420" class="note">Its running total starts independently.</text>
+
+  <rect x="55" y="485" width="990" height="90" rx="14" fill="#ffffff" stroke="#9fb3c8" stroke-width="2"/>
+  <text x="550" y="520" text-anchor="middle" class="label">SUM(order_total) OVER (PARTITION BY customer_id ORDER BY ordered_at)</text>
+  <text x="550" y="550" text-anchor="middle" class="note">The window adds a calculation to each row; it does not collapse the rows like GROUP BY.</text>
+</svg>

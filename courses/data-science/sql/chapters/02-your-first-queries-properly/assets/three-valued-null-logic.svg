@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690" role="img" aria-labelledby="title desc">
+  <title id="title">SQL three-valued logic for AND and OR</title>
+  <desc id="desc">Two truth tables show SQL AND and OR results for TRUE, FALSE, and UNKNOWN. AND is TRUE only when both inputs are TRUE and FALSE if either input is FALSE. OR is FALSE only when both inputs are FALSE and TRUE if either input is TRUE. Other combinations produce UNKNOWN.</desc>
+  <rect x="24" y="24" width="1072" height="642" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="560" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">SQL has three logical results</text>
+  <text x="560" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">A missing value can make a condition UNKNOWN, not simply TRUE or FALSE.</text>
+  <g font-family="Arial, sans-serif">
+    <text x="560" y="151" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">AND — both conditions must be true</text>
+    <text x="234" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">A AND B</text>
+    <text x="405" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">B = TRUE</text>
+    <text x="585" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">B = FALSE</text>
+    <text x="765" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">B = UNKNOWN</text>
+    <rect x="145" y="215" width="900" height="54" rx="9" fill="#e2e8f0"/>
+    <text x="234" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">A = TRUE</text>
+    <rect x="315" y="215" width="180" height="54" fill="#dcfce7" stroke="#cbd5e1"/><text x="405" y="249" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">TRUE</text>
+    <rect x="495" y="215" width="180" height="54" fill="#fee2e2" stroke="#cbd5e1"/><text x="585" y="249" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">FALSE</text>
+    <rect x="675" y="215" width="180" height="54" fill="#fef3c7" stroke="#cbd5e1"/><text x="765" y="249" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">UNKNOWN</text>
+    <rect x="145" y="269" width="900" height="54" fill="#e2e8f0"/>
+    <text x="234" y="303" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">A = FALSE</text>
+    <rect x="315" y="269" width="180" height="54" fill="#fee2e2" stroke="#cbd5e1"/><text x="405" y="303" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">FALSE</text>
+    <rect x="495" y="269" width="180" height="54" fill="#fee2e2" stroke="#cbd5e1"/><text x="585" y="303" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">FALSE</text>
+    <rect x="675" y="269" width="180" height="54" fill="#fee2e2" stroke="#cbd5e1"/><text x="765" y="303" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">FALSE</text>
+    <rect x="145" y="323" width="900" height="54" fill="#e2e8f0"/>
+    <text x="234" y="357" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">A = UNKNOWN</text>
+    <rect x="315" y="323" width="180" height="54" fill="#fef3c7" stroke="#cbd5e1"/><text x="405" y="357" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">UNKNOWN</text>
+    <rect x="495" y="323" width="180" height="54" fill="#fee2e2" stroke="#cbd5e1"/><text x="585" y="357" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">FALSE</text>
+    <rect x="675" y="323" width="180" height="54" fill="#fef3c7" stroke="#cbd5e1"/><text x="765" y="357" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">UNKNOWN</text>
+    <text x="560" y="427" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">OR — at least one condition must be true</text>
+    <text x="234" y="474" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">A OR B</text>
+    <text x="405" y="474" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">B = TRUE</text>
+    <text x="585" y="474" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">B = FALSE</text>
+    <text x="765" y="474" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">B = UNKNOWN</text>
+    <rect x="145" y="491" width="900" height="54" rx="9" fill="#e2e8f0"/>
+    <text x="234" y="525" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">A = TRUE</text>
+    <rect x="315" y="491" width="180" height="54" fill="#dcfce7" stroke="#cbd5e1"/><text x="405" y="525" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">TRUE</text>
+    <rect x="495" y="491" width="180" height="54" fill="#dcfce7" stroke="#cbd5e1"/><text x="585" y="525" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">TRUE</text>
+    <rect x="675" y="491" width="180" height="54" fill="#dcfce7" stroke="#cbd5e1"/><text x="765" y="525" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">TRUE</text>
+    <rect x="145" y="545" width="900" height="54" fill="#e2e8f0"/>
+    <text x="234" y="579" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">A = FALSE</text>
+    <rect x="315" y="545" width="180" height="54" fill="#dcfce7" stroke="#cbd5e1"/><text x="405" y="579" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">TRUE</text>
+    <rect x="495" y="545" width="180" height="54" fill="#fee2e2" stroke="#cbd5e1"/><text x="585" y="579" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">FALSE</text>
+    <rect x="675" y="545" width="180" height="54" fill="#fef3c7" stroke="#cbd5e1"/><text x="765" y="579" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">UNKNOWN</text>
+    <rect x="145" y="599" width="900" height="54" fill="#e2e8f0"/>
+    <text x="234" y="633" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">A = UNKNOWN</text>
+    <rect x="315" y="599" width="180" height="54" fill="#dcfce7" stroke="#cbd5e1"/><text x="405" y="633" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">TRUE</text>
+    <rect x="495" y="599" width="180" height="54" fill="#fef3c7" stroke="#cbd5e1"/><text x="585" y="633" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">UNKNOWN</text>
+    <rect x="675" y="599" width="180" height="54" fill="#fef3c7" stroke="#cbd5e1"/><text x="765" y="633" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">UNKNOWN</text>
+  </g>
+  <text x="560" y="681" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#475569">WHERE returns only rows whose condition is TRUE.</text>
+</svg>

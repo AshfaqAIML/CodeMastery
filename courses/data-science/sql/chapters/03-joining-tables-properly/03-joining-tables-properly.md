@@ -3,7 +3,7 @@ chapter_id: SQL-CH03
 chapter_number: 3
 title: "Joining Tables, Properly"
 course_id: SQL
-status: planned
+status: completed
 difficulty: "beginner"
 order: 3
 ---
@@ -39,10 +39,15 @@ Chapter 2 (Your First Queries, Properly). Each lesson below states its own start
 
 ## Lessons
 
-1. [INNER JOIN, Properly](./lessons/01-inner-join-properly.md) — status: planned
-2. [LEFT and RIGHT Joins](./lessons/02-left-and-right-joins.md) — status: planned
-3. [Joins across Three or More Tables](./lessons/03-joins-across-three-or-more-tables.md) — status: planned
-4. [Self Joins and Hierarchies](./lessons/04-self-joins-and-hierarchies.md) — status: planned
+1. [INNER JOIN, Properly](./lessons/01-inner-join-properly.md) — **completed**
+2. [LEFT and RIGHT Joins](./lessons/02-left-and-right-joins.md) — **completed**
+3. [Joins across Three or More Tables](./lessons/03-joins-across-three-or-more-tables.md) — **completed**
+4. [Self Joins and Hierarchies](./lessons/04-self-joins-and-hierarchies.md) — **completed**
+
+
+## Completion Status
+
+All four planned lessons are now complete as learner-facing manuscripts. The chapter covers matching joins, preserving unmatched rows, multi-table relationship chains, and self joins. Chapter 3 is complete as course content; this does not publish the full SQL course or change its live website status.
 
 ## Practical Activities
 

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+  <title id="title">Relational database tables and their relationship</title>
+  <desc id="desc">Two database tables are shown. The users table has an id primary key and a name column. The orders table has an id primary key, a user_id foreign key, and a total column. A one-to-many connector links users.id to orders.user_id, showing that one user can have multiple orders.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="28" y="28" width="1064" height="464" rx="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="560" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">A relational database connects related tables</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="95" y="130" width="340" height="282" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+    <path d="M95 144 Q95 130 109 130 H421 Q435 130 435 144 V184 H95 Z" fill="#dbeafe"/>
+    <text x="265" y="166" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">users</text>
+    <rect x="116" y="202" width="298" height="46" rx="7" fill="#eff6ff"/>
+    <text x="135" y="231" font-size="17" font-weight="700" fill="#1e3a8a">id</text>
+    <text x="395" y="231" text-anchor="end" font-size="13" fill="#1d4ed8">PRIMARY KEY</text>
+    <path d="M116 258 H414" stroke="#e2e8f0"/>
+    <text x="135" y="286" font-size="17" fill="#334155">name</text>
+    <path d="M116 302 H414" stroke="#e2e8f0"/>
+    <text x="135" y="331" font-size="14" fill="#64748b">1 | Amina</text>
+    <text x="135" y="359" font-size="14" fill="#64748b">2 | Bilal</text>
+    <text x="265" y="390" text-anchor="middle" font-size="12" fill="#64748b">One row represents one user</text>
+
+    <rect x="685" y="130" width="340" height="282" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+    <path d="M685 144 Q685 130 699 130 H1011 Q1025 130 1025 144 V184 H685 Z" fill="#dcfce7"/>
+    <text x="855" y="166" text-anchor="middle" font-size="22" font-weight="700" fill="#166534">orders</text>
+    <rect x="706" y="202" width="298" height="46" rx="7" fill="#f0fdf4"/>
+    <text x="725" y="231" font-size="17" font-weight="700" fill="#166534">id</text>
+    <text x="985" y="231" text-anchor="end" font-size="13" fill="#15803d">PRIMARY KEY</text>
+    <path d="M706 258 H1004" stroke="#e2e8f0"/>
+    <rect x="706" y="264" width="298" height="46" rx="7" fill="#ecfdf5"/>
+    <text x="725" y="293" font-size="17" font-weight="700" fill="#166534">user_id</text>
+    <text x="985" y="293" text-anchor="end" font-size="13" fill="#15803d">FOREIGN KEY</text>
+    <path d="M706 320 H1004" stroke="#e2e8f0"/>
+    <text x="725" y="348" font-size="17" fill="#334155">total</text>
+    <text x="855" y="390" text-anchor="middle" font-size="12" fill="#64748b">Each row represents one order</text>
+
+    <path d="M435 225 C535 225 585 287 685 287" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="470" y="155" width="180" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="560" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">One-to-many</text>
+    <text x="560" y="192" text-anchor="middle" font-size="11" fill="#1d4ed8">users.id → orders.user_id</text>
+    <text x="560" y="340" text-anchor="middle" font-size="13" fill="#334155">One user can have</text>
+    <text x="560" y="359" text-anchor="middle" font-size="13" fill="#334155">many orders</text>
+    <text x="560" y="438" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">The foreign key stores the reference, not a copy of the user row.</text>
+  </g>
+</svg>

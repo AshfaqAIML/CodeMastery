@@ -3,7 +3,7 @@ chapter_id: SQL-CH05
 chapter_number: 5
 title: "Subqueries and CTEs"
 course_id: SQL
-status: planned
+status: completed
 difficulty: "beginner"
 order: 5
 ---
@@ -38,10 +38,15 @@ Chapter 4 (Aggregation, Properly). Each lesson below states its own starting poi
 
 ## Lessons
 
-1. [Subquery Fundamentals](./lessons/01-subquery-fundamentals.md) — status: planned
-2. [Correlated Subqueries](./lessons/02-correlated-subqueries.md) — status: planned
-3. [CTEs for Readable Queries](./lessons/03-ctes-for-readable-queries.md) — status: planned
-4. [Subqueries versus Joins](./lessons/04-subqueries-versus-joins.md) — status: planned
+1. [Subquery Fundamentals](./lessons/01-subquery-fundamentals.md) — **completed**
+2. [Correlated Subqueries](./lessons/02-correlated-subqueries.md) — **completed**
+3. [CTEs for Readable Queries](./lessons/03-ctes-for-readable-queries.md) — **completed**
+4. [Subqueries versus Joins](./lessons/04-subqueries-versus-joins.md) — **completed**
+
+
+## Completion Status
+
+All four planned lessons are now complete as learner-facing manuscripts. The chapter covers scalar and list subqueries, correlated EXISTS and NOT EXISTS patterns, named CTE pipelines, and choosing between joins and subqueries based on result shape and clarity. Chapter 5 is complete as course content; this does not publish the full SQL course or change its live website status.
 
 ## Practical Activities
 

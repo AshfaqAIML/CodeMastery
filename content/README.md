@@ -44,11 +44,19 @@ plain-chapter book ──▶ tools/import-course/book.py ─┘
 Seeds are pointed at the database from `DATABASE_URL` in `.env` (Postgres in production,
 SQLite for local development — see `docs/local-development.md`).
 
-## Canonical Markdown publication adapter: Data Structures
+## Canonical Markdown publication adapters
 
-`computer-science/data-structures/` is the publication adapter for the canonical manuscript set in `courses/computer-science/data-structures/`. The canonical folder contains 14 chapter overviews and 59 lesson manuscripts. The seed reads the 55 completed manuscripts at runtime, strips frontmatter, and rewrites relative SVG links to stable raw GitHub URLs for the database-backed lesson reader. The four original live introductions (Arrays, Linked Lists, Stacks and Queues, and Trees) are preserved from their existing database records; their tutorial IDs, quiz rows and learner-progress references are not replaced. The seed only moves those four records into Chapter 1 and updates their ordering.
+### Data Structures
 
-Run the content audit with `bun run content:audit:data-structures`, type-check the seed with `bunx tsc --noEmit --skipLibCheck content/computer-science/data-structures/seed.ts`, and run the database seed with `bun run content:seed:data-structures` only against the intended database. The audit does not require database credentials. The course is marked ready for publication in repository inventory, not live, until the database seed and website checks have completed.
+`computer-science/data-structures/` is the publication adapter for the canonical manuscript set in `courses/computer-science/data-structures/`. The seed preserves four existing live introductions and imports the remaining 55 completed Markdown lessons. It rewrites relative SVG links for the website reader and does not replace learner-progress or quiz records.
+
+Run its read-only audit with `bun run content:audit:data-structures`, type-check the seed, and apply it only to the intended database with `bun run content:seed:data-structures` after review.
+
+### SQL
+
+`data-science/sql/` is the publication adapter for `courses/data-science/sql/`. It maps 12 canonical chapter overviews and 47 lesson entries into the subject → module → tutorial model. The three original SQL introductions are preserved by their existing tutorial slugs; the other 44 full manuscripts load from canonical Markdown at seed time. Relative SVG links are converted to stable raw GitHub URLs for the website reader.
+
+Run the read-only audit with `bun run content:audit:sql` and type-check the seed with `bunx tsc --noEmit --skipLibCheck content/data-science/sql/seed.ts`. The SQL database seed is `bun run content:seed:sql`; it must only be run against the intended database after review. Preparing this adapter does not publish the course: the website subject remains `COMING_SOON` until the seed is deliberately applied and live routes are verified.
 
 ## Canonical Markdown publication adapter: Machine Learning
 

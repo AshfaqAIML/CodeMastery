@@ -60,9 +60,9 @@
   "software-engineering",
   "web-development"
  ],
- "courseCount": 38,
+ "courseCount": 39,
  "catalogSubjectCount": 46,
- "totalLessons": 1762,
+ "totalLessons": 1809,
  "courses": [
   {
    "slug": "agentic-ai",
@@ -479,6 +479,22 @@
    "source": "content/computer-science/python-dsa/source/book.json",
    "sourceType": "codverse-book",
    "readme": "content/computer-science/python-dsa/README.md"
+  },
+  {
+   "slug": "sql",
+   "name": "SQL",
+   "tagline": "The language of relational data.",
+   "category": "Data",
+   "order": 6,
+   "status": "COMPLETE",
+   "moduleCount": 12,
+   "tutorialCount": 47,
+   "dir": "content/data-science/sql",
+   "seed": "content/data-science/sql/seed.ts",
+   "courseConfig": "content/data-science/sql/course.json",
+   "source": null,
+   "sourceType": "canonical-markdown",
+   "readme": "content/data-science/sql/README.md"
   },
   {
    "slug": "backend-developer-interview-mastery",
