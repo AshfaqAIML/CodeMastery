@@ -189,6 +189,25 @@ Exercises:
 
 **Answer guidance:** For insertion, set 7.prev=6, 7.next=9, 6.next=7 and 9.prev=7. Removing the only node must set both head and tail to null. Value-based removal includes O(n) search.
 
+## Extended walkthrough: local relinking
+
+A doubly linked list stores both next and previous references. The main benefit is that once a node is known, its neighbours can be reached directly in either direction. Inserting a node between two existing nodes therefore changes a small, fixed number of links rather than requiring a scan from the head.
+
+Suppose L and R are adjacent and a new node N must be inserted between them. The final relationship must satisfy four facts: L.next is N, N.prev is L, N.next is R, and R.prev is N. If these updates are incomplete, forward traversal and backward traversal describe different lists. A robust implementation centralises this relinking logic in one helper instead of repeating slightly different pointer updates in several public methods.
+
+Removing a known node X is the reverse operation. Its left neighbour must point forward to its right neighbour, and its right neighbour must point backward to its left neighbour. When X is the head, the list's head reference changes. When X is the tail, the tail reference changes. When X is the only node, both become empty. The removed node can then have its own next and prev fields cleared so that accidental use is easier to detect.
+
+The extra reference has a memory cost and creates more invariants. For every adjacent pair, the forward and backward links must agree. A useful invariant checker walks forward and confirms that each node's previous link matches the node just visited. It then walks backward and performs the symmetric check. Both passes should visit the same number of real nodes.
+
+## Additional practice: check both directions
+
+1. Insert a node between the head and its successor. Which four link relationships must hold afterward?
+2. Remove the tail. What should the new tail's next reference contain?
+3. Remove the only node. Which list-level references must become empty?
+4. Explain why a known-node deletion is O(1), while deleting by value is usually O(n).
+
+A doubly linked list is useful when both-direction navigation or known-node removal is important. It is not automatically preferable to a singly linked list: the second reference and extra updates must earn their cost in the workload.
+
 ## Common mistakes
 
 - Updating next but forgetting prev.
