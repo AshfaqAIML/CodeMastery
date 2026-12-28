@@ -1,6 +1,220 @@
- | Exactly one. |
+---
+lesson_id: DBMS-CH03-L03
+title: "ER Diagrams, Read and Drawn"
+chapter_id: DBMS-CH03
+course_id: DBMS
+status: completed
+difficulty: beginner
+estimated_minutes: 55
+order: 3
+tags: [dbms, relational-modelling, erd, entity-relationship-diagram, crow-foot, chen-notation]
+---
 
-The symbols at an endpoint describe the number of instances at that end for one instance at the opposite end. This is easy to misread at first, so always read the relationship as a sentence in both directions.
+# ER Diagrams, Read and Drawn
+
+## Why this matters
+
+Imagine that a school asks you to design its database. You have spoken to the manager, identified learners and courses, and chosen primary keys. You know that learners enrol in courses and that each enrolment has a date and a status.
+
+Now you need to explain your design to another person: perhaps a developer, database administrator or school manager.
+
+You could describe every table in a long paragraph. But a paragraph makes it difficult to see how the parts connect. A drawing can show the main entities, their important attributes and the relationships between them in one place.
+
+An **entity-relationship diagram**, usually shortened to **ER diagram** or **ERD**, is a visual plan of the data a system needs to store and how the parts connect.
+
+Think of a building plan. It does not show every person walking through a building. It shows rooms, doors and how spaces connect. In the same way, an ER diagram does not show every SQL statement or every real-world event. It shows the structure of the information.
+
+In the previous lessons, you identified entities and relationships, then learned how primary keys and foreign keys identify and connect records. This lesson brings those ideas together. You will learn to read an ER diagram, choose a notation, draw a diagram from a short requirement, and check whether the drawing communicates the design accurately.
+
+## Learning objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain what an ER diagram communicates and when it is useful.
+- Recognise an entity, attribute, primary key, foreign key and relationship in a diagram.
+- Read basic Chen notation and Crow's Foot notation.
+- Interpret common Crow's Foot endpoint symbols at an introductory level.
+- Turn a written requirement into a clear first-pass ER diagram.
+- Show a relationship that has its own attributes by modelling an associative entity.
+- Use a diagram legend, meaningful names and a consistent layout.
+- Review an ER diagram for missing entities, unclear relationships and inconsistent keys.
+- Explain the difference between a conceptual model, a logical ER diagram and a physical database design.
+
+## Prerequisites
+
+You should be comfortable with these ideas from the previous lessons:
+
+- An entity is something about which the organisation needs to store information.
+- An attribute is a fact that describes an entity.
+- A relationship is a meaningful connection between entities.
+- A primary key identifies a row in its own table.
+- A foreign key connects a row to a referenced key in another table.
+
+You do not need to memorise every cardinality rule yet. This lesson introduces the visual symbols needed to read a basic diagram. The next lesson studies relationship cardinality in greater depth.
+
+## What does an ER diagram show?
+
+An ER diagram is a drawing of a data model. It helps people discuss the structure before, during or after implementation.
+
+A typical ER diagram may show:
+
+1. **Entities:** the main things, people, places, events or concepts that the system stores.
+2. **Attributes:** the facts recorded about each entity.
+3. **Keys:** the attributes that identify an entity or refer to another entity.
+4. **Relationships:** the connections between entities.
+5. **Relationship constraints:** how many instances may or must participate, depending on the notation and level of detail.
+
+For example, a training centre might have these entities:
+
+- Learner
+- Course
+- CourseRun
+- Enrolment
+
+The diagram can show that a learner may have enrolment records, a course can be offered in different terms, and an enrolment refers to a particular course offering.
+
+ER diagrams are commonly used to communicate and review a database design. They are models of information structure, not pictures of application screens or records of every transaction. [1][2]
+
+## Three levels of database design
+
+Database designs can be described at different levels of detail.
+
+| Level | Main question | Typical content |
+|---|---|---|
+| Conceptual model | What information does the organisation need? | Business entities and relationships, using language understood by stakeholders. |
+| Logical model | How should the information be organised? | Entities, attributes, identifiers and relationships, often including primary and foreign keys, without committing to a particular DBMS. |
+| Physical design | How will this be implemented in a specific database? | Product-specific data types, indexes, constraints, partitions, storage and implementation details. |
+
+These levels are related, but they are not interchangeable.
+
+A conceptual model may show Learner, Course and Enrolment without listing every column. A logical ERD may show learner_id as a primary key and the relevant foreign keys. A physical design may specify PostgreSQL data types, indexes and exact SQL constraints.
+
+This course uses the term **ER diagram** mainly for a logical relational model: entities are represented as tables, attributes as columns, and keys are labelled so the model can be translated into SQL.
+
+A diagram is not automatically correct just because it looks professional. Its value comes from whether it represents the business requirements accurately.
+
+## The building blocks of an ER diagram
+
+### Entities
+
+An **entity** is shown as a named shape. In many common notations, the shape is a rectangle.
+
+| Entity name | What it represents |
+|---|---|
+| LEARNER | A person registered with the training centre |
+| COURSE | A course the centre offers |
+| COURSE_RUN | A particular offering of a course in a term |
+| ENROLMENT | One recorded occasion of a learner joining a course offering |
+
+Use singular, meaningful names for entity types. LEARNER is usually clearer than LEARNERS_TABLE_1. Use one naming style consistently throughout the diagram.
+
+An entity represents a type of information, not a single person. The LEARNER entity can represent Amina, Bilal and every other learner.
+
+### Attributes
+
+An **attribute** is a fact about an entity. In a logical ERD, attributes are often listed inside the entity rectangle.
+
+For example:
+
+| LEARNER |
+|---|
+| PK learner_id |
+| registration_no |
+| full_name |
+| email |
+| phone |
+
+A useful drawing identifies key attributes clearly:
+
+- **PK** means primary key.
+- **FK** means foreign key.
+- **PK, FK** means an attribute participates in the primary key and is also a foreign key. This can happen in associative entities or other designs.
+
+Do not place every possible detail in a high-level drawing. Include the attributes needed to explain the design. For an early review, a short list can be clearer than a rectangle containing fifty columns.
+
+### Relationships
+
+A **relationship** is a meaningful connection between entities. In ordinary language, relationships often use verbs.
+
+Examples:
+
+- A Learner **has** Enrolments.
+- A Course **is offered as** CourseRuns.
+- An Enrolment **belongs to** a CourseRun.
+- A Customer **places** Orders.
+- A Patient **books** Appointments.
+
+Give relationships names that express their meaning. A line labelled "connects" is less useful than one labelled "places", "belongs to" or "is offered as".
+
+Depending on the notation, relationships may be shown as lines with labels or as separate diamond shapes.
+
+### Keys and references
+
+In a logical ERD, a primary key is normally marked with PK or underlining. A foreign key may be labelled FK.
+
+For example:
+
+| COURSE |
+|---|
+| PK course_id |
+| course_code |
+| title |
+
+| COURSE_RUN |
+|---|
+| PK, FK course_id |
+| PK term_code |
+| instructor_name |
+
+In this example, course_id in COURSE_RUN is a foreign key to COURSE. It also forms part of the COURSE_RUN composite primary key. This is exactly the sort of detail an ER diagram can communicate before SQL is written.
+
+A foreign-key label should point to the intended referenced entity. Avoid drawing a connector that touches the wrong table or leaves the destination unclear.
+
+## Two common ER diagram notations
+
+There are different ER diagram styles. They use different symbols to communicate similar ideas. Always include a legend or notation note when a diagram may be read by someone unfamiliar with its style.
+
+### Chen notation
+
+In the classic Chen style:
+
+| Symbol | Common meaning |
+|---|---|
+| Rectangle | Entity |
+| Oval | Attribute |
+| Diamond | Relationship |
+| Underlined attribute | Key attribute |
+| Lines | Connections among entities, attributes and relationships |
+
+A simplified description might be:
+
+- LEARNER is an entity.
+- COURSE is an entity.
+- ENROLS_IN is a relationship connecting LEARNER and COURSE.
+- learner_id is a key attribute of LEARNER.
+- course_id is a key attribute of COURSE.
+
+In a Chen diagram, the relationship itself is drawn as a diamond between the entity rectangles. Attributes are often drawn as ovals connected to the entity or relationship they describe.
+
+Chen notation is helpful when thinking about the business meaning of entities and relationships before choosing a detailed table structure. Some versions can also show relationship attributes and participation constraints. [2]
+
+### Crow's Foot notation
+
+In Crow's Foot notation, entities are usually drawn as boxes containing their attributes. Relationships are drawn as connectors between boxes. Symbols at the ends of connectors communicate how many instances can or must participate.
+
+Common endpoint symbols include:
+
+| Endpoint symbol | Introductory meaning |
+|---|---|
+| Circle (O) | Zero is allowed; participation is optional. |
+| Single bar | Exactly one at that endpoint. |
+| Crow's foot (three-pronged mark) | Many at that endpoint. |
+| Circle plus single bar | Zero or one. |
+| Single bar plus crow's foot | One or many. |
+| Circle plus crow's foot | Zero or many. |
+| Two bars | Exactly one. |
+
+The symbols at an endpoint describe the number of instances at that end for one instance at the opposite end. This is easy to misread at first, so always read a relationship as a sentence in both directions.
 
 For example:
 
@@ -71,7 +285,7 @@ Enrolment has its own enrolment_id because the centre wants to identify and pres
 
 The COURSE_RUN entity contains a composite primary key: course_id and term_code. The course_id column is also a foreign key to COURSE.
 
-The ENROLMENT entity references both LEARNER and COURSE_RUN. Its course_id and term_code columns together form a composite foreign key to COURSE_RUN.
+The ENROLMENT entity references both LEARNER and COURSE_RUN. Its course_id and term_code columns together form a composite foreign key to COURSE_RUN. Both of those columns should be labelled as part of that composite foreign key.
 
 ### Step 4: Name the relationships
 
@@ -112,7 +326,7 @@ The diagram is useful because it shows the structure without requiring you to re
 
 ## From an ER diagram to relational tables
 
-A logical ER diagram can be translated into table definitions. The translation is not always a completely automatic exercise, but the basic patterns are useful.
+A logical ER diagram can be translated into table definitions. The translation is not always completely automatic, but the basic patterns are useful.
 
 | ER diagram idea | Common relational implementation |
 |---|---|
@@ -312,9 +526,9 @@ A reasonable first-pass endpoint interpretation is:
 
 The library manager should confirm whether a physical copy can be transferred between branches and whether the system must preserve previous branch locations. If history matters, a separate transfer event may be needed rather than simply replacing branch_id.
 
-For the delivery extension, use CUSTOMER, PARCEL, DRIVER and HANDOVER. A parcel can have several handovers, and a driver can handle several handovers. Handover stores facts that describe one particular event: time, location and condition. Parcel keeps facts about the parcel itself, such as its tracking code and current delivery status. The full relationship design should be checked against the delivery company's rules.
+For the delivery extension, use CUSTOMER, PARCEL, DRIVER and HANDOVER. A parcel can have several handovers, and a driver can handle several handovers. HANDOVER stores facts that describe one particular event: time, location and condition. PARCEL keeps facts about the parcel itself, such as its tracking code and current delivery status. The full relationship design should be checked against the delivery company's rules.
 
-Other models may be valid. The important thing is that every entity and connector is justified by a requirement and that the drawing can answer the business questions.
+Other models may be valid. The important thing is that every entity and connector is justified by a requirement and that the drawing can answer business questions.
 
 ## Common mistakes
 
@@ -322,13 +536,13 @@ Other models may be valid. The important thing is that every entity and connecto
 - **Mixing notations without explanation.** Choose one style for a diagram or clearly explain any intentional combination.
 - **Drawing nouns as entities without checking them.** Some nouns are attributes, reports or generated documents rather than independently managed entities.
 - **Leaving relationships unnamed.** A connector should communicate the business meaning, not merely show that two boxes touch.
-- **Putting event details on the wrong entity.** Borrowed_on belongs to a borrowing event, not permanently to a member or book title.
+- **Putting event details on the wrong entity.** borrowed_on belongs to a borrowing event, not permanently to a member or book title.
 - **Omitting primary keys.** A logical diagram should make row identity visible.
 - **Drawing a foreign key that points to the wrong entity.** Follow the relationship and verify the referenced primary or candidate key.
 - **Treating the connector as proof that the database enforces a rule.** The implemented database still needs the matching constraints.
 - **Guessing optionality or relationship counts.** Record unclear business rules and ask the system owner.
 - **Adding too many attributes too early.** A diagram should explain the model, not become an unreadable data dictionary.
-- **Using crossing lines unnecessarily.** Move the entities and group related parts so that the diagram can be followed.
+- **Using crossing lines unnecessarily.** Move entities and group related parts so that the diagram can be followed.
 - **Drawing a workflow instead of a data model.** ERDs show information and its relationships; process flowcharts show the sequence of activities.
 
 ## A short ER diagram review checklist
@@ -337,7 +551,7 @@ Before sharing your model, ask:
 
 - Does every entity represent a real information need?
 - Are entity names clear and consistent?
-- Are the key attributes marked?
+- Are key attributes marked?
 - Are foreign-key references clear?
 - Does every connector have a meaningful relationship name or an obvious meaning in the chosen notation?
 - Have I stated the diagram notation in a legend?
@@ -379,7 +593,7 @@ In the next lesson, you will study cardinality in practice: how to decide whethe
 ## Knowledge assessment
 
 1. What is the purpose of an ER diagram?
-2. Name the five kinds of information a logical ERD may communicate.
+2. Name five kinds of information a logical ERD may communicate.
 3. In Chen notation, what do rectangles, ovals and diamonds commonly represent?
 4. How does Crow's Foot notation show relationships differently from Chen notation?
 5. What is the difference between a conceptual model and a logical ERD?
