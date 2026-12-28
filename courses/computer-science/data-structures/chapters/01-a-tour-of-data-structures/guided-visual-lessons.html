@@ -95,7 +95,7 @@ h1{font-size:19px;line-height:1.2;margin:2px 0 0}
 .footer{max-width:1760px;margin:0 auto;padding:0 18px 13px;color:#718aa3;font-size:9px;display:flex;justify-content:space-between;gap:12px}
 @media(max-width:1180px){.layout{grid-template-columns:190px minmax(400px,1fr)}.rail{grid-column:2;display:grid;grid-template-columns:1fr 1fr}.rail-kicker,.rail h2,.rail>p,.quiz,.selection{grid-column:1/-1}.viewport{height:54vh}}
 @media(max-width:760px){.topbar{height:auto;min-height:65px;padding:10px 12px}.brand{min-width:auto}.brand-sub,.status{display:none}.layout{display:flex;flex-direction:column;padding:9px;min-height:0}.curriculum{position:static}.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lesson{padding:7px}.stage-head{align-items:flex-start}.viewport{height:52vh;min-height:330px}.rail{display:flex}.footer{padding:0 12px 12px;flex-direction:column}.step-actions{align-items:flex-start;flex-direction:column}.buttons{width:100%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}\n.viewport:fullscreen{width:100vw;height:100vh;min-height:100vh;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -252,7 +252,7 @@ function animateMove(group,from,to,delay,duration){
  const f=new THREE.Vector3(from[0],from[1],from[2]),t=new THREE.Vector3(to[0],to[1],to[2]);group.position.copy(reducedMotion?t:f);if(!reducedMotion)motions.push({group,from:f,to:t,start:performance.now()+delay,duration:duration||850,baseScale:1});
 }
 function addParticle(path,color,delay,duration){
- if(path.length<2)return;const p=new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),new THREE.MeshStandardMaterial({color:color||0xffc56d,emissive:color||0xffc56d,emissiveIntensity:.22}));scene.add(p);particles.push({mesh:p,path:path.map(v=>new THREE.Vector3(v[0],v[1],v[2])),start:performance.now()+delay,duration:duration||1700});
+ if(path.length<2)return;const p=new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),new THREE.MeshStandardMaterial({color:color||0xffc56d,emissive:color||0xffc56d,emissiveIntensity:.22}));p.visible=false;scene.add(p);particles.push({mesh:p,path:path.map(v=>new THREE.Vector3(v[0],v[1],v[2])),start:performance.now()+delay,duration:duration||1700});
 }
 function labelAt(text,x,z,color){const g=new THREE.Group();const s=makeLabel(text,color||"#cce6f8");s.scale.set(1.55,.37,1);s.position.set(0,.3,0);g.add(s);g.position.set(x,.25,z);return addTracked(g)}
 function clearLessonObjects(){
@@ -449,7 +449,7 @@ function tick(){
  requestAnimationFrame(tick);if(!renderer)return;const now=performance.now();
  motions=motions.filter(m=>{const t=reducedMotion?1:Math.max(0,Math.min(1,(now-m.start)/m.duration));const e=1-Math.pow(1-t,3);m.group.position.lerpVectors(m.from,m.to,e);m.group.scale.setScalar(.82+.18*e);return t<1});
  particles=particles.filter(p=>{
-  const t=(now-p.start)/p.duration;if(t<0)return true;if(t>=1){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();return false}
+  const t=(now-p.start)/p.duration;if(t<0)return true;p.mesh.visible=true;if(t>=1){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();return false}
   const scaled=t*(p.path.length-1),idx=Math.min(p.path.length-2,Math.floor(scaled)),local=scaled-idx;p.mesh.position.lerpVectors(p.path[idx],p.path[idx+1],local);p.mesh.scale.setScalar(.8+.35*Math.sin(t*Math.PI));return true
  });
  controls.update();renderer.render(scene,camera);
