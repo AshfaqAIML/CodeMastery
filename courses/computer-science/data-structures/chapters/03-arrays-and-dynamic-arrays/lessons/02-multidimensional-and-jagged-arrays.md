@@ -221,3 +221,16 @@ Two-dimensional arrays use row and column indices. Rectangular arrays have equal
 - C++ built-in arrays: https://en.cppreference.com/w/cpp/language/array
 - NumPy array creation: https://numpy.org/doc/stable/user/basics.creation.html
 - Open Data Structures: https://opendatastructures.org/
+
+
+## Visual Learning Lab
+
+The following original diagrams reinforce the lesson concepts. They are embedded as portable relative SVG assets so they render in GitHub Markdown and can be resolved by the later website importer.
+
+![Concept diagram for 02 multidimensional and jagged arrays](02-row-major-layout.svg)
+
+![Worked visual model for 02 multidimensional and jagged arrays](02-rectangular-vs-jagged.svg)
+
+![Operation and layout illustration for 02 multidimensional and jagged arrays](02-matrix-traversal.svg)
+
+**Interactive experiment:** [Open the Arrays in Depth 3D lab](../arrays-3d-lab.html). Row-major flattening, equal versus variable row lengths, and nested-loop traversal. The lab uses a Three.js CDN for its 3D view; the static SVGs and lesson explanations remain available if the external library cannot load.
