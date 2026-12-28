@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 19 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 38 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -140,10 +140,10 @@ Learners who complete the course will be able to:
   - Split work into reviewable PRs deliberately rather than by accident.
 - **Concepts:** issues; pull requests; review etiquette; small changes.
 - **Lessons:**
-  - 1. Issues: Where Work Is Described *(planned)*
-  - 2. Pull Requests: Where Work Is Judged *(planned)*
-  - 3. Reviewing Code like a Professional *(planned)*
-  - 4. Keeping Changes Small *(planned)*
+  - 1. Issues: Where Work Is Described *(completed)*
+  - 2. Pull Requests: Where Work Is Judged *(completed)*
+  - 3. Reviewing Code like a Professional *(completed)*
+  - 4. Keeping Changes Small *(completed)*
 - **Practical work:** Learners exchange three real pull requests and reviews on a shared sandbox project, with review checklists.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 5 (Remote Work and GitHub)
@@ -160,11 +160,11 @@ Learners who complete the course will be able to:
   - Park half-finished work safely and restore it later.
 - **Concepts:** restore and reset; revert; reflog; stash.
 - **Lessons:**
-  - 1. Unstaging and Unmodifying *(planned)*
-  - 2. Undoing Commits: reset and revert *(planned)*
-  - 3. The Safety Net: reflog *(planned)*
-  - 4. Shelving Work: stash *(planned)*
-- **Practical work:** Learners survive a gauntlet of six scripted disasters using restore, reset, revert, reflog and stash, timed.
+  - 1. Unstaging and Unmodifying *(completed)*
+  - 2. Undoing Commits: reset and revert *(completed)*
+  - 3. The Safety Net: reflog *(completed)*
+  - 4. Shelving Work: stash *(completed)*
+- **Practical work:** Learners complete a staged recovery sequence using restore, reset, revert, reflog and stash in disposable repositories, then explain the risks and verify each recovered state.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Pull Requests and Code Review)
 - **Expected competencies:** Can you, in your own words and without notes, undo staging-area and working-directory mistakes without touching history?
@@ -180,11 +180,11 @@ Learners who complete the course will be able to:
   - Compare history policies and adopt one with written reasons.
 - **Concepts:** interactive rebase; safe rebase rules; tagging; history conventions.
 - **Lessons:**
-  - 1. Rebasing, Safely *(planned)*
-  - 2. Rewriting Your Own Mess *(planned)*
-  - 3. Tagging Releases *(planned)*
-  - 4. Choosing Team Conventions *(planned)*
-- **Practical work:** Learners clean a messy feature branch with an interactive rebase on a scratch repo and discuss exactly when it was safe.
+  - 1. Rebasing, Safely *(completed)*
+  - 2. Rewriting Your Own Mess *(completed)*
+  - 3. Tagging Releases *(completed)*
+  - 4. Choosing Team Conventions *(completed)*
+- **Practical work:** Learners rebase and clean a private feature branch on a scratch repo, compare history shapes, tag an approved practice release commit and write a team policy for shared history and release conventions.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Fixing Mistakes)
 - **Expected competencies:** Can you, in your own words and without notes, rebase a branch and state the rule that keeps public history trustworthy?
@@ -200,11 +200,11 @@ Learners who complete the course will be able to:
   - Build a small personal toolkit and document your own workflow.
 - **Concepts:** terminal fluency; editor mastery; searching with grep; developer tooling.
 - **Lessons:**
-  - 1. The Terminal without Terror *(planned)*
-  - 2. Your Editor, Mastered *(planned)*
-  - 3. Finding Things: search tools *(planned)*
-  - 4. Tools of the Trade *(planned)*
-- **Practical work:** Learners complete a timed terminal drill: navigate, search, inspect logs and edit a config, then customise their editor.
+  - 1. The Terminal without Terror *(completed)*
+  - 2. Your Editor, Mastered *(completed)*
+  - 3. Finding Things: search tools *(completed)*
+  - 4. Tools of the Trade *(completed)*
+- **Practical work:** Learners complete a terminal navigation and inspection drill, customise an editor workspace, search source and logs with appropriate filters, and document a reproducible project toolchain.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (History Craft)
 - **Expected competencies:** Can you, in your own words and without notes, navigate, inspect and control a machine fluently from the command line?
@@ -212,21 +212,21 @@ Learners who complete the course will be able to:
 ### Chapter 10 — Capstone and Final Assessment
 
 - **Directory:** `chapters/10-capstone-and-final-assessment`
-- **Purpose:** Prove the whole toolkit on a real collaboration exercise, then close with the consolidated assessment.
+- **Purpose:** Demonstrate the complete Git and GitHub workflow through a reviewed multi-PR project, a safe recovery drill and a consolidated assessment.
 - **Learning objectives:**
-  - Contribute three reviewed pull requests to a shared project with a clean history.
-  - Pass a scripted disaster drill using only the course's recovery tools.
-  - Pass the consolidated assessment and choose your next specialisation with evidence.
-- **Concepts:** collaboration exercise; workflow ownership; consolidated assessment.
+  - Contribute three focused, reviewed pull requests to a shared project with a clean history.
+  - Review another person's work, respond to feedback and resolve a conflict deliberately.
+  - Pass a scripted disaster drill using the course's recovery tools and verify the result.
+  - Complete a course-wide assessment and choose a next specialisation using evidence.
+- **Concepts:** collaboration exercise; workflow ownership; controlled recovery; assessment rubric; evidence portfolio; next specialisation.
 - **Lessons:**
-  - 1. The Collaboration Exercise *(planned)*
-  - 2. Recovery Under Pressure *(planned)*
-  - 3. Final Assessment and Next Steps *(planned)*
-- **Practical work:** Learners collaborate on a real multi-PR project: branch per feature, review each other, resolve conflicts, tag a release.
-- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+  - 1. The Collaboration Exercise *(completed)*
+  - 2. Recovery Under Pressure *(completed)*
+  - 3. Final Assessment and Next Steps *(completed)*
+- **Practical work:** Learners prepare a permitted shared project, contribute three scoped PRs, conduct independent reviews, resolve a conflict, verify the integrated target branch and create or document a practice release tag. In a disposable local repository, they complete selected recovery incidents covering staging, reset/revert, reflog, stash and conflict handling.
+- **Assessment:** 100 points — course knowledge (20), collaboration capstone (40), recovery drill (20) and professional practice/evidence (20). Recommended pass: 70/100, plus at least 10/20 knowledge, 24/40 collaboration and 12/20 recovery.
 - **Dependencies:** Chapter 9 (The Professional Toolbelt)
-- **Expected competencies:** Can you, in your own words and without notes, contribute three reviewed pull requests to a shared project with a clean history?
-
+- **Expected competencies:** Can you demonstrate a reviewed team contribution, safely recover controlled mistakes and explain the evidence behind your next learning direction?
 ## Course Progression Map
 
 ```text
@@ -256,11 +256,11 @@ Every chapter carries hands-on work (recorded in its chapter file):
 - Chapter 7: Learners survive a gauntlet of six scripted disasters using restore, reset, revert, reflog and stash, timed.
 - Chapter 8: Learners clean a messy feature branch with an interactive rebase on a scratch repo and discuss exactly when it was safe.
 - Chapter 9: Learners complete a timed terminal drill: navigate, search, inspect logs and edit a config, then customise their editor.
-- Chapter 10: Learners collaborate on a real multi-PR project: branch per feature, review each other, resolve conflicts, tag a release.
+- Chapter 10: Learners complete three focused and reviewed PRs, resolve a conflict, verify integration and record a practice release; then run a controlled recovery drill and submit the 100-point final assessment portfolio.
 
 ## Assessment Framework
 
-Assessment is continuous and layered: (1) every lesson ends with an exercise and a knowledge check; (2) every chapter ends with a consolidated knowledge check across its lessons; (3) the final chapter runs a consolidated course assessment that samples every chapter. A chapter is mastered when a learner can explain its concepts in their own words and pass its checks without notes.
+Assessment is continuous and layered: (1) every lesson ends with an exercise and a knowledge check; (2) every chapter ends with a consolidated knowledge check across its lessons; (3) the final chapter runs a 100-point consolidated assessment: course knowledge (20), collaboration capstone (40), recovery drill (20) and professional practice/evidence (20). The recommended pass is 70/100, with minimums of 10/20 in knowledge, 24/40 in collaboration and 12/20 in recovery. A chapter is mastered when a learner can explain its concepts and demonstrate its practical outcomes.
 
 ## Glossary Requirements
 

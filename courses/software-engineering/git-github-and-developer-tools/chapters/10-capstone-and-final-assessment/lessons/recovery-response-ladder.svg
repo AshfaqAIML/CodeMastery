@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+  <title id="title">The safe Git recovery ladder</title>
+  <desc id="desc">A six-step recovery sequence: stop, inspect, preserve, choose the matching tool, verify the outcome and document the recovery. A decision note distinguishes unpublished local commits from shared commits.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+    <style>
+      .title{font:700 28px system-ui,sans-serif;fill:#0f172a}
+      .sub{font:500 15px system-ui,sans-serif;fill:#475569}
+      .num{font:800 18px system-ui,sans-serif;fill:#fff}
+      .step{font:700 18px system-ui,sans-serif;fill:#0f172a}
+      .body{font:500 14px system-ui,sans-serif;fill:#334155}
+      .mono{font:650 13px ui-monospace,monospace;fill:#1e293b}
+      .line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="760" rx="24" fill="#f8fafc"/>
+  <text x="56" y="64" class="title">Recover deliberately, not emotionally</text>
+  <text x="56" y="94" class="sub">Use the smallest operation that protects the work and restores the intended state.</text>
+
+  <g>
+    <rect x="70" y="132" width="650" height="72" rx="16" fill="#fee2e2" stroke="#f87171" stroke-width="2"/>
+    <circle cx="112" cy="168" r="22" fill="#b91c1c"/><text x="112" y="175" text-anchor="middle" class="num">1</text>
+    <text x="152" y="161" class="step">STOP</text><text x="152" y="184" class="body">Pause commands that could overwrite or discard work.</text>
+    <path d="M395 204 V226" class="line"/>
+    <rect x="70" y="230" width="650" height="72" rx="16" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+    <circle cx="112" cy="266" r="22" fill="#c2410c"/><text x="112" y="273" text-anchor="middle" class="num">2</text>
+    <text x="152" y="259" class="step">INSPECT</text><text x="152" y="282" class="body">Status · branch · diffs · recent history · reflog</text>
+    <path d="M395 302 V324" class="line"/>
+    <rect x="70" y="328" width="650" height="72" rx="16" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="112" cy="364" r="22" fill="#a16207"/><text x="112" y="371" text-anchor="middle" class="num">3</text>
+    <text x="152" y="357" class="step">PRESERVE</text><text x="152" y="380" class="body">Copy valuable work or create a rescue branch.</text>
+    <path d="M395 400 V422" class="line"/>
+    <rect x="70" y="426" width="650" height="104" rx="16" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="112" cy="478" r="22" fill="#1d4ed8"/><text x="112" y="485" text-anchor="middle" class="num">4</text>
+    <text x="152" y="462" class="step">CHOOSE THE MATCHING TOOL</text>
+    <text x="152" y="487" class="body">restore · reset · revert · reflog · stash · abort</text>
+    <text x="152" y="509" class="body">Do not choose by habit; choose by repository state.</text>
+    <path d="M395 530 V552" class="line"/>
+    <rect x="70" y="556" width="650" height="72" rx="16" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="112" cy="592" r="22" fill="#0f766e"/><text x="112" y="599" text-anchor="middle" class="num">5</text>
+    <text x="152" y="585" class="step">VERIFY</text><text x="152" y="608" class="body">Check files, status, branch and commit history.</text>
+    <path d="M395 628 V650" class="line"/>
+    <rect x="70" y="654" width="650" height="72" rx="16" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+    <circle cx="112" cy="690" r="22" fill="#15803d"/><text x="112" y="697" text-anchor="middle" class="num">6</text>
+    <text x="152" y="683" class="step">DOCUMENT</text><text x="152" y="706" class="body">Record cause, command, result and follow-up.</text>
+  </g>
+  <g>
+    <rect x="770" y="150" width="270" height="238" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="905" y="186" class="step" text-anchor="middle">Has it been shared?</text>
+    <path d="M905 203 V232 M905 232 H840 V254 M905 232 H970 V254" fill="none" stroke="#64748b" stroke-width="2"/>
+    <rect x="785" y="255" width="110" height="100" rx="12" fill="#e0f2fe" stroke="#38bdf8"/>
+    <rect x="915" y="255" width="110" height="100" rx="12" fill="#fce7f3" stroke="#f472b6"/>
+    <text x="840" y="281" class="body" text-anchor="middle">PRIVATE</text>
+    <text x="840" y="306" class="mono" text-anchor="middle">reset</text>
+    <text x="840" y="328" class="body" text-anchor="middle">if safe</text>
+    <text x="970" y="281" class="body" text-anchor="middle">SHARED</text>
+    <text x="970" y="306" class="mono" text-anchor="middle">revert</text>
+    <text x="970" y="328" class="body" text-anchor="middle">usually</text>
+    <text x="905" y="375" class="body" text-anchor="middle">Follow team policy.</text>
+
+    <rect x="770" y="432" width="270" height="234" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="905" y="469" class="step" text-anchor="middle">Useful first checks</text>
+    <text x="795" y="511" class="mono">git status</text>
+    <text x="795" y="546" class="mono">git diff</text>
+    <text x="795" y="581" class="mono">git diff --staged</text>
+    <text x="795" y="616" class="mono">git log --oneline</text>
+    <text x="795" y="651" class="mono">git reflog</text>
+  </g>
+</svg>
