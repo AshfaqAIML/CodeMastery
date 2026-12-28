@@ -126,7 +126,7 @@ A conservative default is:
 - Contributors must not rewrite the main or other shared branches.
 - A pushed topic branch may be rewritten only when its owner controls it and the project permits it.
 - If another person has based work on a branch, coordinate before rewriting it.
-- Use normal pushes when possible. Use `--force-with-lease) only for an explicitly permitted rewrite of a branch you control.
+- Use normal pushes when possible. Use `--force-with-lease`) only for an explicitly permitted rewrite of a branch you control.
 - Never use plain force-push to bypass a rejected push or overwrite another person's work.
 
 This rule should be visible in the contribution guide. It protects the team from treating a personal preference for linear history as permission to rewrite shared work.
@@ -181,7 +181,7 @@ refactor: extract date formatting helper
 test: cover expired reset links
 ~~~
 
-A Conventional Commit commonly follows the form `type(scope): description), with optional body and footer. Projects may use the format to automate changelogs or release decisions.
+A Conventional Commit commonly follows the form `type(scope`): description), with optional body and footer. Projects may use the format to automate changelogs or release decisions.
 
 Conventional Commits are a convention, not a requirement built into Git. If the team does not need automated parsing, a simpler clear-message policy may be enough. Do not adopt a complex message format unless the project will maintain and enforce it consistently.
 
@@ -191,7 +191,7 @@ A written workflow should explain how contributors update their topic branches w
 
 For example:
 
-- Use `git fetch) before comparing with the remote.
+- Use `git fetch`) before comparing with the remote.
 - Rebase private topic branches onto the latest main when a linear topic history is desired.
 - Merge main into a long-running shared branch when preserving the existing commits is more important.
 - Explain what to do if a rebase conflicts.
@@ -393,7 +393,7 @@ Merge commit, squash merge and rebase merge all have valid uses. The important t
 4. When the team wants a linear history and the topic commits are meaningful.
 5. Main should not be rewritten casually; changes should follow protected-branch and team coordination rules.
 6. To make branches recognisable and easier to organise.
-7. A structured commit-message format such as `feat(scope): description).
+7. A structured commit-message format such as `feat(scope`): description).
 8. Tag format, versioning scheme, release approval, eligible release branch, signing requirements or release notes.
 9. It can require PRs, approvals, tests and restrict direct pushes or force-pushes.
 10. Reasons help maintainers understand the choice; exceptions clarify when another workflow is allowed.
