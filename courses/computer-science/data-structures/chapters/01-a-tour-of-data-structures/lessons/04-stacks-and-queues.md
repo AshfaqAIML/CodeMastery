@@ -88,3 +88,10 @@ q.popleft()        # 1 — dequeue
 ![Stack operations happen at the top; queue insertion and removal happen at opposite ends.](./04-stack-queue-operations.svg)
 
 **Explore in 3D:** [Open the stack and queue simulations](../interactive-3d-playground.html#stack). Switch between Stack and Queue to compare push/pop with enqueue/dequeue.
+
+
+## Guided Visual Walkthrough
+
+Follow a six-step visual sequence that builds this lesson one idea at a time. Each step synchronises an isometric SVG scene with its explanation, learning goal, observation and takeaway. Use Previous and Next to control the sequence, Replay to restart, or Auto play to watch the sequence advance. Keyboard controls are available: Left and Right arrows move between steps, Space toggles play/pause, and Home restarts the lesson.
+
+[Open the guided visual walkthrough for Stacks and Queues](../guided-visual-lessons.html?lesson=linear). The guided experience is self-contained and does not require a 3D library or external runtime. The existing static SVG diagrams above remain available as a fallback, and the original [free-exploration 3D playground](../interactive-3d-playground.html) is retained as an optional companion.
