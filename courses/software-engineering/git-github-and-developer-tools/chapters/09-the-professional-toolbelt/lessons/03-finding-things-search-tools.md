@@ -26,9 +26,9 @@ By the end of this lesson, you should be able to:
 
 - Distinguish searching for filenames from searching inside file contents.
 - Use built-in editor search and command-line search.
-- Use ripgrep (`rg`) for recursive project searches.
-- Use `git grep) to search tracked repository content.
-- Use PowerShell `Select-String) and Windows `findstr) when ripgrep is unavailable.
+- Use ripgrep (`rg`` for recursive project searches.
+- Use `git grep` to search tracked repository content.
+- Use PowerShell `Select-String` and Windows `findstr` when ripgrep is unavailable.
 - Search case-insensitively, use literal patterns, filter file types and show context.
 - Understand basic regular expressions and glob patterns.
 - Interpret search results and refine a search without exposing secrets.
@@ -62,7 +62,7 @@ Before replacing text across many files, inspect the result count and sample mat
 
 ## Search with ripgrep
 
-**ripgrep** is a command-line search tool whose executable is named `rg). It searches recursively from the current directory and, by default, respects ignore files such as `.gitignore). It also skips hidden files and binary files by default. This behaviour makes it useful for searching source repositories without searching every dependency or build output directory.
+**ripgrep** is a command-line search tool whose executable is named `rg`. It searches recursively from the current directory and, by default, respects ignore files such as `.gitignore`. It also skips hidden files and binary files by default. This behaviour makes it useful for searching source repositories without searching every dependency or build output directory.
 
 Basic search:
 
@@ -94,7 +94,7 @@ Show nearby lines around a match:
 rg -n -C 2 "permission denied" .
 ~~~
 
-The line number is shown with `-n); `-C 2) displays two lines of context before and after a match.
+The line number is shown with `-n`; `-C 2` displays two lines of context before and after a match.
 
 Search only Markdown files:
 
@@ -142,7 +142,7 @@ On macOS with Homebrew:
 brew install ripgrep
 ~~~
 
-The available package and version depend on the operating system and package manager. Check whether `rg) is available before installing:
+The available package and version depend on the operating system and package manager. Check whether `rg` is available before installing:
 
 ~~~powershell
 Get-Command rg
@@ -162,11 +162,11 @@ command -v rg
 
 ## Understand ignore rules and hidden files
 
-Ripgrep usually respects `.gitignore), `.ignore) and other ignore rules, and it skips hidden files by default. This reduces noise because dependency folders, build outputs and generated files are often excluded from everyday search.
+Ripgrep usually respects `.gitignore`, `.ignore` and other ignore rules, and it skips hidden files by default. This reduces noise because dependency folders, build outputs and generated files are often excluded from everyday search.
 
-If you expect a file and cannot find it, ask why it is excluded before changing the search. You may need to include hidden files or search a more specific directory. Ripgrep offers flags such as `--hidden) and `--no-ignore), but they can expose huge numbers of irrelevant files.
+If you expect a file and cannot find it, ask why it is excluded before changing the search. You may need to include hidden files or search a more specific directory. Ripgrep offers flags such as `--hidden` and `--no-ignore`, but they can expose huge numbers of irrelevant files.
 
-A broad option such as `-uuu) disables several automatic filters. Do not use it as a reflex. It can search dependency folders, build output, binary files and local data that were intentionally excluded. Search a narrow directory and use the least broad option that answers your question.
+A broad option such as `-uuu` disables several automatic filters. Do not use it as a reflex. It can search dependency folders, build output, binary files and local data that were intentionally excluded. Search a narrow directory and use the least broad option that answers your question.
 
 ## Search tracked repository files with git grep
 
@@ -200,7 +200,7 @@ Remember that untracked files are not part of the tracked repository search by d
 
 ## Use PowerShell when ripgrep is not available
 
-PowerShell includes `Select-String), which searches text in files.
+PowerShell includes `Select-String`, which searches text in files.
 
 Search a file:
 
@@ -215,17 +215,17 @@ Get-ChildItem -Recurse -File -Include *.md,*.txt |
   Select-String -Pattern "GitHub"
 ~~~
 
-Search case-insensitively is the default for common PowerShell string matching. You can request case-sensitive matching with `-CaseSensitive).
+Search case-insensitively is the default for common PowerShell string matching. You can request case-sensitive matching with `-CaseSensitive`.
 
-To search only a known folder, provide that folder to `Get-ChildItem). Avoid recursively searching your entire user profile or drive when you only need the project folder.
+To search only a known folder, provide that folder to `Get-ChildItem`. Avoid recursively searching your entire user profile or drive when you only need the project folder.
 
-Windows Command Prompt also includes `findstr):
+Windows Command Prompt also includes `findstr`:
 
 ~~~bat
 findstr /s /n /i "GitHub" *.md
 ~~~
 
-Here, `/s) searches subdirectories, `/n) displays line numbers and `/i) ignores letter case. The syntax and regular-expression support differ from ripgrep, so use the relevant command's help for complex patterns.
+Here, `/s` searches subdirectories, `/n` displays line numbers and `/i` ignores letter case. The syntax and regular-expression support differ from ripgrep, so use the relevant command's help for complex patterns.
 
 ## Search with regular expressions
 
@@ -235,14 +235,14 @@ Examples:
 
 | Pattern | Meaning |
 |---|---|
-| `error) | The literal letters "error". |
-| `error|warning) | "error" or "warning". |
-| `[0-9]+) | One or more digits. |
-| `^ERROR) | "ERROR" at the beginning of a line. |
-| `\.log$) | A line or name ending with ".log", depending on what is being searched. |
-| `colou?r) | "color" or "colour". |
+| `error` | The literal letters "error". |
+| `error|warning` | "error" or "warning". |
+| `[0-9]+` | One or more digits. |
+| `^ERROR` | "ERROR" at the beginning of a line. |
+| `\.log$` | A line or name ending with ".log", depending on what is being searched. |
+| `colou?r` | "color" or "colour". |
 
-Patterns are powerful but can be confusing. Start with literal text. Add regular-expression syntax only when the search needs it. Use `-F) with ripgrep when you want punctuation treated literally.
+Patterns are powerful but can be confusing. Start with literal text. Add regular-expression syntax only when the search needs it. Use `-F` with ripgrep when you want punctuation treated literally.
 
 There are several regex dialects. A pattern supported by one editor or tool may behave differently in another. Check the tool's regex reference before relying on advanced lookarounds or special features.
 
@@ -265,7 +265,7 @@ rg -n -i -C 3 "connection refused" logs/
 rg -n "DATABASE_HOST|DATABASE_PORT" -g "*.py" -g "*.env.example" .
 ~~~
 
-Do not print real `.env) files or access tokens while searching. Prefer example configuration files, redacted logs and secret-scanning tools. A search result that shows a credential can expose it in terminal history, screen recordings or shared logs.
+Do not print real `.env` files or access tokens while searching. Prefer example configuration files, redacted logs and secret-scanning tools. A search result that shows a credential can expose it in terminal history, screen recordings or shared logs.
 
 ## Worked example: locate a configuration setting
 
@@ -295,7 +295,7 @@ If you want only tracked files:
 git grep -n "APP_MODE"
 ~~~
 
-Compare the results. Ripgrep can find files outside Git tracking, while `git grep) focuses on the repository's tracked content. Open the matching files and inspect how the configuration is loaded before editing anything.
+Compare the results. Ripgrep can find files outside Git tracking, while `git grep` focuses on the repository's tracked content. Open the matching files and inspect how the configuration is loaded before editing anything.
 
 ## A second example: investigate an error log
 
@@ -333,14 +333,14 @@ Then practise:
 4. Show three lines of context around "connection refused".
 5. Search only Python files for a function name.
 6. Search literal text containing brackets or a dot using fixed-string mode.
-7. Compare ripgrep results with `git grep).
-8. Search with PowerShell `Select-String) if available.
+7. Compare ripgrep results with `git grep`.
+8. Search with PowerShell `Select-String` if available.
 9. Confirm why the ignored file is excluded, then include it only if necessary.
 10. Write down which command gave the clearest output for each task.
 
 ### Answer guidance
 
-Use `rg --files -g "*.md") for Markdown filenames, `rg -i) for case-insensitive content search, `-C 3) for context and `-t py) for Python files. Use `-F) when punctuation should be literal. Git grep should omit untracked files and ignored content that is not in the selected Git tree. PowerShell Select-String can search text files through a pipeline.
+Use `rg --files -g "*.md"` for Markdown filenames, `rg -i` for case-insensitive content search, `-C 3` for context and `-t py` for Python files. Use `-F` when punctuation should be literal. Git grep should omit untracked files and ignored content that is not in the selected Git tree. PowerShell Select-String can search text files through a pipeline.
 
 A good answer explains why the search scope was narrowed and why the ignored folder was not included automatically.
 
@@ -351,7 +351,7 @@ A good answer explains why the search scope was narrowed and why the ignored fol
 - **Treating every pattern as a literal string.** Use fixed-string mode when punctuation should not be interpreted.
 - **Using a broad regex before trying a simple phrase.** Start simple and refine.
 - **Forgetting ignore rules.** Check whether the missing file is ignored or hidden.
-- **Using `-uuu) without a reason.** It can produce noisy results and include generated or local data.
+- **Using `-uuu` without a reason.** It can produce noisy results and include generated or local data.
 - **Assuming ripgrep and PowerShell use identical pattern rules.** Read the relevant tool documentation.
 - **Replacing every match without review.** Inspect samples and the diff before saving a bulk replacement.
 - **Searching secrets and sharing results.** Do not expose credentials or private data in terminal output or public logs.
@@ -368,13 +368,13 @@ Refine searches with case options, path filters, file types, literal matching an
 |---|---|
 | Filename search | Finding files by name or path. |
 | Content search | Finding text or patterns inside files. |
-| ripgrep (`rg)) | A recursive line-oriented search tool that respects ignore rules by default. |
+| ripgrep (`rg)` | A recursive line-oriented search tool that respects ignore rules by default. |
 | grep | A family of tools for searching text by patterns. |
 | git grep | Git's search command for content in tracked repository files. |
 | Select-String | A PowerShell command for searching text in files or pipeline input. |
 | findstr | A Windows Command Prompt text-search command. |
 | Regular expression | A pattern language for describing text matches. |
-| Glob | A file-matching pattern such as `*.md). |
+| Glob | A file-matching pattern such as `*.md`. |
 | Context lines | Lines shown before and after a search match. |
 | Ignore rule | A rule that excludes selected paths from normal search or Git tracking. |
 | Fixed-string search | A search mode that treats the pattern literally rather than as a regex. |
@@ -386,8 +386,8 @@ Refine searches with case options, path filters, file types, literal matching an
 3. Why does ripgrep often skip files in node_modules or build folders?
 4. Which ripgrep option ignores letter case?
 5. Which option displays nearby lines around a match?
-6. What does `-F) do?
-7. How does `git grep) differ from ripgrep?
+6. What does `-F` do?
+7. How does `git grep` differ from ripgrep?
 8. Which PowerShell command searches text in files?
 9. Why should broad ignore-disabling options be used carefully?
 10. What risks can be present in application logs?
@@ -397,11 +397,11 @@ Refine searches with case options, path filters, file types, literal matching an
 1. Filename search finds paths; content search finds text inside files.
 2. It recursively searches text files under the chosen directory and respects ignore rules by default.
 3. Those folders are commonly ignored because they contain dependencies or generated output that can overwhelm useful results.
-4. `-i).
-5. `-C) with a number, such as `-C 3).
+4. `-i`.
+5. `-C` with a number, such as `-C 3`.
 6. It treats the search pattern as a literal string.
 7. Git grep focuses on tracked repository content; ripgrep searches files on disk and can include untracked content unless ignored.
-8. `Select-String).
+8. `Select-String`.
 9. They may include generated files, caches, binaries and private local files.
 10. Logs may contain personal data, session identifiers, access tokens or confidential request details.
 
