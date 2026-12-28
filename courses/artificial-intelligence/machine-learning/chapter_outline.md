@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 26 completed manuscripts, 18 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 30 completed manuscripts, 14 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -185,22 +185,25 @@ Learners who complete the course will be able to:
 ### Chapter 8 — The Practical Workflow
 
 - **Directory:** `chapters/08-the-practical-workflow`
-- **Purpose:** Assemble the craft into the professional loop from a real question to a presented result.
+- **Purpose:** Assemble the professional workflow from problem framing to reproducible project handoff.
 - **Learning objectives:**
-  - Turn a vague want into a measurable prediction task.
-  - Chain transformations so validation and test data stay honestly untouched.
-  - Log every run's configuration and score so results are reproducible.
-  - Deliver a small end-to-end project with code, data notes and results.
-- **Concepts:** project framing; preprocessing pipelines; experiment tracking; mini-project.
+  - Turn a vague request into a measurable prediction task with a clear prediction unit, target and prediction time.
+  - Identify features that are unavailable at prediction time and prevent target leakage.
+  - Build leakage-safe preprocessing pipelines for numerical and categorical data.
+  - Use cross-validation with learned preprocessing steps fitted separately inside each training fold.
+  - Track datasets, features, model settings, metrics, seeds, code and environment details.
+  - Compare models against a baseline and report honest results.
+  - Deliver a small end-to-end project with code, data notes and limitations.
+- **Concepts:** project framing; prediction unit; target and feature availability; target leakage; imputation; scaling; one-hot encoding; Pipeline; ColumnTransformer; cross-validation; experiment tracking; reproducible handoff.
 - **Lessons:**
-  - 1. Starting a Project: Question, Data, Model *(planned)*
-  - 2. Preprocessing Pipelines *(planned)*
-  - 3. Tracking Experiments *(planned)*
-  - 4. A Complete Mini-Project *(planned)*
-- **Practical work:** Learners run one complete mini-project end to end with every step logged and reproducible.
+  - 1. Starting a Project: Question, Data, Model *(completed)*
+  - 2. Preprocessing Pipelines *(completed)*
+  - 3. Tracking Experiments *(completed)*
+  - 4. A Complete Mini-Project *(completed)*
+- **Practical work:** Learners define a prediction task, create a leakage-safe mixed-data pipeline, compare tracked experiments and deliver a documented customer-inactivity mini-project.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Learning without Labels)
-- **Expected competencies:** Can you, in your own words and without notes, turn a vague want into a measurable prediction task?
+- **Expected competencies:** Can you define a prediction task, keep learned preprocessing inside an honest evaluation workflow, reproduce a comparison and explain the limitations of the final result?
 
 ### Chapter 9 — Pitfalls and Debugging
 
