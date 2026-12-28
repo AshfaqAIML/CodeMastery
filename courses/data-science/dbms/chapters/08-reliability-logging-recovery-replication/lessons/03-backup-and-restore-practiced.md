@@ -254,7 +254,7 @@ For the smoothest workflow, use pg_dump from the same major release as the sourc
 
 ### Step 2 — Create the practice database
 
-Connect to the maintenance database named **postgres**:
+Connect to the maintenance database named **postgres**. The role used for this step must have the CREATEDB privilege; later steps also require permission to create schemas and tables in the practice database. Use a training or administrator-approved role, not an account whose privileges you do not understand.
 
 ~~~powershell
 psql -h localhost -p 5432 -U your_role -d postgres
