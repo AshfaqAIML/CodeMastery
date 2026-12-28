@@ -96,9 +96,9 @@ A learner has mastered this chapter when they can answer these questions without
 
 ## Interactive 3D Visual Learning Experience
 
-Chapter 1 now includes a real-time Three.js workbench inspired by the lesson-centred 3D learning format of the referenced OS Visualized experience. It is not a flat SVG slideshow: the central stage renders actual 3D meshes with perspective camera, depth, lighting, shadows, animated object entrances and transitions, and orbit/zoom controls.
+Chapter 1 now includes a real-time Three.js workbench inspired by the lesson-centred 3D learning format of the referenced OS Visualized experience. It is not a flat SVG slideshow: the central stage renders actual 3D meshes on a stable orthographic isometric stage, with depth, lighting, shadows, animated data movement, traversal paths, and orbit/zoom controls.
 
-[Open the Chapter 1 Interactive 3D Guided Lessons](./guided-visual-lessons.html). The workbench includes all six lessons, synchronized step-by-step explanations, Previous/Next, Replay, Play/Pause, progress controls, lesson navigation, and keyboard shortcuts. Learners can drag to orbit, scroll to zoom, reset/focus the camera and select 3D objects.
+[Open the Chapter 1 Interactive 3D Guided Lessons](./guided-visual-lessons.html). The workbench includes all six lessons, synchronized step-by-step explanations, Previous/Next, Replay, Play/Pause, progress controls, lesson navigation, and keyboard shortcuts. Learners can drag to orbit, scroll to zoom, reset the camera, select 3D components for inspection, and reveal a short understanding check at each step.
 
 The 3D workbench loads Three.js and OrbitControls from public CDNs and therefore requires an internet connection. The original static SVG diagrams remain embedded in lesson Markdown as a fallback. The original exploratory 3D playground is retained separately.
 
