@@ -845,7 +845,8 @@ async function main() {
 
       // Preserve the four original live tutorials byte-for-byte. Only their
       // module/order placement changes; quiz and learner-progress rows remain linked.
-      if (lesson.legacySlug && existing) {
+      const legacySlug = "legacySlug" in lesson ? lesson.legacySlug : undefined
+      if (legacySlug && existing) {
         await db.tutorial.update({
           where: { id: existing.id },
           data: { moduleId: moduleRecord.id, order: lesson.order, published: true },
