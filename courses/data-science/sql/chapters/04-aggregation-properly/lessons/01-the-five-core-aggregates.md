@@ -185,6 +185,12 @@ Suppose a simplified order table contains:
 Then:
 
 ~~~sql
+WITH sample_orders (id, total) AS (
+    VALUES
+        (1, 100.00::numeric),
+        (2, NULL::numeric),
+        (3, 300.00::numeric)
+)
 SELECT
     COUNT(*) AS row_count,
     COUNT(total) AS known_totals,
@@ -204,7 +210,7 @@ The values are:
 - MIN(total) = 100.00.
 - MAX(total) = 300.00.
 
-The name sample_orders is illustrative here; the table is used to show the result shape, not an instruction to create another permanent table.
+The WITH clause creates a small temporary result for this statement, so the NULL example can be run without adding a permanent practice table.
 
 **Do not silently replace missing information with zero.** A missing order value and a real zero-value order mean different things. If the business has a confirmed rule that a missing value should be treated as zero, make that decision explicit with COALESCE or a data-cleaning step. Do not assume it.
 
