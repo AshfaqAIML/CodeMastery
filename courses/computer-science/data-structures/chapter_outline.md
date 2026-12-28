@@ -95,6 +95,7 @@ Learners who complete the course will be able to:
 - **Assessment:** chapter knowledge check covers indexing, row-major offsets, jagged traversal, resizing, amortised analysis, array patterns and structure selection.
 - **Dependencies:** Chapter 2 (Complexity Foundations)
 - **Expected competencies:** Can you calculate array positions, implement a resizable array, solve common array tasks and justify when array-based storage fits a workload?
+- **Visual enhancement:** 15 original SVG diagrams (three per lesson), embedded in learner Markdown, plus a standalone interactive Three.js lab for indexed operations, shifting, length/capacity, geometric growth and row-major matrix offsets.
 
 ### Chapter 4 — Linked Lists in Depth
 
