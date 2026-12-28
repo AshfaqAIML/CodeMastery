@@ -18,7 +18,7 @@ A team finishes a feature, tests the application and decides that this exact ver
 
 A **tag** gives a meaningful name to a specific point in Git history. It is like placing a permanent bookmark in a book: the bookmark helps you find the same page again even as the rest of the book grows.
 
-Teams commonly use tags to mark release points such as `v1.0.0). A tag is different from a branch. A branch usually moves forward as new commits are added. A tag normally stays attached to the commit it identifies.
+Teams commonly use tags to mark release points such as `v1.0.0`). A tag is different from a branch. A branch usually moves forward as new commits are added. A tag normally stays attached to the commit it identifies.
 
 This lesson explains the two common tag types, how to create and inspect tags, how to share them with a remote and how tags connect to release notes on GitHub.
 
@@ -159,7 +159,7 @@ Or push all local tags that are not already present on that remote:
 git push origin --tags
 ~~~
 
-For a release workflow, pushing one named tag is often clearer because it makes the intended release point explicit. Use `--tags) only when you understand which tags are local and ready to share.
+For a release workflow, pushing one named tag is often clearer because it makes the intended release point explicit. Use `--tags`) only when you understand which tags are local and ready to share.
 
 Fetch remote tags:
 
@@ -325,8 +325,8 @@ In a disposable repository:
 2. List the commits and identify which one represents the release candidate.
 3. Create a lightweight tag on one practice commit.
 4. Create an annotated tag on the approved release commit.
-5. Inspect both tags with `git show).
-6. Compare their object types using `git cat-file -t TAG).
+5. Inspect both tags with `git show`).
+6. Compare their object types using `git cat-file -t TAG`).
 7. Create another commit and prove that the annotated tag still points to its original commit.
 8. If you have a remote you control, push only the named release tag.
 9. Check out the tag in detached HEAD state and inspect the old version.
