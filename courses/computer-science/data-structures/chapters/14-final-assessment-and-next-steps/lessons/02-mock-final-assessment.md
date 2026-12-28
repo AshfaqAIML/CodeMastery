@@ -23,6 +23,8 @@ This mock final samples the complete Data Structures course. It checks concepts,
 - Choose structures for practical workloads.
 - Use a transparent marking scheme to identify revision priorities.
 
+![A mock examination becomes useful when learners mark their work, identify topic weaknesses and revise those areas.](./02-mock-exam-review-cycle.svg)
+
 ## Assessment instructions
 
 - Suggested time: 75 minutes.
