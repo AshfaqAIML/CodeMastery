@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">A CTE pipeline with two named steps</title>
+  <desc id="desc">The orders table feeds two named calculations, order counts and customer totals. A final query combines those intermediate results with users and filters the output.</desc>
+  <defs>
+    <style>
+      .h{font:700 25px Arial,sans-serif;fill:#172554}
+      .s{font:16px Arial,sans-serif;fill:#475569}
+      .t{font:700 17px Arial,sans-serif;fill:#0f172a}
+      .d{font:15px Arial,sans-serif;fill:#334155}
+      .small{font:14px Arial,sans-serif;fill:#475569}
+      .box{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+      .cte{fill:#ecfdf5;stroke:#059669;stroke-width:2}
+      .final{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="520" rx="18" fill="#f8fafc"/>
+  <text x="44" y="52" class="h">A WITH clause turns one large query into named steps</text>
+  <text x="44" y="81" class="s">Each step has one job; the final SELECT uses the named results.</text>
+  <rect x="44" y="178" width="190" height="116" rx="12" class="box"/>
+  <text x="139" y="214" class="t" text-anchor="middle">orders</text>
+  <text x="139" y="243" class="d" text-anchor="middle">user_id</text>
+  <text x="139" y="267" class="d" text-anchor="middle">total</text>
+  <path d="M234 235 H290 V158 H340" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M290 235 V344 H340" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="348" y="106" width="250" height="108" rx="12" class="cte"/>
+  <text x="473" y="141" class="t" text-anchor="middle">order_counts</text>
+  <text x="473" y="169" class="d" text-anchor="middle">GROUP BY user_id</text>
+  <text x="473" y="192" class="small" text-anchor="middle">COUNT(*) AS order_count</text>
+  <rect x="348" y="292" width="250" height="108" rx="12" class="cte"/>
+  <text x="473" y="327" class="t" text-anchor="middle">customer_totals</text>
+  <text x="473" y="355" class="d" text-anchor="middle">GROUP BY user_id</text>
+  <text x="473" y="378" class="small" text-anchor="middle">SUM(total) AS total_spent</text>
+  <path d="M598 160 H660 V235 H711" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M598 346 H660 V275 H711" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="719" y="163" width="325" height="144" rx="12" class="final"/>
+  <text x="881" y="198" class="t" text-anchor="middle">Final SELECT</text>
+  <text x="881" y="229" class="d" text-anchor="middle">JOIN named results to users</text>
+  <text x="881" y="254" class="d" text-anchor="middle">Filter: order_count ≥ 2</text>
+  <text x="881" y="279" class="small" text-anchor="middle">Return name, count, and spending</text>
+  <text x="44" y="466" class="s">SQL pattern: WITH first_step AS (...), second_step AS (...) SELECT ... FROM first_step ...</text>
+  <text x="44" y="491" class="small">The CTE names exist only for this statement; they are not permanent tables.</text>
+</svg>
