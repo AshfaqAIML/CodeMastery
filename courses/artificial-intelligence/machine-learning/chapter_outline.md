@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 2 completed manuscripts, 42 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,12 +41,12 @@ Learners who complete the course will be able to:
   - …plus 2 more lesson objectives recorded in the chapter file.
 - **Concepts:** what learning means; regression preview; classification preview; evaluation preview.
 - **Lessons:**
-  - 1. What Is Machine Learning? *(planned)*
+  - 1. What Is Machine Learning? *(completed)*
   - 2. Introduction to Machine Learning *(published)*
   - 3. Linear Regression *(published)*
   - 4. Classification *(published)*
   - 5. Model Evaluation and Cross-Validation *(published)*
-  - 6. How This Course Is Organized *(planned)*
+  - 6. How This Course Is Organized *(completed)*
 - **Practical work:** Learners classify five everyday apps as rule-based or learned, and hand-fit a line to a tiny scatter plot.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
