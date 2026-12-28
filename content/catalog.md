@@ -52,8 +52,9 @@ Notes:
   superseded base-catalog stub modules when seeding, so a fresh database matches the live
   site (see each course README).
 - `logic-building-cpp` was recovered from the live site — its seed was never committed here.
-- `data-structures` has a complete 14-chapter / 59-lesson publication package, but it is not
-  counted as live until its idempotent seed has been applied and the website is verified.
+- `data-structures` has a complete 14-chapter / 59-lesson publication package, and `sql` has a
+  complete 12-chapter / 47-lesson package. Neither is counted as live until its idempotent seed
+  has been applied and the website is verified.
 
 ## Ready for publication (not yet seeded on the live site)
 
@@ -61,14 +62,20 @@ Notes:
 |---|---|---:|---:|---|---|
 | Data Structures | computer-science | 14 | 59 | `courses/computer-science/data-structures/` | `content/computer-science/data-structures/seed.ts` |
 | Machine Learning | artificial-intelligence | 12 | 48 | `courses/artificial-intelligence/machine-learning/` | `content/artificial-intelligence/machine-learning/seed.ts` |
+| SQL | data-science | 12 | 47 | `courses/data-science/sql/` | `content/data-science/sql/seed.ts` |
 
-The four original live Data Structures introductions and four original live Machine Learning introductions are preserved. Their database seeds move the existing records into Chapter 1 without replacing content, quiz rows or learner-progress references. The other 55 Data Structures lessons and 44 Machine Learning lessons are loaded from canonical Markdown files. The site still shows the
-original four introductory tutorials until the seed is deliberately run against its database.
+The four original live Data Structures introductions, the four original live Machine Learning
+introductions, and the three original live SQL introductions are preserved. Their database seeds
+move the existing records into Chapter 1 without replacing content, quiz rows or learner-progress
+references. The other 55 Data Structures lessons, 44 Machine Learning lessons, and 44 SQL lessons
+are loaded from canonical Markdown. The site still shows the original introductory tutorials until
+each seed is deliberately run against its database.
 
 ## Catalog subjects (stubs, seeded by `prisma/seed.ts`)
 
 These 46 subjects make up the visible course catalog. Most are `COMING_SOON` placeholders
-with 1–5 introductory lessons; four are already superseded by live complete courses; Data Structures is the fifth overlap and its full seed is prepared but not yet applied.
+with 1–5 introductory lessons; four are already superseded by live complete courses. Data Structures
+and SQL are the fifth and sixth overlaps; both full publication packages are prepared but not yet applied.
 
 | Subject | Category | Lessons (base seed) | On live site |
 |---------|----------|---------------------|---------------|
@@ -76,7 +83,7 @@ with 1–5 introductory lessons; four are already superseded by live complete co
 | Data Structures | Data | 4 (full 59-lesson seed pending) | yes — current live intro |
 | Algorithms | Data | 4 | yes |
 | Operating Systems | Systems | 4 (live shows 16 — complete course replaces the stub) | yes |
-| SQL | Data | 3 | yes |
+| SQL | Data | 3 (complete 12-chapter / 47-lesson seed pending) | yes — current live intro |
 | Machine Learning | AI/ML | 4 | yes |
 | DBMS | Data | 3 | yes |
 | System Design | Career | 3 (live shows 18 — complete course replaces the stub) | yes |
