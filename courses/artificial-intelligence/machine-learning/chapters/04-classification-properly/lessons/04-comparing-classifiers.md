@@ -229,10 +229,31 @@ selected_name = max(
 )
 selected_model = models[selected_name]
 
-print("\\nSelected using validation F1:", selected_name)
+# Choose a probability threshold on validation data only.
+# F1 is used here as the teaching objective; a real project may
+# select a threshold from the costs of false positives and negatives.
+validation_probability = selected_model.predict_proba(X_valid)[:, 1]
+threshold_candidates = [0.3, 0.4, 0.5, 0.6, 0.7]
 
-# Use the test set once, after the choice is complete.
-test_prediction = selected_model.predict(X_test)
+threshold_f1 = {}
+for threshold in threshold_candidates:
+    validation_prediction = (
+        validation_probability >= threshold
+    ).astype(int)
+    threshold_f1[threshold] = f1_score(
+        y_valid,
+        validation_prediction,
+        zero_division=0,
+    )
+
+best_threshold = max(threshold_f1, key=threshold_f1.get)
+
+print("\\nSelected using validation F1:", selected_name)
+print("Selected threshold using validation F1:", best_threshold)
+
+# Use the test set once, after model and threshold choices are complete.
+test_probability = selected_model.predict_proba(X_test)[:, 1]
+test_prediction = (test_probability >= best_threshold).astype(int)
 
 print("\\nFinal test results")
 print("Accuracy:", round(accuracy_score(y_test, test_prediction), 3))
@@ -256,7 +277,7 @@ The exact decimal scores are produced by your installed scikit-learn version. Th
 - Does one classifier make fewer false positives but more false negatives?
 - Does the validation choice remain reasonable when evaluated once on test data?
 
-In this demonstration, F1 is used to select between two models because the example treats precision and recall as equally important. It is a teaching choice, not a universal model-selection rule. If the task has unequal error costs, use a metric or cost calculation that reflects those costs.
+After selecting the model, the code also tests a small set of probability thresholds using validation F1. The test probabilities are not inspected until both the model and threshold have been chosen. If false positives and false negatives have different business costs, replace this F1 selection with a calculation of the expected cost on validation data. In this demonstration, F1 is used to select between two models because the example treats precision and recall as equally important. It is a teaching choice, not a universal model-selection rule. If the task has unequal error costs, use a metric or cost calculation that reflects those costs.
 
 ## Look beyond one score
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Five-fold cross-validation</title>
+  <desc id="desc">Five rounds show a different fold held out for validation while the other four folds train the model. Every fold is used once for validation.</desc>
+  <rect x="0" y="0" width="1000" height="520" rx="18" fill="#f8fafc"/>
+  <text x="42" y="52" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#172554">Five rounds, five validation turns</text>
+  <text x="42" y="83" font-family="Arial, sans-serif" font-size="16" fill="#475569">Each row is one model fit. The validation fold changes each round.</text>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#334155" text-anchor="middle">
+    <text x="300" y="130">Fold 1</text><text x="430" y="130">Fold 2</text><text x="560" y="130">Fold 3</text><text x="690" y="130">Fold 4</text><text x="820" y="130">Fold 5</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#334155">
+    <text x="45" y="182">Round 1</text><text x="45" y="252">Round 2</text><text x="45" y="322">Round 3</text><text x="45" y="392">Round 4</text><text x="45" y="462">Round 5</text>
+  </g>
+  <g stroke="#ffffff" stroke-width="3">
+    <rect x="235" y="148" width="130" height="48" rx="7" fill="#f59e0b"/><rect x="365" y="148" width="130" height="48" rx="7" fill="#2563eb"/><rect x="495" y="148" width="130" height="48" rx="7" fill="#2563eb"/><rect x="625" y="148" width="130" height="48" rx="7" fill="#2563eb"/><rect x="755" y="148" width="130" height="48" rx="7" fill="#2563eb"/>
+    <rect x="235" y="218" width="130" height="48" rx="7" fill="#2563eb"/><rect x="365" y="218" width="130" height="48" rx="7" fill="#f59e0b"/><rect x="495" y="218" width="130" height="48" rx="7" fill="#2563eb"/><rect x="625" y="218" width="130" height="48" rx="7" fill="#2563eb"/><rect x="755" y="218" width="130" height="48" rx="7" fill="#2563eb"/>
+    <rect x="235" y="288" width="130" height="48" rx="7" fill="#2563eb"/><rect x="365" y="288" width="130" height="48" rx="7" fill="#2563eb"/><rect x="495" y="288" width="130" height="48" rx="7" fill="#f59e0b"/><rect x="625" y="288" width="130" height="48" rx="7" fill="#2563eb"/><rect x="755" y="288" width="130" height="48" rx="7" fill="#2563eb"/>
+    <rect x="235" y="358" width="130" height="48" rx="7" fill="#2563eb"/><rect x="365" y="358" width="130" height="48" rx="7" fill="#2563eb"/><rect x="495" y="358" width="130" height="48" rx="7" fill="#2563eb"/><rect x="625" y="358" width="130" height="48" rx="7" fill="#f59e0b"/><rect x="755" y="358" width="130" height="48" rx="7" fill="#2563eb"/>
+    <rect x="235" y="428" width="130" height="48" rx="7" fill="#2563eb"/><rect x="365" y="428" width="130" height="48" rx="7" fill="#2563eb"/><rect x="495" y="428" width="130" height="48" rx="7" fill="#2563eb"/><rect x="625" y="428" width="130" height="48" rx="7" fill="#2563eb"/><rect x="755" y="428" width="130" height="48" rx="7" fill="#f59e0b"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <g fill="#ffffff"><text x="430" y="178">TRAIN</text><text x="560" y="178">TRAIN</text><text x="690" y="178">TRAIN</text><text x="820" y="178">TRAIN</text><text x="300" y="248">TRAIN</text><text x="560" y="248">TRAIN</text><text x="690" y="248">TRAIN</text><text x="820" y="248">TRAIN</text><text x="300" y="318">TRAIN</text><text x="430" y="318">TRAIN</text><text x="690" y="318">TRAIN</text><text x="820" y="318">TRAIN</text><text x="300" y="388">TRAIN</text><text x="430" y="388">TRAIN</text><text x="560" y="388">TRAIN</text><text x="820" y="388">TRAIN</text><text x="300" y="458">TRAIN</text><text x="430" y="458">TRAIN</text><text x="560" y="458">TRAIN</text><text x="690" y="458">TRAIN</text></g>
+    <g fill="#422006"><text x="300" y="178">VALIDATE</text><text x="430" y="248">VALIDATE</text><text x="560" y="318">VALIDATE</text><text x="690" y="388">VALIDATE</text><text x="820" y="458">VALIDATE</text></g>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#334155">
+    <rect x="235" y="493" width="17" height="17" rx="3" fill="#2563eb"/><text x="260" y="507">Training data for this round</text>
+    <rect x="535" y="493" width="17" height="17" rx="3" fill="#f59e0b"/><text x="560" y="507">Validation fold for this round</text>
+  </g>
+</svg>

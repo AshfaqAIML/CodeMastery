@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Leakage-safe model evaluation workflow</title>
+  <desc id="desc">The raw dataset is split before preprocessing. Development data flows through cross-validation and model selection. The separate final test set is used only after the model is selected, and both paths meet at the final evaluation.</desc>
+  <rect width="1100" height="470" rx="18" fill="#f8fafc"/>
+  <text x="42" y="55" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#172554">Keep the information boundary intact</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="45" y="175" width="170" height="95" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="130" y="211" font-size="18" font-weight="700" fill="#1e3a8a">Raw dataset</text>
+    <text x="130" y="240" font-size="14" fill="#1e40af">feature audit</text>
+
+    <rect x="275" y="175" width="180" height="95" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="365" y="211" font-size="18" font-weight="700" fill="#312e81">Split first</text>
+    <text x="365" y="240" font-size="14" fill="#3730a3">development / test</text>
+
+    <rect x="545" y="85" width="205" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="647" y="122" font-size="18" font-weight="700" fill="#166534">Development data</text>
+    <text x="647" y="151" font-size="14" fill="#166534">cross-validation folds</text>
+    <text x="647" y="175" font-size="14" fill="#166534">fit transforms per fold</text>
+
+    <rect x="545" y="300" width="205" height="95" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="647" y="338" font-size="18" font-weight="700" fill="#9a3412">Final test set</text>
+    <text x="647" y="367" font-size="14" fill="#9a3412">remain untouched</text>
+
+    <rect x="825" y="85" width="220" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="935" y="124" font-size="18" font-weight="700" fill="#92400e">Choose model</text>
+    <text x="935" y="153" font-size="14" fill="#92400e">using development data</text>
+
+    <rect x="825" y="300" width="220" height="95" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="935" y="338" font-size="18" font-weight="700" fill="#334155">Final evaluation</text>
+    <text x="935" y="367" font-size="14" fill="#334155">evaluate selected model once</text>
+  </g>
+  <g stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M215 222 H270 M262 214 L270 222 L262 230"/>
+    <path d="M455 222 H495 V140 H540 M532 132 L540 140 L532 148"/>
+    <path d="M455 222 H495 V347 H540 M532 339 L540 347 L532 355"/>
+    <path d="M750 140 H820 M812 132 L820 140 L812 148"/>
+    <path d="M935 195 V294 M927 286 L935 294 L943 286"/>
+    <path d="M750 347 H820 M812 339 L820 347 L812 355"/>
+  </g>
+  <text x="550" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">The final test set is separate from development and is used only after choices are complete.</text>
+</svg>

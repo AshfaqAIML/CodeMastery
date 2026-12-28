@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 10 completed manuscripts, 34 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 18 completed manuscripts, 26 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -96,23 +96,25 @@ Learners who complete the course will be able to:
 
 ### Chapter 4 — Classification, Properly
 
-- **Directory:** `chapters/04-classification-properly`
-- **Purpose:** Rebuild the published preview with working tools: logistic scoring, decision trees and honest classification metrics.
+- **Directory:** chapters/04-classification-properly
+- **Purpose:** Build practical classification skills using logistic regression and decision trees, then judge their predictions with class-aware metrics and realistic decision costs.
 - **Learning objectives:**
-  - Explain how a weighted score becomes a class probability and a decision.
-  - Grow, read and prune a tree and explain its splits in plain words.
-  - Compute the metrics and pick an operating point from real costs.
-  - Compare models on the same honest split and explain which errors matter where.
-- **Concepts:** logistic regression; decision trees; precision, recall, F1; threshold tuning.
+  - Explain how logistic regression turns a weighted feature score into a probability and then a class decision.
+  - Distinguish the probability estimate from the decision threshold and explain why a threshold depends on the cost of errors.
+  - Grow, read and control a decision tree using impurity, depth limits, minimum leaf sizes and pruning.
+  - Read a confusion matrix and calculate precision, recall, specificity, accuracy and F1.
+  - Explain how thresholds change false positives and false negatives, and choose an operating point using validation data and error costs.
+  - Compare a baseline, logistic regression and a decision tree on the same split, using consistent metrics and an untouched final test set.
+- **Concepts:** binary classification; positive and negative classes; logistic score and sigmoid probability; threshold and calibration; decision-tree nodes, splits, leaves and impurity; Gini impurity; pre-pruning and post-pruning; confusion matrix; precision, recall, specificity, accuracy and F1; validation-based model selection.
 - **Lessons:**
-  - 1. Logistic Regression: Scoring into Categories *(planned)*
-  - 2. Decision Trees *(planned)*
-  - 3. Precision, Recall and the Trade-Off *(planned)*
-  - 4. Comparing Classifiers *(planned)*
-- **Practical work:** Learners train two classifiers on the same churn dataset and tune the decision threshold for a stated business cost.
+  - 1. Logistic Regression: Scoring into Categories *(completed)*
+  - 2. Decision Trees *(completed)*
+  - 3. Precision, Recall and the Trade-Off *(completed)*
+  - 4. Comparing Classifiers *(completed)*
+- **Practical work:** Learners train logistic regression and a decision tree on the same synthetic classification dataset, compare each with a simple baseline, calculate precision/recall/F1 and confusion matrices, and explain a threshold choice using the costs of false positives and false negatives.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Your First Learning Algorithms)
-- **Expected competencies:** Can you, in your own words and without notes, explain how a weighted score becomes a class probability and a decision?
+- **Expected competencies:** Can you explain a probability-to-class decision, read and control a decision tree, calculate class-aware metrics, and defend a classifier choice using validation results and the real cost of mistakes?
 
 ### Chapter 5 — Evaluation, Properly
 
@@ -125,10 +127,10 @@ Learners who complete the course will be able to:
   - Detect future information and target leaks that make scores too good to be true.
 - **Concepts:** cross-validation; confusion matrix; ROC and AUC; data leakage.
 - **Lessons:**
-  - 1. Cross-Validation, Properly *(planned)*
-  - 2. The Confusion Matrix *(planned)*
-  - 3. ROC and AUC, Gently *(planned)*
-  - 4. Leakage: The Silent Killer *(planned)*
+  - 1. Cross-Validation, Properly *(completed)*
+  - 2. The Confusion Matrix *(completed)*
+  - 3. ROC and AUC, Gently *(completed)*
+  - 4. Leakage: The Silent Killer *(completed)*
 - **Practical work:** Learners break a pipeline with leakage deliberately, watch the score inflate, then fix it and document the honest score.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Classification, Properly)

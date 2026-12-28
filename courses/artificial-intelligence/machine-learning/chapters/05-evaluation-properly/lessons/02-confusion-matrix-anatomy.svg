@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" role="img" aria-labelledby="title desc">
+  <title id="title">Binary confusion matrix anatomy</title>
+  <desc id="desc">A two by two matrix shows actual labels as rows and predicted labels as columns. True negatives and true positives are on the diagonal; false positives and false negatives are off the diagonal.</desc>
+  <rect width="900" height="590" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">Read actual rows against predicted columns</text>
+  <text x="450" y="112" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#334155">Predicted label</text>
+  <text x="315" y="150" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#334155">Negative (0)</text>
+  <text x="585" y="150" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#334155">Positive (1)</text>
+  <text x="58" y="300" font-family="Arial, sans-serif" font-size="18" fill="#334155" transform="rotate(-90 58 300)" text-anchor="middle">Actual label</text>
+  <text x="130" y="262" font-family="Arial, sans-serif" font-size="17" fill="#334155" text-anchor="middle">Negative (0)</text>
+  <text x="130" y="442" font-family="Arial, sans-serif" font-size="17" fill="#334155" text-anchor="middle">Positive (1)</text>
+  <rect x="205" y="177" width="220" height="160" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="445" y="177" width="220" height="160" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="205" y="357" width="220" height="160" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="445" y="357" width="220" height="160" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="315" y="235" font-size="25" font-weight="700" fill="#1e3a8a">TN</text>
+    <text x="315" y="270" font-size="17" fill="#1e3a8a">True negative</text>
+    <text x="315" y="299" font-size="15" fill="#1e3a8a">Correct negative</text>
+    <text x="555" y="235" font-size="25" font-weight="700" fill="#9a3412">FP</text>
+    <text x="555" y="270" font-size="17" fill="#9a3412">False positive</text>
+    <text x="555" y="299" font-size="15" fill="#9a3412">False alarm</text>
+    <text x="315" y="415" font-size="25" font-weight="700" fill="#9a3412">FN</text>
+    <text x="315" y="450" font-size="17" fill="#9a3412">False negative</text>
+    <text x="315" y="479" font-size="15" fill="#9a3412">Missed positive</text>
+    <text x="555" y="415" font-size="25" font-weight="700" fill="#166534">TP</text>
+    <text x="555" y="450" font-size="17" fill="#166534">True positive</text>
+    <text x="555" y="479" font-size="15" fill="#166534">Correct positive</text>
+  </g>
+  <text x="705" y="230" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#166534">Correct</text>
+  <text x="705" y="253" font-family="Arial, sans-serif" font-size="16" fill="#166534">predictions</text>
+  <path d="M690 270 L650 300" stroke="#16a34a" stroke-width="2" fill="none"/>
+  <text x="705" y="405" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#9a3412">Errors</text>
+  <text x="705" y="428" font-family="Arial, sans-serif" font-size="16" fill="#9a3412">to investigate</text>
+  <path d="M690 445 L650 420" stroke="#ea580c" stroke-width="2" fill="none"/>
+  <text x="450" y="558" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#475569">Always write down which class is positive before interpreting the four cells.</text>
+</svg>
