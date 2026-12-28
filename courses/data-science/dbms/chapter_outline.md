@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 13 completed manuscripts; 31 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 14 completed manuscripts; 30 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -105,7 +105,7 @@ Learners who complete the course will be able to:
   - 1. Why Redundancy Hurts *(completed)*
   - 2. First to Third Normal Form *(completed)*
   - 3. Denormalisation, Deliberately *(completed)*
-  - 4. Anomalies You Now Avoid *(planned)*
+  - 4. Anomalies You Now Avoid *(completed)*
 - **Practical work:** Learners normalise a messy table through the forms step by step, then justify one deliberate denormalisation.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Relational Modelling)
