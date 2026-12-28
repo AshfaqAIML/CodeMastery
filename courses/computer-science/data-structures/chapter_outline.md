@@ -51,6 +51,7 @@ Learners who complete the course will be able to:
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
 - **Expected competencies:** Can you, in your own words and without notes, define a data structure as a contract of operations plus costs, with everyday analogies?
+- **Visual enhancement:** 12 original embedded SVG diagrams (two per lesson) plus a standalone interactive 3D playground for arrays, linked lists, stacks, queues and binary search trees.
 
 ### Chapter 2 — Complexity Foundations
 
