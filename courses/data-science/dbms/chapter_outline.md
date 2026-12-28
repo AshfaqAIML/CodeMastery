@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 8 completed manuscripts; 36 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 9 completed manuscripts; 35 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -84,7 +84,7 @@ Learners who complete the course will be able to:
 - **Lessons:**
   - 1. Entities and Relationships *(completed)*
   - 2. Keys: Primary and Foreign *(completed)*
-  - 3. ER Diagrams, Read and Drawn *(planned)*
+  - 3. ER Diagrams, Read and Drawn *(completed)*
   - 4. Cardinality in Practice *(planned)*
 - **Practical work:** Learners model a real business brief (a clinic, a store, a school) and defend every table and key.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
