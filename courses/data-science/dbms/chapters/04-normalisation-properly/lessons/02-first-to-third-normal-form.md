@@ -384,6 +384,7 @@ The following example uses PostgreSQL syntax. It is a teaching script for a fres
 - Each course run has one assigned instructor.
 - A learner's grade is recorded for that enrolment.
 - A course ID and instructor ID identify one current course and instructor record.
+- Course codes are unique across courses, and instructor email addresses are unique across instructors.
 
 ### Step 1: create a 1NF table
 
