@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+<title id="title">Interactive rebase todo instructions</title>
+<desc id="desc">An example editor todo list contains pick, reword, squash and fixup actions. An explanation beside each instruction shows whether the commit is kept, its message changed, combined with a previous commit, or combined while discarding its own message. A footer explains that the todo order controls replay order and that the commit hashes should not be edited.</desc>
+<rect width="1080" height="560" rx="24" fill="#f5f7fb"/>
+<text x="540" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">Read the interactive rebase todo list</text>
+<rect x="58" y="92" width="555" height="360" rx="15" fill="#14213d"/>
+<text x="88" y="127" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#cbd5e1">TODO FILE — EXAMPLE</text>
+<g font-family="Consolas,monospace" font-size="19">
+<text x="90" y="184" fill="#93c5fd">pick</text><text x="175" y="184" fill="#e2e8f0">31aa111</text><text x="275" y="184" fill="#e2e8f0">Add report model</text>
+<text x="90" y="242" fill="#fbbf24">reword</text><text x="175" y="242" fill="#e2e8f0">52bb222</text><text x="275" y="242" fill="#e2e8f0">updates</text>
+<text x="90" y="300" fill="#86efac">squash</text><text x="175" y="300" fill="#e2e8f0">63cc333</text><text x="275" y="300" fill="#e2e8f0">Fix response header</text>
+<text x="90" y="358" fill="#c4b5fd">fixup</text><text x="175" y="358" fill="#e2e8f0">74dd444</text><text x="275" y="358" fill="#e2e8f0">Fix test typo</text>
+</g>
+<g font-family="Arial,sans-serif">
+<rect x="650" y="105" width="370" height="72" rx="12" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="675" y="134" font-size="18" font-weight="700" fill="#174a6e">PICK</text><text x="675" y="158" font-size="14" fill="#183b56">Keep this commit in the new sequence.</text>
+<rect x="650" y="193" width="370" height="72" rx="12" fill="#fff4e5" stroke="#bb7a24" stroke-width="2"/>
+<text x="675" y="222" font-size="18" font-weight="700" fill="#825117">REWORD</text><text x="675" y="246" font-size="14" fill="#64471f">Keep its change; edit its message.</text>
+<rect x="650" y="281" width="370" height="72" rx="12" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="675" y="310" font-size="18" font-weight="700" fill="#24563a">SQUASH</text><text x="675" y="334" font-size="14" fill="#244c35">Combine with the previous commit and edit message.</text>
+<rect x="650" y="369" width="370" height="72" rx="12" fill="#f1ecfb" stroke="#6b59a6" stroke-width="2"/>
+<text x="675" y="398" font-size="18" font-weight="700" fill="#493b7c">FIXUP</text><text x="675" y="422" font-size="14" fill="#4b4370">Combine with previous; discard this message.</text>
+</g>
+<rect x="95" y="472" width="890" height="54" rx="12" fill="#14213d"/>
+<text x="540" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff">Order controls replay order. Change the action and move whole lines; do not edit commit hashes.</text>
+</svg>

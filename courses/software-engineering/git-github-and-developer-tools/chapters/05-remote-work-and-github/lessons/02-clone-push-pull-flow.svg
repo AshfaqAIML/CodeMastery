@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="460" viewBox="0 0 940 460" role="img" aria-labelledby="title desc">
+<title id="title">Git clone, push and pull</title>
+<desc id="desc">Clone creates a local repository from a remote. Push sends local commits to the remote. Pull fetches remote commits and integrates them into the current local branch.</desc>
+<rect width="940" height="460" rx="22" fill="#f8fafc"/>
+<text x="470" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">The three everyday remote operations</text>
+<rect x="55" y="110" width="300" height="225" rx="16" fill="#ffffff" stroke="#15803d" stroke-width="2.2"/>
+<text x="205" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#14532d">Remote repository</text>
+<rect x="95" y="177" width="220" height="116" rx="12" fill="#dcfce7" stroke="#15803d"/>
+<text x="205" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#14532d">Hosted history</text>
+<text x="205" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#14532d">Branches and commits</text>
+<rect x="585" y="110" width="300" height="225" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+<text x="735" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1e3a8a">Local repository</text>
+<rect x="625" y="177" width="220" height="116" rx="12" fill="#dbeafe" stroke="#2563eb"/>
+<text x="735" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#1e3a8a">Working copy</text>
+<text x="735" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#1e3a8a">Local branches and commits</text>
+<path d="M355 205 H580 M568 193 L580 205 L568 217" stroke="#0f766e" stroke-width="3" fill="none"/>
+<text x="468" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#0f766e">clone</text>
+<path d="M585 260 H360 M372 248 L360 260 L372 272" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="468" y="289" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">push</text>
+<path d="M355 325 H580 M568 313 L580 325 L568 337" stroke="#7c3aed" stroke-width="3" fill="none"/>
+<text x="468" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#6d28d9">pull = fetch + integrate</text>
+<rect x="145" y="385" width="650" height="45" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="470" y="413" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#78350f">Fetch updates remote-tracking references; pull also integrates a selected branch.</text>
+</svg>

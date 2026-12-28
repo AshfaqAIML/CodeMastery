@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520" role="img" aria-labelledby="title desc">
+<title id="title">Git branch and release tag behaviour</title>
+<desc id="desc">A sequence of commits shows the main branch reference advancing from commit C to commit D, while a version tag v1.0.0 remains attached to commit C. The branch is a movable reference; the tag is a stable marker for a selected point in history.</desc>
+<rect width="1080" height="520" rx="24" fill="#f5f7fb"/>
+<text x="540" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">A branch moves; a release tag stays put</text>
+<g stroke="#64748b" stroke-width="3" fill="none">
+<path d="M120 260 H340 H560 H780"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<circle cx="120" cy="260" r="30" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2.5"/><text x="120" y="267" font-size="18" font-weight="700" fill="#174a6e">A</text>
+<circle cx="340" cy="260" r="30" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2.5"/><text x="340" y="267" font-size="18" font-weight="700" fill="#174a6e">B</text>
+<circle cx="560" cy="260" r="30" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2.5"/><text x="560" y="267" font-size="18" font-weight="700" fill="#24563a">C</text>
+<circle cx="780" cy="260" r="30" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2.5"/><text x="780" y="267" font-size="18" font-weight="700" fill="#174a6e">D</text>
+<text x="120" y="314" font-size="14" fill="#475569">commit A</text>
+<text x="340" y="314" font-size="14" fill="#475569">commit B</text>
+<text x="560" y="314" font-size="14" fill="#24563a">release commit</text>
+<text x="780" y="314" font-size="14" fill="#475569">later commit</text>
+</g>
+<path d="M560 225 V150 H920" stroke="#3a7d53" stroke-width="3" fill="none"/>
+<path d="M910 141 L921 150 L910 159" stroke="#3a7d53" stroke-width="3" fill="none"/>
+<rect x="825" y="106" width="170" height="42" rx="11" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="910" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#24563a">tag v1.0.0</text>
+<path d="M780 229 V110 H420" stroke="#2c6e9b" stroke-width="3" fill="none"/>
+<path d="M430 101 L419 110 L430 119" stroke="#2c6e9b" stroke-width="3" fill="none"/>
+<rect x="280" y="68" width="170" height="42" rx="11" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="365" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#174a6e">main branch</text>
+<rect x="110" y="385" width="380" height="78" rx="13" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="300" y="418" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#174a6e">BRANCH</text>
+<text x="300" y="444" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#183b56">Moves to the newest commit as work advances.</text>
+<rect x="590" y="385" width="380" height="78" rx="13" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="780" y="418" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24563a">TAG</text>
+<text x="780" y="444" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#244c35">Remains attached to the selected release commit.</text>
+<text x="540" y="495" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">A tag names a point in history; it does not create a commit or deploy a release.</text>
+</svg>
