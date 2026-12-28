@@ -49,8 +49,8 @@ Read the symbols as follows:
 
 - x is the input feature.
 - \( \hat{y} \) (said “y hat”) is the predicted value.
-- (b_0) is the intercept: the predicted value when x is zero.
-- (b_1) is the slope: how much the prediction changes when x increases by one unit.
+- \(b_0\) is the intercept: the predicted value when x is zero.
+- \(b_1\) is the slope: how much the prediction changes when x increases by one unit.
 
 Imagine a taxi fare made from a fixed starting charge plus a charge for every kilometre. The starting charge is like the intercept. The per-kilometre charge is like the slope. This analogy explains the equation; a real taxi fare may also have waiting time, zones and other rules.
 
