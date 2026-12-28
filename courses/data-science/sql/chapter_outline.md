@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 14 completed manuscripts, 30 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 18 completed manuscripts, 26 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -122,10 +122,10 @@ Learners who complete the course will be able to:
   - Choose between the two forms on clarity and cost, with reasons.
 - **Concepts:** scalar and list subqueries; correlated subqueries; common table expressions.
 - **Lessons:**
-  - 1. Subquery Fundamentals *(planned)*
-  - 2. Correlated Subqueries *(planned)*
-  - 3. CTEs for Readable Queries *(planned)*
-  - 4. Subqueries versus Joins *(planned)*
+  - 1. Subquery Fundamentals *(completed)*
+  - 2. Correlated Subqueries *(completed)*
+  - 3. CTEs for Readable Queries *(completed)*
+  - 4. Subqueries versus Joins *(completed)*
 - **Practical work:** Learners rewrite three nested-monster queries as readable CTE pipelines and peer-review them.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Aggregation, Properly)
