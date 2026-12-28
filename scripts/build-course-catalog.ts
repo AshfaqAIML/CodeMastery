@@ -73,6 +73,8 @@ const UNPUBLISHED_COURSES = new Set([
   "ai-from-scratch-vol6-production",
 ])
 
+const PENDING_PUBLICATION_COURSES = new Set(["data-structures"])
+
 const SITE = "https://code-mastery-inky.vercel.app"
 
 const courseIds: Record<string, string> = {}
@@ -100,26 +102,32 @@ const rows: Row[] = []
 for (const c of manifest.courses) {
   const domain = c.dir.split("/")[1]
   const unpublished = UNPUBLISHED_COURSES.has(c.slug)
+  const pendingPublication = PENDING_PUBLICATION_COURSES.has(c.slug)
   rows.push({
     courseId: courseId(c.slug),
     domain,
     name: c.name,
     slug: c.slug,
-    status: unpublished
-      ? "Coming Soon (unpublished volume; complete manuscript in repo)"
-      : c.status === "COMPLETE"
-        ? "Completed"
-        : "In Progress",
-    siteStatus: unpublished ? "not on site (intentionally not seeded)" : c.status,
+    status: pendingPublication
+      ? "Ready for publication (complete seed prepared; database seed pending)"
+      : unpublished
+        ? "Coming Soon (unpublished volume; complete manuscript in repo)"
+        : c.status === "COMPLETE"
+          ? "Completed"
+          : "In Progress",
+    siteStatus: pendingPublication ? "COMING_SOON (awaiting database seed)" : unpublished ? "not on site (intentionally not seeded)" : c.status,
     websiteUrl: `/?s=${c.slug}`,
     apiRef: `/api/subjects/${c.slug}`,
     existingPath: c.dir,
     chapters: c.moduleCount,
     lessons: c.tutorialCount,
-    contentAvailability:
-      c.sourceType === "codverse-book" || c.sourceType === "live-site-export"
+    contentAvailability: pendingPublication
+      ? "Complete canonical Markdown course (14 chapters, 59 lessons); seed prepared but not yet run against the live database"
+      : c.sourceType === "codverse-book" || c.sourceType === "live-site-export"
         ? `Complete (${c.sourceType}; seed + source)`
-        : "Complete (seed only; DOCX source not committed)",
+        : c.sourceType === "canonical-markdown"
+          ? "Complete (canonical Markdown + idempotent database seed)"
+          : "Complete (seed only; DOCX source not committed)",
     proposedPath: `courses/${domain}/${c.slug}`,
   })
 }
@@ -151,7 +159,8 @@ for (const s of manifest.catalogSubjects) {
 
 // ---- summary numbers ----
 const totalCourses = manifest.courses.length
-const completedCourses = manifest.courses.filter((c) => c.status === "COMPLETE").length
+const completedCourses = manifest.courses.filter((c) => c.status === "COMPLETE" && !PENDING_PUBLICATION_COURSES.has(c.slug) && !UNPUBLISHED_COURSES.has(c.slug)).length
+const pendingPublicationCourses = manifest.courses.filter((c) => PENDING_PUBLICATION_COURSES.has(c.slug)).length
 const unpublishedVolumes = manifest.courses.filter((c) => UNPUBLISHED_COURSES.has(c.slug)).length
 const pureStubs = rows.length - totalCourses
 const domains = [...new Set(rows.map((r) => r.domain))].sort()
@@ -165,9 +174,9 @@ md.push("> (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](.
 md.push(`> Generated from \`content/manifest.json\` (${manifest.generatedAt}) with`)
 md.push("> `bun scripts/build-course-catalog.ts`. Live-site state verified 2026-12-27.")
 md.push("")
-md.push("**Live site:** 73 subjects (31 published course subjects + 42 pure catalog stubs),")
-md.push("**Repository:** 37 course directories (28 COMPLETE + 3 COMING_SOON with real content + 6 unpublished volumes)")
-md.push("+ 46 catalog stub entries,")
+md.push("**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures remains Coming Soon until its database seed is applied.")
+md.push(`**Repository:** ${totalCourses} course directories (${completedCourses} completed on site + ${pendingPublicationCourses} ready for publication + 3 coming-soon courses with real content + ${unpublishedVolumes} unpublished volumes),`)
+md.push(`+ ${manifest.catalogSubjectCount} base-catalog entries (${pendingPublicationCourses + 4} overlaps with complete course seeds; ${pureStubs} pure stubs).`)
 md.push(`**Totals:** ${rows.length} catalog rows · ${domains.length} domains · ${manifest.totalLessons} lessons in course seeds.`)
 md.push("")
 md.push("## Identification conventions")
@@ -177,8 +186,8 @@ md.push("  Chapter IDs append `-CHnn` (e.g. `CPP-FOR-DSA-CH01`); lesson IDs appe
 md.push("- **Slug** — the subject slug exactly as used by the live API (`/api/subjects/<slug>`); never re-spelled.")
 md.push("- **Website URL** — relative to the site base `https://code-mastery-inky.vercel.app`:")
 md.push("  the site is a single-page app; deep links use `/?s=<slug>` (+ `&t=<tutorial-slug>` for a lesson)")
-md.push("- **Status** — `Completed` (>10 published tutorials, site status COMPLETE), `Coming Soon` (catalog stub),")
-md.push("  `Coming Soon (unpublished volume)` (full manuscript in repo, intentionally not seeded).")
+md.push("- **Status** — `Completed` (seeded and published on the live site), `Ready for publication` (complete seed prepared, database run pending),")
+md.push("  `Coming Soon` (catalog stub) or `Coming Soon (unpublished volume)` (full manuscript intentionally not seeded).")
 md.push("- **Chapters/Lessons** — today the platform models content as subject → modules → tutorials.")
 md.push("  In the canonical `courses/` architecture a module maps to a chapter and a tutorial to a lesson.")
 md.push("")
@@ -200,6 +209,11 @@ md.push("")
 for (const r of completedRows.slice().sort((a, b) => a.domain.localeCompare(b.domain) || a.slug.localeCompare(b.slug))) {
   md.push(`- **${r.name}** (${r.domain}, ${r.chapters} chapter${r.chapters === 1 ? "" : "s"} / ${r.lessons} lessons) — \`${r.slug}\``)
 }
+md.push("")
+const readyRows = rows.filter((r) => r.status.startsWith("Ready for publication"))
+md.push(`## Ready for publication (${readyRows.length}, seed prepared but not yet applied to the live database)`)
+md.push("")
+for (const r of readyRows) md.push(`- **${r.name}** (${r.domain}, ${r.chapters} chapters / ${r.lessons} lessons) — `${r.slug}`; existing live introduction records are preserved by the seed.`)
 md.push("")
 md.push("## Unpublished volumes (6, complete manuscripts kept in the repository)")
 md.push("")
@@ -278,7 +292,7 @@ writeFileSync(join(ROOT, "docs", "COURSE_CATALOG.md"), md.join("\n") + "\n")
 
 const json = {
   version: 1,
-  generatedAt: "2026-12-27",
+  generatedAt: manifest.generatedAt,
   source: "content/manifest.json + prisma/seed.ts subjectDomain map",
   regeneration: "bun scripts/build-course-catalog.ts",
   site: SITE,
@@ -291,6 +305,7 @@ const json = {
     catalogRows: rows.length,
     domains: domains.length,
     completeCourses: completedCourses,
+    pendingPublicationCourses,
     unpublishedVolumes,
     pureStubs,
     seedLessons: manifest.totalLessons,
