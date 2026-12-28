@@ -3,60 +3,157 @@ lesson_id: DATA-STRUCTURES-CH04-L04
 title: "Sentinels and Edge Cases"
 chapter_id: DATA-STRUCTURES-CH04
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: intermediate
+estimated_minutes: 50
 order: 4
 ---
 
 # Sentinels and Edge Cases
 
-## Lesson Overview
+## Reduce boundary special cases
 
-Planned lesson 4 of 5 in Chapter 4 (Linked Lists in Depth) of Data Structures. Simplify list code with sentinel nodes and enumerate the classic edge cases.
+List code often branches for empty lists, head deletion and tail insertion. A **sentinel node** is a permanent helper node that does not represent user data. Think of a doorway frame: it marks a boundary even when nobody is standing in the doorway.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this lesson, learners should be able to:
-- Simplify list code with sentinel nodes and enumerate the classic edge cases.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+- Explain dummy-head and circular sentinels.
+- Insert and remove nodes around sentinels.
+- Enumerate empty, singleton and boundary cases.
+- Define and test structural invariants.
+- Recognise when sentinels add unnecessary complexity.
 
-## Concepts to Be Explained
+## Dummy head in a singly linked list
 
-- list algorithms — define it on first use, in plain language, before using it further.
-- node chains — define it on first use, in plain language, before using it further.
-- singly and doubly linked — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+A dummy head is a node placed before the first real node. The first data node is dummy.next. The dummy remains even when the list contains no data.
 
-## Teaching Sequence
+![A dummy head sentinel remains for both empty and non-empty singly linked lists.](./08-dummy-head-sentinel.svg)
 
-1. Open by connecting to the previous lesson (List Algorithms: Reversal, Middle and Cycles): why today's topic matters.
-2. Introduce list algorithms step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+~~~python
+class Node:
+    def __init__(self, value=None):
+        self.value, self.next = value, None
 
-## Examples and Demonstrations
+class SentinelList:
+    def __init__(self):
+        self.dummy = Node()
+        self.size = 0
 
-Learners implement singly and doubly linked lists and hand-trace every pointer update on paper.
- Demonstrations for this lesson focus on: Simplify list code with sentinel nodes and enumerate the classic edge cases.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+    def prepend(self, value):
+        node = Node(value)
+        node.next = self.dummy.next
+        self.dummy.next = node
+        self.size += 1
 
-## Practical Exercise
+    def delete_first(self, value):
+        previous = self.dummy
+        current = previous.next
+        while current is not None and current.value != value:
+            previous, current = current, current.next
+        if current is None:
+            return False
+        previous.next = current.next
+        self.size -= 1
+        return True
 
-Work through a small, realistic example until you can simplify list code with sentinel nodes and enumerate the classic edge cases — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (When Lists Win).
+    def values(self):
+        out, p = [], self.dummy.next
+        while p is not None:
+            out.append(p.value); p = p.next
+        return out
 
-## Knowledge Check
+x = SentinelList()
+assert not x.delete_first(4)
+x.prepend(9); x.prepend(4)
+assert x.values() == [4, 9]
+assert x.delete_first(4) and x.values() == [9]
+print("Sentinel-list checks passed.")
+~~~
 
-- Can you, in your own words and without notes, simplify list code with sentinel nodes and enumerate the classic edge cases?
-- Restate list algorithms in one sentence a total beginner would understand.
+The dummy is always the predecessor of the first data node. Deleting the first real node therefore uses the same relinking statement as deleting a later node.
 
-## Expected Learning Outcome
+## Circular doubly linked sentinel
 
-After this lesson the learner can simplify list code with sentinel nodes and enumerate the classic edge cases, and is ready for When Lists Win.
+A circular doubly linked list can use one sentinel whose next and prev links point to itself when empty. Real nodes are inserted between the sentinel and its neighbours.
 
-## References
+![Circular doubly linked list with sentinel: empty links point to itself; data nodes sit between the sentinel boundaries.](./09-circular-sentinel.svg)
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+~~~python
+def insert_between(node, left, right):
+    node.prev = left
+    node.next = right
+    left.next = node
+    right.prev = node
+~~~
+
+This helper works at the front, back and middle because both boundaries are ordinary neighbours of the sentinel. A complete implementation must stop traversal when it reaches the sentinel again, not when it reaches null.
+
+## Edge-case checklist
+
+| Case | Verify |
+|---|---|
+| Empty | No real node reachable; size is zero |
+| One node | Both boundaries refer to it correctly |
+| Insert front/back | Correct first/last node |
+| Delete front/back | New boundary link is correct |
+| Delete missing value | No mutation; clear result |
+| Duplicate values | First/all occurrence policy is explicit |
+| Repeated operations | Links and size remain consistent |
+| Invalid index | Clear result or exception; no mutation |
+
+For a singly linked dummy-head list: dummy always exists, all data nodes are reachable from dummy.next, reachable count equals size, and an acyclic list never revisits a node.
+
+For a circular doubly linked sentinel:
+- sentinel.next.prev is sentinel;
+- sentinel.prev.next is sentinel;
+- every node x satisfies x.next.prev == x and x.prev.next == x;
+- size equals the number of real nodes.
+
+## Test transitions, not just final output
+
+A useful test sequence starts empty, inserts one item, inserts at both ends, removes the front, removes the back, removes the last remaining item, then attempts a missing-value deletion. Check invariants after every operation. Forward output alone cannot reveal broken backward links.
+
+Exercises:
+1. Explain why a dummy head simplifies deletion of the first real node.
+2. Draw a circular sentinel list containing 2, 5 and 8.
+3. Write a traversal that stops when it returns to the sentinel.
+4. Add an invariant checker to SentinelList.
+5. Test empty, singleton and duplicate-value deletion.
+
+**Answer guidance:** The circular sequence is sentinel ⇄ 2 ⇄ 5 ⇄ 8 ⇄ sentinel. A circular traversal stops when current is sentinel. A size checker counts reachable real nodes and compares the result with size.
+
+## Common mistakes
+
+- Treating the sentinel as user data.
+- Returning the dummy from a public method.
+- Traversing a circular list until null.
+- Forgetting one side of a doubly linked update.
+- Updating links but not size.
+- Using sentinels without documenting the convention.
+
+## Summary and terminology
+
+Sentinels are helper nodes that simplify boundaries. A dummy head gives every real node a predecessor. A circular doubly linked sentinel makes end operations resemble middle operations. Correct traversal stopping conditions and invariant tests remain essential.
+
+| Term | Meaning |
+|---|---|
+| Sentinel | Helper node marking a boundary |
+| Dummy head | Non-data node before the first real node |
+| Circular list | Final link returns to an earlier node |
+| Boundary case | Operation at an empty or end position |
+| Invariant checker | Code that verifies structural rules |
+| Reference model | Simpler structure used to test another |
+
+## Knowledge check
+
+1. Is a sentinel user data?
+2. Why does a dummy head simplify deletion?
+3. What stops circular-sentinel traversal?
+4. Name two circular doubly linked invariants.
+5. Why inspect backward traversal?
+6. What should missing-value deletion do?
+
+## Further reading
+
+- Open Data Structures: https://opendatastructures.org/
+- Python unittest: https://docs.python.org/3/library/unittest.html
