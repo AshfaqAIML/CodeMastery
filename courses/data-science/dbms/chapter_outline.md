@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 17 completed manuscripts; 27 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 18 completed manuscripts; 26 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -125,7 +125,7 @@ Learners who complete the course will be able to:
   - 1. How a Query Gets Executed *(completed)*
   - 2. The Operators That Do the Work *(completed)*
   - 3. Reading Query Plans *(completed)*
-  - 4. Making Queries Faster *(planned)*
+  - 4. Making Queries Faster *(completed)*
 - **Practical work:** Learners read real EXPLAIN output for five queries and predict which is slowest before timing them.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Normalisation, Properly)
