@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 2 completed manuscripts, 42 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 10 completed manuscripts, 34 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -13,7 +13,7 @@ Absolute beginners — no prior knowledge of the subject is assumed. Every term 
 
 ## Learning Philosophy
 
-Concepts progress from the easiest to the most advanced. Every lesson opens with why the topic matters, teaches it with an everyday analogy and a worked example, then checks understanding with an exercise and a knowledge check before moving on. Technical accuracy is never sacrificed for simplicity, and no term is used before it has been explained.
+Concepts progress from the easiest to the most advanced. Every lesson opens with an everyday analogy and a worked example, then checks understanding with an exercise and a knowledge check before moving on. Technical accuracy is never sacrificed for simplicity, and no term is used before it has been explained.
 
 ## Prerequisites
 
@@ -55,42 +55,44 @@ Learners who complete the course will be able to:
 ### Chapter 2 — Data: The Raw Material
 
 - **Directory:** `chapters/02-data-the-raw-material`
-- **Purpose:** Learn the 80 percent of the craft: what learning-ready data looks like, how to clean it and how to split it without fooling yourself.
+- **Purpose:** Learn what learning-ready data looks like, how to select legitimate model inputs, how to clean records responsibly, and how to evaluate on genuinely unseen examples.
 - **Learning objectives:**
-  - Read tabular data as rows of examples and columns of features.
-  - Separate the inputs a model may see from the target it must predict.
-  - Handle missing values, typos and impossible values without inventing results.
-  - Split train, validation and test so the final score is genuinely unseen.
-- **Concepts:** features and labels; data cleaning; train/validation/test splits.
+  - Read tabular data as rows of examples and columns of properties, and identify the table's grain.
+  - Separate input features from the label a supervised model must predict.
+  - Handle missing values, duplicates, inconsistent formats and invalid values without inventing results.
+  - Choose random, stratified, grouped or chronological splits to match the prediction setting.
+  - Keep validation and test information outside fitted preprocessing and development decisions.
+- **Concepts:** dataset structure and data types; features and labels; data quality and cleaning; training, validation and test partitions; leakage prevention.
 - **Lessons:**
-  - 1. What Data Looks Like *(planned)*
-  - 2. Features and Labels *(planned)*
-  - 3. Cleaning Real Data *(planned)*
-  - 4. Splitting Data Honestly *(planned)*
-- **Practical work:** Learners turn a messy real spreadsheet into a modelling-ready table and defend every dropped row.
+  - 1. What Data Looks Like *(completed)*
+  - 2. Features and Labels *(completed)*
+  - 3. Cleaning Real Data *(completed)*
+  - 4. Splitting Data Honestly *(completed)*
+- **Practical work:** Learners turn a messy shop or library spreadsheet into a documented modelling-ready table, define features and a target, create an appropriate split, and defend every correction, flag or removed row.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (A Tour of Machine Learning)
-- **Expected competencies:** Can you, in your own words and without notes, read tabular data as rows of examples and columns of features?
+- **Expected competencies:** Can you explain what one row represents, define X and y, defend every cleaning decision, and justify a split strategy that protects unseen evaluation data?
 
 ### Chapter 3 — Your First Learning Algorithms
 
 - **Directory:** `chapters/03-your-first-learning-algorithms`
-- **Purpose:** Own two simple models completely: nearest neighbours and linear regression, trained by hand before they are trained by library.
+- **Purpose:** Build an intuitive, mathematical and practical understanding of nearest-neighbour regression and linear regression before using both to make predictions with Python.
 - **Learning objectives:**
-  - Predict with the k closest examples and feel the distance-choice trade-offs.
-  - Fit a line with least squares by hand and interpret its coefficients.
-  - Explain the loss being minimised and how outliers can dominate it.
-  - Plot fits across model complexities and recognise both failure modes visually.
-- **Concepts:** k-nearest neighbours; linear regression; squared error; fit quality.
+  - Predict numerical targets by hand with k-nearest neighbours and explain how k changes the prediction.
+  - Calculate simple distances and explain why feature scale and irrelevant columns affect neighbour selection.
+  - Fit a one-feature least-squares line by hand and interpret its slope and intercept with correct units.
+  - Calculate residuals, SSE, MSE, RMSE and MAE, and explain why squared error penalises large misses.
+  - Recognise underfitting and overfitting by comparing training and validation errors as model flexibility changes.
+- **Concepts:** k-nearest-neighbour regression; distance metrics and feature scaling; simple and multiple linear regression; least squares; residuals and regression losses; model complexity, generalisation, underfitting and overfitting.
 - **Lessons:**
-  - 1. Nearest-Neighbour Learning *(planned)*
-  - 2. Linear Regression, Properly *(planned)*
-  - 3. Squared Error and What Minimising It Means *(planned)*
-  - 4. Seeing Underfit and Overfit *(planned)*
-- **Practical work:** Learners predict house prices by hand with kNN and a fitted line, then verify both with library code.
+  - 1. Nearest-Neighbour Learning *(completed)*
+  - 2. Linear Regression, Properly *(completed)*
+  - 3. Squared Error and What Minimising It Means *(completed)*
+  - 4. Seeing Underfit and Overfit *(completed)*
+- **Practical work:** Learners estimate a house price by hand with kNN, fit and interpret a linear regression line, calculate error metrics on sample predictions, then use scikit-learn and a small polynomial experiment to compare model complexity.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 2 (Data: The Raw Material)
-- **Expected competencies:** Can you, in your own words and without notes, predict with the k closest examples and feel the distance-choice trade-offs?
+- **Expected competencies:** Can you calculate a nearest-neighbour prediction, fit and explain a least-squares line, measure regression errors, and use validation performance to recognise when a model is too simple or too flexible?
 
 ### Chapter 4 — Classification, Properly
 
@@ -309,7 +311,7 @@ Assessment is continuous and layered: (1) every lesson ends with an exercise and
 
 ## Glossary Requirements
 
-Important Machine Learning terminology (for example: what learning means, regression preview, classification preview, evaluation preview, features and labels, data cleaning, train/validation/test splits, k-nearest neighbours) must be defined in simple language on first use. Every chapter ends with a key-terminology list; future chapter generation must keep that rule.
+Important Machine Learning terminology (for example: dataset structure and grain, feature and label, data cleaning, train/validation/test splits, k-nearest neighbours) must be defined in simple language on first use. Every chapter ends with a key-terminology list; future chapter generation must keep that rule.
 
 ## Learning Resources
 

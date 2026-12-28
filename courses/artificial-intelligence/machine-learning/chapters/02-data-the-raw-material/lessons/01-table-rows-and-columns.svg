@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Rows and columns in a dataset</title>
+  <desc id="desc">A sample shop dataset. Rows are individual order-line records; columns describe properties recorded for each line.</desc>
+  <defs>
+    <style>
+      .heading{font:700 27px Arial,sans-serif;fill:#172554}
+      .body{font:20px Arial,sans-serif;fill:#1f2937}
+      .small{font:17px Arial,sans-serif;fill:#475569}
+      .headcell{fill:#dbeafe;stroke:#64748b;stroke-width:1.5}
+      .cell{fill:#fff;stroke:#94a3b8;stroke-width:1.2}
+      .rowfocus{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+      .arrow{stroke:#2563eb;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1000" height="520" rx="24" fill="#f8fafc"/>
+  <text x="52" y="55" class="heading">A table is built from records and properties</text>
+  <text x="52" y="88" class="small">One row records one order line. One column records one kind of information.</text>
+  <g transform="translate(52 135)">
+    <rect x="0" y="0" width="896" height="260" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/>
+    <rect x="0" y="0" width="896" height="58" rx="10" fill="#dbeafe"/>
+    <rect x="0" y="44" width="896" height="14" fill="#dbeafe"/>
+    <path d="M145 0V260 M310 0V260 M500 0V260 M675 0V260" stroke="#94a3b8" stroke-width="1.4"/>
+    <path d="M0 58H896 M0 108H896 M0 159H896 M0 210H896" stroke="#94a3b8" stroke-width="1.4"/>
+    <rect x="1" y="59" width="894" height="49" class="rowfocus"/>
+    <g class="body" text-anchor="middle">
+      <text x="72" y="37">Order ID</text><text x="227" y="37">Date</text><text x="405" y="37">Product</text><text x="588" y="37">Quantity</text><text x="785" y="37">Unit price</text>
+      <text x="72" y="91">O-101</text><text x="227" y="91">Dec 1</text><text x="405" y="91">Notebook</text><text x="588" y="91">2</text><text x="785" y="91">₹45</text>
+      <text x="72" y="142">O-102</text><text x="227" y="142">Dec 1</text><text x="405" y="142">Pen</text><text x="588" y="142">5</text><text x="785" y="142">₹10</text>
+      <text x="72" y="193">O-103</text><text x="227" y="193">Dec 2</text><text x="405" y="193">Notebook</text><text x="588" y="193">1</text><text x="785" y="193">₹45</text>
+      <text x="72" y="244">O-104</text><text x="227" y="244">Dec 2</text><text x="405" y="244">Folder</text><text x="588" y="244">3</text><text x="785" y="244">₹30</text>
+    </g>
+  </g>
+  <path d="M100 415V445H365" class="arrow"/>
+  <path d="M358 437L370 445L358 453" class="arrow"/>
+  <text x="52" y="485" class="body" font-weight="700">Row = one record / example</text>
+  <path d="M785 395V445H625" class="arrow"/>
+  <path d="M632 437L620 445L632 453" class="arrow"/>
+  <text x="610" y="485" class="body" font-weight="700">Column = one property</text>
+</svg>

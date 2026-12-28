@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Features and labels in supervised learning</title>
+  <desc id="desc">A dataset is divided into feature inputs available at prediction time and a known target label used during training.</desc>
+  <defs>
+    <style>
+      .heading{font:700 28px Arial,sans-serif;fill:#172554}
+      .label{font:700 22px Arial,sans-serif;fill:#0f172a}
+      .body{font:19px Arial,sans-serif;fill:#334155}
+      .small{font:16px Arial,sans-serif;fill:#475569}
+      .feature{fill:#dbeafe;stroke:#2563eb;stroke-width:2}
+      .target{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .model{fill:#f1f5f9;stroke:#64748b;stroke-width:2}
+      .arrow{stroke:#475569;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1000" height="520" rx="24" fill="#f8fafc"/>
+  <text x="52" y="58" class="heading">Choose the inputs and the outcome deliberately</text>
+  <rect x="58" y="115" width="330" height="245" rx="18" class="feature"/>
+  <text x="84" y="153" class="label">FEATURES — X</text>
+  <text x="84" y="195" class="body">Distance to destination</text>
+  <text x="84" y="231" class="body">Dispatch hour</text>
+  <text x="84" y="267" class="body">Rain at dispatch</text>
+  <text x="84" y="319" class="small">Known when the prediction is made</text>
+  <rect x="420" y="185" width="190" height="110" rx="18" class="model"/>
+  <text x="515" y="228" text-anchor="middle" class="label">Learning</text>
+  <text x="515" y="258" text-anchor="middle" class="label">algorithm</text>
+  <path d="M388 240H414" class="arrow"/>
+  <path d="M404 232L416 240L404 248" class="arrow"/>
+  <rect x="658" y="115" width="284" height="245" rx="18" class="target"/>
+  <text x="684" y="153" class="label">LABEL — y</text>
+  <text x="684" y="200" class="body">Delivered after</text>
+  <text x="684" y="231" class="body">promised time?</text>
+  <text x="684" y="319" class="small">Known answer during training</text>
+  <path d="M658 240H616" class="arrow"/>
+  <path d="M628 232L616 240L628 248" class="arrow"/>
+  <text x="500" y="415" text-anchor="middle" class="body" font-weight="700">At prediction time, the model receives X — not the future label y.</text>
+  <text x="500" y="452" text-anchor="middle" class="small">Do not include information that only exists after the outcome.</text>
+</svg>
