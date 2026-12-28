@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · status: **coming soon** (catalog stub — 3 published intro lessons preserved verbatim).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published · 2 completed manuscripts · 42 planned · status: **coming soon** (catalog stub — full course still in development).
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -31,7 +31,7 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). Chapter 1 is complete: two new learner manuscripts are completed, and the three existing intro lessons remain published and unchanged. Current progress: 3 published lessons, 2 completed manuscripts and 42 planned lessons. The course remains Coming Soon until the remaining manuscripts are completed, a publication seed is prepared, and the live database is updated.
 
 ## Chapter-Generation Instructions
 
@@ -69,4 +69,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; the 3 published intro lessons carry status `published`. A file's existence never implies completion.
+Lessons move through `planned` → `in-progress` → `completed`; the 3 original live introduction lessons retain `published`. A file's existence never implies completion. Published manuscripts are preserved unless a separately reviewed migration explicitly updates the live lesson.
