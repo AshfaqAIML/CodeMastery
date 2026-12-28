@@ -44,7 +44,11 @@ None — the course starts from zero. Each lesson below states its own starting 
 4. [GROUP BY and Aggregations](./lessons/04-group-by-and-aggregations.md) — **published** (intro lesson live on the website, content preserved)
 5. [How This Course Runs](./lessons/05-how-this-course-runs.md) — **completed**
 
-## Completion Status\n\nThe two original planned lessons are now complete. The three existing introductory lessons remain marked **published** and their manuscript content has been preserved. Chapter 1 is complete as learner-facing content; this does not by itself publish the two new lessons or mark the full SQL course as live.\n\n## Practical Activities
+## Completion Status
+
+The two original planned lessons are now complete. The three existing introductory lessons remain marked **published** and their manuscript content has been preserved. Chapter 1 is complete as learner-facing content; this does not by itself publish the two new lessons or mark the full SQL course as live.
+
+## Practical Activities
 
 Learners install a real database, load a sample dataset, and run their first three queries in the first hour.
 
