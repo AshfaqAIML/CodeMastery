@@ -3,7 +3,7 @@ chapter_id: SQL-CH04
 chapter_number: 4
 title: "Aggregation, Properly"
 course_id: SQL
-status: planned
+status: completed
 difficulty: "beginner"
 order: 4
 ---
@@ -39,10 +39,15 @@ Chapter 3 (Joining Tables, Properly). Each lesson below states its own starting 
 
 ## Lessons
 
-1. [The Five Core Aggregates](./lessons/01-the-five-core-aggregates.md) — status: planned
-2. [GROUP BY Deep Dive](./lessons/02-group-by-deep-dive.md) — status: planned
-3. [HAVING: Filtering Groups](./lessons/03-having-filtering-groups.md) — status: planned
-4. [Aggregation Pitfalls](./lessons/04-aggregation-pitfalls.md) — status: planned
+1. [The Five Core Aggregates](./lessons/01-the-five-core-aggregates.md) — **completed**
+2. [GROUP BY Deep Dive](./lessons/02-group-by-deep-dive.md) — **completed**
+3. [HAVING: Filtering Groups](./lessons/03-having-filtering-groups.md) — **completed**
+4. [Aggregation Pitfalls](./lessons/04-aggregation-pitfalls.md) — **completed**
+
+
+## Completion Status
+
+All four planned lessons are now complete as learner-facing manuscripts. The chapter covers the five core aggregate functions, grouping at a clearly defined result grain, filtering groups with HAVING, and safeguards against fan-out, NULL-counting errors, and mixed-grain totals. Chapter 4 is complete as course content; this does not publish the full SQL course or change its live website status.
 
 ## Practical Activities
 
