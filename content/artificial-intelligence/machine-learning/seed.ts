@@ -582,11 +582,11 @@ const subject = {
 }
 
 function parseFrontmatter(markdown: string): { meta: Record<string,string>; body: string } {
-  const match = markdown.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*(?:\\n|$)/)
+  const match = markdown.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/)
   if (!match) throw new Error("Lesson is missing YAML frontmatter.")
   const meta: Record<string,string> = {}
-  for (const line of match[1].split("\\n")) {
-    const pair = line.match(/^([A-Za-z0-9_-]+):\\s*(.*)$/)
+  for (const line of match[1].split("\n")) {
+    const pair = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
     if (!pair) continue
     let value = pair[2].trim()
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
@@ -599,31 +599,31 @@ function parseFrontmatter(markdown: string): { meta: Record<string,string>; body
 
 function sectionItems(markdown: string, headings: string[]): string[] {
   for (const heading of headings) {
-    const escaped = heading.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")
-    const match = markdown.match(new RegExp("^#{2,3}\\\\s+" + escaped + "\\\\s*\\\\n([\\\\s\\\\S]*?)(?=^#{1,3}\\\\s+|$)","im"))
+    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const match = markdown.match(new RegExp("^#{2,3}\\s+" + escaped + "\\s*\\n([\\s\\S]*?)(?=^#{1,3}\\s+|$)","im"))
     if (!match) continue
-    return match[1].split("\\n")
-      .map(line => line.match(/^\\s*(?:[-*+]\\s+|\\d+[.)]\\s+)(.+)$/)?.[1]?.trim())
+    return match[1].split("\n")
+      .map(line => line.match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)(.+)$/)?.[1]?.trim())
       .filter((value): value is string => Boolean(value))
   }
   return []
 }
 
 function firstLessonParagraph(markdown: string): string {
-  const heading = markdown.match(/^#{2,3}\\s+(?:Lesson Overview|Introduction|Overview)\\s*\\n+([\\s\\S]*?)(?=^#{2,3}\\s+|^!\\[|$)/im)
-  if (heading) return heading[1].trim().split(/\\n\\s*\\n/)[0].replace(/\\s+/g," ").slice(0,420)
-  const paragraph = markdown.match(/^(?!#|!|\\|)([^\\n].*(?:\\n(?!\\n|#|!|\\|)[^\\n].*)*)/m)
-  return paragraph?.[1]?.trim().replace(/\\s+/g," ").slice(0,420) || ""
+  const heading = markdown.match(/^#{2,3}\s+(?:Lesson Overview|Introduction|Overview)\s*\n+([\s\S]*?)(?=^#{2,3}\s+|^!\[|$)/im)
+  if (heading) return heading[1].trim().split(/\n\s*\n/)[0].replace(/\s+/g," ").slice(0,420)
+  const paragraph = markdown.match(/^(?!#|!|\|)([^\n].*(?:\n(?!\n|#|!|\|)[^\n].*)*)/m)
+  return paragraph?.[1]?.trim().replace(/\s+/g," ").slice(0,420) || ""
 }
 
 function summaryFromMarkdown(markdown: string, fallback: string): string {
-  const summary = markdown.match(/^\\*\\*Summary\\.\\*\\*\\s*(.+)$/im)
+  const summary = markdown.match(/^\*\*Summary\.\*\*\s*(.+)$/im)
   return summary?.[1]?.trim() || firstLessonParagraph(markdown) || fallback
 }
 
 function rewriteLocalImages(markdown: string, sourcePath: string): string {
   const sourceDir = posix.dirname(sourcePath)
-  return markdown.replace(/(!\\[[^\\]]*\\]\\()((?:\\.\\.?\\/)?[^)\\s]+\\.(?:svg|png|jpe?g|webp|gif))(\\))/gi,
+  return markdown.replace(/(!\[[^\]]*\]\()((?:\.\.?\/)?[^)\s]+\.(?:svg|png|jpe?g|webp|gif))(\))/gi,
     (_whole, before: string, relative: string, after: string) => {
       const assetPath = posix.normalize(posix.join(sourceDir,relative))
       if (!assetPath.startsWith("courses/artificial-intelligence/machine-learning/")) {
@@ -744,7 +744,7 @@ async function main() {
         continue
       }
 
-      const content = loadLesson(lesson,chapterNumber,module.title.replace(/^Chapter \\d+ — /,""))
+      const content = loadLesson(lesson,chapterNumber,module.title.replace(/^Chapter \d+ — /,""))
       await db.tutorial.upsert({
         where:{ subjectId_slug:{ subjectId:subjectRecord.id,slug:lesson.slug } },
         create:{
