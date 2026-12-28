@@ -22,6 +22,9 @@ A saved picture is called a **snapshot**. Think of taking a photograph of a room
 
 ## Learning objectives
 
+![Diagram of two Git commit snapshots. Both reuse the same README blob, while a changed app.py points to a new blob; a diff compares the saved states.](./01-snapshot-objects.svg)
+
+
 By the end of this lesson, you should be able to:
 
 - Explain what Git means by a project snapshot.
