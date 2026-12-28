@@ -99,3 +99,10 @@ An unbalanced BST degrades to O(n). Self-balancing variants (AVL, Red-Black) gua
 ![A binary search tree places smaller keys to the left and larger keys to the right at each node.](./05-bst-ordering.svg)
 
 **Explore in 3D:** [Open the interactive binary-search-tree simulation](../interactive-3d-playground.html#tree). Insert numeric values and search for a key while viewing the tree from different angles.
+
+
+## Guided Visual Walkthrough
+
+Follow a six-step visual sequence that builds this lesson one idea at a time. Each step synchronises an isometric SVG scene with its explanation, learning goal, observation and takeaway. Use Previous and Next to control the sequence, Replay to restart, or Auto play to watch the sequence advance. Keyboard controls are available: Left and Right arrows move between steps, Space toggles play/pause, and Home restarts the lesson.
+
+[Open the guided visual walkthrough for Trees and Binary Search Trees](../guided-visual-lessons.html?lesson=trees). The guided experience is self-contained and does not require a 3D library or external runtime. The existing static SVG diagrams above remain available as a fallback, and the original [free-exploration 3D playground](../interactive-3d-playground.html) is retained as an optional companion.
