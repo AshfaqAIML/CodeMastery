@@ -2,7 +2,8 @@
 // CodeMastery — Stub-Course Curriculum Planner (Transformation Prompts 03–05)
 // =============================================================================
 // Turns the professionally designed curricula (tools/courses/curricula/*.ts)
-// into the programme's three deliverables for the 42 coming-soon catalog stubs:
+// into planning deliverables for coming-soon catalog stubs. Courses with a full
+// canonical publication package are protected and skipped by generation:
 //
 //   Prompt 03  docs/CURRICULUM_DESIGN_REPORT.md   (--report)
 //   Prompt 04  courses/<domain>/<slug>/chapters/**  (--generate)
@@ -75,7 +76,7 @@ const CONTENT_DIR = join(ROOT, "content")
 // Do not regenerate a designed stub over a full canonical course. Such a
 // package owns its manuscript files and is maintained through its publication
 // adapter, not through the coming-soon curriculum planner.
-function hasCompletePublicationPackage(course: PlannedCourse): boolean {
+function hasCompletePublicationPackage(course: Pick<CourseModel, "domain" | "slug">): boolean {
   const dir = join(CONTENT_DIR, course.domain, course.slug)
   const seedPath = join(dir, "seed.ts")
   const configPath = join(dir, "course.json")
