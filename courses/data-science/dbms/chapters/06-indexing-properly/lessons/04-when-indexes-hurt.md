@@ -625,14 +625,16 @@ Index design is part of database operations. A written decision is easier to rev
 
 ## Practical PostgreSQL workshop: measure write and storage overhead
 
-This experiment compares two temporary tables. Both have the same primary-key index. One table receives three additional secondary indexes.
+This experiment compares two ordinary, logged tables. Both have the same primary-key index. One table receives three additional secondary indexes.
 
-The data is generated identically so you can compare the work in your own environment.
+We use ordinary tables rather than temporary or unlogged tables because temporary and unlogged relations do not generate ordinary table/index WAL records. The experiment creates a dedicated disposable schema named `index_cost_lab`. Run it only if that schema does not already contain data you need.
 
-### Step 1: create two temporary tables
+### Step 1: create the isolated lab schema and two tables
 
 ~~~sql
-CREATE TEMP TABLE index_write_plain (
+CREATE SCHEMA index_cost_lab;
+
+CREATE TABLE index_cost_lab.write_plain (
     order_id    bigint PRIMARY KEY,
     customer_id integer NOT NULL,
     status      text NOT NULL,
@@ -640,7 +642,7 @@ CREATE TEMP TABLE index_write_plain (
     total       numeric(10, 2) NOT NULL
 );
 
-CREATE TEMP TABLE index_write_extra (
+CREATE TABLE index_cost_lab.write_extra (
     order_id    bigint PRIMARY KEY,
     customer_id integer NOT NULL,
     status      text NOT NULL,
@@ -649,30 +651,30 @@ CREATE TEMP TABLE index_write_extra (
 );
 ~~~
 
-Both tables have the same columns and primary-key rule.
+Both tables have the same columns and primary-key rule. The schema keeps the exercise separate from your application tables.
 
 ### Step 2: add secondary indexes to only one table
 
 ~~~sql
-CREATE INDEX index_write_extra_customer_idx
-ON index_write_extra (customer_id);
+CREATE INDEX write_extra_customer_idx
+ON index_cost_lab.write_extra (customer_id);
 
-CREATE INDEX index_write_extra_status_idx
-ON index_write_extra (status);
+CREATE INDEX write_extra_status_idx
+ON index_cost_lab.write_extra (status);
 
-CREATE INDEX index_write_extra_customer_date_idx
-ON index_write_extra (customer_id, ordered_on DESC);
+CREATE INDEX write_extra_customer_date_idx
+ON index_cost_lab.write_extra (customer_id, ordered_on DESC);
 ~~~
 
 The first table still has only its primary-key index. The second has its primary-key index plus three secondary indexes.
 
-### Step 3: insert the same generated rows
-
-Start with the plain table:
+### Step 3: measure the plain-table insert and roll it back
 
 ~~~sql
+BEGIN;
+
 EXPLAIN (ANALYZE, BUFFERS, WAL)
-INSERT INTO index_write_plain (
+INSERT INTO index_cost_lab.write_plain (
     order_id,
     customer_id,
     status,
@@ -691,13 +693,19 @@ SELECT
     DATE '2025-01-01' + (g % 730),
     (100 + (g % 900))::numeric(10, 2)
 FROM generate_series(1, 60000) AS series(g);
+
+ROLLBACK;
 ~~~
 
-Now insert the same rows into the table with extra indexes:
+The INSERT runs so EXPLAIN ANALYZE can measure it. ROLLBACK then undoes the inserted rows. The WAL information printed by EXPLAIN describes the measured statement; the rollback itself is a separate transaction action.
+
+### Step 4: measure the indexed-table insert and roll it back
 
 ~~~sql
+BEGIN;
+
 EXPLAIN (ANALYZE, BUFFERS, WAL)
-INSERT INTO index_write_extra (
+INSERT INTO index_cost_lab.write_extra (
     order_id,
     customer_id,
     status,
@@ -716,13 +724,13 @@ SELECT
     DATE '2025-01-01' + (g % 730),
     (100 + (g % 900))::numeric(10, 2)
 FROM generate_series(1, 60000) AS series(g);
+
+ROLLBACK;
 ~~~
 
-The WAL option asks EXPLAIN to report WAL activity for the measured statement. It is available with ANALYZE.
+The rows are generated using the same expression as the plain-table test. The difference is the three additional indexes.
 
-### Step 4: compare the plans
-
-Record the following for both inserts:
+Record for both statements:
 
 - Execution time.
 - Shared buffer activity.
@@ -731,35 +739,74 @@ Record the following for both inserts:
 
 The result on your machine is the evidence. Do not copy expected timings from another computer.
 
-For a fairer experiment, repeat the test with fresh temporary tables and reverse the order in which you measure the two cases. Cache state, background activity, table creation and the first write to a page can affect timings.
+For a fairer experiment, repeat with fresh tables and reverse the measurement order. Cache state, background activity, table creation and the first write to a page can affect timings. The rollback itself also creates database work, but that work is not part of the EXPLAIN measurement shown for the INSERT.
 
-This is a teaching experiment, not a production benchmark. Do not use the result as a universal percentage for how much an index slows down writes.
+### Step 5: populate both tables for a storage comparison
 
-### Step 5: compare storage
+The earlier inserts were rolled back so the measurement did not leave rows behind. Now load the same sample rows normally so you can compare the resulting relation sizes:
+
+~~~sql
+INSERT INTO index_cost_lab.write_plain (
+    order_id, customer_id, status, ordered_on, total
+)
+SELECT
+    g,
+    ((g - 1) % 1000) + 1,
+    CASE (g % 4)
+        WHEN 0 THEN 'paid'
+        WHEN 1 THEN 'pending'
+        WHEN 2 THEN 'shipped'
+        ELSE 'cancelled'
+    END,
+    DATE '2025-01-01' + (g % 730),
+    (100 + (g % 900))::numeric(10, 2)
+FROM generate_series(1, 60000) AS series(g);
+
+INSERT INTO index_cost_lab.write_extra (
+    order_id, customer_id, status, ordered_on, total
+)
+SELECT
+    g,
+    ((g - 1) % 1000) + 1,
+    CASE (g % 4)
+        WHEN 0 THEN 'paid'
+        WHEN 1 THEN 'pending'
+        WHEN 2 THEN 'shipped'
+        ELSE 'cancelled'
+    END,
+    DATE '2025-01-01' + (g % 730),
+    (100 + (g % 900))::numeric(10, 2)
+FROM generate_series(1, 60000) AS series(g);
+
+ANALYZE index_cost_lab.write_plain;
+ANALYZE index_cost_lab.write_extra;
+~~~
+
+### Step 6: compare storage
 
 ~~~sql
 SELECT
     'plain' AS table_version,
     pg_size_pretty(
-        pg_relation_size('index_write_plain'::regclass)
+        pg_relation_size('index_cost_lab.write_plain'::regclass)
     ) AS heap_size,
     pg_size_pretty(
-        pg_indexes_size('index_write_plain'::regclass)
+        pg_indexes_size('index_cost_lab.write_plain'::regclass)
     ) AS index_size,
     pg_size_pretty(
-        pg_total_relation_size('index_write_plain'::regclass)
+        pg_total_relation_size('index_cost_lab.write_plain'::regclass)
     ) AS total_size
 UNION ALL
 SELECT
     'extra indexes',
     pg_size_pretty(
-        pg_relation_size('index_write_extra'::regclass)
+        pg_relation_size('index_cost_lab.write_extra'::regclass)
     ),
     pg_size_pretty(
-        pg_indexes_size('index_write_extra'::regclass)
+        pg_indexes_size('index_cost_lab.write_extra'::regclass)
     ),
     pg_size_pretty(
-        pg_total_relation_size('index_write_extra'::regclass)
+        pg_total_relation_size('index_cost_lab.write_extra'::regclass)
     );
 ~~~
 
@@ -767,14 +814,17 @@ The table heaps should be broadly comparable because they contain the same rows 
 
 Exact values can vary with page layout, PostgreSQL version and build.
 
-### Step 6: remove the temporary tables
+### Step 7: remove only the lab schema
+
+After checking that the schema contains only the objects created for this exercise, remove it:
 
 ~~~sql
-DROP TABLE index_write_plain;
-DROP TABLE index_write_extra;
+DROP SCHEMA index_cost_lab CASCADE;
 ~~~
 
-The tables will also disappear when the session ends.
+This removes the two lab tables and their indexes. Do not run this command against a schema that contains other data.
+
+This is a teaching experiment, not a production benchmark. Do not use its result as a universal percentage for how much an index slows down writes.
 
 ## Practical exercises
 
