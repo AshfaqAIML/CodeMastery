@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+<title id="title">Choose the right project search tool</title>
+<desc id="desc">A decision map starts by asking whether the developer is searching for a filename or text. Filename search uses ripgrep files. Content search then asks whether only Git-tracked files are needed, suggesting git grep for tracked content or ripgrep and editor search for broader working-tree content. On Windows, PowerShell Select-String and findstr are alternatives.</desc>
+<rect width="1100" height="570" rx="24" fill="#f5f7fb"/>
+<text x="550" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">Choose a search tool by the question</text>
+<rect x="350" y="82" width="400" height="74" rx="14" fill="#14213d"/>
+<text x="550" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">WHAT ARE YOU FINDING?</text>
+<text x="550" y="137" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#e2e8f0">A file name or text inside files?</text>
+<path d="M550 156 V192 H270 V220 M550 192 H830 V220" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<path d="M261 210 L270 221 L279 210 M821 210 L830 221 L839 210" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<rect x="75" y="224" width="390" height="80" rx="14" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="270" y="257" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#174a6e">FILENAME OR PATH</text>
+<text x="270" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#183b56">rg --files -g "*.md"</text>
+<rect x="635" y="224" width="390" height="80" rx="14" fill="#fff4e5" stroke="#bb7a24" stroke-width="2"/>
+<text x="830" y="257" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#825117">TEXT OR PATTERN</text>
+<text x="830" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64471f">Search inside file contents</text>
+<path d="M830 304 V338" stroke="#64748b" stroke-width="2.5"/>
+<path d="M821 329 L830 339 L839 329" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<rect x="650" y="342" width="360" height="64" rx="12" fill="#14213d"/>
+<text x="830" y="369" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff">ONLY TRACKED FILES?</text>
+<text x="830" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#e2e8f0">Choose the scope first</text>
+<path d="M830 406 V432 H660 V450 M830 432 H950 V450" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<rect x="520" y="452" width="280" height="76" rx="12" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="660" y="481" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#24563a">YES</text>
+<text x="660" y="506" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#244c35">git grep "pattern"</text>
+<rect x="830" y="452" width="230" height="76" rx="12" fill="#f1ecfb" stroke="#6b59a6" stroke-width="2"/>
+<text x="945" y="481" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#493b7c">NO</text>
+<text x="945" y="506" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#4b4370">rg / editor search</text>
+<text x="270" y="348" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">On Windows, Select-String or findstr can be used when rg is unavailable.</text>
+<text x="550" y="556" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">Start with the narrowest useful folder and respect ignore rules.</text>
+</svg>
