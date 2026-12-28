@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 26 completed manuscripts, 18 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 30 completed manuscripts, 14 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -182,10 +182,10 @@ Learners who complete the course will be able to:
   - Trade read speed against write cost and stop indexing everything.
 - **Concepts:** views; indexes in action; query plans; when indexes hurt.
 - **Lessons:**
-  - 1. Views: Named, Saved Queries *(planned)*
-  - 2. What an Index Does to Your Query *(planned)*
-  - 3. Reading a Query Plan *(planned)*
-  - 4. When Indexes Hurt *(planned)*
+  - 1. Views: Named, Saved Queries *(completed)*
+  - 2. What an Index Does to Your Query *(completed)*
+  - 3. Reading a Query Plan *(completed)*
+  - 4. When Indexes Hurt *(completed)*
 - **Practical work:** Learners create a view, add an index to a slow query, and prove the speed-up in the plan before and after.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Designing Tables in Practice)
