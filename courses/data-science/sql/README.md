@@ -70,3 +70,8 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 ### Status Conventions
 
 Planned lessons here carry status `planned`; forty-four authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
+
+
+## Repository status
+
+The canonical course content is complete: 12 chapters, 47 lesson slots, three preserved published introductions and 44 completed manuscripts. The publication adapter and its static audit are prepared under this directory. The database seed has not been run; the live website subject remains COMING_SOON until publication is explicitly performed and verified.
