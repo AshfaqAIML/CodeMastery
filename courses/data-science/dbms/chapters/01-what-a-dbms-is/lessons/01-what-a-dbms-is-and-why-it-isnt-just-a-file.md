@@ -190,7 +190,7 @@ The word *concurrent* simply means that activities overlap in time. Two cashiers
 
 A **transaction** is a group of database operations treated as one logical unit. It is like a sealed envelope containing all the steps of a transfer: the database should not leave the account debited but the receiving account unchanged because the application stopped halfway through.
 
-Transactions are closely connected to the ACID properties: atomicity, consistency, isolation and durability. The next published lesson in this chapter introduces those properties; later chapters examine them in depth.
+Transactions are closely connected to the ACID properties: atomicity, consistency, isolation and durability. The published ACID and Transactions lesson later in this chapter introduces those properties; later chapters examine them in depth.
 
 ### Recovering after failures
 
