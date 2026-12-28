@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
+  <title id="title">Recommendation system workflow</title>
+  <desc id="desc">User and item interactions and item metadata feed candidate retrieval. Candidate items are ranked and shown to a user. The user's later interactions become feedback data, creating a feedback loop that must be monitored.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="394" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">From interactions to suggestions—and back to feedback</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="48" y="126" width="205" height="96" rx="13" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/><text x="150" y="160" font-size="17" font-weight="700" fill="#17324e">User + item data</text><text x="150" y="185" font-size="13" fill="#35506c">Clicks · ratings · metadata</text><text x="150" y="205" font-size="13" fill="#35506c">Views · purchases</text>
+    <rect x="310" y="126" width="205" height="96" rx="13" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/><text x="412" y="160" font-size="17" font-weight="700" fill="#1c4936">Candidate retrieval</text><text x="412" y="185" font-size="13" fill="#365e4b">Find a manageable set</text><text x="412" y="205" font-size="13" fill="#365e4b">of possible items</text>
+    <rect x="572" y="126" width="205" height="96" rx="13" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/><text x="674" y="160" font-size="17" font-weight="700" fill="#654315">Ranking</text><text x="674" y="185" font-size="13" fill="#805c2e">Order by relevance</text><text x="674" y="205" font-size="13" fill="#805c2e">and safe constraints</text>
+    <rect x="835" y="126" width="235" height="96" rx="13" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/><text x="952" y="160" font-size="17" font-weight="700" fill="#45326f">Shown to the user</text><text x="952" y="185" font-size="13" fill="#625185">List · feed · suggestions</text><text x="952" y="205" font-size="13" fill="#625185">with choice and controls</text>
+  </g>
+  <g stroke="#526477" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M253 174 H302"/><path d="M515 174 H564"/><path d="M777 174 H827"/><path d="M952 222 V295 H150 V230"/></g>
+  <rect x="348" y="284" width="520" height="68" rx="12" fill="#e8f4f7" stroke="#5e99a9" stroke-width="2"/>
+  <text x="608" y="312" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1f5664">Feedback loop</text><text x="608" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3e6f7a">Interactions depend partly on which items were exposed</text>
+  <text x="560" y="384" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#526477">Monitor relevance, coverage, diversity, cold start and exposure—not only clicks.</text>
+</svg>

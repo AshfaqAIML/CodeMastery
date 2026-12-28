@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 26 completed manuscripts, 18 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 44 completed manuscripts, 0 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -185,98 +185,113 @@ Learners who complete the course will be able to:
 ### Chapter 8 — The Practical Workflow
 
 - **Directory:** `chapters/08-the-practical-workflow`
-- **Purpose:** Assemble the craft into the professional loop from a real question to a presented result.
+- **Purpose:** Assemble the professional workflow from problem framing to reproducible project handoff.
 - **Learning objectives:**
-  - Turn a vague want into a measurable prediction task.
-  - Chain transformations so validation and test data stay honestly untouched.
-  - Log every run's configuration and score so results are reproducible.
-  - Deliver a small end-to-end project with code, data notes and results.
-- **Concepts:** project framing; preprocessing pipelines; experiment tracking; mini-project.
+  - Turn a vague request into a measurable prediction task with a clear prediction unit, target and prediction time.
+  - Identify features that are unavailable at prediction time and prevent target leakage.
+  - Build leakage-safe preprocessing pipelines for numerical and categorical data.
+  - Use cross-validation with learned preprocessing steps fitted separately inside each training fold.
+  - Track datasets, features, model settings, metrics, seeds, code and environment details.
+  - Compare models against a baseline and report honest results.
+  - Deliver a small end-to-end project with code, data notes and limitations.
+- **Concepts:** project framing; prediction unit; target and feature availability; target leakage; imputation; scaling; one-hot encoding; Pipeline; ColumnTransformer; cross-validation; experiment tracking; reproducible handoff.
 - **Lessons:**
-  - 1. Starting a Project: Question, Data, Model *(planned)*
-  - 2. Preprocessing Pipelines *(planned)*
-  - 3. Tracking Experiments *(planned)*
-  - 4. A Complete Mini-Project *(planned)*
-- **Practical work:** Learners run one complete mini-project end to end with every step logged and reproducible.
+  - 1. Starting a Project: Question, Data, Model *(completed)*
+  - 2. Preprocessing Pipelines *(completed)*
+  - 3. Tracking Experiments *(completed)*
+  - 4. A Complete Mini-Project *(completed)*
+- **Practical work:** Learners define a prediction task, create a leakage-safe mixed-data pipeline, compare tracked experiments and deliver a documented customer-inactivity mini-project.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Learning without Labels)
-- **Expected competencies:** Can you, in your own words and without notes, turn a vague want into a measurable prediction task?
+- **Expected competencies:** Can you define a prediction task, keep learned preprocessing inside an honest evaluation workflow, reproduce a comparison and explain the limitations of the final result?
 
 ### Chapter 9 — Pitfalls and Debugging
 
 - **Directory:** `chapters/09-pitfalls-and-debugging`
-- **Purpose:** Build the diagnostic instincts that separate practitioners from tutorial-followers.
+- **Purpose:** Build the diagnostic instincts needed to recognise misleading scores, diagnose training failures, handle rare classes and evaluate decisions using the consequences of errors.
 - **Learning objectives:**
-  - Beat a trivial baseline before celebrating any model's score.
-  - Work a checklist from data, through loss, to learning-rate causes.
-  - Handle rare-class problems with resampling and metric choices that reflect reality.
-  - Align evaluation with the real-world cost of each error type.
-- **Concepts:** baselines first; failing-model debugging; class imbalance; metric choice.
+  - Establish a sensible baseline for regression or classification and compare it fairly with a candidate model.
+  - Interpret training and validation behaviour as evidence about underfitting, overfitting, data errors and optimisation.
+  - Diagnose common problems in data, labels, loss functions, feature scales, learning rates and model capacity.
+  - Explain class imbalance and recognise why accuracy can hide poor minority-class performance.
+  - Compare class weighting, oversampling and undersampling while avoiding leakage.
+  - Select metrics and decision thresholds based on the task and the consequences of false positives and false negatives.
+  - Choose a threshold using validation data and evaluate it once on untouched test data.
+- **Concepts:** baselines; debugging data and labels; loss and optimisation; learning rates; underfitting and overfitting; class imbalance; class weighting; oversampling and undersampling; confusion matrix; precision; recall; F1; balanced accuracy; ROC-AUC; average precision; decision thresholds; expected error cost.
 - **Lessons:**
-  - 1. Baselines First *(planned)*
-  - 2. Debugging a Model That Won't Learn *(planned)*
-  - 3. Class Imbalance *(planned)*
-  - 4. Choosing the Metric That Matters *(planned)*
-- **Practical work:** Learners debug three deliberately broken modelling exercises and write the post-mortem for each.
+  - 1. Baselines First *(completed)*
+  - 2. Debugging a Model That Won't Learn *(completed)*
+  - 3. Class Imbalance *(completed)*
+  - 4. Choosing the Metric That Matters *(completed)*
+- **Practical work:** Learners compare baseline and candidate models, diagnose deliberately broken training runs, evaluate class-imbalance strategies and select a decision threshold using stated validation error costs.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (The Practical Workflow)
-- **Expected competencies:** Can you, in your own words and without notes, beat a trivial baseline before celebrating any model's score?
+- **Expected competencies:** Can you verify that a model adds value, diagnose common training failures, handle rare classes without corrupting evaluation, and justify metrics and thresholds using the real consequences of errors?
 
 ### Chapter 10 — Machine Learning in the Wild
 
 - **Directory:** `chapters/10-machine-learning-in-the-wild`
-- **Purpose:** Tour the shipped applications and their honest constraints: recommendations, text classification, forecasting and known failure modes.
+- **Purpose:** Explore practical applications and their real constraints through recommendation systems, text classification, forecasting and documented public failures.
 - **Learning objectives:**
-  - Explain how recommenders learn preferences and their feedback-loop risks.
-  - Ship a spam-or-ham style classifier with honest evaluation.
-  - Predict a time series with baselines and explain where it breaks.
-  - Study documented real-world ML failures and extract the lesson for each.
-- **Concepts:** recommenders; text classification; forecasting; real-world failures.
+  - Explain how popularity-based, content-based and collaborative recommenders use different evidence.
+  - Build a simple item-based recommender and evaluate top-K recommendations with held-out interactions.
+  - Explain how text is converted into numerical features using tokens and TF-IDF.
+  - Build a spam-versus-ham classifier with a pipeline and honest class-aware evaluation.
+  - Create lagged features and a forecasting baseline using only information available at prediction time.
+  - Evaluate time-series forecasts using chronological splits and explain the forecast horizon.
+  - Analyse documented public machine-learning failures involving historical data, proxy targets and changing environments.
+  - Prepare a basic risk register with monitoring, human review and fallback controls.
+- **Concepts:** recommendation systems; explicit and implicit feedback; popularity, content-based and collaborative filtering; retrieval and ranking; cold start; top-K evaluation; text classification; tokens; bag of words; TF-IDF; spam filtering; time series; trend; seasonality; lagged features; chronological validation; proxy targets; historical bias; data drift; feedback loops.
 - **Lessons:**
-  - 1. Recommendation Systems *(planned)*
-  - 2. Text Classification in Practice *(planned)*
-  - 3. Forecasting Numbers *(planned)*
-  - 4. Where ML Fails in Public *(planned)*
-- **Practical work:** Learners write a one-page design for a chosen real application and name its two biggest risks.
+  - 1. Recommendation Systems *(completed)*
+  - 2. Text Classification in Practice *(completed)*
+  - 3. Forecasting Numbers *(completed)*
+  - 4. Where ML Fails in Public *(completed)*
+- **Practical work:** Learners build an item-based recommender, train an SMS spam classifier, evaluate a one-day-ahead forecast against a seasonal baseline, and prepare a risk review based on documented public cases.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 9 (Pitfalls and Debugging)
-- **Expected competencies:** Can you, in your own words and without notes, explain how recommenders learn preferences and their feedback-loop risks?
+- **Expected competencies:** Can you build and evaluate small recommenders, text classifiers and forecasting models, and explain the limitations and risks of real-world ML systems?
 
 ### Chapter 11 — Capstone Project
 
 - **Directory:** `chapters/11-capstone-project`
-- **Purpose:** Own the whole workflow on a real dataset the learner chooses, from question to presented, honest result.
+- **Purpose:** Own the complete machine-learning workflow on a real dataset, from a precise question to a reproducible model, honest evaluation and a clear presentation.
 - **Learning objectives:**
   - Pick data and a question with a defensible success metric.
-  - Run the full workflow and beat an honest baseline with documented steps.
-  - Present findings, limitations and next steps to a non-technical audience.
-- **Concepts:** end-to-end ownership; honest reporting; presentation.
+  - Document the source, licence, row meaning, features, target and limitations of a dataset.
+  - Run an end-to-end workflow and compare a candidate model with an honest baseline.
+  - Keep model selection inside development data and preserve an untouched final test set.
+  - Present findings, errors, limitations and next steps to a non-technical audience.
+  - Deliver a reproducible project folder with code, requirements, data notes, saved outputs and a report.
+- **Concepts:** end-to-end ownership; dataset selection; licence and attribution; project brief; prediction unit; features and target; dataset cards; baseline comparison; development/test separation; pipeline; cross-validation; model selection; error analysis; reproducible handoff; honest reporting and presentation.
 - **Lessons:**
-  - 1. Choose a Real Dataset and Question *(planned)*
-  - 2. Build and Evaluate *(planned)*
-  - 3. Present the Results *(planned)*
-- **Practical work:** Learners deliver a complete project: baseline, model, evaluation, failure analysis and presentation.
-- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+  - 1. Choose a Real Dataset and Question *(completed)*
+  - 2. Build and Evaluate *(completed)*
+  - 3. Present the Results *(completed)*
+- **Practical work:** Learners prepare a dataset card and project brief, build a leakage-safe baseline/model workflow, select settings with cross-validation, evaluate once on an untouched test set, and create a report and short presentation.
+- **Assessment:** A 100-point capstone rubric assesses problem definition, dataset understanding, workflow, evaluation, error analysis, reproducibility, presentation and limitations. The final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 10 (Machine Learning in the Wild)
-- **Expected competencies:** Can you, in your own words and without notes, pick data and a question with a defensible success metric?
+- **Expected competencies:** Can you select a permitted dataset, define a measurable question, build and evaluate a model against a baseline, and present an honest, reproducible result with limitations and next steps?
 
 ### Chapter 12 — Final Assessment and Next Steps
 
 - **Directory:** `chapters/12-final-assessment-and-next-steps`
-- **Purpose:** Verify every course outcome and route the learner to Deep Learning or Data Science by results.
+- **Purpose:** Review the complete course, demonstrate understanding through a consolidated assessment and choose a next learning direction based on evidence and interests.
 - **Learning objectives:**
   - Self-assess every chapter against its objectives and list remaining weak spots.
-  - Pass a consolidated assessment sampling every chapter of the course.
+  - Distinguish recognition, explanation and independent application.
+  - Complete a consolidated 100-point mock assessment sampling all 12 chapters.
+  - Use answer guidance and practical evidence to plan targeted revision.
   - Continue into Deep Learning or Data Science with an honest self-read.
-- **Concepts:** consolidated assessment; self-assessment; further study.
+- **Concepts:** consolidated assessment; evidence-based self-assessment; retrieval practice; targeted revision; integrated examination; marking rubrics; Deep Learning; Data Science; further specialisation.
 - **Lessons:**
-  - 1. Consolidated Self-Assessment *(planned)*
-  - 2. Mock Final Assessment *(planned)*
-  - 3. Where Machine Learning Takes You Next *(planned)*
-- **Practical work:** Learners complete the consolidated assessment and grade it against written answer guidance.
-- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+  - 1. Consolidated Self-Assessment *(completed)*
+  - 2. Mock Final Assessment *(completed)*
+  - 3. Where Machine Learning Takes You Next *(completed)*
+- **Practical work:** Learners rate all chapters, complete a 90-minute/100-point mock examination, use the worked key and rubrics to identify gaps, retest weak skills and create a four-week learning plan for Deep Learning or Data Science.
+- **Assessment:** The 100-point mock comprises 24 multiple-choice questions (48 points), six short answers (30 points) and one integrated case study (22 points). A suggested practice benchmark is 70; it is not an external certification pass mark.
 - **Dependencies:** Chapter 11 (Capstone Project)
-- **Expected competencies:** Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
+- **Expected competencies:** Can you explain and apply the course's core skills, demonstrate them in a consolidated assessment, identify weak areas and choose a suitable next learning direction?
 
 ## Course Progression Map
 
