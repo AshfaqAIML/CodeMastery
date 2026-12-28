@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 41 completed manuscripts, 3 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 44 completed manuscripts, 0 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -276,20 +276,22 @@ Learners who complete the course will be able to:
 ### Chapter 12 — Final Assessment and Next Steps
 
 - **Directory:** `chapters/12-final-assessment-and-next-steps`
-- **Purpose:** Verify every course outcome and route the learner to Deep Learning or Data Science by results.
+- **Purpose:** Review the complete course, demonstrate understanding through a consolidated assessment and choose a next learning direction based on evidence and interests.
 - **Learning objectives:**
   - Self-assess every chapter against its objectives and list remaining weak spots.
-  - Pass a consolidated assessment sampling every chapter of the course.
+  - Distinguish recognition, explanation and independent application.
+  - Complete a consolidated 100-point mock assessment sampling all 12 chapters.
+  - Use answer guidance and practical evidence to plan targeted revision.
   - Continue into Deep Learning or Data Science with an honest self-read.
-- **Concepts:** consolidated assessment; self-assessment; further study.
+- **Concepts:** consolidated assessment; evidence-based self-assessment; retrieval practice; targeted revision; integrated examination; marking rubrics; Deep Learning; Data Science; further specialisation.
 - **Lessons:**
-  - 1. Consolidated Self-Assessment *(planned)*
-  - 2. Mock Final Assessment *(planned)*
-  - 3. Where Machine Learning Takes You Next *(planned)*
-- **Practical work:** Learners complete the consolidated assessment and grade it against written answer guidance.
-- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+  - 1. Consolidated Self-Assessment *(completed)*
+  - 2. Mock Final Assessment *(completed)*
+  - 3. Where Machine Learning Takes You Next *(completed)*
+- **Practical work:** Learners rate all chapters, complete a 90-minute/100-point mock examination, use the worked key and rubrics to identify gaps, retest weak skills and create a four-week learning plan for Deep Learning or Data Science.
+- **Assessment:** The 100-point mock comprises 24 multiple-choice questions (48 points), six short answers (30 points) and one integrated case study (22 points). A suggested practice benchmark is 70; it is not an external certification pass mark.
 - **Dependencies:** Chapter 11 (Capstone Project)
-- **Expected competencies:** Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
+- **Expected competencies:** Can you explain and apply the course's core skills, demonstrate them in a consolidated assessment, identify weak areas and choose a suitable next learning direction?
 
 ## Course Progression Map
 
