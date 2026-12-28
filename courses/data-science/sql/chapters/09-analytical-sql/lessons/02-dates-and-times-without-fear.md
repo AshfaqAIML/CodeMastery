@@ -208,7 +208,7 @@ GROUP BY 1
 ORDER BY order_month;
 ~~~
 
-This example assumes order_reporting_source exposes ordered_at and order_total. If ordered_at is TIMESTAMPTZ and the report must use a particular local month, convert it using AT TIME ZONE first, as shown in the India example. Do not group timestamps by their displayed local appearance without choosing the intended reporting zone.
+This example uses the normalised Chapter 7 tables. The order lines provide the quantity and the historical sale price; the query calculates revenue from those lines. The local month and range are both defined in Asia/Kolkata rather than inherited from the session time zone.
 
 ## Date and Time Arithmetic
 
@@ -342,7 +342,7 @@ LEFT JOIN monthly_sales AS s
 ORDER BY m.month_start;
 ~~~
 
-This example assumes order_reporting_source. It uses timestamps without time zone for simplicity. For a real TIMESTAMPTZ source, define the reporting zone and construct the half-open boundaries in that zone. COALESCE turns a missing monthly total into zero for display; it does not mean the source table contained a known zero sale.
+The calendar is generated as local month starts, while the source event instants are grouped and filtered using Asia/Kolkata. A missing month appears with zero sales because the LEFT JOIN finds no matching aggregate row. COALESCE is a display choice; it does not mean that the source table contained a known zero sale.
 
 ## Common Mistakes
 
