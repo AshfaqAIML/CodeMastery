@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="440" viewBox="0 0 940 440" role="img" aria-labelledby="title desc">
+<title id="title">Local and remote Git repositories</title>
+<desc id="desc">A local repository on a developer's computer is connected to a hosted repository using a remote name such as origin. Fetch brings commits and updates remote-tracking references locally, while push sends local commits to the remote.</desc>
+<rect width="940" height="440" rx="22" fill="#f8fafc"/>
+<text x="470" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">Local repository and remote repository</text>
+<rect x="55" y="90" width="340" height="270" rx="17" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="225" y="127" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1e3a8a">Your computer</text>
+<rect x="92" y="157" width="266" height="155" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="225" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Local Git repository</text>
+<text x="225" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#1e3a8a">Local commits and branches</text>
+<text x="225" y="247" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#1e3a8a">Working tree and index</text>
+<text x="225" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#334155">remote name: origin</text>
+<rect x="545" y="90" width="340" height="270" rx="17" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+<text x="715" y="127" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#14532d">Remote host</text>
+<rect x="582" y="157" width="266" height="155" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="715" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14532d">Remote Git repository</text>
+<text x="715" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#14532d">Shared commits and branches</text>
+<text x="715" y="247" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#14532d">Hosted on GitHub or elsewhere</text>
+<text x="715" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#334155">URL: host / owner / project</text>
+<path d="M395 190 H540 M528 178 L540 190 L528 202" stroke="#0f766e" stroke-width="3" fill="none"/>
+<text x="468" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#0f766e">push</text>
+<path d="M545 263 H400 M412 251 L400 263 L412 275" stroke="#7c3aed" stroke-width="3" fill="none"/>
+<text x="470" y="293" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#6d28d9">fetch</text>
+<text x="470" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#475569">The remote name is a local shortcut for the remote repository's URL.</text>
+</svg>
