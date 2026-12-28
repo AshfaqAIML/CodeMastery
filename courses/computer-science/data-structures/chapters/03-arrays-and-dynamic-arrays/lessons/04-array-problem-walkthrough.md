@@ -227,3 +227,16 @@ A running best finds a maximum in one traversal. Two pointers reverse an array i
 - Open Data Structures: https://opendatastructures.org/
 - Python data structures: https://docs.python.org/3/tutorial/datastructures.html
 - MIT OpenCourseWare: https://ocw.mit.edu/
+
+
+## Visual Learning Lab
+
+The following original diagrams reinforce the lesson concepts. They are embedded as portable relative SVG assets so they render in GitHub Markdown and can be resolved by the later website importer.
+
+![Concept diagram for 04 array problem walkthrough](04-running-maximum.svg)
+
+![Worked visual model for 04 array problem walkthrough](04-two-pointer-reversal.svg)
+
+![Operation and layout illustration for 04 array problem walkthrough](04-prefix-sums.svg)
+
+**Interactive experiment:** [Open the Arrays in Depth 3D lab](../arrays-3d-lab.html). A running maximum, in-place two-pointer reversal, and prefix-sum range queries. The lab uses a Three.js CDN for its 3D view; the static SVGs and lesson explanations remain available if the external library cannot load.
