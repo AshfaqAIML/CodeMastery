@@ -52,6 +52,8 @@ Written Git conventions help a team:
 
 A convention should answer a real team question. If it adds ceremony without reducing confusion or risk, reconsider it.
 
+![A team Git policy records decisions about naming, merge strategy, shared-history safety, branch protections and releases.](./team-convention-decision-matrix.svg)
+
 ## Decide how pull requests enter the base branch
 
 GitHub and other hosting services can offer several merge strategies. Each produces a different history shape. A team should choose which strategies are allowed and when each is appropriate.
