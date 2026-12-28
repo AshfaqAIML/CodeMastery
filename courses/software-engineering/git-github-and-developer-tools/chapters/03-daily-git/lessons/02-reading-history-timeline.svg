@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Read Git history and compare saved commits</title>
+<desc id="desc">A sequence of commit checkpoints A, B and C shown along a timeline. Git log lists the checkpoints, git show inspects one checkpoint, and git diff compares two checkpoints.</desc>
+<rect width="900" height="430" rx="22" fill="#f8fafc"/>
+<text x="450" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">Ask questions of your project history</text>
+<path d="M135 145 H760" stroke="#64748b" stroke-width="4"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<circle cx="180" cy="145" r="30" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="180" y="152" font-size="18" font-weight="700" fill="#1e3a8a">A</text>
+<circle cx="450" cy="145" r="30" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="450" y="152" font-size="18" font-weight="700" fill="#14532d">B</text>
+<circle cx="720" cy="145" r="30" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><text x="720" y="152" font-size="18" font-weight="700" fill="#78350f">C</text>
+<text x="180" y="198" font-size="14" fill="#334155">Initial files</text>
+<text x="450" y="198" font-size="14" fill="#334155">Add setup notes</text>
+<text x="720" y="198" font-size="14" fill="#334155">Fix validation</text>
+<rect x="70" y="245" width="220" height="112" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="180" y="282" font-size="19" font-weight="700" fill="#1e3a8a">git log</text>
+<text x="180" y="310" font-size="14" fill="#1e3a8a">List recorded</text><text x="180" y="332" font-size="14" fill="#1e3a8a">checkpoints</text>
+<rect x="340" y="245" width="220" height="112" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="450" y="282" font-size="19" font-weight="700" fill="#14532d">git show C</text>
+<text x="450" y="310" font-size="14" fill="#14532d">Inspect one</text><text x="450" y="332" font-size="14" fill="#14532d">commit</text>
+<rect x="610" y="245" width="220" height="112" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="720" y="282" font-size="19" font-weight="700" fill="#4c1d95">git diff B C</text>
+<text x="720" y="310" font-size="14" fill="#4c1d95">Compare two</text><text x="720" y="332" font-size="14" fill="#4c1d95">saved states</text>
+<text x="450" y="400" font-size="15" fill="#475569">The log is the list; show inspects an entry; diff compares versions.</text>
+</g>
+</svg>

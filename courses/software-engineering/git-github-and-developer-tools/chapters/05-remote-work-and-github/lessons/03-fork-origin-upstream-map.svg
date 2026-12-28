@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Fork workflow with origin and upstream</title>
+<desc id="desc">The original project on GitHub connects to the fork on a user's GitHub account. The local clone has origin pointing to the fork and upstream pointing to the original. Developers fetch from upstream, push contribution branches to origin and open a pull request to the original.</desc>
+<rect width="960" height="480" rx="22" fill="#f8fafc"/>
+<text x="480" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">Fork workflow: origin and upstream</text>
+<rect x="55" y="95" width="245" height="132" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="177" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#14532d">Original project</text>
+<text x="177" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#14532d">Upstream repository</text>
+<text x="177" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#14532d">ORIGINAL-OWNER/PROJECT</text>
+<rect x="355" y="95" width="245" height="132" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="477" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#78350f">Your fork</text>
+<text x="477" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#78350f">GitHub repository</text>
+<text x="477" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#78350f">YOUR-USERNAME/PROJECT</text>
+<path d="M300 160 H350 M338 148 L350 160 L338 172" stroke="#0f766e" stroke-width="3" fill="none"/>
+<text x="325" y="139" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#0f766e">fork</text>
+<rect x="670" y="95" width="235" height="132" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="787" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#1e3a8a">Your computer</text>
+<text x="787" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#1e3a8a">Local clone</text>
+<text x="787" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1e3a8a">Local branches + commits</text>
+<path d="M600 160 H665 M653 148 L665 160 L653 172" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="632" y="139" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">clone</text>
+<path d="M670 210 C600 275 545 275 485 232" stroke="#0f766e" stroke-width="2.8" fill="none"/>
+<text x="576" y="284" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#0f766e">push to origin</text>
+<path d="M785 230 C720 315 275 315 178 232" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="7 5" fill="none"/>
+<text x="480" y="340" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#6d28d9">fetch from upstream</text>
+<rect x="145" y="370" width="670" height="70" rx="13" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="480" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#334155">Contribution branch on your fork</text>
+<text x="480" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#334155">Open a pull request from your fork to the original project.</text>
+</svg>
