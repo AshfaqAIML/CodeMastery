@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">Prediction-time boundary and target leakage</title>
+  <desc id="desc">A timeline shows information available before dispatch on the safe side and post-delivery information on the leakage side. The prediction moment separates legitimate input from future information.</desc>
+  <rect width="1000" height="430" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#172554">Ask what is known when the prediction is made</text>
+  <rect x="50" y="110" width="425" height="230" rx="14" fill="#dcfce7"/>
+  <rect x="525" y="110" width="425" height="230" rx="14" fill="#ffedd5"/>
+  <text x="82" y="151" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#166534">Available before dispatch</text>
+  <text x="558" y="151" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9a3412">Created after delivery</text>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#14532d">
+    <text x="86" y="200">• Destination distance</text><text x="86" y="240">• Planned route</text><text x="86" y="280">• Dispatch-time weather forecast</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#9a3412">
+    <text x="565" y="200">• Actual delivery timestamp</text><text x="565" y="240">• Post-delivery complaint</text><text x="565" y="280">• Final late-delivery code</text>
+  </g>
+  <path d="M500 92 V356" stroke="#1e293b" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="430" y="345" width="140" height="36" rx="18" fill="#1e293b"/>
+  <text x="500" y="369" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">PREDICT NOW</text>
+  <text x="500" y="407" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#475569">A useful feature must be available on the left side of this boundary.</text>
+</svg>

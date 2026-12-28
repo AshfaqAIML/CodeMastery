@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+  <title id="title">Leakage-safe model evaluation workflow</title>
+  <desc id="desc">The dataset is split before preprocessing. Cross-validation fits preprocessing and the model within each training fold. Model choices are made from development data, and the final test set is used only once.</desc>
+  <rect width="1000" height="480" rx="18" fill="#f8fafc"/>
+  <text x="42" y="55" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#172554">Keep the information boundary intact</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="55" y="115" width="170" height="85" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="140" y="151" font-size="18" font-weight="700" fill="#1e3a8a">Raw dataset</text><text x="140" y="178" font-size="14" fill="#1e40af">feature audit</text>
+    <rect x="285" y="115" width="180" height="85" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="375" y="151" font-size="18" font-weight="700" fill="#312e81">Split first</text><text x="375" y="178" font-size="14" fill="#3730a3">development / test</text>
+    <path d="M225 157 H280 M465 157 H525" stroke="#475569" stroke-width="3" fill="none"/>
+    <path d="M518 150 L530 157 L518 164" stroke="#475569" stroke-width="3" fill="none"/>
+    <rect x="535" y="85" width="190" height="145" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="630" y="119" font-size="18" font-weight="700" fill="#166534">Development data</text><text x="630" y="151" font-size="15" fill="#166534">CV folds</text><text x="630" y="179" font-size="14" fill="#166534">fit scaler + model</text><text x="630" y="204" font-size="14" fill="#166534">inside each fold</text>
+    <rect x="535" y="285" width="190" height="95" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="630" y="321" font-size="18" font-weight="700" fill="#9a3412">Final test set</text><text x="630" y="349" font-size="14" fill="#9a3412">untouched until last</text>
+    <rect x="785" y="145" width="170" height="100" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="870" y="181" font-size="18" font-weight="700" fill="#92400e">Choose model</text><text x="870" y="208" font-size="14" fill="#92400e">from development</text>
+    <rect x="785" y="300" width="170" height="80" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="870" y="334" font-size="18" font-weight="700" fill="#334155">Report once</text><text x="870" y="359" font-size="14" fill="#334155">final test result</text>
+  </g>
+  <path d="M725 157 H780 M870 245 V295 M630 230 V280" stroke="#475569" stroke-width="3" fill="none"/>
+  <path d="M773 150 L785 157 L773 164 M863 283 L870 295 L877 283 M623 268 L630 280 L637 268" stroke="#475569" stroke-width="3" fill="none"/>
+  <text x="500" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Never fit a learned transformation on validation or test information.</text>
+</svg>

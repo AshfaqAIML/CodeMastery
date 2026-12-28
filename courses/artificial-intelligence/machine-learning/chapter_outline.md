@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 14 completed manuscripts, 30 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 18 completed manuscripts, 26 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -127,10 +127,10 @@ Learners who complete the course will be able to:
   - Detect future information and target leaks that make scores too good to be true.
 - **Concepts:** cross-validation; confusion matrix; ROC and AUC; data leakage.
 - **Lessons:**
-  - 1. Cross-Validation, Properly *(planned)*
-  - 2. The Confusion Matrix *(planned)*
-  - 3. ROC and AUC, Gently *(planned)*
-  - 4. Leakage: The Silent Killer *(planned)*
+  - 1. Cross-Validation, Properly *(completed)*
+  - 2. The Confusion Matrix *(completed)*
+  - 3. ROC and AUC, Gently *(completed)*
+  - 4. Leakage: The Silent Killer *(completed)*
 - **Practical work:** Learners break a pipeline with leakage deliberately, watch the score inflate, then fix it and document the honest score.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Classification, Properly)
