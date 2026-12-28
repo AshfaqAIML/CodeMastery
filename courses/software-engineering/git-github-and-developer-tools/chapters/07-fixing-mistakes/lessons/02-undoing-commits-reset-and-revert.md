@@ -30,7 +30,7 @@ The main decision is whether you are changing private, unpublished history or co
 By the end of this lesson, you should be able to:
 
 - Explain how `git reset` changes the branch pointer, index and working tree.
-- Distinguish `--soft`, `--mixed` and `--hard) reset modes.
+- Distinguish `--soft`, `--mixed` and `--hard` reset modes.
 - Undo a recent local commit while preserving its content.
 - Use `git revert` to reverse a commit without removing it from history.
 - Choose a safer operation for a commit that has already been shared.
@@ -40,11 +40,11 @@ By the end of this lesson, you should be able to:
 
 ## Prerequisites
 
-You should understand commits and the relationship between `HEAD), the staging area and the working tree. Lesson 1 explained how to recover uncommitted file changes. This lesson moves from file state to commit history.
+You should understand commits and the relationship between `HEAD`, the staging area and the working tree. Lesson 1 explained how to recover uncommitted file changes. This lesson moves from file state to commit history.
 
 ## Understand what is being changed
 
-A **commit** is a saved snapshot with an identifier and a place in the history graph. A branch is a movable name pointing to a commit. `HEAD) identifies the commit or branch currently checked out.
+A **commit** is a saved snapshot with an identifier and a place in the history graph. A branch is a movable name pointing to a commit. `HEAD` identifies the commit or branch currently checked out.
 
 When you undo a commit, ask which of these you need to change:
 
@@ -68,7 +68,7 @@ git log --oneline --decorate -5
 
 If the working tree contains valuable uncommitted changes, protect them before starting a commit-recovery operation. You can make a separate commit, create a backup branch or use the stash workflow from Lesson 4. Do not combine a history undo with unrelated uncommitted work unless you understand exactly how the command will affect it.
 
-Use the actual commit identifier shown by your history. In examples, `HEAD~1) means the first parent of the current commit, usually the commit immediately before it on a normal linear branch.
+Use the actual commit identifier shown by your history. In examples, `HEAD~1` means the first parent of the current commit, usually the commit immediately before it on a normal linear branch.
 
 ## The three reset modes
 
@@ -78,7 +78,7 @@ The command shape is:
 git reset [--soft | --mixed | --hard] <commit>
 ~~~
 
-If you omit the mode, Git uses `--mixed).
+If you omit the mode, Git uses `--mixed`.
 
 ### Soft reset: move the branch, keep everything staged
 
@@ -172,7 +172,7 @@ For a shared commit, the safer usual choice is to create a new commit that rever
 git revert <commit-id>
 ~~~
 
-Replace `<commit-id>) with the real commit hash. Git prepares an inverse change and records it as a new commit. The original commit remains visible in history.
+Replace `<commit-id>` with the real commit hash. Git prepares an inverse change and records it as a new commit. The original commit remains visible in history.
 
 Inspect the result:
 
@@ -192,7 +192,7 @@ Sometimes later commits have changed the same lines as the commit you want to re
 
 When a revert stops with conflicts:
 
-1. Run `git status) to see the files needing attention.
+1. Run `git status` to see the files needing attention.
 2. Open each conflicted file and inspect the conflict markers.
 3. Decide what the correct final content should be. Do not automatically delete one side.
 4. Edit the files to remove conflict markers and create the intended result.
@@ -297,7 +297,7 @@ The responsible sequence is:
 1. Identify the exact commit and affected branch.
 2. Check the current state and discuss the impact with the team.
 3. Make sure your working tree is clean.
-4. Run `git revert COMMIT-ID).
+4. Run `git revert COMMIT-ID`.
 5. Inspect the new commit and run relevant tests.
 6. Push the new revert commit through the normal review workflow.
 7. Explain in the PR why the earlier change is being reversed.
@@ -309,14 +309,14 @@ Do not reset the shared branch and force-push as the routine fix. If a team deli
 Use a disposable repository.
 
 1. Create three commits on a local branch and inspect the history.
-2. Undo the most recent unpublished commit with `git reset --soft HEAD~1).
+2. Undo the most recent unpublished commit with `git reset --soft HEAD~1`.
 3. Confirm that the change remains staged.
 4. Recommit it with a more accurate message.
 5. Create another commit and copy its hash.
-6. Use `git revert HASH) to reverse it.
+6. Use `git revert HASH` to reverse it.
 7. Inspect the history to identify the original and revert commits.
 8. Start a revert that creates a conflict in a deliberately designed practice example, resolve it with `git add) and `git revert --continue).
-9. In a separate run, use `git revert --abort) to practise stopping safely.
+9. In a separate run, use `git revert --abort` to practise stopping safely.
 10. Write one sentence explaining why you would not normally reset a shared branch.
 
 ### Answer guidance
@@ -332,7 +332,7 @@ A shared branch should normally be corrected with a new revert commit because th
 - **Resetting a commit already shared with teammates.** This rewrites history and can disrupt other clones. Prefer revert.
 - **Assuming soft reset deletes the content.** It leaves the index and working tree as they were.
 - **Assuming mixed reset changes the files.** It moves the branch and updates the index but leaves the working tree content.
-- **Forgetting that mixed is the default.** `git reset COMMIT) is not the same as a hard reset.
+- **Forgetting that mixed is the default.** `git reset COMMIT` is not the same as a hard reset.
 - **Running revert with unrelated uncommitted edits.** Protect or commit them first.
 - **Resolving a revert conflict by blindly choosing one side.** Inspect the intended final behaviour.
 - **Force-pushing to hide an unwanted commit.** This is not a normal correction workflow for shared history.
