@@ -34,6 +34,10 @@ By the end of this lesson, you should be able to:
 - Identify a next specialisation based on demonstrated interests and skill gaps.
 - Create a focused continuation plan rather than trying to learn every tool at once.
 
+## Prerequisites
+
+Complete the collaboration and recovery lessons in this chapter before attempting the final assessment. You should be able to use the terminal, inspect a Git repository, create and review pull requests, resolve conflicts, recover controlled mistakes and explain the difference between local and shared history. Bring the evidence from your capstone project, but remove credentials, private data and any content you are not authorised to share.
+
 ## Assessment Rules
 
 The assessment uses four areas and a total of 100 points:
@@ -184,6 +188,21 @@ The evidence portfolio should include:
 - A short reflection describing what went well, what was difficult and what you would change next time.
 
 Do not publish credentials, customer data, private repository content or personal account information in a public portfolio. A private repository can still demonstrate skill to an authorised reviewer. You do not need to make every exercise public.
+
+## Answer Guidance and Self-Scoring
+
+Use the suggested answers as a marking guide, not as a script to memorise. Award full credit when the response explains the concept accurately and connects it to a practical decision. Award partial credit when the main idea is present but an important distinction is missing. For example, an answer that says “reset undoes commits” is incomplete unless it explains that reset moves the branch reference and may also change the index or working tree depending on its mode.
+
+For the practical components, score the submitted evidence against the published rubrics. Do not award full marks for a claimed result that cannot be inspected. A pull request should show the actual change and its verification; a recovery task should show the state before and after the selected command. Where access rules prevent a public PR or release tag, accept equivalent private evidence or a documented restriction.
+
+A passing result requires all of these conditions:
+
+- At least 70 points out of 100 overall.
+- At least 10 points out of 20 in the knowledge check.
+- At least 24 points out of 40 in the collaboration capstone.
+- At least 12 points out of 20 in the recovery drill.
+
+If any minimum is missed, record the learner as not yet passed even when the total reaches 70. Identify the missed rubric criteria and practise those skills before a reassessment using equivalent tasks. Do not inflate a result because the learner has spent a long time on the project or has produced a large amount of code.
 
 ## Assessment Procedure and Results
 
