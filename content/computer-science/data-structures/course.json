@@ -17,5 +17,6 @@
     "algorithms",
     "computer-science"
   ],
-  "minutesDefault": 20
+  "minutesDefault": 20,
+  "sourceType": "canonical-markdown"
 }
