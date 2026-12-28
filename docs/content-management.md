@@ -11,7 +11,7 @@ The repository's content sources of truth are:
    - Machine Learning is authored in `courses/artificial-intelligence/machine-learning/` and published by `content/artificial-intelligence/machine-learning/seed.ts`. Its seed preserves four existing live introduction records and imports the remaining 44 Markdown manuscripts. Both adapters read canonical lesson files at runtime rather than maintaining a second copy of lesson prose.
 3. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course package. Run all course seeds with `bun run db:seed:courses`, or one with `bun content/<domain>/<course>/seed.ts`.
 4. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
-   the designed chapter and lesson structure of the 42 coming-soon courses
+   the designed chapter and lesson structure of the 42 courses in the curriculum registry
    (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
    as a live curriculum preview, with an honest *coming soon* page where no full
    lesson manuscript has been imported. Run it with `bun run db:seed:outlines`; verify
