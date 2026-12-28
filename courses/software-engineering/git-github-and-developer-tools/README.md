@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (catalog stub — 1 published intro lessons preserved verbatim).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (1 published intro lesson preserved; Chapter 1 manuscripts complete).
 
 Master Git, GitHub, and the developer toolchain — branching, merging, pull requests, code review, and the tools that make modern engineering collaboration possible.
 
@@ -13,7 +13,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 | Domain | `software-engineering` |
 | Course slug (permanent) | `git-github-and-developer-tools` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 1 published intro lessons preserved verbatim |
+| Site status | COMING SOON — 1 published intro lesson is live; Chapter 1 is manuscript-complete |
 | Tagline | Version control and the modern dev toolkit. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
@@ -31,7 +31,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (10 chapters, 39 lessons). 1 intro lesson is already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (10 chapters, 39 lessons). The current content status is 1 published lesson, 3 completed manuscripts and 35 planned lessons. The original introduction lesson is preserved verbatim and remains marked `published`. Chapter 1 now has all four learner-facing lessons complete; its published lesson and three new manuscripts are not to be regenerated. Continue with Chapter 2 — The Git Object Model, lesson 1 — Snapshots, Not Diff Lists.
 
 ## Chapter-Generation Instructions
 
@@ -69,4 +69,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; the 1 published intro lesson carries status `published`. A file's existence never implies completion.
+Lessons awaiting full manuscripts carry status `planned`; fully written manuscripts carry status `completed`; the one live intro lesson carries status `published`. A file's existence never implies completion. A course remains Coming Soon until its publication pipeline and live-site checks are complete.
