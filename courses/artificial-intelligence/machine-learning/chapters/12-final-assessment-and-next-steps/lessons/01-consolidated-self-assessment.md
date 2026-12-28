@@ -31,6 +31,8 @@ By the end of this lesson, you should be able to:
 - Decide when you are ready to attempt the mock final assessment.
 
 ## Three Levels of Evidence
+![A repeatable cycle for checking and improving learning](./01-self-assessment-cycle.svg)
+
 
 Think about learning to ride a bicycle. Recognising a bicycle in a picture is not the same as explaining how balance works, and neither is the same as riding safely without help.
 
