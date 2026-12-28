@@ -137,6 +137,8 @@ Suppose the centre confirms these rules:
 7. A grade belongs to one learner's enrolment in one run.
 8. A course can exist before it has a scheduled run.
 9. A run can exist before any learner enrols.
+10. Course codes are unique.
+11. In this example, each current learner email and each current instructor email is unique.
 
 These rules are more important than the sample rows. A sample dataset might happen to contain only one learner per course or one run per instructor, but that does not prove the relationship is one-to-one. Ask the business owners what must always be true.
 
@@ -279,6 +281,8 @@ CREATE TABLE legacy_training_export (
     run_id            bigint,
     course_id         bigint,
     course_title      text,
+    term_code         text,
+    section_code      text,
     instructor_id     bigint,
     instructor_name   text,
     instructor_email  text,
@@ -288,19 +292,19 @@ CREATE TABLE legacy_training_export (
 
 INSERT INTO legacy_training_export VALUES
 (101, 'Amina Khan', 'amina@example.test',
- 501, 10, 'SQL Foundations', 9001, 'Ms. Rahman',
+ 501, 10, 'SQL Foundations', '2026-T1', 'A', 9001, 'Ms. Rahman',
  'rahman@example.test', DATE '2026-01-12', 88),
 
 (101, 'Amina Khan', 'amina@example.test',
- 502, 20, 'Python Basics', 9002, 'Mr. Wani',
+ 502, 20, 'Python Basics', '2026-T1', 'A', 9002, 'Mr. Wani',
  'wani@example.test', DATE '2026-01-15', 92),
 
 (102, 'Bilal Ahmad', 'bilal@example.test',
- 501, 10, 'SQL Foundations', 9001, 'Ms. Rahman',
+ 501, 10, 'SQL Foundations', '2026-T1', 'A', 9001, 'Ms. Rahman',
  'srahman@example.test', DATE '2026-01-13', 76),
 
 (103, 'Hina Shah', 'hina@example.test',
- 503, 30, 'Data Cleaning', 9003, 'Dr. Dar',
+ 503, 30, 'Data Cleaning', '2026-T1', 'A', 9003, 'Dr. Dar',
  'dar@example.test', DATE '2026-01-17', 89);
 ~~~
 
@@ -638,7 +642,7 @@ A normalised design and its constraints solve related but different problems.
 | Tool | What it protects |
 |---|---|
 | Primary key | A row has a unique, non-NULL identifier. |
-| UNIQUE | A value or combination that should not repeat stays unique. |
+| UNIQUE | A value or combination that should not repeat stays unique. In PostgreSQL, a UNIQUE constraint alone still permits multiple NULL values by default; combine it with NOT NULL when the value is required. |
 | NOT NULL | A required value cannot be omitted. |
 | Foreign key | A reference must match a key in the related table. |
 | CHECK | A row value must satisfy a defined condition. |
