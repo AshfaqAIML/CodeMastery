@@ -40,7 +40,7 @@ Chapter 5 (How Queries Execute). Each lesson below states its own starting point
 ## Lessons
 
 1. [What an Index Is, Physically](./lessons/01-what-an-index-is-physically.md) — status: completed
-2. [B-Trees, the Workhorse](./lessons/02-b-trees-the-workhorse.md) — status: planned
+2. [B-Trees, the Workhorse](./lessons/02-b-trees-the-workhorse.md) — status: completed
 3. [Composite and Covering Indexes](./lessons/03-composite-and-covering-indexes.md) — status: planned
 4. [When Indexes Hurt](./lessons/04-when-indexes-hurt.md) — status: planned
 
@@ -59,7 +59,7 @@ A learner has mastered this chapter when they can:
 ## Key Takeaways
 
 - Index structure — the separate index relation, key entries and TIDs pointing to heap row versions are introduced and practised in Lesson 1.
-- B-trees — taught, practised and checked in this chapter.
+- B-trees — introduced and practised in Lesson 2, including lookup navigation, range scans, fan-out and page splits.
 - composite and covering indexes — taught, practised and checked in this chapter.
 - write costs — taught, practised and checked in this chapter.
 
