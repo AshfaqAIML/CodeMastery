@@ -723,13 +723,24 @@ async function main(){
     else console.warn("Legacy fundamentals module retained; it still contains "+remaining+" tutorials.")
   }
 
+  const moduleChecks=await Promise.all(subject.modules.map(async(module:any)=>{
+    const record=await db.module.findUnique({
+      where:{subjectId_slug:{subjectId:subjectRecord.id,slug:module.slug}},
+      select:{id:true}
+    })
+    const actual=record?await db.tutorial.count({
+      where:{subjectId:subjectRecord.id,moduleId:record.id,published:true}
+    }):0
+    return {slug:module.slug,expected:module.tutorials.length,actual}
+  }))
+  const mismatchedModules=moduleChecks.filter(item=>item.actual!==item.expected)
   const publishedCount=await db.tutorial.count({where:{subjectId:subjectRecord.id,published:true}})
   const moduleCount=await db.module.count({where:{subjectId:subjectRecord.id}})
   const expectedCount=subject.modules.reduce((total,item)=>total+item.tutorials.length,0)
-  if(expectedCount!==47||moduleCount<12||publishedCount<47){
-    throw new Error("SQL publication verification failed: expected 47 published lessons across at least 12 modules; got "+publishedCount+" lessons and "+moduleCount+" modules.")
+  if(expectedCount!==47||moduleCount!==12||publishedCount!==47||mismatchedModules.length){
+    throw new Error("SQL publication verification failed: expected exactly 12 modules and 47 published lessons; got "+publishedCount+" lessons and "+moduleCount+" modules. Module mismatches: "+JSON.stringify(mismatchedModules))
   }
   console.log("SQL seed completed.")
-  console.log({subject:subject.slug,chapters:moduleCount,lessons:publishedCount,preservedExisting,insertedOrUpdated})
+  console.log({subject:subject.slug,chapters:moduleCount,lessons:publishedCount,preservedExisting,insertedOrUpdated,moduleChecks})
 }
 main().catch(error=>{console.error("SQL seed failed:",error);process.exitCode=1}).finally(async()=>{await db.$disconnect()})
