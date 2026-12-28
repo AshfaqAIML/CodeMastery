@@ -1,61 +1,42 @@
 ---
 lesson_id: DATA-STRUCTURES-CH08-L02
-title: "Why Balance Matters"
 chapter_id: DATA-STRUCTURES-CH08
 course_id: DATA-STRUCTURES
-status: planned
+title: "Why Balance Matters"
+status: completed
 order: 2
 ---
 
 # Why Balance Matters
 
-## Lesson Overview
+A BST can obey its ordering rule and still be slow. Insert sorted keys into an ordinary BST and it can become a chain.
 
-Planned lesson 2 of 4 in Chapter 8 (Binary Search Trees and Balancing) of Data Structures. Demonstrate the sorted-insert degeneration and measure its search cost.
+![Balanced tree compared with a degenerate chain.](./02-balanced-vs-degenerate.svg)
 
-## Learning Objectives
+## Height determines work
 
-By the end of this lesson, learners should be able to:
-- Demonstrate the sorted-insert degeneration and measure its search cost.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+A search follows one root-to-leaf path. If the tree has height h, its cost is O(h). A well-shaped tree roughly doubles its capacity at each level, giving height proportional to log n. A chain of n nodes has height n−1 and can require O(n) comparisons.
 
-## Concepts to Be Explained
+Insert 10, 20, 30, 40, 50 in that order: each new key goes right. Insert 30, 20, 40, 10, 25, 35, 50 instead: the tree is much shallower.
 
-- BST operations — define it on first use, in plain language, before using it further.
-- balance factors — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+For 1,023 nodes, a full balanced tree has 10 edges to its deepest leaf; a chain has 1,022. Here height counts edges: empty tree −1, leaf 0.
 
-## Teaching Sequence
+## Balance versus ordering
 
-1. Open by connecting to the previous lesson (BST Insert, Search and Delete): why today's topic matters.
-2. Introduce BST operations step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+BST ordering determines which keys belong on each side. Balance concerns subtree heights. A tree can satisfy one without the other. A self-balancing BST preserves ordering while repairing shape after updates.
 
-## Examples and Demonstrations
+The **balance factor** is height(left) − height(right). AVL trees require −1, 0 or +1 at every node.
 
-Learners insert and delete on paper BSTs, perform an AVL rotation by hand, and compare search costs before and after.
- Demonstrations for this lesson focus on: Demonstrate the sorted-insert degeneration and measure its search cost.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+## Investigation
 
-## Practical Exercise
+Build Tree A by inserting 1 through 15 in ascending order. Build Tree B by inserting 8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15. Measure both heights and comparisons when searching for 15.
 
-Work through a small, realistic example until you can demonstrate the sorted-insert degeneration and measure its search cost — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (AVL Rotations at a Conceptual Level).
+## Check your understanding
 
-## Knowledge Check
+1. Edge-height of a chain with 8 nodes? **7.**
+2. Why is sorted insertion harmful? **It repeatedly extends one side.**
+3. Does balance alone guarantee sorted inorder traversal? **No; BST ordering is also needed.**
 
-- Can you, in your own words and without notes, demonstrate the sorted-insert degeneration and measure its search cost?
-- Restate BST operations in one sentence a total beginner would understand.
+Do not confuse node count with height or assume every BST is balanced. Explain how O(h) becomes O(log n) in a balanced tree and O(n) in a chain.
 
-## Expected Learning Outcome
-
-After this lesson the learner can demonstrate the sorted-insert degeneration and measure its search cost, and is ready for AVL Rotations at a Conceptual Level.
-
-## References
-
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+Further reading: https://opendatastructures.org/
