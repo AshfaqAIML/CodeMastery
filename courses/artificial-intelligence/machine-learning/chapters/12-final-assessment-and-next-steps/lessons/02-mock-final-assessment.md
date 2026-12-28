@@ -11,22 +11,22 @@ order: 2
 
 ## Lesson Overview
 
-A final assessment checks whether you can connect the ideas taught across a course. It is like a driving test: knowing the names of the pedals is useful, but you must also choose the right action in a changing situation.
+This mock final assessment brings together the ideas and practical decisions from all 12 chapters. It tests whether you can explain concepts, calculate simple measures, recognise flawed workflows and make sound decisions in unfamiliar situations.
 
-This mock examination samples all 12 chapters of Machine Learning. It tests basic understanding, calculations, evaluation choices, problem diagnosis and practical judgement. It is designed for practice and self-review. It is not an official university or professional certification examination.
+A **mock examination** is a practice test that resembles a final examination. It is like a driving test: knowing the names of the pedals is useful, but you must also choose the right action in a changing situation.
 
-Attempt the questions before reading the answer guidance. Work without lesson notes, record your answers and mark them honestly.
+This paper is worth 100 marks and has a suggested duration of 90 minutes. Attempt it before reading the answer guidance. It is a learning tool, not an official university examination, professional certification or guarantee of job readiness.
 
 ## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
-- Complete a timed assessment sampling all 12 course chapters.
-- Answer multiple-choice questions about core machine-learning concepts.
-- Calculate and interpret classification metrics.
-- Explain data splitting, leakage, baselines and model evaluation.
-- Design an appropriate evaluation workflow for an imbalanced prediction problem.
-- Use answer explanations to plan further revision.
+- Attempt an integrated assessment sampling all 12 course chapters.
+- Explain the reasoning behind multiple-choice answers.
+- Calculate basic regression and classification measures.
+- Identify leakage, poor split choices and misleading evaluation.
+- Design an evaluation workflow for a rare-event prediction task.
+- Use marking guidance to plan targeted revision.
 
 ## Examination Instructions
 
@@ -34,561 +34,447 @@ By the end of this lesson, you should be able to:
 |---|---|
 | Total marks | 100 |
 | Suggested time | 90 minutes |
-| Section A | 24 multiple-choice questions, 2 marks each = 48 |
-| Section B | 6 short-answer questions, 5 marks each = 30 |
+| Section A | 24 multiple-choice questions × 2 = 48 |
+| Section B | 6 short-answer questions × 5 = 30 |
 | Section C | One integrated case study = 22 |
-| Suggested practice target | 70 marks |
-| Materials | Paper or a text editor for working; do not consult course notes |
-| Marking | Use the answer key and rubrics after completing every question |
+| Materials | Paper or text editor; basic calculator permitted |
+| Marking | Use the answer guidance only after completing the paper |
 
-The suggested 70-mark target is a practice benchmark, not an externally recognised pass mark. Also check whether you have a serious weakness in a particular area; a total score alone does not show every gap.
+Section A contains exactly two questions for each chapter. Section B tests explanation and calculation. Section C checks whether you can combine the course skills in a new problem.
 
-## Section A — Multiple Choice
+---
 
-Choose the one best answer for each question. Each question is worth 2 marks. There are 24 questions, with two questions sampling each course chapter.
+## Section A — Multiple Choice (48 marks)
+
+Choose one best answer. Each question is worth 2 marks.
 
 ### Chapter 1 — A Tour of Machine Learning
 
 **1.** A developer writes a fixed rule: if a temperature sensor reads above 30°C, switch on a fan. Another system learns from past weather records to estimate tomorrow's temperature. What is the main difference?
 
-A. Both systems must use neural networks.
-
-B. The first follows a hand-written rule; the second learns a pattern from examples.
-
-C. The first is machine learning because it uses a sensor.
-
+A. Both systems must use neural networks.  
+B. The first follows a hand-written rule; the second learns a pattern from examples.  
+C. The first is machine learning because it uses a sensor.  
 D. The second does not need data.
 
 **2.** Which task is a regression problem?
 
-A. Predict whether an email is spam or not spam.
-
-B. Group customers without pre-existing group labels.
-
-C. Estimate the delivery time in minutes.
-
+A. Predict whether an email is spam.  
+B. Group customers without known labels.  
+C. Estimate delivery time in minutes.  
 D. Identify whether an image contains a cat.
 
 ### Chapter 2 — Data: The Raw Material
 
-**3.** A table contains one row per customer and one column called annual_spend. What does the table's grain describe?
+**3.** A table contains one row per customer and columns for age, city and annual spending. What does the table's *grain* describe?
 
-A. The font size used for the column names.
+A. The font size used for column names.  
+B. What one row represents—in this case, one customer.  
+C. The number of algorithms available.  
+D. The highest value in annual spending.
 
-B. What one row represents—in this case, one customer.
+**4.** A dataset contains several records for each patient. The goal is to predict outcomes for patients not seen during training. Which split is usually safer?
 
-C. The number of algorithms available.
-
-D. The highest value in annual_spend.
-
-**4.** A dataset contains several records for each patient, and the goal is to predict outcomes for patients not seen during training. Which split is usually the safer choice?
-
-A. Randomly split rows, allowing the same patient in both sets.
-
-B. Group the split by patient so a patient's records stay in one partition.
-
-C. Sort columns alphabetically before splitting.
-
+A. Randomly split rows, allowing a patient in both sets.  
+B. Group the split by patient so each patient's records stay in one partition.  
+C. Sort columns alphabetically before splitting.  
 D. Duplicate rare rows into the test set.
 
 ### Chapter 3 — Your First Learning Algorithms
 
 **5.** In k-nearest-neighbour regression, what usually happens when k is increased substantially?
 
-A. The prediction uses fewer neighbours.
-
-B. The prediction becomes an average of more nearby training targets and may become smoother.
-
-C. The algorithm automatically becomes a neural network.
-
+A. The prediction uses fewer neighbours.  
+B. The prediction uses more nearby training targets and may become smoother.  
+C. The algorithm automatically becomes a neural network.  
 D. Feature scales no longer matter.
 
-**6.** A regression model predicts 80 when the actual value is 75. If residual is defined as actual minus predicted, what is the residual?
+**6.** A model predicts 80 when the actual value is 75. If residual is defined as actual minus predicted, what is the residual?
 
-A. -5
-
-B. 5
-
-C. 75
-
+A. -5  
+B. 5  
+C. 75  
 D. 155
 
 ### Chapter 4 — Classification, Properly
 
-**7.** In a safety alert system, missing a truly positive case is especially costly. Which threshold change will often increase recall, while possibly increasing false positives?
+**7.** In a safety alert system, missing a true positive is especially costly. Which threshold change will often increase recall, while possibly increasing false positives?
 
-A. Raise the positive-class threshold.
-
-B. Lower the positive-class threshold.
-
-C. Remove the target column.
-
+A. Raise the positive-class threshold.  
+B. Lower the positive-class threshold.  
+C. Remove the target column.  
 D. Replace recall with training accuracy.
 
 **8.** Which statement about logistic regression is correct?
 
-A. It can estimate class probabilities, and a threshold turns those estimates into class decisions.
-
-B. It always creates a decision tree.
-
-C. It is only used for predicting continuous numbers.
-
+A. It can estimate class probabilities, and a threshold turns those estimates into class decisions.  
+B. It always creates a decision tree.  
+C. It is only used for continuous numerical prediction.  
 D. Its predicted probabilities are always perfectly calibrated.
 
 ### Chapter 5 — Evaluation, Properly
 
 **9.** What is a main benefit of k-fold cross-validation?
 
-A. It guarantees that a model will work in production.
+A. It guarantees a model will work in production.  
+B. It evaluates a model across multiple train/validation partitions of development data.  
+C. It removes the need for a final test set in every project.  
+D. It automatically fixes incorrect labels.
 
-B. It evaluates a model across multiple train/validation partitions of the development data.
+**10.** A researcher scales the complete dataset before cross-validation. What is the main concern?
 
-C. It removes the need for a final test set in every project.
-
-D. It automatically fixes missing values.
-
-**10.** A researcher scales the entire dataset before cross-validation, then reports the validation scores. What is the main concern?
-
-A. The model has too few columns.
-
-B. The scaler has used information from validation folds before evaluation.
-
-C. The labels have become strings.
-
-D. The dataset has too many examples.
+A. The model cannot accept numerical data.  
+B. Information from validation folds can influence preprocessing.  
+C. Scaling always reduces accuracy.  
+D. The dataset becomes too small.
 
 ### Chapter 6 — Neural Networks, Gently
 
-**11.** A neuron receives inputs x₁ and x₂ with weights w₁ and w₂ and a bias b. What is the weighted input before applying its activation?
+**11.** A neuron receives inputs x₁ and x₂ with weights w₁ and w₂ and a bias b. What is its weighted input before activation?
 
-A. x₁ + x₂
-
-B. w₁x₁ + w₂x₂ + b
-
-C. w₁ + w₂ + b
-
+A. x₁ + x₂  
+B. w₁x₁ + w₂x₂ + b  
+C. w₁ + w₂ + b  
 D. x₁x₂ only
 
 **12.** Why does a neural network use a non-linear activation function between layers?
 
-A. To make every prediction equal to zero.
-
-B. To allow stacked layers to represent non-linear relationships.
-
-C. To remove the need for training data.
-
+A. To make every prediction zero.  
+B. To allow stacked layers to represent non-linear relationships.  
+C. To remove the need for training data.  
 D. To prevent the network from having weights.
 
 ### Chapter 7 — Learning without Labels
 
 **13.** What is the main purpose of k-means clustering?
 
-A. Predict a known label using labelled examples.
-
-B. Divide observations into k groups based on distances to cluster centres.
-
-C. Calculate a regression slope.
-
-D. Translate text into another language.
+A. Predict a known label using labelled examples.  
+B. Divide observations into k groups based on distance to cluster centres.  
+C. Calculate a regression slope.  
+D. Translate text.
 
 **14.** What does principal component analysis (PCA) do?
 
-A. Finds directions that capture variation and represents data in a smaller number of components.
-
-B. Guarantees that all outliers are removed.
-
-C. Adds the target labels to the feature table.
-
+A. Finds directions that capture variation and represents data in fewer components.  
+B. Guarantees that all outliers are removed.  
+C. Adds target labels to the feature table.  
 D. Replaces every numeric value with a category.
 
 ### Chapter 8 — The Practical Workflow
 
 **15.** Why should a StandardScaler usually be placed inside a scikit-learn pipeline when using cross-validation?
 
-A. So it can see the entire dataset before the folds are made.
-
-B. So it is fitted separately on each training fold and applied to that fold's validation data.
-
-C. So the target labels are scaled together with all features.
-
+A. So it sees the entire dataset before folds are made.  
+B. So it is fitted separately on each training fold and applied to that fold's validation data.  
+C. So target labels are scaled with every feature.  
 D. So cross-validation can be skipped.
 
 **16.** Which record is most useful for reproducing a machine-learning experiment?
 
-A. Only the best score.
-
-B. The dataset/source, split strategy, random seed, preprocessing, model settings, metrics and software versions.
-
-C. Only the model's display name.
-
-D. A screenshot of the laptop desktop.
+A. Only the best score.  
+B. Dataset source, split strategy, random seed, preprocessing, model settings, metrics and software versions.  
+C. Only the model's display name.  
+D. A screenshot of the desktop.
 
 ### Chapter 9 — Pitfalls and Debugging
 
 **17.** A dataset has 1,000 examples: 990 negative and 10 positive. A classifier predicts every example as negative and reports 99% accuracy. What is the most important conclusion?
 
-A. The model is excellent because accuracy is high.
-
-B. Accuracy hides the failure to identify any positive examples.
-
-C. The dataset is balanced.
-
+A. The model is excellent because accuracy is high.  
+B. Accuracy hides the failure to identify any positive examples.  
+C. The dataset is balanced.  
 D. Precision and recall must both equal 99%.
 
-**18.** You want to choose a classification threshold. Where should you make that choice?
+**18.** Training and validation scores are both poor. Which issue should you investigate first?
 
-A. On validation data or within the development process, before the final test evaluation.
-
-B. By repeatedly trying thresholds on the final test set.
-
-C. By selecting the threshold that makes training accuracy exactly 100%.
-
-D. By choosing a random threshold after reporting the result.
+A. Possible underfitting, unsuitable features or a data/implementation problem.  
+B. A model that memorises every training example.  
+C. A validation set with too many correct predictions.  
+D. A perfect threshold.
 
 ### Chapter 10 — Machine Learning in the Wild
 
-**19.** A collaborative recommender is primarily based on:
+**19.** Why can a recommendation system create a feedback loop?
 
-A. Similarities or patterns in interactions among users and items.
+A. It always trains without data.  
+B. Recommendations influence what people see and interact with, which then influences future training data.  
+C. It cannot rank items.  
+D. It uses only regression.
 
-B. Only the colour of an item.
+**20.** You forecast next week's demand from daily historical sales. Which practice is most appropriate?
 
-C. A chronological train/test split for every task.
-
-D. Hand-written if/else rules exclusively.
-
-**20.** You are forecasting next week's electricity demand from historical daily usage. Which evaluation design is generally most appropriate?
-
-A. Randomly shuffle every day into train and test without regard to time.
-
-B. Train on earlier periods and evaluate on a later chronological period.
-
-C. Use next week's actual demand as an input feature.
-
-D. Evaluate only on the training period.
+A. Randomly shuffle all dates and ignore chronology.  
+B. Use a time-aware split and compare with a suitable naive or seasonal baseline.  
+C. Use future sales as input features.  
+D. Report only training error.
 
 ### Chapter 11 — Capstone Project
 
-**21.** During model selection, what should happen to the final test set?
+**21.** When should the final held-out test set be used?
 
-A. Use it to tune every model parameter.
+A. Repeatedly during feature selection.  
+B. After important model and analysis choices are complete, for final evaluation.  
+C. To choose the best threshold repeatedly.  
+D. To fit the scaler before cross-validation.
 
-B. Keep it untouched until the chosen workflow is ready for the final evaluation.
+**22.** Which item makes a capstone easier for another person to reproduce?
 
-C. Include it in the baseline but not the candidate.
-
-D. Repeatedly inspect it and choose the best-performing model.
-
-**22.** A proposed feature is recorded only after the outcome being predicted. What should you do?
-
-A. Include it because it improves the score.
-
-B. Remove it from inputs or redesign the prediction task because it is unavailable at prediction time and may leak the target.
-
-C. Duplicate it to increase the sample size.
-
-D. Rename the feature to hide its meaning.
+A. A screenshot of the score only.  
+B. A README, environment requirements, training script, data-source notes and saved evaluation details.  
+C. A list of model names without code.  
+D. A claim that the result is guaranteed.
 
 ### Chapter 12 — Final Assessment and Next Steps
 
-**23.** What is the strongest evidence that you are ready to move to an advanced topic?
+**23.** Which is the strongest evidence that you understand a chapter?
 
-A. You recognise all the chapter titles.
+A. You remember its title.  
+B. You recognise a definition from four options.  
+C. You can solve a new example independently and explain why your approach is suitable.  
+D. You watched every video.
 
-B. You can independently explain and apply the core skills, and can identify the remaining gaps honestly.
+**24.** Which statement best distinguishes Data Science from Deep Learning?
 
-C. You have memorised the answer key.
-
-D. You have completed the course videos at double speed.
-
-**24.** Your self-assessment shows strong data handling but weak neural-network understanding. What is the most sensible next action?
-
-A. Ignore the gap and claim mastery of every topic.
-
-B. Review neuron calculations, activations and training using practical exercises before starting a heavily neural topic.
-
-C. Start by memorising advanced architecture names.
-
-D. Delete the previous project.
-
-## Section B — Short Answers
-
-Each question is worth 5 marks. Write in complete sentences and show calculations where requested.
-
-**25. Classification metrics**
-
-A classifier produces the following counts:
-
-| | Predicted positive | Predicted negative |
-|---|---:|---:|
-| Actual positive | 36 | 4 |
-| Actual negative | 24 | 136 |
-
-Calculate:
-
-a. Precision.
-
-b. Recall.
-
-c. Explain in one or two sentences what the difference between these two values means for this classifier.
-
-**26. Regression evaluation**
-
-A house-price model has a training MAE of 2,000 currency units and a validation MAE of 18,000. A second model has training MAE of 7,000 and validation MAE of 9,000.
-
-Which model appears to generalise better, and why? Name one further check you would perform before choosing it.
-
-**27. Unsupervised learning**
-
-Explain the difference between clustering and classification. Give one example of a question that could be investigated with PCA. State one reason a cluster should not automatically be treated as a real-world category.
-
-**28. Choosing a split**
-
-A dataset contains several monthly records per shop. Your goal is to predict demand for future months at shops whose records may also appear in the historical data.
-
-Describe a sensible split strategy and explain how you would avoid using future information. State what you would change if the goal were to predict for entirely new shops.
-
-**29. Leakage and experiment design**
-
-A data scientist imputes missing values and scales all records before splitting the dataset. They then use cross-validation to select a model and report the highest score. Identify two problems and describe a safer workflow.
-
-**30. Choosing an application metric**
-
-A text classifier is designed to identify rare spam messages. Explain why accuracy alone may be misleading. Name two class-aware measures and describe what each tells you.
-
-## Section C — Integrated Case Study
-
-**31. A Rare-Event Prediction Project — 22 marks**
-
-A delivery company wants to identify orders that may result in a confirmed delivery failure. It has historical records with one row per order. Only about 2% of orders have a confirmed failure label.
-
-The available columns include:
-
-- order_time
-- delivery_region
-- carrier
-- promised_delivery_date
-- actual_delivery_date
-- distance_km
-- investigation_result
-- failure_confirmed
-
-The company wants a prediction early enough to contact a customer or arrange an alternative delivery. The final investigation result is recorded after the delivery outcome is known.
-
-Write a concise project plan that answers all parts below:
-
-a. Define the prediction unit, target and prediction time. Identify at least one feature that must be excluded from an early prediction model and explain why. (4 marks)
-
-b. State two dataset checks you would perform before modelling, including one check concerning labels or missing data. (3 marks)
-
-c. Recommend a train/validation/test strategy that respects the time of the orders. Explain how you would prevent future records from helping predict earlier orders. (3 marks)
-
-d. Define a simple baseline and explain why an always-negative prediction may be misleading. (2 marks)
-
-e. Describe a modelling and preprocessing approach that avoids leakage during validation. (4 marks)
-
-f. Name suitable evaluation measures for the rare positive class and explain the precision/recall trade-off for this business use. (3 marks)
-
-g. Name one failure mode to investigate and one monitoring or human-review control that should exist before operational use. (3 marks)
-
-Do not write code for this question. Focus on the decisions and the reasons for them.
-
-## End of Examination
-
-Stop here before reading the answer guidance. Record your total marks only after marking each response against the explanations and rubrics below.
+A. Data Science always requires neural networks.  
+B. Deep Learning is a family of neural-network methods; Data Science is a broader practice that may use statistics, analysis and machine learning.  
+C. They are identical terms.  
+D. Data Science never uses programming.
 
 ---
 
-## Answer Key — Section A
+## Section B — Short Answer (30 marks)
 
-| Question | Correct answer | Explanation |
+Answer in a few clear sentences. Each question is worth 5 marks. Show your calculations.
+
+**25. Regression error calculation.** A model predicts house prices of 100, 120 and 140 (in thousands). The actual prices are 110, 110 and 150. Calculate the three absolute errors and the mean absolute error (MAE). Explain the result.
+
+**26. Precision and recall.** A fraud detector identifies 40 transactions as suspicious. Twenty-eight are truly fraudulent. There are 35 fraudulent transactions in total. Calculate precision and recall. Explain why both are useful.
+
+**27. Split and leakage.** You are building a model to predict whether a patient will be readmitted within 30 days. A discharge summary is entered after the prediction moment and may contain information about the later outcome. Explain why it should not be used and suggest a safer evaluation plan.
+
+**28. Underfitting and overfitting.** A model has training accuracy of 72% and validation accuracy of 70%. A much more complex model has training accuracy of 99% but validation accuracy of 68%. Interpret the likely behaviour and propose one improvement to investigate.
+
+**29. Unsupervised learning.** A retailer groups customers using purchase frequency, average basket value and time since last purchase. Explain one useful role for clustering, one limitation of the resulting groups and one reason to scale the features.
+
+**30. Responsible project reporting.** Name five items that should appear in a reproducible machine-learning project handoff. Explain why a high test score alone does not prove that a system is ready for real-world use.
+
+---
+
+## Section C — Integrated Case Study (22 marks)
+
+### Predicting Rare Delivery Failures
+
+A delivery company wants to identify orders at risk of arriving late. It has 80,000 historical orders, and 1,200 were recorded as late. Each row represents one order. Available fields include:
+
+- Order creation time.
+- Promised delivery date.
+- Distance to destination.
+- Delivery route.
+- Weather observations recorded at order creation.
+- Driver assignment.
+- Actual delivery time.
+- A customer complaint recorded after delivery.
+
+The company wants a prediction immediately after an order is created so it can decide whether to offer an early intervention. The team proposes a random split, uses accuracy as its only measure and includes actual delivery time and the later customer complaint as features.
+
+**31(a). Task definition — 3 marks.** State the prediction unit, target, prediction time and intended use.
+
+**31(b). Feature audit — 4 marks.** Identify the two clearly invalid future-information features. Explain why they are invalid. Name one other feature whose availability should be checked.
+
+**31(c). Evaluation plan — 5 marks.** Propose an appropriate split strategy and explain how you would use development data, cross-validation and a final test period.
+
+**31(d). Baseline and measures — 4 marks.** Suggest a simple baseline and name at least three measures more informative than accuracy alone for this rare-event task. Explain one trade-off.
+
+**31(e). Responsible next step — 6 marks.** Name three risks or limitations to investigate before operational use. Give one realistic next experiment and explain how you would judge whether it helps.
+
+---
+
+# Answer Guidance and Marking Rubric
+
+Do not read this section until you have completed the questions.
+
+## Section A — Multiple-Choice Answers (48 marks)
+
+Each correct answer earns 2 marks.
+
+| Question | Answer | Explanation |
 |---:|:---:|---|
-| 1 | B | A fixed rule follows instructions written by a person; a learned system uses examples to estimate a pattern. |
-| 2 | C | Delivery time is a numerical quantity, so the task is regression. |
-| 3 | B | The grain states what one row represents. It is essential to interpret the table correctly. |
-| 4 | B | Grouping by patient prevents records from the same patient appearing in both training and test partitions. |
-| 5 | B | A larger k averages information from more neighbours and often smooths predictions. |
+| 1 | B | One system follows a fixed human-written rule; the other learns patterns from examples. |
+| 2 | C | Delivery time is a numerical quantity, so this is regression. |
+| 3 | B | Grain means what one row represents. |
+| 4 | B | Grouping by patient prevents a patient's records appearing in both partitions. |
+| 5 | B | A larger k uses more neighbours and often smooths predictions. |
 | 6 | A | Residual = actual − predicted = 75 − 80 = -5. |
-| 7 | B | Lowering the threshold usually classifies more examples as positive, which can increase recall and also increase false positives. |
-| 8 | A | Logistic regression can produce probability estimates; a chosen threshold converts a probability into a class decision. Calibration is not automatic. |
-| 9 | B | Cross-validation repeats the fit-and-score process over multiple folds of development data. |
-| 10 | B | The scaler learned from records in validation folds, so validation information influenced preprocessing. |
-| 11 | B | A neuron's weighted input is the sum of each input multiplied by its weight, plus the bias. |
-| 12 | B | Non-linear activations allow several layers to learn non-linear relationships. |
+| 7 | B | Lowering the threshold often finds more positives, increasing recall and possibly false alarms. |
+| 8 | A | Logistic regression can estimate probabilities; a threshold converts them into decisions. Calibration is not automatic. |
+| 9 | B | Cross-validation repeats evaluation over several development-data partitions. |
+| 10 | B | The scaler learned from validation-fold information before the fold was evaluated. |
+| 11 | B | Weighted input is the sum of input-weight products plus bias. |
+| 12 | B | Non-linear activations let stacked layers represent non-linear relationships. |
 | 13 | B | k-means assigns observations to one of k groups around learned centres. |
-| 14 | A | PCA finds directions of variation and can represent the data with fewer components. |
-| 15 | B | Each cross-validation training fold should fit the scaler, then transform its validation fold. |
-| 16 | B | Reproduction requires the data source, split, transformations, settings, scores and environment details. |
-| 17 | B | A classifier that misses every positive case is not useful for the stated rare-positive task, despite high accuracy. |
-| 18 | A | Threshold choice is part of model selection and belongs on development/validation data, not the final test set. |
-| 19 | A | Collaborative filtering uses patterns of interaction across users and items. |
-| 20 | B | A future forecast should be tested on a later period than the period used for training. |
-| 21 | B | The final test set is a last independent check after model choices are complete. |
-| 22 | B | A post-outcome field is not available at prediction time and can reveal information about the answer. |
-| 23 | B | Readiness means independent explanation and application, not just exposure to titles or videos. |
-| 24 | B | Review the specific gap and practise it before progressing into a topic that depends on it. |
+| 14 | A | PCA represents data through directions of variation; it does not establish causal or semantic meaning. |
+| 15 | B | Each fold's training portion fits the scaler, which is then applied to that fold's validation portion. |
+| 16 | B | Reproduction needs source data, split, transformations, settings, metrics and environment details. |
+| 17 | B | The classifier misses every positive case despite high accuracy. |
+| 18 | A | Poor training and validation performance can indicate underfitting or broader data/implementation problems. |
+| 19 | B | Recommendations influence exposure and behaviour, changing the data collected later. |
+| 20 | B | A forecast should be evaluated on a later period than the one used for training. |
+| 21 | B | The final test set is the last independent check after choices are complete. |
+| 22 | B | Code, environment, data notes and results let another person inspect and reproduce the workflow. |
+| 23 | C | Independent transfer to a new example is stronger evidence than recognition or attendance. |
+| 24 | B | Deep Learning is a modelling family; Data Science is a broader discipline of data-based inquiry. |
 
-## Answer Guidance — Section B
+## Section B — Suggested Answers (30 marks)
 
-### Question 25 — Classification Metrics (5 marks)
+### 25. Regression error calculation — 5 marks
 
-- Precision = TP ÷ (TP + FP) = 36 ÷ (36 + 24) = 36 ÷ 60 = **0.60 or 60%**. (2 marks)
-- Recall = TP ÷ (TP + FN) = 36 ÷ (36 + 4) = 36 ÷ 40 = **0.90 or 90%**. (2 marks)
-- Interpretation: the classifier finds most actual positives, but 40% of its positive predictions are false positives. It may generate many unnecessary alerts. (1 mark)
+Absolute errors:
 
-### Question 26 — Regression Evaluation (5 marks)
+- First: |100 − 110| = 10.
+- Second: |120 − 110| = 10.
+- Third: |140 − 150| = 10.
 
-The second model appears to generalise better because its training and validation MAE are closer, and its validation error is lower: 9,000 compared with 18,000. The first model has a large gap between training and validation error, which is evidence of possible overfitting. (3 marks)
+MAE = (10 + 10 + 10) / 3 = **10 thousand**.
 
-Further checks could include cross-validation, reviewing the split, comparing with a simple baseline and checking whether both models use the same target units and held-out records. Do not select a model from training error alone. (2 marks)
+The predictions differ from the actual prices by an average absolute amount of 10 thousand in this small example.
 
-### Question 27 — Unsupervised Learning (5 marks)
+Marking: 1 mark for each absolute error (3), 1 for MAE, 1 for interpretation.
 
-Classification learns from examples with known labels and predicts a label for new examples. Clustering groups observations without being given those labels. (2 marks)
+### 26. Precision and recall — 5 marks
 
-PCA could reduce many measurements to two or three components so a learner can inspect broad patterns or prepare a smaller feature representation. (1 mark)
+- True positives = 28.
+- Predicted positives = 40.
+- Actual positives = 35.
+- False positives = 40 − 28 = 12.
+- False negatives = 35 − 28 = 7.
 
-A cluster is a mathematical grouping based on the selected features and distance measure. It may not match a meaningful category in the real world; interpretation needs context and validation. (2 marks)
+Precision = 28 / 40 = **70%**.
 
-### Question 28 — Choosing a Split (5 marks)
+Recall = 28 / 35 = **80%**.
 
-Use a chronological split: train on earlier months, validate on a later block and reserve the latest block for final testing. Create features using only information available by each prediction time. Do not let future demand, future delivery results or later records influence earlier examples. (3 marks)
+Precision tells us how many flagged transactions were truly fraudulent. Recall tells us how many of all fraudulent transactions were found. Higher recall may catch more fraud but can increase false alarms and investigation workload.
 
-If the goal is to predict for entirely new shops, also keep shop groups separate—for example, hold out shops during evaluation—so the test represents unseen shops. Depending on the intended use, a time-and-group-aware design may be needed. (2 marks)
+Marking: 2 marks for precision, 2 for recall, 1 for interpretation.
 
-### Question 29 — Leakage and Experiment Design (5 marks)
+### 27. Split and leakage — 5 marks
 
-Two issues are present:
+The discharge summary is entered after the prediction moment and may contain information about the outcome. It is not a valid input for an early prediction; including it creates future-information leakage. Define the prediction time precisely, retain only fields available then, and choose a patient-grouped or time-aware split according to the intended use. Fit preprocessing within each development fold and reserve a final untouched evaluation set.
 
-- Imputation and scaling were fitted using the complete dataset, including records later used for validation or testing. (2 marks)
-- Choosing the highest score after many comparisons can overfit the evaluation process, especially if the same validation results are repeatedly used for decisions. (1 mark)
+Marking: 2 marks for leakage reasoning, 1 for prediction-time audit, 2 for a defensible evaluation plan.
 
-Safer workflow: split the data first; place imputation, scaling and the model inside a pipeline; perform cross-validation on training data so each fold fits its own transformations; select settings using development data; and evaluate once on an untouched final test set. (2 marks)
+### 28. Underfitting and overfitting — 5 marks
 
-### Question 30 — Choosing an Application Metric (5 marks)
+The first model has similarly modest training and validation accuracy, which may indicate underfitting or insufficient information. The complex model fits training data very closely but performs worse on validation data, suggesting overfitting. Investigate regularisation, lower complexity, better features, more representative data or a more suitable validation design. Make these choices using development data.
 
-Accuracy can appear high when negative examples are common, even if the classifier misses many spam messages. (2 marks)
+Marking: 2 marks for the first model, 2 for the second, 1 for an improvement.
 
-Suitable measures include:
-- **Precision:** Of messages flagged as spam, how many really are spam?
-- **Recall:** Of all actual spam messages, how many did the classifier find?
+### 29. Unsupervised learning — 5 marks
 
-Award up to 3 marks for naming and correctly explaining two measures. F1 or average precision may also be discussed if accurately explained.
+Clustering can group customers with similar purchasing behaviour so the retailer can explore patterns or design service experiments. The clusters are mathematical groupings, not guaranteed natural customer types; they depend on features, scaling, distance and the chosen number of groups. Scaling matters because frequency, currency and days have different ranges, and a large-range feature may dominate a distance calculation.
 
-## Answer Guidance — Section C
+Marking: 2 marks for a useful role, 1 for a limitation, 2 for scaling.
 
-### Question 31 — Rare-Event Prediction Project (22 marks)
+### 30. Responsible project reporting — 5 marks
 
-A strong answer could include the following:
+Any five suitable items earn marks:
 
-**a. Prediction unit, target and time (4 marks)**
+- Clear problem statement, prediction unit and intended use.
+- Dataset source, licence, version and data dictionary.
+- Training and evaluation code.
+- Package requirements and software versions.
+- Split strategy, random seed and model settings.
+- Baseline and selected metrics.
+- Error analysis and limitations.
+- Model and evaluation artifacts, with safe loading guidance.
+- Reproduction instructions and a clear README.
+
+A high test score comes from one dataset, split and evaluation design. It does not establish performance on different populations or future periods. It also does not prove fairness, security, usefulness, operational reliability or safe human decision-making.
+
+Marking: 3 marks for five valid items, 2 for explaining limits of test performance.
+
+## Section C — Case Study Marking Guide (22 marks)
+
+### 31(a). Task definition — 3 marks
 
 - Prediction unit: one order.
-- Target: whether that order will have a confirmed delivery failure.
-- Prediction time: a clearly specified moment early enough for the company to intervene, such as when the order is accepted or dispatched.
-- Exclude actual_delivery_date and investigation_result from an early prediction model because they are recorded after the prediction point or after the outcome. Using them would reveal future information.
+- Target: whether the order will arrive late, using a clearly defined business rule.
+- Prediction time: immediately after order creation.
+- Intended use: help operations decide whether to intervene before lateness occurs.
 
-Award 1 mark for each of these elements, including the explanation of excluded fields.
+Award up to 3 marks for a complete and consistent definition.
 
-**b. Dataset checks (3 marks)**
+### 31(b). Feature audit — 4 marks
 
-Useful checks include: confirm one row really represents one order; inspect duplicate order IDs; check missingness and invalid dates; verify that failure_confirmed is consistently defined; examine the label delay and whether unresolved orders are incorrectly marked negative; and inspect the time period and regional/carrier coverage.
+The two clearly invalid features are:
 
-Award up to 3 marks for two specific, justified checks.
+- **Actual delivery time:** known only after delivery.
+- **Customer complaint after delivery:** recorded after the prediction moment.
 
-**c. Time-aware split (3 marks)**
+Both are future information. Driver assignment should also be checked: is it known at order creation, or assigned later? Promised date, route, distance and weather may be usable only if they are available and recorded at the stated prediction time.
 
-Use earlier orders for training, a subsequent time block for validation and the latest block for final testing. Compute every feature as it would have been available at the stated prediction time. Do not shuffle later orders into earlier training periods. If the same customers, routes or carriers create dependence that matters to the intended use, consider additional group-aware evaluation.
+Marking: 2 marks for both invalid features, 1 for timing explanation, 1 for another audited feature.
 
-Award up to 3 marks for chronological separation and prevention of future information.
+### 31(c). Evaluation plan — 5 marks
 
-**d. Baseline (2 marks)**
+Use a chronological split: develop on earlier orders and test on a later period. Use cross-validation inside the development period, respecting time where needed. Keep the later final test period untouched until choices are complete. Fit preprocessing, feature selection, resampling and threshold selection only within development folds. If repeated orders from the same customer or route create dependence relevant to the goal, add group-aware checks.
 
-Start with a simple DummyClassifier or a fixed policy based on the training prevalence. An always-negative model may achieve about 98% accuracy when only 2% of orders fail, yet it finds no failures. It does not meet the business goal. A useful baseline must be assessed with positive-class measures as well as accuracy.
+Marking: 2 marks for time-aware split, 1 for cross-validation, 1 for final test, 1 for leakage-safe development.
 
-Award 2 marks for a simple baseline and the explanation of why accuracy alone misleads.
+### 31(d). Baseline and measures — 4 marks
 
-**e. Modelling and preprocessing (4 marks)**
+A simple baseline could predict every order as on-time or use a prevalence-aware dummy classifier. More informative measures include precision, recall, F1, PR-AUC/average precision, balanced accuracy and the confusion matrix. Higher recall may identify more late orders but can create more false alarms and intervention costs.
 
-A suitable first model could be logistic regression or a tree-based classifier. Build a pipeline that handles missing values and encodes categorical fields using transformations fitted inside each training fold. Compare candidates using the same time-aware validation plan. If a resampling or class-weighting method is used, apply it only within the training portion of each fold. Keep the final test block unused during selection.
+Marking: 1 for baseline, 2 for measures, 1 for trade-off.
 
-Award up to 4 marks for a reasonable model, leakage-safe preprocessing and correct validation process.
+### 31(e). Responsible next step — 6 marks
 
-**f. Evaluation measures and threshold (3 marks)**
+Risks may include changing weather or traffic, uneven performance across routes or areas, an unclear definition of lateness, false alarms causing unnecessary cost, missed late orders, incomplete historical records, automation bias, or privacy/access concerns.
 
-Use a precision-recall curve, precision, recall, F1 or average precision, together with the confusion matrix and the positive-class count. Precision describes how many flagged orders really fail. Recall describes how many of all failing orders are found. A lower threshold may catch more failures but create more false alerts and unnecessary interventions. Choose the operating threshold using validation evidence and the actual cost of missed failures versus unnecessary contact.
+A realistic next experiment is a time-based pilot comparing the baseline and candidate on a later period. Measure precision, recall, false-alert workload and calibration. Where possible, evaluate whether interventions actually reduce late deliveries; better prediction alone does not prove that acting on predictions improves outcomes.
 
-Award up to 3 marks for suitable rare-event measures and a correctly explained trade-off.
+Marking: 3 for three distinct risks, 2 for a sensible experiment, 1 for meaningful success measures.
 
-**g. Failure mode and controls (3 marks)**
+## Interpreting Your Result
 
-Possible failure modes: new carrier behaviour, seasonal changes, delayed or inaccurate labels, a region with very few examples, changes in order mix or a feedback loop where only flagged orders receive extra investigation. Controls could include monitoring input and error rates, reviewing outcomes by region/carrier, human review before a disruptive intervention, an appeal or correction process and a fallback rule when data are missing or performance deteriorates.
+| Score | Suggested study interpretation |
+|---:|---|
+| 90–100 | Strong performance on this practice assessment; verify it with practical work. |
+| 80–89 | Good grasp with some targeted gaps. |
+| 70–79 | Reasonable understanding; revise missed applied questions. |
+| 50–69 | Important gaps remain; revisit relevant chapters and exercises. |
+| 0–49 | Rebuild the foundations in sequence and attempt the mock again later. |
 
-Award up to 3 marks for one concrete failure mode and one justified control.
+These are practice bands, not official grades or professional certification. Regardless of total score, treat mistakes involving leakage, invalid splits, misleading measures or future information as priority revision items.
 
-## Suggested Performance Bands
+## Build a Correction Log
 
-| Score | Interpretation | Recommended action |
-|---:|---|---|
-| 90–100 | Strong command of the course concepts and applied judgement. | Complete a fresh project extension and deepen a chosen specialism. |
-| 80–89 | Good overall understanding, with a few topics to strengthen. | Review errors and complete one additional end-to-end exercise. |
-| 70–79 | A useful working foundation, but some skills remain uncertain. | Revise the weakest chapters before advancing. |
-| 60–69 | Partial understanding; important concepts need more practice. | Revisit the relevant lessons and repeat the applied questions. |
-| Below 60 | Several foundations are not yet reliable. | Return to the foundational chapters and rebuild the workflow step by step. |
+| Question | Topic | Why my answer was weak | Correct idea | Retest evidence |
+|---|---|---|---|---|
+| Example: 10 | Leakage | I fitted the scaler before cross-validation. | Fit transformations inside each training fold. | Build and explain a safe pipeline. |
 
-A score is only one piece of evidence. If you lose marks on a critical issue such as leakage, split design or the meaning of the target, revisit that skill even when the total score is high.
-
-## Review Your Mistakes
-
-For every missed question, record:
-
-| Field | What to write |
-|---|---|
-| Question | The question number and topic |
-| My answer | What you selected or wrote |
-| Correct idea | The answer and reason |
-| Why I missed it | Misunderstanding, forgotten formula, careless reading or weak application |
-| Next practice | One specific lesson, calculation or coding exercise |
-| Retest evidence | A new example completed without notes |
-
-Do not simply memorise the answer letters. Rewrite the question in your own words and try a different example.
-
-## Practical Exercise
-
-Complete the mock assessment under the suggested 90-minute limit. Mark it using the answer key, then:
-
-1. Calculate your total out of 100.
-2. Record your marks for Sections A, B and C separately.
-3. List the three concepts that caused the most difficulty.
-4. Revisit the related course lessons.
-5. Complete one new practical task for the most important gap.
-6. Retake only the questions you missed after a few days, using new examples where possible.
-
-### Answer Guidance
-
-A useful retake demonstrates understanding, not recall of the previous answer key. For example, after missing a threshold question, explain how false positives and false negatives change when the threshold moves. After missing a leakage question, draw the correct split-and-pipeline order and explain which data each step may see.
+Do not just memorise the answer key. Create a new example and solve it. If you missed a threshold question, explain how false positives and false negatives change when the threshold moves. If you missed leakage, draw the split-and-pipeline order and explain which data each step may see.
 
 ## Knowledge Check
 
-1. How many marks are available in each examination section?
-2. Why are there two multiple-choice questions for each course chapter?
-3. Why should you answer the assessment before reading the answer key?
-4. Why can a 99% accuracy score be poor for a rare-event task?
-5. Why should the delivery failure project use time-aware evaluation?
-6. Why should threshold selection occur before final test evaluation?
-7. What is the difference between a wrong answer and a knowledge gap that requires practical revision?
-8. How should you respond to a high total score that still contains a critical leakage mistake?
+1. How many marks are available in each section?
+2. Why are there two multiple-choice questions for every chapter?
+3. Why should you finish the assessment before reading the answer key?
+4. Why can 99% accuracy be poor for a rare-event task?
+5. Why should the delivery problem use a time-aware evaluation?
+6. Why should threshold selection happen before final test evaluation?
+7. How is a wrong answer different from a practical knowledge gap?
+8. What should you do if a high total score includes a critical leakage mistake?
 
 ## Summary
 
-The mock final samples the complete course with multiple-choice, short-answer and applied questions. Mark the work using the explanations and rubrics, then turn mistakes into specific practice tasks. A score is useful only when it helps you understand what you can do independently and what still needs work.
+The mock final samples the complete course through multiple-choice, short-answer and applied questions. Mark your work using the explanations and rubrics, then turn mistakes into specific practice tasks. A score is useful only when it helps you understand what you can do independently and what still needs work.
 
 ## Key Terminology
 
 - **Mock examination:** A practice assessment designed to resemble a final examination.
 - **Marking rubric:** A guide that explains how marks are awarded.
 - **Distractor:** An incorrect multiple-choice option designed to test understanding.
-- **Integrated case study:** A problem that requires several course skills to be used together.
+- **Integrated case study:** A problem requiring several course skills together.
 - **Performance band:** A descriptive range used to interpret an assessment score.
 - **Retest:** A later assessment used to check whether a skill has improved.
 - **False positive:** A negative case incorrectly predicted as positive.
