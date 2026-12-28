@@ -41,7 +41,7 @@ Chapter 1 (What a DBMS Is). Each lesson below states its own starting point.
 
 1. [From Files to Pages](./lessons/01-from-files-to-pages.md) — status: completed
 2. [Rows and Records on Disk](./lessons/02-rows-and-records-on-disk.md) — status: completed
-3. [How Tables Live on Disk](./lessons/03-how-tables-live-on-disk.md) — status: planned
+3. [How Tables Live on Disk](./lessons/03-how-tables-live-on-disk.md) — status: completed
 4. [The Buffer Pool, Gently](./lessons/04-the-buffer-pool-gently.md) — status: planned
 
 ## Practical Activities
