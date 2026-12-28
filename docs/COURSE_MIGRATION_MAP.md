@@ -106,7 +106,7 @@ extracted libraries are listed above.
 | Deep Learning | artificial-intelligence | `prisma/seed-subjects-*.ts` | `courses/artificial-intelligence/deep-learning/` | 2 |
 | Generative AI | artificial-intelligence | `prisma/seed-subjects-*.ts` | `courses/artificial-intelligence/generative-ai/` | 1 |
 | LLMs & Prompt Engineering | artificial-intelligence | `prisma/seed-subjects-*.ts` | `courses/artificial-intelligence/llms/` | 3 |
-| Machine Learning | artificial-intelligence | `prisma/seed-subjects-*.ts` | `courses/artificial-intelligence/machine-learning/` | 4 |
+| Machine Learning | artificial-intelligence | `content/artificial-intelligence/machine-learning/seed.ts` (prepared adapter; original catalog remains fallback) | `courses/artificial-intelligence/machine-learning/` | 4 |
 | Natural Language Processing | artificial-intelligence | `prisma/seed-subjects-*.ts` | `courses/artificial-intelligence/natural-language-processing/` | 1 |
 | Backend Development | backend-systems | `prisma/seed-subjects-*.ts` | `courses/backend-systems/backend-development/` | 1 |
 | Distributed Systems | backend-systems | `prisma/seed-subjects-*.ts` | `courses/backend-systems/distributed-systems/` | 1 |
