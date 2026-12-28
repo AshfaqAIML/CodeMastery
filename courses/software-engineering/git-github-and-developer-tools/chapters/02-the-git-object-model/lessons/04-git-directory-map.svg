@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">Simplified map of a Git repository directory</title>
+  <desc id="desc">A project folder contains ordinary project files and a .git directory. Inside .git are objects, refs, HEAD, index, config, logs and hooks. The index is the staging area; objects store commits, trees and blobs; refs point to commits.</desc>
+  <rect width="900" height="470" rx="22" fill="#f8fafc"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">A simplified .git directory map</text>
+  <rect x="70" y="85" width="760" height="335" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <rect x="95" y="112" width="250" height="275" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="220" y="147" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1e3a8a">Project files</text>
+  <rect x="125" y="176" width="190" height="48" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="220" y="206" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e3a8a">README.md</text>
+  <rect x="125" y="240" width="190" height="48" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="220" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e3a8a">app.py</text>
+  <text x="220" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#334155">Working tree</text>
+  <rect x="375" y="105" width="430" height="290" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+  <text x="590" y="140" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">.git / Git directory</text>
+  <rect x="405" y="164" width="178" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="494" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#14532d">objects/</text>
+  <text x="494" y="219" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#14532d">commits • trees • blobs</text>
+  <rect x="602" y="164" width="178" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="691" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#78350f">refs/</text>
+  <text x="691" y="219" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#78350f">named pointers</text>
+  <rect x="405" y="267" width="112" height="54" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="461" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#4c1d95">HEAD</text>
+  <rect x="528" y="267" width="112" height="54" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+  <text x="584" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#7c2d12">index</text>
+  <rect x="651" y="267" width="129" height="54" rx="9" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+  <text x="715" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#0c4a6e">config</text>
+  <text x="590" y="358" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#475569">Also: logs/ • hooks/ • packed-refs • other metadata</text>
+  <text x="450" y="449" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#475569">Inspect with Git commands. Do not edit or delete internal files by hand.</text>
+</svg>
