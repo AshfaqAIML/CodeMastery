@@ -23,7 +23,7 @@ Imagine a filing cabinet arranged first by department, then by employee surname.
 
 This lesson teaches you how to make those design choices deliberately.
 
-**Scope:** The practical examples use PostgreSQL B-tree indexes. PostgreSQL 19 is the current documentation version used for the advanced multicolumn and skip-scan notes in this lesson. Older server versions may choose different plans or lack newer optimisations; always check your installed version.
+**Scope:** The practical examples use PostgreSQL B-tree indexes. PostgreSQL 18 introduced skip scan for multicolumn B-trees; this lesson references PostgreSQL 19 documentation for current behaviour. Earlier versions do not have that skip-scan optimisation, and plan choices can still differ; always check your installed version.
 
 ## Learning Objectives
 
@@ -184,9 +184,9 @@ Conditions on columns further to the right can still be checked using index entr
 
 This distinction matters. A condition being present in an index is not the same as that condition narrowing the scanned range in the most efficient way.
 
-### A PostgreSQL 19 detail: skip scan
+### PostgreSQL 18 and later: skip scan
 
-Modern PostgreSQL documentation also describes a B-tree optimisation called **skip scan**.
+PostgreSQL 18 introduced a B-tree optimisation called **skip scan**, which is also documented in PostgreSQL 19.
 
 Suppose the index is:
 
@@ -215,7 +215,7 @@ Check the PostgreSQL version running your own database with:
 SELECT version();
 ~~~
 
-Do not assume that a plan produced by PostgreSQL 19 will be identical on PostgreSQL 15, 16 or 17.
+Do not assume that a plan produced by PostgreSQL 18 or 19 will be identical on PostgreSQL 17 or earlier.
 
 ## Choosing the order of composite key columns
 
@@ -371,7 +371,7 @@ The definition has two kinds of columns:
 | Key columns | customer_id, ordered_on | Search, range and ordering |
 | Included columns | order_id, status, total | Supply extra values returned by the query |
 
-The INCLUDE columns are stored in the index entries, but they are not part of the B-tree search key. They do not change the order of the index and are not used as index search qualifications.
+The INCLUDE columns are stored in the index entries, but they are not part of the B-tree search key. They do not change the order of the index and are not used as index search qualifications. In PostgreSQL B-tree indexes, included values are stored in leaf entries; they are not copied into the upper-level pages that guide tree navigation.
 
 Think of it as a filing cabinet with a label and a summary card. The key columns are the label that tells you which drawer and folder to open. The included columns are extra details printed on the card so you may not need to open the full file.
 
@@ -966,7 +966,7 @@ subject may be large and may change. Including it duplicates its value in the in
 
 1. **Eligible.** Both selected columns are included, and the filter column is a key.
 2. **Not eligible with this index.** notes is not stored in the index.
-3. **Not eligible with this index as written.** total is present as a payload column but is not a search key. An included column cannot be used as an index scan search qualification. A different index definition would be needed to use total as a key condition.
+3. **Physically eligible, but the condition is not an index search boundary.** total is stored as an included value, so the executor can evaluate the predicate from the index entry without needing that column from the heap. However, an included column is not a B-tree search key: the predicate cannot narrow the index range the way a key condition can.
 4. **Eligible.** All selected and filtered columns are available in the index.
 
 Physical eligibility does not guarantee an index-only plan. Visibility-map coverage and planner cost still matter.
@@ -1069,9 +1069,9 @@ You are ready for **Chapter 6, Lesson 4 — When Indexes Hurt**, the final lesso
 
 ## References
 
+- PostgreSQL 18 Documentation, [Multicolumn Indexes](https://www.postgresql.org/docs/18/indexes-multicolumn.html) — skip scan, introduced in PostgreSQL 18.
 - PostgreSQL 19 Documentation, [Multicolumn Indexes](https://www.postgresql.org/docs/19/indexes-multicolumn.html) — key-column order, leading-column constraints, range conditions and skip scan.
 - PostgreSQL 19 Documentation, [Index-Only Scans and Covering Indexes](https://www.postgresql.org/docs/19/indexes-index-only-scans.html) — index-only eligibility, the visibility map and INCLUDE.
 - PostgreSQL 19 Documentation, [CREATE INDEX](https://www.postgresql.org/docs/19/sql-createindex.html) — key columns, included columns, uniqueness and index-definition syntax.
 - PostgreSQL 19 Documentation, [Routine Vacuuming](https://www.postgresql.org/docs/19/routine-vacuuming.html) — how vacuum maintains visibility information.
-- Use The Index, Luke!, [Multicolumn Indexes](https://use-the-index-luke.com/sql/preface) — additional query-oriented index design explanations.
 - Silberschatz, Korth and Sudarshan, *Database System Concepts* — index structures and index selection.
