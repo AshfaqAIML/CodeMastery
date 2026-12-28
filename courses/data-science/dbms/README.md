@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 3 completed manuscripts · 41 planned lessons · site status: **coming soon**.
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 4 completed manuscripts · 40 planned lessons · site status: **coming soon**.
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -27,11 +27,11 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; completed lessons hold finished manuscripts; planned lessons hold the generation spec. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapter 1 is complete at manuscript level, and Chapter 2, Lesson 1 is now a completed learner-facing manuscript. The remaining 41 lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapter 1 is complete at manuscript level, and Chapter 2, Lessons 1 and 2 are now completed learner-facing manuscripts. The remaining 40 lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
 
 ## Chapter-Generation Instructions
 
