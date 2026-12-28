@@ -44,7 +44,7 @@ Suppose you have an order table with one row per order. A GROUP BY query can cal
 SELECT
     customer_id,
     SUM(order_total) AS customer_total
-FROM customer_orders
+FROM window_orders_lab
 GROUP BY customer_id;
 ~~~
 
