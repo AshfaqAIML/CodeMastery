@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">How PostgreSQL processes a query</title>
+  <desc id="svg-desc">A query lifecycle diagram. An application client connects to the PostgreSQL server and sends SQL. The request passes through parsing and semantic analysis, the rewrite system, planner and optimizer, and executor. The planner uses catalog and statistics information; the executor reads table and index data through storage and buffer systems. Result rows return to the client.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.client{fill:#f1f5f9;stroke:#64748b;stroke-width:2}.stage{fill:#eef2ff;stroke:#818cf8;stroke-width:2}.stage2{fill:#ecfeff;stroke:#22d3ee;stroke-width:2}.stage3{fill:#f0fdf4;stroke:#4ade80;stroke-width:2}.stageTitle{font:700 19px Arial,sans-serif;fill:#1e3a8a}.tealTitle{font:700 19px Arial,sans-serif;fill:#155e75}.greenTitle{font:700 19px Arial,sans-serif;fill:#166534}.body{font:15px Arial,sans-serif;fill:#334155}.small{font:13px Arial,sans-serif;fill:#475569}.title{font:700 29px Arial,sans-serif;fill:#0f172a}.subtitle{font:16px Arial,sans-serif;fill:#475569}.arrow{fill:none;stroke:#64748b;stroke-width:3;marker-end:url(#arrow)}.tag{fill:#e2e8f0}.tagText{font:700 13px Arial,sans-serif;fill:#334155}.note{fill:#fff7ed;stroke:#fb923c;stroke-width:1.5}.noteTitle{font:700 16px Arial,sans-serif;fill:#9a3412}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="1000" rx="26"/>
+  <text class="title" x="48" y="54">From SQL text to returned rows</text>
+  <text class="subtitle" x="48" y="84">A simplified view of the PostgreSQL query path</text>
+
+  <rect class="client" x="70" y="145" width="260" height="150" rx="18"/>
+  <text class="stageTitle" x="98" y="184">Application / client</text>
+  <text class="body" x="98" y="220">Sends SQL statement</text>
+  <text class="body" x="98" y="248">Waits for the response</text>
+  <text class="small" x="98" y="273">Web app • Python • SQL tool</text>
+
+  <path class="arrow" d="M330 220 H390"/>
+  <text class="tagText" x="346" y="204">SQL</text>
+
+  <rect class="stage" x="400" y="125" width="310" height="190" rx="18"/>
+  <text class="stageTitle" x="430" y="165">1. Parser + analysis</text>
+  <text class="body" x="430" y="202">Recognises tokens and grammar</text>
+  <text class="body" x="430" y="232">Resolves names and types</text>
+  <text class="body" x="430" y="262">Builds an internal query tree</text>
+  <text class="small" x="430" y="290">Syntax and meaning checks</text>
+
+  <path class="arrow" d="M710 220 H770"/>
+
+  <rect class="stage2" x="780" y="125" width="270" height="190" rx="18"/>
+  <text class="tealTitle" x="810" y="165">2. Rewrite system</text>
+  <text class="body" x="810" y="202">Applies applicable rules</text>
+  <text class="body" x="810" y="232">Expands ordinary views</text>
+  <text class="small" x="810" y="270">May leave the query unchanged</text>
+
+  <path class="arrow" d="M1050 220 H1110"/>
+
+  <rect class="stage" x="1120" y="125" width="310" height="190" rx="18"/>
+  <text class="stageTitle" x="1150" y="165">3. Planner / optimizer</text>
+  <text class="body" x="1150" y="202">Compares possible strategies</text>
+  <text class="body" x="1150" y="232">Uses estimates and statistics</text>
+  <text class="body" x="1150" y="262">Chooses an execution plan</text>
+  <text class="small" x="1150" y="290">Estimated cost is not a stopwatch</text>
+
+  <path class="arrow" d="M1275 315 V388"/>
+
+  <rect class="stage3" x="990" y="400" width="440" height="235" rx="18"/>
+  <text class="greenTitle" x="1025" y="442">4. Executor</text>
+  <text class="body" x="1025" y="480">Runs the chosen plan nodes</text>
+  <text class="body" x="1025" y="512">Filters • joins • sorts • aggregates</text>
+  <text class="body" x="1025" y="544">Produces rows for the requested result</text>
+  <text class="small" x="1025" y="584">Uses storage access and buffer systems</text>
+  <rect class="tag" x="1025" y="600" width="170" height="24" rx="12"/>
+  <text class="tagText" x="1110" y="617" text-anchor="middle">Runs the plan</text>
+
+  <path class="arrow" d="M990 515 H900"/>
+
+  <rect class="client" x="560" y="420" width="330" height="190" rx="18"/>
+  <text class="stageTitle" x="590" y="462">Storage system</text>
+  <text class="body" x="590" y="500">Table and index access</text>
+  <text class="body" x="590" y="530">Pages and buffer management</text>
+  <text class="small" x="590" y="570">Supplies data to plan operations</text>
+
+  <path class="arrow" d="M1270 635 V710 H200 V310"/>
+  <text class="greenTitle" x="625" y="696">Result rows return to the client</text>
+
+  <rect class="note" x="70" y="760" width="620" height="150" rx="16"/>
+  <text class="noteTitle" x="98" y="800">Planner information</text>
+  <text class="body" x="98" y="837">Catalog metadata, indexes and table statistics help the</text>
+  <text class="body" x="98" y="866">planner estimate how much work different plans may require.</text>
+
+  <rect class="note" x="740" y="760" width="690" height="150" rx="16"/>
+  <text class="noteTitle" x="768" y="800">Keep the stages separate</text>
+  <text class="body" x="768" y="837">Parser understands the statement; planner chooses the route;</text>
+  <text class="body" x="768" y="866">executor performs the work. The result is not the plan itself.</text>
+
+  <text class="small" x="70" y="956">Conceptual learning diagram — internal details and exact stage boundaries vary across database products.</text>
+</svg>
