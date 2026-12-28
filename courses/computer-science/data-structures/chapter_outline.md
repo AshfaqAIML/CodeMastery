@@ -209,10 +209,10 @@ Learners who complete the course will be able to:
   - Apply priority queues to scheduling and top-k problems.
 - **Concepts:** heap property; sift up and down; build-heap; priority queues.
 - **Lessons:**
-  - 1. The Heap Property *(planned)*
-  - 2. Insert and Extract Operations *(planned)*
-  - 3. Building a Heap and Heapsort *(planned)*
-  - 4. Priority Queues in Practice *(planned)*
+  - 1. The Heap Property *(completed)*
+  - 2. Insert and Extract Operations *(completed)*
+  - 3. Building a Heap and Heapsort *(completed)*
+  - 4. Priority Queues in Practice *(completed)*
 - **Practical work:** Learners implement a binary heap over an array and use it to schedule a day of prioritised tasks.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (Binary Search Trees and Balancing)
