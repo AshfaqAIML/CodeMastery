@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 45 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 49 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -269,10 +269,10 @@ Learners who complete the course will be able to:
   - Decide structures for a cache, a leaderboard, a logger and a social feed.
 - **Concepts:** operation analysis; time-space trade-offs; reading documentation; case studies.
 - **Lessons:**
-  - 1. Matching Structure to Operation *(planned)*
-  - 2. Time-Space Trade-offs *(planned)*
-  - 3. Reading Library Documentation *(planned)*
-  - 4. Case Studies in Structure Choice *(planned)*
+  - 1. Matching Structure to Operation *(completed)*
+  - 2. Time-Space Trade-offs *(completed)*
+  - 3. Reading Library Documentation *(completed)*
+  - 4. Case Studies in Structure Choice *(completed)*
 - **Practical work:** Learners work four real case studies end to end, presenting their structure choice and its complexity defence.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 11 (Tries and Specialty Structures)
