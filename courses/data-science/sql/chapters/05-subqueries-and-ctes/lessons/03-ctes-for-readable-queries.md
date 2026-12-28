@@ -90,6 +90,10 @@ FROM cte_name;
 
 The word WITH introduces one or more named query results. The parentheses contain the query for that result. The main statement follows after the CTE definition.
 
+The following diagram shows how two named calculations can feed one final query:
+
+![A CTE pipeline with order counts and customer totals feeding a final SELECT](../assets/cte-query-pipeline.svg)
+
 ## CTEs Are Temporary Names, Not Permanent Tables
 
 A CTE exists only for the single SQL statement that contains it. It does not create a permanent table, and it does not add a new table to the database.
