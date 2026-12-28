@@ -221,7 +221,7 @@ git switch rescue/important-note
 type notes.txt (Windows Command Prompt) or Get-Content notes.txt (PowerShell), or open the file in an editor
 ~~~
 
-On Windows Command Prompt or PowerShell, the final file display can also be done by opening `notes.txt` in an editor. The important point is that the rescue branch now points to the old commit, so the content is accessible again.
+On Windows Command Prompt, use `type notes.txt`; in PowerShell, use `Get-Content notes.txt`, or open the file in an editor. The important point is that the rescue branch now points to the old commit, so the content is accessible again.
 
 The command `git reset --hard` in this example is deliberately dangerous and is used only to simulate a mistake in a disposable repository. Do not repeat it in a real project to test your understanding.
 
