@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 18 completed manuscripts, 26 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 22 completed manuscripts, 22 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -142,10 +142,10 @@ Learners who complete the course will be able to:
   - Adopt the preview-then-commit workflow professionals use before any write.
 - **Concepts:** INSERT; UPDATE and DELETE; transactions in practice; safe-change habits.
 - **Lessons:**
-  - 1. INSERT, Single and Bulk *(planned)*
-  - 2. UPDATE and DELETE, Safely *(planned)*
-  - 3. Transactions in Practice *(planned)*
-  - 4. Safe-Change Habits *(planned)*
+  - 1. INSERT, Single and Bulk *(completed)*
+  - 2. UPDATE and DELETE, Safely *(completed)*
+  - 3. Transactions in Practice *(completed)*
+  - 4. Safe-Change Habits *(completed)*
 - **Practical work:** Learners perform a batch update inside a transaction, verify with a SELECT, then roll back on purpose.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 5 (Subqueries and CTEs)
