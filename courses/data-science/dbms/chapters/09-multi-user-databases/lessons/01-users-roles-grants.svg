@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">PostgreSQL role membership and object privilege model</title>
+  <desc id="diagram-desc">Two login roles, reporting analyst and orders API, become members of separate non-login capability roles. Those capability roles receive selected privileges on a sales schema and orders table. A separate non-login owner role owns the schema and table. Arrows show membership, privilege grants and ownership as different relationships.</desc>
+  <defs>
+    <marker id="arrow-membership" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-privilege" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-owner" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#a16207"/>
+    </marker>
+    <style>
+      .heading { font: 700 28px sans-serif; fill: #0f172a; }
+      .subheading { font: 600 18px sans-serif; fill: #334155; }
+      .box-title { font: 700 19px sans-serif; fill: #0f172a; }
+      .box-body { font: 16px sans-serif; fill: #334155; }
+      .small { font: 14px sans-serif; fill: #475569; }
+      .login { fill: #eff6ff; stroke: #2563eb; stroke-width: 2.5; }
+      .group { fill: #f0fdf4; stroke: #15803d; stroke-width: 2.5; }
+      .object { fill: #f8fafc; stroke: #64748b; stroke-width: 2.5; }
+      .owner { fill: #fffbeb; stroke: #a16207; stroke-width: 2.5; }
+      .membership { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow-membership); }
+      .privilege { fill: none; stroke: #15803d; stroke-width: 3; marker-end: url(#arrow-privilege); }
+      .ownership { fill: none; stroke: #a16207; stroke-width: 3; marker-end: url(#arrow-owner); stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="650" fill="#ffffff"/>
+  <text x="48" y="52" class="heading">Separate identity, capability and ownership</text>
+  <text x="48" y="82" class="subheading">A role model for a reporting analyst and an application service</text>
+
+  <rect x="55" y="145" width="260" height="112" rx="14" class="login"/>
+  <text x="185" y="182" text-anchor="middle" class="box-title">LOGIN ROLES</text>
+  <text x="185" y="211" text-anchor="middle" class="box-body">reporting_analyst</text>
+  <text x="185" y="236" text-anchor="middle" class="box-body">orders_api</text>
+
+  <rect x="430" y="130" width="310" height="132" rx="14" class="group"/>
+  <text x="585" y="169" text-anchor="middle" class="box-title">CAPABILITY ROLES</text>
+  <text x="585" y="200" text-anchor="middle" class="box-body">orders_readers</text>
+  <text x="585" y="228" text-anchor="middle" class="box-body">orders_editors</text>
+  <text x="585" y="250" text-anchor="middle" class="small">Both are NOLOGIN</text>
+
+  <rect x="870" y="145" width="270" height="112" rx="14" class="object"/>
+  <text x="1005" y="182" text-anchor="middle" class="box-title">DATABASE OBJECTS</text>
+  <text x="1005" y="211" text-anchor="middle" class="box-body">sales schema</text>
+  <text x="1005" y="236" text-anchor="middle" class="box-body">orders table</text>
+
+  <path d="M315 191 C365 191 370 175 430 175" class="membership"/>
+  <path d="M315 222 C365 222 370 228 430 228" class="membership"/>
+  <text x="372" y="148" text-anchor="middle" class="small">GRANT role TO login</text>
+
+  <path d="M740 176 C790 176 812 176 870 176" class="privilege"/>
+  <path d="M740 226 C790 226 812 226 870 226" class="privilege"/>
+  <text x="805" y="144" text-anchor="middle" class="small">GRANT privileges</text>
+
+  <rect x="430" y="370" width="310" height="116" rx="14" class="owner"/>
+  <text x="585" y="409" text-anchor="middle" class="box-title">OWNER ROLE</text>
+  <text x="585" y="438" text-anchor="middle" class="box-body">sales_data_owner</text>
+  <text x="585" y="464" text-anchor="middle" class="small">NOLOGIN · owns schema and table</text>
+
+  <path d="M740 428 C825 428 830 275 950 257" class="ownership"/>
+  <text x="868" y="374" text-anchor="middle" class="small">owns objects</text>
+
+  <rect x="55" y="540" width="1090" height="62" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="90" y1="571" x2="155" y2="571" class="membership"/>
+  <text x="170" y="577" class="small">Role membership</text>
+  <line x1="400" y1="571" x2="465" y2="571" class="privilege"/>
+  <text x="480" y="577" class="small">Object privilege grant</text>
+  <line x1="750" y1="571" x2="815" y2="571" class="ownership"/>
+  <text x="830" y="577" class="small">Ownership relationship</text>
+</svg>
