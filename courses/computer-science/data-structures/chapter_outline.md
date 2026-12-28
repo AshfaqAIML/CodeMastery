@@ -148,11 +148,11 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** hash functions; chaining and probing; load factor; key design.
 - **Lessons:**
-  - 1. Hash Function Intuition *(planned)*
-  - 2. Collisions: Chaining versus Probing *(planned)*
-  - 3. Load Factor and Resizing *(planned)*
-  - 4. Maps, Sets and Multisets *(planned)*
-  - 5. Hash Tables in the Wild *(planned)*
+  - 1. Hash Function Intuition *(completed)*
+  - 2. Collisions: Chaining versus Probing *(completed)*
+  - 3. Load Factor and Resizing *(completed)*
+  - 4. Maps, Sets and Multisets *(completed)*
+  - 5. Hash Tables in the Wild *(completed)*
 - **Practical work:** Learners build a hash map from scratch, break it with adversarial keys, then improve the hash and re-measure.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 5 (Stacks and Queues in Depth)
