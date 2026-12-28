@@ -38,6 +38,9 @@ By the end of this lesson, you should be able to:
 
 ## What should a project track?
 
+![Project paths pass through .gitignore rules: generated logs and local environment values are ignored, a safe .env.example is retained, and already tracked paths are not affected.](./04-gitignore-pattern-map.svg)
+
+
 A repository should normally contain files that are needed to understand, build, test or maintain the project.
 
 Examples of files that usually belong in version control:
