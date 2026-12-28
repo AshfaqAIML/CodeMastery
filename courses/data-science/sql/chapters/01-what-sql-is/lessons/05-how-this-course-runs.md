@@ -117,10 +117,10 @@ If PostgreSQL reports that the database already exists, do not create another on
 In `psql`, switch to the new database with:
 
 ```text
-\\c sql_course
+\c sql_course
 ```
 
-The `\\c` command is a **psql meta-command**, not SQL. Meta-commands are instructions understood by the psql client itself, so they do not use the same syntax as SQL statements.
+The `\c` command is a **psql meta-command**, not SQL. Meta-commands are instructions understood by the psql client itself, so they do not use the same syntax as SQL statements.
 
 In pgAdmin, refresh the Databases list, select `sql_course`, and open its Query Tool. Make sure the Query Tool is connected to `sql_course` before creating tables.
 
@@ -290,7 +290,7 @@ Do not solve a connection problem by disabling database authentication or exposi
 2. Why do we create a separate `sql_course` database?
 3. Which command confirms the database to which your current session is connected?
 4. Why must the `users` table be created before the `orders` table in this example?
-5. Is `\\c sql_course` SQL?
+5. Is `\c sql_course` SQL?
 6. What should the JOIN preview return?
 7. What is the purpose of saving your queries in a `.sql` file?
 8. Why should you predict the result before running a query?
