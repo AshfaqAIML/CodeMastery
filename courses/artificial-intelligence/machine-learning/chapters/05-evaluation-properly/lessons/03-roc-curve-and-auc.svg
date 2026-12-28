@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" role="img" aria-labelledby="title desc">
+  <title id="title">ROC curve and area under the curve</title>
+  <desc id="desc">A receiver operating characteristic curve plots true-positive rate against false-positive rate. A curved model line rises toward the ideal upper-left corner and sits above the diagonal random-ranking line.</desc>
+  <rect width="900" height="590" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">A ROC curve compares two error rates</text>
+  <g stroke="#cbd5e1" stroke-width="1">
+    <path d="M150 470 H760 M150 390 H760 M150 310 H760 M150 230 H760 M150 150 H760"/>
+    <path d="M150 150 V470 M272 150 V470 M394 150 V470 M516 150 V470 M638 150 V470 M760 150 V470"/>
+  </g>
+  <path d="M150 470 V145 M150 470 H770" stroke="#334155" stroke-width="3" fill="none"/>
+  <path d="M150 470 L760 150" stroke="#64748b" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+  <path d="M150 470 C195 365 230 290 310 245 C410 188 505 165 760 150" stroke="#2563eb" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M150 470 L150 470 C195 365 230 290 310 245 C410 188 505 165 760 150 L760 470 Z" fill="#93c5fd" opacity="0.22"/>
+  <circle cx="310" cy="245" r="7" fill="#2563eb"/><circle cx="505" cy="165" r="7" fill="#2563eb"/><circle cx="760" cy="150" r="7" fill="#2563eb"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#334155">
+    <text x="150" y="500" text-anchor="middle">0</text><text x="455" y="500" text-anchor="middle">0.5</text><text x="760" y="500" text-anchor="middle">1</text>
+    <text x="122" y="476" text-anchor="end">0</text><text x="122" y="315" text-anchor="end">0.5</text><text x="122" y="157" text-anchor="end">1</text>
+    <text x="455" y="545" text-anchor="middle" font-size="18" font-weight="700">False-positive rate</text>
+    <text x="55" y="310" transform="rotate(-90 55 310)" text-anchor="middle" font-size="18" font-weight="700">True-positive rate</text>
+  </g>
+  <text x="185" y="180" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#166534">Ideal corner (0, 1)</text>
+  <path d="M280 185 L170 155" stroke="#166534" stroke-width="2" fill="none"/>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#334155">
+    <path d="M570 75 H620" stroke="#2563eb" stroke-width="5"/><text x="630" y="81">Example model</text>
+    <path d="M570 105 H620" stroke="#64748b" stroke-width="3" stroke-dasharray="8 6"/><text x="630" y="111">Random ranking</text>
+  </g>
+  <text x="455" y="574" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#64748b">AUC summarises the area under the blue curve; it does not choose a threshold.</text>
+</svg>
