@@ -76,7 +76,7 @@ The result is:
 
 SQL reads the rows in orders, collects rows with the same user_id, and calculates COUNT(*) for each group.
 
-The important point is that the result has one row per distinct non-NULL grouping value. User ID 1 forms one group and user ID 2 forms another. Sara does not appear because no order row exists for her. GROUP BY cannot create a group for a customer that is not present in the input rows.
+The important point is that the result has one row per distinct grouping value. If NULL is present in the grouping column, those rows form one additional NULL group. User ID 1 forms one group and user ID 2 forms another. Sara does not appear because no order row exists for her. GROUP BY cannot create a group for a customer that is not present in the input rows.
 
 ## What Does One Output Row Represent?
 
@@ -157,6 +157,7 @@ You can group by a calculation rather than only a stored column. For example, yo
 ~~~sql
 SELECT
     CASE
+        WHEN total IS NULL THEN 'Unknown'
         WHEN total < 500 THEN 'Under 500'
         WHEN total < 1000 THEN '500 to 999.99'
         ELSE '1000 or more'
@@ -166,6 +167,7 @@ SELECT
 FROM orders
 GROUP BY
     CASE
+        WHEN total IS NULL THEN 'Unknown'
         WHEN total < 500 THEN 'Under 500'
         WHEN total < 1000 THEN '500 to 999.99'
         ELSE '1000 or more'
