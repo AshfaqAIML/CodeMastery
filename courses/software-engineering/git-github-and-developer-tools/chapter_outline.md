@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 19 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 23 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -140,10 +140,10 @@ Learners who complete the course will be able to:
   - Split work into reviewable PRs deliberately rather than by accident.
 - **Concepts:** issues; pull requests; review etiquette; small changes.
 - **Lessons:**
-  - 1. Issues: Where Work Is Described *(planned)*
-  - 2. Pull Requests: Where Work Is Judged *(planned)*
-  - 3. Reviewing Code like a Professional *(planned)*
-  - 4. Keeping Changes Small *(planned)*
+  - 1. Issues: Where Work Is Described *(completed)*
+  - 2. Pull Requests: Where Work Is Judged *(completed)*
+  - 3. Reviewing Code like a Professional *(completed)*
+  - 4. Keeping Changes Small *(completed)*
 - **Practical work:** Learners exchange three real pull requests and reviews on a shared sandbox project, with review checklists.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 5 (Remote Work and GitHub)
