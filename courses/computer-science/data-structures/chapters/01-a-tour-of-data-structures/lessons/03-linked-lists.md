@@ -96,3 +96,10 @@ Each node has a `prev` and `next` pointer, enabling backward traversal and O(1) 
 ![Singly linked nodes store a next reference, while doubly linked nodes store both previous and next references.](./03-singly-vs-doubly-linked.svg)
 
 **Explore in 3D:** [Open the interactive linked-list simulation](../interactive-3d-playground.html#list). Add and remove nodes, search for values and rotate the 3D view to follow the links.
+
+
+## Guided Visual Walkthrough
+
+Follow a six-step visual sequence that builds this lesson one idea at a time. Each step synchronises an isometric SVG scene with its explanation, learning goal, observation and takeaway. Use Previous and Next to control the sequence, Replay to restart, or Auto play to watch the sequence advance. Keyboard controls are available: Left and Right arrows move between steps, Space toggles play/pause, and Home restarts the lesson.
+
+[Open the guided visual walkthrough for Linked Lists](../guided-visual-lessons.html?lesson=lists). The guided experience is self-contained and does not require a 3D library or external runtime. The existing static SVG diagrams above remain available as a fallback, and the original [free-exploration 3D playground](../interactive-3d-playground.html) is retained as an optional companion.
