@@ -63,6 +63,8 @@ Opening only one file is useful for a quick inspection. For regular development,
 
 Avoid opening a parent folder that contains unrelated personal files or many unrelated repositories. A focused workspace makes search results and project settings easier to understand.
 
+![The VS Code workbench groups navigation, editing, terminal, source control, problems and debugging.](./editor-workbench-map.svg)
+
 ## Learn the main areas of VS Code
 
 The main VS Code window is called the **workbench**. Important areas include:
