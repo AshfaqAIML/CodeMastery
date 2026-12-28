@@ -42,7 +42,7 @@ You should understand commits, branches, `HEAD`, reset and revert. Lesson 2 show
 
 A **reference log**, usually shortened to **reflog**, records updates to local Git references. A reference is a name that points to a commit, such as a branch name or `HEAD`.
 
-The main reflog for `HEAD) records recent movements of the currently checked-out position. These movements can include committing, switching branches, resetting and other operations that update `HEAD). Individual local branches can also have their own reflogs when enabled.
+The main reflog for `HEAD` records recent movements of the currently checked-out position. These movements can include committing, switching branches, resetting and other operations that update `HEAD`. Individual local branches can also have their own reflogs when enabled.
 
 Unlike `git log`, which displays commits reachable from the selected history, the reflog can show where a local reference pointed before it moved. That is why it can reveal a commit that is no longer reachable from the current branch tip.
 
@@ -243,7 +243,7 @@ When you suspect a commit is lost:
 
 1. Stop making new commits and avoid more resets.
 2. Do not run cleanup or garbage-collection commands manually.
-3. Inspect `git status), `git log) and `git reflog`.
+3. Inspect `git status`, `git log` and `git reflog`.
 4. Identify the candidate commit by its message and content.
 5. Create a rescue branch at the candidate hash.
 6. Verify the recovered files and compare histories.
@@ -288,7 +288,7 @@ A correct explanation notes that the rescue branch creates a new reference to th
 
 The reflog records recent movements of local references such as HEAD and branches. It can help locate a commit that disappeared from the current branch after a reset, branch deletion or other reference movement.
 
-Inspect with `git reflog), verify a candidate with `git show), and create a rescue branch at the confirmed commit hash. Do not immediately reset the current branch. Reflog entries are local, temporary and do not record every uncommitted edit, so they are a recovery aid rather than a backup system.
+Inspect with `git reflog`, verify a candidate with `git show`, and create a rescue branch at the confirmed commit hash. Do not immediately reset the current branch. Reflog entries are local, temporary and do not record every uncommitted edit, so they are a recovery aid rather than a backup system.
 
 ## Key terminology
 
@@ -307,7 +307,7 @@ Inspect with `git reflog), verify a candidate with `git show), and create a resc
 ## Knowledge check
 
 1. What does the reflog record?
-2. How is `git reflog) different from `git log)?
+2. How is `git reflog` different from `git log`?
 3. What does `HEAD@{2}` mean?
 4. Why should you use a commit hash rather than an old reflog index after further commands?
 5. How can you inspect a candidate commit before recovering it?
