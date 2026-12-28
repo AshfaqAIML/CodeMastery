@@ -235,7 +235,7 @@ Assume the simplified record uses:
 Add the pieces:
 
 \[
-8 + 1 + 4 + 1 + 10 + 1 + 17 + 2 = 44\text{ bytes}
+8 + 1 + 4 + 1 + 1 + 10 + 1 + 17 + 2 = 45\text{ bytes}
 \]
 
 The record is approximately 44 bytes in this teaching model.
@@ -247,7 +247,7 @@ Notice what happened: the five visible column values used 34 bytes, but the stor
 Suppose the email field is replaced by a 70-byte value. Under the same simplified assumptions, the record becomes:
 
 \[
-8 + 1 + 4 + 1 + 10 + 1 + 70 + 2 = 97\text{ bytes}
+8 + 1 + 4 + 1 + 1 + 10 + 1 + 70 + 2 = 98\text{ bytes}
 \]
 
 The record has grown by 53 bytes because the variable-length email value grew by 53 bytes.
@@ -261,7 +261,7 @@ Suppose the discount is unknown rather than equal to 10. In our simplified examp
 The record size becomes approximately:
 
 \[
-44 - 2 = 42\text{ bytes}
+45 - 2 = 43\text{ bytes}
 \]
 
 This is a simplifying assumption. Actual engines may reserve or arrange space for null fields differently, particularly for fixed-length values. Do not use this exercise to predict the exact bytes of a real database record.
