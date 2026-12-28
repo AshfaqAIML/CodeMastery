@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">PostgreSQL crash recovery timeline</title>
+  <desc id="desc">A four-stage timeline showing a checkpoint and redo location, WAL records after the checkpoint, an unexpected crash before all data pages are flushed, and startup recovery reading pg_control and replaying WAL forward. A committed transaction remains visible; an incomplete transaction is not treated as committed because transaction status and MVCC determine visibility.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="18" y="18" width="1164" height="724" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="54" y="66" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Crash recovery: checkpoint → WAL REDO → consistent state</text>
+  <text x="54" y="101" font-family="Arial, sans-serif" font-size="17" fill="#475569">Conceptual sequence — LSN values and events are illustrative.</text>
+
+  <rect x="54" y="140" width="250" height="208" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="78" y="177" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#075985">1. Checkpoint</text>
+  <rect x="80" y="199" width="198" height="54" rx="9" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="179" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Checkpoint record</text>
+  <text x="179" y="241" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155">REDO starts at LSN 1000</text>
+  <text x="80" y="283" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">Earlier dirty pages are</text>
+  <text x="80" y="305" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">already flushed to data files.</text>
+  <text x="80" y="328" font-family="Arial, sans-serif" font-size="13" fill="#475569">Checkpoint is not a commit.</text>
+
+  <line x1="310" y1="244" x2="338" y2="244" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="350" y="140" width="250" height="208" rx="16" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+  <text x="374" y="177" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#3f6212">2. WAL continues</text>
+  <rect x="376" y="198" width="198" height="40" rx="8" fill="#ffffff" stroke="#84cc16"/>
+  <text x="475" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">Update T1 · LSN 1100</text>
+  <rect x="376" y="247" width="198" height="40" rx="8" fill="#ffffff" stroke="#84cc16"/>
+  <text x="475" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">COMMIT T1 · LSN 1180</text>
+  <rect x="376" y="296" width="198" height="34" rx="8" fill="#ffffff" stroke="#84cc16"/>
+  <text x="475" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#0f172a">Update T2 · no COMMIT</text>
+
+  <line x1="606" y1="244" x2="634" y2="244" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="646" y="140" width="220" height="208" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="670" y="177" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#991b1b">3. Crash</text>
+  <circle cx="756" cy="239" r="36" fill="#ffffff" stroke="#ef4444" stroke-width="3"/>
+  <path d="M741 224 L771 254 M771 224 L741 254" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="756" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">Some data pages may</text>
+  <text x="756" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">still be behind the WAL.</text>
+
+  <line x1="872" y1="244" x2="900" y2="244" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="912" y="140" width="234" height="208" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="936" y="177" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#5b21b6">4. Startup REDO</text>
+  <rect x="938" y="198" width="182" height="43" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="1029" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">Read pg_control</text>
+  <rect x="938" y="252" width="182" height="43" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="1029" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">Find redo LSN</text>
+  <text x="1029" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155">Replay WAL forward</text>
+
+  <rect x="54" y="390" width="1092" height="126" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="82" y="428" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">What REDO restores</text>
+  <text x="82" y="460" font-family="Arial, sans-serif" font-size="16" fill="#334155">Required page changes are replayed so data files catch up with the WAL sequence.</text>
+  <text x="82" y="488" font-family="Arial, sans-serif" font-size="16" fill="#334155">Full-page images can help reconstruct a page if a write was interrupted.</text>
+
+  <rect x="54" y="542" width="526" height="156" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="82" y="580" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#166534">Transaction T1 — committed</text>
+  <text x="82" y="615" font-family="Arial, sans-serif" font-size="16" fill="#14532d">A commit record exists in the recovered WAL.</text>
+  <text x="82" y="645" font-family="Arial, sans-serif" font-size="16" fill="#14532d">Its changes are visible as committed results.</text>
+  <text x="82" y="674" font-family="Arial, sans-serif" font-size="14" fill="#166534">REDO restores pages; commit status establishes outcome.</text>
+
+  <rect x="614" y="542" width="532" height="156" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="642" y="580" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9a3412">Transaction T2 — incomplete</text>
+  <text x="642" y="615" font-family="Arial, sans-serif" font-size="16" fill="#7c2d12">No successful commit record exists.</text>
+  <text x="642" y="645" font-family="Arial, sans-serif" font-size="16" fill="#7c2d12">MVCC and transaction status keep its work</text>
+  <text x="642" y="674" font-family="Arial, sans-serif" font-size="16" fill="#7c2d12">from appearing as committed data.</text>
+</svg>
