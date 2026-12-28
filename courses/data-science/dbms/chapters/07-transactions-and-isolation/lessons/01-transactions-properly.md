@@ -61,6 +61,9 @@ The transaction creates a single boundary around the related changes.
 
 ### What is a transaction?
 
+![Transaction lifecycle and recovery paths](./01-transaction-lifecycle.svg)
+
+
 A **transaction** is a sequence of database operations treated as one logical unit of work.
 
 The transaction has a beginning and an ending. Before the ending, its changes are not yet a successfully completed unit. At the ending, one of two broad outcomes is chosen:
