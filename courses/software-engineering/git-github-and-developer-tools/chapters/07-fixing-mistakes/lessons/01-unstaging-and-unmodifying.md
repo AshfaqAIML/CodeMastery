@@ -302,7 +302,7 @@ In a practice repository, create two tracked files and one new file. Make edits 
 
 After unstaging a tracked file, it should remain modified in the working tree. After unstaging a newly created file, it should appear as untracked. When a file is staged and then edited again, `git diff` should show the later unstaged changes and `git diff --staged` should show the earlier staged version.
 
-The final restore command should leave the named tracked file matching `HEAD) in both the index and working tree. Other paths should not change. If the command affected a path you did not intend, stop and inspect rather than running more recovery commands.
+The final restore command should leave the named tracked file matching `HEAD` in both the index and working tree. Other paths should not change. If the command affected a path you did not intend, stop and inspect rather than running more recovery commands.
 
 ## Common mistakes
 
@@ -352,9 +352,9 @@ Use interactive patch mode when only selected pieces should be restored. Always 
 ### Expected answers
 
 1. Working tree, staging area/index and committed repository history.
-2. It restores the index copy from `HEAD), so the file is unstaged while its working-tree edits remain.
+2. It restores the index copy from `HEAD`, so the file is unstaged while its working-tree edits remain.
 3. No. It normally becomes untracked and remains in the project folder.
-4. The first shows unstaged differences between working tree and index; the second shows staged differences between index and `HEAD).
+4. The first shows unstaged differences between working tree and index; the second shows staged differences between index and `HEAD`.
 5. From the index, replacing the working-tree copy.
 6. It restores both the index and working-tree versions of that path from the current commit.
 7. No. It restores a path's content but does not move the current branch pointer.
