@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+  <title id="title">How a LEFT JOIN preserves the left table</title>
+  <desc id="desc">Three user rows are preserved. Two users match order rows, while Sara has no order and receives NULL values in the order columns.</desc>
+  <defs>
+    <style>
+      .heading{font:700 25px Arial,sans-serif;fill:#172554}
+      .sub{font:16px Arial,sans-serif;fill:#475569}
+      .header{font:700 17px Arial,sans-serif;fill:#fff}
+      .cell{font:16px Arial,sans-serif;fill:#0f172a}
+      .muted{font:italic 15px Arial,sans-serif;fill:#64748b}
+      .label{font:700 16px Arial,sans-serif;fill:#1e293b}
+      .left{fill:#dbeafe;stroke:#2563eb;stroke-width:2}
+      .right{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .null{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .line{stroke:#64748b;stroke-width:2;fill:none}
+      .divider{stroke:#cbd5e1;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1100" height="570" rx="18" fill="#f8fafc"/>
+  <text x="48" y="54" class="heading">LEFT JOIN: keep every user, attach orders when they match</text>
+  <text x="48" y="83" class="sub">The users table is on the left. The orders table is on the right.</text>
+
+  <rect x="48" y="118" width="430" height="54" rx="10" fill="#1d4ed8"/>
+  <text x="263" y="152" text-anchor="middle" class="header">users (left table)</text>
+  <rect x="622" y="118" width="430" height="54" rx="10" fill="#15803d"/>
+  <text x="837" y="152" text-anchor="middle" class="header">orders (right table)</text>
+
+  <g>
+    <rect x="48" y="184" width="430" height="62" class="left"/>
+    <rect x="48" y="246" width="430" height="62" class="left"/>
+    <rect x="48" y="308" width="430" height="62" class="left"/>
+    <text x="78" y="222" class="cell">id 1 · Amina</text>
+    <text x="78" y="284" class="cell">id 2 · Bilal</text>
+    <text x="78" y="346" class="cell">id 3 · Sara</text>
+  </g>
+  <g>
+    <rect x="622" y="184" width="430" height="62" class="right"/>
+    <rect x="622" y="246" width="430" height="62" class="right"/>
+    <rect x="622" y="308" width="430" height="62" class="right"/>
+    <text x="652" y="222" class="cell">id 1 · user_id 1 · 249.00</text>
+    <text x="652" y="284" class="cell">id 2 · user_id 1 · 1299.00</text>
+    <text x="652" y="346" class="cell">id 3 · user_id 2 · 499.00</text>
+  </g>
+  <path d="M478 215 C535 215 565 215 622 215" class="line"/>
+  <path d="M478 215 C535 215 565 277 622 277" class="line"/>
+  <path d="M478 277 C535 277 565 339 622 339" class="line"/>
+  <path d="M478 339 C535 339 565 404 622 404" class="line" opacity="0"/>
+  <text x="550" y="196" text-anchor="middle" class="muted">ON users.id = orders.user_id</text>
+  <text x="550" y="365" text-anchor="middle" class="muted">no matching order</text>
+
+  <rect x="48" y="408" width="1004" height="112" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="72" y="440" class="label">Result includes every user:</text>
+  <text x="72" y="474" class="cell">Amina → Order 1 and Order 2</text>
+  <text x="72" y="503" class="cell">Bilal → Order 3</text>
+  <rect x="625" y="454" width="392" height="45" rx="8" class="null"/>
+  <text x="821" y="482" text-anchor="middle" class="label">Sara → order columns are NULL</text>
+</svg>
