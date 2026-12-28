@@ -105,3 +105,8 @@ A learner has mastered this chapter when they can:
 - C++ std::vector reference: https://en.cppreference.com/w/cpp/container/vector
 - NumPy array fundamentals: https://numpy.org/doc/stable/user/basics.html
 - Ulrich Drepper, *What Every Programmer Should Know About Memory*: https://people.freebsd.org/~lstewart/articles/cpumemory.pdf
+
+
+## Visual Learning Lab
+
+This chapter now includes fifteen original lesson-specific SVG diagrams (three per lesson), embedded directly in the five learner-facing Markdown files with relative asset paths. Open the [interactive Arrays in Depth 3D lab](./arrays-3d-lab.html) to experiment with indexed reads and updates, insertion and deletion shifts, append and pop, search, traversal, length versus capacity, geometric resizing, and row-major matrix offsets. The 3D view uses Three.js from a public CDN and therefore needs an internet connection; the static SVG diagrams and all lesson explanations remain available without it. The visual memory model is conceptual and does not claim to display physical RAM.
