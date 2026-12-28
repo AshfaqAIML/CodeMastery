@@ -1,0 +1,24 @@
+{
+  "course": {
+    "slug": "git-github-and-developer-tools",
+    "name": "Git, GitHub & Developer Tools",
+    "tagline": "Version control and the modern dev toolkit.",
+    "description": "A complete beginner-to-professional Git and GitHub course covering version control, the Git object model, daily workflow, branches, remotes, pull requests, code review, recovery, history conventions, developer tooling and a practical capstone. Includes 10 chapters and 39 lessons.",
+    "icon": "GitBranch",
+    "color": "oklch(0.75 0.16 85)",
+    "category": "Career",
+    "order": 72,
+    "status": "COMPLETE"
+  },
+  "domain": "software-engineering",
+  "codeLang": "bash",
+  "defaultTags": [
+    "git",
+    "github",
+    "version-control",
+    "developer-tools",
+    "software-engineering"
+  ],
+  "minutesDefault": 20,
+  "sourceType": "canonical-markdown"
+}
