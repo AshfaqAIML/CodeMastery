@@ -30,6 +30,9 @@ The goal is not to memorise commands without understanding them. The goal is to 
 
 ## Learning objectives
 
+![Six-step Git routine: inspect status, inspect differences, stage selected files, review staged differences, commit and verify the result.](./01-core-loop-flow.svg)
+
+
 By the end of this lesson, you should be able to:
 
 - Run the everyday Git cycle in the correct order.
