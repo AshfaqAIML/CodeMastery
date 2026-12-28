@@ -283,3 +283,16 @@ A dynamic array combines indexed access with managed growth. It tracks logical l
 - Python list methods: https://docs.python.org/3/tutorial/datastructures.html
 - C++ std::vector: https://en.cppreference.com/w/cpp/container/vector
 - Open Data Structures: https://opendatastructures.org/
+
+
+## Visual Learning Lab
+
+The following original diagrams reinforce the lesson concepts. They are embedded as portable relative SVG assets so they render in GitHub Markdown and can be resolved by the later website importer.
+
+![Concept diagram for 03 dynamic arrays and resizing](03-length-capacity.svg)
+
+![Worked visual model for 03 dynamic arrays and resizing](03-geometric-growth.svg)
+
+![Operation and layout illustration for 03 dynamic arrays and resizing](03-insertion-shift.svg)
+
+**Interactive experiment:** [Open the Arrays in Depth 3D lab](../arrays-3d-lab.html). Live length versus allocated capacity, geometric growth, and safe right-to-left insertion. The lab uses a Three.js CDN for its 3D view; the static SVGs and lesson explanations remain available if the external library cannot load.
