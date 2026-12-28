@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (1 published lesson preserved; 11 completed manuscripts; 27 lessons planned).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (1 published lesson preserved; 15 completed manuscripts; 23 lessons planned).
 
 Master Git, GitHub, and the developer toolchain — branching, merging, pull requests, code review, and the tools that make modern engineering collaboration possible.
 
@@ -13,7 +13,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 | Domain | `software-engineering` |
 | Course slug (permanent) | `git-github-and-developer-tools` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 1 published intro lesson preserved verbatim; Chapters 1–3 manuscripts complete |
+| Site status | COMING SOON — 1 published intro lesson preserved verbatim; Chapters 1–4 manuscripts complete |
 | Tagline | Version control and the modern dev toolkit. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
@@ -31,7 +31,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (10 chapters, 39 lessons). 1 introductory lesson is already published on the website and preserved verbatim here (marked `published`). The other three lessons in Chapter 1, all four lessons in Chapter 2 and all four lessons in Chapter 3 now have complete learner-facing manuscripts (11 lessons marked `completed`). The remaining 27 lessons are still `planned`: each file records what must be taught, in what sequence, and with which activities. Chapters 1–3 are manuscript-complete, but the course remains `coming soon` until its remaining chapters are written and the publication process is completed.
+The curriculum is fully designed (10 chapters, 39 lessons). 1 introductory lesson is already published on the website and preserved verbatim here (marked `published`). The other three lessons in Chapter 1 and all four lessons in each of Chapters 2, 3 and 4 now have complete learner-facing manuscripts (15 lessons marked `completed`). The remaining 23 lessons are still `planned`: each file records what must be taught, in what sequence, and with which activities. Chapters 1–4 are manuscript-complete, but the course remains `coming soon` until its remaining chapters are written and the publication process is completed.
 
 ## Chapter-Generation Instructions
 
