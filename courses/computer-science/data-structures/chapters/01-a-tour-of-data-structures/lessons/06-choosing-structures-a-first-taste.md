@@ -219,3 +219,11 @@ You are ready for the next chapter when you can justify your choices in terms of
 - Mark Allen Weiss, *Data Structures and Algorithm Analysis* — comparisons of structure operations and their costs.
 - Pat Morin, *Open Data Structures* — free explanations and implementations: https://opendatastructures.org/
 - The next chapters in this course — detailed lessons on complexity, arrays, linked lists, stacks, queues and trees.
+
+## Visual Learning Lab
+
+![A workload-first decision map connects common operation needs with suitable introductory data structures.](./06-operation-workload-decision-map.svg)
+
+![A comparison matrix shows the main strengths and trade-offs of arrays, linked lists, stacks, queues and trees.](./06-structure-tradeoff-matrix.svg)
+
+**Explore in 3D:** [Open the interactive playground](../interactive-3d-playground.html#array). Switch among structures and compare how the same insert, remove and search actions behave.
