@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">How a SQL table maps to physical database storage</title>
+  <desc id="desc">A CREATE TABLE statement creates logical catalog metadata and a table object. The DBMS then maps the table and its index to product-specific storage. PostgreSQL uses relation files and auxiliary structures; MySQL InnoDB may use file-per-table or shared tablespaces. The diagram is a conceptual comparison, not a literal file layout.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+    <style>
+      .title{font:700 26px Arial,sans-serif;fill:#101828}
+      .section{font:700 19px Arial,sans-serif;fill:#101828}
+      .label{font:700 16px Arial,sans-serif;fill:#101828}
+      .body{font:14px Arial,sans-serif;fill:#344054}
+      .tiny{font:12px Arial,sans-serif;fill:#475467}
+      .panel{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}
+      .logical{fill:#eff6ff;stroke:#60a5fa;stroke-width:2}
+      .catalog{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .pg{fill:#ecfdf3;stroke:#16a34a;stroke-width:2}
+      .mysql{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2}
+      .file{fill:#ffffff;stroke:#64748b;stroke-width:1.5}
+      .arrow{fill:none;stroke:#344054;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="48" y="52" class="title">One SQL table, several possible storage arrangements</text>
+  <text x="48" y="80" class="body">The DBMS connects logical object names to physical storage it manages.</text>
+
+  <rect x="48" y="112" width="260" height="112" rx="14" class="logical"/>
+  <text x="178" y="147" class="label" text-anchor="middle">SQL statement</text>
+  <text x="178" y="177" class="body" text-anchor="middle">CREATE TABLE orders (...)</text>
+  <text x="178" y="201" class="tiny" text-anchor="middle">Logical table definition</text>
+
+  <path d="M308 168 H420" class="arrow"/>
+
+  <rect x="428" y="112" width="344" height="112" rx="14" class="catalog"/>
+  <text x="600" y="147" class="label" text-anchor="middle">DBMS metadata</text>
+  <text x="600" y="177" class="body" text-anchor="middle">Object name, columns, indexes,</text>
+  <text x="600" y="198" class="body" text-anchor="middle">storage identifiers and options</text>
+
+  <path d="M772 168 H884" class="arrow"/>
+
+  <rect x="892" y="112" width="260" height="112" rx="14" class="panel"/>
+  <text x="1022" y="147" class="label" text-anchor="middle">Storage engine</text>
+  <text x="1022" y="177" class="body" text-anchor="middle">Chooses product rules</text>
+  <text x="1022" y="198" class="tiny" text-anchor="middle">and allocated storage</text>
+
+  <path d="M1022 224 V266 H330 V304" class="arrow"/>
+  <path d="M1022 266 H870 V304" class="arrow"/>
+
+  <rect x="48" y="304" width="546" height="390" rx="16" class="pg"/>
+  <text x="78" y="344" class="section">PostgreSQL (built-in heap storage)</text>
+  <text x="78" y="372" class="tiny">Relations use internal filenodes; supporting structures may accompany them.</text>
+
+  <rect x="78" y="402" width="486" height="66" rx="10" class="file"/>
+  <text x="321" y="430" text-anchor="middle" class="label">Table relation</text>
+  <text x="321" y="451" text-anchor="middle" class="body">Main data file + possible numbered segments</text>
+
+  <rect x="78" y="482" width="230" height="60" rx="9" class="file"/>
+  <text x="193" y="508" text-anchor="middle" class="label">Index relation</text>
+  <text x="193" y="529" text-anchor="middle" class="tiny">Separate index storage</text>
+
+  <rect x="326" y="482" width="238" height="60" rx="9" class="file"/>
+  <text x="445" y="508" text-anchor="middle" class="label">Auxiliary files</text>
+  <text x="445" y="529" text-anchor="middle" class="tiny">FSM / VM / other forks</text>
+
+  <rect x="78" y="556" width="486" height="58" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="321" y="580" text-anchor="middle" class="label">Optional tablespace</text>
+  <text x="321" y="601" text-anchor="middle" class="tiny">Can place the relation in an approved location</text>
+
+  <text x="78" y="651" class="tiny">Large values may use a related TOAST table.</text>
+
+  <rect x="606" y="304" width="546" height="390" rx="16" class="mysql"/>
+  <text x="636" y="344" class="section">MySQL InnoDB</text>
+  <text x="636" y="372" class="tiny">Tables and indexes are organised through InnoDB tablespaces.</text>
+
+  <rect x="636" y="402" width="486" height="72" rx="10" class="file"/>
+  <text x="879" y="430" text-anchor="middle" class="label">File-per-table tablespace</text>
+  <text x="879" y="453" text-anchor="middle" class="body">orders.ibd — table data and associated indexes</text>
+
+  <rect x="636" y="490" width="230" height="72" rx="10" class="file"/>
+  <text x="751" y="518" text-anchor="middle" class="label">System tablespace</text>
+  <text x="751" y="541" text-anchor="middle" class="tiny">Shared data files, e.g. ibdata1</text>
+
+  <rect x="892" y="490" width="230" height="72" rx="10" class="file"/>
+  <text x="1007" y="518" text-anchor="middle" class="label">General tablespace</text>
+  <text x="1007" y="541" text-anchor="middle" class="tiny">Shared by multiple tables</text>
+
+  <rect x="636" y="580" width="486" height="58" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="879" y="604" text-anchor="middle" class="label">The chosen layout depends on configuration</text>
+  <text x="879" y="625" text-anchor="middle" class="tiny">Not every table is guaranteed its own .ibd file.</text>
+
+  <text x="48" y="728" class="tiny">Conceptual comparison only. Never rename, delete, copy or edit live database files manually.</text>
+</svg>

@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · status: **coming soon** (catalog stub — 3 published intro lessons preserved verbatim).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 20 completed manuscripts · 24 planned lessons · site status: **coming soon**.
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -27,11 +27,11 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; completed lessons hold finished manuscripts; planned lessons hold the generation spec. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapter 1 and Chapter 2 are complete at manuscript level. Chapter 3 is complete at manuscript level, with all four learner-facing lessons completed. Chapter 4 is complete at manuscript level, with all four learner-facing lessons completed. Chapter 5 is complete at manuscript level: all four learner-facing lessons are completed. Chapter 6 is in progress: Lessons 1 and 2 are completed learner-facing manuscripts; Lessons 3 and 4 remain planned. The remaining 24 lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
 
 ## Chapter-Generation Instructions
 
@@ -69,4 +69,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; the 3 published intro lessons carry status `published`. A file's existence never implies completion.
+Planned lessons here carry status `planned`; completed manuscripts carry status `completed`; the 3 live intro lessons carry status `published`. A file's existence never implies completion.

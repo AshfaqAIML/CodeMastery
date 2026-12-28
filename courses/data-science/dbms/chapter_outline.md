@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 20 completed manuscripts; 24 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,11 +41,11 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** files vs database systems; concurrency and recovery; database families.
 - **Lessons:**
-  - 1. What a DBMS Is, and Why It Isn't Just a File *(planned)*
+  - 1. What a DBMS Is, and Why It Isn't Just a File *(completed)*
   - 2. Normalization *(published)*
   - 3. ACID and Transactions *(published)*
   - 4. Indexing *(published)*
-  - 5. A Tour of Database Types *(planned)*
+  - 5. A Tour of Database Types *(completed)*
 - **Practical work:** Learners attempt a multi-user update on a shared CSV and record the corruption, then repeat it on a real database.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
@@ -62,10 +62,10 @@ Learners who complete the course will be able to:
   - Explain how a database caches pages and why repeated reads are much faster.
 - **Concepts:** pages and files; record layout; disk vs memory; buffering.
 - **Lessons:**
-  - 1. From Files to Pages *(planned)*
-  - 2. Rows and Records on Disk *(planned)*
-  - 3. How Tables Live on Disk *(planned)*
-  - 4. The Buffer Pool, Gently *(planned)*
+  - 1. From Files to Pages *(completed)*
+  - 2. Rows and Records on Disk *(completed)*
+  - 3. How Tables Live on Disk *(completed)*
+  - 4. The Buffer Pool, Gently *(completed)*
 - **Practical work:** Learners compute how many rows fit on a page for a fixed schema and predict read counts for a scan.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (What a DBMS Is)
@@ -82,10 +82,10 @@ Learners who complete the course will be able to:
   - Get one-to-one, one-to-many and many-to-many right with join tables.
 - **Concepts:** entities and relationships; primary and foreign keys; ER diagrams; cardinality.
 - **Lessons:**
-  - 1. Entities and Relationships *(planned)*
-  - 2. Keys: Primary and Foreign *(planned)*
-  - 3. ER Diagrams, Read and Drawn *(planned)*
-  - 4. Cardinality in Practice *(planned)*
+  - 1. Entities and Relationships *(completed)*
+  - 2. Keys: Primary and Foreign *(completed)*
+  - 3. ER Diagrams, Read and Drawn *(completed)*
+  - 4. Cardinality in Practice *(completed)*
 - **Practical work:** Learners model a real business brief (a clinic, a store, a school) and defend every table and key.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 2 (How Databases Store Data)
@@ -102,10 +102,10 @@ Learners who complete the course will be able to:
   - Verify the normalised design against the anomaly checklist.
 - **Concepts:** redundancy and anomalies; 1NF to 3NF; denormalisation.
 - **Lessons:**
-  - 1. Why Redundancy Hurts *(planned)*
-  - 2. First to Third Normal Form *(planned)*
-  - 3. Denormalisation, Deliberately *(planned)*
-  - 4. Anomalies You Now Avoid *(planned)*
+  - 1. Why Redundancy Hurts *(completed)*
+  - 2. First to Third Normal Form *(completed)*
+  - 3. Denormalisation, Deliberately *(completed)*
+  - 4. Anomalies You Now Avoid *(completed)*
 - **Practical work:** Learners normalise a messy table through the forms step by step, then justify one deliberate denormalisation.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Relational Modelling)
@@ -122,10 +122,10 @@ Learners who complete the course will be able to:
   - Apply the standard tuning moves and measure each one.
 - **Concepts:** parse and plan; operators; query plans; tuning basics.
 - **Lessons:**
-  - 1. How a Query Gets Executed *(planned)*
-  - 2. The Operators That Do the Work *(planned)*
-  - 3. Reading Query Plans *(planned)*
-  - 4. Making Queries Faster *(planned)*
+  - 1. How a Query Gets Executed *(completed)*
+  - 2. The Operators That Do the Work *(completed)*
+  - 3. Reading Query Plans *(completed)*
+  - 4. Making Queries Faster *(completed)*
 - **Practical work:** Learners read real EXPLAIN output for five queries and predict which is slowest before timing them.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Normalisation, Properly)
@@ -142,8 +142,8 @@ Learners who complete the course will be able to:
   - Quantify the write and storage costs and stop over-indexing.
 - **Concepts:** index structure; B-trees; composite and covering indexes; write costs.
 - **Lessons:**
-  - 1. What an Index Is, Physically *(planned)*
-  - 2. B-Trees, the Workhorse *(planned)*
+  - 1. What an Index Is, Physically *(completed)*
+  - 2. B-Trees, the Workhorse *(completed)*
   - 3. Composite and Covering Indexes *(planned)*
   - 4. When Indexes Hurt *(planned)*
 - **Practical work:** Learners design indexes for a real query workload, then measure the write slowdown they introduced.

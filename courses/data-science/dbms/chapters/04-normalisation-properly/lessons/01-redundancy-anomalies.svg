@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title desc">
+  <title id="title">From a redundant flat table to separated relational tables</title>
+  <desc id="desc">The left side shows one enrolment table repeating learner, course and instructor information. Callouts identify update, insertion and deletion anomalies. The right side shows Learners, Courses, Instructors, Course Runs and Enrolments tables with keys and relationships.</desc>
+  <defs>
+    <style>
+      .title{font:700 27px Arial,sans-serif;fill:#0f172a}
+      .section{font:700 19px Arial,sans-serif;fill:#0f172a}
+      .tabletitle{font:700 15px Arial,sans-serif;fill:#0f172a}
+      .head{font:700 12px Arial,sans-serif;fill:#0f172a}
+      .cell{font:12px Arial,sans-serif;fill:#334155}
+      .note{font:13px Arial,sans-serif;fill:#334155}
+      .small{font:11px Arial,sans-serif;fill:#475569}
+      .key{font:700 11px Arial,sans-serif;fill:#1d4ed8}
+      .box{stroke-width:1.7}
+      .line{stroke:#64748b;stroke-width:1.8;fill:none}
+      .fkline{stroke:#334155;stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1240" height="760" rx="22" fill="#f8fafc"/>
+  <text x="620" y="42" text-anchor="middle" class="title">Why redundancy creates anomalies</text>
+  <text x="305" y="84" text-anchor="middle" class="section">One combined table</text>
+  <text x="920" y="84" text-anchor="middle" class="section">Facts separated by subject</text>
+
+  <!-- flat combined table -->
+  <rect x="35" y="105" width="540" height="340" rx="12" fill="#fff" stroke="#dc2626" class="box"/>
+  <rect x="35" y="105" width="540" height="34" rx="12" fill="#fee2e2"/>
+  <text x="305" y="128" text-anchor="middle" class="tabletitle">FLAT_ENROLMENTS — one row per enrolment</text>
+
+  <rect x="47" y="151" width="516" height="34" rx="5" fill="#e2e8f0"/>
+  <text x="55" y="172" class="head">Learner facts</text>
+  <text x="194" y="172" class="head">Course-run facts</text>
+  <text x="369" y="172" class="head">Instructor facts</text>
+  <text x="499" y="172" class="head">Event</text>
+  <path d="M183 151 V420 M360 151 V420 M490 151 V420" class="line"/>
+  <g class="cell">
+    <text x="55" y="207">101 Amina</text><text x="55" y="225">amina@…</text>
+    <text x="194" y="207">501 SQL-101</text><text x="194" y="225">SQL Foundations</text>
+    <text x="369" y="207">701 Sara</text><text x="369" y="225">sara@…</text>
+    <text x="499" y="207">501</text>
+    <path d="M47 238 H563" class="line"/>
+    <text x="55" y="260">101 Amina</text><text x="55" y="278">amina@…</text>
+    <text x="194" y="260">502 PY-101</text><text x="194" y="278">Python Basics</text>
+    <text x="369" y="260">702 Imran</text><text x="369" y="278">imran@…</text>
+    <text x="499" y="260">502</text>
+    <path d="M47 291 H563" class="line"/>
+    <text x="55" y="313">102 Bilal</text><text x="55" y="331">bilal@…</text>
+    <text x="194" y="313">501 SQL-101</text><text x="194" y="331">SQL Foundations</text>
+    <text x="369" y="313">701 Sara</text><text x="369" y="331">sara@…</text>
+    <text x="499" y="313">501</text>
+    <path d="M47 344 H563" class="line"/>
+    <text x="55" y="366">103 Hina</text><text x="55" y="384">hina@…</text>
+    <text x="194" y="366">501 SQL-101</text><text x="194" y="384">SQL Foundations</text>
+    <text x="369" y="366">701 Sara</text><text x="369" y="384">sara@…</text>
+    <text x="499" y="366">501</text>
+    <path d="M47 397 H563" class="line"/>
+  </g>
+  <text x="305" y="426" text-anchor="middle" class="small">The same learner, course and instructor facts are copied across rows.</text>
+
+  <!-- anomaly cards -->
+  <rect x="35" y="465" width="540" height="72" rx="10" fill="#fff1f2" stroke="#e11d48"/>
+  <text x="55" y="491" class="tabletitle" fill="#9f1239">UPDATE ANOMALY</text>
+  <text x="55" y="515" class="note">Change one email in several copies; missed rows disagree.</text>
+  <rect x="35" y="548" width="540" height="72" rx="10" fill="#fffbeb" stroke="#d97706"/>
+  <text x="55" y="574" class="tabletitle" fill="#92400e">INSERTION ANOMALY</text>
+  <text x="55" y="598" class="note">Cannot store a new course run without an enrolment row.</text>
+  <rect x="35" y="631" width="540" height="72" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="55" y="657" class="tabletitle" fill="#991b1b">DELETION ANOMALY</text>
+  <text x="55" y="681" class="note">Delete the final enrolment and course-run facts disappear.</text>
+
+  <!-- right normalized tables -->
+  <rect x="655" y="112" width="230" height="126" rx="10" fill="#dbeafe" stroke="#2563eb" class="box"/>
+  <rect x="655" y="112" width="230" height="30" rx="10" fill="#bfdbfe"/>
+  <text x="770" y="133" text-anchor="middle" class="tabletitle">LEARNERS</text>
+  <text x="675" y="163" class="key">PK</text><text x="714" y="163" class="cell">learner_id</text>
+  <text x="714" y="186" class="cell">learner_name</text>
+  <text x="714" y="209" class="cell">learner_email</text>
+
+  <rect x="945" y="112" width="230" height="126" rx="10" fill="#dcfce7" stroke="#15803d" class="box"/>
+  <rect x="945" y="112" width="230" height="30" rx="10" fill="#bbf7d0"/>
+  <text x="1060" y="133" text-anchor="middle" class="tabletitle">COURSES</text>
+  <text x="965" y="163" class="key">PK</text><text x="1004" y="163" class="cell">course_id</text>
+  <text x="1004" y="186" class="cell">course_code</text>
+  <text x="1004" y="209" class="cell">course_title</text>
+
+  <rect x="655" y="300" width="230" height="126" rx="10" fill="#fce7f3" stroke="#be185d" class="box"/>
+  <rect x="655" y="300" width="230" height="30" rx="10" fill="#fbcfe8"/>
+  <text x="770" y="321" text-anchor="middle" class="tabletitle">INSTRUCTORS</text>
+  <text x="675" y="351" class="key">PK</text><text x="714" y="351" class="cell">instructor_id</text>
+  <text x="714" y="374" class="cell">instructor_name</text>
+  <text x="714" y="397" class="cell">instructor_email</text>
+
+  <rect x="945" y="300" width="230" height="126" rx="10" fill="#fef3c7" stroke="#b45309" class="box"/>
+  <rect x="945" y="300" width="230" height="30" rx="10" fill="#fde68a"/>
+  <text x="1060" y="321" text-anchor="middle" class="tabletitle">COURSE_RUNS</text>
+  <text x="965" y="351" class="key">PK</text><text x="1004" y="351" class="cell">course_run_id</text>
+  <text x="965" y="374" class="key">FK</text><text x="1004" y="374" class="cell">course_id</text>
+  <text x="965" y="397" class="key">FK</text><text x="1004" y="397" class="cell">instructor_id</text>
+  <text x="1004" y="418" class="cell">term_code</text>
+
+  <rect x="800" y="500" width="280" height="145" rx="10" fill="#ede9fe" stroke="#6d28d9" class="box"/>
+  <rect x="800" y="500" width="280" height="30" rx="10" fill="#ddd6fe"/>
+  <text x="940" y="521" text-anchor="middle" class="tabletitle">ENROLMENTS</text>
+  <text x="823" y="556" class="key">PK/FK</text><text x="875" y="556" class="cell">learner_id</text>
+  <text x="823" y="580" class="key">PK/FK</text><text x="875" y="580" class="cell">course_run_id</text>
+  <text x="875" y="604" class="cell">enrolled_on</text>
+  <text x="875" y="628" class="cell">status</text>
+
+  <!-- connectors -->
+  <path class="fkline" d="M770 238 V270 H1060 V300"/>
+  <path class="fkline" d="M770 426 V470 H875 V500"/>
+  <path class="fkline" d="M1060 426 V465 H1000 V500"/>
+  <path class="fkline" d="M1060 238 V270"/>
+  <text x="916" y="264" class="small">course_id FK</text>
+  <text x="783" y="460" class="small">learner_id FK</text>
+  <text x="1010" y="482" class="small">course_run_id FK</text>
+
+  <rect x="655" y="675" width="520" height="46" rx="9" fill="#e2e8f0"/>
+  <text x="915" y="695" text-anchor="middle" class="note">Each fact has a natural home.</text>
+  <text x="915" y="713" text-anchor="middle" class="small">Keys connect the tables; reports can still join them together.</text>
+</svg>

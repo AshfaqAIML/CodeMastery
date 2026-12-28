@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">How the database buffer pool caches pages</title>
+  <desc id="desc">A request first checks the database buffer pool. If the page is present, the DBMS uses the in-memory copy. If absent, it fetches the page through the storage layer and places it in memory. When the cache is full, a page may be evicted. A modified dirty page must be safely flushed before its buffer is reused.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
+    <style>
+      .title{font:700 26px Arial,sans-serif;fill:#101828}
+      .label{font:700 18px Arial,sans-serif;fill:#101828}
+      .body{font:14px Arial,sans-serif;fill:#344054}
+      .tiny{font:12px Arial,sans-serif;fill:#475467}
+      .panel{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}
+      .cache{fill:#eff6ff;stroke:#60a5fa;stroke-width:2}
+      .hit{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .miss{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .dirty{fill:#fee2e2;stroke:#dc2626;stroke-width:2}
+      .page{fill:#ffffff;stroke:#64748b;stroke-width:1.5}
+      .arrow{fill:none;stroke:#344054;stroke-width:2.5;marker-end:url(#arrow)}
+      .blue{fill:none;stroke:#2563eb;stroke-width:2.8;marker-end:url(#blueArrow)}
+      .green{fill:none;stroke:#15803d;stroke-width:2.8;marker-end:url(#greenArrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="48" y="54" class="title">The buffer pool: keep useful pages close to the CPU</text>
+  <text x="48" y="82" class="body">Conceptual flow — real database engines use different cache-management details.</text>
+
+  <rect x="48" y="122" width="220" height="112" rx="14" class="panel"/>
+  <text x="158" y="158" text-anchor="middle" class="label">Query needs</text>
+  <text x="158" y="185" text-anchor="middle" class="body">Database Page A</text>
+  <text x="158" y="210" text-anchor="middle" class="tiny">Request from a query</text>
+
+  <path d="M268 178 H390" class="arrow"/>
+
+  <rect x="400" y="122" width="360" height="112" rx="14" class="cache"/>
+  <text x="580" y="158" text-anchor="middle" class="label">Check database buffer pool</text>
+  <text x="580" y="188" text-anchor="middle" class="body">Is Page A already in memory?</text>
+  <text x="580" y="210" text-anchor="middle" class="tiny">Engine-managed cache of page copies</text>
+
+  <path d="M580 234 V282 H310 V330" class="green"/>
+  <path d="M580 282 H880 V330" class="blue"/>
+  <text x="365" y="269" class="tiny">YES — hit</text>
+  <text x="820" y="269" class="tiny">NO — miss</text>
+
+  <rect x="48" y="340" width="492" height="132" rx="14" class="hit"/>
+  <text x="294" y="379" text-anchor="middle" class="label">Cache hit</text>
+  <text x="294" y="409" text-anchor="middle" class="body">Use the page already in RAM</text>
+  <text x="294" y="435" text-anchor="middle" class="tiny">No fetch from the next storage layer is needed</text>
+
+  <rect x="610" y="340" width="542" height="132" rx="14" class="miss"/>
+  <text x="881" y="379" text-anchor="middle" class="label">Cache miss</text>
+  <text x="881" y="409" text-anchor="middle" class="body">Request the page through the storage layer</text>
+  <text x="881" y="435" text-anchor="middle" class="tiny">Operating-system cache may serve it before the device</text>
+
+  <path d="M881 472 V516" class="blue"/>
+  <rect x="710" y="526" width="342" height="84" rx="12" class="panel"/>
+  <text x="881" y="560" text-anchor="middle" class="label">Load page into a buffer</text>
+  <text x="881" y="585" text-anchor="middle" class="tiny">Memory now holds a reusable copy</text>
+
+  <rect x="48" y="516" width="492" height="170" rx="14" class="cache"/>
+  <text x="294" y="551" text-anchor="middle" class="label">When the buffer pool is full</text>
+  <rect x="88" y="574" width="110" height="56" rx="8" class="page"/>
+  <rect x="214" y="574" width="110" height="56" rx="8" class="page"/>
+  <rect x="340" y="574" width="150" height="56" rx="8" class="dirty"/>
+  <text x="143" y="608" text-anchor="middle" class="body">Page B</text>
+  <text x="269" y="608" text-anchor="middle" class="body">Page C</text>
+  <text x="415" y="598" text-anchor="middle" class="body">Dirty</text>
+  <text x="415" y="618" text-anchor="middle" class="tiny">Page D</text>
+  <text x="88" y="658" class="tiny">Choose a page to evict; dirty pages must be safely flushed first.</text>
+
+  <path d="M710 568 H576 V642 H542" class="arrow"/>
+  <text x="617" y="555" class="tiny">needs a free buffer</text>
+
+  <rect x="610" y="636" width="542" height="50" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="881" y="667" text-anchor="middle" class="body">Dirty page → flush safely → buffer can be reused</text>
+
+  <text x="48" y="728" class="tiny">A buffer-pool miss is not always a physical disk read: the OS may have the file data cached too.</text>
+</svg>

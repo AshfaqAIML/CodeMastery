@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">How a database page contains multiple rows</title>
+  <desc id="desc">An application requests customer 203. The DBMS locates a database file and a page containing four customer records, brings the page into memory if needed, and returns only the requested row.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+    <style>
+      .heading{font:700 25px Arial,sans-serif;fill:#101828}
+      .sub{font:15px Arial,sans-serif;fill:#475467}
+      .label{font:700 17px Arial,sans-serif;fill:#101828}
+      .small{font:14px Arial,sans-serif;fill:#344054}
+      .tiny{font:12px Arial,sans-serif;fill:#475467}
+      .panel{fill:#f8fafc;stroke:#98a2b3;stroke-width:2}
+      .page{fill:#fff;stroke:#64748b;stroke-width:2}
+      .row{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.3}
+      .selected{fill:#dbeafe;stroke:#2563eb;stroke-width:2.5}
+      .flow{fill:none;stroke:#344054;stroke-width:3;marker-end:url(#arrow)}
+      .blueflow{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#blueArrow)}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="#ffffff"/>
+  <text x="52" y="54" class="heading">A query asks for one row; the DBMS works with a page</text>
+  <text x="52" y="82" class="sub">Conceptual model — exact file and page layouts differ between database systems.</text>
+
+  <rect x="52" y="118" width="270" height="112" rx="14" class="panel"/>
+  <text x="187" y="152" text-anchor="middle" class="label">Application</text>
+  <text x="187" y="181" text-anchor="middle" class="small">SELECT customer 203</text>
+  <text x="187" y="204" text-anchor="middle" class="tiny">Wants one result row</text>
+
+  <path d="M322 174 H425" class="flow"/>
+  <text x="371" y="156" text-anchor="middle" class="tiny">query</text>
+
+  <rect x="432" y="118" width="320" height="112" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="592" y="152" text-anchor="middle" class="label">Database engine</text>
+  <text x="592" y="181" text-anchor="middle" class="small">Finds the page containing</text>
+  <text x="592" y="204" text-anchor="middle" class="small">the requested record</text>
+
+  <path d="M752 174 H858" class="flow"/>
+  <text x="805" y="156" text-anchor="middle" class="tiny">locate page</text>
+
+  <rect x="865" y="118" width="283" height="112" rx="14" class="panel"/>
+  <text x="1006" y="152" text-anchor="middle" class="label">Database storage</text>
+  <text x="1006" y="181" text-anchor="middle" class="small">Files / storage areas</text>
+  <text x="1006" y="204" text-anchor="middle" class="tiny">Contain database pages</text>
+
+  <path d="M1006 230 V280 H700 V320" class="blueflow"/>
+  <text x="865" y="266" class="tiny">page data, when needed</text>
+
+  <rect x="52" y="320" width="640" height="320" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="82" y="360" class="label">One database page</text>
+  <text x="82" y="384" class="tiny">Illustrative page contents — multiple records share one storage unit</text>
+
+  <rect x="82" y="410" width="580" height="40" rx="7" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="372" y="436" text-anchor="middle" class="small">Page header and record-location information</text>
+
+  <rect x="82" y="464" width="272" height="54" rx="8" class="row"/>
+  <text x="218" y="497" text-anchor="middle" class="small">Customer 201</text>
+  <rect x="374" y="464" width="272" height="54" rx="8" class="row"/>
+  <text x="510" y="497" text-anchor="middle" class="small">Customer 202</text>
+
+  <rect x="82" y="530" width="272" height="54" rx="8" class="selected"/>
+  <text x="218" y="563" text-anchor="middle" class="label">Customer 203</text>
+  <rect x="374" y="530" width="272" height="54" rx="8" class="row"/>
+  <text x="510" y="563" text-anchor="middle" class="small">Customer 204</text>
+
+  <rect x="82" y="596" width="580" height="24" rx="5" fill="#ecfdf3" stroke="#86efac"/>
+  <text x="372" y="613" text-anchor="middle" class="tiny">Free space / other page-management details</text>
+
+  <path d="M692 558 H790" class="blueflow"/>
+  <text x="741" y="540" text-anchor="middle" class="tiny">requested row</text>
+
+  <rect x="800" y="430" width="348" height="158" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="974" y="468" text-anchor="middle" class="label">Result returned</text>
+  <rect x="828" y="490" width="292" height="58" rx="8" class="selected"/>
+  <text x="974" y="525" text-anchor="middle" class="small">Customer 203 — Hina</text>
+  <text x="974" y="568" text-anchor="middle" class="tiny">The application gets its requested row,</text>
+  <text x="974" y="584" text-anchor="middle" class="tiny">not every row on the page.</text>
+
+  <rect x="800" y="610" width="348" height="42" rx="8" fill="#fefce8" stroke="#facc15"/>
+  <text x="974" y="636" text-anchor="middle" class="tiny">A cached page may avoid a storage-device read.</text>
+</svg>

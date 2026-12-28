@@ -3,7 +3,7 @@ chapter_id: DBMS-CH02
 chapter_number: 2
 title: "How Databases Store Data"
 course_id: DBMS
-status: planned
+status: completed
 difficulty: "beginner"
 order: 2
 ---
@@ -39,14 +39,14 @@ Chapter 1 (What a DBMS Is). Each lesson below states its own starting point.
 
 ## Lessons
 
-1. [From Files to Pages](./lessons/01-from-files-to-pages.md) — status: planned
-2. [Rows and Records on Disk](./lessons/02-rows-and-records-on-disk.md) — status: planned
-3. [How Tables Live on Disk](./lessons/03-how-tables-live-on-disk.md) — status: planned
-4. [The Buffer Pool, Gently](./lessons/04-the-buffer-pool-gently.md) — status: planned
+1. [From Files to Pages](./lessons/01-from-files-to-pages.md) — status: completed
+2. [Rows and Records on Disk](./lessons/02-rows-and-records-on-disk.md) — status: completed
+3. [How Tables Live on Disk](./lessons/03-how-tables-live-on-disk.md) — status: completed
+4. [The Buffer Pool, Gently](./lessons/04-the-buffer-pool-gently.md) — status: completed
 
 ## Practical Activities
 
-Learners compute how many rows fit on a page for a fixed schema and predict read counts for a scan.
+Learners calculate rows per page, predict page reads for a scan, trace table definitions to product-specific storage, and simulate cache hits, misses, evictions and dirty-page flushing.
 
 ## Knowledge Check
 
@@ -58,10 +58,11 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- pages and files — taught, practised and checked in this chapter.
-- record layout — taught, practised and checked in this chapter.
-- disk vs memory — taught, practised and checked in this chapter.
-- buffering — taught, practised and checked in this chapter.
+- Database pages group records into storage units; a query can return one row while the engine works with a whole page.
+- Stored records can include headers, null indicators, variable-length metadata and values stored outside the main record.
+- SQL tables and indexes map to product-specific files, relation structures and tablespaces; they are not universally one file each.
+- Buffer pools keep reusable page copies in memory; hits, misses and eviction affect the work needed to access data.
+- Dirty pages contain changes that must be safely written before their buffers can be reused.
 
 ## Further Reading
 

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Training centre entities, attributes and relationships</title>
+  <desc id="desc">A conceptual data model for a training centre. Learner has name and contact attributes. Course has title and fee. Instructor has name and expertise. Learner enrols in a course through an enrolment occurrence with date and status. Instructor teaches a course. The diagram intentionally leaves relationship cardinality and key notation for later lessons.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+    <style>
+      .title{font:700 27px Arial,sans-serif;fill:#101828}
+      .subtitle{font:15px Arial,sans-serif;fill:#475467}
+      .entity{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5}
+      .event{fill:#ecfdf3;stroke:#16a34a;stroke-width:2.5}
+      .attr{fill:#ffffff;stroke:#64748b;stroke-width:1.5}
+      .rel{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .label{font:700 18px Arial,sans-serif;fill:#101828}
+      .body{font:14px Arial,sans-serif;fill:#344054}
+      .small{font:12px Arial,sans-serif;fill:#475467}
+      .plainline{fill:none;stroke:#64748b;stroke-width:1.7}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="48" y="54" class="title">Training centre: first-pass conceptual model</text>
+  <text x="48" y="82" class="subtitle">Entities are things to remember; attributes describe them; relationships explain how they connect.</text>
+
+  <rect x="70" y="170" width="220" height="116" rx="14" class="entity"/>
+  <text x="180" y="207" text-anchor="middle" class="label">LEARNER</text>
+  <text x="180" y="236" text-anchor="middle" class="body">A person registered</text>
+  <text x="180" y="258" text-anchor="middle" class="body">at the centre</text>
+  <rect x="54" y="115" width="112" height="34" rx="17" class="attr"/>
+  <text x="110" y="137" text-anchor="middle" class="small">Full name</text>
+  <path d="M145 149 L165 170" class="plainline"/>
+  <rect x="185" y="115" width="112" height="34" rx="17" class="attr"/>
+  <text x="241" y="137" text-anchor="middle" class="small">Phone</text>
+  <path d="M241 149 L220 170" class="plainline"/>
+
+  <rect x="490" y="170" width="220" height="116" rx="14" class="entity"/>
+  <text x="600" y="207" text-anchor="middle" class="label">INSTRUCTOR</text>
+  <text x="600" y="236" text-anchor="middle" class="body">A person who teaches</text>
+  <text x="600" y="258" text-anchor="middle" class="body">at the centre</text>
+  <rect x="460" y="115" width="122" height="34" rx="17" class="attr"/>
+  <text x="521" y="137" text-anchor="middle" class="small">Full name</text>
+  <path d="M536 149 L560 170" class="plainline"/>
+  <rect x="608" y="115" width="122" height="34" rx="17" class="attr"/>
+  <text x="669" y="137" text-anchor="middle" class="small">Expertise</text>
+  <path d="M642 149 L630 170" class="plainline"/>
+
+  <rect x="910" y="170" width="220" height="116" rx="14" class="entity"/>
+  <text x="1020" y="207" text-anchor="middle" class="label">COURSE</text>
+  <text x="1020" y="236" text-anchor="middle" class="body">A programme offered</text>
+  <text x="1020" y="258" text-anchor="middle" class="body">by the centre</text>
+  <rect x="890" y="115" width="112" height="34" rx="17" class="attr"/>
+  <text x="946" y="137" text-anchor="middle" class="small">Title</text>
+  <path d="M946 149 L970 170" class="plainline"/>
+  <rect x="1020" y="115" width="112" height="34" rx="17" class="attr"/>
+  <text x="1076" y="137" text-anchor="middle" class="small">Fee</text>
+  <path d="M1076 149 L1050 170" class="plainline"/>
+
+  <path d="M710 225 H795" class="plainline"/>
+  <rect x="785" y="195" width="112" height="60" rx="12" class="rel"/>
+  <text x="841" y="230" text-anchor="middle" class="label">TEACHES</text>
+  <path d="M897 225 H910" class="plainline"/>
+
+  <path d="M180 286 V393 H385" class="plainline"/>
+  <path d="M1020 286 V393 H815" class="plainline"/>
+  <text x="280" y="380" text-anchor="middle" class="small">has an enrolment</text>
+  <text x="920" y="380" text-anchor="middle" class="small">is for a course</text>
+  <rect x="385" y="345" width="430" height="140" rx="16" class="event"/>
+  <text x="600" y="383" text-anchor="middle" class="label">ENROLMENT</text>
+  <text x="600" y="414" text-anchor="middle" class="body">One learner joining one course</text>
+  <rect x="438" y="432" width="140" height="34" rx="17" class="attr"/>
+  <text x="508" y="454" text-anchor="middle" class="small">Enrolment date</text>
+  <rect x="622" y="432" width="140" height="34" rx="17" class="attr"/>
+  <text x="692" y="454" text-anchor="middle" class="small">Status</text>
+
+  <rect x="430" y="525" width="340" height="92" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="600" y="558" text-anchor="middle" class="label">What the model helps us remember</text>
+  <text x="600" y="584" text-anchor="middle" class="body">Who joined which course, when, and with what status.</text>
+
+  <rect x="70" y="654" width="1060" height="62" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+  <text x="92" y="680" class="body">This is a conceptual illustration, not a finished ER diagram.</text>
+  <text x="92" y="702" class="small">Keys, relationship counts and formal ER notation are taught in the following lessons.</text>
+</svg>

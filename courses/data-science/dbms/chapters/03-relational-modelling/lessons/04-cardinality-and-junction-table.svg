@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Cardinality patterns and junction table mapping</title>
+  <desc id="desc">Three panels show one-to-one, one-to-many and many-to-many relationships. The lower panel demonstrates that a many-to-many Learner and CourseRun relationship is implemented through an Enrolment junction table, creating two one-to-many relationships.</desc>
+  <defs>
+    <style>
+      .main{font:700 28px Arial,sans-serif;fill:#0f172a}
+      .paneltitle{font:700 20px Arial,sans-serif;fill:#0f172a}
+      .entity{font:700 16px Arial,sans-serif;fill:#0f172a}
+      .small{font:14px Arial,sans-serif;fill:#334155}
+      .muted{font:13px Arial,sans-serif;fill:#64748b}
+      .key{font:700 13px Arial,sans-serif;fill:#1d4ed8}
+      .line{stroke:#334155;stroke-width:2.5;fill:none;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="1200" height="780" rx="22" fill="#f8fafc"/>
+  <text x="600" y="42" text-anchor="middle" class="main">Three relationship patterns</text>
+  <text x="600" y="70" text-anchor="middle" class="muted">Maximum cardinality and minimum participation are checked at both ends</text>
+
+  <rect x="35" y="105" width="355" height="230" rx="15" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="212" y="139" text-anchor="middle" class="paneltitle">One-to-one (1:1)</text>
+  <rect x="65" y="175" width="115" height="60" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.7"/>
+  <text x="122" y="211" text-anchor="middle" class="entity">ACCOUNT</text>
+  <rect x="245" y="175" width="115" height="60" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.7"/>
+  <text x="302" y="211" text-anchor="middle" class="entity">PROFILE</text>
+  <path class="line" d="M180 205 H245"/>
+  <text x="212" y="267" text-anchor="middle" class="small">Account → Profile: 0..1</text>
+  <text x="212" y="289" text-anchor="middle" class="small">Profile → Account: 1..1</text>
+  <text x="212" y="315" text-anchor="middle" class="muted">One account may have zero or one profile.</text>
+  <text x="212" y="315" text-anchor="middle" class="muted">Implementation: UNIQUE FK or shared PK</text>
+
+  <rect x="422" y="105" width="355" height="230" rx="15" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="599" y="139" text-anchor="middle" class="paneltitle">One-to-many (1:M)</text>
+  <rect x="452" y="175" width="120" height="60" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.7"/>
+  <text x="512" y="211" text-anchor="middle" class="entity">CUSTOMER</text>
+  <rect x="657" y="175" width="90" height="60" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.7"/>
+  <text x="702" y="211" text-anchor="middle" class="entity">ORDER</text>
+  <path class="line" d="M572 205 H657"/>
+  <text x="599" y="267" text-anchor="middle" class="small">Customer → Orders: 0..*</text>
+  <text x="599" y="289" text-anchor="middle" class="small">Order → Customer: 1..1</text>
+  <text x="599" y="315" text-anchor="middle" class="muted">Implementation: FK on the many side</text>
+
+  <rect x="810" y="105" width="355" height="230" rx="15" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="987" y="139" text-anchor="middle" class="paneltitle">Many-to-many (M:N)</text>
+  <rect x="840" y="175" width="105" height="60" rx="9" fill="#fce7f3" stroke="#db2777" stroke-width="1.7"/>
+  <text x="892" y="211" text-anchor="middle" class="entity">LEARNER</text>
+  <rect x="1030" y="175" width="105" height="60" rx="9" fill="#fce7f3" stroke="#db2777" stroke-width="1.7"/>
+  <text x="1082" y="211" text-anchor="middle" class="entity">COURSE</text>
+  <path class="line" d="M945 205 H1030"/>
+  <text x="987" y="267" text-anchor="middle" class="small">Learner → Course: 0..*</text>
+  <text x="987" y="289" text-anchor="middle" class="small">Course → Learner: 0..*</text>
+  <text x="987" y="315" text-anchor="middle" class="muted">Implementation: junction / bridge table</text>
+
+  <rect x="35" y="375" width="1130" height="365" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/>
+  <text x="600" y="414" text-anchor="middle" class="paneltitle">How a many-to-many relationship becomes two one-to-many relationships</text>
+  <text x="600" y="441" text-anchor="middle" class="muted">One row in ENROLMENT records one learner joining one course offering.</text>
+
+  <rect x="85" y="495" width="215" height="112" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="192" y="526" text-anchor="middle" class="entity">LEARNERS</text>
+  <text x="107" y="555" class="key">PK</text><text x="150" y="555" class="small">learner_id</text>
+  <text x="150" y="581" class="small">full_name</text>
+
+  <rect x="492" y="475" width="265" height="152" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="624" y="507" text-anchor="middle" class="entity">ENROLMENTS</text>
+  <text x="515" y="538" class="key">PK</text><text x="557" y="538" class="small">enrolment_id</text>
+  <text x="515" y="565" class="key">FK</text><text x="557" y="565" class="small">learner_id</text>
+  <text x="515" y="592" class="key">FK</text><text x="557" y="592" class="small">course_run_id</text>
+  <text x="515" y="616" class="muted">enrolled_on · status</text>
+
+  <rect x="950" y="495" width="215" height="112" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="1057" y="526" text-anchor="middle" class="entity">COURSE_RUNS</text>
+  <text x="972" y="555" class="key">PK</text><text x="1015" y="555" class="small">course_run_id</text>
+  <text x="1015" y="581" class="small">course_title</text>
+
+  <path class="line" d="M300 550 H492"/>
+  <text x="396" y="531" text-anchor="middle" class="small">1 to many</text>
+  <path class="line" d="M757 550 H950"/>
+  <text x="853" y="531" text-anchor="middle" class="small">1 to many</text>
+  <text x="600" y="672" text-anchor="middle" class="small">One learner can have many enrolment rows; one course run can have many enrolment rows.</text>
+  <text x="600" y="698" text-anchor="middle" class="small">Each enrolment row refers to exactly one learner and exactly one course run.</text>
+  <text x="600" y="722" text-anchor="middle" class="muted">Foreign keys maintain references; additional UNIQUE rules define whether pairs may repeat.</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">How a B-tree routes a search</title>
+  <desc id="desc">A root page with separator keys 40 and 80 directs a search for key 67 to the middle leaf page. Three leaf pages hold ordered key and tuple identifier entries and are linked left to right for range scans.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#365f91"/>
+    </marker>
+    <marker id="rangeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#23835b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172b4d; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #52657f; }
+      .nodeTitle { font-size: 18px; font-weight: 700; }
+      .keys { font-size: 19px; font-weight: 700; }
+      .small { font-size: 14px; fill: #52657f; }
+      .tiny { font-size: 13px; fill: #52657f; }
+      .root { fill: #e7f0fc; stroke: #234f83; stroke-width: 3; rx: 16; }
+      .leaf { fill: #f5faf7; stroke: #32815f; stroke-width: 2.5; rx: 14; }
+      .entry { fill: #ffffff; stroke: #c4d2e2; stroke-width: 1.3; rx: 6; }
+      .selected { fill: #e3f5eb; stroke: #23835b; stroke-width: 2.8; rx: 10; }
+      .path { fill: none; stroke: #365f91; stroke-width: 3; marker-end: url(#arrow); }
+      .range { fill: none; stroke: #23835b; stroke-width: 3; marker-end: url(#rangeArrow); }
+      .separator { stroke: #b8c7d8; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="48" text-anchor="middle" class="heading">A B-tree narrows the search one page at a time</text>
+  <text x="600" y="78" text-anchor="middle" class="sub">Teaching example: find key 67, then continue through nearby keys for a range scan</text>
+  <rect x="430" y="112" width="340" height="104" class="root"/>
+  <text x="600" y="143" text-anchor="middle" class="nodeTitle">ROOT PAGE</text>
+  <line x1="543" y1="158" x2="543" y2="202" class="separator"/>
+  <line x1="657" y1="158" x2="657" y2="202" class="separator"/>
+  <text x="486" y="188" text-anchor="middle" class="keys">&lt; 40</text>
+  <text x="600" y="188" text-anchor="middle" class="keys">40–80</text>
+  <text x="714" y="188" text-anchor="middle" class="keys">≥ 80</text>
+  <path d="M485 216 C420 260 255 260 205 312" class="path"/>
+  <path d="M600 216 L600 312" class="path"/>
+  <path d="M715 216 C780 260 945 260 995 312" class="path"/>
+  <text x="600" y="260" text-anchor="middle" class="small">Search for 67: choose the middle range (40 ≤ 67 &lt; 80)</text>
+
+  <rect x="55" y="312" width="300" height="174" class="leaf"/>
+  <text x="205" y="344" text-anchor="middle" class="nodeTitle">LEAF PAGE A</text>
+  <rect x="80" y="362" width="250" height="35" class="entry"/>
+  <text x="205" y="385" text-anchor="middle" class="keys">10 → TID (2, 1)</text>
+  <rect x="80" y="405" width="250" height="35" class="entry"/>
+  <text x="205" y="428" text-anchor="middle" class="keys">20 → TID (4, 3)</text>
+  <rect x="80" y="448" width="250" height="25" class="entry"/>
+  <text x="205" y="466" text-anchor="middle" class="small">30 → TID (7, 2)</text>
+
+  <rect x="450" y="312" width="300" height="174" class="selected"/>
+  <text x="600" y="344" text-anchor="middle" class="nodeTitle">LEAF PAGE B • SELECTED</text>
+  <rect x="475" y="362" width="250" height="35" class="entry"/>
+  <text x="600" y="385" text-anchor="middle" class="keys">50 → TID (8, 2)</text>
+  <rect x="475" y="405" width="250" height="35" class="entry"/>
+  <text x="600" y="428" text-anchor="middle" class="keys">67 → TID (9, 4)</text>
+  <rect x="475" y="448" width="250" height="25" class="entry"/>
+  <text x="600" y="466" text-anchor="middle" class="small">70 → TID (11, 1)</text>
+
+  <rect x="845" y="312" width="300" height="174" class="leaf"/>
+  <text x="995" y="344" text-anchor="middle" class="nodeTitle">LEAF PAGE C</text>
+  <rect x="870" y="362" width="250" height="35" class="entry"/>
+  <text x="995" y="385" text-anchor="middle" class="keys">80 → TID (14, 1)</text>
+  <rect x="870" y="405" width="250" height="35" class="entry"/>
+  <text x="995" y="428" text-anchor="middle" class="keys">90 → TID (18, 2)</text>
+  <rect x="870" y="448" width="250" height="25" class="entry"/>
+  <text x="995" y="466" text-anchor="middle" class="small">100 → TID (20, 3)</text>
+
+  <path d="M355 405 L446 405" class="range"/>
+  <path d="M750 405 L841 405" class="range"/>
+  <text x="400" y="390" text-anchor="middle" class="tiny">next leaf</text>
+  <text x="800" y="390" text-anchor="middle" class="tiny">next leaf</text>
+  <rect x="70" y="540" width="1060" height="148" fill="#f7f9fc" stroke="#d4deea" stroke-width="1.5" rx="14"/>
+  <text x="100" y="575" class="nodeTitle">How to read the diagram</text>
+  <path d="M105 611 L190 611" class="path"/>
+  <text x="210" y="617" class="small">Root-to-leaf route: separators direct the search to the right page.</text>
+  <path d="M105 650 L190 650" class="range"/>
+  <text x="210" y="656" class="small">Leaf-to-leaf links: continue in key order during a range scan.</text>
+  <text x="1110" y="720" text-anchor="end" class="tiny">Simplified conceptual layout — not a byte-for-byte PostgreSQL page image</text>
+</svg>

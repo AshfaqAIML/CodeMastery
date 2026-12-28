@@ -3,7 +3,7 @@ chapter_id: DBMS-CH05
 chapter_number: 5
 title: "How Queries Execute"
 course_id: DBMS
-status: planned
+status: completed
 difficulty: "beginner"
 order: 5
 ---
@@ -39,10 +39,10 @@ Chapter 4 (Normalisation, Properly). Each lesson below states its own starting p
 
 ## Lessons
 
-1. [How a Query Gets Executed](./lessons/01-how-a-query-gets-executed.md) — status: planned
-2. [The Operators That Do the Work](./lessons/02-the-operators-that-do-the-work.md) — status: planned
-3. [Reading Query Plans](./lessons/03-reading-query-plans.md) — status: planned
-4. [Making Queries Faster](./lessons/04-making-queries-faster.md) — status: planned
+1. [How a Query Gets Executed](./lessons/01-how-a-query-gets-executed.md) — status: completed
+2. [The Operators That Do the Work](./lessons/02-the-operators-that-do-the-work.md) — status: completed
+3. [Reading Query Plans](./lessons/03-reading-query-plans.md) — status: completed
+4. [Making Queries Faster](./lessons/04-making-queries-faster.md) — status: completed
 
 ## Practical Activities
 
@@ -58,10 +58,11 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- parse and plan — taught, practised and checked in this chapter.
-- operators — taught, practised and checked in this chapter.
-- query plans — taught, practised and checked in this chapter.
-- tuning basics — taught, practised and checked in this chapter.
+- Query processing stages — introduced and practised in Lesson 1.
+- Operators — introduced and practised in Lesson 2.
+- Query plans — estimated and actual rows, loops, timing and buffers interpreted in Lesson 3.
+- Tuning basics — improved through measured, evidence-based query changes in Lesson 4.
+- Chapter 5 — all four lessons completed at manuscript level; query processing, operators, plan reading and measured tuning now form one continuous learning sequence.
 
 ## Further Reading
 

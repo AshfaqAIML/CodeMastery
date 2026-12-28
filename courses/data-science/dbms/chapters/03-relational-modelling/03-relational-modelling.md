@@ -3,7 +3,7 @@ chapter_id: DBMS-CH03
 chapter_number: 3
 title: "Relational Modelling"
 course_id: DBMS
-status: planned
+status: completed
 difficulty: "beginner"
 order: 3
 ---
@@ -39,10 +39,10 @@ Chapter 2 (How Databases Store Data). Each lesson below states its own starting 
 
 ## Lessons
 
-1. [Entities and Relationships](./lessons/01-entities-and-relationships.md) — status: planned
-2. [Keys: Primary and Foreign](./lessons/02-keys-primary-and-foreign.md) — status: planned
-3. [ER Diagrams, Read and Drawn](./lessons/03-er-diagrams-read-and-drawn.md) — status: planned
-4. [Cardinality in Practice](./lessons/04-cardinality-in-practice.md) — status: planned
+1. [Entities and Relationships](./lessons/01-entities-and-relationships.md) — status: completed
+2. [Keys: Primary and Foreign](./lessons/02-keys-primary-and-foreign.md) — status: completed
+3. [ER Diagrams, Read and Drawn](./lessons/03-er-diagrams-read-and-drawn.md) — status: completed
+4. [Cardinality in Practice](./lessons/04-cardinality-in-practice.md) — status: completed
 
 ## Practical Activities
 
@@ -58,10 +58,11 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- entities and relationships — taught, practised and checked in this chapter.
-- primary and foreign keys — taught, practised and checked in this chapter.
-- ER diagrams — taught, practised and checked in this chapter.
-- cardinality — taught, practised and checked in this chapter.
+- Entities and relationships were identified from written business requirements.
+- Primary and foreign keys were selected and used to connect relational tables.
+- ER diagrams were read and drawn using Chen and Crow's Foot notation.
+- Relationship cardinality and optionality were translated into one-to-one, one-to-many and many-to-many database structures.
+- Many-to-many relationships were implemented with junction tables and appropriate keys and constraints.
 
 ## Further Reading
 
