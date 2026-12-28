@@ -163,7 +163,7 @@ Learners who complete the course will be able to:
 - **Concepts:** isolation levels; read anomalies; locking; MVCC.
 - **Lessons:**
   - 1. Transactions, Properly *(completed)*
-  - 2. Isolation Levels and Their Anomalies *(planned)*
+  - 2. Isolation Levels and Their Anomalies *(completed)*
   - 3. Locking, Two-Phase *(planned)*
   - 4. Deadlocks and MVCC, Gently *(planned)*
 - **Practical work:** Learners reproduce all four classic read anomalies with two concurrent sessions, then fix each with the right level.
@@ -295,7 +295,7 @@ Every chapter carries hands-on work (recorded in its chapter file):
 - Chapter 4: Learners normalise a messy table through the forms step by step, then justify one deliberate denormalisation.
 - Chapter 5: Learners read real EXPLAIN output for five queries and predict which is slowest before timing them.
 - Chapter 6: Learners design indexes for a real query workload, then measure the write slowdown they introduced.
-- Chapter 7: Learners reproduce all four classic read anomalies with two concurrent sessions, then fix each with the right level.
+- Chapter 7: Learners use two concurrent sessions to attempt a dirty read and reproduce non-repeatable reads, phantom reads, and a serialization anomaly; they compare PostgreSQL's isolation-level protections.
 - Chapter 8: Learners crash a database mid-transaction and watch the recovery replay, then restore a backup for real.
 - Chapter 9: Learners design a role model for a three-team application and test that each role's access matches its job.
 - Chapter 10: Learners choose a database for four realistic scenarios and defend each choice against the obvious alternative.
