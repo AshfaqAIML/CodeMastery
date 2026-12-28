@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 30 completed manuscripts, 14 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 34 completed manuscripts, 10 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -202,10 +202,10 @@ Learners who complete the course will be able to:
   - Count step-by-step progression through a product flow.
 - **Concepts:** window functions; dates and times; cohort analysis; funnel queries.
 - **Lessons:**
-  - 1. Window Functions, Properly *(planned)*
-  - 2. Dates and Times without Fear *(planned)*
-  - 3. Cohort Analysis *(planned)*
-  - 4. Funnel Queries *(planned)*
+  - 1. Window Functions, Properly *(completed)*
+  - 2. Dates and Times without Fear *(completed)*
+  - 3. Cohort Analysis *(completed)*
+  - 4. Funnel Queries *(completed)*
 - **Practical work:** Learners build a monthly cohort retention report and a signup-funnel query on a real event table.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (Views, Indexes and Query Plans)
