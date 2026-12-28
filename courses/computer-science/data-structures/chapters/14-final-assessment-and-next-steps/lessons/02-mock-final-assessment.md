@@ -127,7 +127,7 @@ Suggested answers:
 13. [3, 6, 7, 9, 12]; 9 and 12 shift one position right.
 14. Change B.next from C to D.
 15. As the left child of 12, because 10 is greater than 8 and less than 12.
-16. One valid result is [4, 5, 9, 7], after moving the final item to the root and sifting down. Other valid min-heaps with the same elements are acceptable.
+16. The resulting array for this sift-down is [4, 5, 7, 9]: move the final item (7) to the root, then swap it with the smaller child (4).
 17. BFS, because it explores vertices in increasing number of edges from the start in an unweighted graph.
 18. The prefix "ca" can be shared; the branches for r and t then distinguish the words. The path for "car" is also a prefix of "cart".
 19. Definitely absent means it is not in the set, assuming a correctly maintained filter. Possibly present may be a false positive; verify against the original data.
