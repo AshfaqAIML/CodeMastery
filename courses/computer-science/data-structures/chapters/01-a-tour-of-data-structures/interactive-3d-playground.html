@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1 — Interactive 3D Data Structures Playground</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e31;--line:#2a3b55;--text:#e8f0fb;--muted:#9fb0c7;--accent:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#172b46,#08111f 65%);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+header{padding:22px clamp(16px,4vw,44px) 10px}h1{font-size:clamp(23px,4vw,34px);margin:0 0 5px}header p{color:var(--muted);margin:0;max-width:850px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;padding:14px clamp(12px,3vw,36px) 32px}.stage,.panel{background:#0c1728cc;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 55px #0005}.stage{min-height:520px;position:relative}.stage canvas{display:block;width:100%;height:520px}
+.hud{position:absolute;left:14px;top:14px;pointer-events:none;background:#08111fbb;border:1px solid #34465e;border-radius:10px;padding:9px 12px;max-width:75%}.hud strong{display:block}.hud span{color:var(--muted);font-size:13px}
+.panel{padding:16px}.panel h2{font-size:18px;margin:0 0 12px}.field{margin:0 0 13px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+select,input,button{font:inherit;color:var(--text);background:#17263b;border:1px solid #3a506d;border-radius:9px;padding:10px;width:100%}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.actions button{cursor:pointer}.actions button.primary{background:#075985;border-color:#0ea5e9}.actions button:hover{filter:brightness(1.2)}
+.note{color:var(--muted);font-size:13px}.log{margin-top:14px;background:#07101d;border:1px solid #26364b;border-radius:10px;padding:10px;min-height:110px;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+@media(max-width:850px){main{grid-template-columns:1fr}.stage{min-height:400px}.stage canvas{height:400px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><h1>Interactive 3D Data Structures Playground</h1><p>Switch between an array, linked list, stack, queue and binary search tree. Add, remove, search and inspect how each structure changes. Drag to orbit and scroll to zoom.</p></header>
+<main>
+<section class="stage"><div class="hud"><strong id="sceneTitle">Array</strong><span id="sceneHint">Numbered cells provide direct indexed access.</span></div><div id="viewport"></div></section>
+<aside class="panel">
+<h2>Experiment controls</h2>
+<div class="field"><label for="kind">Choose a structure</label><select id="kind"><option value="array">Array</option><option value="list">Singly linked list</option><option value="stack">Stack (LIFO)</option><option value="queue">Queue (FIFO)</option><option value="tree">Binary search tree</option></select></div>
+<div class="field"><label for="value">Value</label><input id="value" value="42" maxlength="8" autocomplete="off"></div>
+<div class="actions"><button class="primary" id="add">Insert / Push / Enqueue</button><button id="remove">Remove / Pop / Dequeue</button><button id="search">Search value</button><button id="reset">Reset example</button></div>
+<p class="note" id="rule">Array: items occupy indexed positions. Inserting at the end is different from inserting in the middle.</p>
+<div class="legend"><span><i class="dot" style="background:#38bdf8"></i>Stored item</span><span><i class="dot" style="background:#f59e0b"></i>Active / found</span><span><i class="dot" style="background:#64748b"></i>Reference / edge</span></div>
+<div class="log" id="log" aria-live="polite">Ready. Try inserting a value, then remove an item.</div>
+<p class="note">Learning model: this playground illustrates structure and operation behaviour. It is not a memory profiler. Three.js is loaded from a public CDN, so an internet connection is required.</p>
+</aside>
+</main>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const host=document.querySelector("#viewport"),scene=new THREE.Scene();scene.background=new THREE.Color("#091525");
+const camera=new THREE.PerspectiveCamera(45,1,.1,1000);camera.position.set(9,8,13);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1,0);
+scene.add(new THREE.HemisphereLight(0xdbeafe,0x172033,2));const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(7,12,8);scene.add(key);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x0e1b2d,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;scene.add(floor);
+const grid=new THREE.GridHelper(30,30,0x334155,0x1e293b);grid.position.y=-.06;scene.add(grid);
+let objects=[],edges=[],items=[12,24,36,48],kind="array",highlight=-1;
+const title=document.querySelector("#sceneTitle"),hint=document.querySelector("#sceneHint"),rule=document.querySelector("#rule"),log=document.querySelector("#log");
+const descriptions={array:["Array","Numbered cells provide direct indexed access.","An array keeps items in an ordered sequence of positions."],list:["Singly linked list","Each node points to the next node.","To reach a later node, follow references from the head."],stack:["Stack — LIFO","The newest item is removed first.","Push and pop happen at the top."],queue:["Queue — FIFO","The oldest item is removed first.","Enqueue at the rear; dequeue at the front."],tree:["Binary search tree","Smaller values go left; larger values go right.","Search follows comparisons from the root."]};
+function clear(){for(const o of [...objects,...edges]){scene.remove(o);o.geometry?.dispose();if(o.material?.map)o.material.map.dispose();o.material?.dispose()}objects=[];edges=[]}
+function textSprite(text){const c=document.createElement("canvas");c.width=256;c.height=128;const x=c.getContext("2d");x.fillStyle="#eaf4ff";x.font="bold 54px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText(String(text).slice(0,9),128,64);const t=new THREE.CanvasTexture(c);const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));m.scale.set(1.15,.58,1);return m}
+function box(value,x,y,z,index){const active=index===highlight;const mesh=new THREE.Mesh(new THREE.BoxGeometry(1.35,.85,1.05),new THREE.MeshStandardMaterial({color:active?0xf59e0b:0x0284c7,metalness:.18,roughness:.35}));mesh.position.set(x,y,z);scene.add(mesh);objects.push(mesh);const label=textSprite(value);label.position.set(x,y,z+.57);scene.add(label);objects.push(label);return mesh}
+function sphere(value,x,y,z,index){const active=index===highlight;const mesh=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshStandardMaterial({color:active?0xf59e0b:0x0ea5e9,metalness:.2,roughness:.3}));mesh.position.set(x,y,z);scene.add(mesh);objects.push(mesh);const label=textSprite(value);label.position.set(x,y+.85,z);scene.add(label);objects.push(label);return mesh}
+function connect(a,b){const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,d.length(),10),new THREE.MeshStandardMaterial({color:0x94a3b8}));mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());scene.add(mesh);edges.push(mesh)}
+function renderStructure(){clear();const d=descriptions[kind];title.textContent=d[0];hint.textContent=d[1];rule.textContent=d[2];
+if(kind==="array"){items.forEach((v,i)=>{box(v,(i-(items.length-1)/2)*1.55,1,0,i);const label=textSprite(i);label.position.set((i-(items.length-1)/2)*1.55,.28,0);scene.add(label);objects.push(label)})}
+if(kind==="list"){items.forEach((v,i)=>{const x=(i-(items.length-1)/2)*2.25;sphere(v,x,1,0,i);if(i<items.length-1)connect(new THREE.Vector3(x+.55,1,0),new THREE.Vector3(x+1.65,1,0))})}
+if(kind==="stack"){items.forEach((v,i)=>box(v,0,.55+i*.95,0,i));const t=textSprite("TOP");t.position.set(1.25,.7+(items.length-1)*.95,0);scene.add(t);objects.push(t)}
+if(kind==="queue"){items.forEach((v,i)=>box(v,(i-(items.length-1)/2)*1.55,1,0,i));const f=textSprite("FRONT");f.position.set(-3,2,0);scene.add(f);objects.push(f);const r=textSprite("REAR");r.position.set(3,2,0);scene.add(r);objects.push(r)}
+if(kind==="tree"){const nodes=[];function walk(i,x,y,spread){if(i>=items.length)return;nodes.push({i,x,y});if(2*i+1<items.length)walk(2*i+1,x-spread,y-1.65,spread*.55);if(2*i+2<items.length)walk(2*i+2,x+spread,y-1.65,spread*.55)}walk(0,0,3,3.2);nodes.forEach(n=>{if(n.i>0){const parent=nodes.find(p=>p.i===Math.floor((n.i-1)/2));if(parent)connect(new THREE.Vector3(parent.x,parent.y-.4,0),new THREE.Vector3(n.x,n.y+.4,0))}sphere(items[n.i],n.x,n.y,0,n.i)})}
+}
+function message(s){log.textContent=s}
+function reset(){items=kind==="tree"?[50,25,75,10,35,60,90]:[12,24,36,48];highlight=-1;renderStructure();message("Reset "+descriptions[kind][0]+". Current values: "+items.join(", "))}
+function add(){const raw=document.querySelector("#value").value.trim();if(!raw){message("Enter a value first.");return}const v=kind==="tree"?Number(raw):raw;if(kind==="tree"&&!Number.isFinite(v)){message("Use a numeric value for the binary search tree.");return}if(items.length>=12){message("The teaching view is limited to 12 items. Reset to continue.");return}
+if(kind==="tree"){let a=[...items];if(a.includes(v)){message(v+" is already present in this example.");return}let idx=0;while(idx<a.length){const next=v<a[idx]?2*idx+1:2*idx+2;if(next>=12){message("This simple array-backed tree view reached its display limit.");return}if(a[next]===undefined){a[next]=v;break}idx=next}items=a.filter(x=>x!==undefined);message("Inserted "+v+" by comparing from the root. The display compacts the example; see lesson notes for pointer-based tree details.")}else{items.push(v);message("Added "+v+". New sequence: "+items.join(", "))}highlight=items.length-1;renderStructure()}
+function remove(){if(!items.length){message("Nothing to remove: the structure is empty.");return}let v;if(kind==="stack")v=items.pop();else if(kind==="queue")v=items.shift();else v=items.pop();highlight=-1;renderStructure();message("Removed "+v+". Remaining values: "+(items.join(", ")||"(empty)")+(kind==="stack"?" — stack removes the newest item.":kind==="queue"?" — queue removes the oldest item.":""))}
+function search(){const raw=document.querySelector("#value").value.trim(),v=kind==="tree"?Number(raw):raw;let i;if(kind==="tree"){i=items.indexOf(v)}else i=items.findIndex(x=>String(x)===raw);highlight=i;renderStructure();message(i<0?"Value not found.":"Found "+raw+" at displayed position "+i+". "+(kind==="tree"?"A real BST search follows left/right comparisons.":""))}
+document.querySelector("#kind").addEventListener("change",e=>{kind=e.target.value;reset()});document.querySelector("#add").addEventListener("click",add);document.querySelector("#remove").addEventListener("click",remove);document.querySelector("#search").addEventListener("click",search);document.querySelector("#reset").addEventListener("click",reset);
+const initial=location.hash.slice(1);if(["array","list","stack","queue","tree"].includes(initial)){kind=initial;document.querySelector("#kind").value=kind}reset();
+function resize(){const w=host.clientWidth,h=host.clientHeight||520;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);resize();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body></html>
