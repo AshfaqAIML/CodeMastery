@@ -62,9 +62,7 @@ Notes:
 | Data Structures | computer-science | 14 | 59 | `courses/computer-science/data-structures/` | `content/computer-science/data-structures/seed.ts` |
 | Machine Learning | artificial-intelligence | 12 | 48 | `courses/artificial-intelligence/machine-learning/` | `content/artificial-intelligence/machine-learning/seed.ts` |
 
-The four original live introductions are preserved. The database seed moves their existing
-records into Chapter 1 without replacing their content, quiz rows or learner-progress references.
-The other 55 lessons are loaded from the canonical Markdown files. The site still shows the
+The four original live Data Structures introductions and four original live Machine Learning introductions are preserved. Their database seeds move the existing records into Chapter 1 without replacing content, quiz rows or learner-progress references. The other 55 Data Structures lessons and 44 Machine Learning lessons are loaded from canonical Markdown files. The site still shows the
 original four introductory tutorials until the seed is deliberately run against its database.
 
 ## Catalog subjects (stubs, seeded by `prisma/seed.ts`)
