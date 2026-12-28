@@ -247,6 +247,25 @@ Exercises:
 
 **Answer guidance:** The first sequence yields 1 → 4 → 7 → 9. Indexed access follows links from head, so it is O(index), worst-case O(n). Deletion by index must track both previous and current and update head/tail at boundaries.
 
+## Extended walkthrough: preserve reachability
+
+When changing links, the safest habit is to draw the current chain and write down which reference must continue to reach each remaining node. Suppose the list is A → B → C and B must be removed. First keep a reference to the node after B. Then change A.next so it points to C. If you simply discard B before saving its successor, the rest of the chain can become unreachable.
+
+The same idea applies to insertion. To place D after A, first make D.next point to the node that currently follows A. Only then change A.next to D. The order is important: overwriting A.next first would lose the reference to the remaining suffix. This is a small example of a general pointer rule: preserve the links you still need before replacing a link.
+
+Head and tail cases need explicit thought. Inserting at the front changes head. Removing the front also changes head. Removing the final node changes tail, and removing the only node changes both head and tail to the empty value. A list with a tail reference can append in O(1), but it must maintain the invariant that tail.next is empty whenever the list is non-circular.
+
+A useful debugging technique is to inspect the sequence from head after every mutation. Check that the expected number of nodes is reachable, that the final node is the stored tail, and that no unexpected cycle has appeared. This catches lost nodes and stale tail references earlier than testing only the final output.
+
+## Additional practice: mutation order
+
+1. Start with A → C. Insert B between them. State which link is written first.
+2. Remove the head of a three-node list. Which reference changes?
+3. Remove the tail when a predecessor reference is already known. Which two fields need attention if the list stores both head and tail?
+4. Append to an empty list. Why must both head and tail become the new node?
+
+The main lesson is that linked-list operations are not magic pointer tricks. They are small, ordered changes that preserve reachability and the list's invariants.
+
 ## Common mistakes
 
 - Overwriting current.next before saving the successor.
