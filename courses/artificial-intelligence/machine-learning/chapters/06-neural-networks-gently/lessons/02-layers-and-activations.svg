@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">Layers and activation functions in a neural network</title>
+  <desc id="desc">Two input nodes connect to four hidden neurons. The hidden layer applies a non-linear activation, then its outputs connect to one output neuron.</desc>
+  <rect width="1000" height="560" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">A 2–4–1 network</text>
+  <g font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="150" y="115" fill="#1e3a8a">Inputs</text>
+    <text x="490" y="115" fill="#166534">Hidden layer</text>
+    <text x="835" y="115" fill="#92400e">Output</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" opacity="0.9">
+    <path d="M190 200 L445 165 M190 200 L445 245 M190 200 L445 325 M190 200 L445 405"/>
+    <path d="M190 440 L445 165 M190 440 L445 245 M190 440 L445 325 M190 440 L445 405"/>
+    <path d="M485 165 L790 280 M485 245 L790 280 M485 325 L790 280 M485 405 L790 280"/>
+  </g>
+  <g fill="#dbeafe" stroke="#2563eb" stroke-width="3">
+    <circle cx="150" cy="200" r="42"/><circle cx="150" cy="440" r="42"/>
+  </g>
+  <g fill="#dcfce7" stroke="#16a34a" stroke-width="3">
+    <circle cx="465" cy="165" r="38"/><circle cx="465" cy="245" r="38"/><circle cx="465" cy="325" r="38"/><circle cx="465" cy="405" r="38"/>
+  </g>
+  <circle cx="835" cy="280" r="46" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <g font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">
+    <text x="150" y="207" fill="#1e3a8a">x₁</text><text x="150" y="447" fill="#1e3a8a">x₂</text>
+    <text x="465" y="172" fill="#166534">h₁</text><text x="465" y="252" fill="#166534">h₂</text><text x="465" y="332" fill="#166534">h₃</text><text x="465" y="412" fill="#166534">h₄</text>
+    <text x="835" y="287" fill="#92400e">ŷ</text>
+  </g>
+  <rect x="390" y="470" width="150" height="42" rx="12" fill="#bbf7d0"/>
+  <text x="465" y="497" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#166534">ReLU</text>
+  <text x="150" y="520" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#475569">2 feature values</text>
+  <text x="835" y="365" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#475569">One output value</text>
+  <text x="500" y="545" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#64748b">Illustrative fully connected network; lines represent learned connections.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">A neuron as a simple calculator</title>
+  <desc id="desc">Two inputs are multiplied by their weights, combined with a bias in a weighted sum, and passed through an activation function to produce the neuron's output.</desc>
+  <rect width="1000" height="500" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">One neuron: multiply, add, activate</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <circle cx="105" cy="170" r="42" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="105" cy="320" r="42" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+    <text x="105" y="177" font-size="20" font-weight="700" fill="#1e3a8a">x₁</text>
+    <text x="105" y="327" font-size="20" font-weight="700" fill="#1e3a8a">x₂</text>
+    <rect x="225" y="135" width="150" height="70" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="225" y="285" width="150" height="70" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="300" y="165" font-size="18" font-weight="700" fill="#312e81">× weight</text>
+    <text x="300" y="189" font-size="16" fill="#3730a3">w₁</text>
+    <text x="300" y="315" font-size="18" font-weight="700" fill="#312e81">× weight</text>
+    <text x="300" y="339" font-size="16" fill="#3730a3">w₂</text>
+    <rect x="465" y="192" width="175" height="110" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="552" y="231" font-size="20" font-weight="700" fill="#92400e">Add values</text>
+    <text x="552" y="261" font-size="16" fill="#92400e">z = Σ(wᵢxᵢ) + b</text>
+    <rect x="710" y="192" width="150" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="785" y="235" font-size="20" font-weight="700" fill="#166534">Activation</text>
+    <text x="785" y="264" font-size="16" fill="#166534">ReLU / sigmoid</text>
+    <circle cx="935" cy="247" r="34" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+    <text x="935" y="254" font-size="19" font-weight="700" fill="#1e3a8a">y</text>
+  </g>
+  <g stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M147 170 H220 M212 162 L220 170 L212 178"/>
+    <path d="M147 320 H190 V320 H220 M212 312 L220 320 L212 328"/>
+    <path d="M375 170 H420 V220 H460 M452 212 L460 220 L452 228"/>
+    <path d="M375 320 H420 V275 H460 M452 267 L460 275 L452 283"/>
+    <path d="M640 247 H705 M697 239 L705 247 L697 255"/>
+    <path d="M860 247 H896 M888 239 L896 247 L888 255"/>
+  </g>
+  <path d="M552 140 V185" stroke="#d97706" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="552" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#92400e">Bias b</text>
+  <text x="500" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#475569">The weights and bias are learned during training; the activation changes the score.</text>
+</svg>
