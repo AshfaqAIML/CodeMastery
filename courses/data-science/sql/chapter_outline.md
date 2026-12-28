@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 6 completed manuscripts, 38 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 10 completed manuscripts, 34 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -82,10 +82,10 @@ Learners who complete the course will be able to:
   - Join a table to itself for trees, pairs and sequences.
 - **Concepts:** inner joins; outer joins; multi-table joins; self joins.
 - **Lessons:**
-  - 1. INNER JOIN, Properly *(planned)*
-  - 2. LEFT and RIGHT Joins *(planned)*
-  - 3. Joins across Three or More Tables *(planned)*
-  - 4. Self Joins and Hierarchies *(planned)*
+  - 1. INNER JOIN, Properly *(completed)*
+  - 2. LEFT and RIGHT Joins *(completed)*
+  - 3. Joins across Three or More Tables *(completed)*
+  - 4. Self Joins and Hierarchies *(completed)*
 - **Practical work:** Learners write eight join queries against a four-table schema and detect the row-count mistake in each wrong attempt.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 2 (Your First Queries, Properly)
