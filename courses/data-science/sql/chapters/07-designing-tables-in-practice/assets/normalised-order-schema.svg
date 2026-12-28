@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Normalised shop order schema</title>
+  <desc id="desc">Four relational tables. Customers has a one-to-many relationship to Orders. Orders has a one-to-many relationship to Order Items. Products has a one-to-many relationship to Order Items. Primary keys are shown as PK and foreign keys as FK.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52657a"/>
+    </marker>
+    <style>
+      .heading { font: 700 23px Arial, sans-serif; fill: #102a43; }
+      .field { font: 17px Arial, sans-serif; fill: #243b53; }
+      .key { font: 700 14px Arial, sans-serif; fill: #0b5cab; }
+      .table { fill: #ffffff; stroke: #486581; stroke-width: 2; rx: 12; }
+      .head { fill: #d9eafd; }
+      .link { stroke: #52657a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .relation { font: 700 16px Arial, sans-serif; fill: #334e68; }
+      .note { font: 16px Arial, sans-serif; fill: #486581; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="720" fill="#f5f8fc"/>
+  <text x="600" y="48" text-anchor="middle" class="heading" font-size="28">A normalised shop order schema</text>
+
+  <g transform="translate(55 150)">
+    <rect class="table" width="250" height="225"/>
+    <path class="head" d="M12 0 H238 Q250 0 250 12 V58 H0 V12 Q0 0 12 0Z"/>
+    <text x="125" y="38" text-anchor="middle" class="heading">customers</text>
+    <text x="20" y="92" class="key">PK</text><text x="62" y="92" class="field">customer_id</text>
+    <text x="62" y="132" class="field">full_name</text>
+    <text x="62" y="172" class="field">phone_number</text>
+  </g>
+
+  <g transform="translate(395 150)">
+    <rect class="table" width="250" height="225"/>
+    <path class="head" d="M12 0 H238 Q250 0 250 12 V58 H0 V12 Q0 0 12 0Z"/>
+    <text x="125" y="38" text-anchor="middle" class="heading">orders</text>
+    <text x="20" y="92" class="key">PK</text><text x="62" y="92" class="field">order_id</text>
+    <text x="20" y="132" class="key">FK</text><text x="62" y="132" class="field">customer_id</text>
+    <text x="62" y="172" class="field">ordered_at</text>
+  </g>
+
+  <g transform="translate(745 150)">
+    <rect class="table" width="250" height="225"/>
+    <path class="head" d="M12 0 H238 Q250 0 250 12 V58 H0 V12 Q0 0 12 0Z"/>
+    <text x="125" y="38" text-anchor="middle" class="heading">order_items</text>
+    <text x="20" y="92" class="key">PK</text><text x="62" y="92" class="field">order_id + line_number</text>
+    <text x="20" y="132" class="key">FK</text><text x="62" y="132" class="field">order_id</text>
+    <text x="20" y="172" class="key">FK</text><text x="62" y="172" class="field">product_id</text>
+    <text x="62" y="205" class="field">quantity, sale price</text>
+  </g>
+
+  <g transform="translate(745 465)">
+    <rect class="table" width="250" height="190"/>
+    <path class="head" d="M12 0 H238 Q250 0 250 12 V58 H0 V12 Q0 0 12 0Z"/>
+    <text x="125" y="38" text-anchor="middle" class="heading">products</text>
+    <text x="20" y="92" class="key">PK</text><text x="62" y="92" class="field">product_id</text>
+    <text x="20" y="132" class="key">UNIQUE</text><text x="100" y="132" class="field">sku</text>
+    <text x="62" y="168" class="field">product_name</text>
+  </g>
+
+  <path class="link" d="M305 260 H385"/>
+  <text x="344" y="238" text-anchor="middle" class="relation">1 → many</text>
+  <path class="link" d="M645 260 H735"/>
+  <text x="690" y="238" text-anchor="middle" class="relation">1 → many</text>
+  <path class="link" d="M870 465 V385"/>
+  <text x="900" y="430" class="relation">1 → many</text>
+
+  <text x="55" y="440" class="note">Each table stores facts about one kind of thing:</text>
+  <text x="55" y="470" class="note">one customer, one order, one product, or one order line.</text>
+  <text x="55" y="520" class="note">Foreign keys connect the records without repeating</text>
+  <text x="55" y="550" class="note">all customer and product details on every order row.</text>
+  <text x="55" y="620" class="note">A sale price may be stored on the line as a historical snapshot.</text>
+</svg>
