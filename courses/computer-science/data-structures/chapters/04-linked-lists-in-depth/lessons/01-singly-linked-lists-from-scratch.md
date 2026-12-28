@@ -3,59 +3,284 @@ lesson_id: DATA-STRUCTURES-CH04-L01
 title: "Singly Linked Lists from Scratch"
 chapter_id: DATA-STRUCTURES-CH04
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: beginner
+estimated_minutes: 65
 order: 1
 ---
 
 # Singly Linked Lists from Scratch
 
-## Lesson Overview
+## Why this structure matters
 
-Planned lesson 1 of 5 in Chapter 4 (Linked Lists in Depth) of Data Structures. Implement insert, delete and search and trace every pointer change.
+Imagine a treasure hunt in which every clue tells you where the next clue is hidden. A **singly linked list** works similarly: each item tells the program where the next item is. Unlike an array, the items do not need to sit in neighbouring memory positions.
 
-## Learning Objectives
+A **node** is an object that stores a value and a link to another node. A **reference** is information that lets a program reach an object; in C++, this relationship is commonly represented by a pointer. The first node is the **head**. The final node points to null, meaning “there is no next node.” An empty list has no head.
 
-By the end of this lesson, learners should be able to:
-- Implement insert, delete and search and trace every pointer change.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+![Head points to the first node; each next reference points forward; the final next is null.](./01-singly-linked-list-chain.svg)
 
-## Concepts to Be Explained
+## Learning objectives
 
-- node chains — define it on first use, in plain language, before using it further.
-- singly and doubly linked — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+- Draw and explain a node's value and next fields.
+- Implement traversal, search, insertion and deletion.
+- Trace every link change, including head and tail changes.
+- Explain why indexed access is O(n) but insertion after a known node is O(1).
+- Test empty, singleton, duplicate and missing-value cases.
 
-## Teaching Sequence
+## Python implementation
 
-1. Open by connecting to the learner's everyday experience: why today's topic matters.
-2. Introduce node chains step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+~~~python
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
 
-## Examples and Demonstrations
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = self.tail = None
+        self.size = 0
 
-Learners implement singly and doubly linked lists and hand-trace every pointer update on paper.
- Demonstrations for this lesson focus on: Implement insert, delete and search and trace every pointer change.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+    def __len__(self):
+        return self.size
 
-## Practical Exercise
+    def append(self, value):
+        node = Node(value)
+        if self.head is None:
+            self.head = self.tail = node
+        else:
+            self.tail.next = node
+            self.tail = node
+        self.size += 1
 
-Work through a small, realistic example until you can implement insert, delete and search and trace every pointer change — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Doubly Linked Lists).
+    def prepend(self, value):
+        node = Node(value)
+        node.next = self.head
+        self.head = node
+        if self.tail is None:
+            self.tail = node
+        self.size += 1
 
-## Knowledge Check
+    def search(self, target):
+        current = self.head
+        index = 0
+        while current is not None:
+            if current.value == target:
+                return index
+            current = current.next
+            index += 1
+        return -1
 
-- Can you, in your own words and without notes, implement insert, delete and search and trace every pointer change?
-- Restate node chains in one sentence a total beginner would understand.
+    def insert_after(self, target, value):
+        current = self.head
+        while current is not None and current.value != target:
+            current = current.next
+        if current is None:
+            return False
+        node = Node(value)
+        node.next = current.next
+        current.next = node
+        if self.tail is current:
+            self.tail = node
+        self.size += 1
+        return True
 
-## Expected Learning Outcome
+    def delete_first(self, target):
+        previous, current = None, self.head
+        while current is not None and current.value != target:
+            previous, current = current, current.next
+        if current is None:
+            return False
+        if previous is None:
+            self.head = current.next
+        else:
+            previous.next = current.next
+        if self.tail is current:
+            self.tail = previous
+        self.size -= 1
+        if self.size == 0:
+            self.head = self.tail = None
+        return True
 
-After this lesson the learner can implement insert, delete and search and trace every pointer change, and is ready for Doubly Linked Lists.
+    def to_list(self):
+        out, current = [], self.head
+        while current is not None:
+            out.append(current.value)
+            current = current.next
+        return out
 
-## References
+items = SinglyLinkedList()
+items.append(12); items.append(25); items.prepend(5)
+assert items.to_list() == [5, 12, 25]
+assert items.search(12) == 1
+assert items.insert_after(12, 18)
+assert items.to_list() == [5, 12, 18, 25]
+assert items.delete_first(5) and items.delete_first(25)
+assert items.to_list() == [12, 18] and len(items) == 2
+print("All singly linked-list checks passed.")
+~~~
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+The tail reference makes append O(1). Without it, append must walk from head to the final node and costs O(n).
+
+## C++ implementation
+
+~~~cpp
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int value;
+    Node* next;
+    explicit Node(int v) : value(v), next(nullptr) {}
+};
+
+class SinglyLinkedList {
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    int count = 0;
+public:
+    ~SinglyLinkedList() {
+        Node* p = head;
+        while (p != nullptr) {
+            Node* following = p->next;
+            delete p;
+            p = following;
+        }
+    }
+    void append(int value) {
+        Node* node = new Node(value);
+        if (head == nullptr) head = tail = node;
+        else { tail->next = node; tail = node; }
+        ++count;
+    }
+    void prepend(int value) {
+        Node* node = new Node(value);
+        node->next = head;
+        head = node;
+        if (tail == nullptr) tail = node;
+        ++count;
+    }
+    int search(int target) const {
+        Node* p = head;
+        int i = 0;
+        while (p != nullptr) {
+            if (p->value == target) return i;
+            p = p->next; ++i;
+        }
+        return -1;
+    }
+    bool insert_after(int target, int value) {
+        Node* p = head;
+        while (p != nullptr && p->value != target) p = p->next;
+        if (p == nullptr) return false;
+        Node* node = new Node(value);
+        node->next = p->next; p->next = node;
+        if (tail == p) tail = node;
+        ++count; return true;
+    }
+    bool delete_first(int target) {
+        Node* previous = nullptr;
+        Node* p = head;
+        while (p != nullptr && p->value != target) {
+            previous = p; p = p->next;
+        }
+        if (p == nullptr) return false;
+        if (previous == nullptr) head = p->next;
+        else previous->next = p->next;
+        if (tail == p) tail = previous;
+        delete p; --count;
+        if (count == 0) head = tail = nullptr;
+        return true;
+    }
+    void print() const {
+        for (Node* p = head; p != nullptr; p = p->next)
+            cout << p->value << " -> ";
+        cout << "null\n";
+    }
+};
+int main() {
+    SinglyLinkedList x;
+    x.append(12); x.append(25); x.prepend(5);
+    x.insert_after(12, 18); x.delete_first(5); x.print();
+    cout << x.search(18) << '\n';
+}
+~~~
+
+This raw-pointer example owns the nodes it allocates and releases them in its destructor. Real C++ projects should also consider smart pointers and the standard containers.
+
+## Pointer tracing: insert after a known node
+
+For 10 → 20 → 30, insert 25 after 20:
+
+1. Create node 25.
+2. Set 25.next to 20.next, which currently points to 30.
+3. Set 20.next to 25.
+4. The result is 10 → 20 → 25 → 30.
+
+![Connect the new node to the old successor before redirecting the predecessor.](./02-insert-after-pointer-order.svg)
+
+Saving the successor first prevents losing the remaining chain.
+
+## Complexity
+
+| Operation | Time | Explanation |
+|---|---:|---|
+| Read head or tail | O(1) | Stored reference |
+| Prepend | O(1) | Change head and one link |
+| Append with tail | O(1) | Change tail link |
+| Search by value | O(n) | May inspect every node |
+| Access index i | O(n) | Follow i links |
+| Insert after known node | O(1) | Relink references |
+| Delete by value | O(n) | Search dominates |
+| Full traversal | O(n) | Visit every node |
+
+The constant-time insertion claim assumes the insertion node is already known. Searching for it first changes the complete operation to O(n). Storage is O(n), with one link field and object overhead per node.
+
+## Edge cases and exercises
+
+Test an empty list, a single node, prepending to empty, appending to empty, deleting head, deleting tail, a missing value and duplicate values. Decide whether duplicate deletion removes the first occurrence or all occurrences.
+
+Exercises:
+1. Trace append 4, append 9, prepend 1, insert 7 after 4.
+2. Add indexed access with clear handling of negative and out-of-range indices.
+3. Implement deletion by index.
+4. Write tests that verify both return values and resulting links.
+
+**Answer guidance:** The first sequence yields 1 → 4 → 7 → 9. Indexed access follows links from head, so it is O(index), worst-case O(n). Deletion by index must track both previous and current and update head/tail at boundaries.
+
+## Common mistakes
+
+- Overwriting current.next before saving the successor.
+- Forgetting to update tail when deleting the last node.
+- Leaving tail unset when inserting the first node.
+- Claiming O(1) insertion while excluding the search needed to find the position.
+- Comparing node values when node identity is required.
+- Forgetting to release allocated C++ nodes.
+
+## Summary and terminology
+
+A singly linked list is a chain of nodes. Each node stores a value and a next reference. Prepending and insertion after a known node are O(1); searching, indexed access and traversal are O(n).
+
+| Term | Meaning |
+|---|---|
+| Node | Object containing data and link information |
+| Head / tail | First / last node reference |
+| Reference / pointer | Way to reach another object |
+| Null | Marker that no object is referenced |
+| Traversal | Visiting nodes by following links |
+| Successor / predecessor | Next / previous node |
+| Relinking | Changing references to alter the chain |
+
+## Knowledge check
+
+1. What fields does a singly linked node contain?
+2. Why is indexed access O(n)?
+3. Under what condition is insertion O(1)?
+4. What must change when deleting the tail?
+5. Why does a C++ implementation release allocated nodes?
+6. Explain the safe order for insertion after a node.
+
+## Further reading
+
+- Open Data Structures: https://opendatastructures.org/
+- C++ pointers: https://en.cppreference.com/w/cpp/language/pointer
+- Python data model: https://docs.python.org/3/reference/datamodel.html
