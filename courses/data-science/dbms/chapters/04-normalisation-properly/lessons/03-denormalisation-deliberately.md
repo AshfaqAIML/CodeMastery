@@ -201,7 +201,7 @@ The authoritative data is divided into four tables:
 
 The agreed price is stored in ORDER_LINES because it records the amount accepted for that particular sale. It is not simply the product's current catalogue price.
 
-The example below is a teaching script for a fresh PostgreSQL practice database. Run it in order.
+The example below is a teaching script for a fresh PostgreSQL practice database. Run it in order. It assumes that each product appears at most once in an order's ORDER_LINES table. If a shop needs multiple separate lines for the same product, the key must include a line number or use a separate order_line_id.
 
 ~~~sql
 CREATE TABLE customers (
