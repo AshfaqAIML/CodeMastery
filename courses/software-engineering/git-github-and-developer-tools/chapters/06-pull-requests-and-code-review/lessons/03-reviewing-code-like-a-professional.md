@@ -347,5 +347,5 @@ Good review comments are specific, respectful and actionable. Explain the concer
 ## Further reading
 
 - [GitHub Docs — Reviewing proposed changes in a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request)
-- [GitHub Docs — About pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
-- [GitHub Docs — Reviewing changes in a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes)
+- [GitHub Docs — About pull request reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews)
+- [GitHub Docs — Reviewing changes in a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request)
