@@ -3,7 +3,7 @@ chapter_id: DBMS-CH09
 chapter_number: 9
 title: "Multi-User Databases"
 course_id: DBMS
-status: planned
+status: in-progress
 difficulty: "intermediate"
 order: 9
 ---
@@ -39,14 +39,14 @@ Chapter 8 (Reliability: Logging, Recovery, Replication). Each lesson below state
 
 ## Lessons
 
-1. [Users, Roles and Grants](./lessons/01-users-roles-and-grants.md) — status: planned
+1. [Users, Roles and Grants](./lessons/01-users-roles-and-grants.md) — status: completed
 2. [Least Privilege in Practice](./lessons/02-least-privilege-in-practice.md) — status: planned
 3. [Connection Handling](./lessons/03-connection-handling.md) — status: planned
 4. [Auditing: Who Did What](./lessons/04-auditing-who-did-what.md) — status: planned
 
 ## Practical Activities
 
-Learners design a role model for a three-team application and test that each role's access matches its job.
+Lesson 1 introduces a three-team model with separate login identities, non-login capability roles and a non-login owner role. Later lessons will narrow the grants, verify access with real logins, manage connections and build an audit trail.
 
 ## Knowledge Check
 
@@ -58,7 +58,7 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- users and roles — taught, practised and checked in this chapter.
+- users and roles — introduced and practised in Lesson 1; reinforced through the remaining chapter.
 - least privilege — taught, practised and checked in this chapter.
 - connection handling — taught, practised and checked in this chapter.
 - auditing — taught, practised and checked in this chapter.
