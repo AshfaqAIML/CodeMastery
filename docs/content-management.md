@@ -13,10 +13,11 @@ The repository's content sources of truth are:
 4. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
    the designed chapter and lesson structure of the 42 coming-soon courses
    (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
-   as a live curriculum preview, with an honest *coming soon* page per planned
-   lesson and no full content. Run it with `bun run db:seed:outlines`; verify the
-   live outline with `bun scripts/seed-course-outlines.ts --verify`. It is
-   idempotent and self-healing (re-run it after re-running the base seed).
+   as a live curriculum preview, with an honest *coming soon* page where no full
+   lesson manuscript has been imported. Run it with `bun run db:seed:outlines`; verify
+   the live outline with `bun scripts/seed-course-outlines.ts --verify`. It is
+   idempotent and safe to rerun: existing authored lesson content is preserved and
+   moved into its designed chapter instead of being replaced by a preview or duplicated.
 
 See [`content/README.md`](../content/README.md) for the content-library organization,
 [`content/catalog.md`](../content/catalog.md) for the live-site ↔ repository inventory,
