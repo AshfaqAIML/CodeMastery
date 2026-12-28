@@ -309,6 +309,26 @@ Then choose an appropriate integration strategy. The final lesson in this chapte
 
 If the message says permission denied or authentication failed, check the remote URL, your authentication method and whether you have write access. If the message says the repository cannot be found, check that the URL is correct and that your account can access it.
 
+## Practical exercise: publish and update a practice repository
+
+Use a GitHub repository where you have permission to push. Do not use a work repository with unfinished changes.
+
+1. Clone the repository using its HTTPS or SSH URL.
+2. Enter the new local folder and run `git remote -v`.
+3. Identify the current branch using `git branch --show-current`.
+4. Add a harmless text file describing the practice project.
+5. Stage and commit the file with a useful message.
+6. Push the current branch using `git push -u origin BRANCH-NAME`, replacing the placeholder with the actual branch name.
+7. Confirm the commit appears on GitHub.
+8. Make a second small change through GitHub's web interface, or from a second clone.
+9. In your first clone, run `git fetch origin` and inspect the graph.
+10. Integrate the remote change using `git pull --ff-only` if your local branch can fast-forward.
+11. Finish with `git status` and verify that the local branch is up to date.
+
+### Answer guidance
+
+The clone should configure `origin` and create a local branch from the remote's default branch. The first push with `-u` should publish the local branch and configure its upstream. After the second change is made remotely, fetch should update the remote-tracking reference. If the local branch has no separate commits, `git pull --ff-only` should fast-forward it. If it refuses because the branches diverged, do not force the operation; use the inspection and integration methods in Lesson 4.
+
 ## Common mistakes
 
 - **Thinking clone only downloads the latest files.** It creates a local Git repository with history and remote configuration.
