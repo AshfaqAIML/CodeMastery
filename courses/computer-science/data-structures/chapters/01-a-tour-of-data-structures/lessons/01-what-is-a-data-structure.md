@@ -245,3 +245,11 @@ You are ready to move on when you can answer these questions in your own words a
 - Mark Allen Weiss, *Data Structures and Algorithm Analysis* — a standard reference for data structures and their analysis.
 - Pat Morin, *Open Data Structures* — a free textbook with explanations and implementations: https://opendatastructures.org/
 - Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, *Introduction to Algorithms* — a deeper reference for readers ready for formal analysis.
+
+## Visual Learning Lab
+
+![A data structure combines stored data, supported operations and their time and memory costs.](./01-data-structure-contract.svg)
+
+![The same values can be organised in different ways, changing which operations are convenient.](./01-same-data-different-organisations.svg)
+
+**Explore in 3D:** [Open the interactive playground — compare the structures](../interactive-3d-playground.html#array). Use the structure selector, insert/remove/search controls and orbit the 3D scene.
