@@ -54,9 +54,10 @@ Run the content audit with `bun run content:audit:data-structures`, type-check t
 
 `artificial-intelligence/machine-learning/` is the publication adapter for the canonical manuscript set in `courses/artificial-intelligence/machine-learning/`. The course contains 12 chapter modules and 48 lessons. Its seed imports 44 completed manuscripts from Markdown and preserves the four original live introduction records (`introduction-to-ml`, `linear-regression`, `classification`, and `model-evaluation`). Existing legacy records are moved into Chapter 1 by changing only their module/order placement and published flag, so tutorial IDs, quizzes and learner progress remain intact. On a fresh database, the base catalog supplies those four records as fallback content.
 
-The seed strips Markdown frontmatter, validates course/chapter/lesson IDs and completion status, checks local image files, and rewrites relative SVG links to stable raw GitHub URLs. Type-check and run it only after the canonical manuscript branch has been merged to `main`:
+The seed strips Markdown frontmatter, validates course/chapter/lesson IDs and completion status, checks local image files, and rewrites relative SVG links to stable raw GitHub URLs. Run the offline manuscript audit first. Type-check and run the database adapter only after the canonical manuscript branch has been merged to `main`:
 
 ```bash
+bun run content:audit:machine-learning
 bunx tsc --noEmit --skipLibCheck content/artificial-intelligence/machine-learning/seed.ts
 bun run content:seed:machine-learning
 bun run content:manifest
