@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 3 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 7 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -60,10 +60,10 @@ Learners who complete the course will be able to:
   - Open the repository's internals and connect each object to what you typed.
 - **Concepts:** snapshots not diffs; commits and hashes; working directory, staging area, repository; the .git folder.
 - **Lessons:**
-  - 1. Snapshots, Not Diff Lists *(planned)*
-  - 2. The Three Areas *(planned)*
-  - 3. Commits Are Hashes with Parents *(planned)*
-  - 4. Looking Inside .git *(planned)*
+  - 1. Snapshots, Not Diff Lists *(completed)*
+  - 2. The Three Areas *(completed)*
+  - 3. Commits Are Hashes with Parents *(completed)*
+  - 4. Looking Inside .git *(completed)*
 - **Practical work:** Learners run every command twice — once for real, once mapping each change onto a drawn diagram of the three areas.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (Why Version Control Exists)

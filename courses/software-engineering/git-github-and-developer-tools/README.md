@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (1 published lesson preserved; 3 completed manuscripts; 35 lessons planned).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (1 published lesson preserved; 7 completed manuscripts; 31 lessons planned).
 
 Master Git, GitHub, and the developer toolchain — branching, merging, pull requests, code review, and the tools that make modern engineering collaboration possible.
 
@@ -13,7 +13,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 | Domain | `software-engineering` |
 | Course slug (permanent) | `git-github-and-developer-tools` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 1 published intro lesson preserved verbatim; Chapter 1 manuscripts complete |
+| Site status | COMING SOON — 1 published intro lesson preserved verbatim; Chapters 1–2 manuscripts complete |
 | Tagline | Version control and the modern dev toolkit. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
@@ -27,11 +27,11 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec; completed lessons contain full learner-facing manuscripts. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (10 chapters, 39 lessons). 1 introductory lesson is already published on the website and preserved verbatim here (marked `published`). The other three lessons in Chapter 1 now have complete learner-facing manuscripts (marked `completed`). The remaining 35 lessons are still `planned`: each file records what must be taught, in what sequence, and with which activities. Chapter 1 is manuscript-complete, but the course remains `coming soon` until its remaining chapters are written and the publication process is completed.
+The curriculum is fully designed (10 chapters, 39 lessons). 1 introductory lesson is already published on the website and preserved verbatim here (marked `published`). The other three lessons in Chapter 1 and all four lessons in Chapter 2 now have complete learner-facing manuscripts (7 lessons marked `completed`). The remaining 31 lessons are still `planned`: each file records what must be taught, in what sequence, and with which activities. Chapters 1 and 2 are manuscript-complete, but the course remains `coming soon` until its remaining chapters are written and the publication process is completed.
 
 ## Chapter-Generation Instructions
 
@@ -69,4 +69,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; the 1 published intro lesson carries status `published`. A file's existence never implies completion.
+Planned lessons carry status `planned`; completed files contain full learner-facing manuscripts that are not yet live on the website; the 1 published introductory lesson carries status `published`. A file's existence never implies completion.
