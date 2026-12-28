@@ -1,62 +1,47 @@
 ---
 lesson_id: DATA-STRUCTURES-CH08-L04
-title: "B-Trees: Trees Built for Disks"
 chapter_id: DATA-STRUCTURES-CH08
 course_id: DATA-STRUCTURES
-status: planned
+title: "B-Trees: Trees Built for Disks"
+status: completed
 order: 4
 ---
 
 # B-Trees: Trees Built for Disks
 
-## Lesson Overview
+Database systems often spend more time retrieving storage pages than comparing keys already in memory. A **B-tree** reduces page visits by storing multiple sorted keys in each node.
 
-Planned lesson 4 of 4 in Chapter 8 (Binary Search Trees and Balancing) of Data Structures. Explain why databases and filesystems choose wide, shallow B-trees.
+![A multi-key B-tree node divides key ranges among child pointers.](./05-btree-node.svg)
 
-## Learning Objectives
+## How the node works
 
-By the end of this lesson, learners should be able to:
-- Explain why databases and filesystems choose wide, shallow B-trees.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+A binary node has at most two children. A B-tree node can hold several sorted keys and multiple child pointers. Separator keys divide the ranges assigned to adjacent children. For example, with separator keys 20 and 50, the middle child contains keys between 20 and 50.
 
-## Concepts to Be Explained
+## Search
 
-- AVL rotations — define it on first use, in plain language, before using it further.
-- BST operations — define it on first use, in plain language, before using it further.
-- balance factors — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+Compare the target with the sorted keys in the current node. If it matches, stop. Otherwise follow the child pointer whose range contains the target. Repeat until found or the appropriate leaf position is reached.
 
-## Teaching Sequence
+## Insertion and splitting
 
-1. Open by connecting to the previous lesson (AVL Rotations at a Conceptual Level): why today's topic matters.
-2. Introduce AVL rotations step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+Nodes have a permitted key-count range. If insertion overflows a node, split it into two nodes and promote a separator key to the parent. Splitting can propagate upward. A root split creates a new root and increases height by one. Capacity formulas depend on the B-tree order or minimum-degree convention; state the convention before quoting formulas.
 
-## Examples and Demonstrations
+## Compare with AVL
 
-Learners insert and delete on paper BSTs, perform an AVL rotation by hand, and compare search costs before and after.
- Demonstrations for this lesson focus on: Explain why databases and filesystems choose wide, shallow B-trees.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+| Feature | AVL tree | B-tree |
+|---|---|---|
+| Keys per node | One | Multiple |
+| Branching | At most two children | Many children |
+| Main concern | Bound comparison depth | Reduce storage-page visits |
+| Common setting | In-memory ordered structures | Database and filesystem indexes |
 
-## Practical Exercise
+A B-tree is not a binary tree with a different name. Its wide nodes are designed to use storage pages efficiently.
 
-Work through a small, realistic example until you can explain why databases and filesystems choose wide, shallow B-trees — then repeat it once from scratch, without help.
+## Check your understanding
 
-## Knowledge Check
+1. With keys 20 and 50, which child range contains 37? **The middle child.**
+2. Why store several keys per node? **One page visit can direct the search among many ranges.**
+3. What happens on overflow? **Split and promote a separator; splitting may continue upward.**
 
-- Can you, in your own words and without notes, explain why databases and filesystems choose wide, shallow B-trees?
-- Restate AVL rotations in one sentence a total beginner would understand.
+Avoid assuming all B-tree variants use identical order terminology. Explain how splitting preserves sorted key ranges.
 
-## Expected Learning Outcome
-
-After this lesson the learner can explain why databases and filesystems choose wide, shallow b-trees, and is ready for the chapter's knowledge check and the next chapter.
-
-## References
-
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+Further reading: https://www.postgresql.org/docs/current/indexes.html and https://www.sqlite.org/fileformat.html
