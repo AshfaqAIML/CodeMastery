@@ -88,3 +88,11 @@ Each node has a `prev` and `next` pointer, enabling backward traversal and O(1) 
 
 
 > This lesson is published live on the website (catalog-stub intro lesson); its content is preserved verbatim from the deployment seed. The remaining lessons of this course are planned — see the chapter file and `chapter_outline.md`.
+
+## Visual Learning Lab
+
+![A singly linked list has a head reference and nodes connected by next pointers.](./03-singly-linked-nodes.svg)
+
+![Singly linked nodes store a next reference, while doubly linked nodes store both previous and next references.](./03-singly-vs-doubly-linked.svg)
+
+**Explore in 3D:** [Open the interactive linked-list simulation](../interactive-3d-playground.html#list). Add and remove nodes, search for values and rotate the 3D view to follow the links.
