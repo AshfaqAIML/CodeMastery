@@ -31,11 +31,11 @@ Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the struct
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 10 are now complete: forty-two lessons have full learner-facing manuscripts and embedded SVG diagrams. The current repository status is 4 published lessons, 42 completed manuscripts and 13 planned lessons. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
+The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 11 are now complete: forty-five lessons have full learner-facing manuscripts and embedded SVG diagrams. The current repository status is 4 published lessons, 45 completed manuscripts and 10 planned lessons. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
 
 ## Latest Completed Chapter
 
-Chapter 10 — Graphs is complete. Its five lessons cover graph vocabulary, adjacency-list and matrix representations, BFS and DFS, weighted edges and shortest-path concepts, and real-world graph modelling. Five original SVG diagrams are embedded in the learner-facing Markdown using relative paths.
+Chapter 11 — Tries and Specialty Structures is complete. Its three lessons cover prefix trees and autocomplete, Bloom filters and probabilistic membership, and union-find with path compression and union by size. Three original SVG diagrams are embedded in the learner-facing Markdown using relative paths.
 
 ## Chapter-Generation Instructions
 
