@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Structure of the 100-point Machine Learning mock final</title>
+  <desc id="desc">The assessment contains three sections: 24 multiple-choice questions worth 48 points and sampling two questions from each of 12 chapters; six short answers worth 30 points; and one integrated case study worth 22 points. Total is 100 points over a suggested 90 minutes.</desc>
+  <rect x="18" y="18" width="1084" height="384" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">A balanced check of recall, explanation and applied judgement</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="55" y="110" width="450" height="190" rx="15" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
+    <text x="280" y="148" font-size="20" font-weight="700" fill="#17324e">Section A — Multiple choice</text>
+    <text x="280" y="186" font-size="30" font-weight="700" fill="#255986">48 points</text>
+    <text x="280" y="219" font-size="15" fill="#35506c">24 questions × 2 marks</text>
+    <text x="280" y="247" font-size="13" fill="#35506c">Two questions from each of 12 chapters</text>
+    <text x="280" y="273" font-size="13" fill="#35506c">Concepts and decisions</text>
+    <rect x="535" y="110" width="235" height="190" rx="15" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+    <text x="652" y="148" font-size="18" font-weight="700" fill="#1c4936">Section B</text><text x="652" y="175" font-size="15" fill="#365e4b">Short answers</text>
+    <text x="652" y="219" font-size="30" font-weight="700" fill="#2e7657">30 points</text><text x="652" y="250" font-size="14" fill="#365e4b">6 questions × 5 marks</text><text x="652" y="274" font-size="13" fill="#365e4b">Explain and calculate</text>
+    <rect x="800" y="110" width="265" height="190" rx="15" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
+    <text x="932" y="148" font-size="18" font-weight="700" fill="#654315">Section C</text><text x="932" y="175" font-size="15" fill="#805c2e">Integrated case study</text>
+    <text x="932" y="219" font-size="30" font-weight="700" fill="#9a6724">22 points</text><text x="932" y="250" font-size="14" fill="#805c2e">1 applied scenario</text><text x="932" y="274" font-size="13" fill="#805c2e">Design and defend a workflow</text>
+  </g>
+  <rect x="290" y="330" width="540" height="42" rx="10" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/>
+  <text x="560" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#45326f">100 points total · suggested time: 90 minutes</text>
+</svg>

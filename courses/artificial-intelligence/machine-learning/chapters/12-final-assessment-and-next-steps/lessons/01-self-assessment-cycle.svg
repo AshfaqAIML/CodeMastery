@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence-based self-assessment cycle</title>
+  <desc id="desc">A six-stage loop: review learning objectives, recall without notes, complete a practical task, compare with a reliable answer or rubric, identify the exact gap, practise and retest.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="364" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">Rate what you can demonstrate, then practise what is missing</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="42" y="112" width="155" height="90" rx="12" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/><text x="119" y="146" font-size="16" font-weight="700" fill="#17324e">1. Objectives</text><text x="119" y="172" font-size="12" fill="#35506c">What should I</text><text x="119" y="188" font-size="12" fill="#35506c">be able to do?</text>
+    <rect x="222" y="112" width="155" height="90" rx="12" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/><text x="299" y="146" font-size="16" font-weight="700" fill="#1c4936">2. Recall</text><text x="299" y="172" font-size="12" fill="#365e4b">Explain it without</text><text x="299" y="188" font-size="12" fill="#365e4b">looking at notes</text>
+    <rect x="402" y="112" width="155" height="90" rx="12" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/><text x="479" y="146" font-size="16" font-weight="700" fill="#654315">3. Demonstrate</text><text x="479" y="172" font-size="12" fill="#805c2e">Solve a new example</text><text x="479" y="188" font-size="12" fill="#805c2e">or practical task</text>
+    <rect x="582" y="112" width="155" height="90" rx="12" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/><text x="659" y="146" font-size="16" font-weight="700" fill="#45326f">4. Compare</text><text x="659" y="172" font-size="12" fill="#625185">Use a correct answer</text><text x="659" y="188" font-size="12" fill="#625185">or marking rubric</text>
+    <rect x="762" y="112" width="155" height="90" rx="12" fill="#fbe9ec" stroke="#bd7180" stroke-width="2"/><text x="839" y="146" font-size="16" font-weight="700" fill="#6f2d3d">5. Find the gap</text><text x="839" y="172" font-size="12" fill="#8a4d5b">Name the exact skill</text><text x="839" y="188" font-size="12" fill="#8a4d5b">that needs work</text>
+    <rect x="942" y="112" width="140" height="90" rx="12" fill="#e8f4f7" stroke="#5e99a9" stroke-width="2"/><text x="1012" y="146" font-size="16" font-weight="700" fill="#1f5664">6. Practise</text><text x="1012" y="172" font-size="12" fill="#3e6f7a">Retest with a</text><text x="1012" y="188" font-size="12" fill="#3e6f7a">different example</text>
+  </g>
+  <g stroke="#526477" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M197 157 H214"/><path d="M377 157 H394"/><path d="M557 157 H574"/><path d="M737 157 H754"/><path d="M917 157 H934"/></g>
+  <path d="M1012 204 V276 H119 V210" stroke="#526477" stroke-width="2.5" fill="none" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <rect x="270" y="292" width="580" height="48" rx="10" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+  <text x="560" y="321" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1c4936">Update your readiness score only when the evidence improves</text>
+</svg>
