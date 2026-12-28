@@ -20,6 +20,20 @@ A **database** is an organised place where information is stored so that softwar
 
 The language we use to ask questions of a relational database is **SQL**, usually pronounced “S-Q-L” or “sequel”. SQL stands for Structured Query Language. SQL is not the database itself. It is the language we use to communicate with a database system.
 
+## Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain what a database is and why software uses one.
+- Distinguish a database, a DBMS, and SQL.
+- Identify tables, rows, columns, and values.
+- Explain how primary keys and foreign keys connect related tables.
+- Describe when a relational database is more suitable than one large spreadsheet.
+
+## Prerequisites
+
+No prior database or SQL knowledge is required. This lesson begins with everyday examples and introduces each database term before using it further.
+
 ## Database, DBMS, and SQL: Three Different Things
 
 These terms are related, but they do not mean the same thing.
