@@ -554,7 +554,7 @@ CREATE TABLE order_lines (
 
 INSERT INTO customers (customer_id, customer_name)
 SELECT g, 'Customer ' || g
-FROM generate_series(1, 1000) AS g;
+FROM generate_series(1, 1000) AS series(g);
 
 INSERT INTO orders (order_id, customer_id, ordered_on, status)
 SELECT
@@ -566,7 +566,7 @@ SELECT
         WHEN g % 4 = 0 THEN 'pending'
         ELSE 'paid'
     END
-FROM generate_series(1, 10000) AS g;
+FROM generate_series(1, 10000) AS series(g);
 
 INSERT INTO order_lines
     (order_id, line_no, item_name, quantity, unit_price)
@@ -588,9 +588,6 @@ CREATE INDEX orders_customer_id_idx
 
 CREATE INDEX orders_status_ordered_on_idx
     ON orders (status, ordered_on);
-
-CREATE INDEX order_lines_order_id_idx
-    ON order_lines (order_id);
 
 ANALYZE customers;
 ANALYZE orders;
