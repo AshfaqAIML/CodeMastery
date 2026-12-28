@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+  <title id="title">Git working tree, staging area and repository</title>
+  <desc id="desc">The working tree flows through git add into the staging area, then git commit records the staged snapshot in the local repository. Diff commands compare the working tree to the index and the index to the current commit.</desc>
+  <rect width="900" height="430" rx="22" fill="#f8fafc"/>
+  <text x="450" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">The three areas in a Git project</text>
+  <rect x="42" y="100" width="240" height="170" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="162" y="140" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">Working tree</text>
+  <text x="162" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e3a8a">Your project files</text>
+  <text x="162" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#1e3a8a">Edit • create • delete</text>
+  <text x="162" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Current workspace</text>
+  <path d="M282 184 H322 M310 172 L322 184 L310 196" stroke="#334155" stroke-width="3" fill="none"/>
+  <text x="302" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#334155">git add</text>
+  <rect x="326" y="100" width="240" height="170" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <text x="446" y="140" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#78350f">Staging area</text>
+  <text x="446" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#78350f">Index</text>
+  <text x="446" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#78350f">Select next snapshot</text>
+  <text x="446" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#78350f">Review before commit</text>
+  <path d="M566 184 H606 M594 172 L606 184 L594 196" stroke="#334155" stroke-width="3" fill="none"/>
+  <text x="586" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#334155">git commit</text>
+  <rect x="610" y="100" width="248" height="170" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <text x="734" y="140" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#14532d">Repository</text>
+  <text x="734" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#14532d">Saved commits</text>
+  <text x="734" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#14532d">Trees • blobs • history</text>
+  <text x="734" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#14532d">Local database</text>
+  <rect x="86" y="310" width="320" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="246" y="339" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">git diff</text>
+  <text x="246" y="362" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">Working tree ↔ Index</text>
+  <rect x="494" y="310" width="320" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="654" y="339" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">git diff --staged</text>
+  <text x="654" y="362" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">Index ↔ Current commit</text>
+  <text x="450" y="412" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#475569">A commit is local until you deliberately send it to a remote repository.</text>
+</svg>
