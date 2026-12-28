@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 30 completed manuscripts, 14 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 34 completed manuscripts, 10 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -208,22 +208,25 @@ Learners who complete the course will be able to:
 ### Chapter 9 — Pitfalls and Debugging
 
 - **Directory:** `chapters/09-pitfalls-and-debugging`
-- **Purpose:** Build the diagnostic instincts that separate practitioners from tutorial-followers.
+- **Purpose:** Build the diagnostic instincts needed to recognise misleading scores, diagnose training failures, handle rare classes and evaluate decisions using the consequences of errors.
 - **Learning objectives:**
-  - Beat a trivial baseline before celebrating any model's score.
-  - Work a checklist from data, through loss, to learning-rate causes.
-  - Handle rare-class problems with resampling and metric choices that reflect reality.
-  - Align evaluation with the real-world cost of each error type.
-- **Concepts:** baselines first; failing-model debugging; class imbalance; metric choice.
+  - Establish a sensible baseline for regression or classification and compare it fairly with a candidate model.
+  - Interpret training and validation behaviour as evidence about underfitting, overfitting, data errors and optimisation.
+  - Diagnose common problems in data, labels, loss functions, feature scales, learning rates and model capacity.
+  - Explain class imbalance and recognise why accuracy can hide poor minority-class performance.
+  - Compare class weighting, oversampling and undersampling while avoiding leakage.
+  - Select metrics and decision thresholds based on the task and the consequences of false positives and false negatives.
+  - Choose a threshold using validation data and evaluate it once on untouched test data.
+- **Concepts:** baselines; debugging data and labels; loss and optimisation; learning rates; underfitting and overfitting; class imbalance; class weighting; oversampling and undersampling; confusion matrix; precision; recall; F1; balanced accuracy; ROC-AUC; average precision; decision thresholds; expected error cost.
 - **Lessons:**
-  - 1. Baselines First *(planned)*
-  - 2. Debugging a Model That Won't Learn *(planned)*
-  - 3. Class Imbalance *(planned)*
-  - 4. Choosing the Metric That Matters *(planned)*
-- **Practical work:** Learners debug three deliberately broken modelling exercises and write the post-mortem for each.
+  - 1. Baselines First *(completed)*
+  - 2. Debugging a Model That Won't Learn *(completed)*
+  - 3. Class Imbalance *(completed)*
+  - 4. Choosing the Metric That Matters *(completed)*
+- **Practical work:** Learners compare baseline and candidate models, diagnose deliberately broken training runs, evaluate class-imbalance strategies and select a decision threshold using stated validation error costs.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (The Practical Workflow)
-- **Expected competencies:** Can you, in your own words and without notes, beat a trivial baseline before celebrating any model's score?
+- **Expected competencies:** Can you verify that a model adds value, diagnose common training failures, handle rare classes without corrupting evaluation, and justify metrics and thresholds using the real consequences of errors?
 
 ### Chapter 10 — Machine Learning in the Wild
 
