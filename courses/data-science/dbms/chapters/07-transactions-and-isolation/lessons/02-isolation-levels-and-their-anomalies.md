@@ -831,21 +831,40 @@ FROM on_call
 ORDER BY doctor_name;
 ```
 
-The committed state preserves at least one doctor on call. The cancelled transaction must be retried from the beginning. When it runs again, it sees the successful doctor's change and should leave the remaining doctor on call.
+The committed state preserves at least one doctor on call. The cancelled transaction must be retried from the beginning. The retry must read the rota again and evaluate the rule again. If one doctor is already off call, the remaining doctor must stay on call. Do not blindly repeat the UPDATE that failed.
 
 ### Why must the whole transaction be retried?
 
 The transaction's decision was based on an earlier snapshot. Retrying only the final UPDATE would reuse a decision that may no longer be correct.
 
-Retry the complete logical operation:
+The application-level logic should look like this:
 
 1. Begin a new SERIALIZABLE transaction.
 2. Read the current number of doctors on call.
-3. Apply the business rule using the fresh result.
-4. Commit if the rule still allows the change.
-5. If another serialization failure occurs, retry according to a bounded application policy.
+3. If more than one doctor is on call, mark the chosen doctor off call.
+4. If only one doctor is on call, make no change.
+5. Commit if the transaction succeeds.
+6. If SQLSTATE 40001 is raised, roll back and retry this entire sequence using a new transaction and a fresh read.
 
-A production application should implement retries carefully. It should not retry forever, hide unrelated errors, or repeat external side effects such as sending an email inside the retry loop.
+In simplified application pseudocode:
+
+```text
+begin SERIALIZABLE transaction
+read current on-call count
+
+if on-call count > 1:
+    mark this doctor off call
+else:
+    keep this doctor on call
+
+commit
+
+if serialization failure:
+    roll back
+    repeat the entire operation from the first read
+```
+
+A production application should implement retries carefully. It should use a bounded retry policy, distinguish serialization failures from unrelated errors, and avoid repeating external side effects such as sending an email inside the retry loop.
 
 ---
 
