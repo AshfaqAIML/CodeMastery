@@ -1,61 +1,64 @@
 ---
 lesson_id: DATA-STRUCTURES-CH08-L03
-title: "AVL Rotations at a Conceptual Level"
 chapter_id: DATA-STRUCTURES-CH08
 course_id: DATA-STRUCTURES
-status: planned
+title: "AVL Rotations at a Conceptual Level"
+status: completed
 order: 3
 ---
 
 # AVL Rotations at a Conceptual Level
 
-## Lesson Overview
+An **AVL tree** is a BST in which the left and right subtree heights differ by at most one at every node. Its balance factor is height(left) − height(right), so valid values are −1, 0 and +1.
 
-Planned lesson 3 of 4 in Chapter 8 (Binary Search Trees and Balancing) of Data Structures. Explain single and double rotations and rebalance a tree by hand.
+A **rotation** is a local rearrangement that changes tree shape while preserving the inorder key sequence.
 
-## Learning Objectives
+![Right rotation: 20 becomes the parent of 10 and 30.](./03-right-rotation.svg)
 
-By the end of this lesson, learners should be able to:
-- Explain single and double rotations and rebalance a tree by hand.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+## Single rotations
 
-## Concepts to Be Explained
+A right rotation lifts the left child and moves the old root down to the right. A left rotation is its mirror. The middle subtree must be reattached between the two nodes so that key ranges remain valid.
 
-- balance factors — define it on first use, in plain language, before using it further.
-- BST operations — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+## Four cases
 
-## Teaching Sequence
+- **LL:** outer-left heavy; one right rotation.
+- **RR:** outer-right heavy; one left rotation.
+- **LR:** left child leans right; left rotation at child, then right rotation at root.
+- **RL:** right child leans left; right rotation at child, then left rotation at root.
 
-1. Open by connecting to the previous lesson (Why Balance Matters): why today's topic matters.
-2. Introduce balance factors step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+![LL, RR, LR and RL patterns with repair directions.](./04-avl-four-cases.svg)
 
-## Examples and Demonstrations
+~~~python
+def rotate_right(y):
+    x = y.left
+    middle = x.right
+    x.right = y
+    y.left = middle
+    update_height(y)  # lower node first
+    update_height(x)
+    return x
 
-Learners insert and delete on paper BSTs, perform an AVL rotation by hand, and compare search costs before and after.
- Demonstrations for this lesson focus on: Explain single and double rotations and rebalance a tree by hand.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+def rotate_left(x):
+    y = x.right
+    middle = y.left
+    y.left = x
+    x.right = middle
+    update_height(x)
+    update_height(y)
+    return y
+~~~
 
-## Practical Exercise
+Assume update_height sets height to 1 + max(child heights), with empty-child height −1. A rotation itself changes a constant number of links: O(1). Full AVL insertion and deletion must also update ancestor heights and select the right case.
 
-Work through a small, realistic example until you can explain single and double rotations and rebalance a tree by hand — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (B-Trees: Trees Built for Disks).
+## Trace and practise
 
-## Knowledge Check
+- Insert 30, 20, 10: LL, right rotation.
+- Insert 10, 20, 30: RR, left rotation.
+- Insert 30, 10, 20: LR.
+- Insert 10, 30, 20: RL.
 
-- Can you, in your own words and without notes, explain single and double rotations and rebalance a tree by hand?
-- Restate balance factors in one sentence a total beginner would understand.
+Why update the lower node's height first? Because the new root's height depends on it. Draw all four cases and verify inorder order stays unchanged.
 
-## Expected Learning Outcome
+Common errors: wrong direction, losing the middle subtree, not returning the new local root, and updating heights in the wrong order.
 
-After this lesson the learner can explain single and double rotations and rebalance a tree by hand, and is ready for B-Trees: Trees Built for Disks.
-
-## References
-
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+Further reading: https://en.wikipedia.org/wiki/AVL_tree
