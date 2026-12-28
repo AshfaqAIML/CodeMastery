@@ -60,7 +60,7 @@ SELECT
     SUM(order_total) OVER (
         PARTITION BY customer_id
     ) AS customer_total
-FROM customer_orders;
+FROM window_orders_lab;
 ~~~
 
 Every order stays visible. For each order, the window sum looks across all rows belonging to the same customer and returns that customer's total alongside the individual order.
@@ -110,6 +110,8 @@ There are three customers with different order histories. Customer 102 has two o
 ## PARTITION BY: Separate the Work into Groups
 
 A **partition** is the subset of rows that share the same partition key values. It is similar to giving each customer a separate sheet before calculating a customer-level total.
+
+![Two customer partitions show that running totals restart for each customer while each order row remains visible.](../assets/window-function-partitions.svg)
 
 ~~~sql
 SELECT
