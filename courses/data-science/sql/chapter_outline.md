@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 2 completed manuscripts, 42 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 6 completed manuscripts, 38 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -62,10 +62,10 @@ Learners who complete the course will be able to:
   - Explain three-valued logic and write filters that survive NULLs.
 - **Concepts:** SELECT and aliases; WHERE operators; ORDER BY and LIMIT; NULL semantics.
 - **Lessons:**
-  - 1. SELECT, Properly *(planned)*
-  - 2. WHERE and Its Operators *(planned)*
-  - 3. ORDER BY and LIMIT *(planned)*
-  - 4. NULL: The Missing Value *(planned)*
+  - 1. SELECT, Properly *(completed)*
+  - 2. WHERE and Its Operators *(completed)*
+  - 3. ORDER BY and LIMIT *(completed)*
+  - 4. NULL: The Missing Value *(completed)*
 - **Practical work:** Learners answer ten real questions from a sample database, predicting each result before running it.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (What SQL Is)
