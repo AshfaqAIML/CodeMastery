@@ -74,6 +74,24 @@ bun scripts/build-course-catalog.ts
 
 The adapter is committed, but this change does not execute it against the website database. Keep the course described as coming soon until the seed has run against the intended database and the website subject, chapter and lesson routes have been checked.
 
+## Canonical Markdown publication adapter: Git, GitHub & Developer Tools
+
+`software-engineering/git-github-and-developer-tools/` is the publication adapter for the canonical manuscripts in `courses/software-engineering/git-github-and-developer-tools/`. The course contains 10 ordered chapter modules and 39 lessons. Its one original live introduction (`introduction-to-git-github-and-developer-tools`) is preserved by its existing database slug, tutorial ID, content, quizzes and learner-progress references; the seed moves only its chapter placement, order and published flag. On a fresh database, the original base-catalog lesson in `prisma/seed-subjects-4.ts` is the fallback source.
+
+The other 38 lessons load from their canonical Markdown files. The seed validates course, chapter, lesson IDs and completion status, strips frontmatter, extracts lesson metadata, checks local SVG paths and rewrites relative image links to stable raw GitHub URLs. It upserts the 10 chapter modules and 38 completed manuscripts. The old `fundamentals` module is removed only if it is empty after the original introduction is moved; tutorials, quizzes and learner records are never deleted.
+
+Run from the repository root:
+
+```bash
+bun run content:audit:git-github
+bunx tsc --noEmit --skipLibCheck content/software-engineering/git-github-and-developer-tools/seed.ts
+bun run content:seed:git-github
+bun run content:manifest
+bun scripts/build-course-catalog.ts
+```
+
+The audit is read-only and requires no database credentials. The seed requires `DATABASE_URL` and an existing `software-engineering` domain; run it only against the intended database after review. The seed has **not** been run as part of this repository integration. Keep the website subject `COMING_SOON` until the seed is deliberately applied and the subject page, all 10 chapter listings, lesson routes, SVG assets and preserved introduction are verified on the live website.
+
 ## Directory naming rules
 
 - Domain directories use the platform's domain slugs (`computer-science`, `web-development`, …).
