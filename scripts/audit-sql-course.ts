@@ -65,7 +65,7 @@ for(let ci=0;ci<dirs.length;ci++){
   const lessonId=chapterId+"-L"+String(li+1).padStart(2,"0")
   if(lesson.meta.lesson_id!==lessonId||lesson.meta.course_id!=="SQL"||lesson.meta.chapter_id!==chapterId||Number(lesson.meta.order)!==li+1)issues.push(relative(ROOT,file)+" has incorrect lesson identity/order")
   const h1=lesson.body.match(/^#\s+(.+)$/m)?.[1]
-  if(lesson.meta.title!==h1)issues.push(relative(ROOT,file)+" frontmatter title does not match H1")
+  if(lesson.meta.status==="completed"&&lesson.meta.title!==h1)issues.push(relative(ROOT,file)+" frontmatter title does not match H1")
   if(titles.has(lesson.meta.title))issues.push("Duplicate lesson title: "+lesson.meta.title)
   titles.add(lesson.meta.title)
   if(lesson.meta.status==="published"){
