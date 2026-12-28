@@ -75,3 +75,11 @@ arr.insert(0, 5)  # O(n) — shifts everything
 
 
 > This lesson is published live on the website (catalog-stub intro lesson); its content is preserved verbatim from the deployment seed. The remaining lessons of this course are planned — see the chapter file and `chapter_outline.md`.
+
+## Visual Learning Lab
+
+![Six array elements occupy adjacent indexed cells, with each position labelled.](./02-contiguous-memory-cells.svg)
+
+![Indexed access uses a base address and an index-based offset in the simplified memory model.](./02-array-index-addressing.svg)
+
+**Explore in 3D:** [Open the interactive array simulation](../interactive-3d-playground.html#array). Insert values, remove the final element, search and inspect how indexed cells are arranged.
