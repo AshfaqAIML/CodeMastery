@@ -39,7 +39,7 @@ None — the course starts from zero. Each lesson below states its own starting 
 
 ## Lessons
 
-1. [What a DBMS Is, and Why It Isn't Just a File](./lessons/01-what-a-dbms-is-and-why-it-isnt-just-a-file.md) — status: planned
+1. [What a DBMS Is, and Why It Isn't Just a File](./lessons/01-what-a-dbms-is-and-why-it-isnt-just-a-file.md) — **completed**
 2. [Normalization](./lessons/02-normalization.md) — **published** (intro lesson live on the website, content preserved)
 3. [ACID and Transactions](./lessons/03-acid-and-transactions.md) — **published** (intro lesson live on the website, content preserved)
 4. [Indexing](./lessons/04-indexing.md) — **published** (intro lesson live on the website, content preserved)
