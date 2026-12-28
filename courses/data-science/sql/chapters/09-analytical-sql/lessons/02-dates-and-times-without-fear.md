@@ -187,11 +187,24 @@ Example monthly order report:
 
 ~~~sql
 SELECT
-    date_trunc('month', ordered_at)::date AS order_month,
-    COUNT(*) AS orders,
-    SUM(order_total) AS sales_total
-FROM order_reporting_source
-GROUP BY date_trunc('month', ordered_at)
+    date_trunc(
+        'month',
+        o.ordered_at AT TIME ZONE 'Asia/Kolkata'
+    )::date AS order_month,
+    COUNT(DISTINCT o.order_id) AS orders,
+    SUM(oi.quantity * oi.unit_price_at_sale) AS sales_total
+FROM normalised_orders AS o
+JOIN normalised_order_items AS oi
+    ON oi.order_id = o.order_id
+WHERE o.ordered_at >= (
+        TIMESTAMP '2026-01-01 00:00:00'
+        AT TIME ZONE 'Asia/Kolkata'
+    )
+  AND o.ordered_at < (
+        TIMESTAMP '2026-07-01 00:00:00'
+        AT TIME ZONE 'Asia/Kolkata'
+    )
+GROUP BY 1
 ORDER BY order_month;
 ~~~
 
@@ -285,7 +298,7 @@ FROM generate_series(
     TIMESTAMP '2026-01-01',
     TIMESTAMP '2026-06-01',
     INTERVAL '1 month'
-) AS month_start
+) AS months(month_start)
 ORDER BY month_start;
 ~~~
 
@@ -298,15 +311,26 @@ WITH months AS (
         TIMESTAMP '2026-01-01',
         TIMESTAMP '2026-06-01',
         INTERVAL '1 month'
-    ) AS month_start
+    ) AS calendar(month_start)
 ),
 monthly_sales AS (
     SELECT
-        date_trunc('month', ordered_at)::date AS month_start,
-        SUM(order_total) AS sales_total
-    FROM order_reporting_source
-    WHERE ordered_at >= TIMESTAMP '2026-01-01'
-      AND ordered_at < TIMESTAMP '2026-07-01'
+        date_trunc(
+            'month',
+            o.ordered_at AT TIME ZONE 'Asia/Kolkata'
+        )::date AS month_start,
+        SUM(oi.quantity * oi.unit_price_at_sale) AS sales_total
+    FROM normalised_orders AS o
+    JOIN normalised_order_items AS oi
+        ON oi.order_id = o.order_id
+    WHERE o.ordered_at >= (
+            TIMESTAMP '2026-01-01 00:00:00'
+            AT TIME ZONE 'Asia/Kolkata'
+        )
+      AND o.ordered_at < (
+            TIMESTAMP '2026-07-01 00:00:00'
+            AT TIME ZONE 'Asia/Kolkata'
+        )
     GROUP BY 1
 )
 SELECT
