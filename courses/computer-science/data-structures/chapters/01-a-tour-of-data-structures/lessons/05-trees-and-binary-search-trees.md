@@ -91,3 +91,11 @@ An unbalanced BST degrades to O(n). Self-balancing variants (AVL, Red-Black) gua
 
 
 > This lesson is published live on the website (catalog-stub intro lesson); its content is preserved verbatim from the deployment seed. The remaining lessons of this course are planned — see the chapter file and `chapter_outline.md`.
+
+## Visual Learning Lab
+
+![A tree diagram identifies a root, child nodes and leaf nodes in a hierarchy.](./05-tree-hierarchy.svg)
+
+![A binary search tree places smaller keys to the left and larger keys to the right at each node.](./05-bst-ordering.svg)
+
+**Explore in 3D:** [Open the interactive binary-search-tree simulation](../interactive-3d-playground.html#tree). Insert numeric values and search for a key while viewing the tree from different angles.
