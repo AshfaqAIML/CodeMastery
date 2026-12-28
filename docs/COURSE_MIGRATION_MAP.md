@@ -97,7 +97,9 @@ designed chapter 1 of each course. Design totals: 487 chapters / 1,900 planned l
 65 published intro lessons. See `docs/CURRICULUM_DESIGN_REPORT.md` for the full design.
 Four subjects exist both as stub and full course (`operating-systems`, `system-design`,
 `software-engineering`, `agentic-ai`) — the full course supersedes the stub; their
-extracted libraries are listed above.
+extracted libraries are listed above. Machine Learning now also has a canonical Markdown
+publication adapter: its four published introductions are preserved and 44 completed
+manuscripts are ready to import, but the adapter has not yet been run against the website database.
 
 | Course | Domain | Current source | Planned canonical path | Intro lessons |
 |---|---|---|---|---|
