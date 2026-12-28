@@ -346,6 +346,26 @@ Git can fast-forward your local branch. No merge commit is necessary because the
 
 This is the simplest remote update scenario. The previous worked example showed the more complicated case where both sides had their own commit.
 
+## Practical exercise: resolve a diverged remote safely
+
+Use a disposable GitHub repository or a practice repository that you can clone into two different folders. Do not use important work.
+
+1. Clone the same remote repository into `copy-one` and `copy-two`.
+2. In `copy-one`, edit a file and create a local commit, but do not push it.
+3. In `copy-two`, make a different change, commit it and push it to the remote.
+4. Return to `copy-one` and try `git push`. Observe the non-fast-forward rejection.
+5. Run `git fetch origin`.
+6. Run `git status -sb` and `git log --oneline --left-right --graph HEAD...origin/main`. Replace `main` if the repository uses another branch name.
+7. Explain which commit is local-only and which one is remote-only.
+8. Merge the remote-tracking branch into the current local branch.
+9. Resolve a conflict if the two changes overlap.
+10. Verify the history and push the integrated branch.
+11. Repeat the comparison on paper, explaining what would be different if you used a rebase strategy instead.
+
+### Answer guidance
+
+The push in copy-one should be rejected because the remote has a commit that copy-one does not contain. Fetch updates `origin/main` but does not move the checked-out local branch. The history graph should reveal the local-only and remote-only commits. Merging the remote-tracking branch preserves both histories and creates a merge commit when they have diverged. Once the merge is complete and the working tree is ready, the push should be able to advance the remote. A rebase would replay the local-only change on top of the remote commit and create a replacement commit with a different identity.
+
 ## Common mistakes
 
 - **Pushing again and again after a non-fast-forward rejection.** Fetch and inspect before trying another push.
