@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">PostgreSQL backup, restore, and verification workflow</title>
+  <desc id="desc">A workflow beginning with a source database, creating a custom-format logical backup with pg_dump, storing the archive in protected separate storage, restoring it with pg_restore into a new empty database, and verifying row counts, values, constraints, and relationships. A lower row compares cluster-wide global objects, physical base backups, and WAL archives for point-in-time recovery.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+  <rect x="18" y="18" width="1164" height="744" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="52" y="65" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#0f172a">Backup is a workflow — restore is the proof</text>
+  <text x="52" y="98" font-family="Arial, sans-serif" font-size="17" fill="#475569">Main lab: one database, one custom archive, one separate restore target.</text>
+  <rect x="52" y="145" width="205" height="155" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="154" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#075985">1. Source DB</text>
+  <rect x="80" y="199" width="149" height="64" rx="10" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="154" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">shop_training</text>
+  <text x="154" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#334155">Known data + schema</text>
+  <line x1="263" y1="221" x2="293" y2="221" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="305" y="145" width="205" height="155" rx="15" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+  <text x="407" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#3f6212">2. Export</text>
+  <rect x="333" y="199" width="149" height="64" rx="10" fill="#ffffff" stroke="#84cc16"/>
+  <text x="407" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">pg_dump -Fc</text>
+  <text x="407" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#334155">Consistent snapshot</text>
+  <line x1="516" y1="221" x2="546" y2="221" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="558" y="145" width="205" height="155" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="660" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#92400e">3. Protect</text>
+  <rect x="586" y="199" width="149" height="64" rx="10" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="660" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">shop_training.dump</text>
+  <text x="660" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#334155">Separate storage</text>
+  <line x1="769" y1="221" x2="799" y2="221" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="811" y="145" width="205" height="155" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="913" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#5b21b6">4. Restore</text>
+  <rect x="839" y="199" width="149" height="64" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="913" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">pg_restore</text>
+  <text x="913" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#334155">Fresh target DB</text>
+  <line x1="1022" y1="221" x2="1052" y2="221" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1064" y="145" width="96" height="155" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1112" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#166534">5.</text>
+  <text x="1112" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#166534">Verify</text>
+  <text x="1112" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">Rows</text>
+  <text x="1112" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">Totals</text>
+  <text x="1112" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">Keys</text>
+  <rect x="52" y="340" width="1108" height="111" rx="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="376" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Verification checks</text>
+  <text x="80" y="407" font-family="Arial, sans-serif" font-size="16" fill="#334155">Compare expected row counts and totals, inspect individual records, and verify foreign keys and constraints.</text>
+  <text x="80" y="432" font-family="Arial, sans-serif" font-size="15" fill="#475569">A file size or hash can detect missing/changed copies; neither proves the database can be restored.</text>
+  <text x="52" y="500" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">When the recovery requirement is larger</text>
+  <rect x="52" y="530" width="335" height="175" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="78" y="568" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#075985">Cluster-wide globals</text>
+  <text x="78" y="602" font-family="Arial, sans-serif" font-size="16" fill="#0f172a">pg_dumpall --globals-only</text>
+  <text x="78" y="635" font-family="Arial, sans-serif" font-size="15" fill="#334155">Roles and tablespaces — not the</text>
+  <text x="78" y="659" font-family="Arial, sans-serif" font-size="15" fill="#334155">contents of the individual databases.</text>
+  <rect x="416" y="530" width="335" height="175" rx="15" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+  <text x="442" y="568" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#3f6212">Whole-cluster copy</text>
+  <text x="442" y="602" font-family="Arial, sans-serif" font-size="16" fill="#0f172a">pg_basebackup</text>
+  <text x="442" y="635" font-family="Arial, sans-serif" font-size="15" fill="#334155">Physical base backup of all cluster</text>
+  <text x="442" y="659" font-family="Arial, sans-serif" font-size="15" fill="#334155">files; needs replication access.</text>
+  <rect x="780" y="530" width="380" height="175" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="806" y="568" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#92400e">Point-in-time recovery</text>
+  <text x="806" y="602" font-family="Arial, sans-serif" font-size="16" fill="#0f172a">Base backup + continuous WAL archive</text>
+  <text x="806" y="635" font-family="Arial, sans-serif" font-size="15" fill="#334155">Restore the base state, replay WAL,</text>
+  <text x="806" y="659" font-family="Arial, sans-serif" font-size="15" fill="#334155">and stop at the chosen recovery target.</text>
+  <text x="52" y="737" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Always practise restores in a separate environment. Never overwrite the only source copy during a learning exercise.</text>
+</svg>
