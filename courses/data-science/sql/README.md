@@ -69,4 +69,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; twenty-two authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
+Planned lessons here carry status `planned`; thirty authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
