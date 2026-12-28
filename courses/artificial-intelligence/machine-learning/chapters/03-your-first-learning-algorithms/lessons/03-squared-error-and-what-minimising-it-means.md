@@ -41,9 +41,9 @@ A model produces a **prediction** for each example. We compare that prediction w
 
 For one example:
 
-[
-	ext{Residual} = 	ext{Actual value} - 	ext{Predicted value}
-]
+\\[
+\text{Residual} = \text{Actual value} - \text{Predicted value}
+\\]
 
 A residual tells us the direction and size of the miss:
 
@@ -57,9 +57,9 @@ The sign matters when studying the direction of errors. But if we simply add pos
 
 **Squared error** is the residual multiplied by itself:
 
-[
-	ext{Squared error} = (	ext{Actual} - 	ext{Predicted})^2
-]
+\\[
+\text{Squared error} = (\text{Actual} - \text{Predicted})^2
+\\]
 
 Squaring has two important effects:
 
@@ -106,31 +106,31 @@ Now square them:
 
 The total is called the **sum of squared errors (SSE)**:
 
-[
+\\[
 SSE = 1^2 + 0^2 + (-3)^2 = 10
-]
+\\]
 
 The **mean squared error (MSE)** is the average squared error:
 
-[
-MSE = rac{SSE}{n} = rac{10}{3} approx 3.33
-]
+\\[
+MSE = \frac{SSE}{n} = \frac{10}{3} \approx 3.33
+\\]
 
 Here, n is the number of examples, which is 3.
 
 The **root mean squared error (RMSE)** is the square root of MSE:
 
-[
-RMSE = sqrt{MSE} = sqrt{3.33} approx 1.83
-]
+\\[
+RMSE = \sqrt{MSE} = \sqrt{3.33} \approx 1.83
+\\]
 
 The **mean absolute error (MAE)** averages the absolute size of the residuals:
 
-[
-MAE = rac{|1| + |0| + |-3|}{3}
-= rac{4}{3}
-approx 1.33
-]
+\\[
+MAE = \frac{|1| + |0| + |-3|}{3}
+= \frac{4}{3}
+\approx 1.33
+\\]
 
 All three metrics describe the same set of predictions, but they answer slightly different questions.
 
@@ -168,10 +168,10 @@ An **outlier** is an observation that is unusually far from many others. It may 
 
 In simple linear regression, ordinary least squares chooses the slope and intercept to minimise the sum of squared residuals:
 
-[
-min_{b_0,b_1}sum_{i=1}^{n}
-left(y_i - (b_0 + b_1x_i)ight)^2
-]
+\\[
+\min_{b_0,b_1}\sum_{i=1}^{n}
+\left(y_i - (b_0 + b_1x_i)\right)^2
+\\]
 
 The expression says: choose the line's parameters so that the squared gaps between actual points and predicted points add up to as little as possible.
 
@@ -307,7 +307,7 @@ MAE = (2+2+0+5)/4 = 2.25
 ]
 
 [
-RMSE = sqrt{8.25} approx 2.87
+(RMSE = sqrt{8.25} approx 2.87)
 ]
 
 Thursday's absolute error is 5, compared with Monday's 2. Squaring makes the difference even larger: 25 compared with 4. An organisation might report MAE because the typical absolute miss is easy to explain in the original target units, while RMSE highlights large misses more strongly.
