@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 27 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 31 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -180,11 +180,11 @@ Learners who complete the course will be able to:
   - Compare history policies and adopt one with written reasons.
 - **Concepts:** interactive rebase; safe rebase rules; tagging; history conventions.
 - **Lessons:**
-  - 1. Rebasing, Safely *(planned)*
-  - 2. Rewriting Your Own Mess *(planned)*
-  - 3. Tagging Releases *(planned)*
-  - 4. Choosing Team Conventions *(planned)*
-- **Practical work:** Learners clean a messy feature branch with an interactive rebase on a scratch repo and discuss exactly when it was safe.
+  - 1. Rebasing, Safely *(completed)*
+  - 2. Rewriting Your Own Mess *(completed)*
+  - 3. Tagging Releases *(completed)*
+  - 4. Choosing Team Conventions *(completed)*
+- **Practical work:** Learners rebase and clean a private feature branch on a scratch repo, compare history shapes, tag an approved practice release commit and write a team policy for shared history and release conventions.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Fixing Mistakes)
 - **Expected competencies:** Can you, in your own words and without notes, rebase a branch and state the rule that keeps public history trustworthy?
