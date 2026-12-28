@@ -23,10 +23,9 @@
   <rect x="245" y="175" width="115" height="60" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.7"/>
   <text x="302" y="211" text-anchor="middle" class="entity">PROFILE</text>
   <path class="line" d="M180 205 H245"/>
-  <text x="212" y="189" text-anchor="middle" class="small">0..1</text>
-  <text x="212" y="224" text-anchor="middle" class="small">1..1</text>
-  <text x="212" y="267" text-anchor="middle" class="small">One account may have zero or one profile.</text>
-  <text x="212" y="289" text-anchor="middle" class="small">Every profile belongs to one account.</text>
+  <text x="212" y="267" text-anchor="middle" class="small">Account → Profile: 0..1</text>
+  <text x="212" y="289" text-anchor="middle" class="small">Profile → Account: 1..1</text>
+  <text x="212" y="315" text-anchor="middle" class="muted">One account may have zero or one profile.</text>
   <text x="212" y="315" text-anchor="middle" class="muted">Implementation: UNIQUE FK or shared PK</text>
 
   <rect x="422" y="105" width="355" height="230" rx="15" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
@@ -36,10 +35,8 @@
   <rect x="657" y="175" width="90" height="60" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.7"/>
   <text x="702" y="211" text-anchor="middle" class="entity">ORDER</text>
   <path class="line" d="M572 205 H657"/>
-  <text x="614" y="189" text-anchor="middle" class="small">0..*</text>
-  <text x="614" y="224" text-anchor="middle" class="small">1..1</text>
-  <text x="599" y="267" text-anchor="middle" class="small">A customer may have zero or many orders.</text>
-  <text x="599" y="289" text-anchor="middle" class="small">Each order belongs to one customer.</text>
+  <text x="599" y="267" text-anchor="middle" class="small">Customer → Orders: 0..*</text>
+  <text x="599" y="289" text-anchor="middle" class="small">Order → Customer: 1..1</text>
   <text x="599" y="315" text-anchor="middle" class="muted">Implementation: FK on the many side</text>
 
   <rect x="810" y="105" width="355" height="230" rx="15" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
@@ -49,10 +46,8 @@
   <rect x="1030" y="175" width="105" height="60" rx="9" fill="#fce7f3" stroke="#db2777" stroke-width="1.7"/>
   <text x="1082" y="211" text-anchor="middle" class="entity">COURSE</text>
   <path class="line" d="M945 205 H1030"/>
-  <text x="987" y="189" text-anchor="middle" class="small">0..*</text>
-  <text x="987" y="224" text-anchor="middle" class="small">0..*</text>
-  <text x="987" y="267" text-anchor="middle" class="small">Each side may connect to many on the other.</text>
-  <text x="987" y="289" text-anchor="middle" class="small">Neither side is limited to one.</text>
+  <text x="987" y="267" text-anchor="middle" class="small">Learner → Course: 0..*</text>
+  <text x="987" y="289" text-anchor="middle" class="small">Course → Learner: 0..*</text>
   <text x="987" y="315" text-anchor="middle" class="muted">Implementation: junction / bridge table</text>
 
   <rect x="35" y="375" width="1130" height="365" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/>
