@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 22 completed manuscripts, 22 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 26 completed manuscripts, 18 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -162,10 +162,10 @@ Learners who complete the course will be able to:
   - Split tables at the right grain without over-engineering.
 - **Concepts:** data types; primary and foreign keys; constraints; practical normalisation.
 - **Lessons:**
-  - 1. Choosing Data Types *(planned)*
-  - 2. Keys That Mean Something *(planned)*
-  - 3. Constraints and Defaults *(planned)*
-  - 4. Practical Normalisation for SQL Authors *(planned)*
+  - 1. Choosing Data Types *(completed)*
+  - 2. Keys That Mean Something *(completed)*
+  - 3. Constraints and Defaults *(completed)*
+  - 4. Practical Normalisation for SQL Authors *(completed)*
 - **Practical work:** Learners convert a messy spreadsheet into clean tables and enforce the rules with constraints.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Modifying Data Safely)
