@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (catalog stub — 1 published intro lessons preserved verbatim).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons · status: **coming soon** (1 published lesson preserved; 3 completed manuscripts; 35 lessons planned).
 
 Master Git, GitHub, and the developer toolchain — branching, merging, pull requests, code review, and the tools that make modern engineering collaboration possible.
 
@@ -13,7 +13,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 | Domain | `software-engineering` |
 | Course slug (permanent) | `git-github-and-developer-tools` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 1 published intro lessons preserved verbatim |
+| Site status | COMING SOON — 1 published intro lesson preserved verbatim; Chapter 1 manuscripts complete |
 | Tagline | Version control and the modern dev toolkit. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
