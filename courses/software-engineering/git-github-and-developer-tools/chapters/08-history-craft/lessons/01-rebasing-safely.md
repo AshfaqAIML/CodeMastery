@@ -185,14 +185,20 @@ If the branch already exists on a remote, a rebase changes the commit IDs. A nor
 
 Do not respond by blindly using `git push --force`). Force-push can remove commits from the remote branch and disrupt anyone depending on them.
 
-For a branch that only you control, and only when the project permits rewriting that branch, `--force-with-lease`) is safer than plain force because it checks that the remote reference has not changed unexpectedly:
+For a branch that only you control, and only when the project permits rewriting that branch, `--force-with-lease` is safer than plain force because it checks that the remote reference has not changed since the remote-tracking value used for the lease was recorded:
 
 ~~~bash
 git fetch origin
+git log --oneline --left-right feature/report...origin/feature/report
+~~~
+
+Inspect the comparison before deciding whether a rewrite is appropriate. If the remote branch contains commits that are not in your local branch, stop and integrate or discuss those changes; do not overwrite them. If the remote has not moved since the reference you inspected, and you are authorised to rewrite this private branch, the push can be:
+
+~~~bash
 git push --force-with-lease origin feature/report
 ~~~
 
-This is not a blanket permission to rewrite a shared branch. If someone else has pushed work, the lease check may reject the push. Stop and inspect the remote changes rather than overriding them. For a shared branch, coordinate with the team and use the agreed recovery plan.
+The lease protects against an unobserved remote update after the reference used for comparison was recorded. It does not decide whether already-fetched remote commits are safe to discard. This is not a blanket permission to rewrite a shared branch. For a shared branch, coordinate with the team and use the agreed recovery plan.
 
 ## A worked example in a disposable repository
 
