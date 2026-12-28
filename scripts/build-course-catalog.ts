@@ -73,7 +73,7 @@ const UNPUBLISHED_COURSES = new Set([
   "ai-from-scratch-vol6-production",
 ])
 
-const PENDING_PUBLICATION_COURSES = new Set(["data-structures", "sql"])
+const PENDING_PUBLICATION_COURSES = new Set(["data-structures", "sql", "git-github-and-developer-tools"])
 
 const SITE = "https://code-mastery-inky.vercel.app"
 
@@ -243,10 +243,10 @@ md.push("   `prisma/seed-subjects-1..4.ts`. Verified via the public API (cache-b
 md.push("   `content/manifest.json`.")
 md.push("2. **Repository-only courses.** The six `ai-from-scratch-vol1..6` volumes (403 lessons")
 md.push("   combined) exist as ready-to-run seeds but are not seeded into production.")
-md.push("3. **Slug overlap (by design).** Six subjects share a catalog stub and a complete course seed:")
-md.push("   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai`, `data-structures` and `sql`.")
+md.push("3. **Slug overlap (by design).** Seven subjects share a catalog stub and a complete course seed:")
+md.push("   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai`, `data-structures`, `sql` and `git-github-and-developer-tools`.")
 md.push("   The first four are already seeded and their full courses replace or extend the stub content.")
-md.push("   `agentic-ai` keeps its base-catalog intro lesson (30+1). `data-structures` and `sql`")
+md.push("   `agentic-ai` keeps its base-catalog intro lesson (30+1). `data-structures`, `sql` and Git")
 md.push("   are prepared but remain live Coming Soon stubs until their dedicated database seeds are run.")
 md.push("4. **Retired stub subjects (2026-12-27).** Five stubs were removed from site and repo,")
 md.push("   identified by lesson counts (near-duplicate names exist): `computer-fundamentals` (1),")

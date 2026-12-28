@@ -30,7 +30,10 @@
     "content:seed:machine-learning": "bun content/artificial-intelligence/machine-learning/seed.ts",
     "content:audit:machine-learning": "bun scripts/audit-machine-learning.ts",
     "content:audit:sql": "bun scripts/audit-sql-course.ts",
-    "content:seed:sql": "bun content/data-science/sql/seed.ts"  },
+    "content:seed:sql": "bun content/data-science/sql/seed.ts",
+    "content:audit:git-github": "bun scripts/audit-git-github-course.ts",
+    "content:seed:git-github": "bun content/software-engineering/git-github-and-developer-tools/seed.ts"
+  },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1111.0",
     "@dnd-kit/core": "^6.3.1",

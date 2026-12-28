@@ -60,9 +60,9 @@
   "software-engineering",
   "web-development"
  ],
- "courseCount": 39,
+ "courseCount": 40,
  "catalogSubjectCount": 46,
- "totalLessons": 1809,
+ "totalLessons": 1848,
  "courses": [
   {
    "slug": "agentic-ai",
@@ -559,6 +559,22 @@
    "source": "content/software-engineering/english/source/book.json",
    "sourceType": "codverse-book",
    "readme": "content/software-engineering/english/README.md"
+  },
+  {
+   "slug": "git-github-and-developer-tools",
+   "name": "Git, GitHub & Developer Tools",
+   "tagline": "Version control and the modern dev toolkit.",
+   "category": "Career",
+   "order": 72,
+   "status": "COMPLETE",
+   "moduleCount": 10,
+   "tutorialCount": 39,
+   "dir": "content/software-engineering/git-github-and-developer-tools",
+   "seed": "content/software-engineering/git-github-and-developer-tools/seed.ts",
+   "courseConfig": "content/software-engineering/git-github-and-developer-tools/course.json",
+   "source": null,
+   "sourceType": "canonical-markdown",
+   "readme": "content/software-engineering/git-github-and-developer-tools/README.md"
   },
   {
    "slug": "python-backend-development",
