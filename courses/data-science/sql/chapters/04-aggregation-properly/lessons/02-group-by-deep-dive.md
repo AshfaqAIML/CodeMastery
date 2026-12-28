@@ -195,6 +195,13 @@ Imagine these order rows:
 This query returns one group for North, one for South, and one group whose sales_region is NULL:
 
 ~~~sql
+WITH regional_orders (id, sales_region) AS (
+    VALUES
+        (1, 'North'),
+        (2, 'South'),
+        (3, NULL::text),
+        (4, NULL::text)
+)
 SELECT
     sales_region,
     COUNT(*) AS order_count
@@ -202,7 +209,7 @@ FROM regional_orders
 GROUP BY sales_region;
 ~~~
 
-The table name regional_orders is illustrative. The key lesson is that the two missing region values appear in one NULL group for grouping purposes. This does not mean that NULL values are equal in every SQL comparison. Chapter 2 explained the special logic for NULL. GROUP BY simply collects rows with the same grouping value, including the missing-value group.
+The WITH clause creates a small temporary result for this statement. The key lesson is that the two missing region values appear in one NULL group for grouping purposes. This does not mean that NULL values are equal in every SQL comparison. Chapter 2 explained the special logic for NULL. GROUP BY simply collects rows with the same grouping value, including the missing-value group.
 
 ## GROUP BY Is Not ORDER BY
 
