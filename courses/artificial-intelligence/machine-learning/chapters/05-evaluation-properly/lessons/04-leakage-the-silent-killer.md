@@ -241,7 +241,7 @@ A robust workflow uses an explicit information boundary:
 - **Repeatedly tuning against the test set.** Once test results influence a decision, that test set is no longer untouched.
 - **Trusting an extremely high score without investigation.** Check whether the model has access to information that would not exist in use.
 
-## Practical leakage audit
+## Practical exercise: leakage audit
 
 Choose a real dataset from your own project and create a table with these columns:
 
