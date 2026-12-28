@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual layout of a database record</title>
+  <desc id="desc">A simplified record is divided into a header, null indicators, field-length metadata, and column data. A separate illustration shows a large value represented by a pointer to out-of-line storage. The diagram is conceptual and not a literal layout for a specific database.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+    <style>
+      .heading{font:700 26px Arial,sans-serif;fill:#101828}
+      .sub{font:15px Arial,sans-serif;fill:#475467}
+      .label{font:700 17px Arial,sans-serif;fill:#101828}
+      .small{font:14px Arial,sans-serif;fill:#344054}
+      .tiny{font:12px Arial,sans-serif;fill:#475467}
+      .header{fill:#e0e7ff;stroke:#6366f1;stroke-width:2}
+      .nulls{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .lengths{fill:#dbeafe;stroke:#2563eb;stroke-width:2}
+      .data{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .panel{fill:#f8fafc;stroke:#98a2b3;stroke-width:2}
+      .flow{fill:none;stroke:#344054;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="52" y="56" class="heading">What might be inside one stored record?</text>
+  <text x="52" y="84" class="sub">Conceptual teaching layout — real databases arrange and encode these parts differently.</text>
+
+  <rect x="52" y="125" width="1096" height="278" rx="16" class="panel"/>
+  <text x="82" y="163" class="label">One record inside a database page</text>
+  <text x="82" y="188" class="tiny">The engine reads the metadata needed to interpret the column values.</text>
+
+  <rect x="82" y="225" width="230" height="105" rx="10" class="header"/>
+  <text x="197" y="260" text-anchor="middle" class="label">Record header</text>
+  <text x="197" y="288" text-anchor="middle" class="small">Structure and</text>
+  <text x="197" y="309" text-anchor="middle" class="small">management details</text>
+
+  <rect x="328" y="225" width="180" height="105" rx="10" class="nulls"/>
+  <text x="418" y="260" text-anchor="middle" class="label">NULL flags</text>
+  <text x="418" y="289" text-anchor="middle" class="small">Which fields</text>
+  <text x="418" y="310" text-anchor="middle" class="small">have no value?</text>
+
+  <rect x="524" y="225" width="220" height="105" rx="10" class="lengths"/>
+  <text x="634" y="260" text-anchor="middle" class="label">Length metadata</text>
+  <text x="634" y="289" text-anchor="middle" class="small">Where variable</text>
+  <text x="634" y="310" text-anchor="middle" class="small">values begin/end</text>
+
+  <rect x="760" y="225" width="358" height="105" rx="10" class="data"/>
+  <text x="939" y="260" text-anchor="middle" class="label">Column data</text>
+  <text x="939" y="289" text-anchor="middle" class="small">301 | Amina Khan | amina@example.com</text>
+  <text x="939" y="310" text-anchor="middle" class="tiny">Illustrative values, not a literal byte sequence</text>
+
+  <path d="M312 277 H326" class="flow"/>
+  <path d="M508 277 H522" class="flow"/>
+  <path d="M744 277 H758" class="flow"/>
+
+  <text x="52" y="449" class="label">Why field sizes are different</text>
+
+  <rect x="52" y="475" width="500" height="120" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  <text x="82" y="510" class="label">Fixed-length example</text>
+  <rect x="82" y="530" width="115" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <rect x="205" y="530" width="115" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <rect x="328" y="530" width="115" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="139" y="554" text-anchor="middle" class="small">4 bytes</text>
+  <text x="262" y="554" text-anchor="middle" class="small">4 bytes</text>
+  <text x="385" y="554" text-anchor="middle" class="small">4 bytes</text>
+  <text x="82" y="582" class="tiny">Same assumed size for each value.</text>
+
+  <rect x="576" y="475" width="572" height="120" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="606" y="510" class="label">Variable-length example</text>
+  <rect x="606" y="530" width="92" height="38" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <rect x="706" y="530" width="170" height="38" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <rect x="884" y="530" width="234" height="38" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="652" y="554" text-anchor="middle" class="tiny">Length</text>
+  <text x="791" y="554" text-anchor="middle" class="small">Ali</text>
+  <text x="1001" y="554" text-anchor="middle" class="small">Amina Khan</text>
+  <text x="606" y="582" class="tiny">Actual values can occupy different amounts of space.</text>
+
+  <rect x="52" y="620" width="1096" height="66" rx="12" fill="#fffbeb" stroke="#facc15" stroke-width="2"/>
+  <text x="82" y="648" class="label">Large value? It may be stored separately.</text>
+  <text x="82" y="672" class="small">The main record can keep a reference or compact representation while the full value lives in out-of-line storage.</text>
+</svg>
