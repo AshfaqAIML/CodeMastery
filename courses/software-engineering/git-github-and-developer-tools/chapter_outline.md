@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 7 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 11 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -80,10 +80,10 @@ Learners who complete the course will be able to:
   - Decide what belongs in history and keep the rest out deliberately.
 - **Concepts:** status, add, commit; log and diff; commit messages; ignoring files.
 - **Lessons:**
-  - 1. The Core Loop: status, add, commit *(planned)*
-  - 2. Reading History with log and diff *(planned)*
-  - 3. Commit Messages Worth Reading *(planned)*
-  - 4. What Not to Track: .gitignore *(planned)*
+  - 1. The Core Loop: status, add, commit *(completed)*
+  - 2. Reading History with log and diff *(completed)*
+  - 3. Commit Messages Worth Reading *(completed)*
+  - 4. What Not to Track: .gitignore *(completed)*
 - **Practical work:** Learners run a timed daily workflow drill: make changes, inspect, commit with a proper message, verify the history reads like a story.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 2 (The Git Object Model)
