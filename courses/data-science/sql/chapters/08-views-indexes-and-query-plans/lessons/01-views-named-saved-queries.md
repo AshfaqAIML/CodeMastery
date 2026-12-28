@@ -210,10 +210,11 @@ WITH LOCAL CHECK OPTION;
 Now an update through the view that changes status to 'closed' is rejected because the updated row would no longer satisfy the view condition:
 
 ~~~sql
--- This should fail through the CHECK OPTION view.
+-- Ticket 2 is still 'in_progress' and visible in this view.
+-- This should fail because the update would make the row disappear from the view.
 UPDATE open_tickets_for_entry
 SET status = 'closed'
-WHERE ticket_id = 1;
+WHERE ticket_id = 2;
 ~~~
 
 CHECK OPTION applies to changes made through the view. It does not stop another query from updating the base table directly. It is not a substitute for the table's own constraints or application permissions.
