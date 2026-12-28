@@ -31,7 +31,9 @@ From linear regression to neural networks. Learn how machines learn — supervis
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 48 lessons). 4 intro lessons are already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 48 lessons). Four introductory lessons are already published on the website and preserved verbatim here. Two additional Chapter 1 manuscripts are complete in the canonical library but are not yet published. The remaining 42 lessons are planned; each file records what must be taught, in what sequence, with which activities.
+
+Current manuscript inventory: 4 published lessons · 2 completed manuscripts · 42 planned lessons. Do not describe the two completed manuscripts as live until the website publication pipeline has run and the lesson routes have been verified.
 
 ## Chapter-Generation Instructions
 
