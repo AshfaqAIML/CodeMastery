@@ -3,59 +3,183 @@ lesson_id: DATA-STRUCTURES-CH05-L03
 title: "Expression Evaluation with Stacks"
 chapter_id: DATA-STRUCTURES-CH05
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: intermediate
+estimated_minutes: 75
 order: 3
 ---
 
 # Expression Evaluation with Stacks
 
-## Lesson Overview
+## Why a calculator needs structure
 
-Planned lesson 3 of 4 in Chapter 5 (Stacks and Queues in Depth) of Data Structures. Evaluate arithmetic expressions with a stack and trace the algorithm by hand.
+For 3 + 4 × 2, should addition or multiplication happen first? Correct evaluation depends on precedence, parentheses and associativity. A stack remembers operators until they can safely be applied.
 
-## Learning Objectives
+An **operand** is a value; an **operator** is a symbol specifying an operation. **Precedence** describes which operator binds more strongly. **Associativity** describes grouping when operators share precedence.
 
-By the end of this lesson, learners should be able to:
-- Evaluate arithmetic expressions with a stack and trace the algorithm by hand.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+## Learning objectives
 
-## Concepts to Be Explained
+- Distinguish infix, prefix and postfix notation.
+- Evaluate postfix expressions using a stack.
+- Convert a limited infix grammar to postfix.
+- Apply precedence, parentheses and left associativity.
+- Reject malformed input and preserve operand order.
 
-- circular buffers — define it on first use, in plain language, before using it further.
-- LIFO and FIFO — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+## Three expression forms
 
-## Teaching Sequence
+- Infix: operator between operands — 3 + 4.
+- Prefix: operator before operands — + 3 4.
+- Postfix: operator after operands — 3 4 +.
 
-1. Open by connecting to the previous lesson (Queue Variants: Circular and Deques): why today's topic matters.
-2. Introduce circular buffers step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+Postfix is also called Reverse Polish notation. It does not need parentheses when tokens and operator arity are unambiguous.
 
-## Examples and Demonstrations
+![Infix places operators between values; postfix moves each operator after its operands.](./05-expression-notations.svg)
 
-Learners implement both structures on top of an array, then use a stack to evaluate arithmetic expressions.
- Demonstrations for this lesson focus on: Evaluate arithmetic expressions with a stack and trace the algorithm by hand.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+## Evaluate postfix
 
-## Practical Exercise
+Read tokens left to right: push each number; when a binary operator arrives, pop the right operand first and then the left; apply left operator right and push the result. Exactly one value must remain at the end.
 
-Work through a small, realistic example until you can evaluate arithmetic expressions with a stack and trace the algorithm by hand — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Two-Stack Problems).
+For 3 4 2 * +: push 3, 4, 2; multiply 4 × 2 = 8; add 3 + 8 = 11.
 
-## Knowledge Check
+![Postfix evaluation pushes operands and reduces them when an operator arrives.](./06-postfix-stack-trace.svg)
 
-- Can you, in your own words and without notes, evaluate arithmetic expressions with a stack and trace the algorithm by hand?
-- Restate circular buffers in one sentence a total beginner would understand.
+~~~python
+def evaluate_postfix(expression):
+    stack = []
+    operations = {
+        "+": lambda a, b: a + b,
+        "-": lambda a, b: a - b,
+        "*": lambda a, b: a * b,
+        "/": lambda a, b: a / b,
+    }
+    for token in expression.split():
+        if token in operations:
+            if len(stack) < 2:
+                raise ValueError("not enough operands")
+            right = stack.pop()
+            left = stack.pop()
+            if token == "/" and right == 0:
+                raise ZeroDivisionError("division by zero")
+            stack.append(operations[token](left, right))
+        else:
+            try:
+                stack.append(float(token))
+            except ValueError:
+                raise ValueError("invalid token: " + token)
+    if len(stack) != 1:
+        raise ValueError("expression must leave exactly one value")
+    return stack[0]
 
-## Expected Learning Outcome
+assert evaluate_postfix("3 4 2 * +") == 11
+assert evaluate_postfix("8 2 / 3 -") == 1
+~~~
 
-After this lesson the learner can evaluate arithmetic expressions with a stack and trace the algorithm by hand, and is ready for Two-Stack Problems.
+Operand order matters: 8 2 - means 8 − 2, not 2 − 8.
 
-## References
+## Convert infix to postfix
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+For this teaching example, accept whitespace-separated non-negative numbers, parentheses and four binary operators. Precedence is 1 for + and -, and 2 for * and /. All are left-associative. When an operator arrives, emit operators of higher or equal precedence first. A left parenthesis marks a boundary; a right parenthesis emits operators until the matching left parenthesis is removed.
+
+![Operator stack holds operators until precedence and parentheses allow them into output.](./07-infix-to-postfix.svg)
+
+~~~python
+def infix_to_postfix(tokens):
+    precedence = {"+": 1, "-": 1, "*": 2, "/": 2}
+    output, operators = [], []
+    expect_operand = True
+
+    for token in tokens.split():
+        if token.replace(".", "", 1).isdigit():
+            if not expect_operand:
+                raise ValueError("missing operator")
+            output.append(token)
+            expect_operand = False
+        elif token == "(":
+            if not expect_operand:
+                raise ValueError("missing operator before parenthesis")
+            operators.append(token)
+            expect_operand = True
+        elif token == ")":
+            if expect_operand:
+                raise ValueError("missing operand before closing parenthesis")
+            while operators and operators[-1] != "(":
+                output.append(operators.pop())
+            if not operators:
+                raise ValueError("unmatched closing parenthesis")
+            operators.pop()
+            expect_operand = False
+        elif token in precedence:
+            if expect_operand:
+                raise ValueError("operator without left operand")
+            while (operators and operators[-1] != "(" and
+                   precedence[operators[-1]] >= precedence[token]):
+                output.append(operators.pop())
+            operators.append(token)
+            expect_operand = True
+        else:
+            raise ValueError("unknown token: " + token)
+
+    if expect_operand:
+        raise ValueError("expression ends before an operand")
+    while operators:
+        op = operators.pop()
+        if op == "(":
+            raise ValueError("unmatched opening parenthesis")
+        output.append(op)
+    return " ".join(output)
+
+assert infix_to_postfix("3 + 4 * 2") == "3 4 2 * +"
+assert infix_to_postfix("( 3 + 4 ) * 2") == "3 4 + 2 *"
+~~~
+
+This sample is not a complete mathematical parser. It excludes unary minus, exponentiation, variables, implicit multiplication and locale-specific formats. Production parsers should define a tokenizer and grammar explicitly.
+
+## Complexity
+
+For n tokens, postfix evaluation is O(n) time and O(n) worst-case stack space. Infix conversion is O(n) time because each token/operator is pushed and popped a bounded number of times. Space is O(n).
+
+## Exercises
+
+1. Evaluate 5 1 2 + 4 * + 3 - by hand.
+2. Convert 8 - 3 * 2 to postfix.
+3. Convert ( 8 - 3 ) * 2 to postfix.
+4. Explain why the right operand is popped first.
+5. List malformed expressions the converter should reject.
+
+**Answer guidance:** Exercise 1 equals 14. Exercise 2 is 8 3 2 * -. Exercise 3 is 8 3 - 2 *. The second value popped is the left operand, preserving subtraction and division order.
+
+## Common mistakes
+
+- Popping operands in the wrong order.
+- Ignoring precedence or associativity.
+- Failing to detect unmatched parentheses.
+- Accepting postfix expressions that leave multiple values.
+- Claiming the sample parser supports all mathematical syntax.
+
+## Summary and terminology
+
+Stacks support expression evaluation and conversion. Postfix evaluation reduces operands when operators arrive. Infix conversion delays operators until precedence and parentheses allow output. A parser must define its grammar and reject malformed input.
+
+| Term | Meaning |
+|---|---|
+| Operand / operator | Value / symbol specifying an operation |
+| Infix / prefix / postfix | Operator between / before / after operands |
+| Precedence | Relative binding strength |
+| Associativity | Grouping rule for equal-precedence operators |
+| Parser | Program that recognises grammatical structure |
+| Token | Smallest meaningful input unit |
+
+## Knowledge check
+
+1. Evaluate 6 2 3 * +.
+2. Convert 2 + 3 * 4 to postfix.
+3. Why are parentheses pushed onto the operator stack?
+4. Why pop right before left?
+5. How many values should remain after valid postfix evaluation?
+6. Name two syntax features excluded from the converter.
+
+## Further reading
+
+- Shunting-yard algorithm: https://en.wikipedia.org/wiki/Shunting_yard_algorithm
+- Python expressions: https://docs.python.org/3/reference/expressions.html
+- Crafting Interpreters: https://craftinginterpreters.com/
