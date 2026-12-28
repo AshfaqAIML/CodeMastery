@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 6 completed manuscripts, 38 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 10 completed manuscripts, 34 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -76,22 +76,23 @@ Learners who complete the course will be able to:
 ### Chapter 3 — Your First Learning Algorithms
 
 - **Directory:** `chapters/03-your-first-learning-algorithms`
-- **Purpose:** Own two simple models completely: nearest neighbours and linear regression, trained by hand before they are trained by library.
+- **Purpose:** Build an intuitive, mathematical and practical understanding of nearest-neighbour regression and linear regression before using both to make predictions with Python.
 - **Learning objectives:**
-  - Predict with the k closest examples and feel the distance-choice trade-offs.
-  - Fit a line with least squares by hand and interpret its coefficients.
-  - Explain the loss being minimised and how outliers can dominate it.
-  - Plot fits across model complexities and recognise both failure modes visually.
-- **Concepts:** k-nearest neighbours; linear regression; squared error; fit quality.
+  - Predict numerical targets by hand with k-nearest neighbours and explain how k changes the prediction.
+  - Calculate simple distances and explain why feature scale and irrelevant columns affect neighbour selection.
+  - Fit a one-feature least-squares line by hand and interpret its slope and intercept with correct units.
+  - Calculate residuals, SSE, MSE, RMSE and MAE, and explain why squared error penalises large misses.
+  - Recognise underfitting and overfitting by comparing training and validation errors as model flexibility changes.
+- **Concepts:** k-nearest-neighbour regression; distance metrics and feature scaling; simple and multiple linear regression; least squares; residuals and regression losses; model complexity, generalisation, underfitting and overfitting.
 - **Lessons:**
-  - 1. Nearest-Neighbour Learning *(planned)*
-  - 2. Linear Regression, Properly *(planned)*
-  - 3. Squared Error and What Minimising It Means *(planned)*
-  - 4. Seeing Underfit and Overfit *(planned)*
-- **Practical work:** Learners predict house prices by hand with kNN and a fitted line, then verify both with library code.
+  - 1. Nearest-Neighbour Learning *(completed)*
+  - 2. Linear Regression, Properly *(completed)*
+  - 3. Squared Error and What Minimising It Means *(completed)*
+  - 4. Seeing Underfit and Overfit *(completed)*
+- **Practical work:** Learners estimate a house price by hand with kNN, fit and interpret a linear regression line, calculate error metrics on sample predictions, then use scikit-learn and a small polynomial experiment to compare model complexity.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 2 (Data: The Raw Material)
-- **Expected competencies:** Can you, in your own words and without notes, predict with the k closest examples and feel the distance-choice trade-offs?
+- **Expected competencies:** Can you calculate a nearest-neighbour prediction, fit and explain a least-squares line, measure regression errors, and use validation performance to recognise when a model is too simple or too flexible?
 
 ### Chapter 4 — Classification, Properly
 
