@@ -31,11 +31,11 @@ Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the struct
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 12 are now complete: forty-nine lessons have full learner-facing manuscripts and embedded SVG diagrams. The current repository status is 4 published lessons, 49 completed manuscripts and 6 planned lessons. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
+The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 13 are now complete: fifty-two lessons have full learner-facing manuscripts and embedded SVG diagrams. The current repository status is 4 published lessons, 52 completed manuscripts and 3 planned lessons. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
 
 ## Latest Completed Chapter
 
-Chapter 12 — Choosing the Right Structure is complete. Its four lessons cover workload-based structure selection, time-space trade-offs, reading library documentation and practical case studies of caches, leaderboards, loggers and social feeds. Five original SVG diagrams are embedded in the learner-facing Markdown using relative paths.
+Chapter 13 — Capstone: Build Your Own is complete. Its three lessons guide learners through implementing a dynamic array, building a separate-chaining hash map, and benchmarking both against Python's built-in containers. Five original SVG diagrams are embedded in the learner-facing Markdown using relative paths.
 
 ## Chapter-Generation Instructions
 
