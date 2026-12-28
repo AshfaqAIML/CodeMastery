@@ -24,7 +24,7 @@ h1{font-size:19px;line-height:1.2;margin:2px 0 0}
 .top-actions{display:flex;align-items:center;gap:8px}
 .status{border:1px solid #2b536e;background:#102b41;color:#a9d9fa;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800;white-space:nowrap}
 .icon-btn{width:34px;height:34px;border:1px solid #30475f;border-radius:9px;background:#102137;color:#c4d8e9;font-size:15px}
-.layout{max-width:1760px;margin:0 auto;padding:14px;display:grid;grid-template-columns:220px minmax(480px,1fr) 315px;gap:13px;align-items:stretch;min-height:calc(100vh - 74px)}
+.layout{max-width:1600px;margin:0 auto;padding:16px;display:grid;grid-template-columns:245px minmax(0,1fr) 300px;gap:14px;align-items:start;min-height:calc(100vh - 74px)}
 .panel{background:linear-gradient(155deg,#102238,#0c1929);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 42px #0003}
 .curriculum{padding:13px;align-self:start;position:sticky;top:13px}
 .section-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#88a4bd;font-weight:850;margin:3px 7px 12px}
@@ -43,7 +43,7 @@ h1{font-size:19px;line-height:1.2;margin:2px 0 0}
 .stage-kicker{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#83b6dc;font-weight:850}
 .stage-title{font-size:17px;font-weight:850;line-height:1.2;margin-top:2px}
 .stage-count{border:1px solid #2d4b65;border-radius:9px;padding:6px 10px;font-size:10px;color:#b1c7db;white-space:nowrap}
-.viewport{position:relative;min-height:420px;height:min(57vh,610px);overflow:hidden;border:1px solid #29445e;border-radius:15px;background:radial-gradient(ellipse at 50% 37%,#213e57 0,#10243a 57%,#0a1827 100%);box-shadow:0 22px 60px #0005}
+.viewport{position:relative;min-height:420px;height:min(65vh,650px);overflow:hidden;border:1px solid #29445e;border-radius:15px;background:radial-gradient(ellipse at 50% 37%,#213e57 0,#10243a 57%,#0a1827 100%);box-shadow:0 22px 60px #0005}
 #stage{position:absolute;inset:0}
 #stage canvas{display:block;width:100%;height:100%;outline:none}
 .stage-top{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
@@ -205,9 +205,9 @@ const mats={
 function initialise(){
  try{
   scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1c2c);scene.fog=new THREE.Fog(0x0b1c2c,22,42);
-  camera=new THREE.OrthographicCamera(-9,9,6,-6,.1,100);camera.position.set(12,15,12);camera.lookAt(0,1,0);
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.domElement.setAttribute("aria-label","Interactive isometric 3D scene");stage.appendChild(renderer.domElement);
-  controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=true;controls.minZoom=.65;controls.maxZoom=1.8;controls.minPolarAngle=.58;controls.maxPolarAngle=1.48;controls.target.set(0,1,0);
+  camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(8,7,10);camera.lookAt(0,1,0);
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.domElement.setAttribute("aria-label","Interactive perspective 3D scene");stage.appendChild(renderer.domElement);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=true;controls.minDistance=5;controls.maxDistance=22;controls.minPolarAngle=.58;controls.maxPolarAngle=1.48;controls.target.set(0,1,0);
   scene.add(new THREE.HemisphereLight(0xd9efff,0x172438,1.45));
   const key=new THREE.DirectionalLight(0xffffff,2.25);key.position.set(8,13,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-14;key.shadow.camera.right=14;key.shadow.camera.top=14;key.shadow.camera.bottom=-14;scene.add(key);
   const fill=new THREE.DirectionalLight(0x72bfff,.65);fill.position.set(-8,7,-6);scene.add(fill);
@@ -218,14 +218,11 @@ function initialise(){
  }catch(err){document.getElementById("stageError").style.display="grid";console.error(err)}
 }
 function buildPlatform(){
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x0e2032,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.28;floor.receiveShadow=true;scene.add(floor);
- const deck=new THREE.Mesh(new THREE.BoxGeometry(14.5,.42,10.5),new THREE.MeshStandardMaterial({color:0x142b40,metalness:.16,roughness:.58}));deck.position.y=-.05;deck.receiveShadow=true;deck.castShadow=true;scene.add(deck);
- const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(14.5,.42,10.5)),new THREE.LineBasicMaterial({color:0x456681,transparent:true,opacity:.75}));edge.position.copy(deck.position);scene.add(edge);
- const grid=new THREE.GridHelper(14,14,0x355570,0x203b52);grid.position.y=.17;grid.scale.set(1,.01,.72);scene.add(grid);
- for(let x=-6;x<=6;x+=2){for(let z=-4;z<=4;z+=2){const dot=new THREE.Mesh(new THREE.CircleGeometry(.025,10),new THREE.MeshBasicMaterial({color:0x5b88a8,transparent:true,opacity:.3}));dot.rotation.x=-Math.PI/2;dot.position.set(x,.18,z);scene.add(dot)}}
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x0e2032,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+ const grid=new THREE.GridHelper(24,24,0x294965,0x1b344d);grid.position.y=-.105;scene.add(grid);
 }
 function resize(){
- if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,halfH=6.3;camera.left=-halfH*aspect;camera.right=halfH*aspect;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+ if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
 }
 function addTracked(group){scene.add(group);objects.push(group);group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;interactiveMeshes.push(o)}});return group}
 function makeLabel(text,color){
@@ -237,10 +234,13 @@ function addPart(kind,label,pos,info,material){
  if(kind==="sphere"){mesh=new THREE.Mesh(new THREE.SphereGeometry(.43,32,24),material||mats.blue)}
  else if(kind==="cylinder"){mesh=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.65,32),material||mats.teal)}
  else{mesh=new THREE.Mesh(new THREE.BoxGeometry(.96,.68,.78),material||mats.blue);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.96,.68,.78)),new THREE.LineBasicMaterial({color:0xb8e4ff,transparent:true,opacity:.5}));g.add(e)}
- mesh.position.y=.38;g.add(mesh);const tag=makeLabel(label,material===mats.gold?"#ffd18a":"#eaf6ff");tag.position.set(0,1.05,.04);g.add(tag);
+ mesh.position.y=.38;g.add(mesh);
+ const tag=makeLabel(label,material===mats.gold?"#ffd18a":"#eaf6ff");
+ tag.scale.set(Math.min(.92,Math.max(.52,String(label).length*.075)),.24,1);
+ tag.position.set(0,.38,kind==="sphere"?.435:.405);g.add(tag);
  g.userData.info=info||{title:label,detail:"A component in the current 3D model."};g.userData.mainMesh=mesh;return addTracked(g);
 }
-function addText(text,pos,color){const s=makeLabel(text,color||"#d8edff");s.position.set(pos[0],pos[1],pos[2]);s.scale.multiplyScalar(.83);const g=new THREE.Group();g.add(s);g.position.set(0,0,0);return addTracked(g)}
+function addText(text,pos,color){const s=makeLabel(text,color||"#d8edff");s.position.set(0,0,0);s.scale.set(Math.min(2.2,Math.max(1.0,String(text).length*.095)),.3,1);const g=new THREE.Group();g.add(s);g.position.set(pos[0],pos[1],pos[2]);return addTracked(g)}
 function addRod(a,b,material,thickness){
  const start=new THREE.Vector3(a[0],a[1],a[2]),end=new THREE.Vector3(b[0],b[1],b[2]),dir=end.clone().sub(start),len=dir.length();if(len<.001)return;
  const group=new THREE.Group(),shaft=new THREE.Mesh(new THREE.CylinderGeometry(thickness||.045,thickness||.045,len-.12,12),material||mats.teal);shaft.position.copy(start).add(end).multiplyScalar(.5);shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());group.add(shaft);
@@ -255,7 +255,7 @@ function animateMove(group,from,to,delay,duration){
 function addParticle(path,color,delay,duration){
  if(reducedMotion||path.length<2)return;const p=new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),new THREE.MeshStandardMaterial({color:color||0xffc56d,emissive:color||0xffc56d,emissiveIntensity:.22}));p.visible=false;scene.add(p);particles.push({mesh:p,path:path.map(v=>new THREE.Vector3(v[0],v[1],v[2])),start:performance.now()+delay,duration:duration||1700});
 }
-function labelAt(text,x,z,color){const g=new THREE.Group();const s=makeLabel(text,color||"#cce6f8");s.scale.set(1.55,.37,1);s.position.set(0,.3,0);g.add(s);g.position.set(x,.25,z);return addTracked(g)}
+function labelAt(text,x,z,color){const g=new THREE.Group();const s=makeLabel(text,color||"#cce6f8");s.scale.set(Math.min(2.35,Math.max(1.0,String(text).length*.095)),.29,1);s.position.set(0,.28,0);g.add(s);g.position.set(x,.25,z);return addTracked(g)}
 function clearLessonObjects(){
  objects.forEach(g=>{scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()})});
  particles.forEach(p=>{scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose()});
@@ -274,10 +274,15 @@ function sceneLoose(){
  labelAt("RAW VALUES",0,-3.6);
 }
 function sceneForms(){
- const vals=["82","74","91","68"],xs=[-4.1,-1.35,1.35,4.1];
- labelAt("INDEXED ARRAY",0,-3.4,"#8ed0ff");vals.forEach((v,i)=>addPart("box",v,[xs[i],.25,-2.25],{title:"Array element "+v,detail:"This value occupies a numbered slot. Its index identifies its position."},mats.blue));
- labelAt("LINKED NODES",0,-.15,"#7fe1cf");vals.forEach((v,i)=>{addPart("sphere",v,[xs[i],.25,.95],{title:"Linked-list node "+v,detail:"This node contains data and a reference to the next node."},mats.teal);if(i<3)addRod([xs[i]+.35,.65,.95],[xs[i+1]-.35,.65,.95],mats.teal,.04)});
- labelAt("TREE HIERARCHY",0,3.05,"#c4b5ff");const pts=[[0,.25,3.6],[-2.2,.25,4.1],[2.2,.25,4.1]];addPart("sphere","91",pts[0],{title:"Root node",detail:"The root is the starting node of a tree."},mats.violet);pts.slice(1).forEach((p,i)=>{addPart("sphere",i?"68":"82",p,{title:"Child node",detail:"A child is connected below its parent."},mats.violet);addRod([0,.65,3.6],[p[0],.65,p[2]],mats.violet,.04)});
+ const vals=["82","74","91","68"],xs=[-3.3,-1.1,1.1,3.3];
+ labelAt("ARRAY",0,-2.55,"#8ed0ff");
+ vals.forEach((v,i)=>addPart("box",v,[xs[i],.25,-1.55],{title:"Array element "+v,detail:"This value occupies a numbered slot. Its index identifies its position."},mats.blue));
+ labelAt("LINKED LIST",0,-.05,"#7fe1cf");
+ vals.forEach((v,i)=>{addPart("sphere",v,[xs[i],.25,.65],{title:"Linked-list node "+v,detail:"This node contains data and a reference to the next node."},mats.teal);if(i<3)addRod([xs[i]+.4,.63,.65],[xs[i+1]-.4,.63,.65],mats.teal,.04)});
+ labelAt("BINARY TREE",0,2.85,"#c4b5ff");
+ const pts=[[0,2.55,3.3],[-1.8,1.15,3.3],[1.8,1.15,3.3]];
+ addPart("sphere","91",pts[0],{title:"Root node",detail:"The root is the starting node of a tree."},mats.violet);
+ pts.slice(1).forEach((p,i)=>{addPart("sphere",i?"68":"82",p,{title:"Child node",detail:"A child is connected below its parent."},mats.violet);addRod([0,3.0,3.3],[p[0],1.6,3.3],mats.violet,.04)});
 }
 function sceneOperations(){
  const cx=[-4.5,-2.7,-.9,.9,2.7,4.5],labels=["ACCESS","SEARCH","INSERT","DELETE","UPDATE","TRAVERSE"];
@@ -286,19 +291,28 @@ function sceneOperations(){
  addParticle([[-.9,1.6,.4],[-.9,.9,.3],[-.9,.45,0]],0xffc56d,0,900);
 }
 function sceneTradeoffs(){
- labelAt("ARRAY",-4.2,-2.9);labelAt("LINKED LIST",0,-2.9);labelAt("TREE",4.2,-2.9);
+ labelAt("ARRAY",-4.0,-2.9,"#8ed0ff");
  memoryCells([10,20,30,40],{z:-1.65,active:[1]});
- [-3.2,-1.2,.8,2.8].forEach((x,i)=>{addPart("sphere",String([10,20,30,40][i]),[x,.25,.55],{title:"Linked node",detail:"A node is reached by following references. It stores a value and a link."},mats.teal);if(i<3)addRod([x+.34,.6,.55],[x+1.16,.6,.55],mats.teal,.035)});
- [[0,.25,2.5],[-1.25,.25,3.65],[1.25,.25,3.65]].forEach((p,i)=>{addPart("sphere",String([30,10,40][i]),p,{title:"Tree node",detail:"Tree nodes organise values hierarchically."},mats.violet);if(i>0)addRod([0,.65,2.5],[p[0],.65,p[2]],mats.violet,.035)});
+ labelAt("LINKED LIST",0,-.05,"#7fe1cf");
+ [-3.2,-1.2,.8,2.8].forEach((x,i)=>{addPart("sphere",String([10,20,30,40][i]),[x,.25,.55],{title:"Linked node",detail:"A node is reached by following references. It stores a value and a link."},mats.teal);if(i<3)addRod([x+.4,.63,.55],[x+1.2,.63,.55],mats.teal,.035)});
+ labelAt("TREE",3.7,2.85,"#c4b5ff");
+ [[3.7,2.55,3.25],[2.55,1.15,3.25],[4.85,1.15,3.25]].forEach((p,i)=>{addPart("sphere",String([30,10,40][i]),p,{title:"Tree node",detail:"Tree nodes organise values hierarchically."},mats.violet);if(i>0)addRod([3.7,3.0,3.25],[p[0],1.6,3.25],mats.violet,.035)});
 }
 function sceneChoose(){
- labelAt("WORKLOAD",0,-3.4,"#ffd28a");
- const tasks=[["INDEXED READ",-4,0,"array"],["UNDO / BACK",-1.35,0,"stack"],["WAITING LINE",1.35,0,"queue"],["HIERARCHY",4,0,"tree"]];
- tasks.forEach((t,i)=>{addPart("box",t[0],[t[1],.22,-1.65],{title:t[0],detail:"A workload requirement. The selected structure should make this common operation natural."},mats.dark);
-  const x=t[1];if(i===0){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x+(j-1)*.48,.25,1.0],{title:"Array slot",detail:"Indexed access maps to a known position."},mats.blue)}
-  if(i===1){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x,.25+j*.52,1.0],{title:"Stack entry",detail:"The latest entry is at the top."},mats.teal)}
+ labelAt("MATCH THE WORKLOAD",0,-3.35,"#ffd28a");
+ const tasks=[["INDEX",-3.6,0,"array"],["UNDO",-1.2,0,"stack"],["FIFO",1.2,0,"queue"],["TREE",3.6,0,"tree"]];
+ tasks.forEach((t,i)=>{
+  const x=t[1],title=["INDEXED READ","UNDO HISTORY","WAITING LINE","HIERARCHY"][i];
+  labelAt(title,x,-1.65,["#8ed0ff","#7fe1cf","#ffd28a","#c4b5ff"][i]);
+  if(i===0){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x+(j-1)*.62,.25,1.0],{title:"Array slot",detail:"Indexed access maps to a known position."},mats.blue)}
+  if(i===1){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x,.25+j*.58,1.0],{title:"Stack entry",detail:"The latest entry is at the top."},mats.teal)}
   if(i===2){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x+(j-1)*.62,.25,1.0],{title:"Queue entry",detail:"The oldest entry is at the front."},mats.gold)}
-  if(i===3){[[x,.25,1.0],[x-.55,.25,1.9],[x+.55,.25,1.9]].forEach((p,j)=>addPart("sphere",String([40,20,60][j]),p,{title:"Tree node",detail:"A tree represents parent-child relationships."},mats.violet));addRod([x,.65,1],[x-.55,.65,1.9],mats.violet,.035);addRod([x,.65,1],[x+.55,.65,1.9],mats.violet,.035)}
+  if(i===3){
+   addPart("sphere","40",[x,1.9,1.0],{title:"Root node",detail:"A tree represents parent-child relationships."},mats.violet);
+   addPart("sphere","20",[x-.65,.25,1.9],{title:"Left child",detail:"The left child is below the root."},mats.violet);
+   addPart("sphere","60",[x+.65,.25,1.9],{title:"Right child",detail:"The right child is below the root."},mats.violet);
+   addRod([x,2.35,1.0],[x-.65,.7,1.9],mats.violet,.035);addRod([x,2.35,1.0],[x+.65,.7,1.9],mats.violet,.035);
+  }
  });
 }
 function sceneArray(mode){
@@ -355,22 +369,26 @@ function sceneLinear(mode){
  if(mode==="queueops"){addPart("box","10",[-4.1,.25,1.7],{title:"Dequeued value 10",detail:"The front value leaves the queue. The next arrival, 20, becomes the front."},mats.gold);addParticle([[-2.0,1.4,0],[-3.2,1.4,.8],[-4.0,1.4,1.7]],0xffc56d,200,1300)}
 }
 function treeNodes(points,edges,values,active,details,material){
- edges.forEach(([a,b])=>addRod([points[a][0],points[a][1]+.15,points[a][2]],[points[b][0],points[b][1]+.5,points[b][2]],mats.teal,.045));
- points.forEach((p,i)=>addPart("sphere",String(values[i]),p,{title:details&&details[i]?details[i]:"Tree node "+values[i],detail:"A node in the tree. Its position in the model represents its parent-child relationship."},active.includes(i)?mats.gold:(material||mats.violet)));
+ edges.forEach(([a,b])=>addRod([points[a][0],points[a][1]+.38,points[a][2]],[points[b][0],points[b][1]+.38,points[b][2]],mats.teal,.045));
+ points.forEach((p,i)=>addPart("sphere",String(values[i]),p,{title:details&&details[i]?details[i]:"Tree node "+values[i],detail:"A node in the tree. Its position represents its parent-child relationship."},active.includes(i)?mats.gold:(material||mats.violet)));
 }
 function sceneTree(mode){
  if(mode==="hierarchy"||mode==="binary"||mode==="bst"||mode==="search"){
   let pts,edges,vals,active=[];
-  if(mode==="hierarchy"){pts=[[0,.25,2.4],[-2.4,.25,3.65],[2.4,.25,3.65],[-3.5,.25,4.65],[-1.3,.25,4.65],[1.3,.25,4.65],[3.5,.25,4.65]];edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];vals=["ROOT","Docs","Media","A","B","C","D"]}
-  else if(mode==="binary"){pts=[[0,.25,2.1],[-2.5,.25,3.8],[2.5,.25,3.8],[1.4,.25,5.0]];edges=[[0,1],[0,2],[2,3]];vals=["50","25","75","60"]}
-  else if(mode==="search"){pts=[[0,.25,2.1],[-2.5,.25,3.8],[2.5,.25,3.8],[1.4,.25,5.0]];edges=[[0,1],[0,2],[2,3]];vals=[50,25,70,60];active=[0,2,3]}
-  else{pts=[[0,.25,2.1],[-2.5,.25,3.8],[2.5,.25,3.8],[-3.4,.25,5],[ -1.5,.25,5],[1.5,.25,5],[3.4,.25,5]];edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];vals=[50,25,75,10,35,60,90]}
-  treeNodes(pts,edges,vals,active);if(mode==="search"){labelAt("SEARCH 60",0,-.2,"#ffd28a");addParticle([[0,1.4,2.1],[2.5,1.4,3.8],[1.4,1.4,5]],0xffc56d,150,2000)}return;
+  if(mode==="hierarchy"){pts=[[0,3.5,0],[-2.5,2.15,0],[2.5,2.15,0],[-3.7,.8,0],[-1.25,.8,0],[1.25,.8,0],[3.7,.8,0]];edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];vals=["ROOT","Docs","Media","A","B","C","D"]}
+  else if(mode==="binary"){pts=[[0,3.3,0],[-2.5,1.8,0],[2.5,1.8,0],[1.25,.35,0]];edges=[[0,1],[0,2],[2,3]];vals=["50","25","75","60"]}
+  else if(mode==="search"){pts=[[0,3.3,0],[-2.5,1.8,0],[2.5,1.8,0],[1.25,.35,0]];edges=[[0,1],[0,2],[2,3]];vals=[50,25,70,60];active=[0,2,3]}
+  else{pts=[[0,3.3,0],[-2.5,1.8,0],[2.5,1.8,0],[-3.7,.35,0],[-1.25,.35,0],[1.25,.35,0],[3.7,.35,0]];edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];vals=[50,25,75,10,35,60,90]}
+  treeNodes(pts,edges,vals,active);
+  if(mode==="search"){labelAt("SEARCH 60",0,-1.25,"#ffd28a");addParticle([[0,3.8,0],[2.5,2.3,0],[1.25,.85,0]],0xffc56d,150,2000)}
+  return;
  }
  if(mode==="balance"){
-  labelAt("BALANCED",-3.15,-2.5,"#8ee1d1");const left=[[ -3,.25,0],[-4.1,.25,1.5],[-1.9,.25,1.5],[-4.6,.25,2.9],[-3.6,.25,2.9],[-2.4,.25,2.9],[-1.4,.25,2.9]];
+  labelAt("BALANCED",-3.2,-2.4,"#8ee1d1");
+  const left=[[-3.1,3.1,0],[-4.25,1.85,0],[-1.95,1.85,0],[-4.85,.6,0],[-3.65,.6,0],[-2.55,.6,0],[-1.35,.6,0]];
   treeNodes(left,[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]],[40,20,60,10,30,50,70],[]);
-  labelAt("SKEWED",3.25,-2.5,"#ffd28a");const right=[[3,.25,0],[4,.25,1.4],[5,.25,2.8],[6,.25,4.2],[7,.25,5.6]];
+  labelAt("SKEWED",3.3,-2.4,"#ffd28a");
+  const right=[[2.15,3.25,0],[2.95,2.45,0],[3.75,1.65,0],[4.55,.85,0],[5.35,.05,0]];
   treeNodes(right,[[0,1],[1,2],[2,3],[3,4]],[10,20,30,40,50],[]);
  }
 }
@@ -464,7 +482,7 @@ document.getElementById("next").onclick=nextStep;
 document.getElementById("replay").onclick=()=>{stopPlayback();renderStep()};
 document.getElementById("play").onclick=()=>{if(playTimer){stopPlayback();return}document.getElementById("play").textContent="Ⅱ Pause";playTimer=setInterval(()=>{if(lessonIndex===lessons.length-1&&stepIndex===lessons[lessonIndex].steps.length-1){stopPlayback();return}nextStep();if(playTimer)document.getElementById("play").textContent="Ⅱ Pause"},5200)};
 document.getElementById("reveal").onclick=()=>{const a=document.getElementById("answer");a.classList.toggle("show");document.getElementById("reveal").textContent=a.classList.contains("show")?"Hide answer":"Reveal answer"};
-document.getElementById("cameraReset").onclick=()=>{camera.position.set(12,15,12);camera.zoom=1;camera.updateProjectionMatrix();controls.target.set(0,1,0);controls.update()};
+document.getElementById("cameraReset").onclick=()=>{camera.position.set(8,7,10);camera.zoom=1;camera.updateProjectionMatrix();controls.target.set(0,1,0);controls.update()};
 document.getElementById("zoomIn").onclick=()=>{camera.zoom=Math.min(1.8,camera.zoom*1.12);camera.updateProjectionMatrix()};
 document.getElementById("zoomOut").onclick=()=>{camera.zoom=Math.max(.65,camera.zoom/1.12);camera.updateProjectionMatrix()};
 document.getElementById("fullscreen").onclick=()=>{const node=document.querySelector(".viewport");if(!document.fullscreenElement){node.requestFullscreen?.()}else{document.exitFullscreen?.()}};
