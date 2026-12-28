@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 42 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 45 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -250,9 +250,9 @@ Learners who complete the course will be able to:
   - Implement union-find with path compression and apply it to connectivity problems.
 - **Concepts:** tries; bloom filters; union-find.
 - **Lessons:**
-  - 1. Prefix Trees (Tries) *(planned)*
-  - 2. Bloom Filters and Membership Sketches *(planned)*
-  - 3. Union-Find (Disjoint Sets) *(planned)*
+  - 1. Prefix Trees (Tries) *(completed)*
+  - 2. Bloom Filters and Membership Sketches *(completed)*
+  - 3. Union-Find (Disjoint Sets) *(completed)*
 - **Practical work:** Learners implement a trie autocomplete and a union-find with path compression, then measure both.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 10 (Graphs)
