@@ -3,59 +3,188 @@ lesson_id: DATA-STRUCTURES-CH05-L01
 title: "Stack Mechanics and Uses"
 chapter_id: DATA-STRUCTURES-CH05
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: beginner
+estimated_minutes: 60
 order: 1
 ---
 
 # Stack Mechanics and Uses
 
-## Lesson Overview
+## Why stacks matter
 
-Planned lesson 1 of 4 in Chapter 5 (Stacks and Queues in Depth) of Data Structures. Implement a stack and explain its role in parsing, undo and recursion.
+A stack is a collection where the most recently added item is the first one removed. Imagine a pile of plates: place a plate on top and take the top plate first. This is **LIFO** — Last In, First Out. Stacks appear in undo features, expression parsing and function-call management.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this lesson, learners should be able to:
-- Implement a stack and explain its role in parsing, undo and recursion.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+- Define LIFO and identify core operations.
+- Implement a stack using a dynamic array.
+- Distinguish peek from pop and define underflow.
+- Analyse operation costs and trace a stack.
 
-## Concepts to Be Explained
+## The stack contract
 
-- LIFO and FIFO — define it on first use, in plain language, before using it further.
-- circular buffers — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+A **stack ADT** (abstract data type) defines behaviour independently of storage.
 
-## Teaching Sequence
+| Operation | Meaning |
+|---|---|
+| push(x) | Add x to the top |
+| pop() | Remove and return the top |
+| peek() | Read the top without removing it |
+| is_empty() | Check whether no items remain |
+| size() | Return item count |
 
-1. Open by connecting to the learner's everyday experience: why today's topic matters.
-2. Introduce LIFO and FIFO step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+![Push adds to the top; pop removes from the top; the last pushed item leaves first.](./01-stack-lifo-operations.svg)
 
-## Examples and Demonstrations
+Removing or reading from an empty stack is **underflow**. A robust implementation raises an exception or returns an explicit empty result.
 
-Learners implement both structures on top of an array, then use a stack to evaluate arithmetic expressions.
- Demonstrations for this lesson focus on: Implement a stack and explain its role in parsing, undo and recursion.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+## Python implementation
 
-## Practical Exercise
+~~~python
+class Stack:
+    def __init__(self):
+        self._items = []
 
-Work through a small, realistic example until you can implement a stack and explain its role in parsing, undo and recursion — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Queue Variants: Circular and Deques).
+    def push(self, value):
+        self._items.append(value)
 
-## Knowledge Check
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
 
-- Can you, in your own words and without notes, implement a stack and explain its role in parsing, undo and recursion?
-- Restate LIFO and FIFO in one sentence a total beginner would understand.
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
 
-## Expected Learning Outcome
+    def is_empty(self):
+        return len(self._items) == 0
 
-After this lesson the learner can implement a stack and explain its role in parsing, undo and recursion, and is ready for Queue Variants: Circular and Deques.
+    def size(self):
+        return len(self._items)
 
-## References
+s = Stack()
+for item in ["A", "B", "C"]:
+    s.push(item)
+assert s.peek() == "C"
+assert [s.pop(), s.pop(), s.pop()] == ["C", "B", "A"]
+assert s.is_empty()
+print("Stack tests passed.")
+~~~
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+Python lists are dynamic arrays. Append and remove at the end are amortised O(1). Removing index zero shifts remaining items and costs O(n).
+
+## C++ implementation
+
+~~~cpp
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+using namespace std;
+class Stack {
+    vector<int> items;
+public:
+    void push(int x) { items.push_back(x); }
+    int pop() {
+        if (items.empty()) throw underflow_error("empty stack");
+        int x = items.back(); items.pop_back(); return x;
+    }
+    int peek() const {
+        if (items.empty()) throw underflow_error("empty stack");
+        return items.back();
+    }
+    bool empty() const { return items.empty(); }
+};
+int main() {
+    Stack s; s.push(4); s.push(9); s.push(15);
+    cout << s.pop() << " " << s.peek() << "\n";
+}
+~~~
+
+A linked stack can push and pop at its head in O(1), but each node needs allocation and a link. A dynamic array often has lower overhead and better locality.
+
+## Trace a stack
+
+Apply push(3), push(8), pop(), push(5), peek(), pop().
+
+| Step | Operation | Bottom → top | Result |
+|---:|---|---|---|
+| 1 | push(3) | 3 | — |
+| 2 | push(8) | 3, 8 | — |
+| 3 | pop() | 3 | 8 |
+| 4 | push(5) | 3, 5 | — |
+| 5 | peek() | 3, 5 | 5 |
+| 6 | pop() | 3 | 5 |
+
+The final stack contains 3.
+
+## Practical use: reverse text
+
+~~~python
+def reverse_text(text):
+    stack = list(text)
+    result = []
+    while stack:
+        result.append(stack.pop())
+    return "".join(result)
+
+assert reverse_text("STACK") == "KCATS"
+~~~
+
+This takes O(n) time and O(n) extra space.
+
+## Complexity
+
+| Operation | Dynamic array at end | Singly linked at head |
+|---|---:|---:|
+| push | O(1) amortised | O(1) |
+| pop | O(1) | O(1) |
+| peek | O(1) | O(1) |
+| is_empty | O(1) | O(1) |
+
+## Exercises
+
+1. Trace push(2), push(4), push(6), pop(), push(9), pop(), peek().
+2. Implement a stack with linked nodes.
+3. Return a copy of the stack without changing the original.
+4. Use a stack to check balanced parentheses.
+5. Explain why removing the first Python-list element is unsuitable for a stack.
+
+**Answer guidance:** Exercise 1 pops 6 then 9; peek returns 4 and the final stack is [2, 4]. For parentheses, push opening brackets; each closing bracket must match the opener at the top. The stack must be empty at the end.
+
+## Common mistakes
+
+- Removing from the wrong end.
+- Confusing peek with pop.
+- Leaving empty-stack behaviour undefined.
+- Calling every dynamic-array push worst-case O(1); it is amortised O(1).
+- Exposing internal storage unnecessarily.
+
+## Summary and terminology
+
+A stack follows LIFO. Push and pop operate at the top. Dynamic arrays and linked nodes can both implement the same stack contract.
+
+| Term | Meaning |
+|---|---|
+| LIFO | Last In, First Out |
+| Top | End where push and pop occur |
+| Push / pop | Add / remove the top item |
+| Peek | Read top without removal |
+| Underflow | Remove/read from an empty stack |
+| ADT | Behavioural contract independent of implementation |
+
+## Knowledge check
+
+1. What does LIFO mean?
+2. How does peek differ from pop?
+3. What is underflow?
+4. Why is removing from the end of a dynamic array efficient?
+5. Name two uses of stacks.
+6. Why is stack an ADT rather than a particular array?
+
+## Further reading
+
+- Python data structures: https://docs.python.org/3/tutorial/datastructures.html
+- C++ std::stack: https://en.cppreference.com/w/cpp/container/stack
+- Open Data Structures: https://opendatastructures.org/
