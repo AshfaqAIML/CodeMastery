@@ -92,3 +92,14 @@ A learner has mastered this chapter when they can answer these questions without
 - Pat Morin, *Open Data Structures* — free online textbook with explanations and implementations: https://opendatastructures.org/
 - Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, *Introduction to Algorithms* — further theory and analysis.
 - The lesson manuscripts in this chapter, which form the primary learning sequence.
+
+
+## Visual Learning and Interactive Exploration
+
+Chapter 1 now includes twelve original SVG diagrams, with two diagrams embedded in each lesson. The diagrams cover data-structure contracts, array memory and indexing, linked-node references, stack and queue order, tree hierarchy, binary-search-tree ordering and structure-selection trade-offs.
+
+### Interactive 3D playground
+
+[Open the Chapter 1 Interactive 3D Data Structures Playground](./interactive-3d-playground.html). The playground includes five scenes: arrays, singly linked lists, stacks, queues and binary search trees. Learners can insert, remove and search values, reset examples, orbit the 3D scene and observe operation feedback. It uses Three.js from a public CDN and requires an internet connection when opened in a browser.
+
+The SVGs are the reliable static explanation and render in GitHub Markdown. The standalone HTML playground provides interactive 3D exploration in a browser; the future website importer should serve this HTML asset as an interactive lesson resource rather than attempting to render its JavaScript inside Markdown.
