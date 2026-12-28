@@ -50,6 +50,8 @@ SQLite for local development — see `docs/local-development.md`).
 
 `computer-science/data-structures/` is the publication adapter for the canonical manuscript set in `courses/computer-science/data-structures/`. The seed preserves four existing live introductions and imports the remaining 55 completed Markdown lessons. It rewrites relative SVG links for the website reader and does not replace learner-progress or quiz records.
 
+Run its read-only audit with `bun run content:audit:data-structures`, type-check the seed, and apply it only to the intended database with `bun run content:seed:data-structures` after review.
+
 ### SQL
 
 `data-science/sql/` is the publication adapter for `courses/data-science/sql/`. It maps 12 canonical chapter overviews and 47 lesson entries into the subject → module → tutorial model. The three original SQL introductions are preserved by their existing tutorial slugs; the other 44 full manuscripts load from canonical Markdown at seed time. Relative SVG links are converted to stable raw GitHub URLs for the website reader.
