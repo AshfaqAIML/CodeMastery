@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 21 completed manuscripts · 23 planned lessons · site status: **coming soon**.
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons · 3 published lessons · 22 completed manuscripts · 22 planned lessons · site status: **coming soon**.
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -31,7 +31,7 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapter 1 and Chapter 2 are complete at manuscript level. Chapter 3 is complete at manuscript level, with all four learner-facing lessons completed. Chapter 4 is complete at manuscript level, with all four learner-facing lessons completed. Chapter 5 is complete at manuscript level: all four learner-facing lessons are completed. Chapter 6 is in progress: Lessons 1, 2 and 3 are completed learner-facing manuscripts; Lesson 4 remains planned. The remaining 23 lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapter 1 and Chapter 2 are complete at manuscript level. Chapter 3 is complete at manuscript level, with all four learner-facing lessons completed. Chapter 4 is complete at manuscript level, with all four learner-facing lessons completed. Chapter 5 is complete at manuscript level: all four learner-facing lessons are completed. Chapter 6 is complete at manuscript level: all four learner-facing lessons are completed. The remaining 22 lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
 
 ## Chapter-Generation Instructions
 
