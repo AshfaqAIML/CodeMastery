@@ -265,10 +265,10 @@ SELECT
     BTRIM(stock_code_text),
     NULLIF(BTRIM(description_text), ''),
     BTRIM(quantity_text)::INTEGER,
-    TO_TIMESTAMP(
-        BTRIM(invoice_date_text),
-        'DD/MM/YYYY HH24:MI'
-    )::TIMESTAMP,
+    TO_DATE(
+        SPLIT_PART(BTRIM(invoice_date_text), ' ', 1),
+        'DD/MM/YYYY'
+    ) + SPLIT_PART(BTRIM(invoice_date_text), ' ', 2)::TIME,
     BTRIM(unit_price_text)::NUMERIC(12, 4),
     NULLIF(BTRIM(customer_id_text), ''),
     NULLIF(BTRIM(country_text), '')
@@ -280,7 +280,7 @@ WHERE NULLIF(BTRIM(invoice_no_text), '') IS NOT NULL
   AND NULLIF(BTRIM(invoice_date_text), '') IS NOT NULL;
 ~~~
 
-This conversion is deliberately tied to the date format you inspected. It is not a universal parser for every CSV export. If the insert reports a date-conversion error, stop and inspect the raw date strings. Correct the format string to match the actual text, then rerun the insert into an empty analysis table. Do not change the original raw values merely to make an error disappear.
+This conversion is deliberately tied to the date format you inspected. It parses the date as DD/MM/YYYY and the time as TIME, then combines them into a timestamp without time zone. The source supplies a date and clock time but no timezone, so this preserves the recorded wall-clock value instead of silently applying the PostgreSQL session's timezone. It is not a universal parser for every CSV export. If the insert reports a date- or time-conversion error, stop and inspect the raw strings. Adjust the parsing to match the actual file, then rerun the insert into an empty analysis table. Do not change the original raw values merely to make an error disappear.
 
 The WHERE conditions protect the integer and numeric casts from blank or non-numeric strings. They also prevent rows with missing invoice identifiers, product codes, or dates from entering this first analysis table. The raw table retains those rows for review. A production-quality pipeline would add a rejected-rows table with a documented reason for every excluded record.
 
