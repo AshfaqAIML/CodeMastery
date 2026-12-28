@@ -3,7 +3,7 @@ chapter_id: DBMS-CH08
 chapter_number: 8
 title: "Reliability: Logging, Recovery, Replication"
 course_id: DBMS
-status: in-progress
+status: completed
 difficulty: "intermediate"
 order: 8
 ---
@@ -25,7 +25,11 @@ By the end of this chapter, learners should be able to:
 - Explain PostgreSQL's redo-based crash recovery from a checkpoint, WAL replay, and transaction visibility; compare it with generic redo/undo models.
 - Choose and create a suitable PostgreSQL logical backup, then restore it into a separate empty database and verify its contents.
 - Explain cluster-wide global-object backups, physical base backups, and how a base backup plus archived WAL supports point-in-time recovery.
-- Explain primary/standby replication and what it does and does not guarantee.
+- Explain physical streaming replication from WAL generation through standby replay, and distinguish a warm standby from a hot standby.
+- Compare physical replication with logical publication/subscription replication, including schema and sequence limitations.
+- Explain asynchronous and synchronous replication, commit acknowledgement levels, and the trade-off between latency and durability.
+- Monitor replication state, lag, WAL positions, and replication-slot retention.
+- Explain promotion, failover, switchover, fencing, split-brain prevention, and why replication does not replace backups.
 
 ## Prerequisites
 
@@ -38,18 +42,19 @@ Chapter 7 (Transactions and Isolation). Each lesson below states its own startin
 3. crash recovery and transaction visibility
 4. logical and physical backups
 5. restore verification and recovery objectives
-6. replication
+6. physical streaming replication and logical replication
+7. synchronous/asynchronous replication, lag, slots, and failover
 
 ## Lessons
 
 1. [Write-Ahead Logging](./lessons/01-write-ahead-logging.md) — status: completed
 2. [Crash Recovery](./lessons/02-crash-recovery.md) — status: completed
 3. [Backup and Restore, Practiced](./lessons/03-backup-and-restore-practiced.md) — status: completed
-4. [Replication Concepts](./lessons/04-replication-concepts.md) — status: planned
+4. [Replication Concepts](./lessons/04-replication-concepts.md) — status: completed
 
 ## Practical Activities
 
-Learners inspect WAL positions and checkpoint behaviour, trace a non-destructive crash-recovery timeline, create a custom-format pg_dump archive, restore it into a separate empty database, verify rows and constraints, and compare logical, physical, and WAL-archiving approaches.
+Learners inspect WAL positions and checkpoint behaviour; create and verify a custom-format database backup; compare logical, physical, and WAL-archiving approaches; design a primary/standby topology; compare synchronous and asynchronous replication; inspect replication monitoring views; and reason about lag, slots, promotion, and split-brain safety.
 
 ## Knowledge Check
 
@@ -57,7 +62,7 @@ A learner has mastered this chapter when they can:
 - Can you, in your own words and without notes, explain how the log records intent before data changes and why that wins?
 - Can you, in your own words and without notes, explain PostgreSQL's checkpoint-based WAL REDO and how MVCC keeps incomplete transactions from appearing as committed?
 - Can you, in your own words and without notes, create a database backup, restore it into a separate empty target, and verify expected data and constraints?
-- Can you, in your own words and without notes, explain primary/standby replication and what it does and does not guarantee?
+- Can you, in your own words and without notes, explain how physical and logical replication work, choose a durability mode, inspect replication health, and describe a safe failover process?
 
 ## Key Takeaways
 
@@ -68,6 +73,11 @@ A learner has mastered this chapter when they can:
 - A backup is proven only by a successful restore and verification against expected results.
 - RPO measures acceptable data loss; RTO measures the target time to restore service.
 - backup and restore — taught, practised and checked in this chapter.
+- Physical replication follows whole-cluster WAL; logical replication distributes selected table changes and does not automatically copy DDL or sequence increments.
+- Asynchronous replication can lose transactions not yet received by the standby; synchronous replication adds remote acknowledgement latency.
+- Replication slots can retain WAL and fill disk space if consumers fall behind or remain disconnected.
+- A safe failover requires a suitable standby, fencing of the old primary, controlled promotion, application routing, and a plan to rebuild redundancy.
+- Replication does not replace independent backups and tested restores.
 - replication — taught, practised and checked in this chapter.
 
 ## Further Reading
