@@ -3,7 +3,7 @@ chapter_id: DBMS-CH08
 chapter_number: 8
 title: "Reliability: Logging, Recovery, Replication"
 course_id: DBMS
-status: planned
+status: in-progress
 difficulty: "intermediate"
 order: 8
 ---
@@ -39,14 +39,14 @@ Chapter 7 (Transactions and Isolation). Each lesson below states its own startin
 
 ## Lessons
 
-1. [Write-Ahead Logging](./lessons/01-write-ahead-logging.md) — status: planned
+1. [Write-Ahead Logging](./lessons/01-write-ahead-logging.md) — status: completed
 2. [Crash Recovery](./lessons/02-crash-recovery.md) — status: planned
 3. [Backup and Restore, Practiced](./lessons/03-backup-and-restore-practiced.md) — status: planned
 4. [Replication Concepts](./lessons/04-replication-concepts.md) — status: planned
 
 ## Practical Activities
 
-Learners crash a database mid-transaction and watch the recovery replay, then restore a backup for real.
+Learners inspect WAL positions and activity around transactions, understand checkpoint and durability behaviour, then study crash recovery and perform a real backup restore in the later lessons.
 
 ## Knowledge Check
 
@@ -58,8 +58,8 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- write-ahead logging — taught, practised and checked in this chapter.
-- checkpoints — taught, practised and checked in this chapter.
+- WAL records, the write-ahead rule, LSNs, WAL statistics, and commit durability are taught and practised in Lesson 1.
+- Checkpoints, their recovery purpose, and their I/O trade-offs are introduced in Lesson 1 and applied in the chapter's recovery lesson.
 - backup and restore — taught, practised and checked in this chapter.
 - replication — taught, practised and checked in this chapter.
 
