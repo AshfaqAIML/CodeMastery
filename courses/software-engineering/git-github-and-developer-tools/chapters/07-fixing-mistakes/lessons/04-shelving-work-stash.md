@@ -154,7 +154,7 @@ git stash pop "stash@{0}"
 
 Pop applies the stash and removes that entry from the stash list when the application succeeds. If applying causes conflicts, Git does not drop the stash automatically. The entry remains so you can finish resolving the conflict and decide what to do next.
 
-For a cautious workflow, start with `apply), verify the result and then drop the entry yourself. Use `pop) when you are confident that the stash is no longer needed after it is successfully restored.
+For a cautious workflow, start with `apply`, verify the result and then drop the entry yourself. Use `pop` when you are confident that the stash is no longer needed after it is successfully restored.
 
 ## Preserve the staged state with --index
 
@@ -190,7 +190,7 @@ git stash push -u -m "WIP: add export draft"
 
 This is useful when your unfinished work includes newly created source files or tests.
 
-Ignored files are different. Git ignores files according to rules such as `.gitignore). To include ignored files as well, the `--all) option exists:
+Ignored files are different. Git ignores files according to rules such as `.gitignore`. To include ignored files as well, the `--all` option exists:
 
 ~~~bash
 git stash push --all -m "WIP: include ignored build output"
@@ -299,7 +299,7 @@ When this happens:
 6. Stage the resolved files if appropriate.
 7. Confirm the stash entry still exists before deciding whether to drop it.
 
-When applying a stash with `git stash apply), the stash is retained even if conflicts occur. With `pop), Git also retains the stash when the application does not complete successfully. This gives you a chance to resolve the work without losing the saved entry.
+When applying a stash with `git stash apply`, the stash is retained even if conflicts occur. With `pop`, Git also retains the stash when the application does not complete successfully. This gives you a chance to resolve the work without losing the saved entry.
 
 Do not blindly choose "ours" or "theirs". A stash application is a three-way operation, and the correct result depends on the changes you want to keep.
 
@@ -360,25 +360,25 @@ In a disposable repository:
 
 ### Answer guidance
 
-The stash should contain the tracked edits and, because `-u) was used, the untracked file. The new branch should not receive those changes when you switch away after the stash. When you return and apply the stash with `--index), Git should attempt to restore the original staged arrangement as well as the working-tree content.
+The stash should contain the tracked edits and, because `-u` was used, the untracked file. The new branch should not receive those changes when you switch away after the stash. When you return and apply the stash with `--index`, Git should attempt to restore the original staged arrangement as well as the working-tree content.
 
 If the current branch has changed the same lines, a conflict may occur. Resolve it carefully, verify the work and confirm the stash remains in the list before removing it.
 
 ## Common mistakes
 
-- **Assuming stash includes untracked files by default.** Use `-u) or `--include-untracked) when you need new files included.
+- **Assuming stash includes untracked files by default.** Use `-u` or `--include-untracked` when you need new files included.
 - **Using `--all` without understanding ignored files.** It can include caches, build output and local configuration.
 - **Choosing pop before inspecting.** Apply is safer when you want to retain the stash until verification.
 - **Dropping a stash too early.** Confirm the restored work is present and saved first.
 - **Applying to a different branch without checking context.** The saved changes may conflict with the new branch.
-- **Assuming the staged state always returns.** Use `--index) when appropriate and verify with `git status).
+- **Assuming the staged state always returns.** Use `--index` when appropriate and verify with `git status`.
 - **Treating a stash as a long-term backup.** Use a branch and commit for important work that needs to be preserved or shared.
 - **Forgetting that stash is local.** Another clone will not automatically receive your stash list.
 - **Running `git stash clear` to remove one entry.** Drop the specific stash instead.
 
 ## Summary
 
-Stash temporarily saves local tracked changes so you can return to a clean working tree and resume later. Give each stash a useful message, inspect the list and patch, and choose between apply and pop deliberately. Use `-u) to include untracked files; use `--all) only when you understand the ignored files that may be included.
+Stash temporarily saves local tracked changes so you can return to a clean working tree and resume later. Give each stash a useful message, inspect the list and patch, and choose between apply and pop deliberately. Use `-u` to include untracked files; use `--all` only when you understand the ignored files that may be included.
 
 Apply with `--index` when you want Git to try to restore the previous staging arrangement. Resolve conflicts carefully and remove a stash only after verifying that the work is safe. For long-term, shared or important work, create a branch and commit instead.
 
@@ -415,7 +415,7 @@ Apply with `--index` when you want Git to try to restore the previous staging ar
 
 1. It temporarily saves local changes and returns the working tree to a clean state for the saved paths.
 2. Tracked changes in the working tree and index; untracked files are not included by default.
-3. Use `git stash push -u) or `--include-untracked).
+3. Use `git stash push -u` or `--include-untracked`.
 4. Apply keeps the stash entry; pop removes it after successful application.
 5. Use `git stash show --patch "stash@{0}"`.
 6. It tries to restore the original staged arrangement as well as the saved work.
