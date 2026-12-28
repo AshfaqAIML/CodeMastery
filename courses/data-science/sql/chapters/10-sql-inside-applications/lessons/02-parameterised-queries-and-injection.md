@@ -83,6 +83,8 @@ The second condition is always true. The SELECT may return products the user did
 
 The application has lost the boundary between the command and the value. The database receives a statement whose logic was changed by user-supplied text.
 
+![A fixed SQL statement and a user-supplied value travel separately through the Psycopg driver to PostgreSQL.](../assets/parameter-binding-flow.svg)
+
 ## Bind the Value Instead
 
 With Psycopg 3, use a %s placeholder and pass the value separately:
