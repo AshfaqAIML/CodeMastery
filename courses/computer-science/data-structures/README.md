@@ -31,7 +31,7 @@ Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the struct
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1, 2, 3, 4, 5 and 6 are now complete: twenty-five lessons have full learner-facing manuscripts and embedded SVG diagrams. The current repository status is 4 published lessons, 25 completed manuscripts and 30 planned lessons. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
+The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1, 2, 3, 4, 5, 6 and 7 are now complete: twenty-nine lessons have full learner-facing manuscripts and embedded SVG diagrams. The current repository status is 4 published lessons, 29 completed manuscripts and 26 planned lessons. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
 
 ## Chapter-Generation Instructions
 
