@@ -797,7 +797,7 @@ function loadLesson(lesson: any, chapterTitle: string, chapterNumber: number) {
 const baseSubject = subjectsPart1.find((item) => item.slug === subject.slug)
 if (!baseSubject) throw new Error("The original Data Structures catalog subject was not found in prisma/seed-subjects-1.ts")
 const legacyLessons = new Map(
-  baseSubject.modules.flatMap((module) => module.tutorials).map((tutorial) => [tutorial.slug, tutorial])
+  baseSubject.modules.flatMap((module) => module.tutorials).map((tutorial) => [tutorial.slug, tutorial] as const)
 )
 
 async function main() {
