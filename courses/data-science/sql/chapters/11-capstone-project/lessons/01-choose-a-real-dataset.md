@@ -25,7 +25,7 @@ By the end of this lesson, you should be able to:
 - Turn a broad topic into questions that SQL can answer.
 - Evaluate a dataset's source, licence, privacy risks, coverage, and suitability.
 - Describe the grain of a dataset and explain what one row represents.
-- inspect columns, data types, missing values, duplicates, and unusual values before analysis.
+- Inspect columns, data types, missing values, duplicates, and unusual values before analysis.
 - Load a CSV file into PostgreSQL through a raw staging table.
 - Separate the original imported data from the cleaned analysis table.
 - Record enough information for another person to reproduce the load.
@@ -33,6 +33,10 @@ By the end of this lesson, you should be able to:
 ## Prerequisites
 
 You should be comfortable with SELECT, WHERE, joins, aggregation, subqueries and CTEs, transactions, table constraints, date/time handling, and basic PostgreSQL use. Chapter 10 introduced safe connections from Python; this project can be completed in psql first and connected to an application later.
+
+## The End-to-End Analysis Path
+
+![Six stages of a defensible SQL capstone: define the question, verify the source, inspect raw data, clean and model, test queries, and present findings with caveats.](../assets/capstone-analysis-workflow.svg)
 
 ## From a Topic to a Question
 
