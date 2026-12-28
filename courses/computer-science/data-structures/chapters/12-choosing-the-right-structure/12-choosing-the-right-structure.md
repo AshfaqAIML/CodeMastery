@@ -3,69 +3,78 @@ chapter_id: DATA-STRUCTURES-CH12
 chapter_number: 12
 title: "Choosing the Right Structure"
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
 difficulty: "intermediate"
 order: 12
 ---
 
 # Chapter 12 — Choosing the Right Structure
 
-## Chapter Overview
+## Chapter overview
 
-Turn knowledge into judgement: given an operation profile and constraints, pick a structure and defend the decision.
+This chapter turns knowledge of individual data structures into engineering judgement. Learners analyse workloads, compare time and memory costs, read library contracts and design practical combinations for real systems.
 
-## Why This Chapter Matters
+## Why this chapter matters
 
-This chapter builds directly on Tries and Specialty Structures (Chapter 11). Turn knowledge into judgement: given an operation profile and constraints, pick a structure and defend the decision. Later chapters assume everything taught here.
+There is no universally fastest data structure. A sound choice depends on the operations a program performs, their frequency, data size, ordering and exactness requirements, memory limits and the guarantees of the implementation being used.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this chapter, learners should be able to:
-- Translate a program's operation mix into a structure shortlist.
-- Reason about memory versus speed trade-offs with concrete numbers.
-- Predict a library structure's behaviour from its documented complexity.
-- Decide structures for a cache, a leaderboard, a logger and a social feed.
+By the end of this chapter, learners can:
+- Translate an operation mix into a shortlist of suitable structures.
+- Compare time-space trade-offs with concrete calculations.
+- Read library documentation for complexity, ordering, invalidation and behaviour guarantees.
+- Choose and defend structures for caches, leaderboards, loggers and social feeds.
+- Explain when multiple structures should be combined and how their consistency is maintained.
 
 ## Prerequisites
 
-Chapter 11 (Tries and Specialty Structures). Each lesson below states its own starting point.
-
-## Chapter Concepts
-
-1. operation analysis
-2. time-space trade-offs
-3. reading documentation
-4. case studies
+Chapter 11 — Tries and Specialty Structures. Learners should recognise the structures covered in earlier chapters and understand their main operations and complexity.
 
 ## Lessons
 
-1. [Matching Structure to Operation](./lessons/01-matching-structure-to-operation.md) — status: planned
-2. [Time-Space Trade-offs](./lessons/02-time-space-trade-offs.md) — status: planned
-3. [Reading Library Documentation](./lessons/03-reading-library-documentation.md) — status: planned
-4. [Case Studies in Structure Choice](./lessons/04-case-studies-in-structure-choice.md) — status: planned
+1. [Matching Structure to Operation](./lessons/01-matching-structure-to-operation.md) — completed
+2. [Time-Space Trade-offs](./lessons/02-time-space-trade-offs.md) — completed
+3. [Reading Library Documentation](./lessons/03-reading-library-documentation.md) — completed
+4. [Case Studies in Structure Choice](./lessons/04-case-studies-in-structure-choice.md) — completed
 
-## Practical Activities
+## Practical work
 
-Learners work four real case studies end to end, presenting their structure choice and its complexity defence.
+Work through four design problems:
+- Describe a workload and select structures based on operation frequency.
+- Compare repeated scans with precomputed indexes or cached results.
+- Inspect official Python and C++ documentation and record operation guarantees.
+- Design a small library catalogue or feed using coordinated indexes, and explain how updates keep them consistent.
 
-## Knowledge Check
+For each design, document assumptions, dominant operations, complexity, memory cost, limitations and the conditions that would justify a different choice.
 
-A learner has mastered this chapter when they can:
-- Can you, in your own words and without notes, translate a program's operation mix into a structure shortlist?
-- Can you, in your own words and without notes, reason about memory versus speed trade-offs with concrete numbers?
-- Can you, in your own words and without notes, predict a library structure's behaviour from its documented complexity?
-- Can you, in your own words and without notes, decide structures for a cache, a leaderboard, a logger and a social feed?
+## Chapter knowledge check
 
-## Key Takeaways
+1. Why is workload analysis more useful than asking which structure is fastest?
+2. When can building a hash set repay its construction and memory cost?
+3. What is the time-space trade-off in prefix sums?
+4. Explain average, worst-case and amortised complexity.
+5. What does iterator invalidation mean?
+6. Why does an LRU cache combine a hash map with a doubly linked list?
+7. When might sorting a leaderboard on demand be better than maintaining an ordered structure?
+8. What consistency problem can appear when an application maintains multiple indexes?
 
-- operation analysis — taught, practised and checked in this chapter.
-- time-space trade-offs — taught, practised and checked in this chapter.
-- reading documentation — taught, practised and checked in this chapter.
-- case studies — taught, practised and checked in this chapter.
+## Key terminology
 
-## Further Reading
+Workload, operation analysis, dominant operation, constraint, time-space trade-off, precomputation, prefix sum, cache, index, cache invalidation, memory overhead, library contract, iterator, invalidation, average-case complexity, worst-case complexity, amortised complexity, LRU, eviction, backpressure, deduplication, index consistency, invariant.
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+## Visual assets
+
+Five original SVG diagrams are stored beside the lesson manuscripts and embedded directly with descriptive alt text and portable relative paths.
+
+## Further reading
+
+- Open Data Structures: https://opendatastructures.org/
+- Python data structures: https://docs.python.org/3/tutorial/datastructures.html
+- Python built-in types: https://docs.python.org/3/library/stdtypes.html
+- C++ standard containers: https://en.cppreference.com/w/cpp/container
+- Redis data structures: https://redis.io/docs/latest/develop/data-types/
+
+## Status
+
+All four learner-facing lesson manuscripts are complete. The chapter is marked completed. The overall course website remains marked Coming Soon until content is deliberately published through the deployment pipeline.
