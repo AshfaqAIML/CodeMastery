@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
+  <title id="title">The story of a capstone presentation</title>
+  <desc id="desc">Six connected parts of a capstone report: question, data, method, results, limitations and next steps. The audience should understand both what the model showed and what it did not establish.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="374" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">Tell the complete story, not only the model score</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="42" y="126" width="160" height="100" rx="13" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/><text x="122" y="161" font-size="17" font-weight="700" fill="#17324e">1. Question</text><text x="122" y="188" font-size="13" fill="#35506c">What did you</text><text x="122" y="207" font-size="13" fill="#35506c">try to solve?</text>
+    <rect x="222" y="126" width="160" height="100" rx="13" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/><text x="302" y="161" font-size="17" font-weight="700" fill="#1c4936">2. Data</text><text x="302" y="188" font-size="13" fill="#365e4b">Source · scope</text><text x="302" y="207" font-size="13" fill="#365e4b">limitations</text>
+    <rect x="402" y="126" width="160" height="100" rx="13" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/><text x="482" y="161" font-size="17" font-weight="700" fill="#654315">3. Method</text><text x="482" y="188" font-size="13" fill="#805c2e">Baseline · pipeline</text><text x="482" y="207" font-size="13" fill="#805c2e">evaluation plan</text>
+    <rect x="582" y="126" width="160" height="100" rx="13" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/><text x="662" y="161" font-size="17" font-weight="700" fill="#45326f">4. Results</text><text x="662" y="188" font-size="13" fill="#625185">Metrics · errors</text><text x="662" y="207" font-size="13" fill="#625185">evidence</text>
+    <rect x="762" y="126" width="160" height="100" rx="13" fill="#fbe9ec" stroke="#bd7180" stroke-width="2"/><text x="842" y="161" font-size="17" font-weight="700" fill="#6f2d3d">5. Limits</text><text x="842" y="188" font-size="13" fill="#8a4d5b">What cannot this</text><text x="842" y="207" font-size="13" fill="#8a4d5b">test establish?</text>
+    <rect x="942" y="126" width="140" height="100" rx="13" fill="#e8f4f7" stroke="#5e99a9" stroke-width="2"/><text x="1012" y="161" font-size="16" font-weight="700" fill="#1f5664">6. Next</text><text x="1012" y="188" font-size="12" fill="#3e6f7a">What evidence</text><text x="1012" y="207" font-size="12" fill="#3e6f7a">comes next?</text>
+  </g>
+  <g stroke="#526477" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M202 176 H214"/><path d="M382 176 H394"/><path d="M562 176 H574"/><path d="M742 176 H754"/><path d="M922 176 H934"/></g>
+  <rect x="190" y="286" width="740" height="54" rx="10" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
+  <text x="560" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#654315">The result is not the whole story</text>
+  <text x="560" y="327" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#805c2e">Include uncertainty, errors, intended use and what remains untested.</text>
+</svg>

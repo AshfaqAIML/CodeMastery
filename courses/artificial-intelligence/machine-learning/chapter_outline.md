@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 38 completed manuscripts, 6 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 41 completed manuscripts, 3 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -255,20 +255,23 @@ Learners who complete the course will be able to:
 ### Chapter 11 — Capstone Project
 
 - **Directory:** `chapters/11-capstone-project`
-- **Purpose:** Own the whole workflow on a real dataset the learner chooses, from question to presented, honest result.
+- **Purpose:** Own the complete machine-learning workflow on a real dataset, from a precise question to a reproducible model, honest evaluation and a clear presentation.
 - **Learning objectives:**
   - Pick data and a question with a defensible success metric.
-  - Run the full workflow and beat an honest baseline with documented steps.
-  - Present findings, limitations and next steps to a non-technical audience.
-- **Concepts:** end-to-end ownership; honest reporting; presentation.
+  - Document the source, licence, row meaning, features, target and limitations of a dataset.
+  - Run an end-to-end workflow and compare a candidate model with an honest baseline.
+  - Keep model selection inside development data and preserve an untouched final test set.
+  - Present findings, errors, limitations and next steps to a non-technical audience.
+  - Deliver a reproducible project folder with code, requirements, data notes, saved outputs and a report.
+- **Concepts:** end-to-end ownership; dataset selection; licence and attribution; project brief; prediction unit; features and target; dataset cards; baseline comparison; development/test separation; pipeline; cross-validation; model selection; error analysis; reproducible handoff; honest reporting and presentation.
 - **Lessons:**
-  - 1. Choose a Real Dataset and Question *(planned)*
-  - 2. Build and Evaluate *(planned)*
-  - 3. Present the Results *(planned)*
-- **Practical work:** Learners deliver a complete project: baseline, model, evaluation, failure analysis and presentation.
-- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+  - 1. Choose a Real Dataset and Question *(completed)*
+  - 2. Build and Evaluate *(completed)*
+  - 3. Present the Results *(completed)*
+- **Practical work:** Learners prepare a dataset card and project brief, build a leakage-safe baseline/model workflow, select settings with cross-validation, evaluate once on an untouched test set, and create a report and short presentation.
+- **Assessment:** A 100-point capstone rubric assesses problem definition, dataset understanding, workflow, evaluation, error analysis, reproducibility, presentation and limitations. The final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 10 (Machine Learning in the Wild)
-- **Expected competencies:** Can you, in your own words and without notes, pick data and a question with a defensible success metric?
+- **Expected competencies:** Can you select a permitted dataset, define a measurable question, build and evaluate a model against a baseline, and present an honest, reproducible result with limitations and next steps?
 
 ### Chapter 12 — Final Assessment and Next Steps
 
