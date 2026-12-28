@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title desc">
+<title id="title">Keeping changes small with focused and stacked pull requests</title>
+<desc id="desc">A large feature is divided into cohesive slices. The lower half shows three stacked pull requests: the first targets main, the second targets the first pull request branch, and the third targets the second pull request branch. The arrows indicate merge order from the bottom of the stack toward main.</desc>
+<rect width="1120" height="590" rx="24" fill="#f5f7fb"/>
+<text x="560" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#14213d">Make the smallest coherent unit</text>
+<text x="65" y="90" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#334155">One large feature → reviewable slices</text>
+<rect x="65" y="112" width="270" height="88" rx="14" fill="#e9eef2" stroke="#526777" stroke-width="2"/>
+<text x="200" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#34495a">LARGE FEATURE</text>
+<text x="200" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#536a79">Many unrelated concerns</text>
+<path d="M335 156 H390 M380 147 L391 156 L380 165" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="405" y="112" width="205" height="88" rx="14" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="507" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#174a6e">SLICE A</text>
+<text x="507" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#183b56">Contract or foundation</text>
+<rect x="650" y="112" width="205" height="88" rx="14" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="752" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#24563a">SLICE B</text>
+<text x="752" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#244c35">Core behaviour</text>
+<rect x="895" y="112" width="165" height="88" rx="14" fill="#f1ecfb" stroke="#6b59a6" stroke-width="2"/>
+<text x="977" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#493b7c">SLICE C</text>
+<text x="977" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#4b4370">User experience</text>
+<path d="M610 156 H642 M855 156 H887" stroke="#64748b" stroke-width="3" fill="none"/>
+<text x="65" y="245" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#334155">When slices depend on one another: stack their PRs</text>
+<rect x="65" y="280" width="180" height="80" rx="13" fill="#14213d"/>
+<text x="155" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#ffffff">main</text>
+<text x="155" y="338" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#e2e8f0">Base branch</text>
+<rect x="325" y="280" width="200" height="80" rx="13" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="425" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#174a6e">PR A</text>
+<text x="425" y="338" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#183b56">Base: main</text>
+<rect x="610" y="280" width="200" height="80" rx="13" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="710" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24563a">PR B</text>
+<text x="710" y="338" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#244c35">Base: PR A branch</text>
+<rect x="895" y="280" width="165" height="80" rx="13" fill="#f1ecfb" stroke="#6b59a6" stroke-width="2"/>
+<text x="977" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#493b7c">PR C</text>
+<text x="977" y="338" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#4b4370">Base: PR B branch</text>
+<g stroke="#64748b" stroke-width="3" fill="none">
+<path d="M245 320 H317 M307 311 L318 320 L307 329"/>
+<path d="M525 320 H602 M592 311 L603 320 L592 329"/>
+<path d="M810 320 H887 M877 311 L888 320 L877 329"/>
+</g>
+<path d="M425 371 V410 H155 V371" stroke="#bb7a24" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<path d="M710 371 V435 H425 V371" stroke="#3a7d53" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<path d="M977 371 V460 H710 V371" stroke="#6b59a6" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<text x="560" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#825117">Merge in dependency order: A, then B, then C</text>
+<rect x="165" y="485" width="790" height="65" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="560" y="511" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#14213d">Keep each slice focused, meaningful and testable.</text>
+<text x="560" y="534" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">If the intermediate result cannot be reviewed or safely integrated, choose a different split.</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Final assessment scorecard and next pathways</title>
+  <desc id="desc">A 100-point scorecard divided into knowledge 20, collaboration 40, recovery 20 and professional evidence 20. Successful assessment evidence feeds into software development, data and machine learning, DevOps and open-source learning paths.</desc>
+  <defs>
+    <style>
+      .heading{font:700 28px system-ui,sans-serif;fill:#0f172a}
+      .sub{font:500 15px system-ui,sans-serif;fill:#475569}
+      .name{font:700 16px system-ui,sans-serif;fill:#0f172a}
+      .points{font:800 25px system-ui,sans-serif;fill:#0f172a}
+      .small{font:500 13px system-ui,sans-serif;fill:#334155}
+      .path{font:700 15px system-ui,sans-serif;fill:#0f172a}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f8fafc"/>
+  <text x="56" y="62" class="heading">Measure what you can demonstrate</text>
+  <text x="56" y="91" class="sub">A balanced assessment checks knowledge, collaboration, recovery and professional evidence.</text>
+
+  <rect x="56" y="132" width="1088" height="208" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="84" y="171" class="name">100-point scorecard</text>
+  <g>
+    <rect x="84" y="194" width="236" height="112" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+    <text x="108" y="229" class="name">Knowledge</text><text x="108" y="267" class="points">20</text><text x="108" y="291" class="small">Concepts across 10 chapters</text>
+    <rect x="346" y="194" width="236" height="112" rx="14" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="370" y="229" class="name">Collaboration</text><text x="370" y="267" class="points">40</text><text x="370" y="291" class="small">Three reviewed pull requests</text>
+    <rect x="608" y="194" width="236" height="112" rx="14" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
+    <text x="632" y="229" class="name">Recovery</text><text x="632" y="267" class="points">20</text><text x="632" y="291" class="small">Safe diagnosis and repair</text>
+    <rect x="870" y="194" width="236" height="112" rx="14" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+    <text x="894" y="229" class="name">Professional evidence</text><text x="894" y="267" class="points">20</text><text x="894" y="291" class="small">Communication and portfolio</text>
+  </g>
+
+  <path d="M600 340 V390" class="arrow"/>
+  <rect x="350" y="390" width="500" height="72" rx="16" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+  <text x="600" y="420" class="name" text-anchor="middle">Pass: 70/100 + practical minimums</text>
+  <text x="600" y="444" class="small" text-anchor="middle">At least 24/40 collaboration · 12/20 recovery · 10/20 knowledge</text>
+
+  <path d="M600 462 V494 H190 V520 M600 494 V520 M600 494 H1010 V520" class="arrow"/>
+  <rect x="56" y="522" width="250" height="134" rx="16" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="181" y="557" class="path" text-anchor="middle">Application development</text>
+  <text x="181" y="586" class="small" text-anchor="middle">Language · APIs · databases</text>
+  <text x="181" y="609" class="small" text-anchor="middle">tests · delivery</text>
+  <rect x="326" y="522" width="250" height="134" rx="16" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="451" y="557" class="path" text-anchor="middle">Data and ML engineering</text>
+  <text x="451" y="586" class="small" text-anchor="middle">Python · SQL · datasets</text>
+  <text x="451" y="609" class="small" text-anchor="middle">experiments · model delivery</text>
+  <rect x="596" y="522" width="250" height="134" rx="16" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
+  <text x="721" y="557" class="path" text-anchor="middle">DevOps and platform</text>
+  <text x="721" y="586" class="small" text-anchor="middle">Linux · CI/CD · containers</text>
+  <text x="721" y="609" class="small" text-anchor="middle">cloud · observability</text>
+  <rect x="866" y="522" width="278" height="134" rx="16" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+  <text x="1005" y="557" class="path" text-anchor="middle">Open-source contribution</text>
+  <text x="1005" y="586" class="small" text-anchor="middle">issues · review · maintainers</text>
+  <text x="1005" y="609" class="small" text-anchor="middle">small accepted changes</text>
+  <text x="600" y="690" class="sub" text-anchor="middle">Choose one path using project evidence, interest and a specific skill gap.</text>
+</svg>

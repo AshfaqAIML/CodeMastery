@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520" role="img" aria-labelledby="title desc">
+<title id="title">Recover a lost commit with the reflog</title>
+<desc id="desc">A safe recovery sequence stops further changes, inspects the reflog, identifies and verifies the previous commit, creates a rescue branch at its hash, and inspects or switches to that branch. The current branch is not moved during the first recovery steps.</desc>
+<rect width="1080" height="520" rx="24" fill="#f5f7fb"/>
+<text x="540" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">Recover a commit without making things worse</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="65" y="100" width="285" height="95" rx="14" fill="#fff4e5" stroke="#bb7a24" stroke-width="2"/>
+<text x="207" y="135" font-size="18" font-weight="700" fill="#825117">1. STOP</text>
+<text x="207" y="163" font-size="15" fill="#64471f">Avoid more resets or cleanup</text>
+<rect x="397" y="100" width="285" height="95" rx="14" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/>
+<text x="539" y="135" font-size="18" font-weight="700" fill="#174a6e">2. INSPECT</text>
+<text x="539" y="163" font-size="15" fill="#183b56">git reflog --date=local</text>
+<rect x="730" y="100" width="285" height="95" rx="14" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/>
+<text x="872" y="135" font-size="18" font-weight="700" fill="#24563a">3. VERIFY</text>
+<text x="872" y="163" font-size="15" fill="#244c35">git show --stat HASH</text>
+</g>
+<g stroke="#64748b" stroke-width="3" fill="none">
+<path d="M350 148 H389 M380 139 L390 148 L380 157"/>
+<path d="M682 148 H722 M713 139 L723 148 L713 157"/>
+<path d="M872 195 V265 H540 V280" stroke-dasharray="7 6"/>
+<path d="M531 270 L540 281 L549 270"/>
+</g>
+<rect x="270" y="290" width="540" height="92" rx="16" fill="#14213d"/>
+<text x="540" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#ffffff">4. CREATE A RESCUE BRANCH</text>
+<text x="540" y="356" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#e2e8f0">git branch rescue/name HASH</text>
+<path d="M540 382 V420" stroke="#64748b" stroke-width="3"/>
+<path d="M531 411 L540 421 L549 411" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="270" y="430" width="540" height="60" rx="13" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="540" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#14213d">5. INSPECT AND THEN SWITCH</text>
+<text x="540" y="477" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">The original branch has not been moved.</text>
+</svg>

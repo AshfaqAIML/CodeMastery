@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
+<title id="title">Reset and revert compared in Git history</title>
+<desc id="desc">Two history diagrams compare reset and revert. Reset moves the current branch pointer from commit C back to B and can leave C without a branch reference. Revert keeps the original A-B-C history and adds commit D that reverses the change introduced by C.</desc>
+<rect width="1120" height="540" rx="24" fill="#f5f7fb"/>
+<text x="560" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">Two ways to undo a commit</text>
+<rect x="45" y="78" width="500" height="400" rx="18" fill="#ffffff" stroke="#2c6e9b" stroke-width="2"/>
+<rect x="575" y="78" width="500" height="400" rx="18" fill="#ffffff" stroke="#3a7d53" stroke-width="2"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="295" y="116" font-size="22" font-weight="700" fill="#174a6e">RESET</text>
+<text x="295" y="145" font-size="15" fill="#35566f">Move the branch pointer backward</text>
+<text x="825" y="116" font-size="22" font-weight="700" fill="#24563a">REVERT</text>
+<text x="825" y="145" font-size="15" fill="#42634d">Add a new commit that reverses a change</text>
+</g>
+<g stroke="#64748b" stroke-width="3" fill="none">
+<path d="M130 250 H225 M215 241 L226 250 L215 259"/>
+<path d="M280 250 H375 M365 241 L376 250 L365 259"/>
+<path d="M660 250 H755 M745 241 L756 250 L745 259"/>
+<path d="M810 250 H905 M895 241 L906 250 L895 259"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<circle cx="110" cy="250" r="27" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/><text x="110" y="256" font-size="17" font-weight="700" fill="#174a6e">A</text>
+<circle cx="255" cy="250" r="27" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/><text x="255" y="256" font-size="17" font-weight="700" fill="#174a6e">B</text>
+<circle cx="405" cy="250" r="27" fill="#fcecef" stroke="#a44b61" stroke-width="2"/><text x="405" y="256" font-size="17" font-weight="700" fill="#793449">C</text>
+<text x="405" y="292" font-size="13" fill="#793449">Original change</text>
+<path d="M255 215 V190 H275" stroke="#2c6e9b" stroke-width="3" fill="none"/>
+<path d="M268 181 L279 190 L268 199" stroke="#2c6e9b" stroke-width="3" fill="none"/>
+<text x="285" y="184" font-size="14" font-weight="700" fill="#174a6e">branch now at B</text>
+<path d="M405 278 V346" stroke="#a44b61" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="405" y="369" font-size="14" fill="#793449">C no longer on</text><text x="405" y="389" font-size="14" fill="#793449">this branch tip</text>
+<circle cx="640" cy="250" r="27" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/><text x="640" y="256" font-size="17" font-weight="700" fill="#174a6e">A</text>
+<circle cx="785" cy="250" r="27" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="2"/><text x="785" y="256" font-size="17" font-weight="700" fill="#174a6e">B</text>
+<circle cx="935" cy="250" r="27" fill="#fcecef" stroke="#a44b61" stroke-width="2"/><text x="935" y="256" font-size="17" font-weight="700" fill="#793449">C</text>
+<circle cx="1035" cy="250" r="27" fill="#e9f6ee" stroke="#3a7d53" stroke-width="2"/><text x="1035" y="256" font-size="17" font-weight="700" fill="#24563a">D</text>
+<text x="935" y="292" font-size="13" fill="#793449">Original change</text>
+<text x="1035" y="292" font-size="13" fill="#24563a">Reverses C</text>
+</g>
+<rect x="90" y="415" width="410" height="42" rx="10" fill="#e8f1fb"/>
+<text x="295" y="442" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#174a6e">Usually for private, unpublished work</text>
+<rect x="620" y="415" width="410" height="42" rx="10" fill="#e9f6ee"/>
+<text x="825" y="442" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#24563a">Usually safer for shared history</text>
+<text x="560" y="510" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">Reset mode controls what happens to the index and working tree; revert records a new inverse commit.</text>
+</svg>
