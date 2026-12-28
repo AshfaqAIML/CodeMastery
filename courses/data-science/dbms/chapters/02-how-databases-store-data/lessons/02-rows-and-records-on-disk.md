@@ -313,7 +313,7 @@ A training centre stores this learner information:
 | `learner_name` | `VARCHAR(60)` | `Sara Ali` |
 | `phone` | `VARCHAR(20)` | `NULL` |
 | `active` | `BOOLEAN` | `true` |
-| `notes` | `TEXT` | `Needs evening classes` |
+| `notes` | `TEXT` | `Evening classes only` |
 
 Use these simplified assumptions:
 
