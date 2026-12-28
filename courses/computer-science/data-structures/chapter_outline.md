@@ -72,6 +72,7 @@ Learners who complete the course will be able to:
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 1 (A Tour of Data Structures)
 - **Expected competencies:** Can you, in your own words and without notes, express each core operation's cost in Big-O terms and read cost tables fluently?
+- **Visual enhancement:** 12 original SVG diagrams (three per lesson) and a standalone interactive Three.js lab for growth curves, amortised dynamic-array resizing, memory layout and a small browser benchmark.
 
 ### Chapter 3 — Arrays and Dynamic Arrays
 
