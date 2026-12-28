@@ -26,7 +26,9 @@
     "db:seed:outlines": "bun scripts/seed-course-outlines.ts",
     "content:manifest": "bun scripts/build-content-manifest.ts",
     "content:audit:data-structures": "bun scripts/audit-data-structures.ts",
-    "content:seed:data-structures": "bun content/computer-science/data-structures/seed.ts"
+    "content:seed:data-structures": "bun content/computer-science/data-structures/seed.ts",
+    "content:audit:sql": "bun scripts/audit-sql-course.ts",
+    "content:seed:sql": "bun content/data-science/sql/seed.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1111.0",
