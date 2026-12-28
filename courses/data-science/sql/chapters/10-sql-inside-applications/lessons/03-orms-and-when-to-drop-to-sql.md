@@ -270,13 +270,14 @@ SQLAlchemy provides loading strategies such as selectinload and joinedload. Thes
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-statement = (
-    select(Order)
-    .options(selectinload(Order.items))
-    .order_by(Order.order_id)
-)
+with Session(engine) as session:
+    statement = (
+        select(Order)
+        .options(selectinload(Order.items))
+        .order_by(Order.order_id)
+    )
 
-orders = session.scalars(statement).all()
+    orders = session.scalars(statement).all()
 ~~~
 
 This is an illustrative pattern: it assumes Order has a mapped items relationship. selectinload normally issues a separate query for related rows in batches rather than one query for every individual order.
