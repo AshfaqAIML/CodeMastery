@@ -41,7 +41,7 @@ Chapter 4 (Normalisation, Properly). Each lesson below states its own starting p
 
 1. [How a Query Gets Executed](./lessons/01-how-a-query-gets-executed.md) — status: completed
 2. [The Operators That Do the Work](./lessons/02-the-operators-that-do-the-work.md) — status: completed
-3. [Reading Query Plans](./lessons/03-reading-query-plans.md) — status: planned
+3. [Reading Query Plans](./lessons/03-reading-query-plans.md) — status: completed
 4. [Making Queries Faster](./lessons/04-making-queries-faster.md) — status: planned
 
 ## Practical Activities
@@ -60,7 +60,7 @@ A learner has mastered this chapter when they can:
 
 - Query processing stages — introduced and practised in Lesson 1.
 - Operators — introduced and practised in Lesson 2.
-- Query plans — read and interpreted in Lesson 3.
+- Query plans — estimated and actual rows, loops, timing and buffers interpreted in Lesson 3.
 - Tuning basics — applied and measured in Lesson 4.
 
 ## Further Reading
