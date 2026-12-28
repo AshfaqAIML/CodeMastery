@@ -277,7 +277,7 @@ The exact decimal scores are produced by your installed scikit-learn version. Th
 - Does one classifier make fewer false positives but more false negatives?
 - Does the validation choice remain reasonable when evaluated once on test data?
 
-In this demonstration, F1 is used to select between two models because the example treats precision and recall as equally important. It is a teaching choice, not a universal model-selection rule. If the task has unequal error costs, use a metric or cost calculation that reflects those costs.
+After selecting the model, the code also tests a small set of probability thresholds using validation F1. The test probabilities are not inspected until both the model and threshold have been chosen. If false positives and false negatives have different business costs, replace this F1 selection with a calculation of the expected cost on validation data. In this demonstration, F1 is used to select between two models because the example treats precision and recall as equally important. It is a teaching choice, not a universal model-selection rule. If the task has unequal error costs, use a metric or cost calculation that reflects those costs.
 
 ## Look beyond one score
 
