@@ -50,6 +50,21 @@ SQLite for local development — see `docs/local-development.md`).
 
 Run the content audit with `bun run content:audit:data-structures`, type-check the seed with `bunx tsc --noEmit --skipLibCheck content/computer-science/data-structures/seed.ts`, and run the database seed with `bun run content:seed:data-structures` only against the intended database. The audit does not require database credentials. The course is marked ready for publication in repository inventory, not live, until the database seed and website checks have completed.
 
+## Canonical Markdown publication adapter: Machine Learning
+
+`artificial-intelligence/machine-learning/` is the publication adapter for the canonical manuscript set in `courses/artificial-intelligence/machine-learning/`. The course contains 12 chapter modules and 48 lessons. Its seed imports 44 completed manuscripts from Markdown and preserves the four original live introduction records (`introduction-to-ml`, `linear-regression`, `classification`, and `model-evaluation`). Existing legacy records are moved into Chapter 1 by changing only their module/order placement and published flag, so tutorial IDs, quizzes and learner progress remain intact. On a fresh database, the base catalog supplies those four records as fallback content.
+
+The seed strips Markdown frontmatter, validates course/chapter/lesson IDs and completion status, checks local image files, and rewrites relative SVG links to stable raw GitHub URLs. Type-check and run it only after the canonical manuscript branch has been merged to `main`:
+
+```bash
+bunx tsc --noEmit --skipLibCheck content/artificial-intelligence/machine-learning/seed.ts
+bun content/artificial-intelligence/machine-learning/seed.ts
+bun run content:manifest
+bun scripts/build-course-catalog.ts
+```
+
+The adapter is committed, but this change does not execute it against the website database. Keep the course described as coming soon until the seed has run against the intended database and the website subject, chapter and lesson routes have been checked.
+
 ## Directory naming rules
 
 - Domain directories use the platform's domain slugs (`computer-science`, `web-development`, …).
