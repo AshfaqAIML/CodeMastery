@@ -598,13 +598,18 @@ function parseFrontmatter(markdown: string): { meta: Record<string,string>; body
 }
 
 function sectionItems(markdown: string, headings: string[]): string[] {
-  for (const heading of headings) {
-    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    const match = markdown.match(new RegExp("^#{2,3}\\s+" + escaped + "\\s*\\n([\\s\\S]*?)(?=^#{1,3}\\s+|$)","im"))
-    if (!match) continue
-    return match[1].split("\n")
-      .map(line => line.match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)(.+)$/)?.[1]?.trim())
-      .filter((value): value is string => Boolean(value))
+  const wanted = new Set(headings.map(heading => heading.toLowerCase()))
+  const lines = markdown.split("\n")
+  for (let i = 0; i < lines.length; i++) {
+    const heading = lines[i].match(/^#{2,3}\s+(.+?)\s*$/)
+    if (!heading || !wanted.has(heading[1].trim().toLowerCase())) continue
+    const items: string[] = []
+    for (let j = i + 1; j < lines.length; j++) {
+      if (/^#{1,3}\s+/.test(lines[j])) break
+      const item = lines[j].match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)(.+)$/)?.[1]?.trim()
+      if (item) items.push(item)
+    }
+    return items
   }
   return []
 }
