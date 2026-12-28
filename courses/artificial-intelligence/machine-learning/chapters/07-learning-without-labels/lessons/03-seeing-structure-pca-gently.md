@@ -77,6 +77,20 @@ This gives a sequence:
 
 You can keep fewer components to create a compressed representation.
 
+## How do original features contribute?
+
+Each principal component is calculated using a weighted combination of the original features. The weights in that combination are often called **loadings**.
+
+A loading indicates how strongly an original feature contributes to a component direction:
+
+- A larger absolute loading means a stronger contribution to that direction.
+- The sign indicates the direction of the relationship with the component.
+- A loading is not a universal measure of feature importance. Its meaning depends on the component, scaling choices and the other features.
+
+For example, if a component has large positive loadings for page count and reading time, those features both contribute strongly in the positive direction of that component. A negative loading for another feature means that higher values of that feature point in the opposite direction along that component.
+
+Inspect loadings when you need to understand what a component represents. Do not assign a business name to a component from its explained variance alone.
+
 ## Explained variance
 
 **Explained variance** describes how much of the dataset's variation is represented by a component.
