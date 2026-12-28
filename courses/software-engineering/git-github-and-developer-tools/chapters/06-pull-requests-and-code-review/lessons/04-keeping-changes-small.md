@@ -331,5 +331,5 @@ Larger features can be divided into meaningful vertical slices. When slices depe
 
 - [GitHub Docs — About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)
 - [GitHub Docs — Stack code changes in pull requests](https://docs.github.com/en/pull-requests/tutorials/stack-code-changes-in-pull-requests)
-- [GitHub Docs — Helping others review your changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/helping-others-review-your-changes)
+- [GitHub Docs — Helping others review your changes](https://docs.github.com/en/pull-requests/concepts/helping-others-review-your-changes)
 - [GitHub Docs — Managing and standardizing pull requests](https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests)
