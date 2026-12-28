@@ -37,6 +37,10 @@ The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons a
 
 Chapter 14 — Final Assessment and Next Steps is complete. Its three lessons guide learners through a course-wide self-assessment, a 30-question mock final with answer guidance, and a practical transition into algorithms. Three original SVG diagrams are embedded in the learner-facing Markdown using relative paths.
 
+## Visual Upgrade Progress
+
+Chapter 1 has been enhanced without changing the approved syllabus: all six lessons now include two original, portable SVG diagrams, and the chapter includes a standalone Three.js interactive 3D playground covering arrays, linked lists, stacks, queues and binary search trees. The playground is a separate HTML asset; Markdown retains static SVG explanations as a fallback. Continue this enhancement chapter by chapter in syllabus order.
+
 ## Chapter-Generation Instructions
 
 Any future agent generating a chapter of this course **must**:
