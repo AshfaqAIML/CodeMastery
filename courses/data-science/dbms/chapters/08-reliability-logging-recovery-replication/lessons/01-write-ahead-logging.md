@@ -475,11 +475,11 @@ This returns the current WAL position for the running database server.
 Run the following in a low-activity learning database:
 
 ```sql
-SELECT pg_current_wal_lsn() AS before_lsn;
+SELECT pg_current_wal_insert_lsn() AS before_lsn;
 
 -- Run a small INSERT or UPDATE here.
 
-SELECT pg_current_wal_lsn() AS after_lsn;
+SELECT pg_current_wal_insert_lsn() AS after_lsn;
 ```
 
 Copy the two LSN values and compare them:
@@ -682,7 +682,7 @@ The returned number is the byte distance between the two WAL positions. Other cl
 Capture a new position:
 
 ```sql
-SELECT pg_current_wal_lsn() AS before_update_lsn;
+SELECT pg_current_wal_insert_lsn() AS before_update_lsn;
 ```
 
 Now update one row:
@@ -701,7 +701,7 @@ COMMIT;
 Capture the position again:
 
 ```sql
-SELECT pg_current_wal_lsn() AS after_update_lsn;
+SELECT pg_current_wal_insert_lsn() AS after_update_lsn;
 ```
 
 Compare the two LSNs with `pg_wal_lsn_diff`.
