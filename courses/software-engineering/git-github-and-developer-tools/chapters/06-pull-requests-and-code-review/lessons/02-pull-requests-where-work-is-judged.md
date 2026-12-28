@@ -150,7 +150,7 @@ Mention compatibility, migration or rollout details.
 Closes #42
 ~~~
 
-Use only the sections that help the reviewer. Do not claim that a test passed if you did not run it. Link the relevant issue using its real number. A closing keyword such as "Closes #42" can automatically close that issue when the PR is merged into the default branch.
+Use only the sections that help the reviewer. Do not claim that a test passed if you did not run it. Link the relevant issue using its real number. A closing keyword such as "Closes #42" can automatically close that issue when the PR targets the repository's default branch and is merged. GitHub does not interpret closing keywords on a PR that targets an intermediate branch in a stacked-PR workflow. For an intermediate PR, use a normal reference or manual link; put the closing keyword on the final PR that targets the default branch and completes the issue.
 
 ## Draft pull requests
 
