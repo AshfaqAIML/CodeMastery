@@ -13,7 +13,7 @@ The repository's content sources of truth are:
 2. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course
    (38 course seed packages). Run all of them with `bun run db:seed:courses`, or one with
    `bun content/<domain>/<course>/seed.ts`.
-3. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
+4. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
    the designed chapter and lesson structure of the 42 coming-soon courses
    (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
    as a live curriculum preview, with an honest *coming soon* page per planned
