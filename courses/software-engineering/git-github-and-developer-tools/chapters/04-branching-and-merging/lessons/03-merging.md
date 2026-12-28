@@ -76,6 +76,8 @@ For beginner practice, use a clean working tree before merging. Git stops many m
 
 ## Fast-forward merge
 
+![Comparison of a fast-forward merge moving main from C to D and a three-way merge combining diverged branches through merge commit M with two parents.](./03-fast-forward-vs-three-way.svg)
+
 A **fast-forward merge** is possible when the destination branch has not moved beyond the commit where the source branch started. In other words, the destination tip is an ancestor of the source tip.
 
 Picture this history:
