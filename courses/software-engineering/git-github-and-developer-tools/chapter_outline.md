@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 3 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,9 +41,9 @@ Learners who complete the course will be able to:
 - **Concepts:** the problem: file chaos; what version control gives you; installation.
 - **Lessons:**
   - 1. Introduction to Git, GitHub & Developer Tools *(published)*
-  - 2. The Problem You Already Have *(planned)*
-  - 3. What Version Control Actually Gives You *(planned)*
-  - 4. Installing and Identifying Yourself *(planned)*
+  - 2. The Problem You Already Have *(completed)*
+  - 3. What Version Control Actually Gives You *(completed)*
+  - 4. Installing and Identifying Yourself *(completed)*
 - **Practical work:** Learners attempt to merge two zip-file 'project versions' by hand, then install Git and commit a file, feeling the difference.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
