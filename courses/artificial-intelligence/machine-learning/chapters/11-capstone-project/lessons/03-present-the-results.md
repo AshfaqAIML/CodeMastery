@@ -194,7 +194,7 @@ commercial process.
 
 ### Confusion Matrix
 
-![Confusion matrix of actual and predicted Wine classes](confusion_matrix.png)
+The training and report-generation scripts create `reports/confusion_matrix.png` from the actual saved evaluation results. It is a generated project output, not a static image bundled with this lesson. Open that file after running `src/make_report.py` to inspect your own model's results.
 
 Rows represent actual classes and columns represent predicted classes.
 Off-diagonal cells identify which classes were confused.
