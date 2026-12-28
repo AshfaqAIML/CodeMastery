@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" role="img" aria-labelledby="title desc">
+  <title id="title">Transaction lifecycle and recovery paths</title>
+  <desc id="desc">A transaction starts, performs database work, and then either commits successfully or rolls back. If an error occurs, PostgreSQL marks the transaction as aborted; it must be rolled back, or recovered to a previously created savepoint.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#15803d"/>
+    </marker>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/>
+    </marker>
+    <style>
+      .node{stroke-width:2.5;rx:14}
+      .main{fill:#eff6ff;stroke:#2563eb}
+      .good{fill:#f0fdf4;stroke:#15803d}
+      .bad{fill:#fef2f2;stroke:#b91c1c}
+      .neutral{fill:#f8fafc;stroke:#64748b}
+      .heading{font:700 20px system-ui,sans-serif;fill:#0f172a}
+      .sub{font:15px system-ui,sans-serif;fill:#334155}
+      .label{font:600 14px system-ui,sans-serif;fill:#334155}
+      .path{fill:none;stroke:#475569;stroke-width:3;marker-end:url(#arrow)}
+      .success{fill:none;stroke:#15803d;stroke-width:3;marker-end:url(#greenArrow)}
+      .failure{fill:none;stroke:#b91c1c;stroke-width:3;marker-end:url(#redArrow)}
+    </style>
+  </defs>
+  <rect width="1080" height="520" rx="18" fill="#ffffff"/>
+  <text x="540" y="42" text-anchor="middle" class="heading">One transaction, one completion decision</text>
+
+  <rect x="60" y="92" width="190" height="86" class="node neutral"/>
+  <text x="155" y="126" text-anchor="middle" class="heading">BEGIN</text>
+  <text x="155" y="151" text-anchor="middle" class="sub">Open a transaction</text>
+
+  <rect x="340" y="92" width="230" height="86" class="node main"/>
+  <text x="455" y="126" text-anchor="middle" class="heading">Database work</text>
+  <text x="455" y="151" text-anchor="middle" class="sub">Related reads and writes</text>
+
+  <path d="M250 135 H340" class="path"/>
+  <text x="295" y="118" text-anchor="middle" class="label">start</text>
+
+  <path d="M570 135 H700" class="success"/>
+  <text x="635" y="118" text-anchor="middle" class="label">all checks pass</text>
+
+  <rect x="700" y="92" width="165" height="86" class="node good"/>
+  <text x="782" y="126" text-anchor="middle" class="heading">COMMIT</text>
+  <text x="782" y="151" text-anchor="middle" class="sub">Accept changes</text>
+
+  <rect x="900" y="92" width="135" height="86" class="node good"/>
+  <text x="967" y="126" text-anchor="middle" class="heading">Done</text>
+  <text x="967" y="151" text-anchor="middle" class="sub">Committed</text>
+  <path d="M865 135 H900" class="success"/>
+
+  <path d="M455 178 V263 H700" class="failure"/>
+  <text x="570" y="245" text-anchor="middle" class="label">required step fails</text>
+  <rect x="700" y="222" width="165" height="82" class="node bad"/>
+  <text x="782" y="254" text-anchor="middle" class="heading">ROLLBACK</text>
+  <text x="782" y="279" text-anchor="middle" class="sub">Discard changes</text>
+  <rect x="900" y="222" width="135" height="82" class="node neutral"/>
+  <text x="967" y="254" text-anchor="middle" class="heading">Done</text>
+  <text x="967" y="279" text-anchor="middle" class="sub">Rolled back</text>
+  <path d="M865 263 H900" class="failure"/>
+
+  <rect x="340" y="350" width="230" height="84" class="node bad"/>
+  <text x="455" y="383" text-anchor="middle" class="heading">Aborted state</text>
+  <text x="455" y="408" text-anchor="middle" class="sub">PostgreSQL rejects normal SQL</text>
+  <path d="M455 178 V350" class="failure"/>
+  <text x="475" y="326" class="label">SQL error</text>
+
+  <rect x="60" y="350" width="190" height="84" class="node main"/>
+  <text x="155" y="383" text-anchor="middle" class="heading">Savepoint</text>
+  <text x="155" y="408" text-anchor="middle" class="sub">Earlier recovery mark</text>
+  <path d="M340 392 H250" class="path"/>
+  <text x="295" y="375" text-anchor="middle" class="label">ROLLBACK TO</text>
+
+  <rect x="700" y="350" width="335" height="84" class="node neutral"/>
+  <text x="867" y="383" text-anchor="middle" class="heading">Choose a recovery path</text>
+  <text x="867" y="408" text-anchor="middle" class="sub">Retry safely, or roll back the whole transaction</text>
+  <path d="M570 392 H700" class="path"/>
+
+  <text x="540" y="486" text-anchor="middle" class="sub">A committed transaction cannot be undone by a later ROLLBACK.</text>
+</svg>

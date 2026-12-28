@@ -162,7 +162,7 @@ Learners who complete the course will be able to:
   - Explain deadlock detection and how multi-version concurrency avoids blocking readers.
 - **Concepts:** isolation levels; read anomalies; locking; MVCC.
 - **Lessons:**
-  - 1. Transactions, Properly *(planned)*
+  - 1. Transactions, Properly *(completed)*
   - 2. Isolation Levels and Their Anomalies *(planned)*
   - 3. Locking, Two-Phase *(planned)*
   - 4. Deadlocks and MVCC, Gently *(planned)*
