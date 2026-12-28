@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 11 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 15 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -100,10 +100,10 @@ Learners who complete the course will be able to:
   - Understand conflict markers, resolve real conflicts and verify the merge.
 - **Concepts:** branches; merge; merge conflicts; branch naming.
 - **Lessons:**
-  - 1. What a Branch Really Is *(planned)*
-  - 2. Creating and Switching Branches *(planned)*
-  - 3. Merging *(planned)*
-  - 4. Resolving Conflicts without Fear *(planned)*
+  - 1. What a Branch Really Is *(completed)*
+  - 2. Creating and Switching Branches *(completed)*
+  - 3. Merging *(completed)*
+  - 4. Resolving Conflicts without Fear *(completed)*
 - **Practical work:** Learners branch, diverge and merge a real project, then deliberately create and resolve three conflicts of different shapes.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Daily Git)
