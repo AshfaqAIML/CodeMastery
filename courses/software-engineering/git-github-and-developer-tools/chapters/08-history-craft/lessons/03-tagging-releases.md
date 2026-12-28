@@ -181,7 +181,7 @@ You do not have to tag the latest commit on your current branch. If the release 
 
 ~~~bash
 git log --oneline --decorate -10
-git tag -a v1.2.0 <approved-commit-id> -m "Release 1.2.0"
+git tag -a -m "Release 1.2.0" v1.2.0 <approved-commit-id>
 git show v1.2.0
 ~~~
 
