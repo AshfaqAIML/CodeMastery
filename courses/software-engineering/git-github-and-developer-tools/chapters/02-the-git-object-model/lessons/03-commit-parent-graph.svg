@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+  <title id="title">Commit objects and parent links form Git history</title>
+  <desc id="desc">A simple chain of commits A, B and C connects by parent links. A second diagram shows two diverging lines joining in a merge commit with two parents. A commit card lists tree, parent, author and message fields.</desc>
+  <rect width="900" height="440" rx="22" fill="#f8fafc"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">Commits connect snapshots into history</text>
+  <text x="55" y="91" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#334155">Ordinary history</text>
+  <g stroke="#475569" stroke-width="3" fill="none">
+    <path d="M150 150 H300 M285 138 L300 150 L285 162"/>
+    <path d="M390 150 H540 M525 138 L540 150 L525 162"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="60" y="112" width="90" height="76" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="105" y="145" font-size="18" font-weight="700" fill="#1e3a8a">A</text><text x="105" y="168" font-size="12" fill="#1e3a8a">no parent</text>
+    <rect x="300" y="112" width="90" height="76" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="345" y="145" font-size="18" font-weight="700" fill="#14532d">B</text><text x="345" y="168" font-size="12" fill="#14532d">parent: A</text>
+    <rect x="540" y="112" width="90" height="76" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="585" y="145" font-size="18" font-weight="700" fill="#78350f">C</text><text x="585" y="168" font-size="12" fill="#78350f">parent: B</text>
+  </g>
+  <rect x="680" y="104" width="170" height="92" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="765" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#334155">Commit object</text>
+  <text x="765" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#475569">tree • parent</text>
+  <text x="765" y="178" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#475569">author • message</text>
+  <text x="55" y="244" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#334155">Two histories can meet in a merge commit</text>
+  <g stroke="#475569" stroke-width="3" fill="none">
+    <path d="M150 326 L270 326 L370 285 L480 285"/>
+    <path d="M150 326 L270 326 L370 365 L480 365"/>
+    <path d="M570 285 L680 326"/>
+    <path d="M570 365 L680 326"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="100" y="292" width="100" height="68" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="150" y="320" font-size="18" font-weight="700" fill="#1e3a8a">Base</text>
+    <text x="150" y="342" font-size="12" fill="#1e3a8a">A</text>
+    <rect x="480" y="251" width="90" height="68" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="525" y="280" font-size="18" font-weight="700" fill="#14532d">B</text><text x="525" y="300" font-size="12" fill="#14532d">parent A</text>
+    <rect x="480" y="331" width="90" height="68" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="525" y="360" font-size="18" font-weight="700" fill="#78350f">C</text><text x="525" y="380" font-size="12" fill="#78350f">parent A</text>
+    <rect x="680" y="292" width="120" height="68" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="740" y="320" font-size="18" font-weight="700" fill="#4c1d95">Merge M</text><text x="740" y="342" font-size="12" fill="#4c1d95">two parents</text>
+  </g>
+  <text x="450" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#475569">Arrows represent parent relationships; branch names are movable references to commits.</text>
+</svg>
