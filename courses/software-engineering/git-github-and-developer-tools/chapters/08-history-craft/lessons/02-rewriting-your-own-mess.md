@@ -61,6 +61,8 @@ This is a safety reference. It does not copy the files into a separate folder; i
 
 A backup branch is not a substitute for understanding the command. It simply makes it easier to compare the original and rewritten history during practice.
 
+![An interactive rebase todo list uses instructions such as pick, reword, squash and fixup to control how commits are rewritten.](./interactive-rebase-todo.svg)
+
 ## Start an interactive rebase
 
 Suppose you want to review the last four commits on your current feature branch. Run:
