@@ -116,7 +116,7 @@ Fetch the latest remote information:
 git fetch origin
 ~~~
 
-This updates remote-tracking references such as `origin/main), but does not merge them into your current branch.
+This updates remote-tracking references such as `origin/main`), but does not merge them into your current branch.
 
 Switch to your feature branch:
 
@@ -171,7 +171,7 @@ git rebase --abort
 
 Abort returns the branch and working tree to the state before that rebase began. Confirm the result with `git status) and `git log).
 
-There is also a command called `git rebase --skip). It skips the current patch being replayed. This can omit the actual change from your branch. Do not use it as a shortcut for getting past a conflict; use it only when you have confirmed that the commit's change is unnecessary or has already been applied another way.
+There is also a command called `git rebase --skip`). It skips the current patch being replayed. This can omit the actual change from your branch. Do not use it as a shortcut for getting past a conflict; use it only when you have confirmed that the commit's change is unnecessary or has already been applied another way.
 
 ## What about pushing after a rebase?
 
@@ -183,9 +183,9 @@ git push -u origin feature/report
 
 If the branch already exists on a remote, a rebase changes the commit IDs. A normal push may be rejected because the remote branch has history that the rewritten local branch no longer follows.
 
-Do not respond by blindly using `git push --force). Force-push can remove commits from the remote branch and disrupt anyone depending on them.
+Do not respond by blindly using `git push --force`). Force-push can remove commits from the remote branch and disrupt anyone depending on them.
 
-For a branch that only you control, and only when the project permits rewriting that branch, `--force-with-lease) is safer than plain force because it checks that the remote reference has not changed unexpectedly:
+For a branch that only you control, and only when the project permits rewriting that branch, `--force-with-lease`) is safer than plain force because it checks that the remote reference has not changed unexpectedly:
 
 ~~~bash
 git fetch origin
@@ -199,7 +199,7 @@ This is not a blanket permission to rewrite a shared branch. If someone else has
 Create a practice repository with a main branch and a feature branch:
 
 ~~~bash
-git init rebase-practice
+git init -b main rebase-practice
 cd rebase-practice
 
 echo "Project notes" > notes.txt
@@ -234,14 +234,14 @@ After a successful rebase, inspect the file and test the result:
 ~~~bash
 git status
 git diff main...HEAD
-type notes.txt
+cat notes.txt
 ~~~
 
 On PowerShell, use `Get-Content notes.txt) instead of `type) if you prefer. The point is to inspect the resulting file and confirm that both intended pieces of information are present.
 
 ## A second example: a team branch that others use
 
-Imagine a developer has pushed commits to `feature/payment-flow), and two teammates have already based their work on that branch. A new change lands on main.
+Imagine a developer has pushed commits to `feature/payment-flow`), and two teammates have already based their work on that branch. A new change lands on main.
 
 Even if rebasing the feature branch would create a cleaner-looking graph, rewriting the branch now changes its commit identities. The teammates may need to repair their own branches, and their next pushes may be rejected or duplicate work.
 
@@ -258,8 +258,8 @@ Use a disposable repository:
 5. Rebase the topic branch onto main.
 6. Inspect the new graph and compare commit identifiers.
 7. Run a diff and verify that both topic changes remain.
-8. Create a conflict in a second practice run and resolve it with `git rebase --continue).
-9. In another disposable run, practise `git rebase --abort).
+8. Create a conflict in a second practice run and resolve it with `git rebase --continue`).
+9. In another disposable run, practise `git rebase --abort`).
 10. Write down whether you would rebase a branch that three teammates have already fetched, and explain why.
 
 ### Answer guidance
@@ -275,9 +275,9 @@ For a branch used by three teammates, the safe default is not to rewrite it with
 - **Assuming a pushed branch is automatically private.** A remote branch may already be used by teammates.
 - **Forgetting that replayed commits get new IDs.** Their parent relationship changes, so the hashes normally change.
 - **Rebasing with valuable uncommitted changes.** Inspect and protect the working tree first.
-- **Using `--skip) to silence a conflict.** It skips a commit's patch and may remove required work.
-- **Using `--force) after every rebase.** A rejected push is a reason to inspect, not blindly overwrite.
-- **Treating `--force-with-lease) as harmless.** It is safer than plain force, but still rewrites remote history.
+- **Using `--skip`) to silence a conflict.** It skips a commit's patch and may remove required work.
+- **Using `--force`) after every rebase.** A rejected push is a reason to inspect, not blindly overwrite.
+- **Treating `--force-with-lease`) as harmless.** It is safer than plain force, but still rewrites remote history.
 - **Skipping tests after rebase.** Replayed code can conflict or behave differently on the new base.
 
 ## Summary
@@ -307,12 +307,12 @@ Fetch before rebasing, inspect the current branch, protect uncommitted work and 
 2. Why do replayed commits normally receive new hashes?
 3. How does a rebase differ from a merge?
 4. Which branch should you normally rebase: a private topic branch or a shared main branch?
-5. What does `git fetch origin) do before a rebase?
+5. What does `git fetch origin`) do before a rebase?
 6. How do you continue after resolving a rebase conflict?
 7. How do you cancel an in-progress rebase?
-8. Why should `git rebase --skip) not be used simply to get past a conflict?
+8. Why should `git rebase --skip`) not be used simply to get past a conflict?
 9. Why is plain force-push dangerous after rebasing a branch that others may use?
-10. What protection does `--force-with-lease) add, and why is it not permission to rewrite shared history?
+10. What protection does `--force-with-lease`) add, and why is it not permission to rewrite shared history?
 
 ### Expected answers
 
@@ -321,8 +321,8 @@ Fetch before rebasing, inspect the current branch, protect uncommitted work and 
 3. Merge joins the existing histories; rebase replays commits and normally creates a linear sequence.
 4. A private topic branch whose commits are under your control.
 5. It updates remote-tracking information without integrating changes into the current branch.
-6. Stage the resolved files and run `git rebase --continue).
-7. Run `git rebase --abort).
+6. Stage the resolved files and run `git rebase --continue`).
+7. Run `git rebase --abort`).
 8. It omits the current commit's patch and could remove needed work.
 9. It can remove commits that teammates depend on and cause their branches to diverge.
 10. It checks that the remote has not moved unexpectedly, but it still rewrites remote history and requires coordination.
