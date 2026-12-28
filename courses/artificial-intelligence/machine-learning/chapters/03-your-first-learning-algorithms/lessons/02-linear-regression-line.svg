@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+  <title id="title">A straight line with slope and intercept</title>
+  <desc id="desc">A coordinate plot shows the line y equals 1.5 plus 0.8x, its vertical intercept at 1.5 and a rise of 0.8 for a one-unit increase in x.</desc>
+  <defs><style>
+    .h{font:700 27px Arial,sans-serif;fill:#172554}.t{font:18px Arial,sans-serif;fill:#334155}.s{font:16px Arial,sans-serif;fill:#475569}
+    .axis{stroke:#64748b;stroke-width:2.5}.line{stroke:#2563eb;stroke-width:4;fill:none}.guide{stroke:#d97706;stroke-width:2.5;stroke-dasharray:7 6}
+  </style></defs>
+  <rect width="900" height="540" rx="24" fill="#f8fafc"/>
+  <text x="48" y="58" class="h">Read the fitted line</text>
+  <text x="48" y="92" class="t">ŷ = 1.5 + 0.8x</text>
+  <g>
+    <line x1="130" y1="430" x2="760" y2="430" class="axis"/>
+    <line x1="130" y1="430" x2="130" y2="135" class="axis"/>
+    <path d="M130 415L730 175" class="line"/>
+    <line x1="130" y1="400" x2="170" y2="400" class="guide"/>
+    <line x1="170" y1="400" x2="170" y2="384" class="guide"/>
+    <line x1="130" y1="384" x2="170" y2="384" class="guide"/>
+    <circle cx="130" cy="400" r="7" fill="#d97706"/>
+    <circle cx="170" cy="384" r="7" fill="#d97706"/>
+    <path d="M130 400V430 M170 384V430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <text x="98" y="405" class="s" text-anchor="end">1.5</text>
+    <text x="170" y="458" class="s" text-anchor="middle">0</text>
+    <text x="210" y="458" class="s">1</text>
+    <text x="560" y="458" class="s">x (input)</text>
+    <text x="108" y="145" class="s" text-anchor="end">ŷ</text>
+    <text x="190" y="360" class="t">Rise = 0.8</text>
+    <text x="190" y="385" class="s">Run = 1 unit</text>
+    <text x="145" y="485" class="s">Intercept: prediction when x = 0</text>
+  </g>
+</svg>

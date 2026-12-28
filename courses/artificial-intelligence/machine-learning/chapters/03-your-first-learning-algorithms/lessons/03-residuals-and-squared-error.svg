@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Residuals and squared error</title>
+  <desc id="desc">Three observations sit above or below a fitted line. Vertical arrows show residual size, with a large residual illustrated as a larger squared penalty.</desc>
+  <defs><style>
+    .h{font:700 27px Arial,sans-serif;fill:#172554}.t{font:18px Arial,sans-serif;fill:#334155}.s{font:16px Arial,sans-serif;fill:#475569}
+    .axis{stroke:#64748b;stroke-width:2}.fit{stroke:#2563eb;stroke-width:4;fill:none}.res{stroke:#d97706;stroke-width:3;stroke-dasharray:6 5}
+  </style></defs>
+  <rect width="900" height="520" rx="24" fill="#f8fafc"/>
+  <text x="48" y="58" class="h">A residual is the vertical prediction miss</text>
+  <line x1="120" y1="420" x2="790" y2="420" class="axis"/>
+  <line x1="120" y1="420" x2="120" y2="130" class="axis"/>
+  <path d="M150 365L750 175" class="fit"/>
+  <g fill="#0f766e" stroke="#0f766e">
+    <circle cx="240" cy="320" r="8"/><circle cx="440" cy="270" r="8"/><circle cx="640" cy="145" r="8"/>
+  </g>
+  <path d="M240 336V337 M440 273V302 M640 145V222" class="res"/>
+  <path d="M232 328L240 338L248 328 M232 293L240 303L248 293 M632 212L640 222L648 212" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <g class="s"><text x="265" y="344">Small miss</text><text x="465" y="300">Residual</text><text x="665" y="210">Large miss</text></g>
+  <rect x="115" y="445" width="670" height="48" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="450" y="475" class="t" text-anchor="middle">Squaring makes a large miss count disproportionately more.</text>
+</svg>

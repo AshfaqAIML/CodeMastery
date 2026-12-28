@@ -27,13 +27,13 @@ From linear regression to neural networks. Learn how machines learn — supervis
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — published content, completed manuscripts, and planned lesson specifications. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 48 lessons). Four introductory lessons are already published on the website and preserved verbatim here. Six additional manuscripts are complete in the canonical course library: two in Chapter 1 and four in Chapter 2. These six manuscripts are not yet published on the website. The remaining 38 lessons are planned; each file records what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 48 lessons). Four introductory lessons are already published on the website and preserved verbatim here. Ten additional manuscripts are complete in the canonical course library: two in Chapter 1, four in Chapter 2, and four in Chapter 3. These ten manuscripts are not yet published on the website. The remaining 34 lessons are planned; each file records what must be taught, in what sequence, with which activities.
 
-Current manuscript inventory: 4 published lessons · 6 completed manuscripts · 38 planned lessons. Do not describe the six completed manuscripts as live until the website publication pipeline has run and the lesson routes have been verified.
+Current manuscript inventory: 4 published lessons · 10 completed manuscripts · 34 planned lessons. Do not describe the ten completed manuscripts as live until the website publication pipeline has run and the lesson routes have been verified.
 
 ## Chapter-Generation Instructions
 
