@@ -116,9 +116,9 @@ A straight line is a simple model. A curve with more bends can capture more comp
 
 A polynomial model can include terms such as:
 
-[
-hat{y} = b_0 + b_1x + b_2x^2 + b_3x^3
-]
+\\[
+\hat{y} = b_0 + b_1x + b_2x^2 + b_3x^3
+\\]
 
 The powers of x allow the fitted relationship to curve. A higher degree allows more flexibility, but it also gives the model more ways to follow noise.
 
@@ -155,7 +155,7 @@ import matplotlib.pyplot as plt
 
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import PolynomialFeatures
+from sklearn.preprocessing import MinMaxScaler, PolynomialFeatures
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error
 
@@ -177,6 +177,7 @@ models = {}
 
 for degree in degrees:
     model = make_pipeline(
+        MinMaxScaler(feature_range=(-1, 1)),
         PolynomialFeatures(degree=degree, include_bias=False),
         LinearRegression(),
     )
