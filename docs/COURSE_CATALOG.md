@@ -4,12 +4,12 @@
 > repository, as required by the Master Repository Transformation Programme
 > (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](./course_catalog.json).
 > Generated from `content/manifest.json` (2026-12-28) with
-> `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures and SQL publication remain pending.
+> `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures, SQL and Git course publication remain pending.
 
-**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures and SQL remain Coming Soon until their database seeds are applied.
-**Repository:** 39 course directories (28 already complete on site + 2 ready for publication + 3 coming-soon courses with real content + 6 unpublished volumes)
-+ 46 base-catalog entries (6 overlaps with complete-course seeds; 40 pure stubs),
-**Totals:** 79 catalog rows · 10 domains · 1809 lessons in course seeds.
+**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures, SQL and Git, GitHub & Developer Tools remain Coming Soon until their database seeds are applied.
+**Repository:** 40 course directories (28 already complete on site + 3 ready for publication + 3 coming-soon courses with real content + 6 unpublished volumes)
++ 46 base-catalog entries (7 overlaps with complete-course seeds; 39 pure stubs),
+**Totals:** 79 catalog rows · 10 domains · 1848 lessons in course and base-catalog seeds.
 
 ## Identification conventions
 
@@ -91,7 +91,7 @@
 | `MASTER-ENGLISH-EASILY` | Master English Easily | interview-preparation | `master-english-easily` | Completed | 4 | 40 | Complete (codverse-book; seed + source) | `/?s=master-english-easily` · `/api/subjects/master-english-easily` | `content/interview-preparation/master-english-easily` | `courses/interview-preparation/master-english-easily` |
 | `BLOCKCHAIN-AND-WEB3` | Blockchain & Web3 | software-engineering | `blockchain-and-web3` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=blockchain-and-web3` · `/api/subjects/blockchain-and-web3` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/software-engineering/blockchain-and-web3` |
 | `ENGLISH` | English | software-engineering | `english` | In Progress | 1 | 5 | Complete (codverse-book; seed + source) | `/?s=english` · `/api/subjects/english` | `content/software-engineering/english` | `courses/software-engineering/english` |
-| `GIT-GITHUB-AND-DEVELOPER-TOOLS` | Git, GitHub & Developer Tools | software-engineering | `git-github-and-developer-tools` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=git-github-and-developer-tools` · `/api/subjects/git-github-and-developer-tools` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/software-engineering/git-github-and-developer-tools` |
+| `GIT-GITHUB-AND-DEVELOPER-TOOLS` | Git, GitHub & Developer Tools | software-engineering | `git-github-and-developer-tools` | Ready for publication (complete seed prepared; database seed pending) | 10 | 39 | Complete canonical Markdown course (10 chapters, 39 lessons); original live introduction preserved | `/?s=git-github-and-developer-tools` · `/api/subjects/git-github-and-developer-tools` | `content/software-engineering/git-github-and-developer-tools` | `courses/software-engineering/git-github-and-developer-tools` |
 | `MOBILE-DEVELOPMENT` | Mobile Development | software-engineering | `mobile-development` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=mobile-development` · `/api/subjects/mobile-development` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/software-engineering/mobile-development` |
 | `PROJECTS-AND-PRACTICAL-ENGINEERING` | Projects & Practical Engineering | software-engineering | `projects-and-practical-engineering` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=projects-and-practical-engineering` · `/api/subjects/projects-and-practical-engineering` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/software-engineering/projects-and-practical-engineering` |
 | `PYTHON-BACKEND-DEVELOPMENT` | Python Backend Development | software-engineering | `python-backend-development` | Completed | 3 | 30 | Complete (codverse-book; seed + source) | `/?s=python-backend-development` · `/api/subjects/python-backend-development` | `content/software-engineering/python-backend-development` | `courses/software-engineering/python-backend-development` |
@@ -139,7 +139,7 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
 - **JavaScript** (web-development, 5 chapters / 54 lessons) — `javascript-mastery`
 - **JavaScript for Web Development Master Book** (web-development, 3 chapters / 35 lessons) — `javascript-web-development-master-book`
 
-## Ready for publication (2, prepared but not yet applied to the live database)
+## Ready for publication (3, prepared but not yet applied to the live database)
 
 - **Data Structures** (computer-science, 14 chapters / 59 lessons) — `data-structures`.
   The 55 new canonical manuscripts are prepared for seeding. Its four original live
@@ -155,6 +155,13 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
   The public subject remains Coming Soon until the seed is deliberately run and the live routes
   are verified.
 
+- **Git, GitHub & Developer Tools** (software-engineering, 10 chapters / 39 lessons) — `git-github-and-developer-tools`.
+  The 38 completed Markdown manuscripts are loaded by an idempotent publication seed. Its
+  original live introduction (`introduction-to-git-github-and-developer-tools`) is preserved
+  by tutorial slug and ID; the seed moves only its chapter placement and order. The live
+  subject remains Coming Soon until the seed is deliberately applied and all 10 chapter
+  listings, lesson routes and SVG assets are verified.
+
 ## Unpublished volumes (6, complete manuscripts kept in the repository)
 
 - **AI From Scratch: Volume 1 - Foundations** (artificial-intelligence, 5 chapters / 52 lessons) — `ai-from-scratch-vol1-foundations`
@@ -167,7 +174,7 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
 The live site instead shows the condensed single `ai-from-scratch` course (17 lessons).
 The volume seeds are preserved so the content is not lost. See `content/catalog.md`.
 
-## Coming-soon catalog stubs (40 pure stubs)
+## Coming-soon catalog stubs (39 pure stubs)
 
 Each stub shows on the live site as a coming-soon card with 1–5 introductory lessons;
 full curricula are designed per Prompt 03 of the transformation programme.
