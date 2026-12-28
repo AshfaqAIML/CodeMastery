@@ -3,69 +3,57 @@ chapter_id: DATA-STRUCTURES-CH09
 chapter_number: 9
 title: "Heaps and Priority Queues"
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
 difficulty: "intermediate"
 order: 9
 ---
 
 # Chapter 9 — Heaps and Priority Queues
 
-## Chapter Overview
+## Chapter purpose
 
-Learn the structure that answers 'what is the most important item right now?' in logarithmic time.
+Learn the structure that answers “what is the most important item right now?” efficiently. A binary heap combines a complete-tree shape with a parent-child priority rule, making it useful for priority queues, scheduling, top-k selection and heapsort.
 
-## Why This Chapter Matters
+## Learning outcomes
 
-This chapter builds directly on Binary Search Trees and Balancing (Chapter 8). Learn the structure that answers 'what is the most important item right now?' in logarithmic time. Later chapters assume everything taught here.
-
-## Learning Objectives
-
-By the end of this chapter, learners should be able to:
-- Explain how a heap keeps the extreme element at the root and why arrays suit it.
-- Implement sift-up and sift-down and state their complexity.
-- Build a heap in linear time and produce heapsort from it.
-- Apply priority queues to scheduling and top-k problems.
+By the end of this chapter, learners can:
+- Explain min-heaps, max-heaps, complete binary trees and array index relationships.
+- Implement insertion with sift-up and root extraction with sift-down.
+- Build a heap in O(n) time and implement heapsort in O(n log n) time.
+- Apply priority queues to scheduling and top-k problems, including tie-breaking.
 
 ## Prerequisites
 
-Chapter 8 (Binary Search Trees and Balancing). Each lesson below states its own starting point.
-
-## Chapter Concepts
-
-1. heap property
-2. sift up and down
-3. build-heap
-4. priority queues
+Chapter 8 — Binary Search Trees and Balancing. Learners should recognise binary-tree vocabulary, array indexing and logarithmic height.
 
 ## Lessons
 
-1. [The Heap Property](./lessons/01-the-heap-property.md) — status: planned
-2. [Insert and Extract Operations](./lessons/02-insert-and-extract-operations.md) — status: planned
-3. [Building a Heap and Heapsort](./lessons/03-building-a-heap-and-heapsort.md) — status: planned
-4. [Priority Queues in Practice](./lessons/04-priority-queues-in-practice.md) — status: planned
+1. [The Heap Property](./lessons/01-the-heap-property.md) — completed
+2. [Insert and Extract Operations](./lessons/02-insert-and-extract-operations.md) — completed
+3. [Building a Heap and Heapsort](./lessons/03-building-a-heap-and-heapsort.md) — completed
+4. [Priority Queues in Practice](./lessons/04-priority-queues-in-practice.md) — completed
 
-## Practical Activities
+## Practical project
 
-Learners implement a binary heap over an array and use it to schedule a day of prioritised tasks.
+Implement a binary min-heap over an array. Test insertion, peek and extraction, including empty and one-item cases. Extend it into a task scheduler with stable tie-breaking, then use a size-k heap to find the largest k values in a data set.
 
-## Knowledge Check
+## Chapter review
 
-A learner has mastered this chapter when they can:
-- Can you, in your own words and without notes, explain how a heap keeps the extreme element at the root and why arrays suit it?
-- Can you, in your own words and without notes, implement sift-up and sift-down and state their complexity?
-- Can you, in your own words and without notes, build a heap in linear time and produce heapsort from it?
-- Can you, in your own words and without notes, apply priority queues to scheduling and top-k problems?
+- Draw a valid min-heap and max-heap and explain why neither is globally sorted.
+- Derive the zero-based parent and child index formulas.
+- Trace insertion and extract-min, showing every swap.
+- Explain why bottom-up build-heap is O(n).
+- Trace heapsort and identify its active heap and sorted suffix.
+- Explain why a size-k min-heap is useful for finding the k largest values.
 
-## Key Takeaways
+## Key terminology
 
-- heap property — taught, practised and checked in this chapter.
-- sift up and down — taught, practised and checked in this chapter.
-- build-heap — taught, practised and checked in this chapter.
-- priority queues — taught, practised and checked in this chapter.
+Heap, min-heap, max-heap, heap property, complete binary tree, sift-up, sift-down, build-heap, heapsort, active heap, priority queue, abstract data type, tie-breaker, top-k, stable sort.
 
-## Further Reading
+## Visual assets
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+Eight original SVG diagrams are stored beside the lesson manuscripts and embedded with descriptive alt text and relative Markdown paths. They illustrate heap shape, array indexing, sift-up, sift-down, bottom-up construction, heapsort, scheduling and top-k selection.
+
+## Status
+
+All four learner-facing lesson manuscripts are complete. The chapter is marked completed. The overall course website remains marked Coming Soon until content is deliberately published through the deployment pipeline.
