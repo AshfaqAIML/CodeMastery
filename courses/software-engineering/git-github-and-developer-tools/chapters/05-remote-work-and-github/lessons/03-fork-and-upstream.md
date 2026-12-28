@@ -35,6 +35,8 @@ By the end of this lesson, you should be able to:
 
 ## Branch, fork and clone: three different ideas
 
+![Fork workflow showing the original repository, a user's fork, and a local clone where origin points to the fork and upstream points to the original project.](./03-fork-origin-upstream-map.svg)
+
 These words are related, but they mean different things.
 
 | Term | What it is | Where it exists |
@@ -281,7 +283,7 @@ Choose a public repository that allows forking and is safe for practice. Prefer 
 5. Run `git remote -v` again and identify both URLs.
 6. Fetch from upstream.
 7. Inspect the remote-tracking branches.
-8. Switch to local main and merge `upstream/main) if the original uses main.
+8. Switch to local main and merge `upstream/main` if the original uses main.
 9. Push the updated main branch to origin.
 10. Create a branch named `docs/practice-contribution`.
 11. Make a small, useful documentation change.
