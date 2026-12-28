@@ -93,21 +93,23 @@ for (const domain of readdirSync(CONTENT).sort()) {
     if (!existsSync(seedPath)) continue
     const info = parseCourseSeed(seedPath)
     const rel = (p: string) => p.slice(REPO.length + 1)
+    const configPath = join(cpath, "course.json")
+    const courseConfig = existsSync(configPath) ? JSON.parse(readFileSync(configPath, "utf8")) : {}
     courses.push({
       ...info,
       dir: `content/${domain}/${slug}`,
       seed: rel(seedPath),
-      courseConfig: existsSync(join(cpath, "course.json")) ? rel(join(cpath, "course.json")) : null,
+      courseConfig: existsSync(configPath) ? rel(configPath) : null,
       source: existsSync(join(cpath, "source", "book.json"))
         ? rel(join(cpath, "source", "book.json"))
         : existsSync(join(cpath, "source", "live-export.json"))
           ? rel(join(cpath, "source", "live-export.json"))
           : null,
-      sourceType: existsSync(join(cpath, "source", "book.json"))
+      sourceType: courseConfig.sourceType ?? (existsSync(join(cpath, "source", "book.json"))
         ? "codverse-book"
         : existsSync(join(cpath, "source", "live-export.json"))
           ? "live-site-export"
-          : "docx (not committed)",
+          : "docx (not committed)"),
       readme: existsSync(join(cpath, "README.md")) ? rel(join(cpath, "README.md")) : null,
     })
   }
