@@ -41,14 +41,14 @@ A **linear regression model** uses a line to describe how a numerical target cha
 
 For one feature, the prediction equation is:
 
-\\[
+\[
 \hat{y} = b_0 + b_1x
-\\]
+\]
 
 Read the symbols as follows:
 
 - x is the input feature.
-- ( hat{y} ) (said “y hat”) is the predicted value.
+- \( \hat{y} \) (said “y hat”) is the predicted value.
 - (b_0) is the intercept: the predicted value when x is zero.
 - (b_1) is the slope: how much the prediction changes when x increases by one unit.
 
@@ -58,9 +58,9 @@ Imagine a taxi fare made from a fixed starting charge plus a charge for every ki
 
 If a model is:
 
-\\[
+\[
 \hat{y} = 1.5 + 0.8x
-\\]
+\]
 
 then increasing x by one unit increases the predicted y by 0.8 units. When x is zero, the model predicts 1.5.
 
@@ -94,21 +94,21 @@ The values are a small teaching example, not a claim about real student performa
 
 We will find a line:
 
-\\[
+\[
 \hat{y} = b_0 + b_1x
-\\]
+\]
 
 ### Step 1: Calculate the means
 
 The mean is the ordinary average.
 
-\\[
+\[
 \bar{x} = \frac{1+2+3+4}{4} = 2.5
-\\]
+\]
 
-\\[
+\[
 \bar{y} = \frac{2+3+5+4}{4} = 3.5
-\\]
+\]
 
 The fitted line will pass through the point formed by the two means: (2.5, 3.5).
 
@@ -116,11 +116,11 @@ The fitted line will pass through the point formed by the two means: (2.5, 3.5).
 
 For simple least-squares regression, the slope can be calculated using:
 
-\\[
+\[
 b_1 =
 \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}
 {\sum (x_i-\bar{x})^2}
-\\]
+\]
 
 This formula compares how x and y move together, then divides by the variation in x.
 
@@ -134,9 +134,9 @@ This formula compares how x and y move together, then divides by the variation i
 
 So:
 
-\\[
+\[
 b_1 = \frac{4}{5} = 0.8
-\\]
+\]
 
 The slope is 0.8 score points per practice hour.
 
@@ -144,33 +144,33 @@ The slope is 0.8 score points per practice hour.
 
 We know that the line passes through the mean point. Rearranging the line equation gives:
 
-\\[
+\[
 b_0 = \bar{y} - b_1\bar{x}
-\\]
+\]
 
 Substitute the values:
 
-\\[
+\[
 b_0 = 3.5 - (0.8 \times 2.5)
 = 3.5 - 2
 = 1.5
-\\]
+\]
 
 Our fitted line is:
 
-\\[
+\[
 \hat{y} = 1.5 + 0.8x
-\\]
+\]
 
 ### Step 4: Make a prediction
 
 For a learner who practised for five hours:
 
-\\[
+\[
 \hat{y} = 1.5 + (0.8 \times 5)
 = 1.5 + 4
 = 5.5
-\\]
+\]
 
 The model predicts a score of 5.5 in the teaching example's score units.
 
@@ -178,7 +178,7 @@ Notice that five hours is beyond the largest observed value, four hours. This is
 
 ## Interpret the coefficients carefully
 
-The equation ( hat{y}=1.5+0.8x ) has two parts:
+The equation \( \hat{y}=1.5+0.8x \) has two parts.
 
 - Intercept 1.5: the model's predicted score when practice hours are zero.
 - Slope 0.8: the predicted score increases by 0.8 for each additional practice hour.
@@ -191,9 +191,9 @@ A coefficient is also not proof of cause. Suppose students who practise more als
 
 A model can use several features. For example, a house-price model may use area, number of bedrooms and distance from a town centre:
 
-\\[
+\[
 \hat{y} = b_0 + b_1x_1 + b_2x_2 + b_3x_3
-\\]
+\]
 
 Each coefficient describes the model's change in prediction when that feature increases by one unit while the other included features stay fixed.
 
@@ -303,7 +303,7 @@ Complete these tasks:
 
 ### Answer guidance
 
-1. The equation is ( hat{y}=20+10x ).
+1. The equation is \( \hat{y}=20+10x \).
 2. The intercept is ₹20. In this example, it represents the model's starting charge when distance is zero.
 3. The slope is ₹10 per kilometre.
 4. For 5 km, the prediction is 20 + 10 × 5 = ₹70.
@@ -328,7 +328,7 @@ Least squares chooses coefficients by minimising the total squared residuals. Yo
 ## Key terminology
 
 - **Linear regression:** A method for predicting a numerical value using a linear relationship.
-- **Predicted value ((\hat{y})):** The value returned by the model.
+- **Predicted value (\(\hat{y}\)):** The value returned by the model.
 - **Slope / coefficient:** The change in the prediction for a one-unit change in a feature, with other features fixed.
 - **Intercept:** The predicted value when all features are zero in the model's equation.
 - **Least squares:** A fitting method that minimises the sum of squared residuals.
@@ -341,7 +341,7 @@ Least squares chooses coefficients by minimising the total squared residuals. Yo
 ## Knowledge assessment
 
 1. What does linear regression predict?
-2. In ( hat{y}=1.5+0.8x ), what do 1.5 and 0.8 represent?
+2. In \( \hat{y}=1.5+0.8x \), what do 1.5 and 0.8 represent?
 3. Why does the slope need units?
 4. What is a residual?
 5. Why does a least-squares line pass through the means of x and y in simple linear regression with an intercept?
