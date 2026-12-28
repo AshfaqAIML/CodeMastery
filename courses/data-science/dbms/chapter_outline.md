@@ -180,7 +180,7 @@ Learners who complete the course will be able to:
   - Explain PostgreSQL's checkpoint-based WAL REDO process and how transaction status and MVCC determine visibility after a crash.
   - Take a consistent backup and prove it by restoring it.
   - Explain primary/standby replication and what it does and does not guarantee.
-- **Concepts:** write-ahead logging; checkpoints; backup and restore; replication.
+- **Concepts:** write-ahead logging; checkpoints; crash recovery and transaction visibility; backup and restore; replication.
 - **Lessons:**
   - 1. Write-Ahead Logging *(completed)*
   - 2. Crash Recovery *(completed)*
