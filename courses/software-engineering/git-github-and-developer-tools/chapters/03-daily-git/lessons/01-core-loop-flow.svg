@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+<title id="title">The everyday Git core loop</title>
+<desc id="desc">A six-step flow: inspect status, inspect differences, stage selected changes, review the staged diff, commit and verify the clean status and latest history entry.</desc>
+<rect width="900" height="460" rx="22" fill="#f8fafc"/>
+<text x="450" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">The everyday Git core loop</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="65" y="95" width="220" height="92" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="175" y="130" font-size="19" font-weight="700" fill="#1e3a8a">1. Inspect</text><text x="175" y="158" font-size="16" fill="#1e3a8a">git status</text>
+<rect x="340" y="95" width="220" height="92" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="450" y="130" font-size="19" font-weight="700" fill="#0c4a6e">2. Understand</text><text x="450" y="158" font-size="16" fill="#0c4a6e">git diff</text>
+<rect x="615" y="95" width="220" height="92" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="725" y="130" font-size="19" font-weight="700" fill="#78350f">3. Select</text><text x="725" y="158" font-size="16" fill="#78350f">git add</text>
+<path d="M285 141 H330 M318 129 L330 141 L318 153 M560 141 H605 M593 129 L605 141 L593 153" stroke="#475569" stroke-width="3" fill="none"/>
+<path d="M725 187 V230 H175 V250 M713 238 L725 250 L737 238" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="65" y="250" width="220" height="92" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="175" y="285" font-size="19" font-weight="700" fill="#4c1d95">4. Review</text><text x="175" y="313" font-size="16" fill="#4c1d95">git diff --staged</text>
+<rect x="340" y="250" width="220" height="92" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="450" y="285" font-size="19" font-weight="700" fill="#14532d">5. Record</text><text x="450" y="313" font-size="16" fill="#14532d">git commit</text>
+<rect x="615" y="250" width="220" height="92" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="725" y="285" font-size="19" font-weight="700" fill="#0f172a">6. Verify</text><text x="725" y="313" font-size="16" fill="#0f172a">status + log</text>
+<path d="M285 296 H330 M318 284 L330 296 L318 308 M560 296 H605 M593 284 L605 296 L593 308" stroke="#475569" stroke-width="3" fill="none"/>
+<path d="M725 342 V390 H175 V352" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+<text x="450" y="418" font-size="15" fill="#475569">Repeat the cycle for each coherent piece of work.</text>
+</g>
+</svg>
