@@ -216,3 +216,16 @@ An array stores an ordered sequence and identifies elements by index. In a conve
 - Python sequence types: https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range
 - C++ std::vector: https://en.cppreference.com/w/cpp/container/vector
 - Open Data Structures: https://opendatastructures.org/
+
+
+## Visual Learning Lab
+
+The following original diagrams reinforce the lesson concepts. They are embedded as portable relative SVG assets so they render in GitHub Markdown and can be resolved by the later website importer.
+
+![Concept diagram for 01 array mechanics and indexing](01-index-address.svg)
+
+![Worked visual model for 01 array mechanics and indexing](01-array-access-update.svg)
+
+![Operation and layout illustration for 01 array mechanics and indexing](01-insertion-deletion-shifts.svg)
+
+**Interactive experiment:** [Open the Arrays in Depth 3D lab](../arrays-3d-lab.html). Array addressing, direct access and the movement required for insertion or deletion. The lab uses a Three.js CDN for its 3D view; the static SVGs and lesson explanations remain available if the external library cannot load.
