@@ -226,12 +226,14 @@ A B-tree index on ordered_on stores values in order. PostgreSQL can seek to the 
 
 This is different from starting at the first index entry and testing every key. The tree first helps locate the beginning of the range.
 
-In the simplified page diagram, imagine searching for all keys from 64 through 92:
+In the simplified diagram, imagine searching for keys from 64 through 92:
 
-1. The root directs the search to the leaf page that can contain 64.
-2. The leaf page supplies 64, 67, 70 and 74.
-3. The next leaf page supplies 80, 84, 88 and 92.
-4. The scan stops when it reaches the first value outside the requested range.
+1. The root directs the search for 64 to leaf page B.
+2. The first key in that page within the requested range is 67; the page also contains 70.
+3. The next leaf page supplies 80 and 90.
+4. The scan stops before 100 because it exceeds the upper boundary.
+
+This uses the same key values shown in the diagram. A range scan does not require the lower boundary itself to exist as an indexed key.
 
 This is why linked leaf pages matter. The search does not need to return to the root for every next key.
 
