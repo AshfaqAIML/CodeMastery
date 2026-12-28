@@ -3,7 +3,7 @@ chapter_id: DBMS-CH07
 chapter_number: 7
 title: "Transactions and Isolation"
 course_id: DBMS
-status: in-progress
+status: completed
 difficulty: "intermediate"
 order: 7
 ---
@@ -42,11 +42,11 @@ Chapter 6 (Indexing, Properly). Each lesson below states its own starting point.
 1. [Transactions, Properly](./lessons/01-transactions-properly.md) — status: completed
 2. [Isolation Levels and Their Anomalies](./lessons/02-isolation-levels-and-their-anomalies.md) — status: completed
 3. [Locking, Two-Phase](./lessons/03-locking-two-phase.md) — status: completed
-4. [Deadlocks and MVCC, Gently](./lessons/04-deadlocks-and-mvcc-gently.md) — status: planned
+4. [Deadlocks and MVCC, Gently](./lessons/04-deadlocks-and-mvcc-gently.md) — status: completed
 
 ## Practical Activities
 
-Learners use two sessions to reproduce isolation behaviours, protect a seat reservation with SELECT FOR UPDATE, compare NOWAIT and SKIP LOCKED, and analyse the growing and shrinking phases of two-phase locking.
+Learners use two sessions to reproduce read anomalies, row-lock conflicts, and a deadlock; prevent deadlocks with a consistent lock order; inspect lock waits; compare MVCC snapshots; and observe how VACUUM reclaims obsolete row versions.
 
 ## Knowledge Check
 
@@ -61,10 +61,12 @@ A learner has mastered this chapter when they can:
 - Transaction boundaries, BEGIN, COMMIT, ROLLBACK, autocommit and savepoints are taught and practised in Lesson 1.
 - Dirty reads, non-repeatable reads, phantom reads, PostgreSQL isolation-level behaviour, and write skew are taught and practised in Lesson 2.
 - Shared/exclusive locks, PostgreSQL table and row locks, SELECT FOR UPDATE, NOWAIT, SKIP LOCKED, two-phase locking, strict 2PL, and lock monitoring are taught and practised in Lesson 3.
-- isolation levels — taught, practised and checked in this chapter.
-- read anomalies — taught, practised and checked in this chapter.
-- locking — taught, practised and checked in this chapter.
-- MVCC — taught, practised and checked in this chapter.
+- Deadlock cycles, SQLSTATE 40P01, consistent lock ordering, whole-transaction retry, MVCC row versions and snapshots, VACUUM, and autovacuum are taught and practised in Lesson 4.
+- Transactions are grouped into atomic units and completed with deliberate commit or rollback decisions.
+- Isolation levels define which concurrent changes a transaction can observe.
+- Locks coordinate conflicting changes; 2PL is a theoretical acquire-then-release protocol.
+- PostgreSQL detects deadlock cycles and uses MVCC snapshots to let ordinary readers and writers work concurrently.
+- VACUUM reclaims obsolete row versions after no active snapshot needs them.
 
 ## Further Reading
 

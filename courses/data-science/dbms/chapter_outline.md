@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 25 completed manuscripts; 19 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 26 completed manuscripts; 18 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -165,11 +165,11 @@ Learners who complete the course will be able to:
   - 1. Transactions, Properly *(completed)*
   - 2. Isolation Levels and Their Anomalies *(completed)*
   - 3. Locking, Two-Phase *(completed)*
-  - 4. Deadlocks and MVCC, Gently *(planned)*
+  - 4. Deadlocks and MVCC, Gently *(completed)*
 - **Practical work:** Learners reproduce all four classic read anomalies with two concurrent sessions, then fix each with the right level.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Indexing, Properly)
-- **Expected competencies:** Can you, in your own words and without notes, use begin, commit and rollback to group work into all-or-nothing units?
+- **Expected competencies:** Can you explain transaction boundaries, isolation anomalies, locking, deadlock recovery, and how PostgreSQL MVCC supports concurrent readers and writers?
 
 ### Chapter 8 — Reliability: Logging, Recovery, Replication
 
