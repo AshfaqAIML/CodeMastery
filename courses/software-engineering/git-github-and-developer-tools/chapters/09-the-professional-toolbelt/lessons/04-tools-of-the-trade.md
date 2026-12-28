@@ -57,6 +57,8 @@ A typical development loop looks like this:
 
 The loop is not identical for every language. A Python project, a Java application and a Node.js website have different runtimes and package managers. The general responsibilities are similar.
 
+![A developer toolchain connects instructions, runtimes, editing, formatting, tests, Git and collaboration.](./developer-toolchain-map.svg)
+
 ## Runtime and version checks
 
 A **runtime** is the software environment that executes a program. Examples include Python, Java, Node.js and .NET.
