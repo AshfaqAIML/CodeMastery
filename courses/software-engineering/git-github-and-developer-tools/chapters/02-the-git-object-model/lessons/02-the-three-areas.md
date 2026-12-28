@@ -266,7 +266,7 @@ Create a repository with two files: `README.md` and `tasks.txt`.
 4. Run `git status`.
 5. Run `git diff`.
 6. Run `git diff --staged`.
-7. Edit `README.md) again without staging it.
+7. Edit `README.md` again without staging it.
 8. Run the two diff commands again.
 9. Stage the README one more time.
 10. Commit and inspect the history.
