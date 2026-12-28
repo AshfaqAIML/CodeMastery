@@ -265,7 +265,7 @@ function memoryCells(values,opts){
  values.forEach((v,i)=>{
   const x=start+i*spacing,active=(opts.active||[]).includes(i),g=addPart("box",String(v),[x,.22,opts.z||0],{title:"Element "+v,detail:"Index "+i+" · This cell stores the value "+v+" in the illustrated sequence."},active?mats.gold:mats.blue);
   const idx=addText("INDEX "+i,[x,.31,1.0],"#a8d5f1");idx.position.set(0,0,0);
-  if(opts.shift&&i>=2){animateMove(g,[x-.95,.22,0],[x,.22,0],i*110,950);addRod([x-.92,1.15,-.18],[x-.12,1.15,-.18],mats.gold,.035)}
+  if(opts.shift&&i>=3){animateMove(g,[x-1.35,.22,0],[x,.22,0],(values.length-i)*150,1050);addRod([x-1.15,1.15,-.18],[x-.12,1.15,-.18],mats.gold,.035)}else if(opts.shift&&i===2){animateMove(g,[x,.22,-1.35],[x,.22,0],620,850)}
  });
 }
 function sceneLoose(){
@@ -308,16 +308,15 @@ function sceneArray(mode){
   old.forEach((v,i)=>addParticle([[-4.55+i*1.0,1.5,-.8],[.25+i*.95,1.5,-.8]],0xffc56d,i*260,1450));
   return;
  }
- const vals=mode==="shift"?[10,20,30,40,50,60]:[12,24,36,48,60,72];
- memoryCells(vals,{active:mode==="index"?[3]:mode==="address"?[3]:[],shift:mode==="shift"});
+ const vals=mode==="shift"?[10,20,99,30,40,50]:[12,24,36,48,60,72];
+ memoryCells(vals,{active:mode==="index"?[3]:mode==="address"?[3]:mode==="shift"?[2]:[],shift:mode==="shift"});
  if(mode==="index"){addText("INDEX 3 → VALUE 48",[0,2.25,2.2],"#ffd28a");addParticle([[0,2.0,1.9],[0,1.2,0]],0xffc56d,250,900)}
  if(mode==="address"){
   labelAt("BASE ADDRESS 1000",-3.2,2.5,"#9ed9ff");labelAt("INDEX 3 × SIZE 4",0,2.5,"#ffd28a");labelAt("ADDRESS 1012",3.2,2.5,"#8fe0cf");
   addRod([-2.4,.45,1.5],[2.2,.45,1.5],mats.gold,.035);addParticle([[-3.0,.9,1.5],[0,.9,1.5],[3,.9,1.5]],0xffc56d,0,1600);
  }
  if(mode==="shift"){
-  const gapX=-3.375+2*1.35;addPart("box","99",[gapX,.25,2.15],{title:"New value 99",detail:"This value will occupy the opened index-2 position."},mats.gold);
-  labelAt("OPEN A GAP",-3.2,3.5,"#ffd28a");addParticle([[gapX,1.5,2.0],[gapX+1.1,1.5,2.0]],0xffc56d,200,1200);
+  labelAt("OPEN INDEX 2",-3.2,3.5,"#ffd28a");addParticle([[-.675,1.5,2.0],[-.675,1.5,0]],0xffc56d,550,1050);
  }
 }
 function sceneLinked(mode){
@@ -325,7 +324,6 @@ function sceneLinked(mode){
  if(mode==="insert"){
   xs.forEach((x,i)=>{const v=i===0?12:i===1?24:i===2?36:48;addPart("sphere",String(v),[x,.25,0],{title:"Node "+v,detail:"A linked-list node contains data and a next reference."},i===2?mats.blue:mats.teal)});
   addRod([xs[0]+.4,.65,0],[xs[1]-.4,.65,0],mats.teal,.04);
-  addRod([xs[1]+.4,.65,0],[xs[2]-.4,.65,0],mats.teal,.04);
   addRod([xs[2]+.4,.65,0],[xs[3]-.4,.65,0],mats.teal,.04);
   addPart("sphere","30",[0,.25,1.8],{title:"Inserted node 30",detail:"The inserted node receives a link from node 24 and points to node 36."},mats.gold);
   addRod([-1.0,.65,.15],[-.15,.65,1.45],mats.gold,.04);addRod([.15,.65,1.45],[.95,.65,.15],mats.gold,.04);
@@ -338,7 +336,7 @@ function sceneLinked(mode){
 }
 function sceneLinear(mode){
  if(mode==="stack"||mode==="stackops"){
-  const vals=[10,20,30,40],count=mode==="stackops"?3:4;
+  const vals=[10,20,30,40],count=mode==="stackops"?2:4;
   vals.slice(0,count).forEach((v,i)=>{const g=addPart("box",String(v),[0,.25+i*.82,0],{title:"Stack item "+v,detail:"This item is at stack depth "+i+". Only the top item is removed by pop."},i===count-1?mats.gold:mats.blue)});
   labelAt("TOP",2.3,count>3?2.6:1.9,"#ffd28a");addRod([1.8,count*.82,.3],[1.8,count*.82-.5,.3],mats.gold,.05);
   if(mode==="stackops"){addPart("box","30",[2.8,2.0,0],{title:"Popped value 30",detail:"The last item pushed is removed first. The next value becomes the top."},mats.gold);addParticle([[1.0,2.7,0],[1.8,3.0,.5],[2.8,2.4,0]],0xffc56d,200,1400)}
@@ -441,7 +439,7 @@ function updateUI(){
  nav.innerHTML=lessons.map((item,i)=>'<button class="lesson" data-lesson="'+i+'" aria-current="'+(i===lessonIndex)+'"><span class="lesson-no">'+String(i+1).padStart(2,"0")+'</span><span><span class="lesson-name">'+item.title+'</span><span class="lesson-meta">'+item.steps.length+' guided steps</span></span></button>').join("");
  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>openLesson(Number(b.dataset.lesson)));
 }
-function renderStep(){const s=currentStep();buildScene(s.mode);updateUI();controls.target.set(0,1,0);if(lessonIndex===4&&stepIndex===0)controls.target.set(0,1.5,1.5)}
+function renderStep(){if(!scene||!controls)return;const s=currentStep();buildScene(s.mode);updateUI();controls.target.set(0,1,0);if(lessonIndex===4&&stepIndex===0)controls.target.set(0,1.5,1.5)}
 function stopPlayback(){if(playTimer){clearInterval(playTimer);playTimer=null}document.getElementById("play").textContent="▶ Play"}
 function goStep(i){stopPlayback();stepIndex=Math.max(0,Math.min(lessons[lessonIndex].steps.length-1,i));renderStep()}
 function openLesson(i){stopPlayback();lessonIndex=Math.max(0,Math.min(lessons.length-1,i));stepIndex=0;history.replaceState(null,"","?lesson="+lessons[lessonIndex].id);renderStep()}
