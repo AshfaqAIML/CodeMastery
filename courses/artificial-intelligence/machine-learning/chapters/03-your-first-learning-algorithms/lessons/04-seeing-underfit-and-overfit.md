@@ -116,9 +116,9 @@ A straight line is a simple model. A curve with more bends can capture more comp
 
 A polynomial model can include terms such as:
 
-\\[
+\[
 \hat{y} = b_0 + b_1x + b_2x^2 + b_3x^3
-\\]
+\]
 
 The powers of x allow the fitted relationship to curve. A higher degree allows more flexibility, but it also gives the model more ways to follow noise.
 
