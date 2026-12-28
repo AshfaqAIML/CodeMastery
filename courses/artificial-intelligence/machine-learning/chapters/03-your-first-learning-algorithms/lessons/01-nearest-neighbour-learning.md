@@ -69,15 +69,13 @@ A new house has an area of 74 square metres. We want an estimated sale price.
 
 ### Step 1: Calculate distances
 
-There is only one feature, so distance is the difference between the two areas:
+There is only one feature, so distance is the absolute difference between the two areas:
 
-[
-d(x, x_i) = |x - x_i|
-]
+\(d(x, x_i) = |x - x_i|\)
 
 For the new house, x = 74:
 
-| Training house | Area | Distance from 75 |
+| Training house | Area (m²) | Distance from 74 |
 |---|---:|---:|
 | A | 50 | 24 |
 | B | 60 | 14 |
@@ -85,11 +83,11 @@ For the new house, x = 74:
 | D | 80 | 6 |
 | E | 90 | 16 |
 
-The closest two examples are C and D, both at a distance of 5. The next closest is either B or E, both at a distance of 15. A tie at the boundary can be handled by the implementation's neighbour selection; to keep the hand calculation clear, assume B is selected as the third neighbour.
+The three nearest training examples are C, D and B, at distances 4, 6 and 14 square metres. There is no tie at the third-neighbour boundary.
 
 ### Step 2: Choose k = 3
 
-The three closest sale records are C, D and B, with distances 4, 6 and 14 square metres. Their sale prices are:
+The selected sale prices are:
 
 - House C: ₹28 lakh
 - House D: ₹31 lakh
@@ -97,11 +95,11 @@ The three closest sale records are C, D and B, with distances 4, 6 and 14 square
 
 With equal weighting, the prediction is their average:
 
-[
-hat{y} = rac{28 + 31 + 24}{3}
-= rac{83}{3}
-approx 27.67
-]
+\[
+\hat{y} = \frac{28 + 31 + 24}{3}
+= \frac{83}{3}
+\approx 27.67
+\]
 
 The estimated price is approximately **₹27.67 lakh**.
 
@@ -114,11 +112,11 @@ The number of neighbours controls how local the prediction is.
 - With a very small k, the model listens to only a few examples. A single unusual example can strongly affect the result.
 - With a larger k, the model averages over more examples. The prediction may become smoother, but it can include examples that are less similar to the new case.
 
-For the same 75 m² house:
+For the same 74 m² house:
 
 | k | Neighbour prices used | Prediction |
 |---:|---|---:|
-| 1 | one closest example | ₹28 lakh or ₹31 lakh, depending on tie handling |
+| 1 | 28 | ₹28 lakh |
 | 3 | 28, 31, 24 | ₹27.67 lakh |
 | 5 | 20, 24, 28, 31, 35 | ₹27.60 lakh |
 
@@ -134,9 +132,9 @@ A common rule is **Euclidean distance**. It is the straight-line distance betwee
 
 For two features, such as floor area and distance to the city centre:
 
-[
-d(a,b) = sqrt{(a_1-b_1)^2 + (a_2-b_2)^2}
-]
+\[
+d(a,b) = \sqrt{(a_1-b_1)^2 + (a_2-b_2)^2}
+\]
 
 For more features, the same idea extends by adding the squared difference for each feature before taking the square root.
 
@@ -153,11 +151,9 @@ If you calculate distance directly, a difference of 100 square metres can domina
 
 A common solution is **feature scaling**. Scaling changes numerical features to comparable ranges. One popular method, standardisation, subtracts the training mean and divides by the training standard deviation:
 
-[
-z = rac{x - mu}{sigma}
-]
-
-Here, μ is the mean and σ is the standard deviation calculated from the training data. After standardisation, a value indicates how far it is from the training mean in standard-deviation units.
+\[
+z = \frac{x - \mu}{\sigma}
+\]
 
 Important: learn the mean and standard deviation from training data only, then apply those same values to validation and test data. Chapter 2 introduced this training boundary; later you will use preprocessing pipelines to make it safer.
 
@@ -294,7 +290,7 @@ The method is simple and intuitive, but it is sensitive to feature scaling, irre
 
 1. Explain k-nearest neighbours in your own words.
 2. What does k control?
-3. A new house is 74 m². Why might two houses be equally close to one another but have different distances from this query?
+3. A new house is 74 m². Which training houses are the three closest, and what are their distances?
 4. How does kNN regression normally combine the target values of its neighbours?
 5. Why can feature scaling change a kNN prediction?
 6. Why should an ID column usually be excluded from a distance calculation?
