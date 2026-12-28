@@ -161,6 +161,25 @@ Exercises:
 
 **Answer guidance:** Reversal grows the reversed prefix one node at a time. For seven nodes slow advances three times. Floyd uses O(1) extra space; a set uses O(n).
 
+## Extended trace: three pointer algorithms
+
+Consider reversing A → B → C. At the beginning, previous is empty and current is A. Save A.next (B) as following, point A.next backward to previous, then move previous to A and current to B. Repeat for B and C. At the end, previous points to C, which is the new head. The original head A is now the tail and its next reference is empty. Saving following before changing current.next is the key safety step.
+
+For the middle-node algorithm, slow advances one step and fast advances two. When fast reaches the end, slow has moved about half as far. With an even number of nodes, the exact returned middle depends on whether the loop condition checks fast.next or fast.next.next. Both conventions can be valid, but the method's contract must state which middle is returned. Test odd and even lengths so the behaviour is deliberate.
+
+Floyd's cycle detector uses the same speed difference. If a cycle exists, fast gains one node of distance on slow during each iteration. Once both are inside the cycle, their relative position changes by one around a finite loop, so they must eventually meet. After the meeting, move one reference back to the head and advance both one step at a time; they meet at the cycle entry. This provides a way to locate the first node of the loop without storing a visited set.
+
+These algorithms assume the list may be mutated only when the caller has exclusive control over the links. Concurrent mutation can invalidate the reasoning because a reference may change between reads. For ordinary single-threaded exercises, the important requirement is to guard every fast-pointer dereference and handle empty and one-node lists.
+
+## Additional practice: choose the right edge cases
+
+- Reverse an empty list, a one-node list and a two-node list.
+- Find the middle of lists with 5 and 6 nodes and state the convention.
+- Detect a cycle that begins at the head and another that begins in the middle.
+- Confirm that a list with no cycle terminates and returns a negative result.
+
+After each operation, verify reachability and node count. Correct pointer code should work on boundary cases without a special patch for each example.
+
 ## Common mistakes
 
 - Changing current.next before saving following.
