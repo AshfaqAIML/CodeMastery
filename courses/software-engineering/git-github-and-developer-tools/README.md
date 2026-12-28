@@ -31,7 +31,7 @@ Master Git, GitHub, and the developer toolchain — branching, merging, pull req
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (10 chapters, 39 lessons). 1 intro lesson is already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (10 chapters, 39 lessons). 1 introductory lesson is already published on the website and preserved verbatim here (marked `published`). The other three lessons in Chapter 1 now have complete learner-facing manuscripts (marked `completed`). The remaining 35 lessons are still `planned`: each file records what must be taught, in what sequence, and with which activities. Chapter 1 is manuscript-complete, but the course remains `coming soon` until its remaining chapters are written and the publication process is completed.
 
 ## Chapter-Generation Instructions
 
