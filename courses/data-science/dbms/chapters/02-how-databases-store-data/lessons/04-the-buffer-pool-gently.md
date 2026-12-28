@@ -202,6 +202,41 @@ PostgreSQL explicitly relies on both its shared-buffer area and the operating-sy
 
 This distinction is important when interpreting database performance statistics.
 
+### Optional monitoring exercise: PostgreSQL
+
+PostgreSQL's database statistics view reports how often blocks were already found in PostgreSQL's shared buffers and how often blocks had to be read into them. You can inspect the counters for the database to which you are connected:
+
+~~~sql
+SELECT
+    datname,
+    blks_hit,
+    blks_read,
+    ROUND(
+        100.0 * blks_hit / NULLIF(blks_hit + blks_read, 0),
+        2
+    ) AS shared_buffer_hit_percent
+FROM pg_stat_database
+WHERE datname = current_database();
+~~~
+
+The calculated percentage is a shared-buffer hit ratio for the accumulated statistics shown. The counters are cumulative since their last reset and include activity from other sessions using the same database. They are not measurements for only the query you just ran. Also, a block counted in blks_read may have been supplied by the operating-system file cache rather than by the physical storage device. Do not interpret the ratio as a direct measurement of physical disk activity.
+
+### Optional monitoring exercise: MySQL InnoDB
+
+In MySQL 8.4, you can inspect two global InnoDB counters:
+
+~~~sql
+SHOW GLOBAL STATUS
+WHERE Variable_name IN (
+    'Innodb_buffer_pool_read_requests',
+    'Innodb_buffer_pool_reads'
+);
+~~~
+
+Innodb_buffer_pool_read_requests counts logical read requests. Innodb_buffer_pool_reads counts reads that InnoDB could not satisfy from its buffer pool and had to read from disk. These are global counters, so take two readings at different times and compare the changes while the server handles a known workload. Do not assume that the values represent only your own session.
+
+Use these commands only to observe statistics. They do not change the buffer-pool configuration or clear the cache.
+
 ## What is a dirty page?
 
 So far, we have talked about reading pages. Databases also change them.
