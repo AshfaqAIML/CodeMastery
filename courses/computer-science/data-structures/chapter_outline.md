@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 20 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 29 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -169,10 +169,10 @@ Learners who complete the course will be able to:
   - Explain why balance matters and show a degenerate tree's cost.
 - **Concepts:** recursion on trees; binary trees; traversals; balance.
 - **Lessons:**
-  - 1. Recursion Refresher for Trees *(planned)*
-  - 2. Binary Tree Vocabulary and Traversals *(planned)*
-  - 3. Recursive Tree Problems *(planned)*
-  - 4. Balanced and Unbalanced Trees *(planned)*
+  - 1. Recursion Refresher for Trees *(completed)*
+  - 2. Binary Tree Vocabulary and Traversals *(completed)*
+  - 3. Recursive Tree Problems *(completed)*
+  - 4. Balanced and Unbalanced Trees *(completed)*
 - **Practical work:** Learners draw each traversal order by hand on five trees before coding any of them.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Hash Tables)
