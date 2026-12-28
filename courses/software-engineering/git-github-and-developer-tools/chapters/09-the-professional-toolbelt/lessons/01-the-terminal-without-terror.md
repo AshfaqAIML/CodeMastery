@@ -52,6 +52,8 @@ On Windows, you may use Windows Terminal as the terminal application and PowerSh
 
 The same command may behave differently across shells. PowerShell has its own commands and object-based pipeline; Bash commonly passes text streams between commands. Do not assume that every example using a pipe or a file command behaves identically in every shell.
 
+![A command travels from the terminal through the shell to a program and returns output and an exit status.](./terminal-command-flow.svg)
+
 ## Open a terminal in the right folder
 
 The **current working directory** is the folder a shell treats as the starting point for relative paths. It is like the folder you are currently standing in while navigating a file cabinet.
