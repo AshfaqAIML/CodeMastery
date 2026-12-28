@@ -127,10 +127,10 @@ Learners who complete the course will be able to:
   - Solve the classic two-stack problems, including a queue made of two stacks.
 - **Concepts:** LIFO and FIFO; circular buffers; deques; expression evaluation.
 - **Lessons:**
-  - 1. Stack Mechanics and Uses *(planned)*
-  - 2. Queue Variants: Circular and Deques *(planned)*
-  - 3. Expression Evaluation with Stacks *(planned)*
-  - 4. Two-Stack Problems *(planned)*
+  - 1. Stack Mechanics and Uses *(completed)*
+  - 2. Queue Variants: Circular and Deques *(completed)*
+  - 3. Expression Evaluation with Stacks *(completed)*
+  - 4. Two-Stack Problems *(completed)*
 - **Practical work:** Learners implement both structures on top of an array, then use a stack to evaluate arithmetic expressions.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Linked Lists in Depth)
