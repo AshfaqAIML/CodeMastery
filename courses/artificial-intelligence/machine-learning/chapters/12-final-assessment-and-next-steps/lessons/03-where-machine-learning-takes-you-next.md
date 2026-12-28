@@ -33,9 +33,6 @@ By the end of this lesson, you should be able to:
 ## Two Directions from the Same Foundation
 ![Two learning pathways branching from the shared Machine Learning foundation](./03-next-learning-pathways.svg)
 
-
-![Two learning pathways branching from the shared Machine Learning foundation](./03-next-learning-pathways.svg)
-
 ### Path A — Deep Learning
 
 **Deep Learning** uses neural networks with multiple layers to learn useful representations from data. You have already met the building blocks in Chapter 6: neurons, weights, biases, activation functions, loss and gradient-based training.
