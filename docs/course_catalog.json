@@ -14,9 +14,9 @@
     "domains": 10,
     "completeCourses": 28,
     "unpublishedVolumes": 6,
-    "pureStubs": 40,
-    "seedLessons": 1809,
-    "pendingPublicationCourses": 2
+    "pureStubs": 39,
+    "seedLessons": 1848,
+    "pendingPublicationCourses": 3
   },
   "domains": [
     "computer-science",
@@ -1103,14 +1103,14 @@
       "domain": "software-engineering",
       "name": "Git, GitHub & Developer Tools",
       "slug": "git-github-and-developer-tools",
-      "status": "Coming Soon",
-      "siteStatus": "COMING_SOON",
+      "status": "Ready for publication (complete seed prepared; database seed pending)",
+      "siteStatus": "COMING_SOON (awaiting database seed)",
       "websiteUrl": "/?s=git-github-and-developer-tools",
       "apiRef": "/api/subjects/git-github-and-developer-tools",
-      "existingPath": "prisma/seed-subjects-*.ts (base catalog)",
-      "chapters": 1,
-      "lessons": 1,
-      "contentAvailability": "Intro stub only (1 intro lesson); full curriculum pending",
+      "existingPath": "content/software-engineering/git-github-and-developer-tools",
+      "chapters": 10,
+      "lessons": 39,
+      "contentAvailability": "Complete canonical Markdown course (10 chapters, 39 lessons); original live introduction preserved; database seed prepared but not run",
       "proposedPath": "courses/software-engineering/git-github-and-developer-tools"
     },
     {
