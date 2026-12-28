@@ -73,7 +73,7 @@ These two views are connected, but they are not interchangeable.
 | Index | A search structure associated with a table | Its own storage structure, as managed by the engine |
 | Tablespace | A named storage area in database products that support it | One or more physical file-system locations or data files |
 
-A useful correction: a **schema** and a **tablespace** are not the same thing. A schema groups names. A tablespace helps control where database objects are stored. The exact relationship and terminology depend on the database product.
+A useful correction: a **schema** and a **tablespace** are not the same thing. A schema groups related object names; a tablespace helps control where database objects are stored. The word *schema* is product-dependent, however. In PostgreSQL, one database can contain multiple schemas. In MySQL, `SCHEMA` is a synonym for `DATABASE`, and a database is implemented as a server-managed directory. So do not assume that the same word describes precisely the same layer in every DBMS.
 
 ## What is a tablespace?
 
@@ -131,8 +131,8 @@ PostgreSQL storage can include more than the main relation file. For example:
 
 - The **main fork** stores the table's main data pages.
 - The **free space map (FSM)** keeps information about available free space in relation pages.
-- The **visibility map (VM)** tracks pages that are known to contain no tuples that need visibility checks for certain operations.
-- An unlogged table can also have an **initialization fork** used when the table is reset after an unclean shutdown.
+- The **visibility map (VM)** tracks whether a table page is all-visible (all its tuples are visible to all transactions) and all-frozen (all its tuples have been frozen). This information can help PostgreSQL skip some work during vacuuming and some index-only scans.
+- Unlogged tables and their indexes also have an **initialization fork**. It holds an empty copy of the appropriate storage structure that PostgreSQL can restore after an unclean shutdown.
 
 These are implementation details. You do not need to inspect or edit them. They show why saying “one table equals one file” is an incomplete description.
 
@@ -404,7 +404,7 @@ In the next lesson, you will learn how the DBMS keeps frequently used pages in m
 - **Filenode:** PostgreSQL's internal identifier used as the base of relation file names.
 - **Main fork:** PostgreSQL's primary relation storage file arrangement.
 - **Free space map (FSM):** PostgreSQL structure that tracks available free space in relation pages.
-- **Visibility map (VM):** PostgreSQL structure that tracks pages known to contain no tuples requiring certain visibility checks.
+- **Visibility map (VM):** PostgreSQL structure with all-visible and all-frozen bits for each table page; it can help vacuuming and index-only scans avoid unnecessary work.
 - **TOAST:** PostgreSQL's mechanism for handling certain large field values through compression and/or out-of-line storage.
 - **Storage engine:** The component responsible for storing and managing table data.
 - **InnoDB:** A commonly used MySQL storage engine.
