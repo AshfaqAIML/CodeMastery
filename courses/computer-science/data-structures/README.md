@@ -39,7 +39,7 @@ Chapter 14 — Final Assessment and Next Steps is complete. Its three lessons gu
 
 ## Visual Upgrade Progress
 
-Chapter 1 has been enhanced without changing the approved syllabus: all six lessons now include two original, portable SVG diagrams, and the chapter includes a standalone Three.js interactive 3D playground covering arrays, linked lists, stacks, queues and binary search trees. The playground is a separate HTML asset; Markdown retains static SVG explanations as a fallback. Continue this enhancement chapter by chapter in syllabus order.
+Chapter 1 has been upgraded to a guided lesson experience without changing the approved syllabus. Its six lessons each open directly into a six-step visual tutorial (36 guided steps total). Every step synchronises an isometric-style SVG scene with its learning goal, explanation, observation and takeaway; selected steps include code or formulas. The experience includes lesson navigation, step progress, previous/next, replay, autoplay/pause and keyboard controls. It is self-contained and does not require a 3D library. Existing lesson SVGs remain embedded as static fallbacks, and the original Three.js playground remains available as an optional free-exploration tool. This guided, lesson-centred pattern is the new visual standard for upcoming chapter upgrades.
 
 Chapter 2 has been enhanced with twelve original SVG diagrams (three per lesson) and an interactive Three.js lab for complexity growth, dynamic-array capacity, memory layout and optional browser benchmarking.
 
