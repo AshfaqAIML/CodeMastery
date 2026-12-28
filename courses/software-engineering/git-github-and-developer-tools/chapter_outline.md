@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 31 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 35 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -200,11 +200,11 @@ Learners who complete the course will be able to:
   - Build a small personal toolkit and document your own workflow.
 - **Concepts:** terminal fluency; editor mastery; searching with grep; developer tooling.
 - **Lessons:**
-  - 1. The Terminal without Terror *(planned)*
-  - 2. Your Editor, Mastered *(planned)*
-  - 3. Finding Things: search tools *(planned)*
-  - 4. Tools of the Trade *(planned)*
-- **Practical work:** Learners complete a timed terminal drill: navigate, search, inspect logs and edit a config, then customise their editor.
+  - 1. The Terminal without Terror *(completed)*
+  - 2. Your Editor, Mastered *(completed)*
+  - 3. Finding Things: search tools *(completed)*
+  - 4. Tools of the Trade *(completed)*
+- **Practical work:** Learners complete a terminal navigation and inspection drill, customise an editor workspace, search source and logs with appropriate filters, and document a reproducible project toolchain.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (History Craft)
 - **Expected competencies:** Can you, in your own words and without notes, navigate, inspect and control a machine fluently from the command line?
