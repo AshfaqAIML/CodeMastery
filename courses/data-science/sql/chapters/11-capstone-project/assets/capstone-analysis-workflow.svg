@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
+  <title id="title">Capstone analysis workflow</title>
+  <desc id="desc">Six connected stages: define the question, verify the source, inspect the raw data, clean and model the data, test the queries, and communicate the findings with limitations.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#476582"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="338" rx="18" fill="#f7fafc" stroke="#d8e1ea"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g fill="#ffffff" stroke="#52718f" stroke-width="2">
+      <rect x="28" y="106" width="150" height="104" rx="12"/>
+      <rect x="210" y="106" width="150" height="104" rx="12"/>
+      <rect x="392" y="106" width="150" height="104" rx="12"/>
+      <rect x="574" y="106" width="150" height="104" rx="12"/>
+      <rect x="756" y="106" width="150" height="104" rx="12"/>
+      <rect x="938" y="106" width="154" height="104" rx="12"/>
+    </g>
+    <g fill="none" stroke="#476582" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M180 158 H204"/>
+      <path d="M362 158 H386"/>
+      <path d="M544 158 H568"/>
+      <path d="M726 158 H750"/>
+      <path d="M908 158 H932"/>
+    </g>
+    <g fill="#20384f" font-size="16" font-weight="700">
+      <text x="103" y="143">1. Define</text><text x="103" y="165">the question</text>
+      <text x="285" y="143">2. Verify</text><text x="285" y="165">the source</text>
+      <text x="467" y="143">3. Inspect</text><text x="467" y="165">raw data</text>
+      <text x="649" y="143">4. Clean</text><text x="649" y="165">and model</text>
+      <text x="831" y="143">5. Test</text><text x="831" y="165">the queries</text>
+      <text x="1015" y="143">6. Present</text><text x="1015" y="165">with caveats</text>
+    </g>
+    <g fill="#52677b" font-size="12">
+      <text x="103" y="185">Measure + scope</text>
+      <text x="285" y="185">Licence + privacy</text>
+      <text x="467" y="185">Grain + quality</text>
+      <text x="649" y="185">Rules + types</text>
+      <text x="831" y="185">Checks + evidence</text>
+      <text x="1015" y="185">Finding + limits</text>
+    </g>
+    <text x="560" y="62" fill="#20384f" font-size="22" font-weight="700">A defensible SQL project</text>
+    <text x="560" y="267" fill="#52677b" font-size="14">Keep the source, decisions, queries, validation and interpretation connected.</text>
+    <text x="560" y="291" fill="#52677b" font-size="13">A result is only as trustworthy as the data and assumptions behind it.</text>
+  </g>
+</svg>
