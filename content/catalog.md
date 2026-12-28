@@ -6,7 +6,7 @@
 
 **Live site totals:** 73 subjects · 1,191 tutorials · 32 learning paths · 12 domains
 (after the 2026-12-27 stub removal below; previously 78 subjects · 1,204 tutorials).
-**Repository totals:** 39 course seeds (28 already complete on site, 2 ready for publication, 3 coming-soon with content, 6 unpublished volumes) + 46 base-catalog subjects · 1,735 course-seed lessons + 75 base-catalog lessons.
+**Repository totals:** 40 course seeds (28 already complete on site, 3 ready for publication, 3 coming-soon with content, 6 unpublished volumes) + 46 base-catalog subjects · 1,773 course-seed lessons + 75 base-catalog lessons.
 
 ## Complete courses (published on the live site)
 
@@ -61,21 +61,22 @@ Notes:
 | Course | Domain | Chapters | Lessons | Canonical manuscripts | Publication seed |
 |---|---|---:|---:|---|---|
 | Data Structures | computer-science | 14 | 59 | `courses/computer-science/data-structures/` | `content/computer-science/data-structures/seed.ts` |
-| Machine Learning | artificial-intelligence | 12 | 48 | `courses/artificial-intelligence/machine-learning/` | `content/artificial-intelligence/machine-learning/seed.ts` |
 | SQL | data-science | 12 | 47 | `courses/data-science/sql/` | `content/data-science/sql/seed.ts` |
+| Git, GitHub & Developer Tools | software-engineering | 10 | 39 | `courses/software-engineering/git-github-and-developer-tools/` | `content/software-engineering/git-github-and-developer-tools/seed.ts` |
 
-The four original live Data Structures introductions, the four original live Machine Learning
-introductions, and the three original live SQL introductions are preserved. Their database seeds
-move the existing records into Chapter 1 without replacing content, quiz rows or learner-progress
-references. The other 55 Data Structures lessons, 44 Machine Learning lessons, and 44 SQL lessons
-are loaded from canonical Markdown. The site still shows the original introductory tutorials until
-each seed is deliberately run against its database.
+The four original live Data Structures introductions and the three original live SQL
+introductions are preserved. The Git course's original live introduction is also preserved by its
+existing tutorial slug and ID. The database seeds move these existing records into Chapter 1
+without replacing their content, quizzes or learner-progress references. The other 55 Data Structures
+lessons, 44 SQL lessons and 38 Git manuscripts are loaded from canonical Markdown. The site continues
+to show the existing introductory tutorials until each seed is deliberately run against its database.
 
 ## Catalog subjects (stubs, seeded by `prisma/seed.ts`)
 
 These 46 subjects make up the visible course catalog. Most are `COMING_SOON` placeholders
 with 1–5 introductory lessons; four are already superseded by live complete courses. Data Structures
-and SQL are the fifth and sixth overlaps; both full publication packages are prepared but not yet applied.
+and SQL are the fifth and sixth overlaps; Git, GitHub & Developer Tools is the seventh. All three
+full publication packages are prepared but remain pending database seed and live-site verification.
 
 | Subject | Category | Lessons (base seed) | On live site |
 |---------|----------|---------------------|---------------|
@@ -117,7 +118,7 @@ and SQL are the fifth and sixth overlaps; both full publication packages are pre
 | Software Architecture | Systems | 1 | yes |
 | DevSecOps | Security | 1 | yes |
 | Testing & Quality Engineering | Career | 1 | yes |
-| Git, GitHub & Developer Tools | Career | 1 | yes |
+| Git, GitHub & Developer Tools | Career | 1 (full 10-chapter / 39-lesson seed pending) | yes — current live introduction |
 | Programming Language Theory | Programming | 1 | yes |
 | Compiler Design | Systems | 1 | yes |
 | Parallel & High-Performance Computing | Systems | 1 | yes |
