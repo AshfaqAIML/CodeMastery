@@ -6,13 +6,10 @@ The repository's content sources of truth are:
 
 1. **`prisma/seed.ts`** — the base catalog: domains, 46 catalog subjects with their
    intro lessons, base learning paths, and achievements.
-2. **Canonical Markdown exception:** Data Structures is authored in
-   `courses/computer-science/data-structures/` and published by
-   `content/computer-science/data-structures/seed.ts`. Its seed preserves the four existing
-   live introduction tutorial IDs and imports the remaining 55 canonical Markdown lessons.
-2. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course
-   (38 course seed packages). Run all of them with `bun run db:seed:courses`, or one with
-   `bun content/<domain>/<course>/seed.ts`.
+2. **Canonical Markdown publication adapters:**
+   - Data Structures is authored in `courses/computer-science/data-structures/` and published by `content/computer-science/data-structures/seed.ts`. Its seed preserves four existing live lesson records and imports the remaining 55 Markdown manuscripts.
+   - Machine Learning is authored in `courses/artificial-intelligence/machine-learning/` and published by `content/artificial-intelligence/machine-learning/seed.ts`. Its seed preserves four existing live introduction records and imports the remaining 44 Markdown manuscripts. Both adapters read canonical lesson files at runtime rather than maintaining a second copy of lesson prose.
+3. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course package. Run all course seeds with `bun run db:seed:courses`, or one with `bun content/<domain>/<course>/seed.ts`.
 4. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
    the designed chapter and lesson structure of the 42 coming-soon courses
    (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
