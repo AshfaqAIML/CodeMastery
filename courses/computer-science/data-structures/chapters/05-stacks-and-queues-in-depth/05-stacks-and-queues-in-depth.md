@@ -3,8 +3,8 @@ chapter_id: DATA-STRUCTURES-CH05
 chapter_number: 5
 title: "Stacks and Queues in Depth"
 course_id: DATA-STRUCTURES
-status: planned
-difficulty: "beginner"
+status: completed
+difficulty: beginner
 order: 5
 ---
 
@@ -12,60 +12,84 @@ order: 5
 
 ## Chapter Overview
 
-Build the two order-disciplined structures that power parsing, scheduling and search, and recognise their fingerprints in real systems.
+This chapter develops two foundational order-based structures. A stack processes the newest item first (LIFO); a queue processes the oldest item first (FIFO). Learners implement stacks and circular queues, use deques, evaluate expressions, and combine stacks to solve queue and minimum-tracking problems.
 
 ## Why This Chapter Matters
 
-This chapter builds directly on Linked Lists in Depth (Chapter 4). Build the two order-disciplined structures that power parsing, scheduling and search, and recognise their fingerprints in real systems. Later chapters assume everything taught here.
+Programs often need a rule for choosing the next item. Undo systems revisit the most recent action; task queues process arrivals in order; parsers apply operators according to precedence; schedulers may need access to both ends of a work list. Stacks and queues make these rules explicit and provide predictable operation costs.
 
 ## Learning Objectives
 
-By the end of this chapter, learners should be able to:
-- Implement a stack and explain its role in parsing, undo and recursion.
-- Implement a circular queue and explain where deques fit.
-- Evaluate arithmetic expressions with a stack and trace the algorithm by hand.
-- Solve the classic two-stack problems, including a queue made of two stacks.
+- Define stack and queue contracts and distinguish LIFO from FIFO.
+- Implement a stack using an array-backed container and explain linked alternatives.
+- Implement a circular queue with correct empty/full handling.
+- Explain deques and choose an appropriate end-operation interface.
+- Evaluate postfix expressions and convert a limited infix grammar to postfix.
+- Implement a queue using two stacks and justify amortised O(1) operations.
+- Implement a min-stack with O(1) minimum lookup.
+- Test underflow, overflow, duplicates, malformed expressions and long sequences.
 
 ## Prerequisites
 
-Chapter 4 (Linked Lists in Depth). Each lesson below states its own starting point.
+Chapters 2–4: Big-O, dynamic arrays, linked lists, references and basic Python. C++ examples use standard library containers and exceptions.
 
 ## Chapter Concepts
 
-1. LIFO and FIFO
-2. circular buffers
-3. deques
-4. expression evaluation
+- Abstract data types and operation contracts.
+- LIFO, FIFO, push, pop, peek, enqueue and dequeue.
+- Circular buffers, capacity, wraparound and modulo arithmetic.
+- Deques and operations at both ends.
+- Infix, prefix and postfix expressions.
+- Operator precedence, associativity and parsing.
+- Two-stack queue, amortised analysis and min-stack.
 
 ## Lessons
 
-1. [Stack Mechanics and Uses](./lessons/01-stack-mechanics-and-uses.md) — status: planned
-2. [Queue Variants: Circular and Deques](./lessons/02-queue-variants-circular-and-deques.md) — status: planned
-3. [Expression Evaluation with Stacks](./lessons/03-expression-evaluation-with-stacks.md) — status: planned
-4. [Two-Stack Problems](./lessons/04-two-stack-problems.md) — status: planned
+1. [Stack Mechanics and Uses](./lessons/01-stack-mechanics-and-uses.md) — **completed**
+2. [Queue Variants: Circular and Deques](./lessons/02-queue-variants-circular-and-deques.md) — **completed**
+3. [Expression Evaluation with Stacks](./lessons/03-expression-evaluation-with-stacks.md) — **completed**
+4. [Two-Stack Problems](./lessons/04-two-stack-problems.md) — **completed**
 
 ## Practical Activities
 
-Learners implement both structures on top of an array, then use a stack to evaluate arithmetic expressions.
+1. Implement a stack and test push, pop, peek, size and empty behaviour.
+2. Implement a bounded circular queue and force its indices to wrap.
+3. Compare a naive list queue with a circular buffer and collections.deque.
+4. Convert infix expressions to postfix and evaluate the result.
+5. Build a queue from two stacks and compare it against a trusted deque.
+6. Implement a min-stack and test repeated minimum values.
 
-## Knowledge Check
+## Chapter Knowledge Check
 
 A learner has mastered this chapter when they can:
-- Can you, in your own words and without notes, implement a stack and explain its role in parsing, undo and recursion?
-- Can you, in your own words and without notes, implement a circular queue and explain where deques fit?
-- Can you, in your own words and without notes, evaluate arithmetic expressions with a stack and trace the algorithm by hand?
-- Can you, in your own words and without notes, solve the classic two-stack problems, including a queue made of two stacks?
+- Explain LIFO and FIFO with concrete examples.
+- Trace stack and queue operations without confusing their ends.
+- Explain underflow and bounded-queue overflow.
+- Derive the circular rear index using modulo and size.
+- Explain why deque is useful for both-end operations.
+- Evaluate postfix expressions while preserving operand order.
+- Explain how precedence and parentheses affect infix conversion.
+- Prove that each item transfers at most once in a two-stack queue.
+- Distinguish worst-case individual cost from amortised cost.
+- Maintain a minimum through push and pop operations.
 
 ## Key Takeaways
 
-- LIFO and FIFO — taught, practised and checked in this chapter.
-- circular buffers — taught, practised and checked in this chapter.
-- deques — taught, practised and checked in this chapter.
-- expression evaluation — taught, practised and checked in this chapter.
+- A stack removes the newest item first; a queue removes the oldest item first.
+- Dynamic arrays make efficient stacks when operations use the array's end.
+- Circular buffers avoid shifting by wrapping indices through fixed storage.
+- Deques support efficient operations at both ends.
+- Stacks make expression evaluation and operator management systematic.
+- A two-stack queue has amortised O(1) enqueue/dequeue, although one transfer can cost O(n).
+- An auxiliary stack can maintain the minimum in O(1) per operation.
+- Correct boundary behaviour and sequence-based testing matter as much as the happy path.
 
 ## Further Reading
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+- Python data structures: https://docs.python.org/3/tutorial/datastructures.html
+- Python collections.deque: https://docs.python.org/3/library/collections.html#collections.deque
+- C++ std::stack: https://en.cppreference.com/w/cpp/container/stack
+- C++ std::queue: https://en.cppreference.com/w/cpp/container/queue
+- C++ std::deque: https://en.cppreference.com/w/cpp/container/deque
+- Crafting Interpreters: https://craftinginterpreters.com/
+- Open Data Structures: https://opendatastructures.org/
