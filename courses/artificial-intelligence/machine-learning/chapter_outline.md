@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 34 completed manuscripts, 10 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 38 completed manuscripts, 6 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -231,22 +231,26 @@ Learners who complete the course will be able to:
 ### Chapter 10 — Machine Learning in the Wild
 
 - **Directory:** `chapters/10-machine-learning-in-the-wild`
-- **Purpose:** Tour the shipped applications and their honest constraints: recommendations, text classification, forecasting and known failure modes.
+- **Purpose:** Explore practical applications and their real constraints through recommendation systems, text classification, forecasting and documented public failures.
 - **Learning objectives:**
-  - Explain how recommenders learn preferences and their feedback-loop risks.
-  - Ship a spam-or-ham style classifier with honest evaluation.
-  - Predict a time series with baselines and explain where it breaks.
-  - Study documented real-world ML failures and extract the lesson for each.
-- **Concepts:** recommenders; text classification; forecasting; real-world failures.
+  - Explain how popularity-based, content-based and collaborative recommenders use different evidence.
+  - Build a simple item-based recommender and evaluate top-K recommendations with held-out interactions.
+  - Explain how text is converted into numerical features using tokens and TF-IDF.
+  - Build a spam-versus-ham classifier with a pipeline and honest class-aware evaluation.
+  - Create lagged features and a forecasting baseline using only information available at prediction time.
+  - Evaluate time-series forecasts using chronological splits and explain the forecast horizon.
+  - Analyse documented public machine-learning failures involving historical data, proxy targets and changing environments.
+  - Prepare a basic risk register with monitoring, human review and fallback controls.
+- **Concepts:** recommendation systems; explicit and implicit feedback; popularity, content-based and collaborative filtering; retrieval and ranking; cold start; top-K evaluation; text classification; tokens; bag of words; TF-IDF; spam filtering; time series; trend; seasonality; lagged features; chronological validation; proxy targets; historical bias; data drift; feedback loops.
 - **Lessons:**
-  - 1. Recommendation Systems *(planned)*
-  - 2. Text Classification in Practice *(planned)*
-  - 3. Forecasting Numbers *(planned)*
-  - 4. Where ML Fails in Public *(planned)*
-- **Practical work:** Learners write a one-page design for a chosen real application and name its two biggest risks.
+  - 1. Recommendation Systems *(completed)*
+  - 2. Text Classification in Practice *(completed)*
+  - 3. Forecasting Numbers *(completed)*
+  - 4. Where ML Fails in Public *(completed)*
+- **Practical work:** Learners build an item-based recommender, train an SMS spam classifier, evaluate a one-day-ahead forecast against a seasonal baseline, and prepare a risk review based on documented public cases.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 9 (Pitfalls and Debugging)
-- **Expected competencies:** Can you, in your own words and without notes, explain how recommenders learn preferences and their feedback-loop risks?
+- **Expected competencies:** Can you build and evaluate small recommenders, text classifiers and forecasting models, and explain the limitations and risks of real-world ML systems?
 
 ### Chapter 11 — Capstone Project
 
