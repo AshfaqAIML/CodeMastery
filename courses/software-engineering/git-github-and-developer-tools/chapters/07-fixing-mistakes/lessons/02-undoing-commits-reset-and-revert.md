@@ -158,7 +158,7 @@ git diff --staged
 git commit -m "Fix search result ordering"
 ~~~
 
-If you want the changes unstaged instead, use `git reset --mixed HEAD~1) or `git reset HEAD~1). Choose the mode based on where you want the changes to remain.
+If you want the changes unstaged instead, use `git reset --mixed HEAD~1` or `git reset HEAD~1`. Choose the mode based on where you want the changes to remain.
 
 This is appropriate for private local history. It is not the default recommendation for a commit already pushed to a shared branch.
 
@@ -182,7 +182,7 @@ git show --stat HEAD
 git status
 ~~~
 
-For example, if commit `a1b2c3d) introduced a faulty text change, `git revert a1b2c3d) creates a new commit that removes that change. The history tells the story: first the original commit, then the correction.
+For example, if commit `a1b2c3d` introduced a faulty text change, `git revert a1b2c3d` creates a new commit that removes that change. The history tells the story: first the original commit, then the correction.
 
 Revert normally requires a clean working tree so that it can apply the inverse patch safely. Commit or protect unrelated work before starting.
 
@@ -315,7 +315,7 @@ Use a disposable repository.
 5. Create another commit and copy its hash.
 6. Use `git revert HASH` to reverse it.
 7. Inspect the history to identify the original and revert commits.
-8. Start a revert that creates a conflict in a deliberately designed practice example, resolve it with `git add) and `git revert --continue).
+8. Start a revert that creates a conflict in a deliberately designed practice example, resolve it with `git add` and `git revert --continue`.
 9. In a separate run, use `git revert --abort` to practise stopping safely.
 10. Write one sentence explaining why you would not normally reset a shared branch.
 
