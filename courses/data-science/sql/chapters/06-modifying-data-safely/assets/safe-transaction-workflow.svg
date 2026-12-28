@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Safe transaction workflow</title>
+  <desc id="desc">A transaction begins, a change is made, the result is inspected, and the operator chooses commit if correct or rollback if incorrect.</desc>
+  <defs>
+    <style>
+      .heading{font:700 25px Arial,sans-serif;fill:#172554}
+      .sub{font:16px Arial,sans-serif;fill:#475569}
+      .label{font:700 18px Arial,sans-serif;fill:#0f172a}
+      .small{font:15px Arial,sans-serif;fill:#334155}
+      .start{fill:#dbeafe;stroke:#2563eb;stroke-width:2}
+      .work{fill:#e0f2fe;stroke:#0284c7;stroke-width:2}
+      .check{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .commit{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .rollback{fill:#fee2e2;stroke:#dc2626;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="520" rx="18" fill="#f8fafc"/>
+  <text x="44" y="52" class="heading">A careful change is not committed until it is verified</text>
+  <text x="44" y="81" class="sub">Use the transaction as a review window before accepting or cancelling the work.</text>
+  <rect x="54" y="178" width="190" height="112" rx="12" class="start"/>
+  <text x="149" y="219" text-anchor="middle" class="label">BEGIN</text>
+  <text x="149" y="250" text-anchor="middle" class="small">Start transaction</text>
+  <path d="M244 234 H300" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="310" y="178" width="190" height="112" rx="12" class="work"/>
+  <text x="405" y="219" text-anchor="middle" class="label">CHANGE</text>
+  <text x="405" y="250" text-anchor="middle" class="small">INSERT / UPDATE / DELETE</text>
+  <path d="M500 234 H556" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="566" y="178" width="190" height="112" rx="12" class="check"/>
+  <text x="661" y="219" text-anchor="middle" class="label">VERIFY</text>
+  <text x="661" y="250" text-anchor="middle" class="small">RETURNING + SELECT</text>
+  <path d="M756 234 H810 V146 H850" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M756 234 H810 V344 H850" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="860" y="92" width="190" height="108" rx="12" class="commit"/>
+  <text x="955" y="133" text-anchor="middle" class="label">COMMIT</text>
+  <text x="955" y="164" text-anchor="middle" class="small">Result is correct</text>
+  <rect x="860" y="290" width="190" height="108" rx="12" class="rollback"/>
+  <text x="955" y="331" text-anchor="middle" class="label">ROLLBACK</text>
+  <text x="955" y="362" text-anchor="middle" class="small">Result is wrong</text>
+  <text x="44" y="456" class="sub">Keep the transaction short, verify the affected rows, and choose exactly one ending.</text>
+  <text x="44" y="486" class="small">A later ROLLBACK cannot undo a transaction that has already been committed.</text>
+</svg>
