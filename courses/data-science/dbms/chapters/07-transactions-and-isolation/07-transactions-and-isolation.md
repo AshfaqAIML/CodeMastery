@@ -3,7 +3,7 @@ chapter_id: DBMS-CH07
 chapter_number: 7
 title: "Transactions and Isolation"
 course_id: DBMS
-status: planned
+status: in-progress
 difficulty: "intermediate"
 order: 7
 ---
@@ -39,7 +39,7 @@ Chapter 6 (Indexing, Properly). Each lesson below states its own starting point.
 
 ## Lessons
 
-1. [Transactions, Properly](./lessons/01-transactions-properly.md) — status: planned
+1. [Transactions, Properly](./lessons/01-transactions-properly.md) — status: completed
 2. [Isolation Levels and Their Anomalies](./lessons/02-isolation-levels-and-their-anomalies.md) — status: planned
 3. [Locking, Two-Phase](./lessons/03-locking-two-phase.md) — status: planned
 4. [Deadlocks and MVCC, Gently](./lessons/04-deadlocks-and-mvcc-gently.md) — status: planned
@@ -58,6 +58,7 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
+- Transaction boundaries, BEGIN, COMMIT, ROLLBACK, autocommit and savepoints are taught and practised in Lesson 1.
 - isolation levels — taught, practised and checked in this chapter.
 - read anomalies — taught, practised and checked in this chapter.
 - locking — taught, practised and checked in this chapter.
