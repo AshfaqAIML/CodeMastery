@@ -18,6 +18,20 @@ You now know that a relational database stores information in tables, that Postg
 
 This lesson prepares your workspace, creates a small practice database, and explains how the course is organised. You will use the same small shop example introduced in this chapter so that each new SQL idea has familiar data to work with.
 
+## Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain the role of the PostgreSQL server and a SQL client.
+- Install or access PostgreSQL and connect with psql or pgAdmin.
+- Create the course practice database and its sample tables.
+- Run the introductory SELECT, JOIN, and GROUP BY queries.
+- Follow a repeatable routine for practising later SQL lessons.
+
+## Prerequisites
+
+You should have completed the previous lesson, "What Is a Database?", and have access to a computer where you can install PostgreSQL or connect to an approved PostgreSQL server. Installing software may require administrator permission. Do not use a production database for course exercises.
+
 ## The Course's Practice Environment
 
 We will use **PostgreSQL** for hands-on work. PostgreSQL is free, open-source, and supports the core relational SQL features used throughout the course. Most lessons focus on SQL concepts that transfer to other relational systems. When a command is specific to PostgreSQL, the lesson will say so.
