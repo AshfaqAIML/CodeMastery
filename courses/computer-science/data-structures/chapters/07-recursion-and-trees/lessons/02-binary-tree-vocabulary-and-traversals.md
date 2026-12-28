@@ -3,59 +3,134 @@ lesson_id: DATA-STRUCTURES-CH07-L02
 title: "Binary Tree Vocabulary and Traversals"
 chapter_id: DATA-STRUCTURES-CH07
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: intermediate
+estimated_minutes: 75
 order: 2
 ---
 
 # Binary Tree Vocabulary and Traversals
 
-## Lesson Overview
+## Why tree vocabulary matters
 
-Planned lesson 2 of 4 in Chapter 7 (Recursion and Trees) of Data Structures. Name the parts of a tree and implement pre-, in- and post-order traversals.
+A family tree, organisation chart and folder system all show relationships that branch. A **tree** is a collection of nodes connected without cycles, organised around a root. A **binary tree** allows each node at most two children: left and right.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this lesson, learners should be able to:
-- Name the parts of a tree and implement pre-, in- and post-order traversals.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+- Identify root, parent, child, sibling, leaf, edge, depth and height.
+- Distinguish a binary tree from a binary search tree.
+- Implement preorder, inorder and postorder traversals.
+- Trace traversal orders by hand and verify them with code.
 
-## Concepts to Be Explained
+## Tree vocabulary
 
-- recursion on trees — define it on first use, in plain language, before using it further.
-- binary trees — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+- **Root:** the starting node at the top.
+- **Parent / child:** a node and the nodes directly below it.
+- **Siblings:** nodes sharing the same parent.
+- **Leaf:** a node with no children.
+- **Edge:** a connection between a parent and child.
+- **Depth:** number of edges from the root to a node; root depth is 0.
+- **Height of a node:** number of edges on the longest downward path from it to a leaf.
+- **Subtree:** a node together with all descendants below it.
 
-## Teaching Sequence
+![Binary tree showing root, child relationships, leaves and levels.](./02-binary-tree-anatomy.svg)
 
-1. Open by connecting to the previous lesson (Recursion Refresher for Trees): why today's topic matters.
-2. Introduce recursion on trees step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+A binary tree is not automatically sorted. A **binary search tree** is a special binary tree with an ordering rule for values. That distinction matters: traversals work on any binary tree, while search-tree operations rely on the ordering rule.
 
-## Examples and Demonstrations
+## Three depth-first traversals
 
-Learners draw each traversal order by hand on five trees before coding any of them.
- Demonstrations for this lesson focus on: Name the parts of a tree and implement pre-, in- and post-order traversals.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+A traversal is a systematic way to visit every node. Depth-first traversal follows a branch before moving to another branch.
 
-## Practical Exercise
+![Preorder, inorder and postorder differ in when the current node is visited.](./03-tree-traversal-orders.svg)
 
-Work through a small, realistic example until you can name the parts of a tree and implement pre-, in- and post-order traversals — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Recursive Tree Problems).
+For each node:
+- **Preorder:** visit node, then left subtree, then right subtree.
+- **Inorder:** visit left subtree, then node, then right subtree.
+- **Postorder:** visit left subtree, then right subtree, then node.
 
-## Knowledge Check
+~~~python
+def preorder(node):
+    if node is None:
+        return []
+    return [node.value] + preorder(node.left) + preorder(node.right)
 
-- Can you, in your own words and without notes, name the parts of a tree and implement pre-, in- and post-order traversals?
-- Restate recursion on trees in one sentence a total beginner would understand.
+def inorder(node):
+    if node is None:
+        return inorder_empty
+    return inorder(node.left) + [node.value] + inorder(node.right)
 
-## Expected Learning Outcome
+def postorder(node):
+    if node is None:
+        return []
+    return postorder(node.left) + postorder(node.right) + [node.value]
 
-After this lesson the learner can name the parts of a tree and implement pre-, in- and post-order traversals, and is ready for Recursive Tree Problems.
+inorder_empty = []
+root = Node("A", Node("B", Node("D"), Node("E")), Node("C", None, Node("F")))
+assert preorder(root) == ["A", "B", "D", "E", "C", "F"]
+assert inorder(root) == ["D", "B", "E", "A", "C", "F"]
+assert postorder(root) == ["D", "E", "B", "F", "C", "A"]
+~~~
 
-## References
+The functions return lists for clarity. For large trees, appending to a shared output list can avoid repeated list construction.
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+## Trace a small tree
+
+For root A, left child B, right child C, and B's children D and E:
+- Preorder: A, B, D, E, C.
+- Inorder: D, B, E, A, C.
+- Postorder: D, E, B, C, A.
+
+Notice that inorder visits the left subtree before the parent, but it does not sort arbitrary tree values. It produces sorted order only when the tree obeys the binary-search-tree ordering property.
+
+## Complexity
+
+Each traversal visits every node once: O(n) time. Recursive stack space is O(h), where h is tree height. The returned list itself uses O(n) additional space.
+
+## Exercises
+
+1. Draw a six-node binary tree and label its root, leaves, siblings and depths.
+2. Calculate preorder, inorder and postorder for your drawing.
+3. Implement all three traversals with an output list parameter.
+4. Explain why inorder traversal of an arbitrary binary tree is not necessarily sorted.
+5. Count the leaves in a tree with only a root and two children.
+6. Compare a binary tree and a binary search tree.
+
+**Answer guidance:** A node with no children is a leaf. A binary search tree adds an ordering invariant; the general binary tree does not.
+
+## Common mistakes
+
+- Calling every binary tree a binary search tree.
+- Mixing the three visit orders.
+- Counting nodes instead of edges when using the definitions in this lesson.
+- Assuming the root has depth 1; here it has depth 0.
+- Assuming inorder always sorts values.
+- Forgetting that an empty tree returns an empty traversal.
+
+## Summary and terminology
+
+Trees describe hierarchical relationships. A binary tree has at most two children per node. Preorder, inorder and postorder differ only in when the current node is processed relative to its subtrees. Each traversal is O(n).
+
+| Term | Meaning |
+|---|---|
+| Binary tree | Tree where each node has at most two children |
+| Leaf | Node with no children |
+| Depth | Edges from root to node |
+| Height | Longest downward edge path to a leaf |
+| Traversal | A systematic visit order |
+| Preorder | Node, left, right |
+| Inorder | Left, node, right |
+| Postorder | Left, right, node |
+
+## Knowledge check
+
+1. How many children can a binary-tree node have?
+2. What is the root's depth under this lesson's convention?
+3. State the three depth-first traversal orders.
+4. Does inorder sort every binary tree?
+5. What is the time complexity of a complete traversal?
+6. What extra property makes a binary search tree different?
+
+## Further reading
+
+- Open Data Structures — Binary Trees: https://opendatastructures.org/
+- Python data structures: https://docs.python.org/3/tutorial/datastructures.html
