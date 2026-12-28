@@ -41,8 +41,8 @@ None — the course starts from zero. Each lesson below states its own starting 
 
 1. [Introduction to Git, GitHub & Developer Tools](./lessons/01-introduction-to-git-github-developer-tools.md) — **published** (intro lesson live on the website, content preserved)
 2. [The Problem You Already Have](./lessons/02-the-problem-you-already-have.md) — **completed**
-3. [What Version Control Actually Gives You](./lessons/03-what-version-control-actually-gives-you.md) — status: planned
-4. [Installing and Identifying Yourself](./lessons/04-installing-and-identifying-yourself.md) — status: planned
+3. [What Version Control Actually Gives You](./lessons/03-what-version-control-actually-gives-you.md) — **completed**
+4. [Installing and Identifying Yourself](./lessons/04-installing-and-identifying-yourself.md) — **completed**
 
 ## Practical Activities
 
