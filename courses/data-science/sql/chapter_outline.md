@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 10 completed manuscripts, 34 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 14 completed manuscripts, 30 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -102,10 +102,10 @@ Learners who complete the course will be able to:
   - Spot the classic errors: hidden grouping, mixed grain and silent NULLs.
 - **Concepts:** aggregate functions; GROUP BY; HAVING; aggregation pitfalls.
 - **Lessons:**
-  - 1. The Five Core Aggregates *(planned)*
-  - 2. GROUP BY Deep Dive *(planned)*
-  - 3. HAVING: Filtering Groups *(planned)*
-  - 4. Aggregation Pitfalls *(planned)*
+  - 1. The Five Core Aggregates *(completed)*
+  - 2. GROUP BY Deep Dive *(completed)*
+  - 3. HAVING: Filtering Groups *(completed)*
+  - 4. Aggregation Pitfalls *(completed)*
 - **Practical work:** Learners answer five summary questions, including one with a deliberately tempting wrong answer.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Joining Tables, Properly)
