@@ -119,7 +119,7 @@ FROM orders;
 For our sample:
 
 \[
-\frac{249.00 + 1299.00 + 499.00}{3} = 682.666\ldots
+\frac{249.00 + 1299.00 + 499.00}{3} = 682.333\ldots
 \]
 
 PostgreSQL returns a numeric result with the precision appropriate to the input type. You can round the displayed result:
@@ -129,7 +129,7 @@ SELECT ROUND(AVG(total), 2) AS average_order_value
 FROM orders;
 ~~~
 
-This returns 682.67. ROUND changes the displayed calculation result; it does not change the original order totals stored in the table.
+This returns 682.33. ROUND changes the displayed calculation result; it does not change the original order totals stored in the table.
 
 Like SUM, AVG ignores NULL values. It divides by the number of values that are present, not by the total number of rows.
 
@@ -273,7 +273,7 @@ SELECT
 FROM orders;
 ~~~
 
-For the three sample rows, the expected values are 3 rows, 3 known totals, 2047.00 total value, 682.67 average, 249.00 minimum, 1299.00 maximum, and 2 distinct customers with orders.
+For the three sample rows, the expected values are 3 rows, 3 known totals, 2047.00 total value, 682.33 average, 249.00 minimum, 1299.00 maximum, and 2 distinct customers with orders.
 
 The separate filtered question can be answered with:
 
