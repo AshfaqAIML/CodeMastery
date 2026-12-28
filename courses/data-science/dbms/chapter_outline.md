@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 15 completed manuscripts; 29 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 16 completed manuscripts; 28 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -123,7 +123,7 @@ Learners who complete the course will be able to:
 - **Concepts:** parse and plan; operators; query plans; tuning basics.
 - **Lessons:**
   - 1. How a Query Gets Executed *(completed)*
-  - 2. The Operators That Do the Work *(planned)*
+  - 2. The Operators That Do the Work *(completed)*
   - 3. Reading Query Plans *(planned)*
   - 4. Making Queries Faster *(planned)*
 - **Practical work:** Learners read real EXPLAIN output for five queries and predict which is slowest before timing them.
