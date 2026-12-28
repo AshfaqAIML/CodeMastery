@@ -94,12 +94,14 @@ A learner has mastered this chapter when they can answer these questions without
 - The lesson manuscripts in this chapter, which form the primary learning sequence.
 
 
-## Visual Learning and Interactive Exploration
+## Guided Visual Learning Experience
 
-Chapter 1 now includes twelve original SVG diagrams, with two diagrams embedded in each lesson. The diagrams cover data-structure contracts, array memory and indexing, linked-node references, stack and queue order, tree hierarchy, binary-search-tree ordering and structure-selection trade-offs.
+Chapter 1 now has a guided, lesson-by-lesson visual experience. It contains six tutorials with six controlled steps each (36 guided steps total). The visual scene changes with each step, while the explanation panel presents the learning goal, what to notice, and a concise takeaway. Selected steps also include code or formulas.
 
-### Interactive 3D playground
+[Open the Chapter 1 Guided Visual Lessons](./guided-visual-lessons.html). The page includes lesson navigation, step progress, Previous/Next, Replay, Auto play/Pause and keyboard controls (Left/Right, Space and Home). Its isometric-style SVG scenes are generated locally in the page; no external graphics library is required.
 
-[Open the Chapter 1 Interactive 3D Data Structures Playground](./interactive-3d-playground.html). The playground includes five scenes: arrays, singly linked lists, stacks, queues and binary search trees. Learners can insert, remove and search values, reset examples, orbit the 3D scene and observe operation feedback. It uses Three.js from a public CDN and requires an internet connection when opened in a browser.
+### Optional free-exploration 3D playground
 
-The SVGs are the reliable static explanation and render in GitHub Markdown. The standalone HTML playground provides interactive 3D exploration in a browser; the future website importer should serve this HTML asset as an interactive lesson resource rather than attempting to render its JavaScript inside Markdown.
+[Open the original Chapter 1 Interactive 3D Data Structures Playground](./interactive-3d-playground.html). This separate playground remains available for free exploration of arrays, singly linked lists, stacks, queues and binary search trees. It uses Three.js from a public CDN and requires an internet connection.
+
+The guided lessons are the primary instructional experience. The original lesson diagrams remain embedded in Markdown as static fallbacks and continue to render on GitHub. The website importer should serve the guided HTML as a navigable interactive lesson resource rather than attempting to execute its JavaScript inside Markdown.
