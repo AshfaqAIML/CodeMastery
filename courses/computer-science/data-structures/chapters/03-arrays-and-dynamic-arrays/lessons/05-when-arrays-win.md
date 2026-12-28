@@ -194,3 +194,16 @@ Arrays are strong when workloads need indexed access, sequential traversal, pred
 - Python collections: https://docs.python.org/3/library/collections.html
 - C++ std::vector: https://en.cppreference.com/w/cpp/container/vector
 - What Every Programmer Should Know About Memory: https://people.freebsd.org/~lstewart/articles/cpumemory.pdf
+
+
+## Visual Learning Lab
+
+The following original diagrams reinforce the lesson concepts. They are embedded as portable relative SVG assets so they render in GitHub Markdown and can be resolved by the later website importer.
+
+![Concept diagram for 05 when arrays win](05-cache-locality.svg)
+
+![Worked visual model for 05 when arrays win](05-operation-workload.svg)
+
+![Operation and layout illustration for 05 when arrays win](05-structure-tradeoffs.svg)
+
+**Interactive experiment:** [Open the Arrays in Depth 3D lab](../arrays-3d-lab.html). Sequential locality, workload-driven structure choice, and array versus linked-list trade-offs. The lab uses a Three.js CDN for its 3D view; the static SVGs and lesson explanations remain available if the external library cannot load.
