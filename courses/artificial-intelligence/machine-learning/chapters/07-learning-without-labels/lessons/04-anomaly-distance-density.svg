@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Distance and density ideas for anomaly detection</title>
+  <desc id="desc">A dense group of normal points is shown with a remote point far from the group and another point near a sparse local neighbourhood. Both are candidates for investigation, not proof of an error.</desc>
+  <rect width="1000" height="520" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">Unusual by distance or by local density</text>
+  <path d="M75 420 H910 M75 420 V100" stroke="#334155" stroke-width="2"/>
+  <g fill="#60a5fa" opacity="0.9">
+    <circle cx="160" cy="325" r="8"/><circle cx="185" cy="300" r="8"/><circle cx="210" cy="335" r="8"/><circle cx="235" cy="285" r="8"/><circle cx="260" cy="320" r="8"/><circle cx="285" cy="300" r="8"/><circle cx="310" cy="340" r="8"/><circle cx="335" cy="290" r="8"/><circle cx="360" cy="320" r="8"/><circle cx="385" cy="300" r="8"/><circle cx="410" cy="335" r="8"/><circle cx="435" cy="285" r="8"/><circle cx="460" cy="320" r="8"/><circle cx="485" cy="300" r="8"/><circle cx="510" cy="340" r="8"/><circle cx="535" cy="290" r="8"/><circle cx="560" cy="320" r="8"/><circle cx="585" cy="300" r="8"/><circle cx="610" cy="335" r="8"/><circle cx="635" cy="285" r="8"/><circle cx="660" cy="320" r="8"/>
+  </g>
+  <circle cx="820" cy="130" r="13" fill="#ea580c" stroke="#9a3412" stroke-width="3"/>
+  <path d="M680 300 L808 145" stroke="#ea580c" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+  <text x="820" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#9a3412">Far from group</text>
+  <circle cx="745" cy="305" r="13" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+  <circle cx="705" cy="270" r="7" fill="#60a5fa"/><circle cx="770" cy="268" r="7" fill="#60a5fa"/><circle cx="710" cy="345" r="7" fill="#60a5fa"/><circle cx="790" cy="350" r="7" fill="#60a5fa"/>
+  <text x="750" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#92400e">Sparse neighbourhood</text>
+  <text x="500" y="472" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Both points deserve context and review; an anomaly flag is not a verdict.</text>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#334155">
+    <circle cx="130" cy="485" r="7" fill="#60a5fa"/><text x="146" y="490">Typical examples</text>
+    <circle cx="300" cy="485" r="9" fill="#ea580c"/><text x="317" y="490">Remote candidate</text>
+    <circle cx="500" cy="485" r="9" fill="#f59e0b"/><text x="517" y="490">Local-density candidate</text>
+  </g>
+</svg>

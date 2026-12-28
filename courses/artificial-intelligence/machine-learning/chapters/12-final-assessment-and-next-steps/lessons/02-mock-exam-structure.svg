@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+<title id="title">Mock final examination structure</title><desc id="desc">A 100-mark examination: 48 marks for 24 multiple-choice questions, 30 marks for six short-answer questions and 22 marks for one integrated case study. Suggested duration: 90 minutes.</desc>
+<defs><style>.h{font:700 26px Arial,sans-serif;fill:#17324d}.t{font:20px Arial,sans-serif;fill:#29465e}.s{font:16px Arial,sans-serif;fill:#29465e}.a{fill:#dceaf5;stroke:#37627f;stroke-width:2}.b{fill:#e8eff5;stroke:#55788f;stroke-width:2}.c{fill:#f2f5f8;stroke:#71889a;stroke-width:2}</style></defs>
+<rect width="1000" height="470" rx="20" fill="#fff"/><text x="500" y="48" text-anchor="middle" class="h">100 marks · 90 minutes suggested</text>
+<rect x="80" y="110" width="403" height="86" rx="14" class="a"/><text x="105" y="145" class="h">Section A · 48 marks</text><text x="105" y="177" class="t">24 multiple-choice questions</text>
+<rect x="517" y="110" width="403" height="86" rx="14" class="b"/><text x="542" y="145" class="h">Section B · 30 marks</text><text x="542" y="177" class="t">6 short-answer questions</text>
+<rect x="80" y="230" width="840" height="86" rx="14" class="c"/><text x="105" y="265" class="h">Section C · 22 marks</text><text x="105" y="297" class="t">1 integrated case study: data, evaluation and responsible use</text>
+<rect x="80" y="355" width="840" height="28" rx="14" fill="#edf1f4"/><rect x="80" y="355" width="403.2" height="28" rx="14" fill="#6c91ad"/><rect x="483.2" y="355" width="252" height="28" fill="#92aabd"/><rect x="735.2" y="355" width="184.8" height="28" rx="14" fill="#bac9d4"/>
+<text x="80" y="425" class="s">48% concepts</text><text x="500" y="425" text-anchor="middle" class="s">30% explanation</text><text x="920" y="425" text-anchor="end" class="s">22% application</text></svg>

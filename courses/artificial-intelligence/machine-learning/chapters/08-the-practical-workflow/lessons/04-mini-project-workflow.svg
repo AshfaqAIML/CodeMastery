@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450" role="img" aria-labelledby="title desc">
+  <title id="title">End-to-end machine-learning mini-project workflow</title>
+  <desc id="desc">Six steps: frame the prediction, document the data, hold out a final test set, compare a baseline and candidate using development cross-validation, fit and test the selected model, and hand off code and results.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="414" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">From a clear question to a reproducible handoff</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="50" y="115" width="285" height="82" rx="13" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/><text x="192" y="147" font-size="18" font-weight="700" fill="#17324e">1. Frame the task</text><text x="192" y="173" font-size="13" fill="#35506c">Unit · target · prediction time</text>
+    <rect x="415" y="115" width="285" height="82" rx="13" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/><text x="557" y="147" font-size="18" font-weight="700" fill="#1c4936">2. Document the data</text><text x="557" y="173" font-size="13" fill="#365e4b">Source · columns · limitations</text>
+    <rect x="780" y="115" width="285" height="82" rx="13" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/><text x="922" y="147" font-size="18" font-weight="700" fill="#654315">3. Split the data</text><text x="922" y="173" font-size="13" fill="#805c2e">Keep a final test set aside</text>
+    <path d="M335 156 H407 M700 156 H772" stroke="#526477" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M922 197 V252 H192 V278" stroke="#526477" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+    <rect x="50" y="288" width="285" height="82" rx="13" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/><text x="192" y="320" font-size="18" font-weight="700" fill="#45326f">4. Compare candidates</text><text x="192" y="346" font-size="13" fill="#625185">Baseline + cross-validation</text>
+    <rect x="415" y="288" width="285" height="82" rx="13" fill="#e8f4f7" stroke="#5e99a9" stroke-width="2"/><text x="557" y="320" font-size="18" font-weight="700" fill="#1f5664">5. Final evaluation</text><text x="557" y="346" font-size="13" fill="#3e6f7a">Fit on development; test once</text>
+    <rect x="780" y="288" width="285" height="82" rx="13" fill="#fbe9ec" stroke="#bd7180" stroke-width="2"/><text x="922" y="320" font-size="18" font-weight="700" fill="#6f2d3d">6. Hand off the project</text><text x="922" y="346" font-size="13" fill="#8a4d5b">Code · data notes · results · limits</text>
+    <path d="M335 329 H407 M700 329 H772" stroke="#526477" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+  <text x="560" y="407" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#526477">The test set stays untouched until development choices are complete.</text>
+</svg>

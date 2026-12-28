@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img" aria-labelledby="title desc">
+  <title id="title">An experiment tracking record</title>
+  <desc id="desc">Three model runs feed into a run table. Each record stores a unique run ID, dataset and split, features and parameters, metrics, software and code version, and artifacts.</desc>
+  <rect x="18" y="18" width="1084" height="404" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">A score is useful only when its conditions are recorded</text>
+  <g font-family="Arial, sans-serif">
+    <g><rect x="62" y="100" width="180" height="58" rx="11" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/><text x="152" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#17324e">Run 001</text><text x="152" y="145" text-anchor="middle" font-size="12" fill="#35506c">C = 0.1</text></g>
+    <g><rect x="62" y="185" width="180" height="58" rx="11" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/><text x="152" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#1c4936">Run 002</text><text x="152" y="230" text-anchor="middle" font-size="12" fill="#365e4b">C = 1.0</text></g>
+    <g><rect x="62" y="270" width="180" height="58" rx="11" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/><text x="152" y="295" text-anchor="middle" font-size="16" font-weight="700" fill="#654315">Run 003</text><text x="152" y="315" text-anchor="middle" font-size="12" fill="#805c2e">C = 10.0</text></g>
+    <path d="M242 129 H290 V214 H326 M242 214 H326 M242 299 H290 V214" stroke="#526477" stroke-width="2.5" fill="none"/><path d="M326 214 H365" stroke="#526477" stroke-width="3"/>
+    <rect x="375" y="96" width="680" height="252" rx="14" fill="#fff" stroke="#8797a8" stroke-width="2"/><rect x="375" y="96" width="680" height="42" rx="14" fill="#263f59"/><text x="715" y="123" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Run record / experiment table</text>
+    <g font-size="14" fill="#233b54">
+      <rect x="400" y="158" width="300" height="42" rx="8" fill="#e4efff"/><text x="550" y="184" text-anchor="middle" font-weight="700">Data + split + feature version</text>
+      <rect x="730" y="158" width="300" height="42" rx="8" fill="#e8f4ef"/><text x="880" y="184" text-anchor="middle" font-weight="700">Model + parameters</text>
+      <rect x="400" y="218" width="300" height="42" rx="8" fill="#fff1dd"/><text x="550" y="244" text-anchor="middle" font-weight="700">Metric + score + variation</text>
+      <rect x="730" y="218" width="300" height="42" rx="8" fill="#f0eaff"/><text x="880" y="244" text-anchor="middle" font-weight="700">Seed + software + code version</text>
+      <rect x="565" y="278" width="300" height="42" rx="8" fill="#e8f4f7"/><text x="715" y="304" text-anchor="middle" font-weight="700">Saved plots / model / report</text>
+    </g>
+    <text x="558" y="388" text-anchor="middle" font-size="14" fill="#526477">The run table makes experiments comparable, traceable and easier to repeat.</text>
+  </g>
+</svg>

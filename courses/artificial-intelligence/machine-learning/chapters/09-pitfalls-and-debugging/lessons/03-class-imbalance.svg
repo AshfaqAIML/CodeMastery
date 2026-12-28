@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Class imbalance and safe response options</title>
+  <desc id="desc">A highly imbalanced dataset with many majority-class examples and few minority-class examples. Three candidate responses are class weighting, training-only oversampling, and training-only undersampling. The validation and test data remain in their natural distribution.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="384" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">Recognise imbalance; protect the evaluation data</text>
+  <g font-family="Arial, sans-serif">
+    <text x="180" y="103" text-anchor="middle" font-size="16" font-weight="700" fill="#263f59">Original class counts</text>
+    <rect x="70" y="125" width="220" height="40" rx="8" fill="#397b8c"/>
+    <text x="180" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Majority 95%</text>
+    <rect x="70" y="179" width="12" height="40" rx="4" fill="#c18a44"/>
+    <text x="96" y="204" font-size="14" fill="#805c2e">Minority 5%</text>
+    <path d="M320 174 H386" stroke="#526477" stroke-width="3" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="400" y="102" width="280" height="64" rx="11" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
+      <text x="540" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#17324e">Class weighting</text>
+      <text x="540" y="149" text-anchor="middle" font-size="12" fill="#35506c">Change training loss influence</text>
+      <rect x="400" y="187" width="280" height="64" rx="11" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+      <text x="540" y="214" text-anchor="middle" font-size="16" font-weight="700" fill="#1c4936">Oversampling</text>
+      <text x="540" y="234" text-anchor="middle" font-size="12" fill="#365e4b">Add minority copies / examples</text>
+      <rect x="400" y="272" width="280" height="64" rx="11" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
+      <text x="540" y="299" text-anchor="middle" font-size="16" font-weight="700" fill="#654315">Undersampling</text>
+      <text x="540" y="319" text-anchor="middle" font-size="12" fill="#805c2e">Reduce majority examples</text>
+    </g>
+    <path d="M680 134 H735 V219 H780 M680 219 H780 M680 304 H735 V219" fill="none" stroke="#526477" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="790" y="174" width="270" height="92" rx="13" fill="#fbe9ec" stroke="#bd7180" stroke-width="2"/>
+    <text x="925" y="208" text-anchor="middle" font-size="17" font-weight="700" fill="#6f2d3d">Evaluate naturally</text>
+    <text x="925" y="232" text-anchor="middle" font-size="13" fill="#8a4d5b">Keep validation and test</text>
+    <text x="925" y="250" text-anchor="middle" font-size="13" fill="#8a4d5b">class proportions unchanged</text>
+  </g>
+  <text x="560" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#526477">Split first; apply resampling only inside training folds.</text>
+</svg>

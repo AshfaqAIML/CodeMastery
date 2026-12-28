@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img" aria-labelledby="title desc">
+  <title id="title">Confusion matrix and the questions answered by classification metrics</title>
+  <desc id="desc">A two-by-two confusion matrix labels true positive, false negative, false positive and true negative. Callouts explain that precision asks how reliable positive alerts are and recall asks how many actual positives are found.</desc>
+  <rect x="18" y="18" width="1084" height="404" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">First understand the errors; then choose the metric</text>
+  <g font-family="Arial, sans-serif">
+    <text x="370" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#263f59">Predicted outcome</text>
+    <text x="300" y="146" text-anchor="middle" font-size="14" fill="#526477">Positive</text>
+    <text x="440" y="146" text-anchor="middle" font-size="14" fill="#526477">Negative</text>
+    <text x="127" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#263f59" transform="rotate(-90 127 230)">Actual outcome</text>
+    <text x="180" y="195" text-anchor="middle" font-size="13" fill="#526477">Positive</text>
+    <text x="180" y="300" text-anchor="middle" font-size="13" fill="#526477">Negative</text>
+    <rect x="230" y="158" width="140" height="90" rx="8" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+    <text x="300" y="193" text-anchor="middle" font-size="16" font-weight="700" fill="#1c4936">True positive</text>
+    <text x="300" y="220" text-anchor="middle" font-size="13" fill="#365e4b">Correct alert</text>
+    <rect x="370" y="158" width="140" height="90" rx="8" fill="#fbe9ec" stroke="#bd7180" stroke-width="2"/>
+    <text x="440" y="193" text-anchor="middle" font-size="16" font-weight="700" fill="#6f2d3d">False negative</text>
+    <text x="440" y="220" text-anchor="middle" font-size="13" fill="#8a4d5b">Missed case</text>
+    <rect x="230" y="248" width="140" height="90" rx="8" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
+    <text x="300" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#654315">False positive</text>
+    <text x="300" y="310" text-anchor="middle" font-size="13" fill="#805c2e">False alarm</text>
+    <rect x="370" y="248" width="140" height="90" rx="8" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
+    <text x="440" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#17324e">True negative</text>
+    <text x="440" y="310" text-anchor="middle" font-size="13" fill="#35506c">Correct no-alert</text>
+    <rect x="605" y="145" width="430" height="86" rx="12" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
+    <text x="820" y="178" text-anchor="middle" font-size="18" font-weight="700" fill="#17324e">Precision</text>
+    <text x="820" y="204" text-anchor="middle" font-size="14" fill="#35506c">Of the alerts raised, how many were correct?</text>
+    <rect x="605" y="258" width="430" height="86" rx="12" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+    <text x="820" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#1c4936">Recall</text>
+    <text x="820" y="317" text-anchor="middle" font-size="14" fill="#365e4b">Of the real positive cases, how many were found?</text>
+  </g>
+  <text x="560" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#526477">Metric choice depends on which mistake is most costly and what action follows.</text>
+</svg>
