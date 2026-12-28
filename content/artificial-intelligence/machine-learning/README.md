@@ -26,9 +26,10 @@ The remaining 44 lessons are loaded from canonical Markdown. YAML frontmatter is
 
 ## Seed and verification
 
-Run after the base catalog has been seeded and after the canonical Markdown is present on `main` (the published SVG URLs point to the main branch):
+Run the database-free manuscript audit first. Then, after the base catalog has been seeded and the canonical Markdown is present on `main` (the published SVG URLs point to the main branch), type-check and run the adapter:
 
 ```bash
+bun run content:audit:machine-learning
 bunx tsc --noEmit --skipLibCheck content/artificial-intelligence/machine-learning/seed.ts
 bun run content:seed:machine-learning
 bun run content:manifest
