@@ -27,7 +27,7 @@ The reflog is a recovery tool for commits and branch positions. It is not a back
 By the end of this lesson, you should be able to:
 
 - Explain what a reflog records and how it differs from ordinary commit history.
-- Inspect the reflog for `HEAD) and other local references.
+- Inspect the reflog for `HEAD` and other local references.
 - Read reflog entries and identify a previous commit identifier.
 - Recover a commit after an accidental reset by creating a rescue branch.
 - Recover recent work after deleting or moving a local branch reference when a commit is still reachable through a reflog.
@@ -36,15 +36,15 @@ By the end of this lesson, you should be able to:
 
 ## Prerequisites
 
-You should understand commits, branches, `HEAD), reset and revert. Lesson 2 showed that reset can move a branch pointer. This lesson explains how to find a previous position when that movement was accidental.
+You should understand commits, branches, `HEAD`, reset and revert. Lesson 2 showed that reset can move a branch pointer. This lesson explains how to find a previous position when that movement was accidental.
 
 ## What is a reflog?
 
-A **reference log**, usually shortened to **reflog**, records updates to local Git references. A reference is a name that points to a commit, such as a branch name or `HEAD).
+A **reference log**, usually shortened to **reflog**, records updates to local Git references. A reference is a name that points to a commit, such as a branch name or `HEAD`.
 
 The main reflog for `HEAD) records recent movements of the currently checked-out position. These movements can include committing, switching branches, resetting and other operations that update `HEAD). Individual local branches can also have their own reflogs when enabled.
 
-Unlike `git log), which displays commits reachable from the selected history, the reflog can show where a local reference pointed before it moved. That is why it can reveal a commit that is no longer reachable from the current branch tip.
+Unlike `git log`, which displays commits reachable from the selected history, the reflog can show where a local reference pointed before it moved. That is why it can reveal a commit that is no longer reachable from the current branch tip.
 
 ![The reflog records earlier HEAD positions so a learner can find an old commit and create a rescue branch without immediately resetting the current branch.](./reflog-recovery-path.svg)
 
@@ -58,7 +58,7 @@ Start with:
 git reflog
 ~~~
 
-Git normally displays recent movements of `HEAD). Each entry includes an abbreviated commit identifier and a description of the action that moved the reference.
+Git normally displays recent movements of `HEAD`. Each entry includes an abbreviated commit identifier and a description of the action that moved the reference.
 
 For a clearer timestamp, use:
 
@@ -92,13 +92,13 @@ d4e5f6a HEAD@{1}: reset: moving to HEAD~1
 
 The newest entry is at the top. In this example:
 
-- `HEAD@{0}) is the current reflog position.
-- `HEAD@{1}) is the previous recorded position.
-- `HEAD@{2}) is an older recorded position.
+- `HEAD@{0}` is the current reflog position.
+- `HEAD@{1}` is the previous recorded position.
+- `HEAD@{2}` is an older recorded position.
 
 The abbreviations and messages above are illustrative. Your actual output will have different identifiers and descriptions.
 
-A selector such as `HEAD@{2}) means the position of HEAD two reflog movements ago. It does not mean "two commits before HEAD". A commit can be created, a branch can be switched, or a reset can move HEAD, and each operation can add a reflog entry.
+A selector such as `HEAD@{2}` means the position of HEAD two reflog movements ago. It does not mean "two commits before HEAD". A commit can be created, a branch can be switched, or a reset can move HEAD, and each operation can add a reflog entry.
 
 Because the list changes as you perform more operations, copy the full commit hash from the entry you intend to recover. Use that hash in the recovery command rather than relying on an entry number that could change.
 
@@ -126,7 +126,7 @@ git show --stat <commit-id>
 git show --oneline --no-patch <commit-id>
 ~~~
 
-Replace `<commit-id>) with the actual hash. Confirm that the date, message and changed files match the work you want.
+Replace `<commit-id>` with the actual hash. Confirm that the date, message and changed files match the work you want.
 
 The safest first recovery action is to create a new branch pointing to that commit:
 
@@ -155,7 +155,7 @@ Do not reset the current branch to the candidate until you understand the differ
 
 A branch name is a reference, not the commit itself. Deleting a local branch removes the name, but recent commits may still be recorded in reflog entries.
 
-Suppose a feature branch called `feature/report-export) was deleted. Start by checking:
+Suppose a feature branch called `feature/report-export` was deleted. Start by checking:
 
 ~~~bash
 git reflog --date=local
@@ -218,12 +218,12 @@ git show --stat <commit-id>
 git branch rescue/important-note <commit-id>
 git log --oneline --decorate --all -5
 git switch rescue/important-note
-cat notes.txt
+type notes.txt (Windows Command Prompt) or Get-Content notes.txt (PowerShell), or open the file in an editor
 ~~~
 
-On Windows Command Prompt or PowerShell, the final file display can also be done by opening `notes.txt) in an editor. The important point is that the rescue branch now points to the old commit, so the content is accessible again.
+On Windows Command Prompt or PowerShell, the final file display can also be done by opening `notes.txt` in an editor. The important point is that the rescue branch now points to the old commit, so the content is accessible again.
 
-The command `git reset --hard) in this example is deliberately dangerous and is used only to simulate a mistake in a disposable repository. Do not repeat it in a real project to test your understanding.
+The command `git reset --hard` in this example is deliberately dangerous and is used only to simulate a mistake in a disposable repository. Do not repeat it in a real project to test your understanding.
 
 ## What the reflog cannot recover
 
@@ -243,7 +243,7 @@ When you suspect a commit is lost:
 
 1. Stop making new commits and avoid more resets.
 2. Do not run cleanup or garbage-collection commands manually.
-3. Inspect `git status), `git log) and `git reflog).
+3. Inspect `git status), `git log) and `git reflog`.
 4. Identify the candidate commit by its message and content.
 5. Create a rescue branch at the candidate hash.
 6. Verify the recovered files and compare histories.
@@ -258,11 +258,11 @@ In a disposable repository:
 1. Make three meaningful commits.
 2. Record the hash of the latest commit.
 3. Perform a hard reset to the previous commit.
-4. Confirm that the latest commit is no longer in ordinary `git log).
-5. Inspect `git reflog --date=local).
+4. Confirm that the latest commit is no longer in ordinary `git log`.
+5. Inspect `git reflog --date=local`.
 6. Find the commit using its message and hash.
-7. Use `git show --stat HASH) to verify the candidate.
-8. Create a branch named `rescue/lost-commit) at the hash.
+7. Use `git show --stat HASH` to verify the candidate.
+8. Create a branch named `rescue/lost-commit` at the hash.
 9. Switch to that branch and confirm the recovered file contents.
 10. Explain why creating a rescue branch is safer than immediately resetting the current branch.
 
@@ -275,13 +275,13 @@ A correct explanation notes that the rescue branch creates a new reference to th
 ## Common mistakes
 
 - **Thinking reflog is the same as commit history.** Reflog records reference movements; ordinary log displays reachable commit history.
-- **Assuming `HEAD@{2}) means two commits back.** It means two reflog movements back.
+- **Assuming `HEAD@{2}` means two commits back.** It means two reflog movements back.
 - **Using an entry number after more commands have run.** Re-read the reflog and use the candidate's full hash.
 - **Resetting immediately to a guessed hash.** Inspect the candidate and create a rescue branch first.
 - **Assuming GitHub contains your local reflog.** Reflog is local to each repository.
 - **Expecting reflog to recover unsaved or discarded edits.** It primarily helps recover commits and reference positions.
 - **Assuming reflog entries never expire.** Entries and unreachable objects can eventually be removed.
-- **Running `git gc) or cleanup while trying to recover work.** Avoid maintenance operations until you have recovered or backed up the needed commit.
+- **Running `git gc` or cleanup while trying to recover work.** Avoid maintenance operations until you have recovered or backed up the needed commit.
 - **Believing a rescue branch merges the commit automatically.** It only gives the commit a name; you still decide how to integrate it.
 
 ## Summary
@@ -296,8 +296,8 @@ Inspect with `git reflog), verify a candidate with `git show), and create a resc
 |---|---|
 | Reflog | A local record of recent updates to Git references. |
 | Reference | A name, such as a branch or HEAD, that points to a commit. |
-| `HEAD) | The current checked-out commit or symbolic reference to the current branch. |
-| `HEAD@{n}) | A reflog selector for a prior HEAD position, counted by reference movements. |
+| `HEAD` | The current checked-out commit or symbolic reference to the current branch. |
+| `HEAD@{n}` | A reflog selector for a prior HEAD position, counted by reference movements. |
 | Unreachable commit | A commit that cannot be reached from the repository's current references. |
 | Rescue branch | A new branch name created to keep a recovered commit reachable. |
 | Object | A Git-stored object such as a commit, tree or blob. |
@@ -308,7 +308,7 @@ Inspect with `git reflog), verify a candidate with `git show), and create a resc
 
 1. What does the reflog record?
 2. How is `git reflog) different from `git log)?
-3. What does `HEAD@{2}) mean?
+3. What does `HEAD@{2}` mean?
 4. Why should you use a commit hash rather than an old reflog index after further commands?
 5. How can you inspect a candidate commit before recovering it?
 6. What command creates a rescue branch at a known commit?
@@ -323,8 +323,8 @@ Inspect with `git reflog), verify a candidate with `git show), and create a resc
 2. Log shows commits reachable from the selected history; reflog shows recent movements of local references.
 3. A HEAD position two reflog movements ago, not necessarily two commits ago.
 4. Reflog indexes can change as new entries are recorded; a commit hash identifies the candidate object.
-5. Use `git show --stat HASH) and inspect its message and content.
-6. `git branch rescue/name HASH).
+5. Use `git show --stat HASH` and inspect its message and content.
+6. `git branch rescue/name HASH`.
 7. No. It creates another reference to the commit.
 8. No. Reflogs are local to each repository.
 9. Usually not. Reflog records reference movements, not every uncommitted file edit.
