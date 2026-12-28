@@ -4,7 +4,7 @@
 > repository, as required by the Master Repository Transformation Programme
 > (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](./course_catalog.json).
 > Generated from `content/manifest.json` (2026-12-28) with
- > `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures publication remains pending.
+> `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures publication remains pending.
 
 **Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures remains a four-lesson Coming Soon stub until its database seed is applied.
 **Repository:** 38 course directories (28 already complete on site + 1 ready for publication + 3 coming-soon courses with real content + 6 unpublished volumes)
