@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">The main operators in a database query plan</title>
+  <desc id="svg-desc">An execution plan overview. Scan nodes retrieve raw rows at the bottom. Filters narrow rows. Nested loop, hash and merge joins combine inputs. Sort arranges rows, while HashAggregate or GroupAggregate calculates groups. A final Limit or result node returns the requested rows.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.title{font:700 28px Arial,sans-serif;fill:#0f172a}.subtitle{font:16px Arial,sans-serif;fill:#475569}.scan{fill:#eef2ff;stroke:#818cf8;stroke-width:2}.join{fill:#ecfeff;stroke:#22d3ee;stroke-width:2}.work{fill:#fff7ed;stroke:#fb923c;stroke-width:2}.result{fill:#ecfdf5;stroke:#34d399;stroke-width:2}.scanTitle{font:700 17px Arial,sans-serif;fill:#1e3a8a}.joinTitle{font:700 17px Arial,sans-serif;fill:#155e75}.workTitle{font:700 17px Arial,sans-serif;fill:#9a3412}.resultTitle{font:700 18px Arial,sans-serif;fill:#065f46}.body{font:14px Arial,sans-serif;fill:#334155}.small{font:12px Arial,sans-serif;fill:#475569}.arrow{fill:none;stroke:#64748b;stroke-width:3;marker-end:url(#arrow)}.label{font:700 13px Arial,sans-serif;fill:#475569}.soft{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="1000" rx="26"/>
+  <text class="title" x="48" y="52">The main jobs inside an execution plan</text>
+  <text class="subtitle" x="48" y="82">Rows are obtained at the bottom and processed by higher-level nodes.</text>
+
+  <rect class="result" x="590" y="125" width="320" height="90" rx="16"/>
+  <text class="resultTitle" x="750" y="162" text-anchor="middle">Final output</text>
+  <text class="body" x="750" y="190" text-anchor="middle">LIMIT / result rows</text>
+
+  <path class="arrow" d="M750 215 V260"/>
+  <rect class="work" x="540" y="270" width="420" height="105" rx="16"/>
+  <text class="workTitle" x="750" y="310" text-anchor="middle">Sort / Aggregate</text>
+  <text class="body" x="750" y="340" text-anchor="middle">ORDER BY • GROUP BY • SUM / COUNT</text>
+
+  <path class="arrow" d="M750 375 V425"/>
+  <rect class="join" x="540" y="435" width="420" height="115" rx="16"/>
+  <text class="joinTitle" x="750" y="478" text-anchor="middle">Join operation</text>
+  <text class="body" x="750" y="510" text-anchor="middle">Nested Loop • Hash Join • Merge Join</text>
+  <text class="small" x="750" y="533" text-anchor="middle">Combines matching rows from two inputs</text>
+
+  <path class="arrow" d="M645 550 V600 H360 V640"/>
+  <path class="arrow" d="M855 550 V600 H1140 V640"/>
+  <text class="label" x="480" y="590">Input A</text>
+  <text class="label" x="1015" y="590">Input B</text>
+
+  <rect class="scan" x="120" y="650" width="480" height="145" rx="16"/>
+  <text class="scanTitle" x="360" y="688" text-anchor="middle">Scan rows from source A</text>
+  <text class="body" x="360" y="720" text-anchor="middle">Seq Scan • Index Scan • Index Only Scan</text>
+  <text class="body" x="360" y="748" text-anchor="middle">Bitmap Index Scan + Bitmap Heap Scan</text>
+  <text class="small" x="360" y="775" text-anchor="middle">A Filter can remove rows after they are obtained</text>
+
+  <rect class="scan" x="900" y="650" width="480" height="145" rx="16"/>
+  <text class="scanTitle" x="1140" y="688" text-anchor="middle">Scan rows from source B</text>
+  <text class="body" x="1140" y="720" text-anchor="middle">Sequential or index-based access</text>
+  <text class="body" x="1140" y="748" text-anchor="middle">Rows may be filtered before or during a join</text>
+  <text class="small" x="1140" y="775" text-anchor="middle">The join receives rows from both inputs</text>
+
+  <rect class="soft" x="120" y="835" width="1260" height="105" rx="16"/>
+  <text class="scanTitle" x="150" y="872">Remember</text>
+  <text class="body" x="150" y="904">Operators can be arranged in different combinations. The planner selects a plan based on the query, data and estimated cost.</text>
+  <text class="small" x="150" y="926">This is a conceptual map, not a fixed plan that PostgreSQL uses for every query.</text>
+</svg>
