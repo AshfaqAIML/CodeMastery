@@ -29,6 +29,8 @@ By the end of this lesson, you should be able to:
 - Use marking guidance to plan targeted revision.
 
 ## Examination Instructions
+![The structure of the 100-mark mock final assessment](./02-mock-exam-structure.svg)
+
 
 | Item | Guidance |
 |---|---|
