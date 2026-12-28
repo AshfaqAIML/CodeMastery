@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+<title id="title">Visual Studio Code workbench map</title>
+<desc id="desc">A simplified editor layout shows the Activity Bar, Explorer side bar, editor area, bottom panel and status bar. Labels explain that navigation, code editing, terminal, problems, source control and debugging are available in one workbench.</desc>
+<rect width="1100" height="590" rx="24" fill="#f5f7fb"/>
+<text x="550" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14213d">The editor workbench at a glance</text>
+<rect x="75" y="88" width="950" height="430" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<rect x="75" y="88" width="950" height="34" rx="15" fill="#e9eef2"/>
+<text x="550" y="111" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">Project Workspace</text>
+<rect x="75" y="122" width="62" height="350" fill="#e8f1fb" stroke="#2c6e9b" stroke-width="1.5"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-size="13" fill="#174a6e">
+<text x="106" y="160">EXPLORER</text>
+<text x="106" y="211">SEARCH</text>
+<text x="106" y="262">GIT</text>
+<text x="106" y="313">DEBUG</text>
+<text x="106" y="364">EXTENSIONS</text>
+</g>
+<rect x="137" y="122" width="205" height="350" fill="#f0f6fc" stroke="#2c6e9b" stroke-width="1.5"/>
+<text x="239" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#174a6e">SIDE BAR</text>
+<text x="160" y="195" font-family="Arial,sans-serif" font-size="14" fill="#35566f">project/</text>
+<text x="177" y="224" font-family="Arial,sans-serif" font-size="14" fill="#35566f">src/</text>
+<text x="177" y="253" font-family="Arial,sans-serif" font-size="14" fill="#35566f">tests/</text>
+<text x="160" y="282" font-family="Arial,sans-serif" font-size="14" fill="#35566f">README.md</text>
+<text x="160" y="311" font-family="Arial,sans-serif" font-size="14" fill="#35566f">package.json</text>
+<rect x="342" y="122" width="683" height="246" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="342" y="122" width="683" height="40" fill="#e9eef2"/>
+<text x="683" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#334155">EDITOR AREA</text>
+<g font-family="Consolas,monospace" font-size="16" fill="#334155">
+<text x="385" y="207">function inspectProject() {</text>
+<text x="420" y="241">const status = getGitStatus();</text>
+<text x="420" y="275">return status;</text>
+<text x="385" y="309">}</text>
+</g>
+<rect x="342" y="368" width="683" height="104" fill="#fff4e5" stroke="#bb7a24" stroke-width="1.5"/>
+<text x="683" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#825117">BOTTOM PANEL</text>
+<text x="470" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#64471f">Terminal</text>
+<text x="680" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#64471f">Problems / Output</text>
+<text x="880" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#64471f">Debug Console</text>
+<rect x="75" y="472" width="950" height="46" rx="4" fill="#14213d"/>
+<text x="550" y="501" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff">STATUS BAR — branch, file language, position and workspace context</text>
+<text x="550" y="558" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#475569">The exact panel layout is customisable; learn each view's purpose, not only its position.</text>
+</svg>
