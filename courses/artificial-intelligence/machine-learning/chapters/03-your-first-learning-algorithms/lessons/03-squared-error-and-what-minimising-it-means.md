@@ -294,21 +294,21 @@ Complete the tasks:
 
 Residuals are 2, -2, 0 and -5. Squared errors are 4, 4, 0 and 25. Therefore:
 
-[
+\[
 SSE = 4 + 4 + 0 + 25 = 33
-]
+\]
 
-[
-MSE = 33/4 = 8.25
-]
+\[
+MSE = \frac{33}{4} = 8.25
+\]
 
-[
-MAE = (2+2+0+5)/4 = 2.25
-]
+\[
+MAE = \frac{2+2+0+5}{4} = 2.25
+\]
 
-[
-\(RMSE = \sqrt{8.25} \approx 2.87\)
-]
+\[
+RMSE = \sqrt{8.25} \approx 2.87
+\]
 
 Thursday's absolute error is 5, compared with Monday's 2. Squaring makes the difference even larger: 25 compared with 4. An organisation might report MAE because the typical absolute miss is easy to explain in the original target units, while RMSE highlights large misses more strongly.
 
