@@ -3,59 +3,196 @@ lesson_id: DATA-STRUCTURES-CH04-L03
 title: "List Algorithms: Reversal, Middle and Cycles"
 chapter_id: DATA-STRUCTURES-CH04
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: intermediate
+estimated_minutes: 65
 order: 3
 ---
 
 # List Algorithms: Reversal, Middle and Cycles
 
-## Lesson Overview
+## Why pointer algorithms matter
 
-Planned lesson 3 of 5 in Chapter 4 (Linked Lists in Depth) of Data Structures. Reverse a list, find its middle, and detect cycles with pointer techniques.
+A linked list is a useful place to practise algorithms in which every step changes what can be reached next. Three classic tasks are reversing links, finding the middle without counting first, and detecting a cycle.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this lesson, learners should be able to:
-- Reverse a list, find its middle, and detect cycles with pointer techniques.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+- Reverse a singly linked list iteratively.
+- Find its middle with slow and fast references.
+- Detect a cycle with Floyd's algorithm.
+- Find the cycle entry after a meeting.
+- Explain time and auxiliary-space costs.
 
-## Concepts to Be Explained
+## Reverse a chain
 
-- singly and doubly linked — define it on first use, in plain language, before using it further.
-- node chains — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+For 10 → 20 → 30 → null, the desired result is 30 → 20 → 10 → null. Maintain three references:
 
-## Teaching Sequence
+- previous: the already reversed part;
+- current: the node being processed;
+- following: the unprocessed remainder.
 
-1. Open by connecting to the previous lesson (Doubly Linked Lists): why today's topic matters.
-2. Introduce singly and doubly linked step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+![Reversal tracks previous, current and following before redirecting each next link.](./05-reversal-three-pointers.svg)
 
-## Examples and Demonstrations
+~~~python
+def reverse(head):
+    previous = None
+    current = head
+    while current is not None:
+        following = current.next
+        current.next = previous
+        previous = current
+        current = following
+    return previous
+~~~
 
-Learners implement singly and doubly linked lists and hand-trace every pointer update on paper.
- Demonstrations for this lesson focus on: Reverse a list, find its middle, and detect cycles with pointer techniques.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+Save following before changing current.next. Otherwise the unprocessed nodes can become unreachable. At the end, previous is the new head. The algorithm is O(n) time and O(1) extra space.
 
-## Practical Exercise
+## Find the middle with two speeds
 
-Work through a small, realistic example until you can reverse a list, find its middle, and detect cycles with pointer techniques — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Sentinels and Edge Cases).
+A **slow pointer** advances one link per loop; a **fast pointer** advances two. When fast cannot advance two more links, slow is at the middle.
 
-## Knowledge Check
+~~~python
+def middle_node(head):
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+    return slow
+~~~
 
-- Can you, in your own words and without notes, reverse a list, find its middle, and detect cycles with pointer techniques?
-- Restate singly and doubly linked in one sentence a total beginner would understand.
+![Slow advances one link while fast advances two; slow reaches the middle as fast reaches the end.](./06-slow-fast-middle.svg)
 
-## Expected Learning Outcome
+For an even number of nodes this convention returns the second middle. State the convention in an API because “the middle” is ambiguous for even lengths. Time O(n), extra space O(1).
 
-After this lesson the learner can reverse a list, find its middle, and detect cycles with pointer techniques, and is ready for Sentinels and Edge Cases.
+## Detect a cycle
 
-## References
+A **cycle** exists if following next eventually revisits a node rather than reaching null. Floyd's tortoise-and-hare algorithm uses slow and fast references. If no cycle exists, fast reaches null. If a cycle exists, fast gains on slow until they meet.
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+~~~python
+def has_cycle(head):
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False
+~~~
+
+Compare object identity, not stored values: two different nodes may contain equal values.
+
+![Fast and slow references move through a chain; in a cycle, the faster reference eventually catches the slower one.](./07-floyd-cycle-detection.svg)
+
+Time O(n), extra space O(1). A set of visited node identities is simpler for some learners but needs O(n) extra memory.
+
+## Find the cycle entry
+
+After a meeting proves that a cycle exists, reset one reference to head. Move both references one step at a time. They meet at the first node of the cycle.
+
+~~~python
+def cycle_entry(head):
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            seeker = head
+            while seeker is not slow:
+                seeker = seeker.next
+                slow = slow.next
+            return seeker
+    return None
+~~~
+
+Do not run the second phase unless the first phase found a meeting.
+
+## Runnable tests
+
+~~~python
+class Node:
+    def __init__(self, value):
+        self.value, self.next = value, None
+
+def build(values):
+    head = tail = None
+    for value in values:
+        node = Node(value)
+        if head is None: head = tail = node
+        else: tail.next = node; tail = node
+    return head
+
+def values_of(head):
+    out = []
+    while head is not None:
+        out.append(head.value); head = head.next
+    return out
+
+head = build([10, 20, 30, 40, 50])
+assert middle_node(head).value == 30
+assert values_of(reverse(head)) == [50, 40, 30, 20, 10]
+assert middle_node(build([1, 2, 3, 4])).value == 3
+head = build([7, 8, 9, 10])
+tail = head.next.next.next
+tail.next = head.next
+assert has_cycle(head)
+assert cycle_entry(head) is head.next
+assert not has_cycle(build([]))
+assert not has_cycle(build([1]))
+print("Pointer algorithm checks passed.")
+~~~
+
+## Edge cases and exercises
+
+| Input | Middle convention | Cycle? |
+|---|---|---|
+| Empty | null | No |
+| One node | That node | No, unless self-linked |
+| Two nodes | Second node | No |
+| Odd count | Exact centre | No |
+| Even count | Second centre | No |
+| Tail points to earlier node | Guard ordinary traversal | Yes |
+
+Exercises:
+1. Trace previous/current/following for A → B → C.
+2. How many slow advances occur for seven nodes?
+3. Create a tail-to-second-node cycle and find its entry.
+4. Explain why values cannot identify node equality.
+5. Compare Floyd's algorithm with a visited set.
+
+**Answer guidance:** Reversal grows the reversed prefix one node at a time. For seven nodes slow advances three times. Floyd uses O(1) extra space; a set uses O(n).
+
+## Common mistakes
+
+- Changing current.next before saving following.
+- Returning the old head after reversal.
+- Reading fast.next.next without checking fast.next.
+- Comparing values instead of identity.
+- Forgetting the even-length middle convention.
+- Traversing a cyclic list without a stopping rule.
+
+## Summary and terminology
+
+Reversal uses three references and takes O(n) time with O(1) extra space. Slow/fast references find the middle in one pass. Floyd's algorithm detects a cycle and locates its entry without storing visited nodes.
+
+| Term | Meaning |
+|---|---|
+| In-place | Modify the existing structure |
+| Slow/fast pointers | References advancing at different speeds |
+| Cycle | A chain that revisits a node |
+| Cycle entry | First node in the loop |
+| Floyd's algorithm | Cycle detection using two speeds |
+| Identity | Whether references point to the same object |
+| Auxiliary space | Extra memory beyond the input |
+
+## Knowledge check
+
+1. Why does reversal need three references?
+2. What does previous reference after the loop ends?
+3. Which middle is returned for even length?
+4. Why compare nodes by identity?
+5. State Floyd detection's time and extra-space costs.
+
+## Further reading
+
+- Open Data Structures: https://opendatastructures.org/
+- Cycle detection overview: https://en.wikipedia.org/wiki/Cycle_detection
