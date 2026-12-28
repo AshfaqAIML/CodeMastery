@@ -751,7 +751,7 @@ function rewriteLocalSvgImages(markdown: string, sourcePath: string): string {
     })
 }
 
-function loadLesson(lesson: any, chapterTitle: string) {
+function loadLesson(lesson: any, chapterTitle: string, chapterNumber: number) {
   if (lesson.legacySlug) {
     const legacy = legacyLessons.get(lesson.legacySlug)
     if (!legacy) throw new Error("Missing preserved legacy lesson: " + lesson.legacySlug)
@@ -788,7 +788,7 @@ function loadLesson(lesson: any, chapterTitle: string) {
     tags,
     learningObjectives: sectionItems(body, ["Learning objectives", "Learning Objectives"]),
     prerequisites: sectionItems(body, ["Prerequisites"]),
-    whereItFits: "Chapter " + lesson.chapterNumber + " — " + chapterTitle + ".",
+    whereItFits: "Chapter " + chapterNumber + " — " + chapterTitle + ".",
     keyTakeaways: sectionItems(body, ["Key takeaways", "Key Takeaways"]),
     selfAssessment: sectionItems(body, ["Knowledge assessment", "Knowledge check", "Knowledge Check"]),
   }
@@ -820,7 +820,6 @@ async function main() {
     },
   })
 
-  const expectedSlugs = new Set<string>()
   let preservedExisting = 0
   let insertedOrUpdated = 0
 
@@ -839,7 +838,6 @@ async function main() {
     })
 
     for (const lesson of module.tutorials) {
-      expectedSlugs.add(lesson.slug)
       const existing = await db.tutorial.findUnique({
         where: { subjectId_slug: { subjectId: subjectRecord.id, slug: lesson.slug } },
         select: { id: true, content: true },
