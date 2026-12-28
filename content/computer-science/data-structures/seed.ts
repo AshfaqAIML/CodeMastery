@@ -854,7 +854,7 @@ async function main() {
         continue
       }
 
-      const content = loadLesson(lesson, module.title.replace(/^Chapter \d+ — /, ""))
+      const content = loadLesson(lesson, module.title.replace(/^Chapter \d+ — /, ""), module.order)
       await db.tutorial.upsert({
         where: { subjectId_slug: { subjectId: subjectRecord.id, slug: lesson.slug } },
         create: {
