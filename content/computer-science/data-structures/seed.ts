@@ -9,7 +9,7 @@ const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 })
 
-const REPO_ROOT = resolve(import.meta.dir, "../../..")
+const REPO_ROOT = process.cwd()
 const SOURCE_BRANCH = "main"
 const RAW_BASE = "https://raw.githubusercontent.com/AshfaqAIML/CodeMastery/" + SOURCE_BRANCH + "/"
 
