@@ -96,6 +96,7 @@ import csv
 import json
 import platform
 from pathlib import Path
+from uuid import uuid4
 
 import sklearn
 from sklearn.datasets import make_classification
@@ -143,7 +144,7 @@ for run_number, c_value in enumerate([0.1, 1.0, 10.0], start=1):
     )
 
     record = {
-        "run_id": f"run-{run_number:03d}",
+        "run_id": f"run-{uuid4().hex[:8]}",
         "dataset_version": "synthetic-classification-v1",
         "model": "LogisticRegression",
         "parameters": json.dumps({
@@ -165,9 +166,12 @@ for run_number, c_value in enumerate([0.1, 1.0, 10.0], start=1):
 # Save the records as a table that spreadsheet software can open.
 fieldnames = list(run_records[0].keys())
 
-with run_log.open("w", newline="", encoding="utf-8") as file:
+write_header = not run_log.exists()
+
+with run_log.open("a", newline="", encoding="utf-8") as file:
     writer = csv.DictWriter(file, fieldnames=fieldnames)
-    writer.writeheader()
+    if write_header:
+        writer.writeheader()
     writer.writerows(run_records)
 
 for record in run_records:
