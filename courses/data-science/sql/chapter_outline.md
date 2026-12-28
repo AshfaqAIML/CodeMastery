@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 41 completed manuscripts, 3 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 44 completed manuscripts, 0 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -259,13 +259,13 @@ Learners who complete the course will be able to:
   - Continue into the DBMS or Data Science course with reasons.
 - **Concepts:** consolidated assessment; self-assessment; further study.
 - **Lessons:**
-  - 1. Consolidated Self-Assessment *(planned)*
-  - 2. Mock Final Assessment *(planned)*
-  - 3. Where SQL Takes You Next *(planned)*
+  - 1. Consolidated Self-Assessment *(completed)*
+  - 2. Mock Final Assessment *(completed)*
+  - 3. Where SQL Takes You Next *(completed)*
 - **Practical work:** Learners complete the consolidated assessment and grade it against written answer guidance.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 11 (Capstone Project)
-- **Expected competencies:** Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
+- **Expected competencies:** Can you review and evidence your SQL skills, complete a course-wide mock assessment, and choose a reasoned next learning path?
 
 ## Course Progression Map
 
