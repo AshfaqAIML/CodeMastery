@@ -1,22 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
-  <title id="title">Structure of the 100-point Machine Learning mock final</title>
-  <desc id="desc">The assessment contains three sections: 24 multiple-choice questions worth 48 points and sampling two questions from each of 12 chapters; six short answers worth 30 points; and one integrated case study worth 22 points. Total is 100 points over a suggested 90 minutes.</desc>
-  <rect x="18" y="18" width="1084" height="384" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
-  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">A balanced check of recall, explanation and applied judgement</text>
-  <g font-family="Arial, sans-serif" text-anchor="middle">
-    <rect x="55" y="110" width="450" height="190" rx="15" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
-    <text x="280" y="148" font-size="20" font-weight="700" fill="#17324e">Section A — Multiple choice</text>
-    <text x="280" y="186" font-size="30" font-weight="700" fill="#255986">48 points</text>
-    <text x="280" y="219" font-size="15" fill="#35506c">24 questions × 2 marks</text>
-    <text x="280" y="247" font-size="13" fill="#35506c">Two questions from each of 12 chapters</text>
-    <text x="280" y="273" font-size="13" fill="#35506c">Concepts and decisions</text>
-    <rect x="535" y="110" width="235" height="190" rx="15" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
-    <text x="652" y="148" font-size="18" font-weight="700" fill="#1c4936">Section B</text><text x="652" y="175" font-size="15" fill="#365e4b">Short answers</text>
-    <text x="652" y="219" font-size="30" font-weight="700" fill="#2e7657">30 points</text><text x="652" y="250" font-size="14" fill="#365e4b">6 questions × 5 marks</text><text x="652" y="274" font-size="13" fill="#365e4b">Explain and calculate</text>
-    <rect x="800" y="110" width="265" height="190" rx="15" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
-    <text x="932" y="148" font-size="18" font-weight="700" fill="#654315">Section C</text><text x="932" y="175" font-size="15" fill="#805c2e">Integrated case study</text>
-    <text x="932" y="219" font-size="30" font-weight="700" fill="#9a6724">22 points</text><text x="932" y="250" font-size="14" fill="#805c2e">1 applied scenario</text><text x="932" y="274" font-size="13" fill="#805c2e">Design and defend a workflow</text>
-  </g>
-  <rect x="290" y="330" width="540" height="42" rx="10" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/>
-  <text x="560" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#45326f">100 points total · suggested time: 90 minutes</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+<title id="title">Mock final examination structure</title><desc id="desc">A 100-mark examination: 48 marks for 24 multiple-choice questions, 30 marks for six short-answer questions and 22 marks for one integrated case study. Suggested duration: 90 minutes.</desc>
+<defs><style>.h{font:700 26px Arial,sans-serif;fill:#17324d}.t{font:20px Arial,sans-serif;fill:#29465e}.s{font:16px Arial,sans-serif;fill:#29465e}.a{fill:#dceaf5;stroke:#37627f;stroke-width:2}.b{fill:#e8eff5;stroke:#55788f;stroke-width:2}.c{fill:#f2f5f8;stroke:#71889a;stroke-width:2}</style></defs>
+<rect width="1000" height="470" rx="20" fill="#fff"/><text x="500" y="48" text-anchor="middle" class="h">100 marks · 90 minutes suggested</text>
+<rect x="80" y="110" width="403" height="86" rx="14" class="a"/><text x="105" y="145" class="h">Section A · 48 marks</text><text x="105" y="177" class="t">24 multiple-choice questions</text>
+<rect x="517" y="110" width="403" height="86" rx="14" class="b"/><text x="542" y="145" class="h">Section B · 30 marks</text><text x="542" y="177" class="t">6 short-answer questions</text>
+<rect x="80" y="230" width="840" height="86" rx="14" class="c"/><text x="105" y="265" class="h">Section C · 22 marks</text><text x="105" y="297" class="t">1 integrated case study: data, evaluation and responsible use</text>
+<rect x="80" y="355" width="840" height="28" rx="14" fill="#edf1f4"/><rect x="80" y="355" width="403.2" height="28" rx="14" fill="#6c91ad"/><rect x="483.2" y="355" width="252" height="28" fill="#92aabd"/><rect x="735.2" y="355" width="184.8" height="28" rx="14" fill="#bac9d4"/>
+<text x="80" y="425" class="s">48% concepts</text><text x="500" y="425" text-anchor="middle" class="s">30% explanation</text><text x="920" y="425" text-anchor="end" class="s">22% application</text></svg>
