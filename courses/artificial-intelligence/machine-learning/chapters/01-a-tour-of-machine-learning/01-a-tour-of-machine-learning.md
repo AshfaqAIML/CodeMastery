@@ -3,7 +3,7 @@ chapter_id: MACHINE-LEARNING-CH01
 chapter_number: 1
 title: "A Tour of Machine Learning"
 course_id: MACHINE-LEARNING
-status: in-progress
+status: completed
 difficulty: "beginner"
 order: 1
 ---
@@ -34,10 +34,12 @@ None — the course starts from zero. Each lesson below states its own starting 
 
 ## Chapter Concepts
 
-1. what learning means
-2. regression preview
-3. classification preview
-4. evaluation preview
+1. what learning means and when machine learning is appropriate
+2. the difference between rules, learning algorithms and trained models
+3. regression preview
+4. classification preview
+5. evaluation preview
+6. the course roadmap and study routine
 
 ## Lessons
 
