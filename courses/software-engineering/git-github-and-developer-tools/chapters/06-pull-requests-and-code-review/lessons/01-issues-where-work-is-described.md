@@ -252,7 +252,7 @@ Closes #42
 
 The number is an example. Replace it with the real issue number in the same repository. GitHub recognises closing keywords such as **Closes**, **Fixes** and **Resolves** when used in the right context. When the linked pull request is merged into the repository's default branch, GitHub can automatically close the issue.
 
-A simple mention such as "Related to #42" links the records but does not request automatic closure. Use a closing keyword only when the pull request really completes the issue. If the PR is merged into a different branch, do not assume that the issue will close at that moment.
+A simple mention such as "Related to #42" links the records but does not request automatic closure. GitHub interprets closing keywords only when the pull request targets the repository's default branch. A stacked PR whose base is another feature branch will not automatically close the issue, even when that PR is merged. In a stack, use a normal reference or manual link on the intermediate PR, then put the closing keyword on the final PR that targets the default branch and completes the issue.
 
 ## Issue etiquette and safe reporting
 
