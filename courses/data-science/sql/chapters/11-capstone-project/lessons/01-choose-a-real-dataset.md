@@ -161,7 +161,7 @@ CREATE TABLE sql_capstone.online_retail_raw (
 Then, in the psql terminal, run this client command on one line:
 
 ~~~sql
-\copy sql_capstone.online_retail_raw (invoice_no_text, stock_code_text, description_text, quantity_text, invoice_date_text, unit_price_text, customer_id_text, country_text) FROM 'C:/datasets/online_retail.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy sql_capstone.online_retail_raw (invoice_no_text, stock_code_text, description_text, quantity_text, invoice_date_text, unit_price_text, customer_id_text, country_text) FROM 'C:/datasets/online_retail.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 ~~~
 
 The backslash command is a psql command, not ordinary SQL. It reads the file from the computer running psql and sends the rows to PostgreSQL. A server-side COPY command reads a file from the database server's filesystem instead. Use the client-side command for this local exercise.
