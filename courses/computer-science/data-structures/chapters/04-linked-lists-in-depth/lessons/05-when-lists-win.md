@@ -3,60 +3,132 @@ lesson_id: DATA-STRUCTURES-CH04-L05
 title: "When Lists Win"
 chapter_id: DATA-STRUCTURES-CH04
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: beginner
+estimated_minutes: 45
 order: 5
 ---
 
 # When Lists Win
 
-## Lesson Overview
+## The honest comparison
 
-Planned lesson 5 of 5 in Chapter 4 (Linked Lists in Depth) of Data Structures. State the exact conditions under which a list beats an array and why they are rare.
+Linked lists are sometimes introduced as the answer to array insertion costs. That is incomplete. A linked list can insert after a node in O(1), but first finding that node may take O(n). Arrays often have better locality and less per-element overhead. Choose based on the complete workload.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this lesson, learners should be able to:
-- State the exact conditions under which a list beats an array and why they are rare.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+- Compare arrays and linked lists by operation.
+- Explain the condition behind constant-time insertion and deletion.
+- Identify workloads where lists may be appropriate.
+- Recognise when a deque or array is a better choice.
+- Defend a choice using complexity, memory and practical constraints.
 
-## Concepts to Be Explained
+## Complexity comparison
 
-- sentinel nodes — define it on first use, in plain language, before using it further.
-- node chains — define it on first use, in plain language, before using it further.
-- singly and doubly linked — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+| Operation | Dynamic array | Singly linked | Doubly linked |
+|---|---:|---:|---:|
+| Access by index | O(1) | O(n) | O(n) |
+| Search by value | O(n) | O(n) | O(n) |
+| Prepend | O(n) | O(1) | O(1) |
+| Append | O(1) amortised | O(1) with tail | O(1) with tail |
+| Insert after known node | O(n) shifts | O(1) | O(1) |
+| Remove known node | O(n) shifts | Needs predecessor | O(1) |
+| Traverse | O(n) | O(n) | O(n) |
+| Link fields | None per item in classic model | One | Two |
 
-## Teaching Sequence
+A singly linked list can remove a node in O(1) when its predecessor is already known. A doubly linked list can unlink a known node because it stores the previous link. Neither offers O(1) search by value.
 
-1. Open by connecting to the previous lesson (Sentinels and Edge Cases): why today's topic matters.
-2. Introduce sentinel nodes step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+## Where lists may win
 
-## Examples and Demonstrations
+Suppose an application already holds a reference to the current node and repeatedly inserts immediately before or after it. A doubly linked list can reconnect neighbouring nodes without shifting an array suffix.
 
-Learners implement singly and doubly linked lists and hand-trace every pointer update on paper.
- Demonstrations for this lesson focus on: State the exact conditions under which a list beats an array and why they are rare.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+![Array insertion shifts a suffix; linked insertion changes neighbouring references.](./10-array-versus-linked-insertion.svg)
 
-## Practical Exercise
+The advantage is conditional: the application must already have the node reference. Allocation cost, cache behaviour and memory overhead still matter.
 
-Work through a small, realistic example until you can state the exact conditions under which a list beats an array and why they are rare — then repeat it once from scratch, without help.
+## Where arrays often win
 
-## Knowledge Check
+- Frequent access by numeric position.
+- Large sequential scans.
+- Compact storage and predictable layout.
+- Append-heavy workloads supported by a dynamic array.
+- Small collections where shifting a few elements is inexpensive.
 
-- Can you, in your own words and without notes, state the exact conditions under which a list beats an array and why they are rare?
-- Restate sentinel nodes in one sentence a total beginner would understand.
+## Consider a deque
 
-## Expected Learning Outcome
+A **deque** (double-ended queue) supports adding and removing at both ends. If that is the actual requirement, a deque is often preferable to implementing a linked list yourself. Python provides collections.deque; C++ provides std::deque. Their internal layouts are implementation-specific.
 
-After this lesson the learner can state the exact conditions under which a list beats an array and why they are rare, and is ready for the chapter's knowledge check and the next chapter.
+~~~python
+from collections import deque
+tasks = deque(["review", "test"])
+tasks.appendleft("urgent")
+tasks.append("release")
+first = tasks.popleft()
+last = tasks.pop()
+print(first, last)
+~~~
 
-## References
+## Decision process
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+1. Frequent direct indexing? Prefer an array-like structure.
+2. Repeated full scans? Arrays often have better locality.
+3. Operations at both ends? Consider a deque.
+4. Stable node references and local relinking? A linked list may fit.
+5. Need to remove a known arbitrary node in constant time? A doubly linked list may help.
+6. Small collection? Prefer the simplest structure unless measurement shows a bottleneck.
+7. Need reference stability? Check the language container's exact guarantees.
+
+## Benchmark fairly
+
+A useful benchmark uses equivalent input, includes position-finding when the real workload requires it, tests several sizes, separates construction from the measured operation, repeats runs and reports a robust statistic. Big-O describes growth, not guaranteed wall-clock speed.
+
+A linked list may follow many scattered references and suffer cache misses. An array may shift values but do so in an optimised contiguous block. Measure the actual workload rather than selecting a winner from one complexity row.
+
+## Exercises
+
+1. A program repeatedly reads item 500,000. Which structure is natural?
+2. A scheduler adds and removes jobs at both ends. What should you consider?
+3. An editor holds node references and frequently inserts next to the current node. Which structure may help?
+4. Why is “linked-list insertion is O(1)” incomplete?
+5. Design a fair benchmark for insertion after a known position.
+
+**Answer guidance:** Use a dynamic array for repeated indexed access; consider a deque for both ends; consider a doubly linked list for local relinking around known nodes. A fair benchmark must state whether locating the insertion point is included.
+
+## Common mistakes
+
+- Choosing a linked list because it sounds more advanced.
+- Ignoring search cost before insertion.
+- Ignoring memory overhead and cache locality.
+- Confusing a deque with a linked list.
+- Assuming all language libraries use the same implementation.
+- Benchmarking only one input size.
+
+## Summary and terminology
+
+Linked lists can win when a program already has node references and frequently performs local insertion or deletion. Arrays usually win for indexing and scans; deques often fit operations at both ends.
+
+| Term | Meaning |
+|---|---|
+| Workload | Actual operations and their frequency |
+| Deque | Double-ended queue |
+| Stable reference | Reference remaining valid under specified modifications |
+| Local insertion | Insertion near an already identified node |
+| Cache miss | Requested data is absent from a cache level |
+| Iterator invalidation | Modification makes an iterator/reference unusable |
+| Amortised cost | Average cost over a sequence, accounting for occasional expensive work |
+
+## Chapter knowledge check
+
+1. Give one situation where a doubly linked list is useful.
+2. Why is array indexing O(1) but linked indexing O(n)?
+3. What condition makes linked insertion O(1)?
+4. When might a deque be preferable?
+5. Name two reasons arrays may outperform lists during traversal.
+6. What must a fair insertion benchmark include?
+7. Which structure suits a fixed-size grid and why?
+
+## Further reading
+
+- Python list and deque: https://docs.python.org/3/library/collections.html
+- C++ containers: https://en.cppreference.com/w/cpp/container
+- Open Data Structures: https://opendatastructures.org/
