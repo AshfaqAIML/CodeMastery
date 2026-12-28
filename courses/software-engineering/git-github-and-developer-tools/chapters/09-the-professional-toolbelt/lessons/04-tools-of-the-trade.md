@@ -74,10 +74,10 @@ The exact command depends on which runtimes are installed. A project may require
 
 Some projects include version hints or configuration files. Examples include:
 
-- `.python-version) for tools that manage Python versions.
-- `.nvmrc) or `package.json) engine requirements for Node.js projects.
-- `pom.xml) or Gradle configuration for Java projects.
-- `global.json) for selecting a .NET SDK.
+- `.python-version` for tools that manage Python versions.
+- `.nvmrc` or `package.json` engine requirements for Node.js projects.
+- `pom.xml` or Gradle configuration for Java projects.
+- `global.json` for selecting a .NET SDK.
 
 These files are project-specific instructions. They do not necessarily install the runtime automatically. If the required version is missing, use the project's approved installation or version-management process.
 
@@ -148,7 +148,7 @@ npm run lint
 npm test
 ~~~
 
-Do not assume these script names exist in every project. Read the project's `package.json) or README. Broad formatting can change many files; inspect the resulting Git diff before committing.
+Do not assume these script names exist in every project. Read the project's `package.json` or README. Broad formatting can change many files; inspect the resulting Git diff before committing.
 
 ## Tests and debugging tools
 
@@ -169,7 +169,7 @@ Do not report a test as passing if it was skipped, not run or failed. Record the
 
 ## GitHub CLI: GitHub from the terminal
 
-Git is a version-control tool. GitHub CLI, whose command is `gh), is a separate tool for interacting with GitHub from the command line.
+Git is a version-control tool. GitHub CLI, whose command is `gh`, is a separate tool for interacting with GitHub from the command line.
 
 It can help you:
 
@@ -209,13 +209,13 @@ gh pr view
 gh pr checks
 ~~~
 
-The commands use the current repository context when it can be detected. If you are outside a GitHub repository, specify the repository using the documented `--repo OWNER/NAME) option. You still need permission to access private repositories and perform write operations.
+The commands use the current repository context when it can be detected. If you are outside a GitHub repository, specify the repository using the documented `--repo OWNER/NAME` option. You still need permission to access private repositories and perform write operations.
 
-GitHub CLI complements Git; it does not replace `git status), `git commit) or `git push). Use Git for repository history and local changes, and `gh) for GitHub-specific issues, PRs, releases and workflow operations.
+GitHub CLI complements Git; it does not replace `git status`, `git commit` or `git push`. Use Git for repository history and local changes, and `gh` for GitHub-specific issues, PRs, releases and workflow operations.
 
 ## API clients and browser tools
 
-Developers often need to inspect an HTTP API. An **API client** sends requests and displays responses. Common options include command-line `curl), browser developer tools and dedicated API clients.
+Developers often need to inspect an HTTP API. An **API client** sends requests and displays responses. Common options include command-line `curl`, browser developer tools and dedicated API clients.
 
 A simple request to a public test endpoint might be:
 
@@ -223,7 +223,7 @@ A simple request to a public test endpoint might be:
 curl -I https://example.com
 ~~~
 
-The `-I) option requests response headers for an HTTP resource. The output can help you inspect status and headers, but it does not explain every application-level problem.
+The `-I` option requests response headers for an HTTP resource. The output can help you inspect status and headers, but it does not explain every application-level problem.
 
 Browser developer tools can inspect network requests made by a web page, view console messages, examine HTML and CSS, profile performance and debug JavaScript. Be careful with network captures: they can contain authentication cookies, personal data or private API responses. Do not share raw captures without sanitising them.
 
@@ -235,11 +235,11 @@ A **task runner** executes named commands in a predictable way. Project scripts 
 
 Examples include:
 
-- `npm run build), `npm test) and `npm run lint).
-- `make test) or `make build).
-- `python -m pytest).
-- `mvn test).
-- `dotnet test).
+- `npm run build`, `npm test` and `npm run lint`.
+- `make test` or `make build`.
+- `python -m pytest`.
+- `mvn test`.
+- `dotnet test`.
 
 The README should explain the expected commands and any prerequisites. Prefer a documented project script over an undocumented personal command copied into a team chat.
 
@@ -249,13 +249,13 @@ A task runner is only as reliable as its configuration. Inspect scripts before r
 
 Projects often need configuration values such as a port, database URL or external service endpoint. Keep **configuration** separate from the source code when it varies between machines or environments.
 
-A common local pattern uses a `.env) file, but the project must explain how it is loaded. A safe repository may contain:
+A common local pattern uses a `.env` file, but the project must explain how it is loaded. A safe repository may contain:
 
-- `.env.example) with placeholder values and descriptions.
-- `.env) with local values, excluded from Git.
+- `.env.example` with placeholder values and descriptions.
+- `.env` with local values, excluded from Git.
 - A documented secret-management approach for deployment and CI.
 
-Never commit real passwords, tokens, private keys or production connection strings. Add local secret files to `.gitignore) before they are created, then verify with Git status. If a secret is accidentally committed, deleting the line in a later commit does not make the old secret safe: it may remain in Git history, clones and logs. Revoke or rotate the secret first and follow the repository's incident process.
+Never commit real passwords, tokens, private keys or production connection strings. Add local secret files to `.gitignore` before they are created, then verify with Git status. If a secret is accidentally committed, deleting the line in a later commit does not make the old secret safe: it may remain in Git history, clones and logs. Revoke or rotate the secret first and follow the repository's incident process.
 
 ## Containers and other specialised tools
 
@@ -286,7 +286,7 @@ The best tool is not necessarily the newest or most popular. Consider reliabilit
 
 ## Worked example: inspect a Node project toolchain
 
-Open a Node project and read its README and package file. If a `package-lock.json) exists, the project may use npm with a lockfile.
+Open a Node project and read its README and package file. If a `package-lock.json` exists, the project may use npm with a lockfile.
 
 Check:
 
@@ -316,7 +316,7 @@ npm test
 npm run build
 ~~~
 
-Not every project defines all three scripts. Use the output from `npm run) and the README rather than assuming.
+Not every project defines all three scripts. Use the output from `npm run` and the README rather than assuming.
 
 If you are contributing to a GitHub repository, inspect your authentication and PR context:
 
@@ -385,7 +385,7 @@ Use project-managed versions and documented scripts. Keep local configuration se
 | Debugger | A tool for pausing program execution and inspecting state. |
 | API client | A tool for sending requests to an API and inspecting responses. |
 | Task runner | A tool that runs named commands or sequences consistently. |
-| GitHub CLI | GitHub's command-line tool, invoked as `gh). |
+| GitHub CLI | GitHub's command-line tool, invoked as `gh`. |
 | Container | An isolated package containing an application and its dependencies. |
 | Secret | Sensitive information such as a password, token or private key. |
 | Reproducible workflow | A documented process another developer can follow to produce the same expected results. |
