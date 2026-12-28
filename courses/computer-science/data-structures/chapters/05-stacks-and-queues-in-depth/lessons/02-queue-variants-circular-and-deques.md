@@ -130,6 +130,25 @@ Python collections.deque provides approximately O(1) operations at either end. M
 
 **Answer guidance:** After Exercise 1, logical order is C, D, E and size is 3. Physical slots may wrap, but logical order remains FIFO. A deque fits workloads where urgent items enter at the front while ordinary items arrive at the rear.
 
+## Extended walkthrough: circular-buffer state
+
+A circular queue keeps a fixed array and treats the final slot as adjacent to the first. When the rear reaches the final index, the next rear position wraps to index zero. The usual zero-based update is (index + 1) modulo capacity. This does not move the stored values; it changes how the next logical position is calculated.
+
+Consider a queue of capacity five. Enqueue A, B and C, then dequeue twice. The logical queue contains C, but the physical slots may still hold A and B in unused positions. If D, E and F are enqueued, the rear may wrap around and reuse those earlier slots. The queue's logical order is still C, D, E, F even though its physical indexes are not consecutive in increasing order.
+
+A reliable implementation chooses one rule for distinguishing empty and full states. One option stores a separate size counter. Empty means size is zero; full means size equals capacity. Another option leaves one slot unused so that front and rear equality can represent empty while the next rear position meeting front represents full. Either convention works if every operation uses it consistently.
+
+A deque extends the queue contract by allowing insertion and removal at both ends. This is useful for tasks such as maintaining a sliding window or supporting work that can be added to the front when it becomes urgent. It does not mean every operation in the middle is efficient; the main advantage concerns the two ends.
+
+## Additional practice: verify wraparound
+
+1. Draw a five-slot circular buffer after enqueueing A, B, C and dequeuing A, B.
+2. Enqueue D, E, F and show the physical index used for each item.
+3. State the logical front-to-rear order after the wraparound.
+4. Explain how the full/empty convention prevents overwriting an unremoved item.
+
+A circular queue should be tested with repeated wraparounds, not only one pass through the array. Include capacity one if your chosen design supports it, and test the exact transition between empty and full.
+
 ## Common mistakes
 
 - Confusing physical slot order with logical order.

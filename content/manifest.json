@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27",
+ "generatedAt": "2026-12-28",
  "description": "Machine-readable index of the CodeMastery content library. Complete courses live under content/<domain>/<slug>/; the base catalog (domains, stub subjects, base paths, achievements) is bootstrapped by prisma/seed.ts. Regenerate with: bun run content:manifest",
  "domains": [
   {
@@ -60,9 +60,9 @@
   "software-engineering",
   "web-development"
  ],
- "courseCount": 37,
+ "courseCount": 38,
  "catalogSubjectCount": 46,
- "totalLessons": 1703,
+ "totalLessons": 1762,
  "courses": [
   {
    "slug": "agentic-ai",
@@ -415,6 +415,22 @@
    "source": null,
    "sourceType": "docx (not committed)",
    "readme": "content/computer-science/cpp-for-dsa/README.md"
+  },
+  {
+   "slug": "data-structures",
+   "name": "Data Structures",
+   "tagline": "How data is organised — the heart of computer science.",
+   "category": "Data",
+   "order": 3,
+   "status": "COMPLETE",
+   "moduleCount": 14,
+   "tutorialCount": 59,
+   "dir": "content/computer-science/data-structures",
+   "seed": "content/computer-science/data-structures/seed.ts",
+   "courseConfig": "content/computer-science/data-structures/course.json",
+   "source": null,
+   "sourceType": "canonical-markdown",
+   "readme": "content/computer-science/data-structures/README.md"
   },
   {
    "slug": "logic-building-cpp",

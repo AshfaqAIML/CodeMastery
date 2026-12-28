@@ -122,6 +122,20 @@ Exercises:
 
 **Answer guidance:** The circular sequence is sentinel ⇄ 2 ⇄ 5 ⇄ 8 ⇄ sentinel. A circular traversal stops when current is sentinel. A size checker counts reachable real nodes and compares the result with size.
 
+## Extended design reasoning: sentinels simplify, but do not remove, rules
+
+A sentinel is a helper node that marks a boundary. It is not a real list element and should never be returned by a public iterator or included in the reported size. A dummy head gives the first real node a predecessor even when it is the first element. This means deletion can use a predecessor-based operation without a separate branch for deleting the head.
+
+A circular doubly linked sentinel takes this further. In an empty list, the sentinel's next and previous links point back to the sentinel itself. In a non-empty list, the sentinel.next is the first real node and sentinel.prev is the last. Each real node remains linked in both directions. This design allows insertion and deletion at either end to use the same local relinking routine.
+
+Traversal must use the sentinel as its stopping condition rather than checking for an empty link. A loop that waits for null will never terminate in a circular list. A public iterator should begin at sentinel.next and stop when it reaches the sentinel again. The size must count only real nodes.
+
+Boundary tests should focus on state transitions: empty to one item, one item to empty, two items to one, and repeated insertions followed by removals. These short sequences catch more defects than a long random test alone. You can also compare the custom list with a trusted Python list after every operation. The reference structure need not have the same implementation; it only needs to provide the expected sequence.
+
+## Additional practice: write invariants before methods
+
+Write down at least three rules before coding: the sentinel is never data, forward and backward links agree, and size equals the number of reachable real nodes. Then identify which operations may change each rule. This turns debugging into checking explicit conditions rather than guessing which pointer was missed.
+
 ## Common mistakes
 
 - Treating the sentinel as user data.

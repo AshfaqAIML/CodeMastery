@@ -1,5 +1,6 @@
 ---
 chapter_id: DATA-STRUCTURES-CH08
+course_id: DATA-STRUCTURES
 title: "Binary Search Trees and Balancing"
 status: completed
 lesson_count: 4

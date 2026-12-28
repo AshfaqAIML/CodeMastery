@@ -139,6 +139,25 @@ Test empty dequeue, a one-item queue, partial drain followed by new arrivals, al
 
 **Answer guidance:** The first three dequeued items are A, B and C; D remains last. Transfer only when outgoing is empty so older queued values stay ahead of newer ones. A compressed minimum history must store duplicate minimum occurrences, for example with a count.
 
+## Extended walkthrough: why the transfer is amortised
+
+A queue built from two stacks has an incoming stack and an outgoing stack. New values are pushed onto incoming. When a dequeue is requested and outgoing is empty, move every incoming value to outgoing by popping one stack and pushing the other. This reverses the order, so the oldest queued value ends up on top of outgoing.
+
+The important optimisation is to transfer only when outgoing is empty. If outgoing already contains older values, they must be removed first. Transferring again too early would reverse the order a second time and could make a newer item appear before an older one.
+
+A single dequeue can trigger a transfer of many items, so its worst-case cost is O(n). However, each item is pushed onto incoming once, transferred to outgoing at most once, and popped from outgoing at most once. Across a long sequence, the total number of these stack operations is proportional to the number of enqueued items. That is why the queue operations are amortised O(1), even though one particular dequeue may be expensive.
+
+A min stack uses a different idea. Alongside the values stack, maintain a second stack containing the minimum value seen at each depth. When a new value is pushed, compare it with the current minimum and push the smaller value onto the minimum stack. On pop, remove from both stacks. The minimum stack's top always answers the current minimum in O(1). If duplicate minima are allowed, the minimum stack must record duplicates too; otherwise popping one copy could incorrectly lose the minimum while another copy remains.
+
+## Additional practice: use an operation trace
+
+1. Enqueue 4, 7, 9 into the two-stack queue. Show incoming and outgoing.
+2. Dequeue once. Which stack receives the transferred values, and what is returned?
+3. Enqueue 12 while outgoing still contains items. Explain why no transfer happens yet.
+4. Push 5, 2, 2, 8 into a min stack. Record the values stack and minimum stack after each push, then pop twice.
+
+The trace should show both logical behaviour and internal state. That is how you verify the invariant rather than merely checking one final answer.
+
 ## Common mistakes
 
 - Transferring incoming while outgoing holds older values.

@@ -1,0 +1,22 @@
+{
+  "course": {
+    "slug": "data-structures",
+    "name": "Data Structures",
+    "tagline": "How data is organised — the heart of computer science.",
+    "description": "A complete beginner-to-advanced course covering arrays, linked lists, stacks, queues, hash tables, recursion, trees, binary search trees, balancing, heaps, priority queues, graphs, tries, probabilistic structures, disjoint sets and practical implementation. Includes 14 chapters and 59 lessons with exercises, diagrams, assessment and a build-from-scratch capstone.",
+    "icon": "Layers",
+    "color": "oklch(0.7 0.13 200)",
+    "category": "Data",
+    "order": 3,
+    "status": "COMPLETE"
+  },
+  "domain": "computer-science",
+  "codeLang": "python",
+  "defaultTags": [
+    "data-structures",
+    "algorithms",
+    "computer-science"
+  ],
+  "minutesDefault": 20,
+  "sourceType": "canonical-markdown"
+}

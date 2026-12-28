@@ -3,13 +3,13 @@
 > Master inventory of every course on the CodeMastery platform and in this
 > repository, as required by the Master Repository Transformation Programme
 > (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](./course_catalog.json).
-> Generated from `content/manifest.json` (2026-12-27) with
-> `bun scripts/build-course-catalog.ts`. Live-site state verified 2026-12-27.
+> Generated from `content/manifest.json` (2026-12-28) with
+> `bun scripts/build-course-catalog.ts`. Live-site state last verified 2026-12-27; Data Structures publication remains pending.
 
-**Live site:** 73 subjects (31 published course subjects + 42 pure catalog stubs),
-**Repository:** 37 course directories (28 COMPLETE + 3 COMING_SOON with real content + 6 unpublished volumes)
-+ 46 catalog stub entries,
-**Totals:** 79 catalog rows · 10 domains · 1703 lessons in course seeds.
+**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures remains a four-lesson Coming Soon stub until its database seed is applied.
+**Repository:** 38 course directories (28 already complete on site + 1 ready for publication + 3 coming-soon courses with real content + 6 unpublished volumes)
++ 46 base-catalog entries (5 overlaps with complete-course seeds; 41 pure stubs),
+**Totals:** 79 catalog rows · 10 domains · 1762 lessons in course seeds.
 
 ## Identification conventions
 
@@ -18,8 +18,7 @@
 - **Slug** — the subject slug exactly as used by the live API (`/api/subjects/<slug>`); never re-spelled.
 - **Website URL** — relative to the site base `https://code-mastery-inky.vercel.app`:
   the site is a single-page app; deep links use `/?s=<slug>` (+ `&t=<tutorial-slug>` for a lesson)
-- **Status** — `Completed` (>10 published tutorials, site status COMPLETE), `Coming Soon` (catalog stub),
-  `Coming Soon (unpublished volume)` (full manuscript in repo, intentionally not seeded).
+- **Status** — `Completed` (seeded and published on the live site), `Ready for publication` (full seed prepared, database seed pending), `Coming Soon` (catalog stub), or `Coming Soon (unpublished volume)` (full manuscript intentionally not seeded).
 - **Chapters/Lessons** — today the platform models content as subject → modules → tutorials.
   In the canonical `courses/` architecture a module maps to a chapter and a tutorial to a lesson.
 
@@ -66,7 +65,7 @@
 | `COMPUTER-SCIENCE-FOUNDATIONS` | Computer Science Foundations | computer-science | `computer-science-foundations` | Completed | 9 | 36 | Complete (seed only; DOCX source not committed) | `/?s=computer-science-foundations` · `/api/subjects/computer-science-foundations` | `content/computer-science/computer-science-foundations` | `courses/computer-science/computer-science-foundations` |
 | `CPP` | C++ | computer-science | `cpp` | Coming Soon | 1 | 2 | Intro stub only (2 intro lessons); full curriculum pending | `/?s=cpp` · `/api/subjects/cpp` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/computer-science/cpp` |
 | `CPP-FOR-DSA` | CPP For DSA | computer-science | `cpp-for-dsa` | Completed | 1 | 20 | Complete (seed only; DOCX source not committed) | `/?s=cpp-for-dsa` · `/api/subjects/cpp-for-dsa` | `content/computer-science/cpp-for-dsa` | `courses/computer-science/cpp-for-dsa` |
-| `DATA-STRUCTURES` | Data Structures | computer-science | `data-structures` | Coming Soon | 1 | 4 | Intro stub only (4 intro lessons); full curriculum pending | `/?s=data-structures` · `/api/subjects/data-structures` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/computer-science/data-structures` |
+| `DATA-STRUCTURES` | Data Structures | computer-science | `data-structures` | Ready for publication (database seed pending) | 14 | 59 | Complete canonical Markdown + idempotent database seed; 4 existing live introductions preserved | `/?s=data-structures` · `/api/subjects/data-structures` | `content/computer-science/data-structures` | `courses/computer-science/data-structures` |
 | `EMBEDDED-SYSTEMS-AND-IOT` | Embedded Systems & IoT | computer-science | `embedded-systems-and-iot` | Coming Soon | 1 | 1 | Intro stub only (1 intro lesson); full curriculum pending | `/?s=embedded-systems-and-iot` · `/api/subjects/embedded-systems-and-iot` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/computer-science/embedded-systems-and-iot` |
 | `JAVA` | Java | computer-science | `java` | Coming Soon | 1 | 2 | Intro stub only (2 intro lessons); full curriculum pending | `/?s=java` · `/api/subjects/java` | `prisma/seed-subjects-*.ts (base catalog)` | `courses/computer-science/java` |
 | `LOGIC-BUILDING-CPP` | Logic Building with C++ | computer-science | `logic-building-cpp` | Completed | 25 | 25 | Complete (live-site-export; seed + source) | `/?s=logic-building-cpp` · `/api/subjects/logic-building-cpp` | `content/computer-science/logic-building-cpp` | `courses/computer-science/logic-building-cpp` |
@@ -140,6 +139,15 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
 - **JavaScript** (web-development, 5 chapters / 54 lessons) — `javascript-mastery`
 - **JavaScript for Web Development Master Book** (web-development, 3 chapters / 35 lessons) — `javascript-web-development-master-book`
 
+## Ready for publication (1, prepared but not yet applied to the live database)
+
+- **Data Structures** (computer-science, 14 chapters / 59 lessons) — `data-structures`.
+  The 55 new canonical manuscripts are prepared for seeding. Its four original live
+  introductions (Arrays, Linked Lists, Stacks and Queues, Trees and Binary Search Trees)
+  are preserved by the seed without replacing their tutorial content, quizzes or learner
+  progress. Until the seed is run against the production database and the website is verified,
+  the public site should continue to be described as Coming Soon for this course.
+
 ## Unpublished volumes (6, complete manuscripts kept in the repository)
 
 - **AI From Scratch: Volume 1 - Foundations** (artificial-intelligence, 5 chapters / 52 lessons) — `ai-from-scratch-vol1-foundations`
@@ -152,7 +160,7 @@ Website paths resolve against the site base `https://code-mastery-inky.vercel.ap
 The live site instead shows the condensed single `ai-from-scratch` course (17 lessons).
 The volume seeds are preserved so the content is not lost. See `content/catalog.md`.
 
-## Coming-soon catalog stubs (42 pure stubs)
+## Coming-soon catalog stubs (41 pure stubs)
 
 Each stub shows on the live site as a coming-soon card with 1–5 introductory lessons;
 full curricula are designed per Prompt 03 of the transformation programme.
@@ -210,10 +218,10 @@ full curricula are designed per Prompt 03 of the transformation programme.
    `content/manifest.json`.
 2. **Repository-only courses.** The six `ai-from-scratch-vol1..6` volumes (403 lessons
    combined) exist as ready-to-run seeds but are not seeded into production.
-3. **Slug overlap (by design).** Four subjects exist both as catalog stub and full course:
-   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai`. The course
+3. **Slug overlap (by design).** Five subjects overlap between the base catalog and complete-course seed packages:
+   `operating-systems`, `system-design`, `software-engineering`, `agentic-ai` and `data-structures`. The course
    seed supersedes the stub's modules on seeding so the site shows the full course only.
-   `agentic-ai` additionally keeps the stub's base-catalog intro lesson (30+1).
+   `agentic-ai` additionally keeps the stub's base-catalog intro lesson (30+1). Data Structures has a prepared seed but remains Coming Soon until its database seed is applied.
 4. **Retired stub subjects (2026-12-27).** Five stubs were removed from site and repo,
    identified by lesson counts (near-duplicate names exist): `computer-fundamentals` (1),
    `python` (5), `javascript` (3), `computer-networks` (3) — computer-science domain — and
