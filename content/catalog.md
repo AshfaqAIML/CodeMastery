@@ -6,7 +6,7 @@
 
 **Live site totals:** 73 subjects · 1,191 tutorials · 32 learning paths · 12 domains
 (after the 2026-12-27 stub removal below; previously 78 subjects · 1,204 tutorials).
-**Repository totals:** 38 course seeds (28 already complete on site, 1 ready for publication, 3 coming-soon with content, 6 unpublished volumes) + 46 base-catalog subjects · 1,687 course-seed lessons + 75 base-catalog lessons.
+**Repository totals:** 39 course seeds (28 already complete on site, 2 ready for publication, 3 coming-soon with content, 6 unpublished volumes) + 46 base-catalog subjects · 1,735 course-seed lessons + 75 base-catalog lessons.
 
 ## Complete courses (published on the live site)
 
