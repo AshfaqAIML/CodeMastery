@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 1 completed manuscript; 43 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 3 completed manuscripts; 41 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -62,7 +62,7 @@ Learners who complete the course will be able to:
   - Explain how a database caches pages and why repeated reads are much faster.
 - **Concepts:** pages and files; record layout; disk vs memory; buffering.
 - **Lessons:**
-  - 1. From Files to Pages *(planned)*
+  - 1. From Files to Pages *(completed)*
   - 2. Rows and Records on Disk *(planned)*
   - 3. How Tables Live on Disk *(planned)*
   - 4. The Buffer Pool, Gently *(planned)*
