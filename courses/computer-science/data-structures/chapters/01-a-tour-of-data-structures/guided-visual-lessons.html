@@ -1,51 +1,142 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive real-time 3D data structure lessons with animated state transitions and synchronized explanations.">
-<title>Chapter 1 — Interactive 3D Data Structures</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081321">
+<meta name="description" content="A step-by-step isometric 3D data structures lab. Inspect arrays, linked lists, stacks, queues and trees as their operations unfold.">
+<title>Chapter 1 — A Tour of Data Structures | CodeMastery</title>
 <style>
-:root{color-scheme:dark;--bg:#091321;--panel:#101f31;--panel2:#14263b;--line:#263b52;--text:#e9f1fa;--muted:#9bb0c7;--blue:#48a5ed;--teal:#42c8b4;--gold:#ffc36b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% -30%,#1d3c59 0,#091321 58%);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #79c5ff;outline-offset:3px}
-header{padding:18px clamp(14px,3vw,38px);border-bottom:1px solid #263c54;background:#0a1726eF}.head{max-width:1600px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#78b8e8;font-weight:800}h1{font-size:clamp(21px,3vw,30px);margin:3px 0 0;line-height:1.2}.head p{margin:4px 0 0;color:var(--muted);font-size:13px}.mode{font-size:11px;color:#b6d6f0;border:1px solid #315474;border-radius:999px;padding:7px 11px;white-space:nowrap}
-.layout{max-width:1600px;margin:auto;padding:16px;display:grid;grid-template-columns:245px minmax(0,1fr) 300px;gap:14px;align-items:start}
-.panel{background:linear-gradient(155deg,#12243a,#0e1b2b);border:1px solid var(--line);border-radius:15px;box-shadow:0 18px 45px #0003}
-.sidebar{padding:13px;position:sticky;top:12px}.side-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#86a1bb;font-weight:800;margin:3px 7px 11px}.lesson{width:100%;display:flex;align-items:center;gap:10px;padding:10px 9px;margin:3px 0;text-align:left;border:1px solid transparent;border-radius:10px;color:var(--text);background:transparent}.lesson:hover{background:#1a3049}.lesson[aria-current=true]{background:#173754;border-color:#32658c}.num{width:28px;height:28px;border-radius:8px;background:#20364e;color:#a9c6df;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}.lesson[aria-current=true] .num{background:#277db8;color:white}.lname{font-size:12px;font-weight:700;line-height:1.3}.lmeta{font-size:10px;color:#91a8bf;margin-top:3px}
-.center{min-width:0}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 2px 10px}.lesson-title{font-size:20px;font-weight:800}.step-count{font-size:11px;color:#a9c0d6;border:1px solid #304860;border-radius:999px;padding:6px 10px;white-space:nowrap}
-.viewport{height:min(65vh,650px);min-height:400px;position:relative;overflow:hidden;border:1px solid #2a4763;border-radius:16px;background:radial-gradient(ellipse at 50% 43%,#203d58 0,#10243a 44%,#091625 100%);box-shadow:0 22px 55px #0005}
-#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%;outline:none}
-.hud{position:absolute;pointer-events:none;z-index:2}.hud.top-left{top:13px;left:14px}.hud.top-right{top:13px;right:14px;text-align:right}.scene-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#8fb9dc;font-weight:800}.scene-name{font-size:14px;font-weight:800;margin-top:2px}.hint{font-size:10px;color:#a8bfd3;margin-top:3px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#c2d4e5}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot);margin-right:5px}
-.view-controls{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:3}.view-controls button{background:#0b1929c9;color:#cde2f5;border:1px solid #42617d;border-radius:8px;padding:6px 9px;font-size:10px}
-.scene-tip{position:absolute;bottom:13px;left:14px;color:#9cb6cd;font-size:10px;pointer-events:none}
-.stepbar{margin-top:10px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.dot{width:8px;height:8px;border:0;border-radius:9px;background:#3b526a;padding:0}.dot[aria-current=step]{width:23px;background:#43a8ed}.buttons{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #36516c;background:#172c42;color:#d7e7f6;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}.btn:hover{background:#24425f}.btn.primary{background:#237bb5;border-color:#3995d1;color:white}.btn:disabled{opacity:.35;cursor:not-allowed}
-.rail{padding:17px;position:sticky;top:12px}.rail-kicker{font-size:10px;color:#6fb7ed;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.rail h2{font-size:21px;line-height:1.2;margin:7px 0 11px}.rail p{color:#c1d0df;font-size:13px;margin:0}.insight{border:1px solid #2d4a64;background:#142a40;border-radius:11px;padding:11px;margin-top:13px}.insight strong{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8bb9dc}.insight p{font-size:12px;margin-top:5px}.takeaway{border-color:#28665f;background:#102f34}.takeaway strong{color:#66d3be}.code{font:11px/1.6 ui-monospace,Consolas,monospace;color:#bfe4ff;background:#091624;border:1px solid #253e56;border-radius:9px;padding:10px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.step-strip{margin-top:12px;display:flex;gap:7px;overflow-x:auto;padding:3px 1px 8px}.step-chip{flex:none;border:1px solid #2b435b;background:#102136;color:#a9c1d7;border-radius:8px;padding:7px 10px;font-size:10px}.step-chip[aria-current=step]{border-color:#438fc3;background:#173a58;color:#e2f3ff}
-.footer{max-width:1600px;margin:0 auto;padding:0 18px 18px;color:#7892aa;font-size:10px;display:flex;justify-content:space-between;gap:10px}
-@media(max-width:1120px){.layout{grid-template-columns:205px minmax(0,1fr)}.rail{grid-column:2;position:static}.sidebar{grid-row:1/3}.viewport{height:55vh}}
-@media(max-width:720px){.head{align-items:flex-start}.mode{display:none}.layout{grid-template-columns:1fr;padding:10px}.sidebar{position:static}.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.lesson{margin:0}.rail{grid-column:auto}.viewport{height:54vh;min-height:330px}.stepbar{align-items:flex-start;flex-direction:column}.toolbar{align-items:flex-start}.footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#081321;--panel:#0d1c2d;--panel2:#11243a;--line:#233b52;--text:#eaf2fb;--muted:#91a7be;--blue:#55b5f5;--teal:#43cfb5;--gold:#ffc56d;--violet:#a995ef}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 48% -24%,#183550 0,transparent 56%),#081321}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #8bd0ff;outline-offset:3px}
+.topbar{height:74px;border-bottom:1px solid #20364d;background:#091726eF;display:flex;align-items:center;padding:0 22px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:220px}
+.brand-mark{width:34px;height:34px;border:1px solid #356387;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#183957,#10243a);color:#8bd2ff;font-weight:900;font-size:17px}
+.brand-name{font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.brand-sub{font-size:10px;color:#8fa7bf}
+.top-title{flex:1;min-width:0}
+.eyebrow{font-size:10px;color:#7cbbe7;letter-spacing:.15em;text-transform:uppercase;font-weight:850}
+h1{font-size:19px;line-height:1.2;margin:2px 0 0}
+.top-actions{display:flex;align-items:center;gap:8px}
+.status{border:1px solid #2b536e;background:#102b41;color:#a9d9fa;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.icon-btn{width:34px;height:34px;border:1px solid #30475f;border-radius:9px;background:#102137;color:#c4d8e9;font-size:15px}
+.layout{max-width:1760px;margin:0 auto;padding:14px;display:grid;grid-template-columns:220px minmax(480px,1fr) 315px;gap:13px;align-items:stretch;min-height:calc(100vh - 74px)}
+.panel{background:linear-gradient(155deg,#102238,#0c1929);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 42px #0003}
+.curriculum{padding:13px;align-self:start;position:sticky;top:13px}
+.section-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#88a4bd;font-weight:850;margin:3px 7px 12px}
+.lesson-list{display:flex;flex-direction:column;gap:4px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text)}
+.lesson:hover{background:#152c43}
+.lesson[aria-current=true]{background:#173653;border-color:#326c96}
+.lesson-no{width:29px;height:29px;flex:none;border-radius:8px;background:#1b3148;color:#9dbbd5;display:grid;place-items:center;font-size:11px;font-weight:850}
+.lesson[aria-current=true] .lesson-no{background:#277db8;color:#fff}
+.lesson-name{font-size:11px;font-weight:780;line-height:1.3}
+.lesson-meta{font-size:9px;color:#8da6bf;margin-top:3px}
+.curriculum-foot{border-top:1px solid #263d52;margin-top:12px;padding:12px 6px 2px;color:#7e98b1;font-size:10px}
+.main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 3px}
+.stage-heading{min-width:0}
+.stage-kicker{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#83b6dc;font-weight:850}
+.stage-title{font-size:17px;font-weight:850;line-height:1.2;margin-top:2px}
+.stage-count{border:1px solid #2d4b65;border-radius:9px;padding:6px 10px;font-size:10px;color:#b1c7db;white-space:nowrap}
+.viewport{position:relative;min-height:420px;height:min(57vh,610px);overflow:hidden;border:1px solid #29445e;border-radius:15px;background:radial-gradient(ellipse at 50% 37%,#213e57 0,#10243a 57%,#0a1827 100%);box-shadow:0 22px 60px #0005}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+.stage-top{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.stage-tag{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#8cb9db;font-weight:850}
+.stage-caption{font-size:13px;font-weight:850;margin-top:3px;text-shadow:0 2px 7px #07121d}
+.scene-chip{padding:5px 9px;border:1px solid #46627c;border-radius:999px;background:#0a1927b8;color:#c3d9eb;font-size:9px;font-weight:800}
+.stage-bottom{position:absolute;z-index:2;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
+.stage-hint{font-size:9px;color:#a1b8ce;text-shadow:0 1px 4px #07121d}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:9px;color:#bdd0e2}
+.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px}
+.stage-controls{position:absolute;z-index:3;right:12px;top:54px;display:flex;flex-direction:column;gap:5px}
+.stage-controls button{width:31px;height:29px;border:1px solid #405e78;border-radius:8px;background:#091a2acb;color:#c9deef;font-size:12px}
+.stage-error{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:#ffd49b;background:#081321}
+.stepper{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.stepper-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.step-caption{font-size:10px;color:#9eb5ca}
+.progress-line{height:3px;background:#233b52;border-radius:9px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#319add,#43c9b3);transition:width .25s}
+.step-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.step-dots{display:flex;gap:5px;flex-wrap:wrap}
+.step-dot{width:23px;height:23px;border:1px solid #314b64;border-radius:7px;background:#12263b;color:#94abc0;font-size:9px}
+.step-dot[aria-current=step]{background:#1a4d71;border-color:#4ca8df;color:#fff}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid #35516b;border-radius:8px;padding:7px 10px;background:#172d44;color:#d5e5f3;font-size:10px;font-weight:800}
+.btn:hover{background:#25445f}
+.btn.primary{background:#237eb7;border-color:#368fc6;color:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.step-titles{display:flex;gap:6px;overflow:auto;padding:0 0 2px}
+.step-title-btn{flex:none;border:1px solid #2a435b;border-radius:7px;padding:6px 8px;background:#0e2033;color:#a7bfd3;font-size:9px}
+.step-title-btn[aria-current=step]{background:#173b58;border-color:#3e83b3;color:#e8f6ff}
+.rail{padding:16px;align-self:stretch;display:flex;flex-direction:column;gap:13px}
+.rail-kicker{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#68b9ed;font-weight:850}
+.rail h2{font-size:20px;line-height:1.2;margin:4px 0 0}
+.rail p{font-size:12px;color:#c1d0df;margin:0}
+.rail-section{border:1px solid #2b455f;background:#122940;border-radius:10px;padding:11px}
+.rail-section strong{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#8ebde0;margin-bottom:5px}
+.rail-section p{font-size:11px;color:#c1d0df}
+.rail-section.takeaway{border-color:#28655d;background:#103039}
+.rail-section.takeaway strong{color:#74d9c5}
+.code{font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#bce4ff;background:#081725;border:1px solid #28435c;border-radius:9px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.quiz{border:1px solid #3e385f;background:#171f38;border-radius:10px;padding:11px;margin-top:auto}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quiz-head strong{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#c4b6ff}
+.quiz-question{font-size:11px;color:#e0e7f3;margin:7px 0}
+.quiz-answer{display:none;font-size:11px;color:#c5eadd;border-top:1px solid #3c4c62;padding-top:8px;margin-top:8px}
+.quiz-answer.show{display:block}
+.quiz .btn{padding:6px 9px;font-size:9px}
+.selection{font-size:10px;color:#8ea8c0;min-height:32px;border-top:1px solid #243b51;padding-top:10px}
+.footer{max-width:1760px;margin:0 auto;padding:0 18px 13px;color:#718aa3;font-size:9px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:1180px){.layout{grid-template-columns:190px minmax(400px,1fr)}.rail{grid-column:2;display:grid;grid-template-columns:1fr 1fr}.rail-kicker,.rail h2,.rail>p,.quiz,.selection{grid-column:1/-1}.viewport{height:54vh}}
+@media(max-width:760px){.topbar{height:auto;min-height:65px;padding:10px 12px}.brand{min-width:auto}.brand-sub,.status{display:none}.layout{display:flex;flex-direction:column;padding:9px;min-height:0}.curriculum{position:static}.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lesson{padding:7px}.stage-head{align-items:flex-start}.viewport{height:52vh;min-height:330px}.rail{display:flex}.footer{padding:0 12px 12px;flex-direction:column}.step-actions{align-items:flex-start;flex-direction:column}.buttons{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="head"><div><div class="eyebrow">CodeMastery · Data Structures · Chapter 01</div><h1>A Tour of Data Structures</h1><p>Watch data structures take shape in a real-time interactive 3D workbench.</p></div><div class="mode">REAL-TIME 3D · DRAG TO ORBIT · SCROLL TO ZOOM</div></div></header>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">C</div><div><div class="brand-name">CodeMastery</div><div class="brand-sub">Computer Science · Data Structures</div></div></div>
+  <div class="top-title"><div class="eyebrow">Chapter 01 · Foundations</div><h1>A Tour of Data Structures</h1></div>
+  <div class="top-actions"><span class="status">ISOMETRIC 3D LAB</span><button class="icon-btn" id="fullscreen" title="Fullscreen stage" aria-label="Fullscreen stage">⛶</button></div>
+</header>
 <div class="layout">
-<aside class="panel sidebar"><div class="side-title">Chapter lessons</div><div class="lesson-list" id="lessonNav"></div></aside>
-<main class="center">
-<div class="toolbar"><div class="lesson-title" id="lessonTitle">What Is a Data Structure?</div><div class="step-count" id="stepCount">STEP 1 / 6</div></div>
-<section class="viewport" aria-label="Interactive 3D data structure visualization">
-<div id="stage"></div>
-<div class="hud top-left"><div class="scene-label" id="sceneType">3D VISUALIZATION</div><div class="scene-name" id="sceneTitle">Information becomes structure</div><div class="hint">Perspective scene · conceptual model</div></div>
-<div class="hud top-right"><div class="legend"><span style="--dot:#4ba9ef">Data</span><span style="--dot:#48c6b2">Links</span><span style="--dot:#ffc36b">Active</span></div></div>
-<div class="scene-tip">Drag to rotate · scroll to zoom · click a 3D object to inspect</div>
-<div class="view-controls"><button id="resetView">Reset view</button><button id="focusView">Focus scene</button></div>
-</section>
-<div class="panel stepbar"><div class="dots" id="dots"></div><div class="buttons"><button class="btn" id="prev">← Previous</button><button class="btn" id="replay">↺ Replay</button><button class="btn" id="play">▶ Play</button><button class="btn primary" id="next">Next →</button></div></div>
-<div class="step-strip" id="stepStrip"></div>
-</main>
-<aside class="panel rail" aria-live="polite"><div class="rail-kicker" id="goal">Learning objective</div><h2 id="stepTitle">The same data can be organised in different ways</h2><p id="explanation"></p><div class="insight"><strong>Look closely</strong><p id="notice"></p></div><div class="insight takeaway"><strong>Key takeaway</strong><p id="takeaway"></p></div><pre class="code" id="code" hidden></pre></aside>
+  <aside class="panel curriculum">
+    <div class="section-label">Chapter lessons</div>
+    <nav class="lesson-list" id="lessonNav" aria-label="Chapter lessons"></nav>
+    <div class="curriculum-foot">30 guided steps · 6 lessons<br>One visual action at a time</div>
+  </aside>
+  <main class="main">
+    <div class="stage-head"><div class="stage-heading"><div class="stage-kicker" id="lessonKicker">LESSON 01 · FOUNDATIONS</div><div class="stage-title" id="lessonTitle">What Is a Data Structure?</div></div><div class="stage-count" id="stepCount">STEP 1 / 5</div></div>
+    <section class="viewport" aria-label="Interactive isometric 3D data structure stage">
+      <div id="stage"></div>
+      <div class="stage-top"><div><div class="stage-tag" id="sceneType">CONCEPT MODEL</div><div class="stage-caption" id="sceneTitle">From loose data to an organised structure</div></div><div class="scene-chip">LIVE 3D SCENE</div></div>
+      <div class="stage-controls"><button id="cameraReset" title="Reset camera" aria-label="Reset camera">⌂</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">＋</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button></div>
+      <div class="stage-bottom"><div class="stage-hint">Drag to orbit · scroll to zoom · click a component to inspect</div><div class="legend"><span style="--c:#55b5f5">Data</span><span style="--c:#43cfb5">Links</span><span style="--c:#ffc56d">Active</span></div></div>
+      <div class="stage-error" id="stageError" role="alert">The 3D renderer could not start. Check that WebGL is enabled and that the Three.js CDN is reachable.</div>
+    </section>
+    <section class="panel stepper" aria-label="Lesson timeline">
+      <div class="stepper-top"><div class="step-caption" id="stepCaption">Step 1 · Identify the information</div><div class="step-caption" id="progressText">1 of 30 chapter steps</div></div>
+      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="step-actions"><div class="step-dots" id="stepDots"></div><div class="buttons"><button class="btn" id="previous">← Back</button><button class="btn" id="replay">↺ Replay</button><button class="btn" id="play">▶ Play</button><button class="btn primary" id="next">Next →</button></div></div>
+      <div class="step-titles" id="stepTitles"></div>
+    </section>
+  </main>
+  <aside class="panel rail" aria-live="polite">
+    <div><div class="rail-kicker" id="objective">LEARNING OBJECTIVE</div><h2 id="stepTitle">Identify the data before choosing how to store it</h2></div>
+    <p id="explanation">A program begins with information it needs to store and use.</p>
+    <div class="rail-section"><strong>Watch the mechanism</strong><p id="observation">Notice how the scene changes as the information is organised.</p></div>
+    <div class="rail-section takeaway"><strong>Remember</strong><p id="takeaway">A data structure organises data and supports operations.</p></div>
+    <pre class="code" id="code" hidden></pre>
+    <div class="selection" id="selection">Select a 3D object to inspect its role.</div>
+    <div class="quiz"><div class="quiz-head"><strong>Check your understanding</strong><button class="btn" id="reveal">Reveal answer</button></div><div class="quiz-question" id="question">What changes when the same data is organised differently?</div><div class="quiz-answer" id="answer">The values can stay the same while the relationships and supported operations change.</div></div>
+  </aside>
 </div>
-<footer><span>Keyboard: ← / → navigate · Space play/pause · R replay · 0 reset camera</span><span>Three-dimensional teaching model · not a physical memory or hardware trace</span></footer>
+<footer class="footer"><span>Keyboard: ← / → steps · Space play/pause · R replay · 0 reset camera</span><span>Conceptual teaching model · simplified representations, not a memory trace</span></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -53,94 +144,342 @@ header{padding:18px clamp(14px,3vw,38px);border-bottom:1px solid #263c54;backgro
 "use strict";
 const lessons=[
 {id:"concept",title:"What Is a Data Structure?",steps:[
-["Information without organisation","Recognise the data","Programs work with values such as marks, names and orders. Before choosing a structure, identify what information must be stored and what the program needs to do with it.","Notice the separate values are not yet arranged to support a particular access pattern.","Data is information; a data structure organises that information.","raw"],
-["One dataset, different structures","Understand organisation","The same four marks can be placed in indexed slots, connected as nodes, or arranged according to a processing rule. The values remain unchanged while the organisation changes.","The shape of the structure determines how the program reaches an item.","A data structure is an organisation of data and the operations it supports.","forms"],
-["Operations give the structure a job","Name the operations","Programs access positions, search for values, insert or delete items, update values and traverse collections. A useful structure makes the required operations possible.","Watch how the highlighted item is selected, changed or visited.","Access, search, insert, delete, update and traverse are core operations.","ops"],
-["Every structure has trade-offs","Connect operations and cost","A structure is not judged only by what it stores. We also consider the time and memory needed for its common operations. A fast operation may come with a slower alternative operation.","A good design depends on which operations happen most often.","Choose structures by their workload and constraints, not by appearance.","trade"],
-["Meet the main families","Preview the course","Arrays use indexed positions, linked lists use references, stacks and queues enforce removal order, and trees represent hierarchy. These are different tools for different jobs.","Each model has a different geometry and relationship between elements.","There is no universally best data structure.","families"],
-["Choose for the work","Make a first design decision","If a program frequently reads a value by its numbered position, an array is a natural first candidate. If the workload changes, the best choice may change too.","Connect the workload to the structure that supports it.","Start with the operations; then select a suitable structure.","choice"]
+{title:"Start with information",objective:"Identify the data",text:"A program works with values such as marks, names and orders. Before choosing a structure, identify what information must be stored and what the program needs to do with it.",watch:"The loose values are present, but they do not yet have an access rule or a useful relationship.",take:"Data is information. A data structure gives that information an organisation.",mode:"loose",question:"What is missing when values are stored without an organisation?",answer:"A clear arrangement and rules for reaching, changing or processing the values."},
+{title:"Give the values an arrangement",objective:"Understand organisation",text:"The same four marks can be placed in indexed slots, connected as nodes, or arranged according to a processing rule. The values remain unchanged while the organisation changes.",watch:"Compare the same values in a row, a chain and a hierarchy. Each arrangement creates different relationships.",take:"A data structure is an organisation of data and the operations it supports.",mode:"forms",question:"Do the values have to change when the structure changes?",answer:"No. The same values can be represented using different organisations."},
+{title:"Operations give it a job",objective:"Name the operations",text:"Programs access positions, search for values, insert or delete items, update values and traverse collections. A useful structure makes the required operations possible.",watch:"The active marker demonstrates access, search and traversal as distinct actions.",take:"Access, search, insert, delete, update and traverse are common data operations.",mode:"operations",question:"Which operation visits every element one by one?",answer:"Traversal."},
+{title:"Every structure has trade-offs",objective:"Connect operations and cost",text:"A structure is not judged only by what it stores. We also consider the time and memory needed for its common operations. A fast operation may come with a slower alternative operation.",watch:"The comparison highlights fast indexed access, reference traversal and extra storage for links.",take:"Choose structures by their workload and constraints, not by appearance.",mode:"tradeoffs",question:"Is one data structure best for every workload?",answer:"No. Each structure has trade-offs, so the best choice depends on the operations and constraints."},
+{title:"Choose for the work",objective:"Make a first design decision",text:"If a program frequently reads a value by its numbered position, an array is a natural first candidate. If the workload changes, the best choice may change too.",watch:"Follow the request from the workload card to the candidate structure that supports it.",take:"Start with the operations; then select a suitable structure.",mode:"choose",question:"What should you identify before choosing a data structure?",answer:"The data, the operations the program performs, their frequency and the constraints."}
 ]},
 {id:"arrays",title:"Arrays",steps:[
-["A contiguous row of elements","Understand array layout","An array stores ordered elements in indexed positions. In the conventional low-level model, its elements occupy adjacent memory locations.","The slots are contiguous and each position has an index.","An array provides position-based access to an ordered sequence.","array"],
-["Index identifies a position","Understand zero-based indexing","Index zero refers to the first element. Index three refers to the fourth element. The index is a position, not the value held in that position.","The selected slot is reached directly using its index.","For n elements, valid zero-based indices are 0 through n − 1.","index"],
-["Calculate an element address","Understand address calculation","For fixed-size elements, the address of element i can be calculated from the base address and the element size: base + i × element_size.","Only the index and element size are needed in this simplified model.","Known-index access is O(1) in the conventional array model.","address","address(i) = base + i × element_size"],
-["Insert by shifting","See why middle insertion costs","To insert into the middle, later elements move to open a slot. Inserting near the front can require moving many values, making the operation O(n) in the worst case.","Watch the suffix move right before the new value occupies the gap.","Direct access is fast; middle insertion is not.","shift"],
-["Dynamic array capacity","Separate length and capacity","A dynamic array keeps spare capacity. When it becomes full, it allocates a larger block and copies existing elements. One resize is expensive, but appends are O(1) amortised over a long sequence.","The array temporarily moves to a larger storage block.","Capacity is allocated space; length is the number of stored elements.","resize"]
+{title:"A contiguous row of elements",objective:"Understand array layout",text:"An array stores ordered elements in indexed positions. In the conventional low-level model, its elements occupy adjacent memory locations.",watch:"Every cell sits next to the previous cell in one contiguous block. The index labels are positions, not values.",take:"An array provides position-based access to an ordered sequence.",mode:"array",question:"What does contiguous mean in this array model?",answer:"The element storage locations sit next to one another in a continuous region."},
+{title:"Index identifies a position",objective:"Understand zero-based indexing",text:"Index zero refers to the first element. Index three refers to the fourth element. The index is a position, not the value held in that position.",watch:"The highlighted position is selected directly; no earlier cell must be visited.",take:"For n elements, valid zero-based indices are 0 through n − 1.",mode:"index",question:"Which element is stored at index 3?",answer:"The fourth element, because indexing starts at zero."},
+{title:"Calculate an element address",objective:"Understand address calculation",text:"For fixed-size elements, the address of element i can be calculated from the base address and the element size: base + i × element_size.",watch:"The address lane combines a base location with an index-based offset.",take:"Known-index access is O(1) in the conventional array model.",mode:"address",code:"address(i) = base + i × element_size",question:"What two values determine the offset from the base address?",answer:"The index and the size of each element."},
+{title:"Insert by shifting",objective:"See why middle insertion costs",text:"To insert into the middle, later elements move to open a slot. Inserting near the front can require moving many values, making the operation O(n) in the worst case.",watch:"The suffix moves one position to the right before the new value occupies the gap.",take:"Direct access is fast; middle insertion can require linear work.",mode:"shift",question:"Why can inserting near the front take O(n) time?",answer:"Many existing elements may need to be shifted to make room."},
+{title:"Dynamic array capacity",objective:"Separate length and capacity",text:"A dynamic array keeps spare capacity. When it becomes full, it allocates a larger block and copies existing elements. One resize is expensive, but appends are O(1) amortised over a long sequence.",watch:"Values are copied into a larger storage block. The old allocation is then no longer the active array.",take:"Capacity is allocated space; length is the number of stored elements.",mode:"resize",question:"Why can repeated append operations still be O(1) amortised?",answer:"An occasional expensive resize is spread across many inexpensive appends."}
 ]},
 {id:"lists",title:"Linked Lists",steps:[
-["A chain of independent nodes","Understand node structure","A linked list stores values in nodes. Each node contains data and a reference to the next node. Nodes need not occupy adjacent memory locations.","Each node is a separate object connected by a link.","A linked list is a sequence formed by references.","nodes"],
-["The head is the entry point","Understand the head reference","The head points to the first node. An empty list has no first node. To reach later nodes, the program follows next references from the head.","Follow the arrows: each link identifies the next node.","The head provides the starting point for traversal.","head"],
-["Traverse one link at a time","Understand positional access","A linked list does not calculate an arbitrary element address from an index. It follows references one by one, so reaching a later position takes O(n) time.","The active marker advances node by node.","Linked-list positional access is sequential, not direct.","traverse"],
-["Insert by relinking","Understand local insertion","When the previous node is already known, a new node can be inserted by redirecting references. The relinking is O(1), but finding that previous node may take O(n).","The old link is replaced with two links around the new node.","O(1) insertion assumes the insertion location is already known.","insert"],
-["Singly and doubly linked","Compare link directions","A singly linked node points forward. A doubly linked node also stores a previous reference, allowing backward traversal at the cost of extra memory and more link updates.","The second set of links points in the opposite direction.","Choose link direction based on the navigation your program needs.","double"]
+{title:"A chain of independent nodes",objective:"Understand node structure",text:"A linked list stores values in nodes. Each node contains data and a reference to the next node. Nodes need not occupy adjacent memory locations.",watch:"The gaps between nodes are intentional: references, not physical adjacency, form the sequence.",take:"A linked list is a sequence formed by references.",mode:"nodes",question:"What connects one node to the next?",answer:"A reference (or pointer) stored in the current node."},
+{title:"The head is the entry point",objective:"Understand the head reference",text:"The head points to the first node. An empty list has no first node. To reach later nodes, the program follows next references from the head.",watch:"The HEAD marker identifies the first node. The remaining nodes are reached by following links.",take:"The head provides the starting point for traversal.",mode:"head",question:"How does a program begin traversing a singly linked list?",answer:"It starts at the head reference."},
+{title:"Traverse one link at a time",objective:"Understand positional access",text:"A linked list does not calculate an arbitrary element address from an index. It follows references one by one, so reaching a later position takes O(n) time.",watch:"The active marker moves from node to node along the next references.",take:"Linked-list positional access is sequential, not direct.",mode:"traverse",question:"Why is reaching the last node O(n) in a singly linked list?",answer:"The program may need to follow each next reference from the head."},
+{title:"Insert by relinking",objective:"Understand local insertion",text:"When the previous node is already known, a new node can be inserted by redirecting references. The relinking is O(1), but finding that previous node may take O(n).",watch:"The previous node now points to the new node; the new node points to the former successor.",take:"O(1) insertion assumes the insertion location is already known.",mode:"insert",question:"What must already be known for this insertion to be O(1)?",answer:"A reference to the node before the insertion point (or the relevant link position)."},
+{title:"Singly and doubly linked",objective:"Compare link directions",text:"A singly linked node points forward. A doubly linked node also stores a previous reference, allowing backward traversal at the cost of extra memory and more link updates.",watch:"The backward arrows are additional references, not a second copy of the data.",take:"Choose link direction based on the navigation your program needs.",mode:"doubly",question:"What is the main benefit of a previous reference?",answer:"It allows movement backward through the list."}
 ]},
 {id:"linear",title:"Stacks and Queues",steps:[
-["A stack grows upward","Understand LIFO","A stack follows Last In, First Out. New values are pushed onto the top, and pop removes the most recently added value.","Only the top is used for push and pop.","The newest item leaves first in a stack.","stack"],
-["Push and pop","Trace stack operations","Push 10, 20 and 30. The top is 30. A pop removes 30 first, leaving 20 at the top.","Watch the top block lift away from the stack.","Stacks suit undo history, nested calls and backtracking.","stackops","push(10); push(20); push(30); pop() → 30"],
-["A queue has two ends","Understand FIFO","A queue follows First In, First Out. New values join the rear, while removal happens at the front.","The front and rear have different responsibilities.","The oldest waiting item leaves first in a queue.","queue"],
-["Enqueue and dequeue","Trace queue operations","Enqueue 10, 20 and 30. Dequeue removes 10 first. The next value, 20, becomes the front.","The remaining values advance toward the front.","Queues suit arrival-order processing and breadth-first search.","queueops"],
-["Compare the removal rules","Choose by order","Stacks and queues may contain the same values, but they enforce different processing rules. A deque allows insertion and removal at both ends.","Compare which item is removed from each structure.","Choose LIFO for newest-first work and FIFO for oldest-first work.","compare"]
+{title:"A stack grows upward",objective:"Understand LIFO",text:"A stack follows Last In, First Out. New values are pushed onto the top, and pop removes the most recently added value.",watch:"The only active end is the top. The bottom items cannot be removed first using the stack interface.",take:"The newest item leaves first in a stack.",mode:"stack",question:"Which item is removed first from a stack?",answer:"The most recently pushed item at the top."},
+{title:"Push and pop",objective:"Trace stack operations",text:"Push 10, 20 and 30. The top is 30. A pop removes 30 first, leaving 20 at the top.",watch:"The top block rises out of the stack to represent pop; the next block becomes the top.",take:"Stacks suit undo history, nested calls and backtracking.",mode:"stackops",code:"push(10); push(20); push(30); pop() → 30",question:"After pushing 10, 20 and 30, what is the top value?",answer:"30. It was the last value pushed."},
+{title:"A queue has two ends",objective:"Understand FIFO",text:"A queue follows First In, First Out. New values join the rear, while removal happens at the front.",watch:"The front and rear have different responsibilities: dequeue at the front, enqueue at the rear.",take:"The oldest waiting item leaves first in a queue.",mode:"queue",question:"At which end does a queue remove an item?",answer:"At the front."},
+{title:"Enqueue and dequeue",objective:"Trace queue operations",text:"Enqueue 10, 20 and 30. Dequeue removes 10 first. The next value, 20, becomes the front.",watch:"The front item leaves; the remaining items shift their logical role toward the front.",take:"Queues suit arrival-order processing and breadth-first search.",mode:"queueops",code:"enqueue(10); enqueue(20); enqueue(30); dequeue() → 10",question:"After enqueueing 10, 20 and 30, what does dequeue return?",answer:"10, the earliest item added."},
+{title:"Compare the removal rules",objective:"Choose by order",text:"Stacks and queues may contain the same values, but they enforce different processing rules. A deque allows insertion and removal at both ends.",watch:"The same values leave in opposite orders: newest-first for a stack, oldest-first for a queue.",take:"Choose LIFO for newest-first work and FIFO for oldest-first work.",mode:"linearcompare",question:"Which structure is suitable for a first-in, first-out waiting line?",answer:"A queue."}
 ]},
 {id:"trees",title:"Trees and Binary Search Trees",steps:[
-["Build a hierarchy","Understand tree vocabulary","A tree models parent-child relationships. The top node is the root, and nodes without children are leaves. Folder systems are a familiar example.","Branches represent parent-child relationships.","Trees naturally represent hierarchical data.","hierarchy"],
-["A binary tree","Limit the number of children","A binary tree allows each node to have at most two children, called left and right. This rule alone does not mean the values are sorted.","Some nodes may have one child or no children.","Binary describes child count, not key ordering.","binary"],
-["Add the search-tree rule","Understand the BST invariant","In a binary search tree, smaller keys go left and larger keys go right. The rule applies recursively to every subtree.","The placement of each key follows comparisons.","A BST is a binary tree with an ordering invariant.","bst"],
-["Follow a search path","Trace comparisons","To find 60, compare it with 50 and go right; compare with 70 and go left; then find 60. Each comparison eliminates one side.","The highlighted path is the only route followed by this search.","Search follows one root-to-node path.","search"],
-["Balance affects performance","Understand tree height","A balanced tree has short paths. A badly skewed tree can become a chain. Search in a balanced BST is O(log n), while a skewed BST can degrade to O(n).","Compare the height and number of decisions in both shapes.","BST ordering does not guarantee a balanced tree.","balance"]
+{title:"Build a hierarchy",objective:"Understand tree vocabulary",text:"A tree models parent-child relationships. The top node is the root, and nodes without children are leaves. Folder systems are a familiar example.",watch:"The edges form branches from the root to children and then to lower levels.",take:"Trees naturally represent hierarchical data.",mode:"hierarchy",question:"What is the name of the top node in a tree?",answer:"The root."},
+{title:"A binary tree",objective:"Limit the number of children",text:"A binary tree allows each node to have at most two children, called left and right. This rule alone does not mean the values are sorted.",watch:"Each node has no more than two outgoing child links; some nodes may have only one or none.",take:"Binary describes child count, not key ordering.",mode:"binary",question:"Does every binary tree have sorted values?",answer:"No. A binary tree only limits each node to at most two children."},
+{title:"Add the search-tree rule",objective:"Understand the BST invariant",text:"In a binary search tree, smaller keys go left and larger keys go right. The rule applies recursively to every subtree.",watch:"The key comparison determines which side receives each value.",take:"A BST is a binary tree with an ordering invariant.",mode:"bst",question:"Where should a key larger than the current node go in a BST?",answer:"To the right subtree."},
+{title:"Follow a search path",objective:"Trace comparisons",text:"To find 60, compare it with 50 and go right; compare with 70 and go left; then find 60. Each comparison eliminates one side.",watch:"Only the highlighted root-to-node path is visited. The other branches are not searched.",take:"Search follows one root-to-node path.",mode:"search",question:"When searching for 60 from 50, which subtree do you enter first?",answer:"The right subtree, because 60 is greater than 50."},
+{title:"Balance affects performance",objective:"Understand tree height",text:"A balanced tree has short paths. A badly skewed tree can become a chain. Search in a balanced BST is O(log n), while a skewed BST can degrade to O(n).",watch:"Compare the shallow tree with the long chain: height determines how many comparisons may be required.",take:"BST ordering does not guarantee a balanced tree.",mode:"balance",question:"What happens to BST search when the tree becomes a chain?",answer:"Its height can become n, so search can degrade to O(n)."}
 ]},
 {id:"choose",title:"Choosing Structures: A First Taste",steps:[
-["Describe the workload","Start with the program's job","List the operations the program performs and how frequently each operation occurs. A structure that is ideal for one workload may be inconvenient for another.","The requirements come before the structure choice.","Start with the work, not a favourite data structure.","work"],
-["Ask the design questions","Make constraints visible","Consider required operations, their frequency, expected data size, ordering rules, memory limits and acceptable time costs.","Each question narrows the set of suitable choices.","Explicit constraints lead to better decisions.","questions"],
-["Match operations to structures","Connect workload and fit","Frequent indexed reads suggest arrays. Newest-first work suggests stacks. Arrival-order work suggests queues. Hierarchies suggest trees. Local relinking after a known node may suit linked lists.","These are starting points, not universal answers.","Match the structure to the dominant operations.","mapping"],
-["Compare the trade-offs","Avoid one-size-fits-all choices","Arrays provide direct indexing but shift elements on middle insertion. Linked lists relink locally but require traversal. Stacks and queues enforce order. Trees represent hierarchy and can support ordered lookup.","Every advantage has a corresponding cost or limitation.","A strong design explains both the benefit and the trade-off.","matrix"],
-["Defend a design choice","Explain your reasoning","Choose the simplest structure that satisfies the real operation mix. State the dominant operation, explain why the structure supports it, and name a trade-off or alternative.","A design decision should be justified, not memorised.","Revisit the choice when the workload changes.","decision"]
+{title:"Describe the workload",objective:"Start with the program's job",text:"List the operations the program performs and how frequently each operation occurs. A structure that is ideal for one workload may be inconvenient for another.",watch:"The workload card names the operations before any structure is selected.",take:"Start with the work, not a favourite data structure.",mode:"workload",question:"Why should you list frequent operations before choosing a structure?",answer:"The operations determine which capabilities and performance trade-offs matter most."},
+{title:"Ask the design questions",objective:"Make constraints visible",text:"Consider required operations, their frequency, expected data size, ordering rules, memory limits and acceptable time costs.",watch:"Each constraint narrows the candidate structures; no single property decides the design.",take:"Explicit constraints lead to better decisions.",mode:"constraints",question:"Name two constraints besides the operation names.",answer:"Examples include data size, ordering requirements, memory limits and acceptable time costs."},
+{title:"Match operations to structures",objective:"Connect workload and fit",text:"Frequent indexed reads suggest arrays. Newest-first work suggests stacks. Arrival-order work suggests queues. Hierarchies suggest trees. Local relinking after a known node may suit linked lists.",watch:"The scene links each workload to a structure whose rules naturally support it.",take:"These are starting points, not universal answers.",mode:"mapping",question:"Which structure naturally models a newest-first undo history?",answer:"A stack."},
+{title:"Compare the trade-offs",objective:"Avoid one-size-fits-all choices",text:"Arrays provide direct indexing but shift elements on middle insertion. Linked lists relink locally but require traversal to reach a position. Stacks and queues enforce order. Trees represent hierarchy and ordered search when their shape is suitable.",watch:"Each candidate has a strength and a cost. Read both before deciding.",take:"A useful choice balances operation cost, memory use and implementation needs.",mode:"comparison",question:"Which array operation can be expensive when performed near the front?",answer:"Insertion or deletion, because many elements may need to shift."},
+{title:"Make a reasoned choice",objective:"State the reason",text:"Choose a structure, then explain why its operations fit the workload and what trade-off you accept. Revisit the choice when requirements change.",watch:"The selected candidate is justified by the dominant operation rather than by appearance.",take:"A good design is a reasoned match between operations and constraints.",mode:"decision",question:"What makes a data-structure choice defensible?",answer:"A clear link between the workload, constraints, expected operation costs and the chosen structure."}
 ]}
 ];
-let lessonIndex=0,stepIndex=0,playTimer=null,sceneObjects=[],mixers=[],activeMeshes=[];
-const nav=document.getElementById("lessonNav"),stage=document.getElementById("stage");
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0d1e30);scene.fog=new THREE.Fog(0x0d1e30,18,36);
-const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(8,7,10);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;stage.appendChild(renderer.domElement);
-const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.minDistance=5;controls.maxDistance=22;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,1,0);
-scene.add(new THREE.HemisphereLight(0xc7e6ff,0x172438,1.25));
-const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(5,10,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
-const rim=new THREE.PointLight(0x319ee8,1.4,22);rim.position.set(-6,5,-5);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x10243a,roughness:.88,metalness:.05}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
-const grid=new THREE.GridHelper(24,24,0x294965,0x1b344d);grid.position.y=-.105;scene.add(grid);
-const mats={blue:new THREE.MeshStandardMaterial({color:0x3296d1,metalness:.24,roughness:.32}),blueLight:new THREE.MeshStandardMaterial({color:0x7bc9fa,metalness:.18,roughness:.3}),teal:new THREE.MeshStandardMaterial({color:0x26b69e,metalness:.2,roughness:.32}),gold:new THREE.MeshStandardMaterial({color:0xffbd59,metalness:.18,roughness:.3}),purple:new THREE.MeshStandardMaterial({color:0x9276d8,metalness:.18,roughness:.35}),dark:new THREE.MeshStandardMaterial({color:0x1c3954,metalness:.2,roughness:.5}),white:new THREE.MeshStandardMaterial({color:0xdcebf6,metalness:.1,roughness:.4})};
-const labelCanvas=document.createElement("canvas");labelCanvas.width=256;labelCanvas.height=128;const ctx=labelCanvas.getContext("2d");
-function textTexture(txt){const c=document.createElement("canvas");c.width=256;c.height=128;const x=c.getContext("2d");x.clearRect(0,0,256,128);x.fillStyle="#eaf6ff";x.font="bold 48px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(String(txt),128,64);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
-function addLabel(parent,txt,pos,scale){const m=new THREE.Mesh(new THREE.PlaneGeometry(scale||.72,.36),new THREE.MeshBasicMaterial({map:textTexture(txt),transparent:true,side:THREE.DoubleSide,depthWrite:false}));m.position.set(pos[0],pos[1],pos[2]);m.rotation.x=-.22;parent.add(m);return m}
-function track(o){scene.add(o);sceneObjects.push(o);o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;activeMeshes.push(n)}});return o}
-function box(x,y,z,w,h,d,mat,label,highlight){const g=new THREE.Group();g.position.set(x,y,z);const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),highlight?mats.gold:mat);g.add(mesh);const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:highlight?0xffe0a2:0x9bcce9,transparent:true,opacity:.72}));g.add(edge);if(label)addLabel(g,label,[0,h*.05,d/2+.015],Math.min(.8,w*.85));track(g);return g}
-function sphere(x,y,z,r,mat,label){const g=new THREE.Group();g.position.set(x,y,z);const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat);g.add(m);if(label)addLabel(g,label,[0,-r-.18,r+.03],.65);track(g);return g}
-function rod(a,b,r,mat){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=end.clone().sub(start),len=dir.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,12),mat);m.position.copy(start).add(end).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());track(m);return m}
-function arrow(a,b,mat){rod(a,b,.035,mat);const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=end.clone().sub(start).normalize();const cone=new THREE.Mesh(new THREE.ConeGeometry(.13,.32,16),mat);cone.position.copy(end);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);track(cone)}
-function clearObjects(){sceneObjects.forEach(o=>{scene.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose()})});sceneObjects=[];activeMeshes=[]}
-function animateGroup(g,to,delay){const target=new THREE.Vector3(...to);const from=g.position.clone();g.userData.motion={from,to:target,start:performance.now()+delay,duration:680};g.position.y-=.65;g.scale.setScalar(.2)}
-function arrayScene(step){const vals=[12,24,36,48,60];const n=step==="resize"?8:5;const gap=1.05,start=-(n-1)*gap/2;for(let i=0;i<n;i++){const g=box(start+i*gap,.42,0,.88,.82,.82,mats.blue,vals[i]??"",step==="index"&&i===2||step==="address"&&i===3||step==="shift"&&i>=1||step==="resize"&&i>=5);addLabel(g,String(i),[0,-.7,.2],.42);animateGroup(g,[start+i*gap,.42,0],i*65);if(step==="shift"&&i>0){const p=g.position.clone();g.userData.targetX=start+i*gap+.2}}}
-function linkedScene(step){const vals=[12,24,36,48];const xs=[-3.15,-1.05,1.05,3.15];for(let i=0;i<4;i++){const g=box(xs[i],.62,0,1.1,.9,.72,mats.teal,vals[i],step==="traverse"&&i<3||step==="insert"&&i===1);animateGroup(g,[xs[i],.62,0],i*100);if(i<3)arrow([xs[i]+.57,.62,.05],[xs[i+1]-.62,.62,.05],mats.gold);sphere(xs[i],1.45,0,.09,mats.gold,i===0&&step==="head"?"HEAD":"");}if(step==="insert"){const n=box(0,1.8,1.1,.9,.72,.72,mats.gold,"30",true);animateGroup(n,[0,1.8,1.1],300);arrow([-1.05,1.0,.05],[0,1.8,1.1],mats.gold);arrow([0,1.8,1.1],[1.05,1.0,.05],mats.gold)}if(step==="double"){for(let i=0;i<3;i++)arrow([xs[i+1]-.65,.25,.25],[xs[i]+.65,.25,.25],mats.purple)}}
-function stackScene(step){const vals=step==="stackops"?[10,20,30]:[10,20,30,40];vals.forEach((v,i)=>{const g=box(0,.42+i*.92,0,1.5,.78,1.25,mats.blue,String(v),i===vals.length-1);animateGroup(g,[0,.42+i*.92,0],i*100)});const top=vals.length*.92+.15;arrow([1.25,top+.5,0],[1.25,top-.1,0],mats.gold);addLabel(track(new THREE.Group()),"TOP",[1.65,top+.4,0],.7)}
-function queueScene(step){const vals=step==="queueops"?[20,30,40,50]:[10,20,30,40];vals.forEach((v,i)=>{const x=-2.6+i*1.7;const g=box(x,.55,0,1.15,.85,1.05,mats.blue,String(v),i===0);animateGroup(g,[x,.55,0],i*100);if(i<vals.length-1)arrow([x+.65,.55,0],[x+1.0,.55,0],mats.teal)});arrow([-3.2,1.6,0],[-2.6,1.6,0],mats.gold);arrow([3.2,1.6,0],[3.8,1.6,0],mats.gold);addLabel(track(new THREE.Group()),"FRONT",[-3.5,2,0],.7);addLabel(track(new THREE.Group()),"REAR",[3.5,2,0],.7)}
-function treeScene(step){const nodes=step==="balance"?[[0,3,0],[-2,2,0],[2,2,0],[-3,1,0],[-1,1,0],[1,1,0],[3,1,0]]:step==="search"?[[0,3,0],[-2,2,0],[2,2,0],[1,1,0]]:[[0,3,0],[-2,2,0],[2,2,0],[-3,1,0],[-1,1,0],[1,1,0],[3,1,0]];const vals=step==="hierarchy"?["Root","Docs","Pics","A","B","C","D"]:step==="search"?["50","25","70","60"]:step==="balance"?["40","20","60","10","30","50","70"]:["50","25","75","10","35","60","90"];const edges=step==="search"?[[0,1],[0,2],[2,3]]:[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];edges.forEach(([a,b])=>rod(nodes[a],nodes[b],.055,mats.teal));nodes.forEach((p,i)=>{const s=sphere(p[0],p[1],p[2],.42,(step==="search"&&[0,2,3].includes(i))?mats.gold:mats.blue,vals[i]);animateGroup(s,p,i*75)})}
-function familyScene(){const types=[["ARRAY",-3,0],["LIST",-1.5,0],["STACK",0,0],["QUEUE",1.5,0],["TREE",3,0]];types.forEach(([t,x])=>{const g=new THREE.Group();g.position.set(x,.3,0);const mat=t==="TREE"?mats.purple:t==="QUEUE"?mats.teal:mats.blue;if(t==="ARRAY"){for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.55,.65,.55),mat);m.position.x=(i-1)*.58;g.add(m)}}else if(t==="LIST"){for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.24,20,16),mat);m.position.x=(i-1)*.65;g.add(m);if(i<2)g.add(new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3((i-1)*.65+.25,0,0),.3,0x43c9b3))}}else if(t==="STACK"||t==="QUEUE"){for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.6,.45,.6),mat);m.position.set(t==="STACK"?0:i*.65-.65,t==="STACK"?i*.48:0,0);g.add(m)}}else{const a=new THREE.Mesh(new THREE.SphereGeometry(.23,20,16),mat);a.position.y=.6;g.add(a);[-.4,.4].forEach(x=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.2,20,16),mat);b.position.set(x,.05,0);g.add(b)})}g.add(new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,1),mats.dark));track(g);addLabel(g,t,[0,-.75,.4],.75);animateGroup(g,[x,.3,0],Math.abs(x)*100)})}
-function rawScene(){[[-2,1,0],[0,1,0],[2,1,0]].forEach((p,i)=>{const g=sphere(p[0],p[1],p[2],.48,[mats.blue,mats.teal,mats.gold][i],["82","74","91"][i]);animateGroup(g,p,i*160)})}
-function sceneFor(type){clearObjects();if(type==="raw")rawScene();else if(type==="forms"||type==="families")familyScene();else if(type==="ops"||type==="trade"||type==="choice"||type==="work"||type==="questions"||type==="mapping"||type==="matrix"||type==="decision")familyScene();else if(["array","index","address","shift","resize"].includes(type))arrayScene(type);else if(["nodes","head","traverse","insert","double"].includes(type))linkedScene(type);else if(["stack","stackops"].includes(type))stackScene(type);else if(["queue","queueops","compare"].includes(type))queueScene(type);else if(["hierarchy","binary","bst","search","balance"].includes(type))treeScene(type);else rawScene();if(type==="address"){rod([-2,0.1,1.2],[1.2,.1,1.2],.035,mats.gold);addLabel(track(new THREE.Group()),"BASE + INDEX × SIZE",[0,1.8,1.3],1.2)}if(type==="resize"){const outline=new THREE.Mesh(new THREE.BoxGeometry(9,.1,1.3),new THREE.MeshBasicMaterial({color:0xffc36b,wireframe:true}));outline.position.set(0,.08,-.05);track(outline)}if(type==="shift"){arrow([-2,.2,1.2],[1,.2,1.2],mats.gold)}if(type==="decision"){arrow([-2,1.2,1],[2,1.2,1],mats.gold)}}
-function updateScene(){const l=lessons[lessonIndex],s=l.steps[stepIndex];sceneFor(s[5]);document.getElementById("sceneTitle").textContent=s[0];document.getElementById("sceneType").textContent=l.title.toUpperCase()+" · 3D MODEL";document.getElementById("lessonTitle").textContent=l.title;document.getElementById("stepCount").textContent="STEP "+(stepIndex+1)+" / "+l.steps.length;document.getElementById("goal").textContent=s[1];document.getElementById("stepTitle").textContent=s[0];document.getElementById("explanation").textContent=s[2];document.getElementById("notice").textContent=s[3];document.getElementById("takeaway").textContent=s[4];const code=document.getElementById("code");if(s[6]){code.hidden=false;code.textContent=s[6]}else{code.hidden=true;code.textContent=""}document.getElementById("prev").disabled=lessonIndex===0&&stepIndex===0;document.getElementById("next").textContent=lessonIndex===lessons.length-1&&stepIndex===l.steps.length-1?"Finish":"Next →";drawProgress();drawNav()}
-function drawNav(){nav.innerHTML=lessons.map((l,i)=>'<button class="lesson" data-i="'+i+'" aria-current="'+(i===lessonIndex)+'"><span class="num">'+(i+1)+'</span><span><span class="lname">'+l.title+'</span><span class="lmeta">'+l.steps.length+' visual steps</span></span></button>').join("");nav.querySelectorAll("button").forEach(b=>b.onclick=()=>openLesson(+b.dataset.i))}
-function drawProgress(){const l=lessons[lessonIndex];document.getElementById("dots").innerHTML=l.steps.map((s,i)=>'<button class="dot" aria-label="Step '+(i+1)+'" aria-current="'+(i===stepIndex?'step':'false')+'" data-s="'+i+'"></button>').join("");document.querySelectorAll(".dot").forEach(b=>b.onclick=()=>go(+b.dataset.s));document.getElementById("stepStrip").innerHTML=l.steps.map((s,i)=>'<button class="step-chip" aria-current="'+(i===stepIndex?'step':'false')+'" data-s="'+i+'">'+(i+1)+". "+s[0]+'</button>').join("");document.querySelectorAll(".step-chip").forEach(b=>b.onclick=()=>go(+b.dataset.s))}
-function stop(){if(playTimer){clearInterval(playTimer);playTimer=null}document.getElementById("play").textContent="▶ Play"}
-function go(i){stop();stepIndex=Math.max(0,Math.min(lessons[lessonIndex].steps.length-1,i));updateScene()}
-function openLesson(i){stop();lessonIndex=i;stepIndex=0;updateScene();history.replaceState(null,"","?lesson="+lessons[i].id)}
-function next(){const max=lessons[lessonIndex].steps.length-1;if(stepIndex<max){stepIndex++;updateScene()}else if(lessonIndex<lessons.length-1){lessonIndex++;stepIndex=0;updateScene()}else{stop();document.getElementById("takeaway").textContent="Chapter 1 complete. Revisit any lesson from the left navigation."}}
-function prev(){if(stepIndex>0)go(stepIndex-1);else if(lessonIndex>0){lessonIndex--;stepIndex=lessons[lessonIndex].steps.length-1;updateScene()}}
-document.getElementById("prev").onclick=prev;document.getElementById("next").onclick=next;document.getElementById("replay").onclick=()=>go(0);document.getElementById("play").onclick=()=>{if(playTimer){stop();return}document.getElementById("play").textContent="Ⅱ Pause";playTimer=setInterval(()=>{if(lessonIndex===lessons.length-1&&stepIndex===lessons[lessonIndex].steps.length-1){stop();return}next();document.getElementById("play").textContent="Ⅱ Pause"},4300)};
-document.getElementById("resetView").onclick=()=>{camera.position.set(8,7,10);controls.target.set(0,1,0);controls.update()};document.getElementById("focusView").onclick=()=>{controls.target.set(0,1,0);camera.position.set(7,6,8);controls.update()};
-document.addEventListener("keydown",e=>{if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}else if(e.code==="Space"){e.preventDefault();document.getElementById("play").click()}else if(e.key.toLowerCase()==="r"){e.preventDefault();go(0)}else if(e.key==="0"){document.getElementById("resetView").click()}});
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener("click",e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(activeMeshes,true);if(hits.length){const root=hits[0].object;root.material?.emissive?.setHex(0x25445b);document.getElementById("notice").textContent="You selected a 3D component. Rotate the scene to inspect its position and relationship to the other components."}});
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(stage);resize();
-const clock=new THREE.Clock();function tick(){requestAnimationFrame(tick);const now=performance.now();sceneObjects.forEach(o=>{const m=o.userData.motion;if(m){const t=Math.max(0,Math.min(1,(now-m.start)/m.duration));const eased=1-Math.pow(1-t,3);o.position.lerpVectors(m.from,m.to,eased);o.scale.setScalar(.2+.8*eased);if(t>=1)delete o.userData.motion}});controls.update();renderer.render(scene,camera)}tick();
-const params=new URLSearchParams(location.search),wanted=params.get("lesson"),idx=lessons.findIndex(l=>l.id===wanted);if(idx>=0)lessonIndex=idx;updateScene();
+const totalSteps=lessons.reduce((n,l)=>n+l.steps.length,0);
+const stage=document.getElementById("stage"),nav=document.getElementById("lessonNav");
+let lessonIndex=0,stepIndex=0,playTimer=null,objects=[],interactiveMeshes=[],motions=[],particles=[],hovered=null;
+let scene,camera,renderer,controls,raycaster,pointer,reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mats={
+ blue:new THREE.MeshStandardMaterial({color:0x369bd5,metalness:.18,roughness:.34}),
+ blue2:new THREE.MeshStandardMaterial({color:0x75c9f4,metalness:.12,roughness:.32}),
+ teal:new THREE.MeshStandardMaterial({color:0x24b99e,metalness:.15,roughness:.32}),
+ gold:new THREE.MeshStandardMaterial({color:0xffbd59,metalness:.16,roughness:.3}),
+ violet:new THREE.MeshStandardMaterial({color:0x9379df,metalness:.14,roughness:.35}),
+ dark:new THREE.MeshStandardMaterial({color:0x17334b,metalness:.12,roughness:.52}),
+ pale:new THREE.MeshStandardMaterial({color:0xd9e9f5,metalness:.08,roughness:.42}),
+ red:new THREE.MeshStandardMaterial({color:0xde7e79,metalness:.12,roughness:.35}),
+ ghost:new THREE.MeshStandardMaterial({color:0x5e7890,transparent:true,opacity:.28,roughness:.7})
+};
+function initialise(){
+ try{
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1c2c);scene.fog=new THREE.Fog(0x0b1c2c,22,42);
+  camera=new THREE.OrthographicCamera(-9,9,6,-6,.1,100);camera.position.set(12,15,12);camera.lookAt(0,1,0);
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.domElement.setAttribute("aria-label","Interactive isometric 3D scene");stage.appendChild(renderer.domElement);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=true;controls.minZoom=.65;controls.maxZoom=1.8;controls.minPolarAngle=.58;controls.maxPolarAngle=1.48;controls.target.set(0,1,0);
+  scene.add(new THREE.HemisphereLight(0xd9efff,0x172438,1.45));
+  const key=new THREE.DirectionalLight(0xffffff,2.25);key.position.set(8,13,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-14;key.shadow.camera.right=14;key.shadow.camera.top=14;key.shadow.camera.bottom=-14;scene.add(key);
+  const fill=new THREE.DirectionalLight(0x72bfff,.65);fill.position.set(-8,7,-6);scene.add(fill);
+  const rim=new THREE.PointLight(0x3a9ddd,.9,25);rim.position.set(0,6,8);scene.add(rim);
+  buildPlatform();raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
+  renderer.domElement.addEventListener("pointermove",onPointerMove);renderer.domElement.addEventListener("pointerleave",()=>{renderer.domElement.style.cursor="grab";hovered=null});renderer.domElement.addEventListener("click",onStageClick);
+  new ResizeObserver(resize).observe(stage);resize();requestAnimationFrame(tick);
+ }catch(err){document.getElementById("stageError").style.display="grid";console.error(err)}
+}
+function buildPlatform(){
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x0e2032,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.28;floor.receiveShadow=true;scene.add(floor);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(14.5,.42,10.5),new THREE.MeshStandardMaterial({color:0x142b40,metalness:.16,roughness:.58}));deck.position.y=-.05;deck.receiveShadow=true;deck.castShadow=true;scene.add(deck);
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(14.5,.42,10.5)),new THREE.LineBasicMaterial({color:0x456681,transparent:true,opacity:.75}));edge.position.copy(deck.position);scene.add(edge);
+ const grid=new THREE.GridHelper(14,14,0x355570,0x203b52);grid.position.y=.17;grid.scale.set(1,.01,.72);scene.add(grid);
+ for(let x=-6;x<=6;x+=2){for(let z=-4;z<=4;z+=2){const dot=new THREE.Mesh(new THREE.CircleGeometry(.025,10),new THREE.MeshBasicMaterial({color:0x5b88a8,transparent:true,opacity:.3}));dot.rotation.x=-Math.PI/2;dot.position.set(x,.18,z);scene.add(dot)}}
+}
+function resize(){
+ if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight),aspect=w/h,halfH=6.3;camera.left=-halfH*aspect;camera.right=halfH*aspect;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+}
+function addTracked(group){scene.add(group);objects.push(group);group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;interactiveMeshes.push(o)}});return group}
+function makeLabel(text,color){
+ const c=document.createElement("canvas");c.width=512;c.height=160;const x=c.getContext("2d");x.clearRect(0,0,512,160);x.fillStyle="rgba(8,22,36,.86)";roundRect(x,10,18,492,124,25);x.fill();x.strokeStyle="rgba(119,178,218,.55)";x.lineWidth=3;roundRect(x,10,18,492,124,25);x.stroke();x.fillStyle=color||"#eaf6ff";x.font="bold 43px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(String(text),256,82);const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.scale.set(Math.min(2.55,Math.max(1.15,String(text).length*.105)),.42,1);return sprite;
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function addPart(kind,label,pos,info,material){
+ const g=new THREE.Group();g.position.set(pos[0],pos[1],pos[2]);let mesh;
+ if(kind==="sphere"){mesh=new THREE.Mesh(new THREE.SphereGeometry(.43,32,24),material||mats.blue)}
+ else if(kind==="cylinder"){mesh=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.65,32),material||mats.teal)}
+ else{mesh=new THREE.Mesh(new THREE.BoxGeometry(.96,.68,.78),material||mats.blue);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.96,.68,.78)),new THREE.LineBasicMaterial({color:0xb8e4ff,transparent:true,opacity:.5}));g.add(e)}
+ mesh.position.y=.38;g.add(mesh);const tag=makeLabel(label,material===mats.gold?"#ffd18a":"#eaf6ff");tag.position.set(0,1.05,.04);g.add(tag);
+ g.userData.info=info||{title:label,detail:"A component in the current 3D model."};g.userData.mainMesh=mesh;return addTracked(g);
+}
+function addText(text,pos,color){const s=makeLabel(text,color||"#d8edff");s.position.set(pos[0],pos[1],pos[2]);s.scale.multiplyScalar(.83);const g=new THREE.Group();g.add(s);g.position.set(0,0,0);return addTracked(g)}
+function addRod(a,b,material,thickness){
+ const start=new THREE.Vector3(a[0],a[1],a[2]),end=new THREE.Vector3(b[0],b[1],b[2]),dir=end.clone().sub(start),len=dir.length();if(len<.001)return;
+ const group=new THREE.Group(),shaft=new THREE.Mesh(new THREE.CylinderGeometry(thickness||.045,thickness||.045,len-.12,12),material||mats.teal);shaft.position.copy(start).add(end).multiplyScalar(.5);shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());group.add(shaft);
+ const head=new THREE.Mesh(new THREE.ConeGeometry((thickness||.045)*3.1,.22,14),material||mats.teal);head.position.copy(end);head.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());group.add(head);return addTracked(group);
+}
+function addLine(a,b,material){
+ const points=[new THREE.Vector3(a[0],a[1],a[2]),new THREE.Vector3(b[0],b[1],b[2])];const geo=new THREE.BufferGeometry().setFromPoints(points);const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:material||0x49cbb4,transparent:true,opacity:.8}));return addTracked(line);
+}
+function animateMove(group,from,to,delay,duration){
+ const f=new THREE.Vector3(from[0],from[1],from[2]),t=new THREE.Vector3(to[0],to[1],to[2]);group.position.copy(reducedMotion?t:f);if(!reducedMotion)motions.push({group,from:f,to:t,start:performance.now()+delay,duration:duration||850,baseScale:1});
+}
+function addParticle(path,color,delay,duration){
+ if(path.length<2)return;const p=new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),new THREE.MeshStandardMaterial({color:color||0xffc56d,emissive:color||0xffc56d,emissiveIntensity:.22}));scene.add(p);particles.push({mesh:p,path:path.map(v=>new THREE.Vector3(v[0],v[1],v[2])),start:performance.now()+delay,duration:duration||1700});
+}
+function labelAt(text,x,z,color){const g=new THREE.Group();const s=makeLabel(text,color||"#cce6f8");s.scale.set(1.55,.37,1);s.position.set(0,.3,0);g.add(s);g.position.set(x,.25,z);return addTracked(g)}
+function clearLessonObjects(){
+ objects.forEach(g=>{scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()})});
+ particles.forEach(p=>{scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose()});
+ objects=[];interactiveMeshes=[];motions=[];particles=[];hovered=null;
+}
+function memoryCells(values,opts){
+ const n=values.length,spacing=1.35,start=-(n-1)*spacing/2;
+ values.forEach((v,i)=>{
+  const x=start+i*spacing,active=(opts.active||[]).includes(i),g=addPart("box",String(v),[x,.22,opts.z||0],{title:"Element "+v,detail:"Index "+i+" · This cell stores the value "+v+" in the illustrated sequence."},active?mats.gold:mats.blue);
+  const idx=addText("INDEX "+i,[x,.31,1.0],"#a8d5f1");idx.position.set(0,0,0);
+  if(opts.shift&&i>=2){animateMove(g,[x-.95,.22,0],[x,.22,0],i*110,950);addRod([x-.92,1.15,-.18],[x-.12,1.15,-.18],mats.gold,.035)}
+ });
+}
+function sceneLoose(){
+ const vals=[82,74,91,68,77,85];vals.forEach((v,i)=>{const p=[-3.2+(i%3)*2.4,.25,-1.35+Math.floor(i/3)*2.15],g=addPart(i%2?"sphere":"box",String(v),p,{title:"Unorganised value "+v,detail:"This is a value the program needs. It has not yet been placed into a sequence, chain or hierarchy."},[mats.blue,mats.teal,mats.gold][i%3]);animateMove(g,[p[0]+(i%2?-.35:.35),2.2,p[2]],[p[0],p[1],p[2]],i*90,750)});
+ labelAt("RAW VALUES",0,-3.6);
+}
+function sceneForms(){
+ const vals=["82","74","91","68"],xs=[-4.1,-1.35,1.35,4.1];
+ labelAt("INDEXED ARRAY",0,-3.4,"#8ed0ff");vals.forEach((v,i)=>addPart("box",v,[xs[i],.25,-2.25],{title:"Array element "+v,detail:"This value occupies a numbered slot. Its index identifies its position."},mats.blue));
+ labelAt("LINKED NODES",0,-.15,"#7fe1cf");vals.forEach((v,i)=>{addPart("sphere",v,[xs[i],.25,.95],{title:"Linked-list node "+v,detail:"This node contains data and a reference to the next node."},mats.teal);if(i<3)addRod([xs[i]+.35,.65,.95],[xs[i+1]-.35,.65,.95],mats.teal,.04)});
+ labelAt("TREE HIERARCHY",0,3.05,"#c4b5ff");const pts=[[0,.25,3.6],[-2.2,.25,4.1],[2.2,.25,4.1]];addPart("sphere","91",pts[0],{title:"Root node",detail:"The root is the starting node of a tree."},mats.violet);pts.slice(1).forEach((p,i)=>{addPart("sphere",i?"68":"82",p,{title:"Child node",detail:"A child is connected below its parent."},mats.violet);addRod([0,.65,3.6],[p[0],.65,p[2]],mats.violet,.04)});
+}
+function sceneOperations(){
+ const cx=[-4.5,-2.7,-.9,.9,2.7,4.5],labels=["ACCESS","SEARCH","INSERT","DELETE","UPDATE","TRAVERSE"];
+ memoryCells([12,24,36,48,60,72],{active:[2]});
+ labels.forEach((t,i)=>{const x=cx[i];labelAt(t,x,2.85,i===1||i===5?"#ffd28a":"#bfe2f8")});
+ addParticle([[-.9,1.6,.4],[-.9,.9,.3],[-.9,.45,0]],0xffc56d,0,900);
+}
+function sceneTradeoffs(){
+ labelAt("ARRAY",-4.2,-2.9);labelAt("LINKED LIST",0,-2.9);labelAt("TREE",4.2,-2.9);
+ memoryCells([10,20,30,40],{z:-1.65,active:[1]});
+ [-3.2,-1.2,.8,2.8].forEach((x,i)=>{addPart("sphere",String([10,20,30,40][i]),[x,.25,.55],{title:"Linked node",detail:"A node is reached by following references. It stores a value and a link."},mats.teal);if(i<3)addRod([x+.34,.6,.55],[x+1.16,.6,.55],mats.teal,.035)});
+ [[0,.25,2.5],[-1.25,.25,3.65],[1.25,.25,3.65]].forEach((p,i)=>{addPart("sphere",String([30,10,40][i]),p,{title:"Tree node",detail:"Tree nodes organise values hierarchically."},mats.violet);if(i>0)addRod([0,.65,2.5],[p[0],.65,p[2]],mats.violet,.035)});
+}
+function sceneChoose(){
+ labelAt("WORKLOAD",0,-3.4,"#ffd28a");
+ const tasks=[["INDEXED READ",-4,0,"array"],["UNDO / BACK",-1.35,0,"stack"],["WAITING LINE",1.35,0,"queue"],["HIERARCHY",4,0,"tree"]];
+ tasks.forEach((t,i)=>{addPart("box",t[0],[t[1],.22,-1.65],{title:t[0],detail:"A workload requirement. The selected structure should make this common operation natural."},mats.dark);
+  const x=t[1];if(i===0){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x+(j-1)*.48,.25,1.0],{title:"Array slot",detail:"Indexed access maps to a known position."},mats.blue)}
+  if(i===1){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x,.25+j*.52,1.0],{title:"Stack entry",detail:"The latest entry is at the top."},mats.teal)}
+  if(i===2){for(let j=0;j<3;j++)addPart("box",String(10+j*10),[x+(j-1)*.62,.25,1.0],{title:"Queue entry",detail:"The oldest entry is at the front."},mats.gold)}
+  if(i===3){[[x,.25,1.0],[x-.55,.25,1.9],[x+.55,.25,1.9]].forEach((p,j)=>addPart("sphere",String([40,20,60][j]),p,{title:"Tree node",detail:"A tree represents parent-child relationships."},mats.violet));addRod([x,.65,1],[x-.55,.65,1.9],mats.violet,.035);addRod([x,.65,1],[x+.55,.65,1.9],mats.violet,.035)}
+ });
+}
+function sceneArray(mode){
+ if(mode==="resize"){
+  labelAt("OLD CAPACITY · 4", -3.35,-2.6,"#9fb6ca");labelAt("NEW CAPACITY · 8",3.3,-2.6,"#8fd9c9");
+  const old=[10,20,30,40];old.forEach((v,i)=>addPart("box",String(v),[-4.55+i*1.0,.25,-.8],{title:"Old array value "+v,detail:"This value is copied from the full allocation."},mats.blue));
+  for(let i=0;i<8;i++){const value=old[i];addPart("box",value===undefined?"":String(value),[.25+i*.95,.25,-.8],{title:value===undefined?"Spare capacity":"Copied value "+value,detail:value===undefined?"This slot is allocated capacity, not a current element.":"A value copied into the new allocation."},value===undefined?mats.ghost:mats.teal)}
+  old.forEach((v,i)=>addParticle([[-4.55+i*1.0,1.5,-.8],[.25+i*.95,1.5,-.8]],0xffc56d,i*260,1450));
+  return;
+ }
+ const vals=mode==="shift"?[10,20,30,40,50,60]:[12,24,36,48,60,72];
+ memoryCells(vals,{active:mode==="index"?[3]:mode==="address"?[3]:[],shift:mode==="shift"});
+ if(mode==="index"){addText("INDEX 3 → VALUE 48",[0,2.25,2.2],"#ffd28a");addParticle([[0,2.0,1.9],[0,1.2,0]],0xffc56d,250,900)}
+ if(mode==="address"){
+  labelAt("BASE ADDRESS 1000",-3.2,2.5,"#9ed9ff");labelAt("INDEX 3 × SIZE 4",0,2.5,"#ffd28a");labelAt("ADDRESS 1012",3.2,2.5,"#8fe0cf");
+  addRod([-2.4,.45,1.5],[2.2,.45,1.5],mats.gold,.035);addParticle([[-3.0,.9,1.5],[0,.9,1.5],[3,.9,1.5]],0xffc56d,0,1600);
+ }
+ if(mode==="shift"){
+  const gapX=-3.375+2*1.35;addPart("box","99",[gapX,.25,2.15],{title:"New value 99",detail:"This value will occupy the opened index-2 position."},mats.gold);
+  labelAt("OPEN A GAP",-3.2,3.5,"#ffd28a");addParticle([[gapX,1.5,2.0],[gapX+1.1,1.5,2.0]],0xffc56d,200,1200);
+ }
+}
+function sceneLinked(mode){
+ const xs=[-4.1,-1.35,1.35,4.1],vals=[12,24,36,48];
+ if(mode==="insert"){
+  xs.forEach((x,i)=>{const v=i===0?12:i===1?24:i===2?36:48;addPart("sphere",String(v),[x,.25,0],{title:"Node "+v,detail:"A linked-list node contains data and a next reference."},i===2?mats.blue:mats.teal)});
+  addRod([xs[0]+.4,.65,0],[xs[1]-.4,.65,0],mats.teal,.04);
+  addRod([xs[1]+.4,.65,0],[xs[2]-.4,.65,0],mats.teal,.04);
+  addRod([xs[2]+.4,.65,0],[xs[3]-.4,.65,0],mats.teal,.04);
+  addPart("sphere","30",[0,.25,1.8],{title:"Inserted node 30",detail:"The inserted node receives a link from node 24 and points to node 36."},mats.gold);
+  addRod([-1.0,.65,.15],[-.15,.65,1.45],mats.gold,.04);addRod([.15,.65,1.45],[.95,.65,.15],mats.gold,.04);
+  labelAt("REWIRE REFERENCES",0,3.4,"#ffd28a");return;
+ }
+ xs.forEach((x,i)=>{addPart("sphere",String(vals[i]),[x,.25,0],{title:"Node "+vals[i],detail:"Node data: "+vals[i]+". Its next field identifies the following node."},mode==="traverse"&&i===2?mats.gold:mats.teal);if(i<3)addRod([x+.4,.65,0],[xs[i+1]-.4,.65,0],mats.teal,.04)});
+ labelAt("HEAD",xs[0],-2.0,"#ffd28a");addRod([xs[0],1.0,-1.45],[xs[0],.85,-.18],mats.gold,.04);
+ if(mode==="traverse"){[0,1,2,3].forEach((i)=>addParticle([[xs[0],1.2,0],[xs[1],1.2,0],[xs[2],1.2,0],[xs[3],1.2,0]],0xffc56d,i*520,1950));}
+ if(mode==="doubly"){xs.slice(0,3).forEach((x,i)=>addRod([xs[i+1]-.4,.25,.28],[x+.4,.25,.28],mats.violet,.03));labelAt("NEXT + PREVIOUS",-0.1,2.4,"#c4b5ff")}
+}
+function sceneLinear(mode){
+ if(mode==="stack"||mode==="stackops"){
+  const vals=[10,20,30,40],count=mode==="stackops"?3:4;
+  vals.slice(0,count).forEach((v,i)=>{const g=addPart("box",String(v),[0,.25+i*.82,0],{title:"Stack item "+v,detail:"This item is at stack depth "+i+". Only the top item is removed by pop."},i===count-1?mats.gold:mats.blue)});
+  labelAt("TOP",2.3,count>3?2.6:1.9,"#ffd28a");addRod([1.8,count*.82,.3],[1.8,count*.82-.5,.3],mats.gold,.05);
+  if(mode==="stackops"){addPart("box","30",[2.8,2.0,0],{title:"Popped value 30",detail:"The last item pushed is removed first. The next value becomes the top."},mats.gold);addParticle([[1.0,2.7,0],[1.8,3.0,.5],[2.8,2.4,0]],0xffc56d,200,1400)}
+  return;
+ }
+ if(mode==="linearcompare"){
+  labelAt("STACK · LIFO",-3.1,-2.6,"#8ed0ff");[10,20,30].forEach((v,i)=>addPart("box",String(v),[-3.1,.25+i*.72,0],{title:"Stack value "+v,detail:"The latest item, 30, is removed first."},i===2?mats.gold:mats.blue));
+  labelAt("QUEUE · FIFO",3.1,-2.6,"#8fe0cf");[10,20,30].forEach((v,i)=>addPart("box",String(v),[1.6+i*1.05,.25,0],{title:"Queue value "+v,detail:"The oldest item, 10, is removed first."},i===0?mats.gold:mats.teal));
+  addParticle([[-3.1,3.0,0],[-3.1,3.8,.8]],0xffc56d,0,1000);addParticle([[1.6,1.1,0],[.8,1.1,.8]],0xffc56d,300,1000);return;
+ }
+ const vals=mode==="queueops"?[20,30,40]:[10,20,30,40];
+ const xs=mode==="queueops"?[-2.0,0,2.0]:[-3, -1, 1, 3];
+ vals.forEach((v,i)=>addPart("box",String(v),[xs[i],.25,0],{title:"Queue item "+v,detail:"Queue items leave from the front in arrival order."},mode==="queueops"&&i===0?mats.gold:mats.teal));
+ labelAt("FRONT",-3.7,-2.0,"#ffd28a");labelAt("REAR",3.8,-2.0,"#8fe0cf");addRod([-3.5,1.2,0],[-2.9,1.2,0],mats.gold,.04);addRod([3.0,1.2,0],[3.6,1.2,0],mats.teal,.04);
+ if(mode==="queueops"){addPart("box","10",[-4.1,.25,1.7],{title:"Dequeued value 10",detail:"The front value leaves the queue. The next arrival, 20, becomes the front."},mats.gold);addParticle([[-2.0,1.4,0],[-3.2,1.4,.8],[-4.0,1.4,1.7]],0xffc56d,200,1300)}
+}
+function treeNodes(points,edges,values,active,details,material){
+ edges.forEach(([a,b])=>addRod([points[a][0],points[a][1]+.15,points[a][2]],[points[b][0],points[b][1]+.5,points[b][2]],mats.teal,.045));
+ points.forEach((p,i)=>addPart("sphere",String(values[i]),p,{title:details&&details[i]?details[i]:"Tree node "+values[i],detail:"A node in the tree. Its position in the model represents its parent-child relationship."},active.includes(i)?mats.gold:(material||mats.violet)));
+}
+function sceneTree(mode){
+ if(mode==="hierarchy"||mode==="binary"||mode==="bst"||mode==="search"){
+  let pts,edges,vals,active=[];
+  if(mode==="hierarchy"){pts=[[0,.25,2.4],[-2.4,.25,3.65],[2.4,.25,3.65],[-3.5,.25,4.65],[-1.3,.25,4.65],[1.3,.25,4.65],[3.5,.25,4.65]];edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];vals=["ROOT","Docs","Media","A","B","C","D"]}
+  else if(mode==="binary"){pts=[[0,.25,2.1],[-2.5,.25,3.8],[2.5,.25,3.8],[1.4,.25,5.0]];edges=[[0,1],[0,2],[2,3]];vals=["50","25","75","60"]}
+  else if(mode==="search"){pts=[[0,.25,2.1],[-2.5,.25,3.8],[2.5,.25,3.8],[1.4,.25,5.0]];edges=[[0,1],[0,2],[2,3]];vals=[50,25,70,60];active=[0,2,3]}
+  else{pts=[[0,.25,2.1],[-2.5,.25,3.8],[2.5,.25,3.8],[-3.4,.25,5],[ -1.5,.25,5],[1.5,.25,5],[3.4,.25,5]];edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];vals=[50,25,75,10,35,60,90]}
+  treeNodes(pts,edges,vals,active);if(mode==="search"){labelAt("SEARCH 60",0,-.2,"#ffd28a");addParticle([[0,1.4,2.1],[2.5,1.4,3.8],[1.4,1.4,5]],0xffc56d,150,2000)}return;
+ }
+ if(mode==="balance"){
+  labelAt("BALANCED",-3.15,-2.5,"#8ee1d1");const left=[[ -3,.25,0],[-4.1,.25,1.5],[-1.9,.25,1.5],[-4.6,.25,2.9],[-3.6,.25,2.9],[-2.4,.25,2.9],[-1.4,.25,2.9]];
+  treeNodes(left,[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]],[40,20,60,10,30,50,70],[]);
+  labelAt("SKEWED",3.25,-2.5,"#ffd28a");const right=[[3,.25,0],[4,.25,1.4],[5,.25,2.8],[6,.25,4.2],[7,.25,5.6]];
+  treeNodes(right,[[0,1],[1,2],[2,3],[3,4]],[10,20,30,40,50],[]);
+ }
+}
+function sceneWorkload(){
+ labelAt("FREQUENT OPERATION",0,-3.3,"#ffd28a");
+ const cards=[{x:-4.4,t:"INDEXED READ",s:"ARRAY",m:mats.blue},{x:-2.2,t:"UNDO",s:"STACK",m:mats.teal},{x:0,t:"WAITING",s:"QUEUE",m:mats.gold},{x:2.2,t:"HIERARCHY",s:"TREE",m:mats.violet},{x:4.4,t:"SEQUENTIAL",s:"LIST",m:mats.blue2}];
+ cards.forEach(c=>{const g=addPart("box",c.s,[c.x,.25,0],{title:c.s+" candidate",detail:"Candidate structure associated with the workload "+c.t+". Confirm its trade-offs before choosing it."},c.m);const tag=makeLabel(c.t,"#cce5f6");tag.position.set(0,1.95,0);tag.scale.set(1.55,.36,1);g.add(tag)});
+}
+function sceneConstraints(){
+ const qs=[["OPERATIONS",-4.1],["FREQUENCY",-1.35],["DATA SIZE",1.35],["MEMORY",4.1]];
+ qs.forEach(([t,x],i)=>{const g=addPart("cylinder",String(i+1),[x,.25,0],{title:t,detail:"A design constraint to evaluate before selecting a structure."},[mats.blue,mats.teal,mats.gold,mats.violet][i]);const s=makeLabel(t,"#d4eafb");s.position.set(0,1.8,0);s.scale.set(1.6,.38,1);g.add(s)});
+}
+function sceneMapping(){
+ const pairs=[["INDEX","ARRAY",-4.2],["LIFO","STACK",-2.1],["FIFO","QUEUE",0],["HIERARCHY","TREE",2.1],["RELINK","LIST",4.2]];
+ pairs.forEach(([a,b,x],i)=>{labelAt(a,x,-1.8,"#ffd18a");addRod([x,.6,-1.2],[x,.6,.25],mats.gold,.04);addPart("box",b,[x,.25,1.3],{title:b,detail:"A candidate that naturally supports the operation shown above it."},[mats.blue,mats.teal,mats.gold,mats.violet,mats.blue2][i])});
+}
+function sceneComparison(){
+ const cols=[{x:-4.35,t:"ARRAY",strength:"INDEX",cost:"SHIFT",m:mats.blue},{x:-1.45,t:"LINKED",strength:"RELINK",cost:"TRAVERSE",m:mats.teal},{x:1.45,t:"STACK",strength:"TOP",cost:"RESTRICTED",m:mats.gold},{x:4.35,t:"TREE",strength:"SEARCH",cost:"HEIGHT",m:mats.violet}];
+ cols.forEach(c=>{const g=addPart("box",c.t,[c.x,.25,0],{title:c.t,detail:"Strength: "+c.strength+". Trade-off to consider: "+c.cost+"."},c.m);const a=makeLabel("GOOD AT: "+c.strength,"#9fe4d3"),b=makeLabel("WATCH: "+c.cost,"#ffd18a");a.position.set(0,1.7,0);b.position.set(0,2.18,0);a.scale.set(1.9,.32,1);b.scale.set(1.9,.32,1);g.add(a,b)});
+}
+function sceneDecision(){sceneWorkload();addPart("box","ARRAY",[-4.4,.25,2.6],{title:"Selected: array",detail:"A reasonable choice for frequent indexed reads. Its middle insertion cost must still be considered."},mats.gold);addParticle([[-4.4,1.3,0],[-4.4,1.3,1.3],[-4.4,1.3,2.6]],0xffc56d,0,1300);labelAt("REASON: INDEXED ACCESS",0,3.8,"#8fe0cf")}
+function buildScene(mode){
+ clearLessonObjects();
+ if(mode==="loose")sceneLoose();
+ else if(mode==="forms")sceneForms();
+ else if(mode==="operations")sceneOperations();
+ else if(mode==="tradeoffs")sceneTradeoffs();
+ else if(mode==="choose")sceneChoose();
+ else if(["array","index","address","shift","resize"].includes(mode))sceneArray(mode);
+ else if(["nodes","head","traverse","insert","doubly"].includes(mode))sceneLinked(mode);
+ else if(["stack","stackops","queue","queueops","linearcompare"].includes(mode))sceneLinear(mode);
+ else if(["hierarchy","binary","bst","search","balance"].includes(mode))sceneTree(mode);
+ else if(mode==="workload")sceneWorkload();
+ else if(mode==="constraints")sceneConstraints();
+ else if(mode==="mapping")sceneMapping();
+ else if(mode==="comparison")sceneComparison();
+ else if(mode==="decision")sceneDecision();
+}
+function totalBeforeLesson(idx){let n=0;for(let i=0;i<idx;i++)n+=lessons[i].steps.length;return n}
+function currentStep(){return lessons[lessonIndex].steps[stepIndex]}
+function updateUI(){
+ const l=lessons[lessonIndex],s=currentStep(),chapterIndex=totalBeforeLesson(lessonIndex)+stepIndex+1;
+ document.getElementById("lessonKicker").textContent="LESSON "+String(lessonIndex+1).padStart(2,"0")+" · "+(l.title.toUpperCase());
+ document.getElementById("lessonTitle").textContent=l.title;
+ document.getElementById("stepCount").textContent="STEP "+(stepIndex+1)+" / "+l.steps.length;
+ document.getElementById("sceneType").textContent=l.title.toUpperCase()+" · 3D MECHANISM";
+ document.getElementById("sceneTitle").textContent=s.title;
+ document.getElementById("objective").textContent=s.objective;
+ document.getElementById("stepTitle").textContent=s.title;
+ document.getElementById("explanation").textContent=s.text;
+ document.getElementById("observation").textContent=s.watch;
+ document.getElementById("takeaway").textContent=s.take;
+ const code=document.getElementById("code");if(s.code){code.hidden=false;code.textContent=s.code}else{code.hidden=true;code.textContent=""}
+ document.getElementById("question").textContent=s.question;
+ document.getElementById("answer").textContent=s.answer;
+ document.getElementById("answer").classList.remove("show");document.getElementById("reveal").textContent="Reveal answer";
+ document.getElementById("selection").textContent="Select a 3D object to inspect its role.";
+ document.getElementById("stepCaption").textContent="Step "+(stepIndex+1)+" · "+s.title;
+ document.getElementById("progressText").textContent=chapterIndex+" of "+totalSteps+" chapter steps";
+ document.getElementById("progressFill").style.width=(chapterIndex/totalSteps*100)+"%";
+ document.getElementById("previous").disabled=lessonIndex===0&&stepIndex===0;
+ document.getElementById("next").textContent=lessonIndex===lessons.length-1&&stepIndex===l.steps.length-1?"Finish":"Next →";
+ document.getElementById("stepDots").innerHTML=l.steps.map((item,i)=>'<button class="step-dot" data-step="'+i+'" aria-label="Go to step '+(i+1)+'" aria-current="'+(i===stepIndex?'step':'false')+'">'+(i+1)+'</button>').join("");
+ document.getElementById("stepDots").querySelectorAll("button").forEach(b=>b.onclick=()=>goStep(Number(b.dataset.step)));
+ document.getElementById("stepTitles").innerHTML=l.steps.map((item,i)=>'<button class="step-title-btn" data-step="'+i+'" aria-current="'+(i===stepIndex?'step':'false')+'">'+(i+1)+". "+item.title+'</button>').join("");
+ document.getElementById("stepTitles").querySelectorAll("button").forEach(b=>b.onclick=()=>goStep(Number(b.dataset.step)));
+ nav.innerHTML=lessons.map((item,i)=>'<button class="lesson" data-lesson="'+i+'" aria-current="'+(i===lessonIndex)+'"><span class="lesson-no">'+String(i+1).padStart(2,"0")+'</span><span><span class="lesson-name">'+item.title+'</span><span class="lesson-meta">'+item.steps.length+' guided steps</span></span></button>').join("");
+ nav.querySelectorAll("button").forEach(b=>b.onclick=()=>openLesson(Number(b.dataset.lesson)));
+}
+function renderStep(){const s=currentStep();buildScene(s.mode);updateUI();controls.target.set(0,1,0);if(lessonIndex===4&&stepIndex===0)controls.target.set(0,1.5,1.5)}
+function stopPlayback(){if(playTimer){clearInterval(playTimer);playTimer=null}document.getElementById("play").textContent="▶ Play"}
+function goStep(i){stopPlayback();stepIndex=Math.max(0,Math.min(lessons[lessonIndex].steps.length-1,i));renderStep()}
+function openLesson(i){stopPlayback();lessonIndex=Math.max(0,Math.min(lessons.length-1,i));stepIndex=0;history.replaceState(null,"","?lesson="+lessons[lessonIndex].id);renderStep()}
+function nextStep(){if(stepIndex<lessons[lessonIndex].steps.length-1){stepIndex++;renderStep()}else if(lessonIndex<lessons.length-1){lessonIndex++;stepIndex=0;history.replaceState(null,"","?lesson="+lessons[lessonIndex].id);renderStep()}else{stopPlayback();document.getElementById("takeaway").textContent="Chapter 1 complete. Revisit any lesson from the left navigation and test yourself with the question at each step."}}
+function previousStep(){if(stepIndex>0)goStep(stepIndex-1);else if(lessonIndex>0){lessonIndex--;stepIndex=lessons[lessonIndex].steps.length-1;renderStep()}}
+function tick(){
+ requestAnimationFrame(tick);if(!renderer)return;const now=performance.now();
+ motions=motions.filter(m=>{const t=reducedMotion?1:Math.max(0,Math.min(1,(now-m.start)/m.duration));const e=1-Math.pow(1-t,3);m.group.position.lerpVectors(m.from,m.to,e);m.group.scale.setScalar(.82+.18*e);return t<1});
+ particles=particles.filter(p=>{
+  const t=(now-p.start)/p.duration;if(t<0)return true;if(t>=1){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();return false}
+  const scaled=t*(p.path.length-1),idx=Math.min(p.path.length-2,Math.floor(scaled)),local=scaled-idx;p.mesh.position.lerpVectors(p.path[idx],p.path[idx+1],local);p.mesh.scale.setScalar(.8+.35*Math.sin(t*Math.PI));return true
+ });
+ controls.update();renderer.render(scene,camera);
+}
+function intersectAt(event){const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);return raycaster.intersectObjects(interactiveMeshes,true)}
+function findInfo(obj){let node=obj;while(node&&node!==scene){if(node.userData&&node.userData.info)return node;node=node.parent}return null}
+function onPointerMove(e){const hit=intersectAt(e)[0];hovered=hit?findInfo(hit.object):null;renderer.domElement.style.cursor=hovered?"pointer":"grab"}
+function onStageClick(e){const hit=intersectAt(e)[0];if(!hit)return;const group=findInfo(hit.object);if(!group)return;const info=group.userData.info;document.getElementById("selection").textContent=info.title+" — "+info.detail}
+document.getElementById("previous").onclick=previousStep;
+document.getElementById("next").onclick=nextStep;
+document.getElementById("replay").onclick=()=>{stopPlayback();renderStep()};
+document.getElementById("play").onclick=()=>{if(playTimer){stopPlayback();return}document.getElementById("play").textContent="Ⅱ Pause";playTimer=setInterval(()=>{if(lessonIndex===lessons.length-1&&stepIndex===lessons[lessonIndex].steps.length-1){stopPlayback();return}nextStep();document.getElementById("play").textContent="Ⅱ Pause"},5200)};
+document.getElementById("reveal").onclick=()=>{const a=document.getElementById("answer");a.classList.toggle("show");document.getElementById("reveal").textContent=a.classList.contains("show")?"Hide answer":"Reveal answer"};
+document.getElementById("cameraReset").onclick=()=>{camera.position.set(12,15,12);camera.zoom=1;camera.updateProjectionMatrix();controls.target.set(0,1,0);controls.update()};
+document.getElementById("zoomIn").onclick=()=>{camera.zoom=Math.min(1.8,camera.zoom*1.12);camera.updateProjectionMatrix()};
+document.getElementById("zoomOut").onclick=()=>{camera.zoom=Math.max(.65,camera.zoom/1.12);camera.updateProjectionMatrix()};
+document.getElementById("fullscreen").onclick=()=>{const node=document.querySelector(".viewport");if(!document.fullscreenElement){node.requestFullscreen?.()}else{document.exitFullscreen?.()}};
+document.addEventListener("keydown",e=>{
+ if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName))return;
+ if(e.key==="ArrowRight"){e.preventDefault();nextStep()}
+ else if(e.key==="ArrowLeft"){e.preventDefault();previousStep()}
+ else if(e.code==="Space"){e.preventDefault();document.getElementById("play").click()}
+ else if(e.key.toLowerCase()==="r"){e.preventDefault();renderStep()}
+ else if(e.key==="0"){document.getElementById("cameraReset").click()}
+});
+const params=new URLSearchParams(location.search),wanted=params.get("lesson"),start=lessons.findIndex(l=>l.id===wanted);
+if(start>=0)lessonIndex=start;
+initialise();renderStep();
 })();
 </script>
 </body>
