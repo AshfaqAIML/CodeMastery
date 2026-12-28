@@ -58,7 +58,7 @@ The seed strips Markdown frontmatter, validates course/chapter/lesson IDs and co
 
 ```bash
 bunx tsc --noEmit --skipLibCheck content/artificial-intelligence/machine-learning/seed.ts
-bun content/artificial-intelligence/machine-learning/seed.ts
+bun run content:seed:machine-learning
 bun run content:manifest
 bun scripts/build-course-catalog.ts
 ```
