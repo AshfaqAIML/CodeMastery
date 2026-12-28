@@ -60,6 +60,7 @@ Notes:
 | Course | Domain | Chapters | Lessons | Canonical manuscripts | Publication seed |
 |---|---|---:|---:|---|---|
 | Data Structures | computer-science | 14 | 59 | `courses/computer-science/data-structures/` | `content/computer-science/data-structures/seed.ts` |
+| Machine Learning | artificial-intelligence | 12 | 48 | `courses/artificial-intelligence/machine-learning/` | `content/artificial-intelligence/machine-learning/seed.ts` |
 
 The four original live introductions are preserved. The database seed moves their existing
 records into Chapter 1 without replacing their content, quiz rows or learner-progress references.
