@@ -53,6 +53,8 @@ A conflict is Git refusing to guess when the result is ambiguous.
 
 ## Understand the conflict markers
 
+![Conflict-resolution sequence: inspect both sides, edit the final result, stage it, continue the merge and verify with review and tests; alternatively abort the merge.](./04-merge-conflict-resolution.svg)
+
 For a simple text conflict, Git may place markers like these in the file:
 
 ~~~text
