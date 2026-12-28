@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 22 completed manuscripts; 22 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 25 completed manuscripts; 19 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -164,7 +164,7 @@ Learners who complete the course will be able to:
 - **Lessons:**
   - 1. Transactions, Properly *(completed)*
   - 2. Isolation Levels and Their Anomalies *(completed)*
-  - 3. Locking, Two-Phase *(planned)*
+  - 3. Locking, Two-Phase *(completed)*
   - 4. Deadlocks and MVCC, Gently *(planned)*
 - **Practical work:** Learners reproduce all four classic read anomalies with two concurrent sessions, then fix each with the right level.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
