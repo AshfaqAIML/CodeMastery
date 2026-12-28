@@ -45,7 +45,7 @@ Learners who complete the course will be able to:
   - 2. Normalization *(published)*
   - 3. ACID and Transactions *(published)*
   - 4. Indexing *(published)*
-  - 5. A Tour of Database Types *(planned)*
+  - 5. A Tour of Database Types *(completed)*
 - **Practical work:** Learners attempt a multi-user update on a shared CSV and record the corruption, then repeat it on a real database.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
