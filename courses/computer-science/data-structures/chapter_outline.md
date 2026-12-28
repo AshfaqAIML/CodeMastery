@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 37 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 42 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -230,11 +230,11 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** graph vocabulary; adjacency list and matrix; BFS and DFS; weighted edges.
 - **Lessons:**
-  - 1. Graph Vocabulary *(planned)*
-  - 2. Adjacency List versus Matrix *(planned)*
-  - 3. Traversals: BFS and DFS on Graphs *(planned)*
-  - 4. Weighted Edges at a Glance *(planned)*
-  - 5. Graphs in the Real World *(planned)*
+  - 1. Graph Vocabulary *(completed)*
+  - 2. Adjacency List versus Matrix *(completed)*
+  - 3. Traversals: BFS and DFS on Graphs *(completed)*
+  - 4. Weighted Edges at a Glance *(completed)*
+  - 5. Graphs in the Real World *(completed)*
 - **Practical work:** Learners build both representations for the same graph and implement both traversals on each.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 9 (Heaps and Priority Queues)
