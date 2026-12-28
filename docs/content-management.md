@@ -4,12 +4,20 @@ Tutorials are **Markdown** stored in the database, making the knowledge base ful
 
 The repository's content sources of truth are:
 
-1. **`prisma/seed.ts`** — the base catalog: domains, catalog subjects and introductory lessons, base learning paths, and achievements.
-2. **Canonical Markdown publication adapters** — Data Structures and SQL are authored under `courses/` and published through their matching `content/<domain>/<slug>/seed.ts` adapters. Data Structures preserves four live introductions and imports 55 manuscripts; SQL preserves three live introductions and imports 44 manuscripts.
-3. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course package. Run all eligible packages with `bun run db:seed:courses`, or an individual package with its documented command. The canonical Markdown adapters have dedicated commands because they preserve their original catalog lessons.
-4. **`scripts/seed-course-outlines.ts`** — a preview-only seeder for designed coming-soon curricula. It creates short, honest coming-soon lesson pages, not full manuscripts. It now skips any course with a complete canonical publication package. Run with `bun run db:seed:outlines`; verify eligible preview outlines with `bun scripts/seed-course-outlines.ts --verify`.
-
-
+1. **`prisma/seed.ts`** — the base catalog: domains, 46 catalog subjects with their
+   intro lessons, base learning paths, and achievements.
+2. **Canonical Markdown publication adapters:**
+   - Data Structures is authored in `courses/computer-science/data-structures/` and published by `content/computer-science/data-structures/seed.ts`. Its seed preserves four existing live lesson records and imports the remaining 55 Markdown manuscripts.
+   - Machine Learning is authored in `courses/artificial-intelligence/machine-learning/` and published by `content/artificial-intelligence/machine-learning/seed.ts`. Its seed preserves four existing live introduction records and imports the remaining 44 Markdown manuscripts. Run `bun run content:audit:machine-learning` for the database-free frontmatter, ID, inventory and local-image audit before type-checking or running the seed. Both adapters read canonical lesson files at runtime rather than maintaining a second copy of lesson prose.
+3. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course package. Run all course seeds with `bun run db:seed:courses`, or one with `bun content/<domain>/<course>/seed.ts`.
+4. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
+   the designed chapter and lesson structure of the 42 courses in the curriculum registry
+   (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
+   as a live curriculum preview, with an honest *coming soon* page where no full
+   lesson manuscript has been imported. Run it with `bun run db:seed:outlines`; verify
+   the live outline with `bun scripts/seed-course-outlines.ts --verify`. It is
+   idempotent and safe to rerun: existing authored lesson content is preserved and
+   moved into its designed chapter instead of being replaced by a preview or duplicated.
 
 See [`content/README.md`](../content/README.md) for the content-library organization,
 [`content/catalog.md`](../content/catalog.md) for the live-site ↔ repository inventory,
