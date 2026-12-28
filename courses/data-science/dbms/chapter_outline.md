@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 26 completed manuscripts; 18 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 27 completed manuscripts; 17 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -182,14 +182,14 @@ Learners who complete the course will be able to:
   - Explain primary/standby replication and what it does and does not guarantee.
 - **Concepts:** write-ahead logging; checkpoints; backup and restore; replication.
 - **Lessons:**
-  - 1. Write-Ahead Logging *(planned)*
+  - 1. Write-Ahead Logging *(completed)*
   - 2. Crash Recovery *(planned)*
   - 3. Backup and Restore, Practiced *(planned)*
   - 4. Replication Concepts *(planned)*
-- **Practical work:** Learners crash a database mid-transaction and watch the recovery replay, then restore a backup for real.
+- **Practical work:** Learners inspect WAL positions and activity around transactions, understand checkpoint and durability behaviour, study crash recovery, and restore a real backup.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Transactions and Isolation)
-- **Expected competencies:** Can you, in your own words and without notes, explain how the log records intent before data changes and why that wins?
+- **Expected competencies:** Can you explain how WAL protects committed changes, how crash recovery uses checkpoints and log records, and how backups and replication extend reliability?
 
 ### Chapter 9 — Multi-User Databases
 
