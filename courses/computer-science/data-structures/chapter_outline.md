@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 11 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 16 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -106,11 +106,11 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** node chains; singly and doubly linked; list algorithms; sentinel nodes.
 - **Lessons:**
-  - 1. Singly Linked Lists from Scratch *(planned)*
-  - 2. Doubly Linked Lists *(planned)*
-  - 3. List Algorithms: Reversal, Middle and Cycles *(planned)*
-  - 4. Sentinels and Edge Cases *(planned)*
-  - 5. When Lists Win *(planned)*
+  - 1. Singly Linked Lists from Scratch *(completed)*
+  - 2. Doubly Linked Lists *(completed)*
+  - 3. List Algorithms: Reversal, Middle and Cycles *(completed)*
+  - 4. Sentinels and Edge Cases *(completed)*
+  - 5. When Lists Win *(completed)*
 - **Practical work:** Learners implement singly and doubly linked lists and hand-trace every pointer update on paper.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 3 (Arrays and Dynamic Arrays)
