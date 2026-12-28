@@ -97,6 +97,32 @@ Each traversal visits every node once: O(n) time. Recursive stack space is O(h),
 
 **Answer guidance:** A node with no children is a leaf. A binary search tree adds an ordering invariant; the general binary tree does not.
 
+## Extended trace: compare the traversal orders
+
+Use this tree:
+
+~~~text
+        A
+       / \
+      B   C
+     / \   \
+    D   E   F
+~~~
+
+Preorder visits A, then explores B and its descendants, then C and its descendants. Its sequence is A, B, D, E, C, F. This is useful when the parent must be processed before its children, such as copying a tree structure or recording a hierarchy from top to bottom.
+
+Inorder first completes the left subtree, visits the current node and then processes the right subtree. Its sequence is D, B, E, A, C, F. Inorder has a special property for a binary search tree: because smaller keys are stored to the left and larger keys to the right, inorder produces sorted keys. A general binary tree has no such ordering guarantee.
+
+Postorder completes both children before visiting the parent. Its sequence is D, E, B, F, C, A. This order is useful when a parent operation depends on results from both child subtrees, such as deleting every node or calculating a value from child results.
+
+For each recursive traversal, the base case is an empty node. It performs no visit and returns immediately. The recursive calls process the left and right children in the order required by the traversal. The difference among the three algorithms is only the location of the visit statement; the recursive structure is otherwise the same.
+
+## Additional practice: trace an irregular tree
+
+Draw a tree in which the root has only a right child, and that child has only a left child. Write preorder, inorder and postorder. Then add a second leaf to the root's left side and trace again. This helps distinguish missing children from missing levels: a binary tree does not have to be full or perfectly balanced.
+
+When reporting a tree's height or node depth, state the measurement convention. In this course, depth and height count edges: the root depth is zero, a leaf height is zero, and an empty tree has height minus one.
+
 ## Common mistakes
 
 - Calling every binary tree a binary search tree.
