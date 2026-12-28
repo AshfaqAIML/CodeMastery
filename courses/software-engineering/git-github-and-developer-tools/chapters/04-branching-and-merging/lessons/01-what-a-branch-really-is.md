@@ -32,6 +32,8 @@ By the end of this lesson, you should be able to:
 
 ## A branch is a movable label
 
+![Commit graph showing commits A, B and C shared by main and feature/navigation, then commit D advancing only the feature branch pointer.](./01-branch-pointer-graph.svg)
+
 In Chapter 2, you learned that a commit points to a saved project snapshot and normally has a parent commit. Think of the commit history as a sequence of saved checkpoints.
 
 A **branch** is a name that points to one commit in that history. The branch name is a convenient label for the latest commit in a particular line of work.
