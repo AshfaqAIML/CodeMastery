@@ -3,7 +3,7 @@ chapter_id: GIT-GITHUB-AND-DEVELOPER-TOOLS-CH01
 chapter_number: 1
 title: "Why Version Control Exists"
 course_id: GIT-GITHUB-AND-DEVELOPER-TOOLS
-status: completed
+status: in-progress
 difficulty: "beginner"
 order: 1
 ---
@@ -12,11 +12,11 @@ order: 1
 
 ## Chapter Overview
 
-This chapter introduces the problems that version control solves, explains the practical abilities a change history provides, and guides learners through installing Git, configuring commit identity and creating a first local repository.
+Feel the pain Git solves — folder-naming, lost work, mystery changes — then install the tools and commit something real in the first hour.
 
 ## Why This Chapter Matters
 
-Every later topic depends on understanding why project history matters and having a working Git installation. Learners first recognise the risks of manual folder copies, then understand history, recovery, branches and collaboration, and finally create a local repository with a first commit.
+Feel the pain Git solves — folder-naming, lost work, mystery changes — then install the tools and commit something real in the first hour. Everything else in Git, GitHub & Developer Tools builds on the foundations laid here.
 
 ## Learning Objectives
 
@@ -32,17 +32,16 @@ None — the course starts from zero. Each lesson below states its own starting 
 
 ## Chapter Concepts
 
-1. The problem: file-copy chaos, mystery changes, overwrites and risky collaboration.
-2. What version control gives you: history, commits, recovery, branches and a collaboration path.
-3. Installing Git and configuring a local commit identity.
-4. Creating a local repository and recording the first commit.
+1. the problem: file chaos
+2. what version control gives you
+3. installation
 
 ## Lessons
 
 1. [Introduction to Git, GitHub & Developer Tools](./lessons/01-introduction-to-git-github-developer-tools.md) — **published** (intro lesson live on the website, content preserved)
-2. [The Problem You Already Have](./lessons/02-the-problem-you-already-have.md) — **completed**
-3. [What Version Control Actually Gives You](./lessons/03-what-version-control-actually-gives-you.md) — **completed**
-4. [Installing and Identifying Yourself](./lessons/04-installing-and-identifying-yourself.md) — **completed**
+2. [The Problem You Already Have](./lessons/02-the-problem-you-already-have.md) — status: planned
+3. [What Version Control Actually Gives You](./lessons/03-what-version-control-actually-gives-you.md) — status: planned
+4. [Installing and Identifying Yourself](./lessons/04-installing-and-identifying-yourself.md) — status: planned
 
 ## Practical Activities
 
@@ -58,18 +57,13 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- Manual folder copies do not provide a reliable history or a safe collaboration model.
-- Version control records checkpoints and supports comparison, recovery and parallel work.
-- Git is the local version-control program; GitHub hosts Git repositories and adds collaboration services.
-- Git identity describes commit authorship; it is not GitHub authentication.
-- A local commit is not yet a remote backup or a GitHub upload.
+- the problem: file chaos — taught, practised and checked in this chapter.
+- what version control gives you — taught, practised and checked in this chapter.
+- installation — taught, practised and checked in this chapter.
 
 ## Further Reading
 
 - Pro Git, 2nd edition (git-scm.com/book) — free online, the official book.
-- Git official installation guide: https://git-scm.com/install/
-- GitHub Docs, About Git: https://docs.github.com/en/get-started/using-git/about-git
-- GitHub Guides, Install Git: https://github.com/git-guides/install-git
 - The Git man pages and git help <command> — the authoritative reference.
 - GitHub's official documentation and skills (docs.github.com, skills.github.com).
 - Oh Shit, Git!?! (ohshitgit.com) — the classic emergency recovery reference.
