@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 15 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 19 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -120,10 +120,10 @@ Learners who complete the course will be able to:
   - Resolve divergent histories with pull strategies chosen on purpose.
 - **Concepts:** remotes; clone, push, pull; fork and upstream; origin tracking.
 - **Lessons:**
-  - 1. What a Remote Is *(planned)*
-  - 2. clone, push, pull *(planned)*
-  - 3. Fork and Upstream *(planned)*
-  - 4. When Remotes Disagree *(planned)*
+  - 1. What a Remote Is *(completed)*
+  - 2. clone, push, pull *(completed)*
+  - 3. Fork and Upstream *(completed)*
+  - 4. When Remotes Disagree *(completed)*
 - **Practical work:** Learners clone, fork, sync with upstream and keep two clones of the same repo consistent after divergent changes.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 4 (Branching and Merging)
