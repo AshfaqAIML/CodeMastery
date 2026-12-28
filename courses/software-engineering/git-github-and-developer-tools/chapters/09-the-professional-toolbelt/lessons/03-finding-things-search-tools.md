@@ -49,6 +49,8 @@ For example:
 
 Choose the correct type of search. Searching file contents for a filename or searching the filesystem when Git already knows the tracked files can create extra work.
 
+![Choose a search tool based on whether you need filenames, tracked repository content or broader file-content search.](./search-tool-decision-map.svg)
+
 ## Search inside VS Code
 
 VS Code offers two common search levels:
