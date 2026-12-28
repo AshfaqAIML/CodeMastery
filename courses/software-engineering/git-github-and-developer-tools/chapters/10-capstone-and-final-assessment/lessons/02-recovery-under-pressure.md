@@ -35,6 +35,10 @@ By the end of this lesson, you should be able to:
 - Diagnose a merge conflict and continue or abort deliberately.
 - Document the recovery and confirm the repository is in the intended state.
 
+## Prerequisites and Safety
+
+You should understand the daily Git workflow, the working tree and staging area, branches, commits, remotes and the recovery commands introduced in Chapter 7. Read the command examples before running them. Every destructive exercise in this lesson belongs in the disposable local repository created in Step 2. Do not use a real project containing work you need to keep.
+
 ## The First Rule: Stop Before You Type
 
 When a problem appears, stop making additional changes. Do not close the terminal, delete the repository, run a clean-up script or paste a destructive command from a chat message. If you are unsure what happened, preserve the current state first.
