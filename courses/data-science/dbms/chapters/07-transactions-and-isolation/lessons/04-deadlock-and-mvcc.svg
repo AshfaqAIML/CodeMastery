@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="title desc">
+  <title id="title">Deadlock wait-for cycle and MVCC row versions</title>
+  <desc id="desc">The upper half shows Transaction A holding Row 1 while waiting for Row 2, and Transaction B holding Row 2 while waiting for Row 1, forming a cycle. PostgreSQL breaks the cycle by aborting one transaction. The lower half shows MVCC preserving an older row version for a reader snapshot while a writer commits a new version.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#475569"/></marker>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#15803d"/></marker>
+    <style>
+      .heading{font:700 23px system-ui,sans-serif;fill:#0f172a}
+      .label{font:700 17px system-ui,sans-serif;fill:#0f172a}
+      .body{font:15px system-ui,sans-serif;fill:#334155}
+      .small{font:13px system-ui,sans-serif;fill:#475569}
+      .node{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+      .row{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .bad{fill:#fef2f2;stroke:#b91c1c;stroke-width:2}
+      .good{fill:#f0fdf4;stroke:#15803d;stroke-width:2}
+      .edge{fill:none;stroke:#b91c1c;stroke-width:3;marker-end:url(#redArrow)}
+      .neutral{fill:none;stroke:#475569;stroke-width:2.5;marker-end:url(#arrow)}
+      .green{fill:none;stroke:#15803d;stroke-width:2.5;marker-end:url(#greenArrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="640" rx="18" fill="#ffffff"/>
+  <text x="560" y="42" class="heading" text-anchor="middle">Two concurrency ideas, one database</text>
+
+  <text x="50" y="88" class="label">Deadlock: a wait-for cycle</text>
+  <rect x="80" y="125" width="230" height="90" rx="14" class="node"/>
+  <text x="195" y="160" class="label" text-anchor="middle">Transaction A</text>
+  <text x="195" y="188" class="body" text-anchor="middle">Holds Row 1</text>
+  <rect x="810" y="125" width="230" height="90" rx="14" class="node"/>
+  <text x="925" y="160" class="label" text-anchor="middle">Transaction B</text>
+  <text x="925" y="188" class="body" text-anchor="middle">Holds Row 2</text>
+  <path d="M310 145 C440 75 680 75 810 145" class="edge"/>
+  <text x="560" y="103" class="small" text-anchor="middle">A waits for Row 2 held by B</text>
+  <path d="M810 195 C680 275 440 275 310 195" class="edge"/>
+  <text x="560" y="253" class="small" text-anchor="middle">B waits for Row 1 held by A</text>
+  <rect x="420" y="160" width="280" height="64" rx="12" class="bad"/>
+  <text x="560" y="187" class="label" text-anchor="middle">Cycle detected</text>
+  <text x="560" y="209" class="small" text-anchor="middle">PostgreSQL aborts one transaction</text>
+  <path d="M700 192 H770" class="green"/>
+  <text x="560" y="302" class="small" text-anchor="middle">Releasing the victim's locks lets the other transaction continue.</text>
+
+  <line x1="50" y1="336" x2="1070" y2="336" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="50" y="380" class="label">MVCC: versions can serve different snapshots</text>
+  <rect x="80" y="420" width="260" height="94" rx="14" class="good"/>
+  <text x="210" y="455" class="label" text-anchor="middle">Older row version</text>
+  <text x="210" y="484" class="body" text-anchor="middle">Product 501 · Price ₹500</text>
+  <rect x="780" y="420" width="260" height="94" rx="14" class="node"/>
+  <text x="910" y="455" class="label" text-anchor="middle">New row version</text>
+  <text x="910" y="484" class="body" text-anchor="middle">Product 501 · Price ₹550</text>
+  <path d="M340 467 H780" class="neutral"/>
+  <text x="560" y="449" class="small" text-anchor="middle">UPDATE commits</text>
+  <rect x="120" y="545" width="350" height="60" rx="12" class="good"/>
+  <text x="295" y="570" class="label" text-anchor="middle">Older snapshot</text>
+  <text x="295" y="591" class="small" text-anchor="middle">Can still read ₹500 when visible to it</text>
+  <rect x="650" y="545" width="350" height="60" rx="12" class="node"/>
+  <text x="825" y="570" class="label" text-anchor="middle">New snapshot</text>
+  <text x="825" y="591" class="small" text-anchor="middle">Can read committed ₹550</text>
+  <path d="M210 514 V545" class="green"/>
+  <path d="M910 514 V545" class="neutral"/>
+  <text x="560" y="629" class="small" text-anchor="middle">VACUUM can reclaim an older version after no active snapshot needs it.</text>
+</svg>
