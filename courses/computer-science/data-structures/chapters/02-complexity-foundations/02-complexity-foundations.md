@@ -94,3 +94,14 @@ A learner has mastered this chapter when they can answer these questions without
 - Python documentation, timeit: https://docs.python.org/3/library/timeit.html
 - Python documentation, collections.deque: https://docs.python.org/3/library/collections.html#collections.deque
 - MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/
+
+
+## Visual Learning and Interactive Exploration
+
+This chapter includes twelve original SVG diagrams, three embedded in each lesson. They explain complexity growth, operation counting, case analysis, dynamic-array resizing and amortised cost, memory layout and cache locality, and fair benchmarking.
+
+### Interactive 3D lab
+
+[Open the Chapter 2 Complexity Foundations 3D Lab](./complexity-3d-lab.html). It includes three scenes: normalised complexity-growth curves, dynamic-array length/capacity with resize events, and a conceptual memory-layout comparison. Learners can adjust input size, select curves, orbit the scene and run a small browser microbenchmark. The browser benchmark is optional and illustrative; the course's Python timeit activity remains the proper practical assignment.
+
+SVG diagrams are embedded in lesson Markdown as static fallbacks. The Three.js playground is a separate HTML resource that the future website importer should serve as an interactive lesson asset. It requires an internet connection to load Three.js from its CDN.
