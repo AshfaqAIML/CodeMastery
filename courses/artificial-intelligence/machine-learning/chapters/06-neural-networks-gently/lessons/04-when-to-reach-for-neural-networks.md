@@ -186,10 +186,7 @@ candidates = {
             ("model", MLPClassifier(
                 hidden_layer_sizes=(24, 12),
                 activation="relu",
-                max_iter=500,
-                early_stopping=True,
-                validation_fraction=0.15,
-                n_iter_no_change=20,
+                max_iter=1000,
                 random_state=42,
             )),
         ]
@@ -251,9 +248,9 @@ print(f"Final test F1:       {f1_score(y_test, test_predictions):.3f}")
 print(f"Final test ROC AUC:  {roc_auc_score(y_test, test_probabilities):.3f}")
 ```
 
-With scikit-learn 1.8.0 and the fixed random seeds, the validation results in this example selected the random forest using F1. The neural network was not the best candidate on this synthetic tabular dataset. The final test accuracy of the selected model was about 0.883 and its test F1 was about 0.821. Exact results may change across software versions.
+With scikit-learn 1.8.0 and the fixed random seeds, the validation results in this example selected the neural network using F1. The synthetic dataset contains non-linear patterns that this small multilayer perceptron learned well. The final test accuracy of the selected model was about 0.879 and its test F1 was about 0.820. Exact results may change across software versions.
 
-This is not proof that random forests are always better than neural networks. It demonstrates why the model should be selected using evidence from the task and data.
+This is not proof that neural networks are always better than classical models. It demonstrates why the model should be selected using evidence from the task and data. In this code, the scaler is fitted on the fitting portion only, and the separate validation set selects the candidate model.
 
 ## What should the report include?
 
