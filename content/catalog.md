@@ -6,7 +6,7 @@
 
 **Live site totals:** 73 subjects · 1,191 tutorials · 32 learning paths · 12 domains
 (after the 2026-12-27 stub removal below; previously 78 subjects · 1,204 tutorials).
-**Repository totals:** 37 complete courses + 46 catalog subjects · 1,628 + 75 lessons.
+**Repository totals:** 38 course seeds (28 already complete on site, 1 ready for publication, 3 coming-soon with content, 6 unpublished volumes) + 46 base-catalog subjects · 1,687 course-seed lessons + 75 base-catalog lessons.
 
 ## Complete courses (published on the live site)
 
@@ -52,16 +52,29 @@ Notes:
   superseded base-catalog stub modules when seeding, so a fresh database matches the live
   site (see each course README).
 - `logic-building-cpp` was recovered from the live site — its seed was never committed here.
+- `data-structures` has a complete 14-chapter / 59-lesson publication package, but it is not
+  counted as live until its idempotent seed has been applied and the website is verified.
+
+## Ready for publication (not yet seeded on the live site)
+
+| Course | Domain | Chapters | Lessons | Canonical manuscripts | Publication seed |
+|---|---|---:|---:|---|---|
+| Data Structures | computer-science | 14 | 59 | `courses/computer-science/data-structures/` | `content/computer-science/data-structures/seed.ts` |
+
+The four original live introductions are preserved. The database seed moves their existing
+records into Chapter 1 without replacing their content, quiz rows or learner-progress references.
+The other 55 lessons are loaded from the canonical Markdown files. The site still shows the
+original four introductory tutorials until the seed is deliberately run against its database.
 
 ## Catalog subjects (stubs, seeded by `prisma/seed.ts`)
 
 These 46 subjects make up the visible course catalog. Most are `COMING_SOON` placeholders
-with 1–5 introductory lessons; four of them are also complete courses (see table above).
+with 1–5 introductory lessons; four are already superseded by live complete courses; Data Structures is the fifth overlap and its full seed is prepared but not yet applied.
 
 | Subject | Category | Lessons (base seed) | On live site |
 |---------|----------|---------------------|---------------|
 | C Programming | Programming | 4 | yes |
-| Data Structures | Data | 4 | yes |
+| Data Structures | Data | 4 (full 59-lesson seed pending) | yes — current live intro |
 | Algorithms | Data | 4 | yes |
 | Operating Systems | Systems | 4 (live shows 16 — complete course replaces the stub) | yes |
 | SQL | Data | 3 | yes |
