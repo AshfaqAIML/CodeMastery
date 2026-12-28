@@ -34,6 +34,8 @@ By the end of this lesson, you should be able to:
 
 ## The two actions: create and switch
 
+![A feature-branch workflow starting on main, creating and switching with git switch -c, committing work and inspecting the graph.](./02-branch-workflow.svg)
+
 Creating a branch and switching to a branch are two distinct actions.
 
 - `git branch branch-name` creates a branch pointer at the current commit.
