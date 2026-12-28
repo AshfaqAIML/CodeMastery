@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 2 completed manuscripts, 42 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,11 +41,11 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** databases and tables; SELECT, JOIN and GROUP BY previews.
 - **Lessons:**
-  - 1. What Is a Database? *(planned)*
+  - 1. What Is a Database? *(completed)*
   - 2. SELECT and WHERE *(published)*
   - 3. JOINs *(published)*
   - 4. GROUP BY and Aggregations *(published)*
-  - 5. How This Course Runs *(planned)*
+  - 5. How This Course Runs *(completed)*
 - **Practical work:** Learners install a real database, load a sample dataset, and run their first three queries in the first hour.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
