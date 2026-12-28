@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Three nearest neighbours around a query house</title>
+  <desc id="desc">A one-dimensional house-area axis shows the query at 74 square metres and three nearest training houses at 60, 70 and 80 square metres.</desc>
+  <defs><style>
+    .h{font:700 27px Arial,sans-serif;fill:#172554}.t{font:19px Arial,sans-serif;fill:#334155}.s{font:16px Arial,sans-serif;fill:#475569}
+    .axis{stroke:#64748b;stroke-width:3}.tick{stroke:#64748b;stroke-width:2}
+    .near{fill:#dbeafe;stroke:#2563eb;stroke-width:3}.query{fill:#fef3c7;stroke:#d97706;stroke-width:3}.far{fill:#e2e8f0;stroke:#94a3b8;stroke-width:2}
+  </style></defs>
+  <rect width="900" height="520" rx="24" fill="#f8fafc"/>
+  <text x="48" y="58" class="h">k-nearest neighbours: use the closest examples</text>
+  <text x="48" y="90" class="s">Illustrative one-feature example — floor area in square metres</text>
+  <line x1="100" y1="280" x2="810" y2="280" class="axis"/>
+  <g class="tick"><path d="M150 270V290 M260 270V290 M370 270V290 M480 270V290 M590 270V290 M700 270V290"/></g>
+  <g class="s" text-anchor="middle"><text x="150" y="320">50</text><text x="260" y="320">60</text><text x="370" y="320">70</text><text x="480" y="320">80</text><text x="590" y="320">90</text><text x="700" y="320">100</text></g>
+  <circle cx="150" cy="280" r="12" class="far"/><circle cx="260" cy="280" r="13" class="near"/><circle cx="370" cy="280" r="13" class="near"/><circle cx="480" cy="280" r="13" class="near"/><circle cx="590" cy="280" r="12" class="far"/>
+  <path d="M414 190V260" stroke="#d97706" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M403 205L414 190L425 205" fill="none" stroke="#d97706" stroke-width="3"/>
+  <circle cx="414" cy="280" r="16" class="query"/>
+  <g class="t" text-anchor="middle"><text x="150" y="235">A</text><text x="260" y="235">B</text><text x="370" y="235">C</text><text x="480" y="235">D</text><text x="590" y="235">E</text><text x="414" y="160" font-weight="700">New house: 74 m²</text></g>
+  <rect x="78" y="375" width="744" height="90" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="115" cy="405" r="9" class="near"/><text x="138" y="411" class="t">Selected neighbours: B, C and D</text>
+  <circle cx="115" cy="438" r="9" class="query"/><text x="138" y="444" class="t">Query: the new example to predict</text>
+</svg>

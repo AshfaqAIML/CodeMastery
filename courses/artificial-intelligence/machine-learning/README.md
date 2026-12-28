@@ -27,11 +27,13 @@ From linear regression to neural networks. Learn how machines learn — supervis
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — published content, completed manuscripts, and planned lesson specifications. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 48 lessons). 4 intro lessons are already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 48 lessons). Four introductory lessons are already published on the website and preserved verbatim here. Ten additional manuscripts are complete in the canonical course library: two in Chapter 1, four in Chapter 2, and four in Chapter 3. These ten manuscripts are not yet published on the website. The remaining 34 lessons are planned; each file records what must be taught, in what sequence, with which activities.
+
+Current manuscript inventory: 4 published lessons · 10 completed manuscripts · 34 planned lessons. Do not describe the ten completed manuscripts as live until the website publication pipeline has run and the lesson routes have been verified.
 
 ## Chapter-Generation Instructions
 
@@ -69,4 +71,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; the 4 published intro lessons carry status `published`. A file's existence never implies completion.
+Planned lessons here carry status `planned`; completed manuscripts carry status `completed`; and the 4 lessons already live on the website carry status `published`. A completed manuscript is not counted as published until the website import and route checks succeed. A file's existence never implies completion.

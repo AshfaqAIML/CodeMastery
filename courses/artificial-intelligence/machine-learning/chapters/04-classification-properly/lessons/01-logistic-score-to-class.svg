@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">From logistic score to class decision</title>
+  <desc id="desc">A three-stage flow shows a weighted feature score passing through a sigmoid function to a probability, then a decision threshold producing a class label.</desc>
+  <defs><style>
+    .h{font:700 28px Arial,sans-serif;fill:#172554}.t{font:20px Arial,sans-serif;fill:#334155}.s{font:16px Arial,sans-serif;fill:#475569}
+    .box1{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.box2{fill:#fef3c7;stroke:#d97706;stroke-width:2}.box3{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+    .arrow{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style></defs>
+  <rect width="1000" height="520" rx="24" fill="#f8fafc"/>
+  <text x="50" y="62" class="h">Two stages: estimate a probability, then make a decision</text>
+  <rect x="45" y="160" width="250" height="190" rx="18" class="box1"/>
+  <text x="170" y="205" text-anchor="middle" class="t" font-weight="700">1. Weighted score</text>
+  <text x="170" y="252" text-anchor="middle" class="t">z = b₀ + b₁x₁ + b₂x₂</text>
+  <text x="170" y="300" text-anchor="middle" class="s">Can be negative or positive</text>
+  <path d="M295 255H350" class="arrow"/><path d="M342 247L354 255L342 263" class="arrow"/>
+  <rect x="360" y="160" width="270" height="190" rx="18" class="box2"/>
+  <text x="495" y="205" text-anchor="middle" class="t" font-weight="700">2. Sigmoid function</text>
+  <text x="495" y="252" text-anchor="middle" class="t">p = 1 / (1 + e⁻ᶻ)</text>
+  <text x="495" y="300" text-anchor="middle" class="s">Maps the score to 0–1</text>
+  <path d="M630 255H685" class="arrow"/><path d="M677 247L689 255L677 263" class="arrow"/>
+  <rect x="695" y="160" width="260" height="190" rx="18" class="box3"/>
+  <text x="825" y="205" text-anchor="middle" class="t" font-weight="700">3. Threshold</text>
+  <text x="825" y="252" text-anchor="middle" class="t">p ≥ 0.5?</text>
+  <text x="825" y="300" text-anchor="middle" class="s">Choose positive or negative</text>
+  <rect x="140" y="395" width="720" height="65" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="500" y="423" class="t" text-anchor="middle">Changing the threshold changes the class decision,</text>
+  <text x="500" y="446" class="s" text-anchor="middle">not the probability that the model has already estimated.</text>
+</svg>

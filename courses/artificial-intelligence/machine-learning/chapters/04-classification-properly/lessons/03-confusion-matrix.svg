@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+  <title id="title">Binary classification confusion matrix</title>
+  <desc id="desc">A two by two matrix labels true positive, false negative, false positive and true negative, with actual classes in rows and predicted classes in columns.</desc>
+  <defs><style>
+    .h{font:700 27px Arial,sans-serif;fill:#172554}.head{font:700 19px Arial,sans-serif;fill:#334155}
+    .t{font:700 21px Arial,sans-serif;fill:#0f172a}.s{font:17px Arial,sans-serif;fill:#334155}
+  </style></defs>
+  <rect width="900" height="540" rx="24" fill="#f8fafc"/>
+  <text x="48" y="58" class="h">Confusion matrix: compare prediction with reality</text>
+  <text x="540" y="120" class="head" text-anchor="middle">Predicted class</text>
+  <text x="450" y="160" class="head" text-anchor="middle">Positive</text>
+  <text x="680" y="160" class="head" text-anchor="middle">Negative</text>
+  <text x="85" y="280" class="head" text-anchor="middle" transform="rotate(-90 85 280)">Actual class</text>
+  <text x="160" y="235" class="head" text-anchor="middle">Positive</text>
+  <text x="160" y="385" class="head" text-anchor="middle">Negative</text>
+  <rect x="240" y="180" width="230" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="480" y="180" width="230" height="130" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="240" y="320" width="230" height="130" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="480" y="320" width="230" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="355" y="229" text-anchor="middle" class="t">True positive</text><text x="355" y="265" text-anchor="middle" class="s">Correct positive</text>
+  <text x="595" y="229" text-anchor="middle" class="t">False negative</text><text x="595" y="265" text-anchor="middle" class="s">Missed positive</text>
+  <text x="355" y="369" text-anchor="middle" class="t">False positive</text><text x="355" y="405" text-anchor="middle" class="s">False alarm</text>
+  <text x="595" y="369" text-anchor="middle" class="t">True negative</text><text x="595" y="405" text-anchor="middle" class="s">Correct negative</text>
+  <text x="450" y="495" class="s" text-anchor="middle">Precision uses TP and FP • Recall uses TP and FN</text>
+</svg>
