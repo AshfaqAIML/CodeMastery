@@ -3,60 +3,175 @@ lesson_id: DATA-STRUCTURES-CH05-L04
 title: "Two-Stack Problems"
 chapter_id: DATA-STRUCTURES-CH05
 course_id: DATA-STRUCTURES
-status: planned
+status: completed
+difficulty: intermediate
+estimated_minutes: 65
 order: 4
 ---
 
 # Two-Stack Problems
 
-## Lesson Overview
+## One structure can simulate another
 
-Planned lesson 4 of 4 in Chapter 5 (Stacks and Queues in Depth) of Data Structures. Solve the classic two-stack problems, including a queue made of two stacks.
+Stacks and queues remove items in opposite orders: a stack is LIFO; a queue is FIFO. Two stacks can implement a queue by reversing order twice.
 
-## Learning Objectives
+## Learning objectives
 
-By the end of this lesson, learners should be able to:
-- Solve the classic two-stack problems, including a queue made of two stacks.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+- Implement a FIFO queue using two stacks.
+- Explain why transfer happens only when outgoing is empty.
+- Analyse amortised cost.
+- Implement a min-stack with an auxiliary stack.
+- Define invariants and test operation sequences.
 
-## Concepts to Be Explained
+## Queue using two stacks
 
-- deques — define it on first use, in plain language, before using it further.
-- LIFO and FIFO — define it on first use, in plain language, before using it further.
-- circular buffers — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+The incoming stack receives new items. The outgoing stack supplies the next item to dequeue. If outgoing is empty, transfer every item from incoming to outgoing. If both are empty, the queue is empty.
 
-## Teaching Sequence
+![Two stacks reverse item order during transfer; the oldest item becomes the outgoing top.](./08-queue-using-two-stacks.svg)
 
-1. Open by connecting to the previous lesson (Expression Evaluation with Stacks): why today's topic matters.
-2. Introduce deques step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+~~~python
+class QueueWithTwoStacks:
+    def __init__(self):
+        self.incoming = []
+        self.outgoing = []
 
-## Examples and Demonstrations
+    def enqueue(self, value):
+        self.incoming.append(value)
 
-Learners implement both structures on top of an array, then use a stack to evaluate arithmetic expressions.
- Demonstrations for this lesson focus on: Solve the classic two-stack problems, including a queue made of two stacks.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+    def _prepare_outgoing(self):
+        if not self.outgoing:
+            while self.incoming:
+                self.outgoing.append(self.incoming.pop())
 
-## Practical Exercise
+    def dequeue(self):
+        self._prepare_outgoing()
+        if not self.outgoing:
+            raise IndexError("dequeue from empty queue")
+        return self.outgoing.pop()
 
-Work through a small, realistic example until you can solve the classic two-stack problems, including a queue made of two stacks — then repeat it once from scratch, without help.
+    def peek(self):
+        self._prepare_outgoing()
+        if not self.outgoing:
+            raise IndexError("front of empty queue")
+        return self.outgoing[-1]
 
-## Knowledge Check
+    def is_empty(self):
+        return not self.incoming and not self.outgoing
 
-- Can you, in your own words and without notes, solve the classic two-stack problems, including a queue made of two stacks?
-- Restate deques in one sentence a total beginner would understand.
+q = QueueWithTwoStacks()
+q.enqueue(10); q.enqueue(20); q.enqueue(30)
+assert q.dequeue() == 10
+q.enqueue(40)
+assert q.dequeue() == 20
+assert q.peek() == 30
+assert [q.dequeue(), q.dequeue()] == [30, 40]
+assert q.is_empty()
+print("Two-stack queue checks passed.")
+~~~
 
-## Expected Learning Outcome
+Incoming holds newest items on top. Transfer reverses their order, making the oldest item the outgoing top. Do not transfer while outgoing still contains older items, or FIFO order can break.
 
-After this lesson the learner can solve the classic two-stack problems, including a queue made of two stacks, and is ready for the chapter's knowledge check and the next chapter.
+## Amortised analysis
 
-## References
+One dequeue may trigger a transfer of n items and cost O(n). But each item enters incoming once, transfers to outgoing at most once and leaves outgoing once. Across m operations, total work is O(m), so enqueue/dequeue are amortised O(1). This does not mean every individual dequeue is worst-case O(1).
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+| Operation | Worst-case individual | Amortised |
+|---|---:|---:|
+| enqueue | O(1) | O(1) |
+| dequeue | O(n) during transfer | O(1) |
+| peek | O(n) during transfer | O(1) |
+| is_empty | O(1) | O(1) |
+
+Storage is O(n) for n queued items.
+
+## Min stack: constant-time minimum
+
+A **min stack** supports push, pop and minimum lookup. Keep a second stack recording the minimum at each depth.
+
+~~~python
+class MinStack:
+    def __init__(self):
+        self.values = []
+        self.minimums = []
+
+    def push(self, value):
+        self.values.append(value)
+        current = value if not self.minimums else min(value, self.minimums[-1])
+        self.minimums.append(current)
+
+    def pop(self):
+        if not self.values:
+            raise IndexError("pop from empty stack")
+        self.minimums.pop()
+        return self.values.pop()
+
+    def minimum(self):
+        if not self.values:
+            raise IndexError("minimum of empty stack")
+        return self.minimums[-1]
+
+m = MinStack()
+m.push(7); m.push(3); m.push(5)
+assert m.minimum() == 3
+m.pop()
+assert m.minimum() == 3
+m.pop()
+assert m.minimum() == 7
+print("Min-stack checks passed.")
+~~~
+
+Every operation including minimum is O(1). The second stack uses O(n) extra space. A compressed variant stores only changes in minimum, but must preserve duplicate minimum occurrences.
+
+## Testing and differential testing
+
+Test empty dequeue, a one-item queue, partial drain followed by new arrivals, alternating operations and duplicates. For the min-stack, push duplicate minimums and pop them one at a time.
+
+**Differential testing** means running the same operation sequence against a trusted reference and comparing outputs. Compare QueueWithTwoStacks with Python collections.deque over generated operation sequences.
+
+## Exercises
+
+1. Trace incoming and outgoing for enqueue A, B, C; dequeue; enqueue D; dequeue twice.
+2. Explain why transferring while outgoing contains older values breaks order.
+3. Prove each item transfers at most once.
+4. Implement a max-stack using an auxiliary stack.
+5. Optimise MinStack to store only changed minima while handling duplicates.
+6. Generate random operations and compare with collections.deque.
+
+**Answer guidance:** The first three dequeued items are A, B and C; D remains last. Transfer only when outgoing is empty so older queued values stay ahead of newer ones. A compressed minimum history must store duplicate minimum occurrences, for example with a count.
+
+## Common mistakes
+
+- Transferring incoming while outgoing holds older values.
+- Reversing the transfer direction.
+- Calling a transfer O(1) because it is hidden in a helper.
+- Confusing amortised O(1) with worst-case O(1).
+- Mishandling duplicate minimum values.
+- Testing only one enqueue/dequeue pair.
+
+## Summary and terminology
+
+Two stacks simulate a queue by transferring items only when outgoing is empty. Each item transfers at most once, giving amortised O(1) queue operations. An auxiliary stack can track a running minimum in O(1) per operation.
+
+| Term | Meaning |
+|---|---|
+| Incoming / outgoing | Stacks for new items / next removals |
+| Amortised analysis | Cost averaged over an operation sequence |
+| Auxiliary stack | Extra stack storing supporting information |
+| Min stack | Stack that returns its minimum in O(1) |
+| Invariant | Condition that must remain true |
+| Differential testing | Comparison against a trusted reference |
+
+## Knowledge check
+
+1. Why does a two-stack queue preserve FIFO?
+2. When should items transfer to outgoing?
+3. What is the worst-case cost of a transfer dequeue?
+4. Why is dequeue amortised O(1)?
+5. How does a second stack track the minimum?
+6. Why test duplicate minima?
+
+## Further reading
+
+- Open Data Structures: https://opendatastructures.org/
+- Python collections.deque: https://docs.python.org/3/library/collections.html#collections.deque
+- Amortized analysis: https://en.wikipedia.org/wiki/Amortized_analysis
