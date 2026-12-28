@@ -222,3 +222,13 @@ Memory layout affects how a program reaches its data. Low-level arrays commonly 
 - Python documentation, sequence types: https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range
 - Python documentation, data model: https://docs.python.org/3/reference/datamodel.html
 - Mark Allen Weiss, *Data Structures and Algorithm Analysis*.
+
+## Visual Learning Lab
+
+![A contiguous array uses neighbouring slots while linked nodes are separate objects connected by references.](./03-array-vs-linked-memory.svg)
+
+![Sequential access can benefit from spatial locality compared with scattered memory access.](./03-cache-locality.svg)
+
+![A simplified CPython list stores references in a dynamic array while Python objects are represented separately.](./03-python-object-reference.svg)
+
+**Explore in 3D:** [Open the memory-layout simulation](../complexity-3d-lab.html#memory). Rotate the scene to compare contiguous array slots and linked nodes. The layout is illustrative, not a map of physical RAM addresses.
