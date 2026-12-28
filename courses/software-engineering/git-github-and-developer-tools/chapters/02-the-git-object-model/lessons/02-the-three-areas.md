@@ -36,6 +36,9 @@ By the end of this lesson, you should be able to:
 
 ## The three areas
 
+![Workflow diagram showing edits in the working tree, git add moving selected content into the staging area, and git commit recording it in the local repository.](./02-three-areas-flow.svg)
+
+
 ### Working tree: your current workspace
 
 The **working tree** is the ordinary project folder on your computer: the files you open in VS Code or another editor. When you type, delete text or create a new file, you change the working tree.
