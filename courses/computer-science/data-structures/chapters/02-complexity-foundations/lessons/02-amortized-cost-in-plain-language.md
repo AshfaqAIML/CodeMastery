@@ -263,3 +263,13 @@ A dynamic array usually appends quickly while it has spare capacity. When full, 
 - Pat Morin, *Open Data Structures*, chapter on array-based lists: https://opendatastructures.org/
 - Mark Allen Weiss, *Data Structures and Algorithm Analysis*.
 - MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/
+
+## Visual Learning Lab
+
+![A dynamic array doubles its capacity when its current block is full.](./02-dynamic-array-resize.svg)
+
+![Most appends are inexpensive while occasional resize appends copy existing elements.](./02-append-cost-sequence.svg)
+
+![Aggregate analysis bounds the total copying work by a geometric series, giving constant amortised append cost.](./02-aggregate-cost.svg)
+
+**Explore in 3D:** [Open the dynamic-array capacity simulation](../complexity-3d-lab.html#array). Change the number of appends and inspect length, capacity, unused slots and resize events.
