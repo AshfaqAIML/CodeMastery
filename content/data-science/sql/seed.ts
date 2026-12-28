@@ -684,7 +684,7 @@ async function main(){
       })
       // Keep the three original tutorials byte-for-byte. Move only module/order
       // and published state; their quiz/progress relations retain the same IDs.
-      if(lesson.legacySlug&&existing){
+      if("legacySlug" in lesson && lesson.legacySlug && existing){
         await db.tutorial.update({where:{id:existing.id},data:{moduleId:moduleRecord.id,order:lesson.order,published:true}})
         preservedExisting++
         continue
