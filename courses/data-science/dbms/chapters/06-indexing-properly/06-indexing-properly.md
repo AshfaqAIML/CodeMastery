@@ -3,7 +3,7 @@ chapter_id: DBMS-CH06
 chapter_number: 6
 title: "Indexing, Properly"
 course_id: DBMS
-status: planned
+status: in-progress
 difficulty: "beginner"
 order: 6
 ---
@@ -39,7 +39,7 @@ Chapter 5 (How Queries Execute). Each lesson below states its own starting point
 
 ## Lessons
 
-1. [What an Index Is, Physically](./lessons/01-what-an-index-is-physically.md) — status: planned
+1. [What an Index Is, Physically](./lessons/01-what-an-index-is-physically.md) — status: completed
 2. [B-Trees, the Workhorse](./lessons/02-b-trees-the-workhorse.md) — status: planned
 3. [Composite and Covering Indexes](./lessons/03-composite-and-covering-indexes.md) — status: planned
 4. [When Indexes Hurt](./lessons/04-when-indexes-hurt.md) — status: planned
@@ -58,7 +58,7 @@ A learner has mastered this chapter when they can:
 
 ## Key Takeaways
 
-- index structure — taught, practised and checked in this chapter.
+- Index structure — the separate index relation, key entries and TIDs pointing to heap row versions are introduced and practised in Lesson 1.
 - B-trees — taught, practised and checked in this chapter.
 - composite and covering indexes — taught, practised and checked in this chapter.
 - write costs — taught, practised and checked in this chapter.
