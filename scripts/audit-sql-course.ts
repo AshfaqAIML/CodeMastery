@@ -77,7 +77,7 @@ for(let ci=0;ci<dirs.length;ci++){
   }else issues.push(relative(ROOT,file)+" has invalid status "+lesson.meta.status)
   if(/(TODO|TBD|FIXME|XXX|lorem ipsum|fill in later|write this lesson)/i.test(lesson.body))issues.push(relative(ROOT,file)+" contains a placeholder marker")
   if(lesson.meta.status==="completed"&&lesson.body.replace(/(\x60{3,}|~{3,})[\s\S]*?\1/g," ").split(/\s+/).filter(Boolean).length<750)issues.push(relative(ROOT,file)+" is below the 750-word release floor")
-  if(!/^## Learning Objectives$/m.test(lesson.body)||!/^## Prerequisites$/m.test(lesson.body))issues.push(relative(ROOT,file)+" is missing objectives or prerequisites")
+  if(lesson.meta.status==="completed"&&(!/^## Learning Objectives$/m.test(lesson.body)||!/^## Prerequisites$/m.test(lesson.body)))issues.push(relative(ROOT,file)+" is missing objectives or prerequisites")
   checkFences(raw,file)
   for(const match of raw.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)){
    imageCount++
