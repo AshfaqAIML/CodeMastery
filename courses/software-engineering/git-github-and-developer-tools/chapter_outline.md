@@ -1,6 +1,6 @@
 # Git, GitHub & Developer Tools — Chapter Outline
 
-> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 23 completed manuscripts).
+> Course ID `GIT-GITHUB-AND-DEVELOPER-TOOLS` · domain `software-engineering` · 10 chapters · 39 lessons (1 published; 27 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -160,11 +160,11 @@ Learners who complete the course will be able to:
   - Park half-finished work safely and restore it later.
 - **Concepts:** restore and reset; revert; reflog; stash.
 - **Lessons:**
-  - 1. Unstaging and Unmodifying *(planned)*
-  - 2. Undoing Commits: reset and revert *(planned)*
-  - 3. The Safety Net: reflog *(planned)*
-  - 4. Shelving Work: stash *(planned)*
-- **Practical work:** Learners survive a gauntlet of six scripted disasters using restore, reset, revert, reflog and stash, timed.
+  - 1. Unstaging and Unmodifying *(completed)*
+  - 2. Undoing Commits: reset and revert *(completed)*
+  - 3. The Safety Net: reflog *(completed)*
+  - 4. Shelving Work: stash *(completed)*
+- **Practical work:** Learners complete a staged recovery sequence using restore, reset, revert, reflog and stash in disposable repositories, then explain the risks and verify each recovered state.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 6 (Pull Requests and Code Review)
 - **Expected competencies:** Can you, in your own words and without notes, undo staging-area and working-directory mistakes without touching history?
