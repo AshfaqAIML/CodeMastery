@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">What to do when local and remote histories diverge</title>
+<desc id="desc">A shared ancestor A and B split into local commit L and remote commit R. Fast-forward only refuses when branches diverge. Merge preserves both histories in merge commit M. Rebase replays the local change on top of remote R as a new commit L prime.</desc>
+<rect width="960" height="520" rx="22" fill="#f8fafc"/>
+<text x="480" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">When local and remote branches diverge</text>
+<text x="55" y="90" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#334155">Before integration</text>
+<path d="M155 150 H305 M305 150 L410 110 M305 150 L410 190" stroke="#64748b" stroke-width="3" fill="none"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<circle cx="155" cy="150" r="25" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="155" y="156" font-size="16" font-weight="700" fill="#1e3a8a">A</text>
+<circle cx="305" cy="150" r="25" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="305" y="156" font-size="16" font-weight="700" fill="#1e3a8a">B</text>
+<circle cx="425" cy="110" r="25" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="425" y="116" font-size="16" font-weight="700" fill="#78350f">L</text>
+<circle cx="425" cy="190" r="25" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="425" y="196" font-size="16" font-weight="700" fill="#14532d">R</text>
+<text x="500" y="115" font-size="14" fill="#78350f">local-only commit</text>
+<text x="500" y="195" font-size="14" fill="#14532d">remote-only commit</text>
+<rect x="635" y="83" width="260" height="120" rx="13" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="765" y="116" font-size="18" font-weight="700" fill="#334155">Choose deliberately</text>
+<text x="765" y="147" font-size="15" fill="#334155">Fetch • inspect • integrate</text>
+<text x="765" y="175" font-size="14" fill="#475569">Do not overwrite history</text>
+<path d="M480 245 H900" stroke="#cbd5e1" stroke-width="2"/>
+<text x="55" y="285" font-size="17" font-weight="700" fill="#334155">Two integration choices</text>
+<rect x="55" y="310" width="405" height="160" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="257" y="344" font-size="19" font-weight="700" fill="#4c1d95">Merge</text>
+<path d="M125 400 L220 400 L285 375 L365 400 M220 400 L285 425 L365 400" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<circle cx="125" cy="400" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="125" y="405" font-size="12" font-weight="700" fill="#1e3a8a">B</text>
+<circle cx="285" cy="375" r="18" fill="#fef3c7" stroke="#b45309"/><text x="285" y="380" font-size="12" font-weight="700" fill="#78350f">L</text>
+<circle cx="285" cy="425" r="18" fill="#dcfce7" stroke="#15803d"/><text x="285" y="430" font-size="12" font-weight="700" fill="#14532d">R</text>
+<circle cx="365" cy="400" r="19" fill="#ede9fe" stroke="#7c3aed"/><text x="365" y="405" font-size="12" font-weight="700" fill="#4c1d95">M</text>
+<text x="257" y="454" font-size="13" fill="#475569">Preserve both lines in a merge commit</text>
+<rect x="500" y="310" width="405" height="160" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="702" y="344" font-size="19" font-weight="700" fill="#115e59">Rebase</text>
+<path d="M575 410 H820" stroke="#64748b" stroke-width="2.5"/>
+<circle cx="575" cy="410" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="575" y="415" font-size="12" font-weight="700" fill="#1e3a8a">B</text>
+<circle cx="690" cy="410" r="18" fill="#dcfce7" stroke="#15803d"/><text x="690" y="415" font-size="12" font-weight="700" fill="#14532d">R</text>
+<circle cx="820" cy="410" r="18" fill="#fef3c7" stroke="#b45309"/><text x="820" y="415" font-size="12" font-weight="700" fill="#78350f">L'</text>
+<text x="702" y="454" font-size="13" fill="#475569">Replay local work as a new commit</text>
+<text x="480" y="498" font-size="14" fill="#475569">Fast-forward-only refuses to integrate this diverged shape.</text>
+</g>
+</svg>

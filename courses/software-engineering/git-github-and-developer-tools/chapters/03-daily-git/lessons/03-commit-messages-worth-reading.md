@@ -59,6 +59,9 @@ The message is not a place to write a full diary of every keystroke. It is a con
 
 ## A useful structure
 
+![Commit-message anatomy showing a concise subject line followed by a blank line and an optional body explaining the motivation.](./03-commit-message-anatomy.svg)
+
+
 A common structure is:
 
 ~~~text

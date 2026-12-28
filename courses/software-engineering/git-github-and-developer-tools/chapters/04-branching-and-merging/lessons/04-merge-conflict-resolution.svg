@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500" role="img" aria-labelledby="title desc">
+<title id="title">A safe Git merge conflict resolution workflow</title>
+<desc id="desc">Git pauses and marks conflicting files. The developer inspects both versions, edits a final result, stages the resolved file, continues the merge and verifies the commit with tests. If the merge should be cancelled, git merge --abort returns to the pre-merge state.</desc>
+<rect width="940" height="500" rx="22" fill="#f8fafc"/>
+<text x="470" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">Resolve a conflict step by step</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="80" y="95" width="230" height="75" rx="13" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="195" y="125" font-size="18" font-weight="700" fill="#7f1d1d">1. Git pauses</text><text x="195" y="150" font-size="14" fill="#7f1d1d">Conflict is reported</text>
+<path d="M310 132 H365 M353 120 L365 132 L353 144" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="370" y="95" width="230" height="75" rx="13" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="485" y="125" font-size="18" font-weight="700" fill="#78350f">2. Inspect both sides</text><text x="485" y="150" font-size="14" fill="#78350f">Read markers + status</text>
+<path d="M600 132 H655 M643 120 L655 132 L643 144" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="660" y="95" width="220" height="75" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="770" y="125" font-size="18" font-weight="700" fill="#1e3a8a">3. Edit final result</text><text x="770" y="150" font-size="14" fill="#1e3a8a">Remove all markers</text>
+<path d="M770 170 V225 H485 V250" stroke="#475569" stroke-width="2.5" fill="none"/>
+<path d="M473 238 L485 250 L497 238" stroke="#475569" stroke-width="2.5" fill="none"/>
+<rect x="370" y="250" width="230" height="75" rx="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="485" y="280" font-size="18" font-weight="700" fill="#4c1d95">4. Stage resolution</text><text x="485" y="305" font-size="14" fill="#4c1d95">git add path/to/file</text>
+<path d="M600 287 H655 M643 275 L655 287 L643 299" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="660" y="250" width="220" height="75" rx="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="770" y="280" font-size="18" font-weight="700" fill="#14532d">5. Continue merge</text><text x="770" y="305" font-size="14" fill="#14532d">git merge --continue</text>
+<path d="M770 325 V370 H485 V390" stroke="#475569" stroke-width="2.5" fill="none"/>
+<path d="M473 378 L485 390 L497 378" stroke="#475569" stroke-width="2.5" fill="none"/>
+<rect x="370" y="390" width="230" height="75" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="485" y="420" font-size="18" font-weight="700" fill="#0f172a">6. Verify</text><text x="485" y="445" font-size="14" fill="#334155">Status • review • tests</text>
+<rect x="55" y="250" width="255" height="125" rx="13" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
+<text x="182" y="285" font-size="17" font-weight="700" fill="#7f1d1d">Need to cancel?</text>
+<text x="182" y="317" font-size="15" fill="#7f1d1d">git merge --abort</text>
+<text x="182" y="346" font-size="13" fill="#475569">Returns to pre-merge state</text>
+<text x="470" y="487" font-size="13" fill="#475569">A resolved merge is not verified until the result is reviewed and tested.</text>
+</g>
+</svg>

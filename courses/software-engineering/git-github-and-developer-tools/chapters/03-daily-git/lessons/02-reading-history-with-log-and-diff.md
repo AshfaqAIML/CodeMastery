@@ -41,6 +41,9 @@ By the end of this lesson, you should be able to:
 
 ## The history list: git log
 
+![Timeline of three commits showing git log as a list, git show inspecting one commit and git diff comparing two saved states.](./02-reading-history-timeline.svg)
+
+
 The simplest history command is:
 
 ~~~bash
