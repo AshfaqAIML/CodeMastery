@@ -61,7 +61,7 @@ When turning a planned lesson into a full manuscript, include: title and why-thi
 
 ### Visual and Document Standards
 
-When a diagram materially improves understanding: create an accurate original SVG, use a descriptive filename, store it beside the lesson or in the chapter's directory, embed it with Markdown image syntax and descriptive alt text, and keep tables and code examples portable for DOCX/PDF export and the website importer. Code examples must be complete and runnable.
+When a diagram materially improves understanding: create an accurate original SVG, use a descriptive filename, store it beside the lesson or in the chapter's directory, embed it with Markdown image syntax and descriptive alt text, and keep tables and code examples portable for DOCX/PDF export and the website importer. Code examples must be complete and runnable. Add multiple original, lesson-specific SVGs when they improve comprehension, and embed them directly in Markdown with descriptive alt text and relative paths. For operations that benefit from experimentation, add a standalone interactive simulation with clear controls, reset behaviour and explanatory feedback. Three-dimensional demonstrations must include a static SVG fallback and document any external runtime dependency; never make core explanations depend on the simulation loading.
 
 ### Research and Reference Policy
 
