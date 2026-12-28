@@ -60,6 +60,8 @@
 
   <path d="M180 286 V393 H385" class="plainline"/>
   <path d="M1020 286 V393 H815" class="plainline"/>
+  <text x="280" y="380" text-anchor="middle" class="small">has an enrolment</text>
+  <text x="920" y="380" text-anchor="middle" class="small">is for a course</text>
   <rect x="385" y="345" width="430" height="140" rx="16" class="event"/>
   <text x="600" y="383" text-anchor="middle" class="label">ENROLMENT</text>
   <text x="600" y="414" text-anchor="middle" class="body">One learner joining one course</text>
