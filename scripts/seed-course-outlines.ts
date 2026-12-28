@@ -206,7 +206,7 @@ async function seedCourse(course: PlannedCourse) {
   }
   const usedSlugs = new Set(existing.map((t) => t.slug))
 
-  let moved = 0, previews = 0
+  let preserved = 0, previews = 0
   const total = course.chapters.length
 
   for (const [ci, ch] of course.chapters.entries()) {
@@ -235,19 +235,21 @@ async function seedCourse(course: PlannedCourse) {
 
     for (const [li, lesson] of ch.lessons.entries()) {
       const candidates = existingByTitle.get(lesson.t) ?? []
-      const publishedMatch = candidates.find((c) => publishedSlugs.has(c.slug))
+      const preservedMatch =
+        candidates.find((c) => publishedSlugs.has(c.slug)) ??
+        candidates.find((c) => !c.content.includes(PREVIEW_MARKER))
 
-      if (publishedMatch) {
-        // Published intro lesson: move into its designed chapter — and ONLY
-        // touch moduleId + order so content, slug and progress survive.
+      if (preservedMatch) {
+        // Preserve existing authored content, not only base-catalog introductions.
+        // This prevents a later outline-seed run from replacing full lesson
+        // manuscripts with previews or creating duplicate lesson rows.
         await db.tutorial.update({
-          where: { id: publishedMatch.id },
-          data: { moduleId: moduleRec.id, order: li },
+          where: { id: preservedMatch.id },
+          data: { moduleId: moduleRec.id, order: li + 1 },
         })
-        moved++
+        preserved++
         continue
       }
-
       const ours = candidates.find((c) => c.content.includes(PREVIEW_MARKER))
       const slug = ours ? ours.slug : resolveLessonSlug(lesson.t, usedSlugs)
       usedSlugs.add(slug)
@@ -266,7 +268,7 @@ async function seedCourse(course: PlannedCourse) {
           difficulty,
           estimatedMinutes: 15,
           tags: course.slug,
-          order: li,
+          order: li + 1,
           published: true,
           learningObjectives: JSON.stringify([lesson.s]),
           prerequisites: "",
@@ -282,7 +284,7 @@ async function seedCourse(course: PlannedCourse) {
           difficulty,
           estimatedMinutes: 15,
           tags: course.slug,
-          order: li,
+          order: li + 1,
           learningObjectives: JSON.stringify([lesson.s]),
           whereItFits,
           keyTakeaways: "",
@@ -310,9 +312,9 @@ async function seedCourse(course: PlannedCourse) {
   }
 
   console.log(
-    `  ✓ ${course.slug}: ${total} chapters, ${moved} published lesson(s) placed, ${previews} preview lesson(s), ${deleted} stub module(s) removed`
+    `  ✓ ${course.slug}: ${total} chapters, ${preserved} existing lesson(s) preserved/placed, ${previews} preview lesson(s), ${deleted} stub module(s) removed`
   )
-  return { moved, previews, chapters: total, deleted }
+  return { preserved, previews, chapters: total, deleted }
 }
 
 // ---------------------------------------------------------------------------
@@ -347,12 +349,14 @@ async function planCourse(course: PlannedCourse) {
   for (const [ci, ch] of course.chapters.entries()) {
     for (const lesson of ch.lessons) {
       const candidates = existingByTitle.get(lesson.t) ?? []
-      const publishedMatch = candidates.find((c) => publishedBySlug.has(c.slug))
-      if (publishedMatch) {
-        const mod = publishedMatch.moduleId ? moduleById.get(publishedMatch.moduleId) : undefined
+      const preservedMatch =
+        candidates.find((c) => publishedBySlug.has(c.slug)) ??
+        candidates.find((c) => !c.content.includes(PREVIEW_MARKER))
+      if (preservedMatch) {
+        const mod = preservedMatch.moduleId ? moduleById.get(preservedMatch.moduleId) : undefined
         if (!mod || mod.slug !== chapterModuleSlug(ci + 1)) move++
-        const source = publishedBySlug.get(publishedMatch.slug)
-        if (source && source.content !== publishedMatch.content) mismatches++
+        const source = publishedBySlug.get(preservedMatch.slug)
+        if (source && source.content !== preservedMatch.content) mismatches++
       } else if (candidates.length) {
         if (candidates.some((c) => c.content.includes(PREVIEW_MARKER))) previews++
         else foreign++
@@ -362,13 +366,18 @@ async function planCourse(course: PlannedCourse) {
     }
   }
   const deletable = modules.filter(
-    (m) => !isChapterModule(m.slug) && m.tutorials.every((t) => existingByTitle.get(existing.find((e) => e.id === t.id)?.title ?? "")?.some((c) => publishedBySlug.has(c.slug)))
+    (m) =>
+      !isChapterModule(m.slug) &&
+      m.tutorials.every((t) => {
+        const lesson = existing.find((e) => e.id === t.id)
+        return Boolean(lesson && (publishedBySlug.has(lesson.slug) || !lesson.content.includes(PREVIEW_MARKER)))
+      })
   )
   const emptyStubs = modules.filter((m) => !isChapterModule(m.slug) && m.tutorials.length === 0)
 
   console.log(
-    `  · ${course.slug}: ${course.chapters.length} chapters | ${previews} preview lesson(s) | ${move} published lesson move(s) | ${deletable.length + emptyStubs.length} stub module(s) deletable` +
-      (mismatches ? ` | ⚠ ${mismatches} published lesson(s) differ from seed content` : "") +
+    `  · ${course.slug}: ${course.chapters.length} chapters | ${previews} preview lesson(s) | ${move} existing lesson move(s) | ${deletable.length + emptyStubs.length} stub module(s) deletable` +
+      (mismatches ? ` | ⚠ ${mismatches} legacy published lesson(s) differ from base seed content` : "") +
       (foreign ? ` | ⚠ ${foreign} unrecognized lesson(s) with matching title — will be skipped` : "")
   )
   return { previews, move, mismatches, foreign }
@@ -420,8 +429,8 @@ async function verifyCourse(course: PlannedCourse): Promise<string[]> {
           problems.push(`${course.slug}: PUBLISHED lesson "${lesson.t}" — content was modified!`)
         if (t.slug !== published.slug)
           problems.push(`${course.slug}: published lesson "${lesson.t}" slug changed (${t.slug} ≠ ${published.slug})`)
-      } else if (!t.content.includes(PREVIEW_MARKER)) {
-        problems.push(`${course.slug}: planned lesson "${lesson.t}" is missing its coming-soon note`)
+      } else if (!t.content.trim()) {
+        problems.push(`${course.slug}: lesson "${lesson.t}" has empty content`)
       }
     }
   }
@@ -456,7 +465,7 @@ async function main() {
         console.log(`  ✗ ${course.slug}:`)
         for (const p of problems) console.log(`      - ${p}`)
       } else {
-        console.log(`  ✓ ${course.slug}: outline intact, published content preserved`)
+        console.log(`  ✓ ${course.slug}: outline intact, existing authored content preserved`)
       }
     }
     console.log(`\nVerify: ${filtered.length - failed}/${filtered.length} course(s) pass.\n`)
@@ -474,20 +483,20 @@ async function main() {
       foreign += r.foreign
     }
     console.log(
-      `\nDry run (no writes): ~${previews} preview lesson(s), ~${moves} published lesson move(s).`
+      `\nDry run (no writes): ~${previews} preview lesson(s), ~${moves} existing lesson move(s).`
     )
     console.log(
-      `Published-content safety: ${mismatches} mismatch(es) with seed content, ${foreign} unrecognized lesson(s) — this script never rewrites published lessons.\n`
+      `Existing-content safety: ${mismatches} mismatch(es) with seed content, ${foreign} unrecognized lesson(s) — authored lesson bodies are preserved.\n`
     )
     return
   }
 
-  let moved = 0, previews = 0, chapters = 0, deleted = 0, done = 0
+  let preserved = 0, previews = 0, chapters = 0, deleted = 0, done = 0
   for (const course of filtered) {
     const r = await seedCourse(course)
     if (r) {
       done++
-      moved += r.moved
+      preserved += r.preserved
       previews += r.previews
       chapters += r.chapters
       deleted += r.deleted
@@ -495,7 +504,7 @@ async function main() {
   }
 
   console.log(
-    `\nSeed complete: ${done} course outline(s) — ${chapters} chapters, ${moved} published lesson(s) placed, ${previews} preview lesson(s), ${deleted} stub module(s) removed.\n`
+    `\nSeed complete: ${done} course outline(s) — ${chapters} chapters, ${preserved} existing lesson(s) preserved/placed, ${previews} preview lesson(s), ${deleted} stub module(s) removed.\n`
   )
 }
 
