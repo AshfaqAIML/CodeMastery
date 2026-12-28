@@ -27,7 +27,7 @@ Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the struct
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — retain the original body of published lessons; supplemental visual labs may be appended without rewriting that body. Planned lessons hold the generation spec. |
 
 ## Current State and How to Continue
 
