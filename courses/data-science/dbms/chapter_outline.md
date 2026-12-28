@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 27 completed manuscripts; 17 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 28 completed manuscripts; 16 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -177,19 +177,19 @@ Learners who complete the course will be able to:
 - **Purpose:** Learn why databases survive crashes: write-ahead logging, checkpointing, backups and replication concepts.
 - **Learning objectives:**
   - Explain how the log records intent before data changes and why that wins.
-  - Explain redo and undo recovery from a crash, step by step.
+  - Explain PostgreSQL's checkpoint-based WAL REDO process and how transaction status and MVCC determine visibility after a crash.
   - Take a consistent backup and prove it by restoring it.
   - Explain primary/standby replication and what it does and does not guarantee.
 - **Concepts:** write-ahead logging; checkpoints; backup and restore; replication.
 - **Lessons:**
   - 1. Write-Ahead Logging *(completed)*
-  - 2. Crash Recovery *(planned)*
+  - 2. Crash Recovery *(completed)*
   - 3. Backup and Restore, Practiced *(planned)*
   - 4. Replication Concepts *(planned)*
-- **Practical work:** Learners inspect WAL positions and activity around transactions, understand checkpoint and durability behaviour, study crash recovery, and restore a real backup.
+- **Practical work:** Learners inspect WAL positions and checkpoint behaviour, trace a non-destructive crash-recovery timeline, inspect checkpoint metadata and startup logs, and restore a real backup.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Transactions and Isolation)
-- **Expected competencies:** Can you explain how WAL protects committed changes, how crash recovery uses checkpoints and log records, and how backups and replication extend reliability?
+- **Expected competencies:** Can you explain how WAL protects committed changes, how PostgreSQL replays WAL from a checkpoint after a crash, how MVCC keeps incomplete work invisible, and how backups and replication extend reliability?
 
 ### Chapter 9 — Multi-User Databases
 
