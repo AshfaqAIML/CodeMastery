@@ -94,14 +94,11 @@ A learner has mastered this chapter when they can answer these questions without
 - The lesson manuscripts in this chapter, which form the primary learning sequence.
 
 
-## Guided Visual Learning Experience
+## Interactive 3D Visual Learning Experience
 
-Chapter 1 now has a guided, lesson-by-lesson visual experience. It contains six tutorials with six controlled steps each (36 guided steps total). The visual scene changes with each step, while the explanation panel presents the learning goal, what to notice, and a concise takeaway. Selected steps also include code or formulas.
+Chapter 1 now includes a real-time Three.js workbench inspired by the lesson-centred 3D learning format of the referenced OS Visualized experience. It is not a flat SVG slideshow: the central stage renders actual 3D meshes with perspective camera, depth, lighting, shadows, animated object entrances and transitions, and orbit/zoom controls.
 
-[Open the Chapter 1 Guided Visual Lessons](./guided-visual-lessons.html). The page includes lesson navigation, step progress, Previous/Next, Replay, Auto play/Pause and keyboard controls (Left/Right, Space and Home). Its isometric-style SVG scenes are generated locally in the page; no external graphics library is required.
+[Open the Chapter 1 Interactive 3D Guided Lessons](./guided-visual-lessons.html). The workbench includes all six lessons, synchronized step-by-step explanations, Previous/Next, Replay, Play/Pause, progress controls, lesson navigation, and keyboard shortcuts. Learners can drag to orbit, scroll to zoom, reset/focus the camera and select 3D objects.
 
-### Optional free-exploration 3D playground
+The 3D workbench loads Three.js and OrbitControls from public CDNs and therefore requires an internet connection. The original static SVG diagrams remain embedded in lesson Markdown as a fallback. The original exploratory 3D playground is retained separately.
 
-[Open the original Chapter 1 Interactive 3D Data Structures Playground](./interactive-3d-playground.html). This separate playground remains available for free exploration of arrays, singly linked lists, stacks, queues and binary search trees. It uses Three.js from a public CDN and requires an internet connection.
-
-The guided lessons are the primary instructional experience. The original lesson diagrams remain embedded in Markdown as static fallbacks and continue to render on GitHub. The website importer should serve the guided HTML as a navigable interactive lesson resource rather than attempting to execute its JavaScript inside Markdown.
