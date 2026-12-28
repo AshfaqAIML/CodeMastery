@@ -80,3 +80,11 @@ q.popleft()        # 1 — dequeue
 
 
 > This lesson is published live on the website (catalog-stub intro lesson); its content is preserved verbatim from the deployment seed. The remaining lessons of this course are planned — see the chapter file and `chapter_outline.md`.
+
+## Visual Learning Lab
+
+![A stack removes the newest item first, while a queue removes the oldest item first.](./04-stack-lifo-queue-fifo.svg)
+
+![Stack operations happen at the top; queue insertion and removal happen at opposite ends.](./04-stack-queue-operations.svg)
+
+**Explore in 3D:** [Open the stack and queue simulations](../interactive-3d-playground.html#stack). Switch between Stack and Queue to compare push/pop with enqueue/dequeue.
