@@ -100,6 +100,26 @@ Counting, height and general search may need to inspect every node: O(n) time. R
 
 **Answer guidance:** A perfect binary tree with three levels has seven nodes, four leaves and height 2. A four-node chain has height 3. The empty tree has height -1 so a leaf's height becomes 0.
 
+## Extended worked example: define the empty-tree result first
+
+A recursive tree function becomes easier to design when you decide what an empty subtree means. For node counting, an empty tree contributes zero nodes. For leaf counting, an empty tree contributes zero leaves. For height, an empty tree contributes -1 under the edge-counting convention used in this course. These base cases make the formulas for a real node simple and consistent.
+
+For node counting, the answer is one plus the count from the left subtree plus the count from the right subtree. For leaf counting, return one only when both children are empty. Otherwise add the leaf counts of the two child subtrees. For height, compute the heights of both children and take one plus the larger result. Each definition describes the problem in terms of the same problem on smaller trees.
+
+A frequent source of errors is returning the right value for a leaf but the wrong value for an empty child. If an empty subtree has height zero while a leaf is defined to have height zero, the edge-height convention has been mixed with a node-height convention. Both conventions exist, but one function and every test must use the same one.
+
+Recursive search also depends on the tree type. In a general binary tree, a target may appear in either subtree, so a search may need to examine both. In a binary search tree, the ordering invariant lets the search choose only one side at each node. Using the BST shortcut on an arbitrary binary tree can silently miss a value.
+
+## Additional practice: write the recurrence in words
+
+1. Explain why node count returns zero for an empty tree.
+2. Explain why leaf count returns one only when a non-empty node has no children.
+3. Under edge counting, calculate the height of a leaf and of a root with one leaf child.
+4. Compare search in a general binary tree with search in a BST.
+5. State the maximum recursive call depth for a chain of n nodes.
+
+A good recursive explanation should identify the base case, show how the input becomes smaller, and explain how the returned child results are combined. If one of those pieces is missing, the implementation is likely to be incomplete.
+
 ## Common mistakes
 
 - Mixing node-count and edge-count definitions of height.
