@@ -199,7 +199,7 @@ Project settings are often stored inside a `.vscode` folder. A project may inclu
 - `settings.json` for agreed workspace settings.
 - `tasks.json` for repeatable tasks.
 - `launch.json` for debugger configurations.
-- Extension recommendations for useful project tools.
+- `extensions.json` for recommended extensions that teammates may choose to install.
 
 Do not commit personal machine paths, private tokens, local usernames or environment-specific secrets into workspace settings. Share only settings that are meaningful and safe for the whole project.
 
@@ -257,12 +257,12 @@ Do not blindly select "Trust" just to remove a warning. Review the repository so
 
 Open a practice repository as a folder.
 
-1. Use Quick Open to open `README.md).
+1. Use Quick Open to open `README.md`.
 2. Open the Command Palette and search for Format Document.
 3. Open Search and find a phrase used in several files.
 4. Open a test file and its implementation in two editor groups.
 5. Use a multi-cursor action to change a repeated placeholder in a disposable example file.
-6. Open the integrated terminal and run `git status).
+6. Open the integrated terminal and run `git status`.
 7. Open Source Control and inspect the changed file.
 8. Add a breakpoint in a small program if the language debugger is configured.
 9. Open Settings and identify one user setting and one workspace setting.
