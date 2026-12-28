@@ -43,12 +43,12 @@ None — the course starts from zero. Each lesson below states its own starting 
 
 ## Lessons
 
-1. [What Is Machine Learning?](./lessons/01-what-is-machine-learning.md) — status: planned
+1. [What Is Machine Learning?](./lessons/01-what-is-machine-learning.md) — **completed manuscript** (not yet published)
 2. [Introduction to Machine Learning](./lessons/02-introduction-to-machine-learning.md) — **published** (intro lesson live on the website, content preserved)
 3. [Linear Regression](./lessons/03-linear-regression.md) — **published** (intro lesson live on the website, content preserved)
 4. [Classification](./lessons/04-classification.md) — **published** (intro lesson live on the website, content preserved)
 5. [Model Evaluation and Cross-Validation](./lessons/05-model-evaluation-and-cross-validation.md) — **published** (intro lesson live on the website, content preserved)
-6. [How This Course Is Organized](./lessons/06-how-this-course-is-organized.md) — status: planned
+6. [How This Course Is Organized](./lessons/06-how-this-course-is-organized.md) — **completed manuscript** (not yet published)
 
 ## Practical Activities
 
@@ -57,17 +57,19 @@ Learners classify five everyday apps as rule-based or learned, and hand-fit a li
 ## Knowledge Check
 
 A learner has mastered this chapter when they can:
-- Can you, in your own words and without notes, explain learning from data with everyday analogies and name the main task families?
-- Can you, in your own words and without notes, explain how machine learning differs from ordinary programming and what it can realistically do?
-- Can you, in your own words and without notes, explain fitting a line to data at preview level and what its errors mean?
-- Can you, in your own words and without notes, explain predicting categories at preview level and the everyday problems it solves?
+- Explain learning from data with everyday analogies and name the main task families.
+- Explain how machine learning differs from ordinary programming and what it can realistically do.
+- Explain fitting a line to data at preview level and what its errors mean.
+- Explain predicting categories at preview level and the everyday problems it solves.
+- Explain why honest evaluation on unseen data is the field's central discipline.
+- Map the published previews onto the course chapters and set a study plan.
 
 ## Key Takeaways
 
-- what learning means — taught, practised and checked in this chapter.
-- regression preview — taught, practised and checked in this chapter.
-- classification preview — taught, practised and checked in this chapter.
-- evaluation preview — taught, practised and checked in this chapter.
+- Learning means finding useful patterns from examples.
+- A model should be judged on examples that were not used to train it.
+- Simple rules and machine learning solve different kinds of problems; neither is always best.
+- This chapter is the orientation; later chapters rebuild the core ideas with practical methods.
 
 ## Further Reading
 
