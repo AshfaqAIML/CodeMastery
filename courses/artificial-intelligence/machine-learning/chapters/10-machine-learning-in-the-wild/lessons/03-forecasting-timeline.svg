@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-labelledby="title desc">
+  <title id="title">Chronological forecasting evaluation</title>
+  <desc id="desc">A time line displays historical training data first, a later validation period next, and a final future test period last. Arrows indicate lag features are constructed from prior observations only.</desc>
+  <rect x="18" y="18" width="1084" height="364" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">The model must learn from the past and predict the future</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="70" y="136" width="520" height="84" rx="12" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
+    <rect x="590" y="136" width="225" height="84" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+    <rect x="815" y="136" width="235" height="84" rx="12" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
+    <text x="330" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#17324e">Training history</text><text x="330" y="194" text-anchor="middle" font-size="13" fill="#35506c">Fit the model and learn parameters</text>
+    <text x="702" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#1c4936">Validation</text><text x="702" y="194" text-anchor="middle" font-size="13" fill="#365e4b">Choose settings</text>
+    <text x="932" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#654315">Final test</text><text x="932" y="194" text-anchor="middle" font-size="13" fill="#805c2e">Evaluate once</text>
+    <path d="M70 248 H1050" stroke="#526477" stroke-width="3"/><path d="M1050 248 L1038 241 L1038 255 Z" fill="#526477"/>
+    <text x="70" y="278" font-size="13" fill="#526477">Earlier time</text><text x="1050" y="278" text-anchor="end" font-size="13" fill="#526477">Later time</text>
+    <rect x="200" y="304" width="720" height="42" rx="9" fill="#e8f4f7" stroke="#5e99a9"/>
+    <text x="560" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5664">Lag feature at time t uses values observed before time t</text>
+  </g>
+  <text x="560" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526477">Do not shuffle time or let a rolling feature include the target value.</text>
+</svg>

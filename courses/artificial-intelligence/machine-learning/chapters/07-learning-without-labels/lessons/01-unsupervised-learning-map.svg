@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Map of unsupervised learning tasks</title>
+  <desc id="desc">Unlabelled data flows into three task families: clustering discovers groups, dimensionality reduction creates a simpler representation, and anomaly detection highlights unusual records for review.</desc>
+  <rect width="1000" height="520" rx="18" fill="#f8fafc"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">No answer column: explore the structure</text>
+  <rect x="55" y="195" width="220" height="120" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="165" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">Unlabelled data</text>
+  <text x="165" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#1e40af">examples + features</text>
+  <text x="165" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1e40af">no supplied target</text>
+  <path d="M275 255 H335 V110 H390 M382 102 L390 110 L382 118" stroke="#475569" stroke-width="3" fill="none"/>
+  <path d="M335 255 H390 M382 247 L390 255 L382 263" stroke="#475569" stroke-width="3" fill="none"/>
+  <path d="M335 255 V400 H390 M382 392 L390 400 L382 408" stroke="#475569" stroke-width="3" fill="none"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="395" y="65" width="245" height="100" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="517" y="105" font-size="20" font-weight="700" fill="#166534">Clustering</text>
+    <text x="517" y="135" font-size="15" fill="#166534">find similar groups</text>
+    <rect x="395" y="205" width="245" height="100" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="517" y="245" font-size="20" font-weight="700" fill="#5b21b6">Dimensionality reduction</text>
+    <text x="517" y="275" font-size="15" fill="#5b21b6">create fewer coordinates</text>
+    <rect x="395" y="350" width="245" height="100" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="517" y="390" font-size="20" font-weight="700" fill="#9a3412">Anomaly detection</text>
+    <text x="517" y="420" font-size="15" fill="#9a3412">flag unusual examples</text>
+  </g>
+  <path d="M640 115 H705 M697 107 L705 115 L697 123 M640 255 H705 M697 247 L705 255 L697 263 M640 400 H705 M697 392 L705 400 L697 408" stroke="#475569" stroke-width="3" fill="none"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="710" y="70" width="235" height="90" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="827" y="105" font-size="17" font-weight="700" fill="#166534">Groups to interpret</text>
+    <text x="827" y="132" font-size="14" fill="#166534">not ready-made labels</text>
+    <rect x="710" y="210" width="235" height="90" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="827" y="245" font-size="17" font-weight="700" fill="#5b21b6">Compressed view</text>
+    <text x="827" y="272" font-size="14" fill="#5b21b6">some detail is discarded</text>
+    <rect x="710" y="355" width="235" height="90" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="827" y="390" font-size="17" font-weight="700" fill="#9a3412">Review queue</text>
+    <text x="827" y="417" font-size="14" fill="#9a3412">not a verdict</text>
+  </g>
+  <text x="500" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">The method reveals patterns; people must decide what those patterns mean.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="title desc">
+  <title id="title">Text classification pipeline</title>
+  <desc id="desc">Labelled messages are split into training and test data. The training messages fit a TF-IDF vectoriser and a classifier inside a pipeline. New messages are transformed using the learned vocabulary and classified. The held-out test set is used only for final evaluation.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="354" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">Text becomes features before a classifier can learn</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="50" y="130" width="190" height="92" rx="13" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/><text x="145" y="164" font-size="17" font-weight="700" fill="#17324e">Labelled messages</text><text x="145" y="189" font-size="13" fill="#35506c">Text + spam/ham label</text>
+    <rect x="310" y="130" width="190" height="92" rx="13" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/><text x="405" y="164" font-size="17" font-weight="700" fill="#1c4936">Training split</text><text x="405" y="189" font-size="13" fill="#365e4b">Fits vocabulary + model</text>
+    <rect x="570" y="108" width="250" height="136" rx="13" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/><text x="695" y="143" font-size="17" font-weight="700" fill="#654315">Pipeline</text><text x="695" y="172" font-size="14" fill="#805c2e">TF-IDF vectoriser</text><text x="695" y="196" font-size="14" fill="#805c2e">Linear classifier</text><text x="695" y="222" font-size="12" fill="#805c2e">Fit on training text only</text>
+    <rect x="890" y="130" width="180" height="92" rx="13" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/><text x="980" y="164" font-size="17" font-weight="700" fill="#45326f">Prediction</text><text x="980" y="189" font-size="13" fill="#625185">Ham or spam</text>
+  </g>
+  <g stroke="#526477" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M240 176 H302"/><path d="M500 176 H562"/><path d="M820 176 H882"/><path d="M145 222 V290 H980 V230"/></g>
+  <rect x="350" y="270" width="420" height="54" rx="10" fill="#fbe9ec" stroke="#bd7180" stroke-width="2"/>
+  <text x="560" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#6f2d3d">Held-out test messages</text><text x="560" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#8a4d5b">Only transform and evaluate after model choices are complete</text>
+  <text x="560" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#526477">The pipeline keeps vocabulary learning and classification inside each training fold.</text>
+</svg>

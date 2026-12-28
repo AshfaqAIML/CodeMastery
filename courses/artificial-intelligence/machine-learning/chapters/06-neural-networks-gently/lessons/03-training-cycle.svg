@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Neural network training cycle</title>
+  <desc id="desc">Training uses a forward pass to produce predictions, calculates loss, propagates gradients backward and updates weights before repeating the cycle.</desc>
+  <rect width="1000" height="460" rx="18" fill="#f8fafc"/>
+  <text x="42" y="55" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">Train by repeating a feedback cycle</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="65" y="165" width="185" height="115" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="157" y="207" font-size="20" font-weight="700" fill="#1e3a8a">Forward pass</text>
+    <text x="157" y="239" font-size="15" fill="#1e40af">input → prediction</text>
+    <rect x="315" y="165" width="160" height="115" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="395" y="207" font-size="20" font-weight="700" fill="#92400e">Loss</text>
+    <text x="395" y="239" font-size="15" fill="#92400e">measure error</text>
+    <rect x="545" y="165" width="185" height="115" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="637" y="207" font-size="20" font-weight="700" fill="#5b21b6">Backward pass</text>
+    <text x="637" y="239" font-size="15" fill="#5b21b6">calculate gradients</text>
+    <rect x="795" y="165" width="155" height="115" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="872" y="207" font-size="20" font-weight="700" fill="#166534">Update</text>
+    <text x="872" y="239" font-size="15" fill="#166534">change weights</text>
+  </g>
+  <g stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 222 H308 M300 214 L308 222 L300 230"/>
+    <path d="M475 222 H538 M530 214 L538 222 L530 230"/>
+    <path d="M730 222 H788 M780 214 L788 222 L780 230"/>
+    <path d="M872 280 V352 H157 V287 M149 295 L157 287 L165 295"/>
+  </g>
+  <text x="500" y="390" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#334155">Repeat across batches and epochs</text>
+  <text x="500" y="426" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#64748b">Backpropagation calculates gradients; the optimiser uses them to update parameters.</text>
+</svg>

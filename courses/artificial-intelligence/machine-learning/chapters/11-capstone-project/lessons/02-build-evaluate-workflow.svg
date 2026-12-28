@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Build and evaluate a capstone model without test leakage</title>
+  <desc id="desc">The dataset is split into development data and a final test set. Development data is used for baseline comparison and cross-validation. A pipeline is selected and fitted on all development data. The final test set is evaluated once after selection. The saved model and evaluation record support the final report.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526477"/></marker></defs>
+  <rect x="18" y="18" width="1084" height="384" rx="20" fill="#f7f9fc" stroke="#d7e0ea"/>
+  <text x="48" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172b42">Development makes the choices; the test set checks them once</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="52" y="118" width="190" height="86" rx="12" fill="#e4efff" stroke="#5b82b5" stroke-width="2"/>
+    <text x="147" y="151" font-size="17" font-weight="700" fill="#17324e">Original data</text><text x="147" y="178" font-size="13" fill="#35506c">Features + target</text>
+    <rect x="300" y="86" width="290" height="116" rx="12" fill="#e8f4ef" stroke="#629b80" stroke-width="2"/>
+    <text x="445" y="120" font-size="17" font-weight="700" fill="#1c4936">Development data</text><text x="445" y="147" font-size="13" fill="#365e4b">Baseline + CV + model selection</text><text x="445" y="172" font-size="12" fill="#365e4b">Fit selected pipeline on all training data</text>
+    <rect x="300" y="254" width="290" height="76" rx="12" fill="#fff1dd" stroke="#c18a44" stroke-width="2"/>
+    <text x="445" y="283" font-size="17" font-weight="700" fill="#654315">Final test set</text><text x="445" y="307" font-size="13" fill="#805c2e">Held aside; never used to tune</text>
+    <rect x="650" y="160" width="205" height="90" rx="12" fill="#f0eaff" stroke="#8a72bd" stroke-width="2"/>
+    <text x="752" y="193" font-size="17" font-weight="700" fill="#45326f">Final evaluation</text><text x="752" y="218" font-size="13" fill="#625185">Test once after choices</text>
+    <rect x="900" y="160" width="170" height="90" rx="12" fill="#e8f4f7" stroke="#5e99a9" stroke-width="2"/>
+    <text x="985" y="193" font-size="17" font-weight="700" fill="#1f5664">Handoff</text><text x="985" y="218" font-size="13" fill="#3e6f7a">Model + metrics</text>
+  </g>
+  <g stroke="#526477" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M242 161 H292"/><path d="M590 146 H642"/><path d="M590 292 H625 V229 H642"/><path d="M855 205 H892"/></g>
+  <text x="560" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#526477">Do not move backwards from the test score to change the model.</text>
+</svg>
