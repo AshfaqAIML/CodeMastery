@@ -82,6 +82,9 @@ The tree and parent IDs are the structural links that matter for this lesson.
 
 ## How parent links form history
 
+![Commit graph showing a normal parent chain and two diverging histories joining in a merge commit with two parent links.](./03-commit-parent-graph.svg)
+
+
 Imagine these commits:
 
 ~~~text
