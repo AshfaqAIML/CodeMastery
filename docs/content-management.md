@@ -4,22 +4,12 @@ Tutorials are **Markdown** stored in the database, making the knowledge base ful
 
 The repository's content sources of truth are:
 
-1. **`prisma/seed.ts`** — the base catalog: domains, 46 catalog subjects with their
-   intro lessons, base learning paths, and achievements.
-2. **Canonical Markdown exception:** Data Structures is authored in
-   `courses/computer-science/data-structures/` and published by
-   `content/computer-science/data-structures/seed.ts`. Its seed preserves the four existing
-   live introduction tutorial IDs and imports the remaining 55 canonical Markdown lessons.
-2. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course
-   (38 course seed packages). Run all of them with `bun run db:seed:courses`, or one with
-   `bun content/<domain>/<course>/seed.ts`.
-4. **`scripts/seed-course-outlines.ts`** — the chapter-outline preview seed: publishes
-   the designed chapter and lesson structure of the 42 coming-soon courses
-   (chapter titles, lesson titles, objectives — from `tools/courses/curricula/*.ts`)
-   as a live curriculum preview, with an honest *coming soon* page per planned
-   lesson and no full content. Run it with `bun run db:seed:outlines`; verify the
-   live outline with `bun scripts/seed-course-outlines.ts --verify`. It is
-   idempotent and self-healing (re-run it after re-running the base seed).
+1. **`prisma/seed.ts`** — the base catalog: domains, catalog subjects and introductory lessons, base learning paths, and achievements.
+2. **Canonical Markdown publication adapters** — Data Structures and SQL are authored under `courses/` and published through their matching `content/<domain>/<slug>/seed.ts` adapters. Data Structures preserves four live introductions and imports 55 manuscripts; SQL preserves three live introductions and imports 44 manuscripts.
+3. **`content/<domain>/<course>/seed.ts`** — one idempotent seed per complete course package. Run all eligible packages with `bun run db:seed:courses`, or an individual package with its documented command. The canonical Markdown adapters have dedicated commands because they preserve their original catalog lessons.
+4. **`scripts/seed-course-outlines.ts`** — a preview-only seeder for designed coming-soon curricula. It creates short, honest coming-soon lesson pages, not full manuscripts. It now skips any course with a complete canonical publication package. Run with `bun run db:seed:outlines`; verify eligible preview outlines with `bun scripts/seed-course-outlines.ts --verify`.
+
+
 
 See [`content/README.md`](../content/README.md) for the content-library organization,
 [`content/catalog.md`](../content/catalog.md) for the live-site ↔ repository inventory,
