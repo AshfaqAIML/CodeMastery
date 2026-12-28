@@ -51,6 +51,8 @@
 import { PrismaClient } from "@prisma/client"
 import { PrismaPg } from "@prisma/adapter-pg"
 import { PrismaNeon } from "@prisma/adapter-neon"
+import { existsSync, readFileSync } from "node:fs"
+import { join, resolve } from "node:path"
 import "dotenv/config"
 import { subjectsPart1 } from "../prisma/seed-subjects-1"
 import { subjectsPart2 } from "../prisma/seed-subjects-2"
@@ -83,6 +85,24 @@ const DOMAIN_DESIGN: Record<string, PlannedCourse[]> = {
   "interview-preparation": interviewPreparation,
   "software-engineering": softwareEngineering,
   "web-development": webDevelopment,
+}
+
+// Full canonical publication packages own their complete manuscripts. The
+// outline-preview tool must never replace them with short Coming Soon pages.
+const CONTENT_ROOT = resolve(import.meta.dir, "../content")
+function hasCompletePublicationPackage(course: PlannedCourse): boolean {
+  const domain = Object.entries(DOMAIN_DESIGN).find(([, courses]) => courses.some((item) => item.slug === course.slug))?.[0]
+  if (!domain) return false
+  const dir = join(CONTENT_ROOT, domain, course.slug)
+  const seedPath = join(dir, "seed.ts")
+  const configPath = join(dir, "course.json")
+  if (!existsSync(seedPath) || !existsSync(configPath)) return false
+  try {
+    const config = JSON.parse(readFileSync(configPath, "utf8"))
+    return config.course?.status === "COMPLETE"
+  } catch {
+    return false
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -439,13 +459,23 @@ async function verifyCourse(course: PlannedCourse): Promise<string[]> {
 // ---------------------------------------------------------------------------
 async function main() {
   const work: PlannedCourse[] = Object.values(DOMAIN_DESIGN).flat()
-  const filtered = only ? work.filter((c) => only.includes(c.slug)) : work
-  if (filtered.length === 0) {
+  const requested = only ? work.filter((c) => only.includes(c.slug)) : work
+  if (requested.length === 0) {
     console.error("No designed courses matched. Use --only with slugs from tools/courses/curricula/.")
     process.exit(1)
   }
 
-  console.log(`\nCourse outline preview seed — ${filtered.length} designed course(s)\n`)
+  const protectedCourses = requested.filter(hasCompletePublicationPackage)
+  for (const course of protectedCourses) {
+    console.log(`  ⤷ ${course.slug}: skipped — complete canonical publication package exists; use its full-course seed, not the Coming Soon preview.`)
+  }
+  const filtered = requested.filter((course) => !protectedCourses.includes(course))
+  if (filtered.length === 0) {
+    console.log("\\nNo Coming Soon outlines to process; complete publication packages were left untouched.\\n")
+    return
+  }
+
+  console.log(`\\nCourse outline preview seed — ${filtered.length} designed course(s)\\n`)
 
   if (verifyOnly) {
     let failed = 0
