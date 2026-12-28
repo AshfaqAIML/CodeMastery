@@ -269,3 +269,13 @@ Benchmarking measures a defined task on a particular system. A fair benchmark co
 - Python documentation, time: https://docs.python.org/3/library/time.html
 - Python documentation, collections.deque: https://docs.python.org/3/library/collections.html#collections.deque
 - Pat Morin, *Open Data Structures*: https://opendatastructures.org/
+
+## Visual Learning Lab
+
+![A fair benchmark defines the task, matches inputs, repeats runs and summarises measurements.](./04-fair-benchmark-loop.svg)
+
+![Different input sizes, one-off runs, unequal operations and missing environment details can invalidate a benchmark comparison.](./04-benchmark-pitfalls.svg)
+
+![Complexity analysis predicts growth while benchmarking measures behaviour on a particular system.](./04-theory-vs-measurement.svg)
+
+**Explore the browser lab:** [Open the Complexity Foundations 3D Lab](../complexity-3d-lab.html#growth). Its small JavaScript microbenchmark is an optional experiment only; use the lesson's Python timeit activity for the course benchmark, and compare equivalent tasks with repeated runs.
