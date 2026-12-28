@@ -148,6 +148,25 @@ For n tokens, postfix evaluation is O(n) time and O(n) worst-case stack space. I
 
 **Answer guidance:** Exercise 1 equals 14. Exercise 2 is 8 3 2 * -. Exercise 3 is 8 3 - 2 *. The second value popped is the left operand, preserving subtraction and division order.
 
+## Extended walkthrough: precedence and associativity
+
+When converting an infix expression, the operator stack temporarily stores operators that cannot yet be emitted. An incoming operator is compared with the operator at the top of that stack. If the top operator has higher precedence, it must be emitted first. If both operators have equal precedence and the incoming operator is left-associative, the earlier operator is also emitted first. The incoming operator is then pushed.
+
+For example, the expression 8 - 3 - 2 is normally grouped as (8 - 3) - 2 because subtraction is left-associative. A converter must therefore emit the first subtraction before pushing the second one. Exponentiation is often right-associative, so 2 ^ 3 ^ 2 is commonly grouped as 2 ^ (3 ^ 2). The comparison rule for equal-precedence operators must account for that difference; a single “always pop equal precedence” rule would mishandle right-associative operators.
+
+Parentheses temporarily change the normal precedence order. An opening parenthesis is pushed to mark a boundary. Operators inside it are processed before the marker is removed. When a closing parenthesis arrives, pop operators until the matching opening marker is found. If no marker exists, the expression is malformed. At the end, any remaining opening parenthesis also indicates invalid input.
+
+A parser should separate tokenisation from evaluation. Tokenisation identifies numbers, operators and parentheses. Evaluation then works with those tokens. This distinction matters for multi-digit numbers, decimal numbers and whitespace. A character-by-character parser that treats every digit as a separate operand cannot correctly read 125 as one number.
+
+## Additional practice: trace before coding
+
+1. Convert 8 - 3 - 2 into postfix and show when the first subtraction leaves the operator stack.
+2. Convert 2 + 3 * 4 and explain why multiplication is emitted before addition.
+3. Trace 2 * (3 + 4) and identify the role of the parenthesis marker.
+4. Decide what your parser should do with an empty expression, an unmatched closing parenthesis, division by zero and a postfix expression that leaves two values.
+
+The stack algorithms are reliable only when the supported grammar is explicit. Document the accepted operators, precedence, associativity, numeric format and error rules instead of describing a limited teaching parser as a complete calculator.
+
 ## Common mistakes
 
 - Popping operands in the wrong order.
