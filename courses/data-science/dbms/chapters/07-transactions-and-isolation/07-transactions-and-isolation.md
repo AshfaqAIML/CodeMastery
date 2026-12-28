@@ -40,13 +40,13 @@ Chapter 6 (Indexing, Properly). Each lesson below states its own starting point.
 ## Lessons
 
 1. [Transactions, Properly](./lessons/01-transactions-properly.md) — status: completed
-2. [Isolation Levels and Their Anomalies](./lessons/02-isolation-levels-and-their-anomalies.md) — status: planned
+2. [Isolation Levels and Their Anomalies](./lessons/02-isolation-levels-and-their-anomalies.md) — status: completed
 3. [Locking, Two-Phase](./lessons/03-locking-two-phase.md) — status: planned
 4. [Deadlocks and MVCC, Gently](./lessons/04-deadlocks-and-mvcc-gently.md) — status: planned
 
 ## Practical Activities
 
-Learners reproduce all four classic read anomalies with two concurrent sessions, then fix each with the right level.
+Learners use two sessions to attempt a dirty read and reproduce non-repeatable reads, phantom reads, and a serialization anomaly; they then compare the protections provided by PostgreSQL's isolation levels.
 
 ## Knowledge Check
 
@@ -59,6 +59,7 @@ A learner has mastered this chapter when they can:
 ## Key Takeaways
 
 - Transaction boundaries, BEGIN, COMMIT, ROLLBACK, autocommit and savepoints are taught and practised in Lesson 1.
+- Dirty reads, non-repeatable reads, phantom reads, PostgreSQL isolation-level behaviour, and write skew are taught and practised in Lesson 2.
 - isolation levels — taught, practised and checked in this chapter.
 - read anomalies — taught, practised and checked in this chapter.
 - locking — taught, practised and checked in this chapter.
