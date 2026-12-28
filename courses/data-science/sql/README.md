@@ -1,6 +1,6 @@
 # SQL
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons · status: **coming soon** (catalog stub — 3 published intro lessons preserved verbatim).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons · status: **in progress** (Chapter 1 complete; 3 live intro lessons preserved; 2 new manuscripts completed; 42 lessons planned).
 
 Query, filter, join, and aggregate data with SQL — the universal language of databases.
 
@@ -13,7 +13,7 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 | Domain | `data-science` |
 | Course slug (permanent) | `sql` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 3 published intro lessons preserved verbatim |
+| Site status | COMING SOON — 3 intro lessons live; 2 new Chapter 1 manuscripts completed but not yet published |
 | Tagline | The language of relational data. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
@@ -31,7 +31,7 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). Chapter 1 is now complete: its two new manuscripts are marked `completed`, while the three original intro lessons remain marked `published` and are preserved verbatim. The remaining 42 lessons across Chapters 2–12 are `planned`: each file records what must be taught, in what sequence, with which activities. The overall website subject remains `COMING_SOON` until the full course is authored, audited, and deliberately published through the database.
 
 ## Chapter-Generation Instructions
 
