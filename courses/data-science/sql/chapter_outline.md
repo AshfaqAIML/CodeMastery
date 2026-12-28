@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 38 completed manuscripts, 6 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 41 completed manuscripts, 3 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -241,13 +241,13 @@ Learners who complete the course will be able to:
   - Summarise findings for a non-SQL audience with honest caveats.
 - **Concepts:** end-to-end analysis; defensible queries; presentation.
 - **Lessons:**
-  - 1. Choose a Real Dataset *(planned)*
-  - 2. Answer the Real Questions *(planned)*
-  - 3. Present the Analysis *(planned)*
+  - 1. Choose a Real Dataset *(completed)*
+  - 2. Answer the Real Questions *(completed)*
+  - 3. Present the Analysis *(completed)*
 - **Practical work:** Learners deliver a query portfolio: a loaded dataset, ten documented queries and a findings summary.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 10 (SQL inside Applications)
-- **Expected competencies:** Can you, in your own words and without notes, pick data with questions worth answering and load it cleanly?
+- **Expected competencies:** Can you select and load suitable data, answer ten defined questions with validated queries, and present findings with honest caveats?
 
 ### Chapter 12 — Final Assessment and Next Steps
 
