@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+  <title id="title">Parameterised query keeps SQL and values separate</title>
+  <desc id="desc">The application sends a fixed SQL statement with a placeholder separately from the user's SKU value. The database receives the statement structure and the bound value as separate parts, so the value is treated as data rather than SQL syntax.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f5f8fc; }
+      .title { font: 700 27px Arial, sans-serif; fill: #102a43; }
+      .label { font: 700 20px Arial, sans-serif; fill: #243b53; }
+      .body { font: 17px Arial, sans-serif; fill: #334e68; }
+      .code { font: 16px Consolas, monospace; fill: #102a43; }
+      .boxA { fill: #eaf3ff; stroke: #477caf; stroke-width: 2.5; rx: 16; }
+      .boxB { fill: #edf7ef; stroke: #4d9664; stroke-width: 2.5; rx: 16; }
+      .boxC { fill: #ffffff; stroke: #627d98; stroke-width: 2.5; rx: 16; }
+      .arrow { stroke: #52657a; stroke-width: 3; fill: none; }
+      .tag { font: 700 15px Arial, sans-serif; fill: #0b5cab; }
+      .note { font: 16px Arial, sans-serif; fill: #486581; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#52657a"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1100" height="650"/>
+  <text x="550" y="52" text-anchor="middle" class="title">Keep the command separate from the data</text>
+
+  <rect class="boxA" x="65" y="115" width="430" height="170"/>
+  <text x="280" y="151" text-anchor="middle" class="label">Fixed SQL statement</text>
+  <text x="95" y="197" class="code">SELECT product_id, product_name</text>
+  <text x="95" y="225" class="code">FROM application_products_lab</text>
+  <text x="95" y="253" class="code">WHERE sku = %s</text>
+  <text x="430" y="268" text-anchor="end" class="tag">SQL structure</text>
+
+  <rect class="boxB" x="605" y="115" width="430" height="170"/>
+  <text x="820" y="151" text-anchor="middle" class="label">Bound parameter value</text>
+  <text x="650" y="204" class="code">("' OR '1'='1",)</text>
+  <text x="650" y="240" class="body">One value supplied separately</text>
+  <text x="980" y="268" text-anchor="end" class="tag">Data only</text>
+
+  <path class="arrow" d="M280 285 V345 H475" marker-end="url(#arrow)"/>
+  <path class="arrow" d="M820 285 V345 H625" marker-end="url(#arrow)"/>
+
+  <rect class="boxC" x="350" y="370" width="400" height="145"/>
+  <text x="550" y="411" text-anchor="middle" class="label">Psycopg driver</text>
+  <text x="550" y="447" text-anchor="middle" class="body">Binds the value to the placeholder</text>
+  <text x="550" y="477" text-anchor="middle" class="body">without changing the SQL structure</text>
+
+  <path class="arrow" d="M550 515 V555" marker-end="url(#arrow)"/>
+  <text x="550" y="592" text-anchor="middle" class="label">PostgreSQL treats the input as a literal SKU value</text>
+  <text x="550" y="621" text-anchor="middle" class="note">It is not reinterpreted as an extra WHERE condition.</text>
+</svg>
