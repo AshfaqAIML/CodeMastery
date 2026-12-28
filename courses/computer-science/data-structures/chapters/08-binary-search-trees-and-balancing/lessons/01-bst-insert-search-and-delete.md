@@ -1,61 +1,89 @@
 ---
 lesson_id: DATA-STRUCTURES-CH08-L01
-title: "BST Insert, Search and Delete"
 chapter_id: DATA-STRUCTURES-CH08
 course_id: DATA-STRUCTURES
-status: planned
+title: "BST Insert, Search and Delete"
+status: completed
 order: 1
 ---
 
 # BST Insert, Search and Delete
 
-## Lesson Overview
+A **binary search tree (BST)** stores distinct keys using one rule: every key in a node's left subtree is smaller, and every key in its right subtree is larger. This global rule—not merely the immediate children—makes searching possible.
 
-Planned lesson 1 of 4 in Chapter 8 (Binary Search Trees and Balancing) of Data Structures. Implement the three core BST operations and trace the deletion cases.
+![BST ordering: smaller keys are left and larger keys are right.](./01-bst-ordering.svg)
 
-## Learning Objectives
+## Search and insertion
 
-By the end of this lesson, learners should be able to:
-- Implement the three core BST operations and trace the deletion cases.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+Compare the target with the current key. Equal means found; smaller means move left; larger means move right. Insertion follows the same path and attaches a node at the first empty link.
 
-## Concepts to Be Explained
+~~~python
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = self.right = None
 
-- BST operations — define it on first use, in plain language, before using it further.
-- balance factors — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+def search(root, key):
+    while root:
+        if key == root.key:
+            return root
+        root = root.left if key < root.key else root.right
+    return None
 
-## Teaching Sequence
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key < root.key:
+        root.left = insert(root.left, key)
+    elif key > root.key:
+        root.right = insert(root.right, key)
+    return root
+~~~
 
-1. Open by connecting to the learner's everyday experience: why today's topic matters.
-2. Introduce BST operations step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+This implementation ignores duplicate keys. A production system must document a duplicate policy.
 
-## Examples and Demonstrations
+## Deletion: three cases
 
-Learners insert and delete on paper BSTs, perform an AVL rotation by hand, and compare search costs before and after.
- Demonstrations for this lesson focus on: Implement the three core BST operations and trace the deletion cases.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+- **Leaf:** remove it; the parent link becomes empty.
+- **One child:** replace the node with its only child.
+- **Two children:** copy the inorder successor (the smallest key in the right subtree), then delete that successor from its original position.
 
-## Practical Exercise
+~~~python
+def minimum(node):
+    while node.left:
+        node = node.left
+    return node
 
-Work through a small, realistic example until you can implement the three core BST operations and trace the deletion cases — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Why Balance Matters).
+def delete(root, key):
+    if root is None:
+        return None
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+        successor = minimum(root.right)
+        root.key = successor.key
+        root.right = delete(root.right, successor.key)
+    return root
+~~~
 
-## Knowledge Check
+## Worked example
 
-- Can you, in your own words and without notes, implement the three core BST operations and trace the deletion cases?
-- Restate BST operations in one sentence a total beginner would understand.
+Insert 8, 3, 10, 1, 6, 14, 4, 7, 13. Searching for 7 visits 8 → 3 → 6 → 7. To delete 3, its successor is 4. Copy 4 into the node and remove the original 4.
 
-## Expected Learning Outcome
+## Complexity and practice
 
-After this lesson the learner can implement the three core bst operations and trace the deletion cases, and is ready for Why Balance Matters.
+Search, insertion, deletion, minimum and maximum take O(h), where h is tree height. This is O(log n) for a balanced tree but O(n) for a chain.
 
-## References
+1. Insert 12, 5, 18, 2, 9, 15, 19; trace search for 15.
+2. Delete 5; identify its successor.
+3. Explain why copying the successor without removing its old node is incorrect.
 
-- Data Structures and Algorithm Analysis, by Mark Allen Weiss — standard reference text.
-- Open Data Structures, by Pat Morin (opendatastructures.org) — free online with implementations.
-- CLRS, Introduction to Algorithms (chapters on data structures) — for theory depth.
-- The Data Structures course manuscripts in this repository's computer-science domain.
+**Check:** Explain the three deletion cases and why the cost is O(h), not always O(log n). Avoid checking only immediate children or forgetting to return a replacement child.
+
+Further reading: https://opendatastructures.org/
