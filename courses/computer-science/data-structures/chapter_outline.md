@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 29 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 33 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -189,10 +189,10 @@ Learners who complete the course will be able to:
   - Explain why databases and filesystems choose wide, shallow B-trees.
 - **Concepts:** BST operations; balance factors; AVL rotations; B-trees.
 - **Lessons:**
-  - 1. BST Insert, Search and Delete *(planned)*
-  - 2. Why Balance Matters *(planned)*
-  - 3. AVL Rotations at a Conceptual Level *(planned)*
-  - 4. B-Trees: Trees Built for Disks *(planned)*
+  - 1. BST Insert, Search and Delete *(completed)*
+  - 2. Why Balance Matters *(completed)*
+  - 3. AVL Rotations at a Conceptual Level *(completed)*
+  - 4. B-Trees: Trees Built for Disks *(completed)*
 - **Practical work:** Learners insert and delete on paper BSTs, perform an AVL rotation by hand, and compare search costs before and after.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Recursion and Trees)
