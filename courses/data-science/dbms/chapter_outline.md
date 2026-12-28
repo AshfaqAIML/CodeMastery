@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 20 completed manuscripts; 24 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 21 completed manuscripts; 23 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -144,7 +144,7 @@ Learners who complete the course will be able to:
 - **Lessons:**
   - 1. What an Index Is, Physically *(completed)*
   - 2. B-Trees, the Workhorse *(completed)*
-  - 3. Composite and Covering Indexes *(planned)*
+  - 3. Composite and Covering Indexes *(completed)*
   - 4. When Indexes Hurt *(planned)*
 - **Practical work:** Learners design indexes for a real query workload, then measure the write slowdown they introduced.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
