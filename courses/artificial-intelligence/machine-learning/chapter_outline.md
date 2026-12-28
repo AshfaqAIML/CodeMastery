@@ -1,6 +1,6 @@
 # Machine Learning — Chapter Outline
 
-> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 18 completed manuscripts, 26 planned).
+> Course ID `MACHINE-LEARNING` · domain `artificial-intelligence` · 12 chapters · 48 lessons (4 published, 22 completed manuscripts, 22 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -139,22 +139,24 @@ Learners who complete the course will be able to:
 ### Chapter 6 — Neural Networks, Gently
 
 - **Directory:** `chapters/06-neural-networks-gently`
-- **Purpose:** Open the door to the deep side: one small network trained in the browser of understanding, before the Deep Learning course takes over.
+- **Purpose:** Build the neural-network idea from a single weighted calculator to a small trained multilayer perceptron, then make an evidence-based choice about when a neural approach is worthwhile.
 - **Learning objectives:**
-  - Compute a neuron's output by hand and see how layers stack into functions.
-  - Explain what nonlinearity adds and what depth buys.
-  - Train a small network on simple data and read its learning curve.
-  - Decide between classical and neural approaches with honest reasons.
-- **Concepts:** neurons and layers; gradient descent intuition; when to escalate to deep learning.
+  - Calculate weighted sums, biases and activations for a single artificial neuron.
+  - Explain input, hidden and output layers, and the role of non-linear activation functions.
+  - Distinguish ReLU, sigmoid, tanh and softmax at an introductory level.
+  - Explain forward pass, loss, backpropagation, gradient descent, learning rate, epochs and mini-batches.
+  - Train a small neural network, monitor validation behaviour and evaluate on an untouched test set.
+  - Choose between classical and neural approaches using evidence and operational constraints.
+- **Concepts:** artificial neurons; weights and biases; weighted sums; input, hidden and output layers; ReLU, sigmoid, tanh and softmax; non-linear representations; forward and backward passes; loss and gradients; gradient descent; mini-batches and epochs; validation and early stopping; baseline and model selection.
 - **Lessons:**
-  - 1. A Neuron as a Simple Calculator *(planned)*
-  - 2. Layers and Activation Functions *(planned)*
-  - 3. Training a Tiny Network *(planned)*
-  - 4. When to Reach for Neural Networks *(planned)*
-- **Practical work:** Learners train a tiny network on 2-D data and watch its decision boundary bend to fit the shape.
+  - 1. A Neuron as a Simple Calculator *(completed)*
+  - 2. Layers and Activation Functions *(completed)*
+  - 3. Training a Tiny Network *(completed)*
+  - 4. When to Reach for Neural Networks *(completed)*
+- **Practical work:** Learners calculate a neuron by hand, explain a small 2–4–1 network, train a multilayer perceptron on two-moons data with fitting/validation/test separation, read its learning curve and compare a neural model with classical baselines on a synthetic tabular dataset.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 5 (Evaluation, Properly)
-- **Expected competencies:** Can you, in your own words and without notes, compute a neuron's output by hand and see how layers stack into functions?
+- **Expected competencies:** Can you calculate a neuron output, explain why activation functions matter, train a tiny network with an honest validation process, and justify when a neural network is worth its complexity?
 
 ### Chapter 7 — Learning without Labels
 

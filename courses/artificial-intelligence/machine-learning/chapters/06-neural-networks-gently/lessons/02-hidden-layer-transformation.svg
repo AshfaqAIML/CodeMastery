@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">A hidden layer creates intermediate representations</title>
+  <desc id="desc">Input features pass through two different hidden detectors. Their intermediate outputs are combined to solve a pattern that one direct linear boundary cannot separate.</desc>
+  <rect width="1000" height="430" rx="18" fill="#f8fafc"/>
+  <text x="40" y="53" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#172554">Hidden layers create useful intermediate signals</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="55" y="140" width="190" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="150" y="184" font-size="19" font-weight="700" fill="#1e3a8a">Input features</text>
+    <text x="150" y="222" font-size="17" fill="#1e40af">x₁, x₂</text>
+    <text x="150" y="255" font-size="14" fill="#1e40af">two binary values</text>
+    <rect x="360" y="105" width="230" height="92" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="475" y="144" font-size="18" font-weight="700" fill="#166534">Hidden signal A</text>
+    <text x="475" y="172" font-size="14" fill="#166534">responds to one pattern</text>
+    <rect x="360" y="235" width="230" height="92" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="475" y="274" font-size="18" font-weight="700" fill="#166534">Hidden signal B</text>
+    <text x="475" y="302" font-size="14" fill="#166534">responds to another pattern</text>
+    <rect x="710" y="160" width="235" height="135" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="827" y="204" font-size="19" font-weight="700" fill="#92400e">Output layer</text>
+    <text x="827" y="238" font-size="16" fill="#92400e">combines the signals</text>
+    <text x="827" y="265" font-size="14" fill="#92400e">final prediction</text>
+  </g>
+  <g stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M245 185 H300 V151 H355 M347 143 L355 151 L347 159"/>
+    <path d="M245 245 H300 V281 H355 M347 273 L355 281 L347 289"/>
+    <path d="M590 151 H650 V205 H705 M697 197 L705 205 L697 213"/>
+    <path d="M590 281 H650 V250 H705 M697 242 L705 250 L697 258"/>
+  </g>
+  <text x="500" y="382" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#475569">The hidden values are learned from examples; this is an idea diagram, not fixed XOR weights.</text>
+</svg>

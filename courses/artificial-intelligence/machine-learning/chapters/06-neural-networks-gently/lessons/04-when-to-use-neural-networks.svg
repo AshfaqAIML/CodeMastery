@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing when to use a neural network</title>
+  <desc id="desc">A decision guide starts with a baseline and asks about data complexity, data amount, measured validation improvement and deployment constraints before selecting a neural model.</desc>
+  <rect width="1000" height="550" rx="18" fill="#f8fafc"/>
+  <text x="42" y="55" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#172554">Choose the model that earns its complexity</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="370" y="95" width="260" height="70" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="500" y="137" font-size="20" font-weight="700" fill="#1e3a8a">Start with a baseline</text>
+    <rect x="350" y="215" width="300" height="85" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="500" y="250" font-size="19" font-weight="700" fill="#312e81">What is the data like?</text>
+    <text x="500" y="278" font-size="15" fill="#3730a3">table, image, text, audio, sequence</text>
+    <rect x="65" y="370" width="260" height="95" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="195" y="410" font-size="18" font-weight="700" fill="#166534">Classical models</text>
+    <text x="195" y="438" font-size="14" fill="#166534">often strong for tables</text>
+    <rect x="370" y="370" width="260" height="95" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="500" y="410" font-size="18" font-weight="700" fill="#92400e">Compare on validation</text>
+    <text x="500" y="438" font-size="14" fill="#92400e">same split, same metric</text>
+    <rect x="675" y="370" width="260" height="95" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="805" y="410" font-size="18" font-weight="700" fill="#5b21b6">Try neural networks</text>
+    <text x="805" y="438" font-size="14" fill="#5b21b6">complex patterns or inputs</text>
+  </g>
+  <g stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M500 165 V208 M492 200 L500 208 L508 200"/>
+    <path d="M500 300 V330 H195 V363 M187 355 L195 363 L203 355"/>
+    <path d="M500 300 V363 M492 355 L500 363 L508 355"/>
+    <path d="M500 330 H805 V363 M797 355 L805 363 L813 355"/>
+  </g>
+  <text x="500" y="505" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#334155">Select using evidence and operational limits — not model popularity.</text>
+  <text x="500" y="530" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#64748b">Check data quantity, error costs, latency, compute, explanation and maintenance.</text>
+</svg>
