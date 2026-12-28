@@ -370,17 +370,14 @@ async function planCourse(course: PlannedCourse) {
       !isChapterModule(m.slug) &&
       m.tutorials.every((t) => {
         const lesson = existing.find((e) => e.id === t.id)
-        if (!lesson) return false
-        return existingByTitle.get(lesson.title)?.some(
-          (candidate) => publishedBySlug.has(candidate.slug) || !candidate.content.includes(PREVIEW_MARKER)
-        ) ?? false
+        return Boolean(lesson && (publishedBySlug.has(lesson.slug) || !lesson.content.includes(PREVIEW_MARKER)))
       })
   )
   const emptyStubs = modules.filter((m) => !isChapterModule(m.slug) && m.tutorials.length === 0)
 
   console.log(
-    `  · ${course.slug}: ${course.chapters.length} chapters | ${previews} preview lesson(s) | ${move} published lesson move(s) | ${deletable.length + emptyStubs.length} stub module(s) deletable` +
-      (mismatches ? ` | ⚠ ${mismatches} published lesson(s) differ from seed content` : "") +
+    `  · ${course.slug}: ${course.chapters.length} chapters | ${previews} preview lesson(s) | ${move} existing lesson move(s) | ${deletable.length + emptyStubs.length} stub module(s) deletable` +
+      (mismatches ? ` | ⚠ ${mismatches} legacy published lesson(s) differ from base seed content` : "") +
       (foreign ? ` | ⚠ ${foreign} unrecognized lesson(s) with matching title — will be skipped` : "")
   )
   return { previews, move, mismatches, foreign }
