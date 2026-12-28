@@ -38,8 +38,8 @@ Chapter 10 (SQL inside Applications). Each lesson below states its own starting 
 ## Lessons
 
 1. [Choose a Real Dataset](./lessons/01-choose-a-real-dataset.md) — status: completed
-2. [Answer the Real Questions](./lessons/02-answer-the-real-questions.md) — status: planned
-3. [Present the Analysis](./lessons/03-present-the-analysis.md) — status: planned
+2. [Answer the Real Questions](./lessons/02-answer-the-real-questions.md) — status: completed
+3. [Present the Analysis](./lessons/03-present-the-analysis.md) — status: completed
 
 ## Practical Activities
 
