@@ -125,13 +125,14 @@ SELECT id, product_name, quantity
 FROM inventory_demo
 WHERE id = 2;
 
--- Commit only after checking that the result is correct.
-COMMIT;
+-- Pause here and inspect the returned and stored values.
+-- Then run exactly one separate statement:
+-- COMMIT;
+-- or
+-- ROLLBACK;
 ~~~
 
-In a real workflow, pause at the verification step. If the affected row or value is wrong, issue ROLLBACK instead of COMMIT.
-
-The SQL comment describes the decision point. Do not run COMMIT automatically in a script if the result still needs human approval. In a controlled process, the person responsible for the change should review the returned values and then choose to commit or roll back.
+The transaction intentionally remains open at the end of this example. Review the returned values and the stored result, then issue exactly one separate statement: COMMIT if correct or ROLLBACK if incorrect. Do not leave the transaction open after the review.
 
 ## Constraints Are Important, but They Do Not Know Your Business Intent
 
