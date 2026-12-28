@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 34 completed manuscripts, 10 planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 38 completed manuscripts, 6 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -222,10 +222,10 @@ Learners who complete the course will be able to:
   - Implement keyset pagination and prefix search that scale.
 - **Concepts:** parameterised queries; injection prevention; connecting from code; ORM trade-offs.
 - **Lessons:**
-  - 1. Connecting and Querying from Code *(planned)*
-  - 2. Parameterised Queries and Injection *(planned)*
-  - 3. ORMs and When to Drop to SQL *(planned)*
-  - 4. Pagination and Search, Done Right *(planned)*
+  - 1. Connecting and Querying from Code *(completed)*
+  - 2. Parameterised Queries and Injection *(completed)*
+  - 3. ORMs and When to Drop to SQL *(completed)*
+  - 4. Pagination and Search, Done Right *(completed)*
 - **Practical work:** Learners write a small program that queries the database safely, then break it with an injection attempt and watch it fail.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 9 (Analytical SQL)
