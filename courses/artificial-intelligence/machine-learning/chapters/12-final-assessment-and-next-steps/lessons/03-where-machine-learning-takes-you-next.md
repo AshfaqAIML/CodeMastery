@@ -31,6 +31,8 @@ By the end of this lesson, you should be able to:
 - Understand that the two paths can be combined over time.
 
 ## Two Directions from the Same Foundation
+![Two learning pathways branching from the shared Machine Learning foundation](./03-next-learning-pathways.svg)
+
 
 ![Two learning pathways branching from the shared Machine Learning foundation](./03-next-learning-pathways.svg)
 
