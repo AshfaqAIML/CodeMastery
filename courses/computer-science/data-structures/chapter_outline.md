@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 52 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 55 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -306,9 +306,9 @@ Learners who complete the course will be able to:
   - Continue into the Algorithms course with an honest read on readiness.
 - **Concepts:** consolidated assessment; self-assessment; further study.
 - **Lessons:**
-  - 1. Consolidated Self-Assessment *(planned)*
-  - 2. Mock Final Assessment *(planned)*
-  - 3. Where Data Structures Take You Next *(planned)*
+  - 1. Consolidated Self-Assessment *(completed)*
+  - 2. Mock Final Assessment *(completed)*
+  - 3. Where Data Structures Take You Next *(completed)*
 - **Practical work:** Learners complete the course-wide assessment and grade it against written answer guidance.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 13 (Capstone: Build Your Own)
