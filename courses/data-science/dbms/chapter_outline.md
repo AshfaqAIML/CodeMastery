@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 2 completed manuscripts).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -41,15 +41,15 @@ Learners who complete the course will be able to:
   - …plus 1 more lesson objectives recorded in the chapter file.
 - **Concepts:** files vs database systems; concurrency and recovery; database families.
 - **Lessons:**
-  - 1. What a DBMS Is, and Why It Isn't Just a File *(completed)*
+  - 1. What a DBMS Is, and Why It Isn't Just a File *(planned)*
   - 2. Normalization *(published)*
   - 3. ACID and Transactions *(published)*
   - 4. Indexing *(published)*
-  - 5. A Tour of Database Types *(completed)*
+  - 5. A Tour of Database Types *(planned)*
 - **Practical work:** Learners attempt a multi-user update on a shared CSV and record the corruption, then repeat it on a real database.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** none (course start)
-- **Expected competencies:** Can you explain the guarantees a DBMS adds, trace a lost-update problem and justify a database-family choice for a simple workload?
+- **Expected competencies:** Can you, in your own words and without notes, explain the guarantees a database system adds over raw files?
 
 ### Chapter 2 — How Databases Store Data
 

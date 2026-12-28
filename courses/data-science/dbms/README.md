@@ -31,7 +31,7 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). Three intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapter 1 now has two additional completed learner-facing manuscripts; its five lessons are therefore complete as content, although only the three preserved lessons are marked `published`. The remaining 42 lessons are still `planned`: each file records what must be taught, in what sequence, with which activities.
+The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). All other lessons are `planned`: each file records exactly what must be taught, in what sequence, with which activities.
 
 ## Chapter-Generation Instructions
 
