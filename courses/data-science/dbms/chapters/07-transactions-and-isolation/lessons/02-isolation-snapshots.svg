@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">READ COMMITTED and REPEATABLE READ snapshots</title>
+  <desc id="desc">Two timelines compare what Session A sees after Session B commits a new price. Under READ COMMITTED, the second statement receives a fresh snapshot and sees the new price. Under REPEATABLE READ, both statements use the transaction snapshot and the second read still sees the earlier price.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .heading{font:700 22px system-ui,sans-serif;fill:#0f172a}
+      .label{font:700 17px system-ui,sans-serif;fill:#0f172a}
+      .body{font:15px system-ui,sans-serif;fill:#334155}
+      .small{font:13px system-ui,sans-serif;fill:#475569}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .a{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+      .b{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .green{fill:#f0fdf4;stroke:#15803d;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1100" height="560" rx="18" fill="#ffffff"/>
+  <text x="550" y="42" class="heading" text-anchor="middle">A concurrent commit between two reads</text>
+  <text x="50" y="86" class="label">READ COMMITTED</text>
+  <text x="50" y="110" class="small">Fresh statement snapshot</text>
+
+  <rect x="50" y="136" width="250" height="90" rx="12" class="a"/>
+  <text x="175" y="169" class="label" text-anchor="middle">Session A · Read 1</text>
+  <text x="175" y="196" class="body" text-anchor="middle">Price = ₹100</text>
+
+  <rect x="425" y="136" width="250" height="90" rx="12" class="b"/>
+  <text x="550" y="169" class="label" text-anchor="middle">Session B</text>
+  <text x="550" y="196" class="body" text-anchor="middle">Update price to ₹120</text>
+
+  <rect x="800" y="136" width="250" height="90" rx="12" class="green"/>
+  <text x="925" y="169" class="label" text-anchor="middle">Session A · Read 2</text>
+  <text x="925" y="196" class="body" text-anchor="middle">Price = ₹120</text>
+
+  <path d="M300 181 H425" class="line"/>
+  <path d="M675 181 H800" class="line"/>
+  <text x="550" y="250" class="small" text-anchor="middle">Session B commits before Session A's second statement begins.</text>
+
+  <line x1="50" y1="282" x2="1050" y2="282" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="50" y="326" class="label">REPEATABLE READ</text>
+  <text x="50" y="350" class="small">Stable transaction snapshot</text>
+
+  <rect x="50" y="376" width="250" height="90" rx="12" class="a"/>
+  <text x="175" y="409" class="label" text-anchor="middle">Session A · Read 1</text>
+  <text x="175" y="436" class="body" text-anchor="middle">Price = ₹100</text>
+
+  <rect x="425" y="376" width="250" height="90" rx="12" class="b"/>
+  <text x="550" y="409" class="label" text-anchor="middle">Session B</text>
+  <text x="550" y="436" class="body" text-anchor="middle">Commit price = ₹120</text>
+
+  <rect x="800" y="376" width="250" height="90" rx="12" class="a"/>
+  <text x="925" y="409" class="label" text-anchor="middle">Session A · Read 2</text>
+  <text x="925" y="436" class="body" text-anchor="middle">Price = ₹100</text>
+
+  <path d="M300 421 H425" class="line"/>
+  <path d="M675 421 H800" class="line"/>
+  <text x="550" y="496" class="body" text-anchor="middle">Both reads use the snapshot established by Session A's first query.</text>
+  <text x="550" y="530" class="small" text-anchor="middle">A new transaction started after Session B commits can see ₹120 in either mode.</text>
+</svg>
