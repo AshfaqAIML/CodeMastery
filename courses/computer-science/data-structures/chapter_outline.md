@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 33 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 37 completed manuscripts).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
