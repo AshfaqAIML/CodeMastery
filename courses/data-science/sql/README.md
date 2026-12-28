@@ -1,6 +1,6 @@
 # SQL
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons · status: **in progress** (Chapters 1–2 complete; 3 live intro lessons preserved; 6 new manuscripts completed; 38 lessons planned).
+> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons · status: **in progress** (Chapters 1–3 complete; 3 live intro lessons preserved; 10 new manuscripts completed; 34 lessons planned).
 
 Query, filter, join, and aggregate data with SQL — the universal language of databases.
 
@@ -13,7 +13,7 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 | Domain | `data-science` |
 | Course slug (permanent) | `sql` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 3 intro lessons live; 6 completed manuscripts not yet published |
+| Site status | COMING SOON — 3 intro lessons live; 10 completed manuscripts not yet published |
 | Tagline | The language of relational data. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
@@ -27,11 +27,11 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 | `README.md` | This file — the course's instruction manual and generation contract. |
 | `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
 | `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |
+| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; completed lessons hold full manuscripts; planned lessons hold generation specifications. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). Chapters 1 and 2 are now complete as learner-facing content. Six new manuscripts are marked `completed`, while the three original intro lessons remain marked `published` and are preserved verbatim. The remaining 38 lessons across Chapters 3–12 are `planned`: each file records what must be taught, in what sequence, with which activities. The overall website subject remains `COMING_SOON` until the full course is authored, audited, and deliberately published through the database.
+The curriculum is fully designed (12 chapters, 47 lessons). Chapters 1, 2 and 3 are now complete as learner-facing content. Ten new manuscripts are marked `completed`, while the three original intro lessons remain marked `published` and are preserved verbatim. The remaining 34 lessons across Chapters 4–12 are `planned`: each file records what must be taught, in what sequence, with which activities. The overall website subject remains `COMING_SOON` until the full course is authored, audited, and deliberately published through the database.
 
 ## Chapter-Generation Instructions
 
@@ -69,4 +69,4 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; six authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
+Planned lessons here carry status `planned`; ten authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
