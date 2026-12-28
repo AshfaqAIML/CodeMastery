@@ -65,7 +65,7 @@ Suppose a learner collects records of houses in the same general area. To keep t
 | D | 80 | 31 |
 | E | 90 | 35 |
 
-A new house has an area of 75 square metres. We want an estimated sale price.
+A new house has an area of 74 square metres. We want an estimated sale price.
 
 ### Step 1: Calculate distances
 
@@ -75,21 +75,21 @@ There is only one feature, so distance is the difference between the two areas:
 d(x, x_i) = |x - x_i|
 ]
 
-For the new house, x = 75:
+For the new house, x = 74:
 
 | Training house | Area | Distance from 75 |
 |---|---:|---:|
-| A | 50 | 25 |
-| B | 60 | 15 |
-| C | 70 | 5 |
-| D | 80 | 5 |
-| E | 90 | 15 |
+| A | 50 | 24 |
+| B | 60 | 14 |
+| C | 70 | 4 |
+| D | 80 | 6 |
+| E | 90 | 16 |
 
 The closest two examples are C and D, both at a distance of 5. The next closest is either B or E, both at a distance of 15. A tie at the boundary can be handled by the implementation's neighbour selection; to keep the hand calculation clear, assume B is selected as the third neighbour.
 
 ### Step 2: Choose k = 3
 
-The selected sale prices are:
+The three closest sale records are C, D and B, with distances 4, 6 and 14 square metres. Their sale prices are:
 
 - House C: ₹28 lakh
 - House D: ₹31 lakh
@@ -204,13 +204,13 @@ y_train = np.array([20, 24, 28, 31, 35], dtype=float)
 model = KNeighborsRegressor(n_neighbors=3, weights="uniform")
 model.fit(X_train, y_train)
 
-new_house = np.array([[75]], dtype=float)
+new_house = np.array([[74]], dtype=float)
 prediction = model.predict(new_house)
 
 print(f"Estimated price: ₹{prediction[0]:.2f} lakh")
 ~~~
 
-Because the query is exactly between two training examples and the third-neighbour boundary also contains a tie, an implementation may choose a particular tied record when selecting the three neighbours. If you need to reproduce a hand-selected tie exactly, inspect the neighbour indices with the kneighbors method and document the tie rule. The main lesson is that tie handling is part of the prediction procedure, not a hidden guarantee of a unique answer.
+For this query, the three nearest areas are 70, 80 and 60 square metres, with no tie at the third-neighbour boundary. The prediction is therefore approximately ₹27.67 lakh.
 
 Now compare several values of k:
 
@@ -294,7 +294,7 @@ The method is simple and intuitive, but it is sensitive to feature scaling, irre
 
 1. Explain k-nearest neighbours in your own words.
 2. What does k control?
-3. A new house is 75 m². Why might two houses both be equally close?
+3. A new house is 74 m². Why might two houses be equally close to one another but have different distances from this query?
 4. How does kNN regression normally combine the target values of its neighbours?
 5. Why can feature scaling change a kNN prediction?
 6. Why should an ID column usually be excluded from a distance calculation?
