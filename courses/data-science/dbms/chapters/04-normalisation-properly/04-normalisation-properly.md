@@ -40,7 +40,7 @@ Chapter 3 (Relational Modelling). Each lesson below states its own starting poin
 
 1. [Why Redundancy Hurts](./lessons/01-why-redundancy-hurts.md) — status: completed
 2. [First to Third Normal Form](./lessons/02-first-to-third-normal-form.md) — status: completed
-3. [Denormalisation, Deliberately](./lessons/03-denormalisation-deliberately.md) — status: planned
+3. [Denormalisation, Deliberately](./lessons/03-denormalisation-deliberately.md) — status: completed
 4. [Anomalies You Now Avoid](./lessons/04-anomalies-you-now-avoid.md) — status: planned
 
 ## Practical Activities
@@ -59,7 +59,7 @@ A learner has mastered this chapter when they can:
 
 - Data redundancy can create update, insertion and deletion anomalies when separate facts are stored together.
 - Separating learner, course, instructor, course-run and enrolment facts gives each a more suitable place in the schema.
-- First, Second and Third Normal Form are covered in Lessons 1 and 2; deliberate denormalisation and the anomaly review remain for the later lessons.
+- First, Second and Third Normal Form are covered in Lessons 1 and 2; deliberate denormalisation, including materialized summaries and freshness controls, is covered in Lesson 3. The final anomaly review remains for Lesson 4.
 
 ## Further Reading
 
