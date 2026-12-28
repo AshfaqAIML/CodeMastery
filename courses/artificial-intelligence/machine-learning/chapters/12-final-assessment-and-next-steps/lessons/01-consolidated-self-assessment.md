@@ -207,11 +207,9 @@ Self-assessment is useful when it is based on evidence. Review every chapter, di
 - **Retrieval practice:** Trying to recall information without looking at the notes first.
 - **Revision task:** A specific activity designed to improve a weak skill.
 - **Evidence:** A calculation, explanation, code result or completed task that supports a readiness rating.
-- **Learning gap:** A skill or concept that is not yet understood or applied reliably.
+- **Learning gap:** A skill or concept that needs additional explanation or practice.
 
 ## Further Reading
 
+- Review the learning objectives and knowledge checks in Chapters 1–11 of this course.
 - [An Introduction to Statistical Learning](https://www.statlearning.com/).
-- [Scikit-learn user guide](https://scikit-learn.org/stable/user_guide.html).
-- [Kaggle Learn](https://www.kaggle.com/learn).
-- Revisit the exercises and knowledge checks in the relevant chapters of this course.
