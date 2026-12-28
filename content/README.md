@@ -1,8 +1,9 @@
 # CodeMastery Content Library
 
-This directory is the **source of truth for every course** on the CodeMastery platform
-(`https://code-mastery-inky.vercel.app`). One directory per course, grouped by domain,
-each self-contained with its seed, import configuration, source material and documentation.
+This directory contains the **database publication packages** for CodeMastery courses
+(`https://code-mastery-inky.vercel.app`). Each directory holds an idempotent seed, import
+configuration and documentation. Canonical learner-facing manuscripts may live under
+`courses/`; a publication seed can load them without maintaining a second copy of the prose.
 
 ```
 content/
@@ -35,13 +36,19 @@ plain-chapter book ──▶ tools/import-course/book.py ─┘
 ```
 
 1. `bun run db:seed` — bootstraps the **base catalog** (`prisma/seed.ts`): domains,
-   51 catalog subjects with their intro lessons, base learning paths, achievements.
+   46 catalog subjects with their intro lessons, base learning paths, achievements.
 2. `bun run db:seed:courses` — runs **every course seed** in this library
    (`scripts/seed-all-courses.ts`), in domain/slug order.
 3. Every seed is an **idempotent upsert** — safe to re-run any time; it never duplicates.
 
 Seeds are pointed at the database from `DATABASE_URL` in `.env` (Postgres in production,
 SQLite for local development — see `docs/local-development.md`).
+
+## Canonical Markdown publication adapter: Data Structures
+
+`computer-science/data-structures/` is the publication adapter for the canonical manuscript set in `courses/computer-science/data-structures/`. The canonical folder contains 14 chapter overviews and 59 lesson manuscripts. The seed reads the 55 completed manuscripts at runtime, strips frontmatter, and rewrites relative SVG links to stable raw GitHub URLs for the database-backed lesson reader. The four original live introductions (Arrays, Linked Lists, Stacks and Queues, and Trees) are preserved from their existing database records; their tutorial IDs, quiz rows and learner-progress references are not replaced. The seed only moves those four records into Chapter 1 and updates their ordering.
+
+Run the content audit with `bun run content:audit:data-structures`, type-check the seed with `bunx tsc --noEmit --skipLibCheck content/computer-science/data-structures/seed.ts`, and run the database seed with `bun run content:seed:data-structures` only against the intended database. The audit does not require database credentials. The course is marked ready for publication in repository inventory, not live, until the database seed and website checks have completed.
 
 ## Directory naming rules
 
@@ -87,6 +94,6 @@ them automatically. No structural change is needed to add courses.
 
 ## What is NOT here
 
-- **The base catalog** (51 stub subjects with intro lessons) lives in `prisma/seed.ts`.
+- **The base catalog** (46 stub subjects with intro lessons) lives in `prisma/seed.ts`.
   Those subjects are listed in `catalog.md` and in `manifest.json` under `catalogSubjects`.
 - **This application's code** lives in `src/` — see the top-level `README.md`.
