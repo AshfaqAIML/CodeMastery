@@ -1,13 +1,22 @@
 import { PrismaClient } from "@prisma/client"
+import { PrismaNeon } from "@prisma/adapter-neon"
 import { PrismaPg } from "@prisma/adapter-pg"
 import "dotenv/config"
 import { readFileSync, existsSync } from "node:fs"
 import { resolve, posix } from "node:path"
 import { subjectsPart4 } from "../../../prisma/seed-subjects-4"
 
-const db = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
-})
+function createClient(): PrismaClient {
+  const url = process.env.DATABASE_URL ?? ""
+  if (url.startsWith("file:")) return new PrismaClient() // local SQLite dev
+  // Neon serverless Postgres — mirror the production client (src/lib/db.ts)
+  // so pooled endpoints and TLS behave identically.
+  if (url.startsWith("neon://") || /neon\.tech/.test(url)) {
+    return new PrismaClient({ adapter: new PrismaNeon({ connectionString: url }) })
+  }
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) })
+}
+const db = createClient()
 
 const REPO_ROOT = process.cwd()
 const SOURCE_BRANCH = "main"
@@ -568,9 +577,9 @@ function loadLesson(lesson: any, chapterNumber: number, chapterTitle: string) {
   const raw = readFileSync(absolutePath,"utf8")
   const parsed = parseFrontmatter(raw)
   const meta = parsed.meta
-  const expectedLessonId = \`GIT-GITHUB-AND-DEVELOPER-TOOLS-CH\${String(chapterNumber).padStart(2,"0")}-L\${String(lesson.order).padStart(2,"0")}\`
+  const expectedLessonId = `GIT-GITHUB-AND-DEVELOPER-TOOLS-CH${String(chapterNumber).padStart(2,"0")}-L${String(lesson.order).padStart(2,"0")}`
   if (meta.course_id !== "GIT-GITHUB-AND-DEVELOPER-TOOLS") throw new Error(sourcePath + ": course_id mismatch.")
-  if (meta.chapter_id !== \`GIT-GITHUB-AND-DEVELOPER-TOOLS-CH\${String(chapterNumber).padStart(2,"0")}\`) throw new Error(sourcePath + ": chapter_id mismatch.")
+  if (meta.chapter_id !== `GIT-GITHUB-AND-DEVELOPER-TOOLS-CH${String(chapterNumber).padStart(2,"0")}`) throw new Error(sourcePath + ": chapter_id mismatch.")
   if (meta.lesson_id !== expectedLessonId) throw new Error(sourcePath + ": lesson_id mismatch; expected " + expectedLessonId)
   if (meta.status !== "completed") throw new Error(sourcePath + ": non-legacy lesson must have completed manuscript status.")
   if (meta.title && meta.title !== lesson.title) throw new Error(sourcePath + ": frontmatter title mismatch.")
@@ -585,7 +594,7 @@ function loadLesson(lesson: any, chapterNumber: number, chapterTitle: string) {
     tags:meta.tags || "git,github,developer-tools",
     learningObjectives:sectionItems(body,["Learning Objectives","Learning objectives"]),
     prerequisites:sectionItems(body,["Prerequisites","Prerequisites and Safety"]),
-    whereItFits:\`Chapter \${chapterNumber} — \${chapterTitle}.\`,
+    whereItFits:`Chapter ${chapterNumber} — ${chapterTitle}.`,
     keyTakeaways:sectionItems(body,["Key Takeaways","Key takeaways"]),
     selfAssessment:sectionItems(body,["Knowledge Check","Knowledge check","Knowledge Assessment","Knowledge assessment"])
   }

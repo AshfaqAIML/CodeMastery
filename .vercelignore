@@ -16,11 +16,47 @@ prisma/*.sqlite-journal
 # Local uploads (use S3-compatible storage in prod)
 uploads/
 
-# Content library (course seeds + source books — DB is seeded from a local
-# checkout, never from the Vercel build context)
-content/
-# Canonical course manuscript library (GitHub-facing; same rationale as content/)
-courses/
+# Content library (course seeds + source books). The four publication seeds
+# that vercel-build runs (see scripts/publish-pending-courses.ts and
+# package.json "vercel-build") must stay in the build context; everything
+# else (source books, unpublished volumes) stays excluded to keep uploads lean.
+content/*
+!content/artificial-intelligence
+content/artificial-intelligence/*
+!content/artificial-intelligence/machine-learning
+content/artificial-intelligence/machine-learning/*
+!content/artificial-intelligence/machine-learning/seed.ts
+!content/computer-science
+content/computer-science/*
+!content/computer-science/data-structures
+content/computer-science/data-structures/*
+!content/computer-science/data-structures/seed.ts
+!content/data-science
+content/data-science/*
+!content/data-science/sql
+content/data-science/sql/*
+!content/data-science/sql/seed.ts
+!content/software-engineering
+content/software-engineering/*
+!content/software-engineering/git-github-and-developer-tools
+content/software-engineering/git-github-and-developer-tools/*
+!content/software-engineering/git-github-and-developer-tools/seed.ts
+# Canonical course manuscript library (GitHub-facing). The four published
+# courses' trees are included because their seeds read the lessons at build
+# time; all other course trees stay excluded.
+courses/*
+!courses/artificial-intelligence
+courses/artificial-intelligence/*
+!courses/artificial-intelligence/machine-learning
+!courses/computer-science
+courses/computer-science/*
+!courses/computer-science/data-structures
+!courses/data-science
+courses/data-science/*
+!courses/data-science/sql
+!courses/software-engineering
+courses/software-engineering/*
+!courses/software-engineering/git-github-and-developer-tools
 # Content tooling (Python/DOCX import pipelines run locally)
 tools/
 # Dev artifacts kept for reference only

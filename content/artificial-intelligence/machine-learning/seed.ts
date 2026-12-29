@@ -1,13 +1,22 @@
 import { PrismaClient } from "@prisma/client"
+import { PrismaNeon } from "@prisma/adapter-neon"
 import { PrismaPg } from "@prisma/adapter-pg"
 import "dotenv/config"
 import { readFileSync, existsSync } from "node:fs"
 import { resolve, posix } from "node:path"
 import { subjectsPart1 } from "../../../prisma/seed-subjects-1"
 
-const db = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
-})
+function createClient(): PrismaClient {
+  const url = process.env.DATABASE_URL ?? ""
+  if (url.startsWith("file:")) return new PrismaClient() // local SQLite dev
+  // Neon serverless Postgres — mirror the production client (src/lib/db.ts)
+  // so pooled endpoints and TLS behave identically.
+  if (url.startsWith("neon://") || /neon\.tech/.test(url)) {
+    return new PrismaClient({ adapter: new PrismaNeon({ connectionString: url }) })
+  }
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) })
+}
+const db = createClient()
 
 const REPO_ROOT = process.cwd()
 const SOURCE_BRANCH = "main"
