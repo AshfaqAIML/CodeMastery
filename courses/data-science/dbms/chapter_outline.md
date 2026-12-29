@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 29 completed manuscripts; 15 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 30 completed manuscripts; 14 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -180,17 +180,21 @@ Learners who complete the course will be able to:
   - Explain PostgreSQL's checkpoint-based WAL REDO process and how transaction status and MVCC determine visibility after a crash.
   - Choose a PostgreSQL backup method, create a logical backup, restore it into a separate empty database, and verify data and constraints.
   - Explain global-object backups, physical base backups, and base-backup-plus-WAL recovery.
-  - Explain primary/standby replication and what it does and does not guarantee.
-- **Concepts:** write-ahead logging; checkpoints; crash recovery and transaction visibility; logical and physical backups; restore verification and recovery objectives; replication.
+  - Explain physical streaming replication from WAL generation through standby replay, and distinguish warm and hot standbys.
+  - Compare physical replication with logical publication/subscription replication, including schema and sequence limitations.
+  - Explain asynchronous and synchronous replication, commit acknowledgement levels, and their latency/durability trade-offs.
+  - Monitor replication state, lag, WAL positions, and replication-slot retention.
+  - Explain promotion, failover, switchover, fencing, split-brain prevention, and why replication does not replace backups.
+- **Concepts:** write-ahead logging; checkpoints; crash recovery and transaction visibility; logical and physical backups; restore verification and recovery objectives; physical streaming replication; logical publication/subscription replication; synchronous/asynchronous replication; lag, slots, and failover.
 - **Lessons:**
   - 1. Write-Ahead Logging *(completed)*
   - 2. Crash Recovery *(completed)*
   - 3. Backup and Restore, Practiced *(completed)*
-  - 4. Replication Concepts *(planned)*
-- **Practical work:** Learners inspect WAL positions and checkpoint behaviour, trace a non-destructive crash-recovery timeline, create a custom-format pg_dump archive, restore it into a separate empty database, verify rows and constraints, and compare logical, physical, and WAL-archiving approaches.
+  - 4. Replication Concepts *(completed)*
+- **Practical work:** Learners inspect WAL positions and checkpoint behaviour; create and verify a custom-format database backup; compare logical, physical, and WAL-archiving approaches; design a primary/standby topology; compare synchronous and asynchronous replication; inspect replication monitoring views; and reason about lag, slots, promotion, and split-brain safety.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 7 (Transactions and Isolation)
-- **Expected competencies:** Can you explain how WAL protects committed changes, how PostgreSQL replays WAL from a checkpoint after a crash, how to create and verify a logical backup restore, and how physical backups and replication extend reliability?
+- **Expected competencies:** Can you explain WAL durability and crash recovery, create and verify a backup restore, compare physical and logical replication, monitor lag, choose a replication acknowledgement mode, and describe a safe failover process with independent backups?
 
 ### Chapter 9 — Multi-User Databases
 
