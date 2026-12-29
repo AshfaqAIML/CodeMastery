@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 30 completed manuscripts; 14 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 31 completed manuscripts; 13 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -207,14 +207,14 @@ Learners who complete the course will be able to:
   - Turn on and read audit logging that stands up to review.
 - **Concepts:** users and roles; least privilege; connection handling; auditing.
 - **Lessons:**
-  - 1. Users, Roles and Grants *(planned)*
+  - 1. Users, Roles and Grants *(completed)*
   - 2. Least Privilege in Practice *(planned)*
   - 3. Connection Handling *(planned)*
   - 4. Auditing: Who Did What *(planned)*
-- **Practical work:** Learners design a role model for a three-team application and test that each role's access matches its job.
+- **Practical work:** Learners design a three-team role model with separate login identities, non-login capability roles and object ownership; later lessons tighten the grants, verify access with real logins, and add connection and audit controls.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (Reliability: Logging, Recovery, Replication)
-- **Expected competencies:** Can you, in your own words and without notes, design access with roles and grant exactly what each job needs?
+- **Expected competencies:** Can you distinguish login identities, group-style roles, role membership, object privileges and ownership, then design a clear role-based access model?
 
 ### Chapter 10 — Modern Database Families
 
