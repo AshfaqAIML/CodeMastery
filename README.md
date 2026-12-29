@@ -1,6 +1,6 @@
 # CodeMastery
 
-A production-grade **Computer Science & AI Engineering learning platform** — structured courses with chapter-by-chapter curricula, quizzes, gamified progress (XP, levels, streaks, achievements), leaderboards, learning paths, and analytics. Built with Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, Prisma, and NextAuth.
+A production-grade **Computer Science & AI Engineering learning platform** — structured courses with chapter-by-chapter curricula, quizzes, gamified progress (XP, levels, streaks, achievements), leaderboards, learning paths, and analytics. **32 complete courses (1,296 lessons) are live today** across 10 domains, with 47 more professionally designed and on the way. Built with Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, Prisma, and NextAuth.
 
 ![status](https://img.shields.io/badge/status-active-success) ![stack](https://img.shields.io/badge/stack-Next.js%2016%20%7C%20TypeScript%20%7C%20Prisma%20%7C%20Tailwind-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![deployment](https://img.shields.io/badge/deployment-Vercel-black)
 
@@ -78,11 +78,22 @@ The repository is organized so that every course exists in exactly one canonical
 
 | Status | Meaning |
 |---|---|
-| **Complete** | All chapters and lessons are fully written and published (28 courses live today). |
+| **Complete** | All chapters and lessons are fully written and published — 32 courses (1,296 lessons) live today. |
 | **Coming Soon** | The curriculum is professionally designed (chapter titles, lesson titles, and objectives are visible on the website as a live preview); full manuscripts are being written. |
 | **In Progress** | Partial content is published and more is actively being added. |
 
 Coming-soon courses show their complete chapter structure on the live site — chapter titles, lesson titles, and what each lesson will cover — with an honest *coming soon* note on every planned lesson. Published lessons are always fully written; nothing is ever marked complete before it is.
+
+### Newly published flagship courses
+
+| Course | Chapters | Lessons | Start reading |
+|---|---:|---:|---|
+| Data Structures — arrays, lists, stacks, queues, trees, heaps, graphs | 14 | 59 | [`/?s=data-structures`](https://code-mastery-inky.vercel.app/?s=data-structures) |
+| SQL — querying, joins, aggregation, design, indexes, analytics | 12 | 47 | [`/?s=sql`](https://code-mastery-inky.vercel.app/?s=sql) |
+| Git, GitHub & Developer Tools — version control to professional workflow | 10 | 39 | [`/?s=git-github-and-developer-tools`](https://code-mastery-inky.vercel.app/?s=git-github-and-developer-tools) |
+| Machine Learning — data, regression, classification, neural networks | 12 | 48 | [`/?s=machine-learning`](https://code-mastery-inky.vercel.app/?s=machine-learning) |
+
+Every lesson is a complete beginner-to-competent manuscript with worked examples, original SVG diagrams, exercises with answer guidance, a knowledge check and verified references. The **DBMS** course is actively being written in the library (31 of 47 lessons complete) and goes live through the same pipeline when it finishes.
 
 ### Where the content lives
 
@@ -334,8 +345,10 @@ Content flows in one direction — library → deployment seed → database — 
 
 1. **Design** — curricula are designed in `tools/courses/curricula/*.ts` (one file per domain; this is the design source of truth).
 2. **Library** — `bun tools/courses/plan-stub-courses.ts --generate` renders the canonical `courses/` library: course READMEs, chapter outlines, chapter planning documents, and lesson generation specs.
-3. **Publish** — deployment seeds under `content/<domain>/<course>/seed.ts` publish complete courses to the database (`bun run db:seed:courses`). Chapter-title previews for coming-soon courses are published by `scripts/seed-course-outlines.ts` (`bun run db:seed:outlines`).
-4. **Verify** — `bun tools/courses/extract-content.ts --verify` proves the library matches the deployment seeds; `bun tools/courses/audit-library.ts` audits the whole library; `bun scripts/seed-course-outlines.ts --verify` audits the live outline previews.
+3. **Publish** — two complementary paths, both idempotent:
+   - **At deploy time (automatic)** — the `vercel-build` script runs `bun run content:publish:pending` before `next build`, so every production build applies the prepared complete-course seeds to the database and removes the outline previews they supersede. Nothing is ever published before it is complete; the step verifies lesson counts per course and is non-fatal to the site build.
+   - **By hand (development)** — `bun run db:seed:courses` applies the same seeds locally; `bun run db:seed:outlines` publishes chapter-title previews for the 41 designed coming-soon courses.
+4. **Verify** — `bun tools/courses/extract-content.ts --verify` proves the library matches the deployment seeds; `bun tools/courses/audit-library.ts` audits the whole library; `bun scripts/seed-course-outlines.ts --verify` audits the live outline previews; `scripts/publish-pending-courses.ts --list` shows what the next deploy will publish.
 
 Writing a new chapter or lesson? Work in `courses/`, then publish through the pipeline — never edit `content/` seeds by hand. Full workflows: [`docs/content-management.md`](docs/content-management.md) and [`content/README.md`](content/README.md).
 
@@ -393,9 +406,9 @@ CodeMastery deploys anywhere Next.js runs. The **recommended free stack is GitHu
 | 1. Push code | GitHub | `git push origin main` |
 | 2. Create free PostgreSQL | [Neon](https://neon.tech) / [Supabase](https://supabase.com) | [`docs/deployment-vercel.md`](docs/deployment-vercel.md) |
 | 3. Import repo + set env vars | [Vercel](https://vercel.com) | [`docs/deployment-vercel.md`](docs/deployment-vercel.md) |
-| 4. Seed the database (one-time, from your machine, pointing `DATABASE_URL` at production) | local terminal → production DB | `bun run db:seed && bun run db:seed:courses && bun run db:seed:outlines` |
+| 4. Seed the base catalog (one-time: domains, coming-soon previews, paths, achievements) | local terminal → production DB | `bun run db:seed && bun run db:seed:outlines` |
 
-The `vercel-build` script (`prisma generate` → `next build`) runs automatically on every Vercel deploy. The database is seeded once from your local machine; afterwards, every push deploys the app and content updates land by re-running the relevant seed.
+The `vercel-build` script (`prisma generate` → `content:publish:pending` → `next build` → standalone packaging) runs automatically on every Vercel deploy. Complete-course content publishes itself during the build — after the one-time base-catalog seed above, no manual database step is ever needed again: push the finished course, and the next deploy publishes it.
 
 ### All deployment options
 
@@ -472,6 +485,7 @@ All endpoints return `{ ok: true, data }` or `{ ok: false, error }`.
 | Prisma client out of sync | `bun run db:generate` |
 | Port 3000 in use | Set `PORT=3001` |
 | Chapter previews missing after a re-seed | Re-run `bun run db:seed:outlines` (the outline seed is self-healing) |
+| A complete course shows *Coming soon* in production | Check the deploy build log for the `pending course publication` step output; run `bun scripts/publish-pending-courses.ts --list` locally to see what the next build will publish |
 
 More: [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
