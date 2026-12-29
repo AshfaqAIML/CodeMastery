@@ -60,10 +60,12 @@ for (const line of mapMatch[1].split("\n")) {
   if (m) subjectDomain[m[1]] = m[2]
 }
 
-// ---- live-site publication state (verified 2026-12-27) ----
-// 73 live subjects = 31 published course subjects + 42 pure catalog stubs.
-// The 6 "AI From Scratch" volumes are complete seeds in this repo but are
-// deliberately NOT seeded into production.
+// ---- live-site publication state (verified 2026-12-29) ----
+// 73 live subjects = 32 COMPLETE + 41 coming-soon. Data Structures, SQL,
+// Git/GitHub/DevTools and Machine Learning were published to the production
+// database by the build-time publication step (PR #61 + PR #62) on
+// 2026-12-29. The 6 "AI From Scratch" volumes are complete seeds in this
+// repo but are deliberately NOT seeded into production.
 const UNPUBLISHED_COURSES = new Set([
   "ai-from-scratch-vol1-foundations",
   "ai-from-scratch-vol2-deep-learning",
@@ -73,7 +75,10 @@ const UNPUBLISHED_COURSES = new Set([
   "ai-from-scratch-vol6-production",
 ])
 
-const PENDING_PUBLICATION_COURSES = new Set(["data-structures", "sql", "git-github-and-developer-tools"])
+// Courses whose seeds were prepared but not yet applied to the database.
+// Kept as a mechanism for future publications; empty since 2026-12-29 after
+// the four pending courses went live through the deployment pipeline.
+const PENDING_PUBLICATION_COURSES = new Set<string>([])
 
 const SITE = "https://code-mastery-inky.vercel.app"
 
@@ -172,9 +177,9 @@ md.push("> Master inventory of every course on the CodeMastery platform and in t
 md.push("> repository, as required by the Master Repository Transformation Programme")
 md.push("> (Prompt 01). Machine-readable version: [`docs/course_catalog.json`](./course_catalog.json).")
 md.push(`> Generated from \`content/manifest.json\` (${manifest.generatedAt}) with`)
-md.push("> `bun scripts/build-course-catalog.ts`. Live-site state verified 2026-12-27.")
+md.push("> `bun scripts/build-course-catalog.ts`. Live-site state verified 2026-12-29.")
 md.push("")
-md.push("**Live site:** 73 subjects (31 published course subjects + 42 catalog stubs); Data Structures and SQL remain Coming Soon until their database seeds are applied.")
+md.push("**Live site:** 73 subjects (32 COMPLETE / 41 coming-soon); Data Structures, SQL, Git/GitHub/DevTools and Machine Learning are live with their full lesson content (published 2026-12-29).")
 md.push(`**Repository:** ${totalCourses} course directories (${completedCourses} completed on site + ${pendingPublicationCourses} ready for publication + 3 coming-soon courses with real content + ${unpublishedVolumes} unpublished volumes),`)
 md.push(`+ ${manifest.catalogSubjectCount} base-catalog entries (${pendingPublicationCourses + 4} overlaps with complete course seeds; ${pureStubs} pure stubs).`)
 md.push(`**Totals:** ${rows.length} catalog rows · ${domains.length} domains · ${manifest.totalLessons} lessons in course seeds.`)
@@ -186,8 +191,7 @@ md.push("  Chapter IDs append `-CHnn` (e.g. `CPP-FOR-DSA-CH01`); lesson IDs appe
 md.push("- **Slug** — the subject slug exactly as used by the live API (`/api/subjects/<slug>`); never re-spelled.")
 md.push("- **Website URL** — relative to the site base `https://code-mastery-inky.vercel.app`:")
 md.push("  the site is a single-page app; deep links use `/?s=<slug>` (+ `&t=<tutorial-slug>` for a lesson)")
-md.push("- **Status** — `Completed` (seeded and published on the live site), `Ready for publication` (complete seed prepared, database run pending),")
-md.push("  `Coming Soon` (catalog stub) or `Coming Soon (unpublished volume)` (full manuscript intentionally not seeded).")
+md.push("- **Status** — `Completed` (seeded and published on the live site), `Coming Soon` (catalog stub), or `Coming Soon (unpublished volume)` (full manuscript intentionally not seeded).")
 md.push("- **Chapters/Lessons** — today the platform models content as subject → modules → tutorials.")
 md.push("  In the canonical `courses/` architecture a module maps to a chapter and a tutorial to a lesson.")
 md.push("")

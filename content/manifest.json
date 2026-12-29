@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28",
+ "generatedAt": "2026-12-29",
  "description": "Machine-readable index of the CodeMastery content library. Complete courses live under content/<domain>/<slug>/; the base catalog (domains, stub subjects, base paths, achievements) is bootstrapped by prisma/seed.ts. Regenerate with: bun run content:manifest",
  "domains": [
   {
@@ -56,13 +56,14 @@
   "artificial-intelligence",
   "backend-systems",
   "computer-science",
+  "data-science",
   "interview-preparation",
   "software-engineering",
   "web-development"
  ],
- "courseCount": 40,
+ "courseCount": 41,
  "catalogSubjectCount": 46,
- "totalLessons": 1848,
+ "totalLessons": 1896,
  "courses": [
   {
    "slug": "agentic-ai",
@@ -255,6 +256,22 @@
    "source": "content/artificial-intelligence/from-neurons-to-gpt/source/book.json",
    "sourceType": "codverse-book",
    "readme": "content/artificial-intelligence/from-neurons-to-gpt/README.md"
+  },
+  {
+   "slug": "machine-learning",
+   "name": "Machine Learning",
+   "tagline": "Teaching computers to learn from data.",
+   "category": "AI/ML",
+   "order": 8,
+   "status": "COMPLETE",
+   "moduleCount": 12,
+   "tutorialCount": 48,
+   "dir": "content/artificial-intelligence/machine-learning",
+   "seed": "content/artificial-intelligence/machine-learning/seed.ts",
+   "courseConfig": "content/artificial-intelligence/machine-learning/course.json",
+   "source": null,
+   "sourceType": "canonical-markdown",
+   "readme": "content/artificial-intelligence/machine-learning/README.md"
   },
   {
    "slug": "machine-learning-foundations",
