@@ -10,6 +10,8 @@ order: 4
 tags: [sql, postgresql, code-review, monitoring, explain, performance, regression]
 ---
 
+# SQL Review, Monitoring, and Regression Control
+
 ## Lesson purpose
 
 A SQL change is not ready for production merely because it is readable and its tests pass. A reviewer must understand its effect on data, security, workload, and the application. After release, the team must also know whether the database behaves as expected. Monitoring helps reveal what is happening now; regression control helps detect when a previously acceptable query or transformation becomes worse.
