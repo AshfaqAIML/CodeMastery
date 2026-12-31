@@ -1,0 +1,5 @@
+batch_id,source_row_no,source_system,source_order_ref,line_number,sku,quantity,unit_price_at_sale,line_discount_amount
+DEMO-2026-01,1,pos-east,ORDER-9001,1,SKU-1001,2,110.00,10.00
+DEMO-2026-01,2,pos-east,ORDER-9001,2,SKU-1002,3,18.00,0.00
+DEMO-2026-01,3,pos-east,ORDER-9002,1,SKU-1003,1,350.00,25.00
+DEMO-2026-01,4,pos-east,ORDER-9003,1,SKU-1002,5,20.00,5.00
