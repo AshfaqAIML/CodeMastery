@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Hyperparameter search workflow</title>
+<desc id="desc">A modelling task defines a search space and cross-validation strategy. Grid or randomised search fits candidates, compares validation scores, selects the best candidate, refits on development data and finally evaluates once on a held-out test set.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">A disciplined hyperparameter search</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="55" y="105" width="180" height="78" rx="14" fill="#e9eef8" stroke="#64748b" stroke-width="2"/><text x="145" y="137" font-size="19" font-weight="700" fill="#263b5b">Define</text><text x="145" y="162" font-size="16" fill="#263b5b">search space</text>
+<rect x="280" y="105" width="180" height="78" rx="14" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="370" y="137" font-size="19" font-weight="700" fill="#173f66">Choose</text><text x="370" y="162" font-size="16" fill="#173f66">CV strategy</text>
+<rect x="505" y="105" width="180" height="78" rx="14" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/><text x="595" y="137" font-size="19" font-weight="700" fill="#6a4a11">Fit</text><text x="595" y="162" font-size="16" fill="#6a4a11">candidate models</text>
+<rect x="730" y="105" width="180" height="78" rx="14" fill="#f0e9ff" stroke="#8064b2" stroke-width="2"/><text x="820" y="137" font-size="19" font-weight="700" fill="#533c7c">Compare</text><text x="820" y="162" font-size="16" fill="#533c7c">CV scores</text>
+</g>
+<path d="M235 144 H275 M460 144 H500 M685 144 H725" stroke="#64748b" stroke-width="3"/>
+<g stroke="#64748b" stroke-width="3" fill="none"><path d="M263 132 L277 144 L263 156"/><path d="M488 132 L502 144 L488 156"/><path d="M713 132 L727 144 L713 156"/></g>
+<path d="M820 183 V245 H590 V280" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<rect x="400" y="280" width="380" height="78" rx="14" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="590" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1e5d35">Select and refit best candidate</text><text x="590" y="339" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e5d35">use all development data</text>
+<path d="M590 358 V395" stroke="#64748b" stroke-width="3"/>
+<rect x="420" y="395" width="340" height="60" rx="13" fill="#fce8e6" stroke="#b65a52" stroke-width="2"/>
+<text x="590" y="432" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#8b3028">Evaluate once on final test</text>
+<text x="180" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Keep test data outside</text><text x="180" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">the search process</text>
+</svg>
