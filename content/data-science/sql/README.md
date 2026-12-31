@@ -8,7 +8,7 @@
 
 **Published Core SQL adapter:** 12 chapter modules · 47 lessons · 3 original introductions preserved
 
-**Canonical roadmap:** 23 chapters · 92 lesson slots; Chapters 13–14 add eight completed professional-extension manuscripts, while Chapters 15–23 remain planned.
+**Canonical roadmap:** 23 chapters · 92 lesson slots; Chapters 13–15 add twelve completed professional-extension manuscripts, while Chapters 16–23 remain planned (33 lesson slots).
 
 This directory is the database publication adapter for the canonical SQL manuscripts. Do not author lesson prose here. Edit the Markdown under courses/data-science/sql/; the seed loads each completed lesson from its canonical file when run.
 
