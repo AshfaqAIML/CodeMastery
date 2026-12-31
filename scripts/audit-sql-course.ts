@@ -89,9 +89,9 @@ for(let ci=0;ci<dirs.length;ci++){
   lessonCount++
  }
 }
-if(lessonCount!==88)issues.push("Expected 88 materialised lessons; found "+lessonCount)
+if(lessonCount!==89)issues.push("Expected 89 materialised lessons; found "+lessonCount)
 if(publishedCount!==3)issues.push("Expected 3 published introductions; found "+publishedCount)
-if(completedCount!==85)issues.push("Expected 85 completed manuscripts; found "+completedCount)
+if(completedCount!==86)issues.push("Expected 86 completed manuscripts; found "+completedCount)
 const seed=readFileSync(resolve(ROOT,"content/data-science/sql/seed.ts"),"utf8")
 if((seed.match(/"slug": "chapter-\d{2}"/g)||[]).length!==12)issues.push("Publication seed must statically declare 12 modules")
 if((seed.match(/"sourcePath":/g)||[]).length!==44)issues.push("Publication seed must statically map 44 canonical lesson files")
@@ -101,6 +101,6 @@ for(const match of seed.matchAll(/"sourcePath":\s*"([^"]+)"/g)){
 }
 const config=JSON.parse(readFileSync(resolve(ROOT,"content/data-science/sql/course.json"),"utf8"))
 if(config.course?.slug!=="sql"||config.course?.status!=="COMPLETE"||config.sourceType!=="canonical-markdown")issues.push("course.json does not declare the SQL canonical Markdown adapter")
-console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,inProgressChapters:1,plannedChapters:1,plannedLessons:4,images:imageCount,svgAssets:svgCount})
+console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,inProgressChapters:1,plannedChapters:1,plannedLessons:3,images:imageCount,svgAssets:svgCount})
 if(issues.length){for(const issue of issues)console.error("FAIL:",issue);process.exitCode=1}
-else console.log("PASS: 23 materialised chapters, 88 lessons, 3 preserved introductions, 85 completed manuscripts and local assets are consistent. Chapter 23 is in progress with 4 planned lessons remaining.")
+else console.log("PASS: 23 materialised chapters, 89 lessons, 3 preserved introductions, 86 completed manuscripts and local assets are consistent. Chapter 23 is in progress with 3 planned lessons remaining.")
