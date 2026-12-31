@@ -201,13 +201,13 @@ The destination schema expects:
 - line discount as numeric(12, 2), zero or greater and no greater than gross line value;
 - payment event amount as numeric(12, 2), strictly greater than zero.
 
-Use the same precision and rules in profiling, validation, and loading. Do not round a bad source value merely to force it into the table.
+Check both range and decimal scale before insertion. For example, a source unit price with three meaningful decimal places cannot be stored faithfully in numeric(12, 2); PostgreSQL may round it during assignment. Quarantine it or apply an explicitly approved rounding rule before loading. Similarly, reject values whose integer part exceeds the destination precision. Do not silently rely on destination-column coercion to clean a source value.
 
 ### Dates and timestamps
 
 The Northstar destination uses timestamptz. A source timestamp should carry an offset or be interpreted using a documented source time zone. The batch's reporting calendar is UTC. A local timestamp without an offset is ambiguous unless the source contract states the time zone.
 
-The safe parser in the staging script accepts values PostgreSQL can interpret as timestamptz and returns NULL for invalid values. Review the raw value and record a rejection reason when parsing fails. Do not assume every CSV timestamp is already UTC just because the database server uses UTC.
+The safe parser in the staging script accepts values PostgreSQL can interpret as timestamptz and returns NULL for invalid values. The source contract and validation checks also require an explicit UTC marker or numeric offset (for example, Z or +05:30); otherwise PostgreSQL could interpret an offset-free value using the session time zone. Review the raw value and record a rejection reason when parsing fails. Do not assume every CSV timestamp is already UTC just because the database server uses UTC.
 
 Use half-open UTC reporting windows later in the course: greater than or equal to the start instant and less than the next period's start instant. This avoids relying on artificial end-of-day values.
 
@@ -215,7 +215,7 @@ Use half-open UTC reporting windows later in the course: greater than or equal t
 
 Validation should happen before insertion into the strict destination tables. At minimum, validate required identifiers, allowed status values, currency, positive quantities, non-negative monetary values, date parsing, and references to parent rows.
 
-The provided validation script handles the basic field and format checks. The following example shows the pattern:
+The provided validation script handles the basic field and format checks, including the destination numeric precision and explicit timestamp offset rules. It records the first applicable issue for each row. The following example shows the pattern:
 
 ~~~sql
 INSERT INTO northstar_stage.quarantine (

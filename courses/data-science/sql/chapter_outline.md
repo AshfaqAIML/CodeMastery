@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (90 authored: 3 published and 87 completed; 2 lessons planned in Chapter 23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (92 authored: 3 published and 89 completed; no lessons planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -456,7 +456,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/23-professional-sql-capstone-and-final-assessment`
 - **Purpose:** Integrate the curriculum in a reproducible, secure, tested, and explainable project.
-- **Status:** in-progress — Lessons 1, 2, and 3 are complete; two lessons remain.
+- **Status:** review — all five lessons and project artefacts are authored; PostgreSQL runtime verification and independent sign-off remain.
 - **Learning objectives:**
   - Translate a business brief into prioritised and testable requirements.
   - Define entities, relationships, attributes, keys, and table grain.
@@ -470,8 +470,8 @@ Learners who complete the course will be able to:
   - 1. Define Requirements, Entities, Grain, and Acceptance Criteria *(completed)*
   - 2. Implement the Schema and Versioned Migrations *(completed)*
   - 3. Load, Clean, and Reconcile the Project Dataset *(completed)*
-  - 4. Build the Analytical and Advanced Query Portfolio *(planned)*
-  - 5. Secure, Test, Review, and Present the Solution *(planned)*
+  - 4. Build the Analytical and Advanced Query Portfolio *(completed)*
+  - 5. Secure, Test, Review, and Present the Solution *(completed)*
 - **Practical work:** Learners build one fictional multi-store retail database from requirements through schema, data preparation, analytical queries, security, tests, and stakeholder presentation.
 - **Assessment:** The final capstone is checked against the documented acceptance criteria and a consolidated course assessment samples skills from all chapters.
 - **Dependencies:** Chapters 1–22.

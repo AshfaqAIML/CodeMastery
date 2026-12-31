@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 405" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Separate payment and merchandise measures before reconciliation</title>
+<desc id="svg-desc">Completed order items are aggregated into merchandise sales by order. Successful captures, refunds and reversals are independently aggregated into net payment activity by order. The resulting order-grain measures are compared.</desc>
+<rect width="1200" height="405" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">Reconcile two different facts at a common grain</text>
+<rect x="65" y="105" width="300" height="91" rx="14" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="215" y="143" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172554">Order line items</text><text x="215" y="171" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Historical sale prices</text>
+<rect x="65" y="235" width="300" height="91" rx="14" fill="#fef3c7" stroke="#334155" stroke-width="2"/><text x="215" y="273" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#854d0e">Payment events</text><text x="215" y="301" text-anchor="middle" font-family="Arial" font-size="14" fill="#854d0e">Captures, refunds, reversals</text>
+<path d="M365 150 H445 M365 280 H445" stroke="#334155" stroke-width="3"/>
+<rect x="445" y="105" width="300" height="91" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="595" y="143" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Sales per order</text><text x="595" y="171" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">One row per order_id</text>
+<rect x="445" y="235" width="300" height="91" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="595" y="273" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#9a3412">Net payment per order</text><text x="595" y="301" text-anchor="middle" font-family="Arial" font-size="14" fill="#9a3412">One row per order_id</text>
+<path d="M745 150 H825 V215 H860 M745 280 H825 V215" fill="none" stroke="#334155" stroke-width="3"/>
+<rect x="860" y="163" width="280" height="105" rx="15" fill="#e0e7ff" stroke="#334155" stroke-width="2"/><text x="1000" y="204" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172554">Compare per order</text><text x="1000" y="234" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">Difference → review signal</text>
+<text x="45" y="370" font-family="Arial" font-size="14" fill="#475569">A difference is a signal to investigate against timing and payment rules, not a diagnosis on its own.</text>
+</svg>

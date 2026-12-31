@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Northstar reporting security boundary</title>
+<desc id="svg-desc">The report owner role can read operational tables and owns four curated views. The analyst group can read only those views and has no usage of the operational schema.</desc>
+<rect width="1200" height="400" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">Separate source access from analyst access</text>
+<rect x="60" y="112" width="300" height="220" rx="15" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="210" y="150" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">northstar schema</text>
+<text x="210" y="191" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Six operational tables</text>
+<text x="210" y="225" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Orders · items · payments</text>
+<text x="210" y="251" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Stores · customers · products</text>
+<rect x="455" y="112" width="315" height="220" rx="15" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="612" y="150" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">northstar_reporting</text>
+<text x="612" y="190" text-anchor="middle" font-family="Arial" font-size="16" fill="#166534">Four controlled views</text>
+<text x="612" y="223" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">Store · product · customer</text>
+<text x="612" y="249" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">Payment reconciliation</text>
+<rect x="865" y="112" width="270" height="220" rx="15" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="1000" y="150" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#9a3412">northstar_analyst</text>
+<text x="1000" y="194" text-anchor="middle" font-family="Arial" font-size="16" fill="#9a3412">SELECT views only</text>
+<text x="1000" y="229" text-anchor="middle" font-family="Arial" font-size="14" fill="#7c2d12">No direct base-table access</text>
+<text x="1000" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#7c2d12">No operational writes</text>
+<path d="M360 222 H455" stroke="#15803d" stroke-width="4"/><path d="M445 214 L455 222 L445 230" stroke="#15803d" stroke-width="3" fill="none"/>
+<path d="M770 222 H865" stroke="#15803d" stroke-width="4"/><path d="M855 214 L865 222 L855 230" stroke="#15803d" stroke-width="3" fill="none"/>
+<text x="45" y="370" font-family="Arial" font-size="14" fill="#475569">The view owner is trusted to read base tables; the analyst is not granted operational schema access.</text>
+</svg>

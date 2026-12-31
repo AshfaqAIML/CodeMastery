@@ -3,7 +3,7 @@ chapter_id: SQL-CH23
 chapter_number: 23
 title: "Professional SQL Capstone and Final Assessment"
 course_id: SQL
-status: in-progress
+status: review
 difficulty: advanced
 order: 23
 ---
@@ -37,8 +37,8 @@ Learners should have completed the preceding SQL chapters, especially table desi
 1. [Define Requirements, Entities, Grain, and Acceptance Criteria](./lessons/01-define-requirements-entities-grain-and-acceptance-criteria.md) — completed
 2. [Implement the Schema and Versioned Migrations](./lessons/02-implement-the-schema-and-versioned-migrations.md) — completed
 3. [Load, Clean, and Reconcile the Project Dataset](./lessons/03-load-clean-and-reconcile-the-project-dataset.md) — completed
-4. Build the Analytical and Advanced Query Portfolio — planned
-5. Secure, Test, Review, and Present the Solution — planned
+4. [Build the Analytical and Advanced Query Portfolio](./lessons/04-build-the-analytical-and-advanced-query-portfolio.md) — completed
+5. [Secure, Test, Review, and Present the Solution](./lessons/05-secure-test-review-and-present-the-solution.md) — completed
 
 ## Visual asset index
 
@@ -58,6 +58,19 @@ Learners should have completed the preceding SQL chapters, especially table desi
 | 23.12 | [Staging and quarantine path](./assets/12-northstar-quarantine-path.svg) | Preserves raw input while routing invalid rows to an explainable quarantine. |
 | 23.13 | [Duplicate decision](./assets/13-northstar-duplicate-decision.svg) | Distinguishes an exact repeat from a conflicting payload. |
 | 23.14 | [Parent-to-child load order](./assets/14-northstar-load-dependencies.svg) | Shows the dependency order for Northstar destination tables. |
+| 23.15 | [Analytical portfolio workflow](./assets/15-northstar-analytics-portfolio.svg) | Connects business questions, metric definitions, query layers, and evidence. |
+| 23.16 | [Grain-safe aggregation](./assets/16-northstar-grain-safe-aggregation.svg) | Shows how child facts are rolled up to order grain before joining. |
+| 23.17 | [Multi-fact row multiplication](./assets/17-northstar-multi-fact-aggregation.svg) | Explains why raw order lines and payment events must not be joined before aggregation. |
+| 23.18 | [Product ranking partitions](./assets/18-northstar-product-ranking.svg) | Shows category partitions for window-function rankings. |
+| 23.19 | [Customer purchase sequence](./assets/19-northstar-customer-journey.svg) | Illustrates ROW_NUMBER and LAG within customer partitions. |
+| 23.20 | [Monthly time series](./assets/20-northstar-time-series.svg) | Shows previous-period comparisons and running totals. |
+| 23.21 | [Payment reconciliation](./assets/21-northstar-payment-reconciliation.svg) | Compares independently aggregated merchandise and payment measures. |
+| 23.22 | [Capstone release path](./assets/22-northstar-capstone-release-path.svg) | Connects the working database, secure views, tests, review, and handover. |
+| 23.23 | [Reporting security boundary](./assets/23-northstar-security-boundary.svg) | Separates operational table access from approved analyst views. |
+| 23.24 | [Allowed and denied access tests](./assets/24-northstar-access-tests.svg) | Shows the expected permitted and forbidden analyst operations. |
+| 23.25 | [Acceptance test evidence](./assets/25-northstar-test-evidence.svg) | Connects sample fixtures with measurable assertions and recorded outcomes. |
+| 23.26 | [Independent review gates](./assets/26-northstar-review-gates.svg) | Summarises correctness, data safety, security, performance, and operability. |
+| 23.27 | [Stakeholder handover](./assets/27-northstar-stakeholder-handover.svg) | Shows the information required for a transparent project handover. |
 
 
 ## Capstone scenario
@@ -76,7 +89,7 @@ The final assessment uses the capstone acceptance criteria and asks learners to 
 
 ## Current progress
 
-Lessons 1, 2, and 3 are complete. Lessons 4 and 5 remain planned. The chapter remains `in-progress` until all five lessons, the integrated project, and the final assessment have been completed and verified.
+All five lessons and the supporting project artefacts are authored. Chapter status is `review` while the migration, data-loading, reporting, security, and acceptance scripts await execution in a real PostgreSQL environment and independent sign-off. Website publication and rendering remain a separate integration task.
 
 ## Project migration files
 
@@ -92,3 +105,15 @@ The runnable PostgreSQL migrations and setup instructions are stored under [proj
 ## Sample source data and loading workspace
 
 The fictional sample batch is available under [project/data](./project/data/): [stores](./project/data/stores.csv), [customers](./project/data/customers.csv), [products](./project/data/products.csv), [orders](./project/data/orders.csv), [order items](./project/data/order_items.csv), and [payment events](./project/data/payment_events.csv). The [load workspace README](./project/load/README.md) documents the workflow. Supporting scripts create [raw staging and parsing helpers](./project/load/001_create_staging.sql), [validation and quarantine checks](./project/load/002_validate_and_quarantine.sql), and a [batch reconciliation report](./project/load/003_reconcile_batch.sql). These scripts do not automatically load destination tables: duplicate classification and missing-reference review must be performed before the parent-first insert workflow in Lesson 3.
+
+
+## Analytical query portfolio
+
+The fourteen-query report set is stored in [project/queries/northstar_analytics_portfolio.sql](./project/queries/northstar_analytics_portfolio.sql). Its [README](./project/queries/README.md) documents the metric contract, output grain, expected sample totals, and interpretation limits. The portfolio includes store and product scorecards, customer activity, daily and monthly trends, window-function rankings, payment summaries, order-level reconciliation, grouping sets, an exception query, and a representative plan inspection.
+
+
+## Reporting security and acceptance tests
+
+The one-time [reporting roles and views script](./project/security/001_create_reporting_roles_and_views.sql) creates a restricted analyst path through four approved views. Read the [security setup guide](./project/security/README.md) before applying it. The [capstone acceptance tests](./project/tests/001_capstone_acceptance_tests.sql) verify the documented sample measures, historical price behaviour, report-view totals, and effective analyst privileges; execution instructions are in the [tests README](./project/tests/README.md).
+
+The [Northstar stakeholder handover](../../../../../docs/NORTHSTAR_CAPSTONE_STAKEHOLDER_HANDOVER.md) summarises the architecture, metric contract, expected sample results, controls, limitations, and release checklist. It explicitly distinguishes authored tests from tests executed in a target environment.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Customer purchase sequence using window functions</title>
+<desc id="svg-desc">Completed orders are sorted within each customer. Row number identifies each purchase position, and lag retrieves the previous purchase timestamp for an elapsed-time calculation.</desc>
+<rect width="1200" height="360" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">A customer's sequence is calculated within that customer</text>
+<text x="85" y="112" font-family="Arial" font-size="17" font-weight="700" fill="#334155">Customer C-100</text>
+<rect x="75" y="150" width="300" height="120" rx="14" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="225" y="188" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172554">Order 1</text><text x="225" y="217" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Jan 05</text><text x="225" y="245" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Previous: NULL</text>
+<rect x="445" y="150" width="300" height="120" rx="14" fill="#dcfce7" stroke="#334155" stroke-width="2"/><text x="595" y="188" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172554">Order 2</text><text x="595" y="217" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Jan 18</text><text x="595" y="245" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Previous: Jan 05</text>
+<rect x="815" y="150" width="300" height="120" rx="14" fill="#dcfce7" stroke="#334155" stroke-width="2"/><text x="965" y="188" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172554">Order 3</text><text x="965" y="217" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Feb 09</text><text x="965" y="245" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Previous: Jan 18</text>
+<path d="M375 210 H445 M745 210 H815" stroke="#64748b" stroke-width="3"/>
+<text x="45" y="320" font-family="Arial" font-size="15" fill="#475569">ROW_NUMBER assigns the position; LAG retrieves the prior row in the same partition.</text>
+</svg>

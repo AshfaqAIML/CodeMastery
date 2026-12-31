@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Grain-safe aggregation of Northstar facts</title>
+<desc id="svg-desc">Order items and payment events are separately rolled up to one row per order before being joined to the order table, preventing their multiple rows from multiplying measures.</desc>
+<rect width="1200" height="410" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">Aggregate each child fact before joining</text>
+<rect x="55" y="108" width="260" height="92" rx="14" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="185" y="147" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Order items</text><text x="185" y="175" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Many rows per order</text>
+<rect x="55" y="255" width="260" height="92" rx="14" fill="#fef3c7" stroke="#334155" stroke-width="2"/><text x="185" y="294" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#854d0e">Payment events</text><text x="185" y="322" text-anchor="middle" font-family="Arial" font-size="14" fill="#854d0e">Many rows per order</text>
+<path d="M315 154 H410 M315 301 H410" stroke="#334155" stroke-width="3"/>
+<rect x="410" y="108" width="260" height="92" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="540" y="147" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Line rollup CTE</text><text x="540" y="175" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">One row per order</text>
+<rect x="410" y="255" width="260" height="92" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="540" y="294" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#9a3412">Payment rollup CTE</text><text x="540" y="322" text-anchor="middle" font-family="Arial" font-size="14" fill="#9a3412">One row per order</text>
+<path d="M670 154 H770 V225 H835 M670 301 H770 V225" stroke="#334155" stroke-width="3" fill="none"/>
+<rect x="835" y="172" width="300" height="106" rx="15" fill="#e0e7ff" stroke="#334155" stroke-width="2"/><text x="985" y="213" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Order-grain result</text><text x="985" y="242" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">Join without row multiplication</text>
+<text x="45" y="385" font-family="Arial" font-size="14" fill="#475569">Never join two raw one-to-many child tables and sum both measures without controlling the grain.</text>
+</svg>
