@@ -216,7 +216,7 @@ GROUP BY ROLLUP(region, category);
 
 The output includes each region/category pair, a region subtotal, and a grand total. ROLLUP is well suited to reports that show a hierarchy such as year → quarter → month or region → category → product.
 
-![Rollup hierarchy](../assets/14-rollup-cube-comparison.svg)
+
 
 ## CUBE: Generate Every Combination
 
@@ -245,7 +245,7 @@ GROUP BY CUBE(region, category);
 
 CUBE can grow rapidly because the number of possible grouping sets increases with each added dimension. With n dimensions, the full cube contains 2^n grouping combinations. Use it when those combinations are genuinely needed, not simply because the syntax is available.
 
-![Cube combinations](../assets/14-rollup-cube-comparison.svg)
+![ROLLUP and CUBE comparison](../assets/14-rollup-cube-comparison.svg)
 
 ## GROUPING: Identify Subtotal Rows
 
