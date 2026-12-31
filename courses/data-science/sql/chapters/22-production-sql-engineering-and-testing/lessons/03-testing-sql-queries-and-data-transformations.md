@@ -333,7 +333,9 @@ A successful clean install does not prove that an upgrade path is safe. Old data
 
 ## Keep test results deterministic
 
-A deterministic test gives the same answer when its inputs and environment are the same. Avoid accidental dependence on:
+A deterministic test gives the same answer when its inputs and environment are the same. ![Isolated and deterministic SQL test cases](../assets/12-test-isolation-and-determinism.svg)
+
+Avoid accidental dependence on:
 
 - The current date and time. Pass an explicit timestamp into the transformation or use a controlled test fixture.
 - The session time zone. Set it explicitly when the reporting rule requires it.
