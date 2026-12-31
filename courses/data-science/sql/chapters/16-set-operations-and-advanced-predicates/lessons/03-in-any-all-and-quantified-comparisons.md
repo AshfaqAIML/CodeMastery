@@ -221,7 +221,7 @@ WHERE NOT EXISTS (
 
 This asks whether a matching blocked row exists, using a direct correlation condition. It avoids the "one NULL poisons all non-matches" behaviour of NOT IN. The columns should still have clear NULL rules, but the relationship test is explicit.
 
-![NOT IN NULL trap](../assets/14-not-in-null-trap.svg)
+![NOT IN NULL trap](../assets/09-not-in-null-trap.svg)
 
 ## Subquery ANY Versus Array ANY in PostgreSQL
 
