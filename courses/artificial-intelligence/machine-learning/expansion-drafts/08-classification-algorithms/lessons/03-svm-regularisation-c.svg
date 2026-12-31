@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">SVM regularisation parameter C</title>
+<desc id="desc">Two conceptual panels compare smaller C, which allows a wider margin and more training violations, with larger C, which penalises violations more strongly and can fit the training points more tightly.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">C controls the cost of margin violations</text>
+<g transform="translate(55 90)">
+<rect width="400" height="310" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="200" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#334155">Smaller C</text>
+<path d="M85 255 L315 80" stroke="#334155" stroke-width="4"/>
+<path d="M50 285 L280 110 M120 320 L350 145" stroke="#64748b" stroke-width="2.5" stroke-dasharray="8 6"/>
+<g fill="#d9485f"><circle cx="95" cy="115" r="10"/><circle cx="155" cy="170" r="10"/><circle cx="220" cy="100" r="10"/></g>
+<g fill="#3579b8"><rect x="270" y="225" width="20" height="20"/><rect x="325" y="270" width="20" height="20"/><rect x="230" y="255" width="20" height="20"/></g>
+<text x="200" y="290" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#475569">More tolerance for violations</text>
+</g>
+<g transform="translate(505 90)">
+<rect width="400" height="310" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="200" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#334155">Larger C</text>
+<path d="M80 270 L315 78" stroke="#334155" stroke-width="4"/>
+<path d="M60 250 L295 58 M100 290 L335 98" stroke="#64748b" stroke-width="2.5" stroke-dasharray="8 6"/>
+<g fill="#d9485f"><circle cx="95" cy="115" r="10"/><circle cx="155" cy="170" r="10"/><circle cx="220" cy="100" r="10"/></g>
+<g fill="#3579b8"><rect x="270" y="225" width="20" height="20"/><rect x="325" y="270" width="20" height="20"/><rect x="230" y="255" width="20" height="20"/></g>
+<text x="200" y="290" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#475569">Stronger penalty for violations</text>
+</g>
+<text x="480" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Conceptual illustration. Select C using validation data.</text>
+</svg>

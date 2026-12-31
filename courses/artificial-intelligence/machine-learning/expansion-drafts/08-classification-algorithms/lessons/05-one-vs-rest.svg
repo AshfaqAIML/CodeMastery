@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">One-vs-rest multiclass strategy</title>
+<desc id="desc">Three binary classifiers are shown: class A versus not A, class B versus not B, and class C versus not C. Their class-specific scores are compared to choose one class.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">One classifier per class</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="75" y="105" width="240" height="112" rx="16" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="195" y="147" font-size="21" fill="#173f66">A vs not A</text><text x="195" y="180" font-size="17" fill="#173f66">Score for class A</text>
+<rect x="360" y="105" width="240" height="112" rx="16" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/><text x="480" y="147" font-size="21" fill="#6a4a11">B vs not B</text><text x="480" y="180" font-size="17" fill="#6a4a11">Score for class B</text>
+<rect x="645" y="105" width="240" height="112" rx="16" fill="#f0e9ff" stroke="#8064b2" stroke-width="2"/><text x="765" y="147" font-size="21" fill="#533c7c">C vs not C</text><text x="765" y="180" font-size="17" fill="#533c7c">Score for class C</text>
+</g>
+<path d="M195 217 L420 315 M480 217 V315 M765 217 L540 315" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="315" y="315" width="330" height="90" rx="18" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="480" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1e5d35">Compare class scores</text>
+<text x="480" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#1e5d35">Choose the strongest class decision</text>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">K classes → K binary classifiers</text>
+</svg>

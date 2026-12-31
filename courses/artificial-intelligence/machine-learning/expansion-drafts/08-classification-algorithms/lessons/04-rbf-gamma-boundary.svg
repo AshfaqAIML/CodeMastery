@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">RBF gamma influence radius</title>
+<desc id="desc">Two conceptual circles around a training example compare a broad influence radius at small gamma with a narrow influence radius at large gamma. The diagram explains similarity reach rather than exact class boundaries.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Gamma changes the reach of similarity</text>
+<g transform="translate(55 95)">
+<rect width="400" height="305" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="200" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#334155">Small gamma</text>
+<circle cx="200" cy="170" r="112" fill="#dceeff" fill-opacity="0.7" stroke="#3579b8" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="200" cy="170" r="12" fill="#d9485f"/>
+<g fill="#64748b"><circle cx="125" cy="130" r="7"/><circle cx="270" cy="110" r="7"/><circle cx="280" cy="220" r="7"/><circle cx="120" cy="235" r="7"/></g>
+<text x="200" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#475569">Broader influence</text>
+</g>
+<g transform="translate(505 95)">
+<rect width="400" height="305" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="200" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#334155">Large gamma</text>
+<circle cx="200" cy="170" r="52" fill="#dceeff" fill-opacity="0.7" stroke="#3579b8" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="200" cy="170" r="12" fill="#d9485f"/>
+<g fill="#64748b"><circle cx="125" cy="130" r="7"/><circle cx="270" cy="110" r="7"/><circle cx="280" cy="220" r="7"/><circle cx="120" cy="235" r="7"/></g>
+<text x="200" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#475569">More local influence</text>
+</g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Conceptual view: feature scale and C also affect the fitted boundary.</text>
+</svg>
