@@ -40,7 +40,7 @@ lowbit = i & -i
 
 In binary arithmetic, a positive integer and its two's-complement negative have a bit pattern that allows this expression to isolate the rightmost set bit. For example, lowbit(12) is 4 because 12 is binary 1100 and its rightmost set bit represents 4. The corresponding tree entry covers four positions ending at internal index 12: positions 9 through 12.
 
-![Each Fenwick entry stores a block whose length is the value of its lowest set bit.](./03-fenwick-blocks.svg)
+![Each Fenwick entry stores a block whose length is the value of its lowest set bit.](./05-fenwick-blocks.svg)
 
 The blocks overlap in a planned way. A prefix query starts at its final one-based position, adds the block stored there, then moves left by lowbit(i). It repeats until it reaches zero. An update starts at the changed position, updates every block that contains it, then moves right by lowbit(i). Both journeys visit logarithmically many positions.
 
@@ -96,7 +96,7 @@ The add method receives a **delta**, which is the amount by which a value change
 
 For an update at application index 3, the internal position is 4. The update visits positions 4, 8, 16 and continues while the position is within the tree. Each visited block includes the original position. The update adds the same delta to every such block.
 
-![An update at zero-based index 3 converts to internal index 4 and follows the containing-block path.](./04-fenwick-update-path.svg)
+![An update at zero-based index 3 converts to internal index 4 and follows the containing-block path.](./06-fenwick-update-path.svg)
 
 The expression i += i & -i moves to the next larger stored block that contains the updated position. It may look unusual at first, so trace the values on paper rather than memorising the line.
 
