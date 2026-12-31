@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons · 3 published lessons · 31 completed manuscripts · 56 planned lessons · site status: **coming soon**.
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons · 3 published lessons · 32 completed manuscripts · 55 planned lessons · site status: **coming soon**.
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -31,7 +31,7 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons). 3 intro lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 8 are complete at manuscript level. Chapter 9 is now in progress: Lesson 1 (Users, Roles and Grants) is a completed learner-facing manuscript; Lessons 2–4 remain planned. Across the course, 31 lessons have completed manuscripts and 13 lessons remain `planned`; each planned file records what must be taught, in what sequence, with which activities.
+The expanded curriculum contains 22 chapters and 90 lessons. Three introduction lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 8 are complete at manuscript level. Chapter 9 is in progress: Lesson 9.1 (Users, Roles and Grants) and Lesson 9.2 (Least Privilege in Practice) have complete learner-facing manuscripts; Lessons 9.3–9.4 remain planned. Across the course, 32 lessons have completed manuscripts, 3 are published introductions, and 55 lessons remain `planned`; each planned file records what must be taught, in what sequence, with which activities.
 
 **Mandatory DBMS rule:** keep the course between 18 and 25 meaningful chapters inclusive (approved plan: 22), with 4–8 lessons per chapter. Preserve completed and published manuscripts verbatim. Create original, topic-specific SVGs for major concepts, normally one per visualisable lesson, and link each diagram from the exact lesson with descriptive alt text and a caption.
 
