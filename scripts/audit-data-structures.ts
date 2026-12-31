@@ -186,10 +186,10 @@ for (let chapterIndex = 0; chapterIndex < chapterDirs.length; chapterIndex++) {
   }
 }
 
-if (lessonCount !== 64) issues.push("Expected 64 lesson files; found " + lessonCount)
+if (lessonCount !== 69) issues.push("Expected 69 lesson files; found " + lessonCount)
 if (publishedCount !== 4) issues.push("Expected 4 preserved published lessons; found " + publishedCount)
-if (completedCount !== 60) issues.push("Expected 60 completed manuscripts; found " + completedCount)
-if (seenLessonIds.size !== 64) issues.push("Expected 64 unique lesson IDs; found " + seenLessonIds.size)
+if (completedCount !== 65) issues.push("Expected 65 completed manuscripts; found " + completedCount)
+if (seenLessonIds.size !== 69) issues.push("Expected 69 unique lesson IDs; found " + seenLessonIds.size)
 
 const outlinePath = resolve(COURSE, "chapter_outline.md")
 const outline = existsSync(outlinePath) ? readFileSync(outlinePath, "utf8") : ""
@@ -199,8 +199,8 @@ const seedPath = resolve(ROOT, "content/computer-science/data-structures/seed.ts
 const configPath = resolve(ROOT, "content/computer-science/data-structures/course.json")
 const seed = existsSync(seedPath) ? readFileSync(seedPath, "utf8") : ""
 if (!seed) issues.push("Missing Data Structures publication seed")
-if ((seed.match(/"slug": "chapter-\d{2}"/g) || []).length !== 15) issues.push("Publication seed does not declare 15 chapter modules")
-if ((seed.match(/"sourcePath":/g) || []).length !== 60) issues.push("Publication seed must map 60 canonical lesson sources")
+if ((seed.match(/"slug": "chapter-\d{2}"/g) || []).length !== 16) issues.push("Publication seed does not declare 16 chapter modules")
+if ((seed.match(/"sourcePath":/g) || []).length !== 65) issues.push("Publication seed must map 65 canonical lesson sources")
 if ((seed.match(/"legacySlug":/g) || []).length !== 4) issues.push("Publication seed must preserve the four legacy tutorial slugs")
 const sourcePaths = [...seed.matchAll(/"sourcePath":\s*"([^"]+)"/g)].map((m) => m[1])
 for (const sourcePath of sourcePaths) {
@@ -243,5 +243,5 @@ if (issues.length) {
   for (const issue of issues) console.error("FAIL:", issue)
   process.exitCode = 1
 } else {
-  console.log("PASS: 15 authored chapters, 64 lessons, publication seed and local assets are consistent.")
+  console.log("PASS: 16 authored chapters, 69 lessons, publication seed and local assets are consistent.")
 }
