@@ -3,7 +3,7 @@
     "slug": "data-structures",
     "name": "Data Structures",
     "tagline": "How data is organised — the heart of computer science.",
-    "description": "A beginner-to-advanced programme with a 14-chapter core track and a six-chapter advanced extension covering arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, range-query structures, advanced string indexes, spatial structures, persistence, storage engines and concurrency. The full curriculum contains 20 chapters and 89 planned lessons; 15 chapters and 64 lesson manuscripts are currently authored.",
+    "description": "A beginner-to-advanced programme with a 14-chapter core track and a six-chapter advanced extension covering arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, range-query structures, advanced string indexes, spatial structures, persistence, storage engines and concurrency. The full curriculum contains 20 chapters and 89 planned lessons; 16 chapters and 69 lesson manuscripts are currently authored.",
     "icon": "Layers",
     "color": "oklch(0.7 0.13 200)",
     "category": "Data",
