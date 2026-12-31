@@ -72,3 +72,14 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 ## Remaining work
 
 This change specifies the expanded syllabus, lesson-generation plans and SVGs. It does not write the 88 final learner-facing manuscripts, run the site's local test suite or publish the expanded edition.
+
+
+## Chapter 1 manuscript production update
+
+- Four full learner-facing manuscripts have now been authored under `chapters/01-foundations-of-system-design/lessons/`.
+- The four lesson frontmatter statuses are `in-progress`; all remain unpublished.
+- The chapter overview status is `in-progress`.
+- Existing SVG assets are linked from the corresponding manuscript.
+- `docs/SYSTEM_DESIGN_PROGRESS.md` records the chapter frontier and outstanding QA.
+
+The drafts include detailed definitions, beginner-focused explanations, worked examples, practical activities, answer guidance, misconceptions and terminology. They still require subject-matter review, XML/render validation, repository checks and preview integration. No deployment seed was changed.

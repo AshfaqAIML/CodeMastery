@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH01
 chapter_number: 1
 title: "Foundations of System Design and Systems Thinking"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Beginner"
 estimated_minutes: 210
@@ -97,6 +97,16 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Decomposing a Product into Components and Responsibilities | 2 | [02-decomposing-a-product-into-components-and-responsibilities.svg](./assets/svg/02-decomposing-a-product-into-components-and-responsibilities.svg) | A layered decomposition of interface, domain responsibilities, owned data and external dependencies. |
 | Architecture Views, Interfaces and Communication Paths | 3 | [03-architecture-views-interfaces-and-communication-paths.svg](./assets/svg/03-architecture-views-interfaces-and-communication-paths.svg) | A labelled request path across browser, API, domain component, data interface and external service. |
 | Quality Attributes and Architectural Trade-offs | 4 | [04-quality-attributes-and-architectural-trade-offs.svg](./assets/svg/04-quality-attributes-and-architectural-trade-offs.svg) | A trade-off matrix relating user impact and quality targets to competing options. |
+
+## Current Progress
+
+- [x] Four learner-facing lesson manuscripts drafted.
+- [x] Existing lesson-specific SVG assets linked from the manuscripts.
+- [ ] Subject-matter review and technical edit.
+- [ ] XML parsing and rendered visual inspection of the four SVGs.
+- [ ] Repository-wide Markdown/frontmatter validation and preview integration.
+
+**Chapter status:** `in-progress`. The manuscripts are authored drafts; they are not published.
 
 ## Chapter Completion Requirements
 

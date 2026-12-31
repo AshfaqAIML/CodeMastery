@@ -56,6 +56,8 @@ By completion, learners should be able to:
 
 ### Chapter 1 — Foundations of System Design and Systems Thinking
 
+**Production status:** `in-progress` — four full learner-facing drafts written; review and validation remain outstanding.
+
 **Directory:** `chapters/01-foundations-of-system-design/`  
 **Difficulty:** Beginner  
 **Estimated time:** 3.5 hours  
@@ -73,6 +75,8 @@ By completion, learners should be able to:
 **Practical project:** Create context and container views for a task-management product; annotate responsibilities, interfaces, data owners and failure paths.
 
 #### Lesson 1.1 — What Is a Software System and Why Design It?
+
+**Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L01`  
 **Status:** `planned`  
@@ -118,6 +122,8 @@ By completion, learners should be able to:
 
 #### Lesson 1.2 — Decomposing a Product into Components and Responsibilities
 
+**Manuscript status:** `in-progress` — full draft written; unpublished.
+
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L02`  
 **Status:** `planned`  
 **Summary:** Assign coherent responsibilities to components while exposing dependencies and avoiding accidental coupling.
@@ -162,6 +168,8 @@ By completion, learners should be able to:
 
 #### Lesson 1.3 — Architecture Views, Interfaces and Communication Paths
 
+**Manuscript status:** `in-progress` — full draft written; unpublished.
+
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L03`  
 **Status:** `planned`  
 **Summary:** Use context, container, component and deployment views to answer specific architecture questions.
@@ -205,6 +213,8 @@ By completion, learners should be able to:
 **Preserved source:** `legacy/published-lessons/01-chapter-1-what-is-system-design.md` (read-only reference; do not overwrite).
 
 #### Lesson 1.4 — Quality Attributes and Architectural Trade-offs
+
+**Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L04`  
 **Status:** `planned`  
