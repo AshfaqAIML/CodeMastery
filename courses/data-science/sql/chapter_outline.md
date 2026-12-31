@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (63 authored: 3 published and 60 completed; 29 lessons planned across Chapters 17–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (67 authored: 3 published and 64 completed; 25 lessons planned across Chapters 18–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -371,7 +371,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/17-data-loading-cleaning-and-quality`
 - **Purpose:** Import external data reproducibly, profile quality, transform values, and reconcile curated records.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. Importing CSV Data with COPY and Staging Tables
   - 2. Profiling Data Before Cleaning
@@ -526,4 +526,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **16 chapters / 63 lesson files** (3 published, 60 completed). Planned: **7 chapters / 29 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **17 chapters / 67 lesson files** (3 published, 64 completed). Planned: **6 chapters / 25 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
