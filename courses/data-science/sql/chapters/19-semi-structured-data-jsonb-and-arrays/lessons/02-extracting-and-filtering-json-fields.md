@@ -12,6 +12,18 @@ tags: [sql, postgresql, jsonb, operators, jsonpath]
 
 # Extracting and Filtering JSON Fields
 
+![05 json extraction operators](../assets/05-json-extraction-operators.svg)
+
+![06 jsonb key existence](../assets/06-jsonb-key-existence.svg)
+
+![07 jsonb containment](../assets/07-jsonb-containment.svg)
+
+![08 expand json array lateral](../assets/08-expand-json-array-lateral.svg)
+
+![09 jsonpath filtering](../assets/09-jsonpath-filtering.svg)
+
+![10 gin index jsonb](../assets/10-gin-index-jsonb.svg)
+
 ## Why This Lesson Matters
 
 Storing a JSONB document is only useful when you can retrieve the values that matter. PostgreSQL provides extraction operators, existence and containment tests, functions that expand arrays and objects into rows, and SQL/JSON path expressions. These tools allow relational queries to combine document fields with ordinary columns.
