@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Separate login identities from capability and owner roles</title>
+<desc id="svg-desc">The analyst login inherits a reader role and the operator login inherits an order-entry role. A separate non-login owner role owns the schema and tables and is not used by either application.</desc>
+<rect width="1100" height="640" rx="24" fill="#f8fafc"/>
+<text x="550" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#102a43">Three kinds of roles, three different responsibilities</text>
+<rect x="70" y="115" width="250" height="115" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="195" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1e3a8a">Analyst login</text>
+<text x="195" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#1e40af">LOGIN</text>
+<rect x="425" y="115" width="250" height="115" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="550" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#14532d">Reader capability</text>
+<text x="550" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#166534">NOLOGIN · SELECT only</text>
+<path d="M320 172 H425" stroke="#2563eb" stroke-width="4" fill="none"/><path d="M412 160 L425 172 L412 184" stroke="#2563eb" stroke-width="4" fill="none"/>
+<rect x="70" y="290" width="250" height="115" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="195" y="333" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1e3a8a">Operator login</text>
+<text x="195" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#1e40af">LOGIN</text>
+<rect x="425" y="290" width="250" height="115" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+<text x="550" y="333" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#7c2d12">Order-entry capability</text>
+<text x="550" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#9a3412">NOLOGIN · narrow DML</text>
+<path d="M320 347 H425" stroke="#2563eb" stroke-width="4" fill="none"/><path d="M412 335 L425 347 L412 359" stroke="#2563eb" stroke-width="4" fill="none"/>
+<rect x="790" y="195" width="245" height="150" rx="18" fill="#f3e8ff" stroke="#9333ea" stroke-width="3"/>
+<text x="912" y="239" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#581c87">Application data</text>
+<text x="912" y="273" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#6b21a8">Schema and tables</text>
+<text x="912" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#6b21a8">Selected object grants</text>
+<path d="M675 172 H735 V240 H790" stroke="#15803d" stroke-width="3" fill="none"/>
+<path d="M675 347 H735 V300 H790" stroke="#ea580c" stroke-width="3" fill="none"/>
+<rect x="350" y="485" width="400" height="100" rx="18" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+<text x="550" y="526" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Owner role · NOLOGIN</text>
+<text x="550" y="557" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#334155">Owns objects; not an application login</text>
+<path d="M750 535 H900 V345" stroke="#64748b" stroke-width="3" stroke-dasharray="9 7" fill="none"/>
+<text x="550" y="618" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Logins identify connections · capability roles collect permissions · owner role controls object ownership</text>
+</svg>
