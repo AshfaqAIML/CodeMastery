@@ -29,6 +29,10 @@ Underestimating media storage can make a product unexpectedly expensive. Underes
 
 An estimate does not need to be exact at the beginning. It should show the source of each number and distinguish logical data from physical capacity and transfer volume.
 
+## Prerequisites
+
+You should understand workload volumes from Lesson 4.1 and the data-retention, privacy and recovery requirements from Chapter 3.
+
 ## Learning objectives
 
 By the end of this lesson, you should be able to:
@@ -107,6 +111,10 @@ Cumulative raw storage = Daily growth × Number of retained days
 This assumes no deletion, compression, deduplication or updates to older records. Real systems may need a more detailed model.
 
 A retention policy changes the long-term footprint. If a system creates 100 GB of new data per day and retains only 30 days, the steady logical dataset may approach 3 TB rather than growing by 36.5 TB every year. The actual amount depends on deletion timing, backups, replicas and late-arriving data.
+
+![Separate calculation paths show how event count, object size and retention estimate storage, while view count and response size estimate egress.](../assets/svg/03-storage-bandwidth-and-data-growth-estimation.svg)
+
+**Figure 4.3:** Storage capacity and network transfer are distinct estimates and should be calculated separately.
 
 ## Worked example: photo storage and monthly delivery bandwidth
 

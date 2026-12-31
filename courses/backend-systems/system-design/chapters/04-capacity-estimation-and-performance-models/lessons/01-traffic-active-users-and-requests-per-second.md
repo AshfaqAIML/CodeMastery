@@ -33,9 +33,13 @@ A useful workload model answers:
 - when demand peaks;
 - how retries and background jobs add work.
 
-## Prerequisites and learning objectives
+## Prerequisites
 
-You should understand the measurable NFRs and workload profiles from Chapter 3. By the end of this lesson, you should be able to:
+You should understand the measurable NFRs and workload profiles from Chapter 3.
+
+## Learning objectives
+
+By the end of this lesson, you should be able to:
 
 1. Distinguish registered accounts, MAU, DAU, concurrent users and in-flight requests.
 2. Convert user actions into daily request volumes and average QPS/RPS.
@@ -89,6 +93,10 @@ Daily requests = Daily active users × Requests per active user per day
 ~~~
 
 When different user groups behave differently, calculate them separately and add their totals. For example, ordinary users, administrators and automated clients may have very different request rates.
+
+![Traffic funnel from registered accounts through active and concurrent users to daily request volume, average RPS and peak estimates.](../assets/svg/01-traffic-active-users-and-requests-per-second.svg)
+
+**Figure 4.1:** Convert user behavior into a workload model, then estimate average and peak request rates.
 
 ## Worked example: feed reads and posts for 500,000 DAU
 

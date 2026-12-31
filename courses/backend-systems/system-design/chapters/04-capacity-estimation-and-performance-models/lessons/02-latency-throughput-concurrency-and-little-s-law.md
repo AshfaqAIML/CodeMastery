@@ -30,6 +30,10 @@ A service may have a low request rate but many in-flight operations if each oper
 
 When capacity becomes constrained, requests wait in queues. Waiting increases response time, which increases the number of in-flight requests. This can consume more memory, connections and worker capacity, making the system even slower.
 
+## Prerequisites
+
+You should understand request-rate estimates from Lesson 4.1 and the latency concepts introduced in Chapters 2 and 3.
+
 ## Learning objectives
 
 By the end of this lesson, you should be able to:
@@ -121,6 +125,10 @@ So L is an average count of in-flight work.
 The law is general, but measurements must refer to the same system boundary and compatible averages. For a stable system, long-run arrival and departure rates match. If a queue is growing continuously because demand exceeds capacity, the system is not in steady state; a simple steady-state estimate should not be used to claim that the growing queue has a fixed average size.
 
 You can apply the law to the whole request path or to a specific subsystem. If you want the average number waiting in a queue only, use the arrival rate into that queue and the average waiting time in that queue. Do not mix queue-only time with total system population.
+
+![Arrivals pass through a queue and service stage; Little's Law relates average in-flight work to arrival rate and time in the system.](../assets/svg/02-latency-throughput-concurrency-and-little-s-law.svg)
+
+**Figure 4.2:** Little's Law links the average in-flight population to arrival rate and average time in the selected system boundary.
 
 ## Worked example: in-flight checkout requests
 

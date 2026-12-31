@@ -32,6 +32,10 @@ Scaling the most visible component is not always the right decision. Adding appl
 
 Google SRE's capacity-planning guidance recommends validating demand forecasts against reality and using load tests to establish the relationship between resources and service capacity. AWS Well-Architected guidance similarly recommends representative workload tests, including peak and beyond-peak demand, in environments that resemble production. See the further reading.
 
+## Prerequisites
+
+You should understand request rates from Lesson 4.1, Little's Law from Lesson 4.2 and storage/bandwidth estimates from Lesson 4.3. Chapter 3 provides the quality targets against which safe capacity is measured.
+
 ## Learning objectives
 
 By the end of this lesson, you should be able to:
@@ -137,6 +141,10 @@ With eight provisioned instances:
 - post-failure utilisation = 1,500 / 2,100 ≈ 71.4%.
 
 The 75% target is met in this simplified model. Real systems must also consider uneven load balancing, deployment failures, instance warm-up time, autoscaling delay and whether the measured capacity per instance is reproducible.
+
+![A component capacity model compares demand with measured safe capacity and shows how a lower cache-hit rate can move the bottleneck to the database.](../assets/svg/04-capacity-models-bottlenecks-and-sensitivity-analysis.svg)
+
+**Figure 4.4:** Compare component demand with measured capacity, then vary uncertain assumptions to expose a new bottleneck.
 
 ## Worked example: search system grows five times
 
