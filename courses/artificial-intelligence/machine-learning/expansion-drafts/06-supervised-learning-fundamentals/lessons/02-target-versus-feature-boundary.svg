@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Outcome data can create labels without becoming a model feature</title><desc id="desc">Historical outcome fields may be used to calculate the target while remaining excluded from the model inputs when they are unavailable at prediction time.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">One source field can have different roles</text>
+<rect x="55" y="145" width="250" height="220" rx="18" class="panel"/>
+<text x="85" y="190" class="ink">Historical record</text>
+<text x="85" y="240" class="sub">Dispatch time</text><text x="85" y="280" class="sub">Route distance</text><text x="85" y="320" class="sub">Actual arrival</text>
+<path d="M305 245H370" class="line" marker-end="url(#arr)"/>
+<rect x="380" y="120" width="235" height="105" rx="16" class="green"/>
+<text x="412" y="165" class="ink">Feature set X</text><text x="412" y="195" class="sub">Known at dispatch</text>
+<rect x="380" y="270" width="235" height="105" rx="16" class="amber"/>
+<text x="412" y="315" class="ink">Target y</text><text x="412" y="345" class="sub">Derived from arrival</text>
+<path d="M305 320H355V322H380" class="line" marker-end="url(#arr)"/>
+<path d="M615 170H690V245" class="line" marker-end="url(#arr)"/>
+<path d="M615 320H690V245" class="line" marker-end="url(#arr)"/>
+<rect x="700" y="190" width="205" height="110" rx="16" class="blue"/>
+<text x="735" y="235" class="ink">Training pairs</text><text x="730" y="265" class="sub">X aligned with y</text>
+<text x="55" y="425" class="sub">Actual arrival helps construct the historical label but is not a dispatch-time input feature.</text>
+</svg>
