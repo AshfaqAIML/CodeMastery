@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 31 completed manuscripts; 13 planned).
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 32 completed manuscripts; 12 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -208,10 +208,10 @@ Learners who complete the course will be able to:
 - **Concepts:** users and roles; least privilege; connection handling; auditing.
 - **Lessons:**
   - 1. Users, Roles and Grants *(completed)*
-  - 2. Least Privilege in Practice *(planned)*
+  - 2. Least Privilege in Practice *(completed)*
   - 3. Connection Handling *(planned)*
   - 4. Auditing: Who Did What *(planned)*
-- **Practical work:** Learners design a three-team role model with separate login identities, non-login capability roles and object ownership; later lessons tighten the grants, verify access with real logins, and add connection and audit controls.
+- **Practical work:** Learners design a multi-role application, enforce least-privilege access at database, schema, table and column levels, configure carefully scoped defaults for future objects, and verify allowed and denied operations through real login identities.
 - **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
 - **Dependencies:** Chapter 8 (Reliability: Logging, Recovery, Replication)
 - **Expected competencies:** Can you distinguish login identities, group-style roles, role membership, object privileges and ownership, then design a clear role-based access model?
@@ -302,7 +302,7 @@ Every chapter carries hands-on work (recorded in its chapter file):
 - Chapter 6: Learners design indexes for a real query workload, then measure the write slowdown they introduced.
 - Chapter 7: Learners use two concurrent sessions to attempt a dirty read and reproduce non-repeatable reads, phantom reads, and a serialization anomaly; they compare PostgreSQL's isolation-level protections.
 - Chapter 8: Learners crash a database mid-transaction and watch the recovery replay, then restore a backup for real.
-- Chapter 9: Learners design a role model for a three-team application and test that each role's access matches its job.
+- Chapter 9: Learners design a multi-role application, enforce least-privilege access, verify permissions through real logins, manage connection pools and examine audit records.
 - Chapter 10: Learners choose a database for four realistic scenarios and defend each choice against the obvious alternative.
 - Chapter 11: Learners deliver a working database with a workload-tuned index set and a written design defence.
 - Chapter 12: Learners complete the consolidated assessment and grade it against written answer guidance.
