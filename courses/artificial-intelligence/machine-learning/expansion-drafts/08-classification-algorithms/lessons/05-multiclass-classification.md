@@ -168,5 +168,5 @@ Multiclass classification predicts one category from more than two choices. One-
 ## Further reading
 
 - Scikit-learn, [Multiclass classification](https://scikit-learn.org/stable/modules/multiclass.html).
-- Scikit-learn, [OneVsRestClassifier API](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsOneClassifier.html).
+- Scikit-learn, [OneVsRestClassifier API](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html).
 - Scikit-learn, [OneVsOneClassifier API](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsOneClassifier.html).
