@@ -70,6 +70,7 @@ forest = RandomForestClassifier(
     max_features="sqrt",
     min_samples_leaf=2,
     bootstrap=True,
+    oob_score=True,
     random_state=42,
     n_jobs=-1,
 )
@@ -83,6 +84,7 @@ print(classification_report(
     zero_division=0,
 ))
 print("Forest trees:", len(forest.estimators_))
+print("OOB score:", round(forest.oob_score_, 3))
 print("Class order:", forest.classes_)
 ~~~
 
