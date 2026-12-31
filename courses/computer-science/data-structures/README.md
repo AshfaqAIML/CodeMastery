@@ -1,6 +1,6 @@
 # Data Structures
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89-lesson curriculum (69 authored and published lessons; 20 lessons planned across Chapters 17–20). Site status: **PUBLISHED** for the current 16-chapter, 69-lesson release.
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89-lesson curriculum (69 authored and published lessons; 20 lessons planned across Chapters 17–20). Site status: **PUBLISHED** for the current 16-chapter, 69-lesson release. The repository catalogue records the course as live (COMPLETE), not awaiting a database seed.
 
 Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and advanced structures used in indexing, storage, spatial search, persistent systems and concurrent software.
 
@@ -36,7 +36,7 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 
 The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. Chapters 15 and 16 add ten more completed manuscripts, bringing the authored inventory to 69 lessons across 16 chapters. The expanded curriculum contains 20 chapters and 89 lessons in total. The current published site inventory is 16 chapters and 69 lessons. Chapters 17–20 have approved lesson plans in `chapter_outline.md`, but their manuscripts and SVG assets remain planned.
 
-Do not claim the full 20-chapter curriculum is complete while any of Chapters 17–20 remain planned. The current 16-chapter release is already published; future chapters must pass the canonical seed, audit and release workflow before being described as live.
+Do not claim the full 20-chapter curriculum is complete while any of Chapters 17–20 remain planned. The current 16-chapter, 69-lesson release is published. Future chapters must pass the canonical seed, audit and release workflow before being described as live.
 
 ## Latest Completed Chapters
 
