@@ -176,6 +176,8 @@ Create a table with a decision for each column. Then propose three derived featu
 
 **Answer guidance:** `order_id` is normally excluded as a predictor but may be retained as a key. `dispatch_time`, `region`, `distance_km`, `planned_stops` and a valid prior-order count may be allowed. Actual arrival time and delivery duration are future information and must be excluded. `late_target` is the target. Candidate derived features include dispatch hour, weekday/weekend, distance per planned stop and a peak-hour interaction. Target-informed selection belongs inside cross-validation or an equivalent training-only procedure.
 
+![Filter, wrapper and model-based feature selection methods use different evaluation strategies.](./07-feature-selection-methods.svg)
+
 ## Knowledge check
 
 1. Why should a constant feature usually be removed?
