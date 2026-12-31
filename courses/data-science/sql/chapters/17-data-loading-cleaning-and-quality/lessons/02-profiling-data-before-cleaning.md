@@ -117,7 +117,7 @@ SELECT
 FROM staging_order_rows
 WHERE batch_id = 'orders-2026-12-31-a'
   AND NULLIF(btrim(amount_text), '') IS NOT NULL
-  AND btrim(amount_text) !~ '^[0-9]+([.][0-9]{1,2})?$'
+  AND btrim(amount_text) !~ '^[0-9]{1,10}([.][0-9]{1,2})?$'
 GROUP BY amount_text
 ORDER BY occurrences DESC, amount_text;
 ~~~
@@ -131,7 +131,7 @@ WITH candidates AS (
     SELECT btrim(amount_text) AS amount_text
     FROM staging_order_rows
     WHERE batch_id = 'orders-2026-12-31-a'
-      AND btrim(coalesce(amount_text, '')) ~ '^[0-9]+([.][0-9]{1,2})?$'
+      AND btrim(coalesce(amount_text, '')) ~ '^[0-9]{1,10}([.][0-9]{1,2})?$'
 ),
 measures AS (
     SELECT amount_text::numeric(12,2) AS amount
@@ -173,7 +173,8 @@ SELECT
     max(loaded_at) AS last_seen
 FROM staging_order_rows
 WHERE batch_id = 'orders-2026-12-31-a'
-GROUP BY NULLIF(lower(btrim(source_order_id)), '')
+  AND NULLIF(btrim(source_order_id), '') IS NOT NULL
+GROUP BY lower(btrim(source_order_id))
 HAVING count(*) > 1
 ORDER BY occurrences DESC, normalised_order_id;
 ~~~
