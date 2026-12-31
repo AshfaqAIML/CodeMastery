@@ -4,7 +4,7 @@ title: "Supervised Learning Fundamentals"
 course_id: MACHINE-LEARNING
 status: review
 difficulty: beginner-to-intermediate
-estimated_minutes: 270
+estimated_minutes: 280
 order: 6
 tags: "supervised-learning,targets,labels,regression,classification,loss,training"
 ---
