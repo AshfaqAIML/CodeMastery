@@ -178,6 +178,10 @@ Generate a dataset with two highly correlated features and compare ordinary leas
 
 **Answer guidance:** Correlated inputs can share or exchange coefficient weight. Ridge tends to distribute/shrink coefficient values, while Lasso may suppress one of the correlated features. The exact selection can vary with the sample and penalty. Interpret coefficients together with validation performance and feature meaning.
 
+![Ridge regularisation shrinks coefficients smoothly toward zero as penalty strength increases.](./02-ridge-coefficient-shrinkage.svg)
+
+![L1 and L2 penalties have different geometric constraints and coefficient behaviour.](./02-l1-l2-elastic-net.svg)
+
 ## Knowledge check
 
 1. Why can coefficients be unstable when features are correlated?
