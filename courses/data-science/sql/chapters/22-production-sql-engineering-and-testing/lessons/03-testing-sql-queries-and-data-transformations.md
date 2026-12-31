@@ -1,3 +1,15 @@
+---
+lesson_id: SQL-CH22-L03
+chapter_id: SQL-CH22
+course_id: SQL
+title: "Testing SQL Queries and Data Transformations"
+status: completed
+difficulty: intermediate
+estimated_minutes: 120
+order: 3
+tags: [sql, postgresql, testing, pgtap, data-quality, regression]
+---
+
 # Testing SQL Queries and Data Transformations
 
 ## Lesson purpose
@@ -6,7 +18,7 @@ A SQL statement can execute successfully and still produce the wrong answer. It 
 
 This lesson builds a practical testing approach for PostgreSQL queries, database objects, migrations, and data transformations. You will learn to write repeatable tests, compare complete result sets, create useful test fixtures, check data-quality rules, and make failures understandable.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
@@ -17,6 +29,10 @@ By the end of this lesson, you should be able to:
 - Test transformations with boundary cases and business invariants.
 - Test migrations from both a clean database and a previous schema version.
 - Design tests that provide useful failure diagnostics rather than only a pass/fail count.
+
+## Prerequisites
+
+Learners should be able to write SELECT queries, joins, aggregates, constraints, and transactions. Familiarity with schema migrations will help with the migration-testing section.
 
 ## Why successful execution is not proof of correctness
 
