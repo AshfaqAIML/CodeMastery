@@ -136,6 +136,10 @@ For each project, write down the input features and target:
 
 **Answer guidance:** Tasks 1, 2 and 4 are supervised if historical examples have reliable outcomes. Task 3 is unsupervised as stated because no target categories are provided. For task 2, define when the prediction is made and what counts as cancellation within the 30-day horizon.
 
+![Supervised training pairs features with known labels, then uses the fitted model to predict for a new example.](./01-labelled-examples-flow.svg)
+
+![Supervised and unsupervised learning differ in whether a target label is supplied.](./01-supervised-vs-unsupervised.svg)
+
 ## Knowledge check
 
 1. What makes an example a labelled example?
