@@ -6,6 +6,9 @@ title: "Privacy, Masking, Retention, and Auditability"
 status: completed
 difficulty: intermediate
 order: 3
+difficulty: intermediate
+estimated_minutes: 105
+tags: [sql, postgresql, privacy, masking, retention, auditing]
 ---
 
 # Privacy, Masking, Retention, and Auditability
@@ -14,7 +17,7 @@ A secure database must do more than reject unauthorised connections. It must lim
 
 This lesson develops four connected practices: data minimisation and classification, masking and de-identification, retention and deletion, and auditability. PostgreSQL examples are used throughout. Exact capabilities and configuration can vary by PostgreSQL version, hosting provider, and installed extensions.
 
-## Learning objectives
+## Learning Objectives
 
 By the end, you should be able to:
 
@@ -23,6 +26,10 @@ By the end, you should be able to:
 - Design a retention lifecycle that accounts for backups and replicas.
 - Explain what an audit event should record and how to protect audit evidence.
 - Identify common privacy mistakes in SQL queries, logs, and test environments.
+
+## Prerequisites
+
+Learners should understand table design, roles, views, and row-level security. The previous lessons in this chapter explain the access controls that support privacy-aware database design.
 
 ## Privacy starts with data minimisation
 
