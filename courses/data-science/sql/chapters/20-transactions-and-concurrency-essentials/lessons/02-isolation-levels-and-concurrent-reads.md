@@ -12,6 +12,16 @@ tags: [sql, postgresql, isolation, mvcc, concurrency, serializable]
 
 # Isolation Levels and Concurrent Reads
 
+![05 mvcc row versions snapshot](../assets/05-mvcc-row-versions-snapshot.svg)
+
+![06 isolation levels comparison](../assets/06-isolation-levels-comparison.svg)
+
+![07 read committed snapshot](../assets/07-read-committed-snapshot.svg)
+
+![08 serializable retry](../assets/08-serializable-retry.svg)
+
+![09 conditional update reservation](../assets/09-conditional-update-reservation.svg)
+
 ## Why This Lesson Matters
 
 A database is often serving many users at the same time. One transaction may read an account balance while another updates it. A report may scan orders while a checkout inserts a new order. A reservation service may check available seats while another customer is attempting to reserve the last seat.
