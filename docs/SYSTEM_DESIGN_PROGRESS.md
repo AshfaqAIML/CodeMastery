@@ -14,6 +14,9 @@
 - [x] Lesson 3 — Architecture Views, Interfaces and Communication Paths — full learner-facing draft written
 - [x] Lesson 4 — Quality Attributes and Architectural Trade-offs — full learner-facing draft written
 - [x] Dedicated SVG embedded and captioned in each of the four lesson manuscripts
+- [x] Four lesson manuscripts now include verified official/reference reading links
+- [x] Four Chapter 1 SVG diagrams refreshed for system boundary, component responsibility, C4 levels and quality attributes
+- [x] Sampled lesson/SVG source checks confirm each lesson points to its matching responsive, titled and described SVG
 - [ ] Subject-matter review and technical edit
 - [ ] XML validation and rendered visual inspection for chapter SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
