@@ -64,7 +64,7 @@ Learners complete increasingly independent tasks: suffix enumeration, suffix-arr
 
 ## Visual assets
 
-Ten original SVG diagrams are embedded in the lessons, two per lesson. They explain suffix formation, prefix-versus-substring scope, lexicographic suffix order, binary-search intervals, adjacent LCP values, repeated-substring discovery, compressed suffix-tree paths, suffix-automaton states, index trade-offs and a text-search pipeline. Each diagram has a descriptive title, accessible description and responsive viewBox.
+Eleven original SVG diagrams are embedded in the lessons. Most lessons have two; the suffix-array lesson has three so prefix doubling and binary-search pattern lookup each receive a dedicated visual. They explain suffix formation, prefix-versus-substring scope, lexicographic suffix order, binary-search intervals, adjacent LCP values, repeated-substring discovery, compressed suffix-tree paths, suffix-automaton states, index trade-offs and a text-search pipeline. Each diagram has a descriptive title, accessible description and responsive viewBox.
 
 ## Further reading
 
@@ -75,4 +75,4 @@ Ten original SVG diagrams are embedded in the lessons, two per lesson. They expl
 
 ## Status
 
-All five learner-facing lessons and ten original SVG diagrams are authored. The chapter is marked completed. Chapters 17–20 remain planned until their own manuscripts, diagrams and validation work are complete.
+All five learner-facing lessons and eleven original SVG diagrams are authored. The chapter is marked completed. Chapters 17–20 remain planned until their own manuscripts, diagrams and validation work are complete.
