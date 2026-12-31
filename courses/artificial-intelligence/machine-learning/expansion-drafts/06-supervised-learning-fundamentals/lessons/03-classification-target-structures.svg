@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Binary multiclass and multilabel targets have different structures</title><desc id="desc">Binary classification has two classes; multiclass selects one from several; multilabel allows several tags for one example.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Classification is not one single target structure</text>
+<rect x="45" y="125" width="270" height="280" rx="18" class="panel"/><text x="75" y="170" class="ink">Binary</text>
+<rect x="75" y="215" width="95" height="70" rx="12" class="green"/><text x="90" y="258" class="sub">Late</text>
+<rect x="190" y="215" width="95" height="70" rx="12" class="blue"/><text x="198" y="258" class="sub">On time</text>
+<text x="75" y="350" class="small">Choose 1 of 2</text>
+<rect x="345" y="125" width="270" height="280" rx="18" class="panel"/><text x="375" y="170" class="ink">Multi-class</text>
+<rect x="375" y="205" width="205" height="42" rx="9" class="blue"/><text x="395" y="233" class="sub">Billing</text><rect x="375" y="260" width="205" height="42" rx="9" class="blue"/><text x="395" y="288" class="sub">Technical</text><rect x="375" y="315" width="205" height="42" rx="9" class="blue"/><text x="395" y="343" class="sub">Account</text>
+<text x="375" y="380" class="small">Choose 1 of many</text>
+<rect x="645" y="125" width="270" height="280" rx="18" class="panel"/><text x="675" y="170" class="ink">Multi-label</text>
+<rect x="675" y="205" width="205" height="42" rx="9" class="green"/><text x="695" y="233" class="sub">✓ Technology</text><rect x="675" y="260" width="205" height="42" rx="9" class="green"/><text x="695" y="288" class="sub">✓ Business</text><rect x="675" y="315" width="205" height="42" rx="9" class="green"/><text x="695" y="343" class="sub">✓ Science</text>
+<text x="675" y="380" class="small">Choose any applicable tags</text>
+</svg>

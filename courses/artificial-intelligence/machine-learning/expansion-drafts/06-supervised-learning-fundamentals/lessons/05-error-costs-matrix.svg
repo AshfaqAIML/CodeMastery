@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">False alarms and missed events can have different operational costs</title><desc id="desc">A classification decision can be correct or wrong; false positives and false negatives may have different costs to the organisation.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Prediction errors are not always equally costly</text>
+<text x="380" y="125" class="sub">Actual outcome</text>
+<text x="340" y="165" class="small">On time / negative</text><text x="600" y="165" class="small">Late / positive</text>
+<text x="55" y="245" class="sub">Predicted</text><text x="55" y="270" class="sub">on time</text>
+<text x="55" y="355" class="sub">Predicted</text><text x="55" y="380" class="sub">late</text>
+<rect x="285" y="190" width="230" height="95" rx="12" class="green"/><text x="320" y="230" class="ink">True negative</text><text x="320" y="260" class="sub">Correct</text>
+<rect x="545" y="190" width="230" height="95" rx="12" class="red"/><text x="580" y="230" class="ink">False negative</text><text x="580" y="260" class="sub">Missed delay</text>
+<rect x="285" y="310" width="230" height="95" rx="12" class="amber"/><text x="320" y="350" class="ink">False positive</text><text x="320" y="380" class="sub">False alarm</text>
+<rect x="545" y="310" width="230" height="95" rx="12" class="green"/><text x="580" y="350" class="ink">True positive</text><text x="580" y="380" class="sub">Correct</text>
+<text x="55" y="455" class="sub">The project team must define the real consequences; the model cannot invent them.</text>
+</svg>

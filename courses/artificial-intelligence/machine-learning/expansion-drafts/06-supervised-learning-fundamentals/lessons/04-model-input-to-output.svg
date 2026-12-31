@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A fitted model maps permitted features to predictions</title><desc id="desc">The model receives feature inputs and applies learned parameters to produce predictions; known labels are used during fitting, not prediction.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Model as a fitted input–output function</text>
+<rect x="55" y="170" width="205" height="140" rx="16" class="blue"/><text x="95" y="220" class="ink">Features X</text><text x="85" y="260" class="sub">Permitted inputs</text>
+<path d="M260 240H330" class="line" marker-end="url(#arr)"/>
+<rect x="340" y="130" width="280" height="220" rx="18" class="green"/><text x="405" y="185" class="ink">Fitted model</text><text x="375" y="230" class="sub">Family + learned state</text><text x="375" y="270" class="sub">ŷ = f(X; θ)</text><text x="375" y="315" class="small">Parameters θ learned during fit</text>
+<path d="M620 240H690" class="line" marker-end="url(#arr)"/>
+<rect x="700" y="170" width="205" height="140" rx="16" class="amber"/><text x="748" y="220" class="ink">Prediction</text><text x="745" y="260" class="sub">Estimated output</text>
+<text x="55" y="420" class="sub">The true target for a new example is not passed into the prediction call.</text>
+</svg>

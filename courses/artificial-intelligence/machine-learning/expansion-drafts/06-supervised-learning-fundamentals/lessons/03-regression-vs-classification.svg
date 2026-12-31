@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Regression returns a quantity while classification returns a category</title><desc id="desc">The same real-world domain can be framed as numerical prediction or category prediction depending on the question.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Choose the output that answers the question</text>
+<rect x="55" y="135" width="390" height="265" rx="18" class="panel"/>
+<text x="90" y="185" class="ink">Regression</text><text x="90" y="220" class="sub">How many minutes late?</text>
+<rect x="90" y="260" width="320" height="75" rx="12" class="blue"/>
+<text x="135" y="308" class="ink">18.5 minutes</text>
+<rect x="515" y="135" width="390" height="265" rx="18" class="panel"/>
+<text x="550" y="185" class="ink">Classification</text><text x="550" y="220" class="sub">Will the parcel be late?</text>
+<rect x="550" y="260" width="140" height="75" rx="12" class="green"/><text x="585" y="308" class="ink">Late</text>
+<rect x="715" y="260" width="155" height="75" rx="12" class="amber"/><text x="737" y="308" class="ink">On time</text>
+<text x="55" y="455" class="sub">The downstream decision and target meaning determine the task framing.</text>
+</svg>
