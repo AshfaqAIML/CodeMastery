@@ -371,7 +371,7 @@ Default privileges are a convenience for consistent access; they are not a subst
 
 When using the psql terminal, these commands provide a quick view of the grants:
 
-```sql
+```psql
 \dn+ sales
 \dp sales.orders
 ```
