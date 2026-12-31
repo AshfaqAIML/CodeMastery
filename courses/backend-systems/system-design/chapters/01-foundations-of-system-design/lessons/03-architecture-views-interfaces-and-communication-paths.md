@@ -471,3 +471,10 @@ Yes. They are different views with different purposes. They should remain consis
 ## Further study
 
 The course outline points to architecture resources and protocol standards for later chapters. Continue to the next lesson to study quality attributes and how they influence architectural choices.
+
+## Further reading and references
+
+- [C4 Model — Introduction](https://c4model.com/introduction): overview of the architecture-diagramming approach.
+- [C4 Model — System Context Diagram](https://c4model.com/diagrams/system-context): guidance for the broad system view.
+- [C4 Model — Container Diagram](https://c4model.com/diagrams/container): guidance for applications and data stores inside a system.
+- [C4 Model — Component Diagram](https://c4model.com/diagrams/component): guidance for zooming into a container when extra detail is useful.
