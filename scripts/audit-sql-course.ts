@@ -53,7 +53,7 @@ for(let ci=0;ci<dirs.length;ci++){
  if(!existsSync(chapterFile)){issues.push("Missing chapter overview: "+relative(ROOT,chapterFile));continue}
  const chapterRaw=readFileSync(chapterFile,"utf8"),chapter=parseFrontmatter(chapterRaw)
  const chapterId="SQL-CH"+String(chapterNo).padStart(2,"0")
- if(chapter.meta.chapter_id!==chapterId||chapter.meta.course_id!=="SQL"||(chapterNo===23?chapter.meta.status!=="in-progress":chapter.meta.status!=="completed"))issues.push(dir+" has incorrect chapter metadata/status")
+ if(chapter.meta.chapter_id!==chapterId||chapter.meta.course_id!=="SQL"||(chapterNo===23?chapter.meta.status!=="review":chapter.meta.status!=="completed"))issues.push(dir+" has incorrect chapter metadata/status")
  const lessonDir=resolve(CHAPTERS,dir,"lessons")
  if(!existsSync(lessonDir)){issues.push(dir+" has no lessons directory");continue}
  const lessonFiles=readdirSync(lessonDir).filter(x=>x.endsWith(".md")).sort()
@@ -89,9 +89,9 @@ for(let ci=0;ci<dirs.length;ci++){
   lessonCount++
  }
 }
-if(lessonCount!==91)issues.push("Expected 91 materialised lessons; found "+lessonCount)
+if(lessonCount!==92)issues.push("Expected 92 materialised lessons; found "+lessonCount)
 if(publishedCount!==3)issues.push("Expected 3 published introductions; found "+publishedCount)
-if(completedCount!==88)issues.push("Expected 88 completed manuscripts; found "+completedCount)
+if(completedCount!==89)issues.push("Expected 89 completed manuscripts; found "+completedCount)
 const seed=readFileSync(resolve(ROOT,"content/data-science/sql/seed.ts"),"utf8")
 if((seed.match(/"slug": "chapter-\d{2}"/g)||[]).length!==12)issues.push("Publication seed must statically declare 12 modules")
 if((seed.match(/"sourcePath":/g)||[]).length!==44)issues.push("Publication seed must statically map 44 canonical lesson files")
@@ -101,6 +101,6 @@ for(const match of seed.matchAll(/"sourcePath":\s*"([^"]+)"/g)){
 }
 const config=JSON.parse(readFileSync(resolve(ROOT,"content/data-science/sql/course.json"),"utf8"))
 if(config.course?.slug!=="sql"||config.course?.status!=="COMPLETE"||config.sourceType!=="canonical-markdown")issues.push("course.json does not declare the SQL canonical Markdown adapter")
-console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,inProgressChapters:1,plannedChapters:1,plannedLessons:1,images:imageCount,svgAssets:svgCount})
+console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,inProgressChapters:0,reviewChapters:1,plannedChapters:0,plannedLessons:0,images:imageCount,svgAssets:svgCount})
 if(issues.length){for(const issue of issues)console.error("FAIL:",issue);process.exitCode=1}
-else console.log("PASS: 23 materialised chapters, 91 lessons, 3 preserved introductions, 88 completed manuscripts and local assets are consistent. Chapter 23 is in progress with 1 planned lesson remaining.")
+else console.log("PASS: 23 materialised chapters, 92 lessons, 3 preserved introductions, 89 completed manuscripts, and local assets are consistent. Chapter 23 is in review pending PostgreSQL runtime verification.")
