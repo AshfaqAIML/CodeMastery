@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Feature selection methods answer different questions</title><desc id="desc">Filter methods use feature statistics, wrapper methods compare trained subsets, and model-based methods use a fitted model's learned structure.</desc>
+  <defs><style>
+  .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Three families of feature selection</text>
+<rect x="55" y="125" width="260" height="270" rx="18" class="panel"/>
+<text x="85" y="175" class="ink">Filter</text>
+<rect x="85" y="210" width="200" height="48" rx="8" class="accent"/><text x="108" y="242" class="sub">Statistic / rule</text>
+<path d="M185 260V295" class="line" marker-end="url(#arrow)"/>
+<rect x="85" y="305" width="200" height="48" rx="8" class="green"/><text x="123" y="337" class="sub">Feature subset</text>
+<text x="85" y="380" class="small">Quick, can miss interactions</text>
+<rect x="350" y="125" width="260" height="270" rx="18" class="panel"/>
+<text x="380" y="175" class="ink">Wrapper</text>
+<rect x="380" y="210" width="200" height="48" rx="8" class="accent"/><text x="404" y="242" class="sub">Train + compare</text>
+<path d="M480 260V295" class="line" marker-end="url(#arrow)"/>
+<rect x="380" y="305" width="200" height="48" rx="8" class="green"/><text x="420" y="337" class="sub">Best subset</text>
+<text x="380" y="380" class="small">Flexible, computationally costly</text>
+<rect x="645" y="125" width="260" height="270" rx="18" class="panel"/>
+<text x="675" y="175" class="ink">Model-based</text>
+<rect x="675" y="210" width="200" height="48" rx="8" class="accent"/><text x="696" y="242" class="sub">Fit model</text>
+<path d="M775 260V295" class="line" marker-end="url(#arrow)"/>
+<rect x="675" y="305" width="200" height="48" rx="8" class="green"/><text x="703" y="337" class="sub">Importance</text>
+<text x="675" y="380" class="small">Model-specific, may be unstable</text>
+<text x="55" y="450" class="sub">Any target-informed selection must be evaluated within the training/validation process.</text>
+</svg>

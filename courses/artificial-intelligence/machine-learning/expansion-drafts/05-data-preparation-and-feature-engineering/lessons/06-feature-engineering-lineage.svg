@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Feature lineage traces a derived field back to source data</title><desc id="desc">Source fields flow through a documented formula to a derived feature, then an availability check confirms it existed at prediction time.</desc>
+  <defs><style>
+  .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">A feature is more than its final column name</text>
+<rect x="55" y="145" width="205" height="230" rx="16" class="panel"/>
+<text x="80" y="190" class="ink">Source columns</text>
+<rect x="80" y="220" width="155" height="45" rx="8" class="accent"/><text x="96" y="249" class="sub">dispatch_time</text>
+<rect x="80" y="282" width="155" height="45" rx="8" class="accent"/><text x="98" y="311" class="sub">distance_km</text>
+<rect x="295" y="205" width="210" height="110" rx="16" class="amber"/>
+<text x="325" y="247" class="ink">Formula</text><text x="325" y="282" class="sub">hour + weekday</text>
+<path d="M260 260H295" class="line" marker-end="url(#arrow)"/>
+<rect x="540" y="205" width="175" height="110" rx="16" class="green"/>
+<text x="570" y="247" class="ink">Feature</text><text x="565" y="282" class="sub">dispatch_hour</text>
+<path d="M505 260H540" class="line" marker-end="url(#arrow)"/>
+<rect x="750" y="145" width="160" height="230" rx="16" class="panel"/>
+<text x="770" y="190" class="ink">Audit</text>
+<text x="770" y="235" class="sub">Unit</text><text x="770" y="270" class="sub">Time</text><text x="770" y="305" class="sub">Rationale</text><text x="770" y="340" class="sub">Leakage</text>
+<path d="M715 260H750" class="line" marker-end="url(#arrow)"/>
+<text x="55" y="445" class="sub">Document formula, source, units, availability, missing-value behaviour and leakage check.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Nominal versus ordinal categorical features</title>
+  <desc id="desc">Nominal categories have no inherent order, whereas ordinal categories have a defined meaningful sequence.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.arrow{fill:#64748b}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+  
+  <text x="48" y="58" class="ink">Two category types require different reasoning</text>
+  <rect x="55" y="120" width="395" height="295" rx="18" class="panel"/>
+  <text x="85" y="165" class="ink">Nominal</text><text x="85" y="198" class="sub">No meaningful order</text>
+  <rect x="86" y="236" width="95" height="66" rx="12" class="accent"/><text x="109" y="276" class="ink">North</text>
+  <rect x="205" y="236" width="95" height="66" rx="12" class="accent"/><text x="231" y="276" class="ink">South</text>
+  <rect x="324" y="236" width="95" height="66" rx="12" class="accent"/><text x="349" y="276" class="ink">West</text>
+  <text x="85" y="354" class="sub">One-hot indicators avoid inventing rank.</text>
+  <rect x="510" y="120" width="395" height="295" rx="18" class="panel"/>
+  <text x="540" y="165" class="ink">Ordinal</text><text x="540" y="198" class="sub">Meaningful order is defined</text>
+  <rect x="550" y="236" width="95" height="66" rx="12" class="green"/><text x="568" y="276" class="ink">Low</text>
+  <path d="M650 269H680" class="line" marker-end="url(#arrow)"/>
+  <rect x="688" y="236" width="105" height="66" rx="12" class="green"/><text x="700" y="276" class="ink">Medium</text>
+  <path d="M800 269H823" class="line" marker-end="url(#arrow)"/>
+  <rect x="831" y="236" width="58" height="66" rx="12" class="green"/><text x="838" y="276" class="ink">High</text>
+  <text x="540" y="354" class="sub">Use order only when the domain supports it.</text>
+
+</svg>
