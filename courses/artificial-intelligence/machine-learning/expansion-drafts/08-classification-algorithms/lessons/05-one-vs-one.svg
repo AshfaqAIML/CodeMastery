@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">One-vs-one multiclass strategy</title>
+<desc id="desc">Three classes A, B and C generate three pairwise classifiers: A versus B, A versus C, and B versus C. The pairwise outcomes contribute votes for a final class.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">One classifier for every pair</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<circle cx="200" cy="145" r="48" fill="#dceeff" stroke="#3579b8" stroke-width="3"/><text x="200" y="153" font-size="25" font-weight="700" fill="#173f66">A</text>
+<circle cx="760" cy="145" r="48" fill="#fff0d8" stroke="#c58b2b" stroke-width="3"/><text x="760" y="153" font-size="25" font-weight="700" fill="#6a4a11">B</text>
+<circle cx="480" cy="355" r="48" fill="#f0e9ff" stroke="#8064b2" stroke-width="3"/><text x="480" y="363" font-size="25" font-weight="700" fill="#533c7c">C</text>
+</g>
+<g stroke="#64748b" stroke-width="3" fill="none"><path d="M248 145 H712"/><path d="M225 188 L450 315"/><path d="M735 188 L510 315"/></g>
+<g font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#334155"><text x="480" y="128" text-anchor="middle">A vs B</text><text x="300" y="245">A vs C</text><text x="660" y="245">B vs C</text></g>
+<rect x="335" y="420" width="290" height="45" rx="12" fill="#dff4e5"/>
+<text x="480" y="450" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#1e5d35">Pairwise votes are combined</text>
+</svg>

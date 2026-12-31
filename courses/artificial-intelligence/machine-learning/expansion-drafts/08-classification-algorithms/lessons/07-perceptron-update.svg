@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Perceptron mistake-driven update</title>
+<desc id="desc">A point from the positive class lies on the wrong side of a linear decision boundary. An arrow shows the model weight update moving the score in the direction of the correct class.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">A mistake triggers a weight update</text>
+<rect x="90" y="85" width="780" height="325" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<path d="M190 365 L730 120" stroke="#334155" stroke-width="4"/>
+<g fill="#3579b8"><rect x="260" y="145" width="18" height="18"/><rect x="360" y="180" width="18" height="18"/><rect x="440" y="125" width="18" height="18"/></g>
+<g fill="#d9485f"><circle cx="600" cy="280" r="10"/><circle cx="700" cy="320" r="10"/><circle cx="520" cy="350" r="10"/></g>
+<circle cx="430" cy="280" r="18" fill="#d9485f" stroke="#fff" stroke-width="4"/>
+<path d="M430 280 Q510 240 590 210" fill="none" stroke="#c58b2b" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M575 207 L595 208 L586 225" fill="none" stroke="#c58b2b" stroke-width="4"/>
+<g font-family="Arial,sans-serif" font-size="17" fill="#334155"><text x="180" y="115">Positive class</text><text x="680" y="375">Negative class</text><text x="445" y="260" fill="#9b5b16">Misclassified example</text><text x="600" y="190" fill="#9b5b16">Update direction</text></g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Illustration of the score changing; exact parameter movement depends on x and y.</text>
+</svg>
