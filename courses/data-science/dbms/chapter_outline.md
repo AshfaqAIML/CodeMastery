@@ -2572,5 +2572,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 56 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 55 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
