@@ -52,8 +52,11 @@ SQL uses three-valued logic in expressions involving NULL. A normal comparison s
 Use the correct test:
 
 ~~~sql
+WITH customers(customer_id, phone_number) AS (
+    VALUES (1, '01900-123456'), (2, NULL), (3, NULL)
+)
 SELECT customer_id, phone_number
-FROM shop_ops.customers
+FROM customers
 WHERE phone_number IS NULL;
 ~~~
 
