@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title-11 desc-11">
+  <title id="title-11">Safe type conversion</title>
+  <desc id="desc-11">Syntax, numeric range, and calendar meaning are checked before a value becomes typed data.</desc>
+  <rect width="960" height="320" rx="24" fill="#f8fafc"/>
+  <text x="38" y="58" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#172b4d">Safe type conversion</text>
+  <text x="38" y="91" font-family="Arial,sans-serif" font-size="15" fill="#52647c">A controlled SQL data-quality workflow</text>
+  <g>
+      <rect x="28" y="132" width="196" height="112" rx="18" fill="#e7f0ff" stroke="#52647c" stroke-width="2"/>
+      <circle cx="51" cy="155" r="13" fill="#243b53"/>
+      <text x="51" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
+      <text x="126" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">Text input</text>
+      
+      <path d="M 228 188 H 257 l -8 -7 m 8 7 l -8 7" fill="none" stroke="#52647c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+<g>
+      <rect x="264" y="132" width="196" height="112" rx="18" fill="#e7f7f0" stroke="#52647c" stroke-width="2"/>
+      <circle cx="287" cy="155" r="13" fill="#243b53"/>
+      <text x="287" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
+      <text x="362" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">Syntax check</text>
+      
+      <path d="M 464 188 H 493 l -8 -7 m 8 7 l -8 7" fill="none" stroke="#52647c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+<g>
+      <rect x="500" y="132" width="196" height="112" rx="18" fill="#fff2df" stroke="#52647c" stroke-width="2"/>
+      <circle cx="523" cy="155" r="13" fill="#243b53"/>
+      <text x="523" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
+      <text x="598" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">Range / meaning</text>
+      
+      <path d="M 700 188 H 729 l -8 -7 m 8 7 l -8 7" fill="none" stroke="#52647c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+<g>
+      <rect x="736" y="132" width="196" height="112" rx="18" fill="#f3eaff" stroke="#52647c" stroke-width="2"/>
+      <circle cx="759" cy="155" r="13" fill="#243b53"/>
+      <text x="759" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">4</text>
+      <text x="834" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172b4d">Typed value</text>
+      
+      
+    </g>
+  <text x="38" y="286" font-family="Arial,sans-serif" font-size="14" fill="#52647c">Preserve source evidence • make rules explicit • verify every outcome</text>
+</svg>

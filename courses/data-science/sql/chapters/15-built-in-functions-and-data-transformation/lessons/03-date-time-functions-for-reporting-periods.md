@@ -48,7 +48,7 @@ PostgreSQL normalises TIMESTAMPTZ values internally to an absolute instant and d
 | TIMESTAMP | Date and clock time without zone | 2026-12-31 14:30:00 |
 | TIMESTAMPTZ | An instant interpreted with time-zone rules | 2026-12-31 14:30:00+05:30 |
 
-![Date and timestamp types](../assets/08-date-timestamp-types.svg)
+![Date and timestamp types](../assets/07-date-timestamp-types.svg)
 
 Choose the type according to the meaning of the information. A birthday is normally a DATE. A machine schedule may be a local TIMESTAMP if its zone is part of the schedule context. An order event that must be compared across regions is usually stored as TIMESTAMPTZ.
 
@@ -126,7 +126,18 @@ SELECT
         AS quarter_start;
 ~~~
 
-For a report, use DATE_TRUNC to create a stable grouping key:
+For a report, use DATE_TRUNC to create a stable grouping key. When the source is TIMESTAMPTZ, pass the business reporting zone explicitly if it differs from the session TimeZone:
+
+~~~sql
+SELECT
+    DATE_TRUNC(
+        'month',
+        TIMESTAMPTZ '2026-12-31 20:00:00+00',
+        'Asia/Kolkata'
+    ) AS kolkata_month_start;
+~~~
+
+The instant is after midnight on January 1 in Kolkata, so this returns the start of the January reporting month in that zone.
 
 ~~~sql
 WITH sample_orders(created_at, order_total) AS (
@@ -145,7 +156,7 @@ ORDER BY month_start;
 
 This groups records into months rather than returning one row per order. If the source is TIMESTAMPTZ, the time zone used to determine the period boundary matters. PostgreSQL supports an explicit time-zone argument to DATE_TRUNC for timestamptz input in current versions. Use the reporting zone rather than assuming the database server's session zone is always correct.
 
-![Date truncation into reporting periods](../assets/09-date-trunc-periods.svg)
+![Date truncation into reporting periods](../assets/08-date-trunc-periods.svg)
 
 ## TO_CHAR: Format a Value for Display
 
@@ -182,7 +193,7 @@ FROM (
 
 When converting a local timestamp to a TIMESTAMPTZ, PostgreSQL interprets that local wall-clock value using the named time zone. Time-zone conversions around daylight-saving transitions can be ambiguous or non-existent in some regions. For operational systems, store a clear instant and define the business time zone used for reporting.
 
-![Time-zone conversion](../assets/10-time-zone-reporting.svg)
+![Time-zone conversion](../assets/09-time-zone-reporting.svg)
 
 ## Filter a Reporting Period Safely
 
@@ -203,7 +214,7 @@ This example defines December using the +05:30 offset. The start is included; th
 
 For another reporting zone, calculate the correct start and next-period boundary in that zone. Keep the original timestamp column unwrapped in the comparison so an ordinary index on that column can remain useful.
 
-![Half-open reporting period](../assets/11-half-open-date-range.svg)
+![Half-open reporting period](../assets/10-half-open-date-range.svg)
 
 ## Common Mistakes
 

@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (55 authored: 3 published and 52 completed; 37 lessons planned across Chapters 15–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (79 authored: 3 published and 76 completed; 13 lessons planned across Chapters 21–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -317,31 +317,61 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/15-built-in-functions-and-data-transformation`
 - **Purpose:** Transform text, numbers, timestamps, and grouped measures for reliable analysis.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and fourteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Clean text using TRIM, case functions, string extraction, replacement, and concatenation.
+  - Explain character length versus byte length and use regular expressions for controlled transformations.
+  - Calculate business measures with ABS, ROUND, TRUNC, FLOOR, CEIL, MOD, POWER, and related functions.
+  - Choose numeric types and rounding policies deliberately.
+  - Use DATE, TIMESTAMP, TIMESTAMPTZ, and INTERVAL according to the meaning of the data.
+  - Extract date parts, group events into reporting periods, and format timestamps for display.
+  - Filter time-based reports using explicit time-zone boundaries and half-open ranges.
+  - Use aggregate FILTER and CASE for conditional measures.
+  - Build GROUPING SETS, ROLLUP, and CUBE summaries, and distinguish subtotal placeholders with GROUPING.
+  - Validate grouping grain and avoid double-counting overlapping totals.
+- **Concepts:** string cleaning and normalisation; numeric functions and rounding policies; time-zone-aware reporting periods; conditional aggregates and multi-level grouping.
 - **Lessons:**
-  - 1. String Functions for Text Cleaning
-  - 2. Numeric Functions, Rounding, and Measures
-  - 3. Date and Time Functions for Reporting Periods
-  - 4. Conditional Aggregates and Multi-Level Grouping
+  - 1. String Functions for Text Cleaning *(completed)*
+  - 2. Numeric Functions, Rounding, and Measures *(completed)*
+  - 3. Date and Time Functions for Reporting Periods *(completed)*
+  - 4. Conditional Aggregates and Multi-Level Grouping *(completed)*
+- **Practical work:** Learners clean a small customer and product dataset, calculate financial measures with a documented rounding rule, group timestamps into months in a chosen reporting time zone, and produce conditional, regional, category, and grand-total summaries.
+- **Assessment:** chapter knowledge check verifies string transformations, numeric calculations, reporting periods, conditional aggregates, and grouping levels.
 - **Dependencies:** Chapters 4, 9, and 14.
+- **Expected competencies:** Can you transform raw text, calculate precise measures, group events into the correct local reporting periods, and produce multi-level summaries without changing the meaning of the data?
 
 ### Chapter 16 — Set Operations and Advanced Predicates
 
 - **Directory:** `chapters/16-set-operations-and-advanced-predicates`
 - **Purpose:** Combine query outputs and express existence, quantified comparisons, and structured text matching.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and eighteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Combine query results using UNION and UNION ALL; find overlap with INTERSECT and differences with EXCEPT.
+  - Check output-column compatibility and reason about duplicate multiplicity and set-operation order.
+  - Use correlated EXISTS and NOT EXISTS for relationship tests without multiplying outer rows.
+  - Explain the NULL risks of NOT IN and use NOT EXISTS for absence checks.
+  - Use IN, ANY, SOME, and ALL for membership and quantified comparisons.
+  - Predict empty-set and NULL outcomes in quantified predicates.
+  - Distinguish subquery ANY from PostgreSQL array ANY.
+  - Use LIKE, ILIKE, SIMILAR TO, and POSIX regular-expression operators.
+  - Escape literal wildcards, anchor regular expressions, and design parameterised pattern searches.
+  - Recognise resource risks from unrestricted complex patterns.
+- **Concepts:** set operations and result-set reconciliation; semi-joins and anti-joins; membership and quantified predicates; pattern languages and safe text search.
 - **Lessons:**
-  - 1. UNION, UNION ALL, INTERSECT, and EXCEPT
-  - 2. EXISTS and NOT EXISTS for Relationship Tests
-  - 3. IN, ANY, ALL, and Quantified Comparisons
-  - 4. Advanced Text Matching and Pattern Search
+  - 1. UNION, UNION ALL, INTERSECT, and EXCEPT *(completed)*
+  - 2. EXISTS and NOT EXISTS for Relationship Tests *(completed)*
+  - 3. IN, ANY, ALL, and Quantified Comparisons *(completed)*
+  - 4. Advanced Text Matching and Pattern Search *(completed)*
+- **Practical work:** Learners reconcile two customer exports, test relationships between customers and orders, compare prices with a set of competitor quotes, and build controlled product searches with LIKE, ILIKE, ESCAPE, and regular expressions.
+- **Assessment:** chapter knowledge check verifies set operations, correlation, NULL behaviour, quantified comparisons, and pattern selection.
 - **Dependencies:** Chapters 2–5.
+- **Expected competencies:** Can you combine and reconcile query results, identify existing and missing relationships, compare one value with a set, and search text with a safe and appropriate pattern?
 
 ### Chapter 17 — Data Loading, Cleaning, and Quality
 
 - **Directory:** `chapters/17-data-loading-cleaning-and-quality`
 - **Purpose:** Import external data reproducibly, profile quality, transform values, and reconcile curated records.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. Importing CSV Data with COPY and Staging Tables
   - 2. Profiling Data Before Cleaning
@@ -353,7 +383,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/18-recursive-sql-and-hierarchical-data`
 - **Purpose:** Traverse parent-child hierarchies, track paths, detect cycles, and expand nested component structures.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. Recursive CTE Structure: Anchor and Recursive Member
   - 2. Traversing Parent-Child Trees
@@ -365,7 +395,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/19-semi-structured-data-jsonb-and-arrays`
 - **Purpose:** Query JSONB and array values while choosing relational modelling when it provides stronger integrity.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. JSON and JSONB: Choosing a Storage Type
   - 2. Extracting and Filtering JSON Fields
@@ -377,7 +407,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/20-transactions-and-concurrency-essentials`
 - **Purpose:** Coordinate simultaneous database work with transaction boundaries, isolation levels, row locks, and retry-safe writes.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. Transaction Boundaries and Savepoints
   - 2. Isolation Levels and Concurrent Reads
@@ -389,7 +419,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/21-sql-security-and-data-governance`
 - **Purpose:** Control access with roles, views, row-level security, privacy practices, and secure dynamic SQL.
-- **Status:** planned.
+- **Status:** completed.
 - **Lessons:**
   - 1. Roles, Privileges, and Least-Privilege Access
   - 2. Views and Row-Level Security
@@ -496,4 +526,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **14 chapters / 55 lesson files** (3 published, 52 completed). Planned: **9 chapters / 37 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **20 chapters / 79 lesson files** (3 published, 76 completed). Planned: **3 chapters / 13 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
