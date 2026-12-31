@@ -4,6 +4,8 @@ title: "Distributed SQL, Gently"
 chapter_id: DBMS-CH10
 course_id: DBMS
 status: planned
+difficulty: "intermediate"
+estimated_minutes: 40
 order: 4
 ---
 
@@ -11,52 +13,88 @@ order: 4
 
 ## Lesson Overview
 
-Planned lesson 4 of 4 in Chapter 10 (Modern Database Families) of DBMS. Explain the consistency trade-offs that come with spreading a database out.
+Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.
+
+## Why This Lesson Matters
+
+Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.
 
 ## Learning Objectives
 
 By the end of this lesson, learners should be able to:
-- Explain the consistency trade-offs that come with spreading a database out.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+
+- Explain how a coordinator routes SQL to partitions.
+- Distinguish partitioning, sharding and replication.
+- Trace a local and a cross-shard transaction.
+- Identify latency, coordination and replica-failure trade-offs.
+
+## Prerequisites
+
+Complete the preceding lesson in this chapter. Review relevant earlier concepts before using them; introduce every technical term in plain language.
 
 ## Concepts to Be Explained
 
-- NoSQL families — define it on first use, in plain language, before using it further.
-- OLTP vs OLAP — define it on first use, in plain language, before using it further.
-- column stores — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+- A coordinator routes requests to relevant data partitions.
+- Replication maintains copies; partitioning distributes data.
+- Cross-partition transactions require coordination.
+- Distribution adds network and operational costs.
 
-## Teaching Sequence
+For every concept, explain what it means, why it matters, how it works, where it is used and what the learner should recognise independently. Distinguish general DBMS principles from product-specific behaviour.
 
-1. Open by connecting to the previous lesson (NoSQL Families and When They Fit): why today's topic matters.
-2. Introduce NoSQL families step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+## Step-by-Step Teaching Sequence
 
-## Examples and Demonstrations
+1. Introduce the practical problem this topic solves.
+2. Define new terms and distinguish them from related ideas.
+3. Trace the mechanism using a small, checkable example.
+4. Work through the example and show intermediate states.
+5. Compare the safe approach with a common mistake.
+6. Complete the practical exercise and verify the result.
 
-Learners choose a database for four realistic scenarios and defend each choice against the obvious alternative.
- Demonstrations for this lesson focus on: Explain the consistency trade-offs that come with spreading a database out.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+## Worked Example and Demonstration
+
+A customer transfer touches accounts on two shards. Trace why coordination is needed and why a local transaction is simpler.
+
+Show the starting state, assumptions, intermediate work and expected output. SQL examples must be complete and runnable.
+
+## Topic-Specific Visual Explanation
+
+![ A distributed SQL query is routed to data partitions and replicas ](../assets/svg/04-distributed-sql-placement.svg)
+
+**Figure:** A coordinator identifies the owning partitions, communicates with replicas and coordinates transaction decisions.
+
+Explain the diagram labels and the mechanism represented; the image supports, not replaces, written teaching.
 
 ## Practical Exercise
 
-Work through a small, realistic example until you can explain the consistency trade-offs that come with spreading a database out — then repeat it once from scratch, without help.
+Draw two-node placement, route three queries and document the effects of one unavailable replica and one cross-shard transfer.
 
-## Knowledge Check
+## Common Mistakes and Misconceptions
 
-- Can you, in your own words and without notes, explain the consistency trade-offs that come with spreading a database out?
-- Restate NoSQL families in one sentence a total beginner would understand.
+- Memorising a term without understanding its operating conditions.
+- Ignoring integrity, concurrency or operational trade-offs.
+- Treating one DBMS product's behaviour as a universal rule.
+
+## Knowledge Check and Assessment
+
+- Explain the central rule without looking at the lesson.
+- Apply it to a changed scenario and show the reasoning.
+- Identify one failure mode and describe how to test for it.
+
+At least one question must require application to a new scenario and one must test reasoning rather than recall.
 
 ## Expected Learning Outcome
 
-After this lesson the learner can explain the consistency trade-offs that come with spreading a database out, and is ready for the chapter's knowledge check and the next chapter.
+The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
+
+## Key Terminology
+
+- A coordinator routes requests to relevant data partitions.
+- Replication maintains copies; partitioning distributes data.
+- Cross-partition transactions require coordination.
+- Distribution adds network and operational costs.
 
 ## References
 
-- Database System Concepts, by Silberschatz, Korth and Sudarshan — the standard reference text.
-- Use the Index, Luke (use-the-index-luke.com) — free, excellent on indexes and query plans.
-- PostgreSQL official documentation (postgresql.org/docs) — the open-source reference the course uses hands-on.
-- The SQL course in this domain for the query-language skills this course builds on.
+- Database System Concepts — Abraham Silberschatz, Henry Korth and S. Sudarshan.
+- PostgreSQL documentation: https://www.postgresql.org/docs/current/
+- Use The Index, Luke: https://use-the-index-luke.com/ (where relevant).

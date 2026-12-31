@@ -4,6 +4,8 @@ title: "OLTP versus OLAP"
 chapter_id: DBMS-CH10
 course_id: DBMS
 status: planned
+difficulty: "intermediate"
+estimated_minutes: 40
 order: 1
 ---
 
@@ -11,51 +13,88 @@ order: 1
 
 ## Lesson Overview
 
-Planned lesson 1 of 4 in Chapter 10 (Modern Database Families) of DBMS. Explain why operational and analytical workloads want different systems.
+Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.
+
+## Why This Lesson Matters
+
+Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.
 
 ## Learning Objectives
 
 By the end of this lesson, learners should be able to:
-- Explain why operational and analytical workloads want different systems.
-- Connect this lesson's topic to what came before, in simple, everyday language.
+
+- Describe common OLTP and OLAP access patterns.
+- Compare latency, concurrency and scan volume.
+- Explain data freshness in an analytical copy.
+- Justify a platform choice using workload evidence.
+
+## Prerequisites
+
+Complete the preceding lesson in this chapter. Review relevant earlier concepts before using them; introduce every technical term in plain language.
 
 ## Concepts to Be Explained
 
-- OLTP vs OLAP — define it on first use, in plain language, before using it further.
-- column stores — define it on first use, in plain language, before using it further.
-- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.
+- OLTP handles short concurrent business transactions.
+- OLAP scans and aggregates large historical datasets.
+- Operational data may be copied or transformed for analytical use.
+- Analytical copies may be stale relative to the operational system.
 
-## Teaching Sequence
+For every concept, explain what it means, why it matters, how it works, where it is used and what the learner should recognise independently. Distinguish general DBMS principles from product-specific behaviour.
 
-1. Open by connecting to the learner's everyday experience: why today's topic matters.
-2. Introduce OLTP vs OLAP step by step with a concrete, everyday analogy.
-3. Work through a complete worked example, one small step at a time.
-4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.
-5. Practise: the learner completes the exercise below before reading any answer guidance.
-6. Close with the knowledge check and the expected outcome.
+## Step-by-Step Teaching Sequence
 
-## Examples and Demonstrations
+1. Introduce the practical problem this topic solves.
+2. Define new terms and distinguish them from related ideas.
+3. Trace the mechanism using a small, checkable example.
+4. Work through the example and show intermediate states.
+5. Compare the safe approach with a common mistake.
+6. Complete the practical exercise and verify the result.
 
-Learners choose a database for four realistic scenarios and defend each choice against the obvious alternative.
- Demonstrations for this lesson focus on: Explain why operational and analytical workloads want different systems.
- Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.
+## Worked Example and Demonstration
+
+An online shop needs low-latency order placement and stock updates, while analysts need multi-year revenue summaries by region and product.
+
+Show the starting state, assumptions, intermediate work and expected output. SQL examples must be complete and runnable.
+
+## Topic-Specific Visual Explanation
+
+![ OLTP and OLAP optimise for different work ](../assets/svg/01-oltp-vs-olap-workloads.svg)
+
+**Figure:** The comparison contrasts small concurrent transactional changes with large analytical scans, aggregations and historical comparisons.
+
+Explain the diagram labels and the mechanism represented; the image supports, not replaces, written teaching.
 
 ## Practical Exercise
 
-Work through a small, realistic example until you can explain why operational and analytical workloads want different systems — then repeat it once from scratch, without help. Completing it prepares the learner for the next lesson (Column Stores, Gently).
+Classify four workload briefs. Recommend a primary platform and explain whether a separate analytical copy is justified.
 
-## Knowledge Check
+## Common Mistakes and Misconceptions
 
-- Can you, in your own words and without notes, explain why operational and analytical workloads want different systems?
-- Restate OLTP vs OLAP in one sentence a total beginner would understand.
+- Memorising a term without understanding its operating conditions.
+- Ignoring integrity, concurrency or operational trade-offs.
+- Treating one DBMS product's behaviour as a universal rule.
+
+## Knowledge Check and Assessment
+
+- Explain the central rule without looking at the lesson.
+- Apply it to a changed scenario and show the reasoning.
+- Identify one failure mode and describe how to test for it.
+
+At least one question must require application to a new scenario and one must test reasoning rather than recall.
 
 ## Expected Learning Outcome
 
-After this lesson the learner can explain why operational and analytical workloads want different systems, and is ready for Column Stores, Gently.
+The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
+
+## Key Terminology
+
+- OLTP handles short concurrent business transactions.
+- OLAP scans and aggregates large historical datasets.
+- Operational data may be copied or transformed for analytical use.
+- Analytical copies may be stale relative to the operational system.
 
 ## References
 
-- Database System Concepts, by Silberschatz, Korth and Sudarshan — the standard reference text.
-- Use the Index, Luke (use-the-index-luke.com) — free, excellent on indexes and query plans.
-- PostgreSQL official documentation (postgresql.org/docs) — the open-source reference the course uses hands-on.
-- The SQL course in this domain for the query-language skills this course builds on.
+- Database System Concepts — Abraham Silberschatz, Henry Korth and S. Sudarshan.
+- PostgreSQL documentation: https://www.postgresql.org/docs/current/
+- Use The Index, Luke: https://use-the-index-luke.com/ (where relevant).

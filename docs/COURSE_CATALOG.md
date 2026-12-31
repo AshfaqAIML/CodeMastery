@@ -260,3 +260,6 @@ The `mobile-development` and `completed` domains currently hold no subjects at a
 Mobile Development stub is assigned to `software-engineering` — and stay unused by the
 new architecture unless content is added there.
 
+
+
+> **Canonical DBMS curriculum:** source library contains 22 chapters, 90 lessons and 87 SVG assets. The live catalogue remains at the existing one-module / three-introduction-lesson stub until publication seed integration and live verification are complete.

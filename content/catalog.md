@@ -1,3 +1,5 @@
+> **DBMS source-library note:** the canonical curriculum contains 22 chapters and 90 lessons. The deployed catalogue remains at its existing three introductory lessons until the content seed and SVG path are integrated and verified.
+
 # CodeMastery Course Catalog
 
 > The complete inventory of every course in this repository, cross-checked against
