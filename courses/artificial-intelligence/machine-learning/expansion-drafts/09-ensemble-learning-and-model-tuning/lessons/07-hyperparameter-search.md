@@ -180,6 +180,7 @@ outer_scores = cross_val_score(
 print("Outer scores:", outer_scores.round(3))
 print("Nested-CV mean:", round(outer_scores.mean(), 3))
 print("Nested-CV standard deviation:", round(outer_scores.std(), 3))
+~~~
 
 The nested result estimates the generalisation of the full search procedure on this dataset and setup. It is not a guarantee of future performance and may still have uncertainty, especially with limited examples or unstable splits.
 
