@@ -180,9 +180,7 @@ Create a category guideline. Decide whether each example is Billing, Technical, 
 
 **Answer guidance:** Several examples involve more than one theme. The guideline must define a primary-intent rule or support multi-label annotation. The fourth message contains both refund and technical information; the fifth concerns cancellation but is motivated by billing. The correct answer depends on the task's target definition, not a hidden universal taxonomy.
 
-![Ambiguous definitions, disagreement, measurement errors, delayed outcomes and systematic bias can affect labels.](./06-label-quality-sources.svg)
 
-![A label audit uses guidelines, independent review, disagreement analysis and adjudication.](./06-label-audit-workflow.svg)
 
 ## Knowledge check
 
