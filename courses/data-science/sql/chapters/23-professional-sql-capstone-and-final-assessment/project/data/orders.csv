@@ -1,0 +1,5 @@
+batch_id,source_row_no,source_system,source_order_ref,store_code,customer_reference,order_status,currency_code,created_at
+DEMO-2026-01,1,pos-east,ORDER-9001,ST-001,C-100,completed,INR,2026-01-15T10:30:00Z
+DEMO-2026-01,2,pos-east,ORDER-9002,ST-002,,completed,INR,2026-01-15T12:15:00+05:30
+DEMO-2026-01,3,pos-east,ORDER-9003,ST-001,C-200,completed,INR,2026-01-16T09:10:00Z
+DEMO-2026-01,4,pos-east,ORDER-9004,ST-002,C-100,cancelled,INR,2026-01-16T10:00:00Z
