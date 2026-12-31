@@ -90,7 +90,7 @@ The drafts include detailed definitions, beginner-focused explanations, worked e
 
 ## Chapter 1 source and visual checks
 
-- The four lesson manuscripts contain approximately 12,900 words in total and each includes objectives, detailed explanations, examples, practical work, knowledge checks, answer guidance and terminology.
+- The four lesson manuscripts contain 13,146 words in total (3,703; 3,123; 2,858; and 3,462 words respectively) and each includes objectives, detailed explanations, examples, practical work, knowledge checks, answer guidance and terminology.
 - Official further-reading links were added: the C4 model documentation, ISO/IEC 25010:2023 and the Google SRE introduction.
 - All four Chapter 1 SVGs were refreshed with lesson-specific labels and descriptions. Source inspection confirms a responsive `viewBox`, accessible `title` and `desc`, a closing SVG element and no script element.
 - The four lesson files remain `in-progress` and `published: false`. The chapter overview and progress tracker also remain `in-progress`.
