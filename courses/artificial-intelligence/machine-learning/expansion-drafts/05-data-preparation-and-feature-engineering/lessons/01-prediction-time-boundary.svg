@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Prediction-time boundary for feature eligibility</title>
+  <desc id="desc">Features known at dispatch are allowed; measurements created after delivery are future information and must not be used.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.arrow{fill:#64748b}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+  
+  <text x="48" y="58" class="ink">What is known when the prediction is made?</text>
+  <rect x="55" y="125" width="375" height="270" rx="18" class="green"/>
+  <text x="82" y="170" class="ink">At dispatch</text><text x="82" y="205" class="sub">Available candidate features</text>
+  <text x="94" y="252" class="ink">✓ Destination and region</text><text x="94" y="292" class="ink">✓ Planned distance</text><text x="94" y="332" class="ink">✓ Dispatch time</text><text x="94" y="372" class="ink">✓ Prior customer history</text>
+  <path d="M480 105V420" stroke="#334155" stroke-width="4" stroke-dasharray="10 8"/>
+  <text x="460" y="88" class="small">PREDICTION</text>
+  <rect x="530" y="125" width="375" height="270" rx="18" class="red"/>
+  <text x="558" y="170" class="ink">After delivery</text><text x="558" y="205" class="sub">Not available at dispatch</text>
+  <text x="570" y="252" class="ink">✕ Actual arrival time</text><text x="570" y="292" class="ink">✕ Final delivery duration</text><text x="570" y="332" class="ink">✕ Late / on-time outcome</text><text x="570" y="372" class="ink">✕ Post-delivery review</text>
+  <text x="55" y="455" class="sub">A strong relationship with the target does not make future information a legitimate feature.</text>
+
+</svg>
