@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-labelledby="title desc">
+<title id="title">Scalar, vector and matrix</title>
+<desc id="desc">One single number is shown as a scalar. Three ordered numbers form a vector representing one record. Three rows of three numbers form a matrix representing multiple records with three features.</desc>
+<rect width="920" height="360" rx="24" fill="#f7f9fc"/>
+<text x="460" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">Ways to organise numerical data</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="45" y="95" width="205" height="190" rx="16" fill="#e8f1ff" stroke="#3579b8" stroke-width="2"/>
+<text x="147" y="132" font-size="20" font-weight="700" fill="#173f66">Scalar</text>
+<rect x="112" y="160" width="70" height="70" rx="12" fill="#fff" stroke="#3579b8" stroke-width="2"/><text x="147" y="206" font-size="30" fill="#173f66">7</text>
+<text x="147" y="260" font-size="16" fill="#42526e">One number</text>
+<rect x="355" y="95" width="205" height="190" rx="16" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="457" y="132" font-size="20" font-weight="700" fill="#6a4a11">Vector</text>
+<g fill="#fff" stroke="#c58b2b" stroke-width="2"><rect x="390" y="165" width="45" height="52" rx="7"/><rect x="435" y="165" width="45" height="52" rx="7"/><rect x="480" y="165" width="45" height="52" rx="7"/></g>
+<text x="412" y="199" font-size="21" fill="#6a4a11">18</text><text x="457" y="199" font-size="21" fill="#6a4a11">4</text><text x="502" y="199" font-size="21" fill="#6a4a11">25</text>
+<text x="457" y="260" font-size="16" fill="#6a4a11">One ordered record</text>
+<rect x="665" y="95" width="210" height="190" rx="16" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="770" y="132" font-size="20" font-weight="700" fill="#1e5d35">Matrix</text>
+<g fill="#fff" stroke="#368650" stroke-width="1.5">
+<rect x="700" y="155" width="45" height="35"/><rect x="745" y="155" width="45" height="35"/><rect x="790" y="155" width="45" height="35"/>
+<rect x="700" y="190" width="45" height="35"/><rect x="745" y="190" width="45" height="35"/><rect x="790" y="190" width="45" height="35"/>
+</g>
+<g font-size="16" fill="#1e5d35"><text x="722" y="179">18</text><text x="767" y="179">4</text><text x="812" y="179">25</text><text x="722" y="214">20</text><text x="767" y="214">6</text><text x="812" y="214">31</text></g>
+<text x="770" y="260" font-size="16" fill="#1e5d35">Many records, features</text>
+</g>
+</svg>

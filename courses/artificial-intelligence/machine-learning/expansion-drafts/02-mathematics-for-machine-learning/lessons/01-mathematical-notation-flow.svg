@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+<title id="title">Mathematical input and output</title>
+<desc id="desc">A variable input enters a mathematical rule. The rule combines multiplication by a constant and addition of another constant to produce an output.</desc>
+<rect width="900" height="360" rx="24" fill="#f7f9fc"/>
+<text x="450" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">A formula is an instruction</text>
+<rect x="55" y="115" width="180" height="120" rx="18" fill="#dceeff" stroke="#3579b8" stroke-width="2"/>
+<text x="145" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#173f66">Input</text>
+<text x="145" y="198" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#173f66">x = 4</text>
+<path d="M245 175 H320" stroke="#5b6b82" stroke-width="4" fill="none"/><path d="M308 163 L322 175 L308 187" stroke="#5b6b82" stroke-width="4" fill="none"/>
+<rect x="330" y="105" width="250" height="140" rx="18" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="455" y="147" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#6a4a11">Rule</text>
+<text x="455" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#6a4a11">s = 2x + 3</text>
+<path d="M590 175 H665" stroke="#5b6b82" stroke-width="4" fill="none"/><path d="M653 163 L667 175 L653 187" stroke="#5b6b82" stroke-width="4" fill="none"/>
+<rect x="675" y="115" width="170" height="120" rx="18" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="760" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#1e5d35">Output</text>
+<text x="760" y="198" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#1e5d35">s = 11</text>
+<text x="450" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#42526e">Replace x with 4, multiply, then add 3.</text>
+</svg>
