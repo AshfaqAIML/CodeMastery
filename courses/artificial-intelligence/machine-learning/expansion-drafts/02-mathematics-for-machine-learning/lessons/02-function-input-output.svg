@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+<title id="title">Function input-output rule</title>
+<desc id="desc">Inputs 0, 1, 2 and 3 enter the rule f of x equals 2x plus 1 and produce outputs 1, 3, 5 and 7.</desc>
+<rect width="900" height="330" rx="24" fill="#f7f9fc"/>
+<text x="450" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">A function maps an input to one output</text>
+<rect x="45" y="98" width="180" height="170" rx="18" fill="#dceeff" stroke="#3579b8" stroke-width="2"/>
+<rect x="360" y="98" width="180" height="170" rx="18" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<rect x="675" y="98" width="180" height="170" rx="18" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="135" y="135" font-size="19" font-weight="700" fill="#173f66">Inputs x</text><text x="135" y="176" font-size="25" fill="#173f66">0, 1, 2, 3</text>
+<text x="450" y="135" font-size="19" font-weight="700" fill="#6a4a11">Rule f(x)</text><text x="450" y="187" font-size="29" font-weight="700" fill="#6a4a11">2x + 1</text>
+<text x="765" y="135" font-size="19" font-weight="700" fill="#1e5d35">Outputs</text><text x="765" y="176" font-size="25" fill="#1e5d35">1, 3, 5, 7</text>
+<text x="450" y="304" font-size="17" fill="#42526e">Each allowed input has exactly one output.</text>
+</g>
+<path d="M230 183 H350 M340 171 L352 183 L340 195" stroke="#5b6b82" stroke-width="4" fill="none"/>
+<path d="M545 183 H665 M655 171 L667 183 L655 195" stroke="#5b6b82" stroke-width="4" fill="none"/>
+</svg>
