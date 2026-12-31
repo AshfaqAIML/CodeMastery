@@ -1,6 +1,6 @@
 # Data Structures
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89 planned lessons (4 preserved published lessons; 60 completed manuscripts; 25 planned extension lessons). Site status: **COMING SOON** until the complete advanced extension is deliberately published.
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89 planned lessons (4 preserved published lessons; 65 completed manuscripts; 20 planned extension lessons). Site status: **COMING SOON** until the complete advanced extension is deliberately published.
 
 Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and advanced structures used in indexing, storage, spatial search, persistent systems and concurrent software.
 
@@ -14,11 +14,13 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 | Course slug | `data-structures` |
 | Level | beginner-friendly, progressive to advanced |
 | Curriculum | 20 chapters; 89 planned lessons |
-| Current authored content | 15 chapters; 64 learner-facing lesson manuscripts |
+| Current authored content | 16 chapters; 69 learner-facing lessons |
 | Site status | COMING SOON — do not mark published until the full course is intentionally released |
 | Tagline | How data is organised — the heart of computer science. |
 
 **Target learners.** Absolute beginners. Every term is explained on first use. The first 14 chapters establish the core; Chapters 15–20 form the advanced extension.
+
+**Course objectives.** Explain what each structure stores, which operations it supports and what those operations cost. Implement core structures from scratch, select structures for real workloads, and reason about memory and complexity. Extend that understanding to range queries, string indexing, spatial data, persistence, storage engines and concurrent access.
 
 ## Repository Navigation
 
@@ -32,17 +34,21 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 
 ## Current State and How to Continue
 
-The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. The expanded programme contains 20 chapters and 89 planned lessons. Chapter 15 — Advanced Range-Query Structures — is authored with five complete lessons and ten original SVG diagrams. Chapters 16–20 have approved lesson plans in `chapter_outline.md`, but their manuscripts and SVG assets remain planned.
+The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. Chapters 15 and 16 add ten more completed manuscripts, bringing the authored inventory to 69 lessons across 16 chapters. The expanded programme still contains 20 chapters and 89 planned lessons. Chapters 17–20 have approved lesson plans in `chapter_outline.md`, but their manuscripts and SVG assets remain planned.
 
-Do not claim the whole course is complete while any of Chapters 16–20 remain planned. Do not mark the site published merely because Markdown files exist. Website content is controlled by the canonical seed and release pipeline.
+Do not claim the whole course is complete while any of Chapters 17–20 remain planned. Do not mark the site published merely because Markdown files exist. Website content is controlled by the canonical seed and release pipeline.
 
-## Latest Completed Chapter
+## Latest Completed Chapters
 
-**Chapter 15 — Advanced Range-Query Structures** covers interval boundaries, prefix sums, Fenwick trees, segment trees, lazy propagation, sparse tables and workload-based structure selection. Five learner-facing lessons contain Python examples, complexity analysis, exercises, answer guidance, common mistakes, terminology and assessments. Ten original SVG diagrams are embedded with descriptive alt text and relative paths.
+**Chapter 15 — Advanced Range-Query Structures** covers interval boundaries, prefix sums, Fenwick trees, segment trees, lazy propagation, sparse tables and workload-based structure selection. It contains five learner-facing lessons and ten original SVG diagrams.
+
+**Chapter 16 — Advanced String Indexes** covers suffixes, suffix arrays, prefix doubling, binary-search pattern lookup, LCP arrays, Kasai's algorithm, suffix trees, suffix automata and workload-based structure selection. It contains five learner-facing lessons and eleven original SVG diagrams, including a dedicated prefix-doubling visual. The Python examples include direct reference implementations for validation.
 
 ## Visual Upgrade Progress
 
-Chapter 1 has a real-time Three.js guided workbench. Chapter 2 has twelve original SVG diagrams and an interactive Three.js lab for complexity growth, dynamic-array capacity, memory layout and benchmarking. Chapter 3 has fifteen original SVG diagrams and a Three.js lab for indexed operations, shifting, capacity, geometric growth and row-major offsets. Chapter 15 adds ten topic-specific, static SVGs for range boundaries, prefix-sum update costs, Fenwick blocks, segment-tree interval decomposition, lazy tags, sparse-table overlap and structure selection.
+Chapter 1 has a real-time Three.js guided workbench. Chapter 2 has twelve original SVG diagrams and an interactive Three.js lab for complexity growth, dynamic-array capacity, memory layout and benchmarking. Chapter 3 has fifteen original SVG diagrams and a Three.js lab for indexed operations, shifting, capacity, geometric growth and row-major offsets.
+
+Chapter 15 adds ten topic-specific SVGs for range boundaries, prefix-sum update costs, Fenwick blocks, segment-tree interval decomposition, lazy tags, sparse-table overlap and structure selection. Chapter 16 adds eleven visuals for suffix formation, trie/index comparison, suffix ordering, prefix doubling, pattern intervals, LCP values, repeated substrings, suffix-tree compression, suffix-automaton states and workload selection. All these diagrams are static, responsive and dependency-free.
 
 ## Chapter-Generation Instructions
 
@@ -54,7 +60,7 @@ Any future agent generating a chapter **must**:
 4. Write for absolute beginners first, then build toward advanced professional understanding.
 5. Include measurable objectives, prerequisites, step-by-step teaching, worked examples, runnable demonstrations, real-world applications, exercises with answer guidance, common mistakes, a summary, key terminology, knowledge assessment and credible references.
 6. Create original, topic-specific SVGs for major concepts and embed them in the exact lesson where they are taught. Prefer one or more dedicated diagrams per lesson.
-7. Give every SVG a descriptive filename, responsive `viewBox`, accessible `<title>` and `<desc>`, readable labels, a consistent identity and no external dependencies. Add useful alt text and captions; do not leave unreferenced or broken assets.
+7. Give every SVG a descriptive filename, responsive viewBox, accessible `<title>` and `<desc>`, readable labels, a consistent identity and no external dependencies. Add useful alt text and captions; do not leave unreferenced or broken assets.
 8. Use interactive labs only as supplements; static manuscripts and diagrams must remain independently understandable.
 9. Validate frontmatter, sequential IDs, word count, code examples, local links and image references.
 10. Update the canonical publication seed only when a lesson is ready for the website pipeline. Never report planned content as published.
@@ -69,4 +75,4 @@ Choose the diagram type that best explains the concept: memory layout, hierarchy
 
 ### Status Conventions
 
-The four legacy lessons retain their `published` status and content. Completed manuscripts remain `completed`. Chapters 16–20 and their lessons remain `planned` until manuscripts and assets are actually authored, reviewed and validated. File existence alone does not mean a lesson is complete.
+The four legacy lessons retain their `published` status and content. Completed manuscripts remain `completed`. Chapters 17–20 and their lessons remain `planned` until manuscripts and assets are actually authored, reviewed and validated. File existence alone does not mean a lesson is complete.
