@@ -33,6 +33,8 @@ Learners should understand table design, roles, views, and row-level security. T
 
 ## Privacy starts with data minimisation
 
+![Data classification and minimisation](../assets/10-data-classification-and-minimisation.svg)
+
 Data minimisation means collecting and retaining only the information needed for a defined purpose. It is usually safer not to store a sensitive attribute than to store it and rely on access controls forever.
 
 Consider a customer-support application. A support agent may need a customer identifier, name, contact channel, and order status. The agent may not need a full payment-card number, authentication secret, or complete identity document.
@@ -58,6 +60,8 @@ Before adding a column, ask: What purpose requires it? Could a less sensitive va
 A database schema is a privacy decision. Adding a column creates downstream copies and obligations: replicas, exports, reporting tables, backups, and development fixtures may all inherit it.
 
 ## Masking, pseudonymisation, anonymisation, and tokenisation
+
+![Masking, pseudonymisation, and tokenisation](../assets/11-masking-pseudonymisation-tokenisation.svg)
 
 These terms are related but not interchangeable.
 
@@ -118,6 +122,8 @@ Avoid simplistic transformations such as changing only the first name. Combinati
 
 ## Retention and deletion are lifecycle controls
 
+![Retention lifecycle and deletion](../assets/12-retention-lifecycle-and-deletion.svg)
+
 Retention defines how long a record is kept and what happens at the end of that period. “Keep everything forever” increases exposure and makes access, discovery, and incident response harder.
 
 A retention policy should specify the purpose and record category; the event that starts the retention clock; the duration and legal or contractual basis; who can approve exceptions or legal holds; the deletion or de-identification method; how replicas, exports, archives, and backups are handled; and evidence that the process ran.
@@ -157,6 +163,8 @@ A successful DELETE from the primary table does not instantly erase every copy. 
 A deletion policy must define propagation and backup expiry. If a legal hold applies, deletion may need to be suspended for the affected records, with the exception authorised and documented. Do not claim a record has been fully erased until the relevant lifecycle has been addressed.
 
 ## Auditability: evidence of important activity
+
+![Anatomy of an audit event](../assets/13-audit-event-record.svg)
 
 An audit trail helps answer: who performed an action, what happened, when it happened, where or through which application it occurred, and whether it succeeded. Auditability supports investigation and accountability; it does not automatically prove that an action was legitimate.
 
@@ -208,6 +216,8 @@ Database logs should have restricted read access, controlled retention, integrit
 </figure>
 
 ## Make audit evidence trustworthy
+
+![Audit data flow and controls](../assets/14-audit-data-flow-and-controls.svg)
 
 Consider these controls:
 
