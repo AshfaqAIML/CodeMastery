@@ -59,7 +59,9 @@ WHERE batch_id = :'batch_id'
       NULLIF(btrim(source_system), '') IS NULL
       OR NULLIF(btrim(source_order_ref), '') IS NULL
       OR NULLIF(btrim(store_code), '') IS NULL
+      OR NULLIF(btrim(order_status), '') IS NULL
       OR lower(btrim(order_status)) NOT IN ('completed', 'cancelled')
+      OR NULLIF(btrim(currency_code), '') IS NULL
       OR upper(btrim(currency_code)) <> 'INR'
       OR northstar_stage.try_timestamptz(created_at) IS NULL
   )
@@ -103,7 +105,9 @@ WHERE batch_id = :'batch_id'
       OR NULLIF(btrim(source_event_ref), '') IS NULL
       OR NULLIF(btrim(order_source_system), '') IS NULL
       OR NULLIF(btrim(order_source_ref), '') IS NULL
+      OR NULLIF(btrim(event_type), '') IS NULL
       OR lower(btrim(event_type)) NOT IN ('capture', 'refund', 'reversal')
+      OR NULLIF(btrim(event_outcome), '') IS NULL
       OR lower(btrim(event_outcome)) NOT IN ('succeeded', 'failed')
       OR northstar_stage.try_numeric(event_amount) IS NULL
       OR northstar_stage.try_numeric(event_amount) <= 0
