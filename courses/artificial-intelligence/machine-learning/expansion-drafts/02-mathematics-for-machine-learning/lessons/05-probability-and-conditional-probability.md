@@ -237,6 +237,7 @@ These ideas help us interpret model scores responsibly. Always ask what event is
 - **Conditional probability:** The probability of an event given that another event is known.
 - **Independence:** A relationship where knowing one event occurred does not change the probability of the other.
 - **Prior probability:** The probability assigned before considering new evidence.
+- **Base rate:** The proportion of a population with an event or condition before considering new evidence.
 - **Sensitivity:** The proportion of actual positive cases correctly identified as positive.
 - **Specificity:** The proportion of actual negative cases correctly identified as negative.
 - **Calibration:** Agreement between predicted probabilities and observed frequencies.
