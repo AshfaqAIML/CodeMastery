@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 56 lessons are planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 55 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 31 completed manuscripts, three preserved original introductions and 56 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 32 completed manuscripts, three preserved original introductions and 55 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -457,13 +457,7 @@ const subject: any = {
           "estimatedMinutes": 40,
           "order": 2,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/09-multi-user-databases/lessons/02-least-privilege-in-practice.md",
-          "visual": {
-            "filename": "02-least-privilege-permission-matrix.svg",
-            "title": "Least-privilege permission matrix",
-            "description": "A role-to-action matrix distinguishes permitted support and reporting operations from prohibited access to payment data and schema changes."
-          }
+          "sourcePath": "courses/data-science/dbms/chapters/09-multi-user-databases/lessons/02-least-privilege-in-practice.md"
         },
         {
           "slug": "connection-handling",
@@ -1572,7 +1566,7 @@ async function main() {
   if(subject.status!=="COMING_SOON")throw new Error("DBMS must remain COMING_SOON while planned lessons exist.")
   const all=subject.modules.flatMap((chapter:any)=>chapter.tutorials)
   const sourceCount=all.filter((x:any)=>x.sourcePath).length,legacyCount=all.filter((x:any)=>x.legacySlug).length,plannedCount=all.filter((x:any)=>x.planned).length
-  if(subject.modules.length!==22||all.length!==90||sourceCount!==31||legacyCount!==3||plannedCount!==56)
+  if(subject.modules.length!==22||all.length!==90||sourceCount!==32||legacyCount!==3||plannedCount!==55)
     throw new Error("DBMS mapping count failure: "+JSON.stringify({chapters:subject.modules.length,lessons:all.length,sourceCount,legacyCount,plannedCount}))
   const domain=await db.domain.findUnique({where:{slug:"data-science"}})
   if(!domain)throw new Error("Data Science domain missing; run base catalog seed first.")
