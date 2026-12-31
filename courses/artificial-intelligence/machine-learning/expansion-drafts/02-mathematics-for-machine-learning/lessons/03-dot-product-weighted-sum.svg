@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+<title id="title">Dot product as a weighted sum</title>
+<desc id="desc">Three input values 2, 1 and 3 are paired with weights 0.5, 4 and negative 1. Their products are 1, 4 and negative 3, which sum to 2.</desc>
+<rect width="900" height="360" rx="24" fill="#f7f9fc"/>
+<text x="450" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">Dot product: pair, multiply, add</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="210" y="91" font-size="18" font-weight="700" fill="#173f66">Inputs x</text>
+<text x="450" y="91" font-size="18" font-weight="700" fill="#6a4a11">Weights w</text>
+<text x="700" y="91" font-size="18" font-weight="700" fill="#1e5d35">Products</text>
+<g fill="#dceeff" stroke="#3579b8" stroke-width="2"><rect x="140" y="110" width="140" height="55" rx="12"/><rect x="140" y="180" width="140" height="55" rx="12"/><rect x="140" y="250" width="140" height="55" rx="12"/></g>
+<g fill="#fff0d8" stroke="#c58b2b" stroke-width="2"><rect x="380" y="110" width="140" height="55" rx="12"/><rect x="380" y="180" width="140" height="55" rx="12"/><rect x="380" y="250" width="140" height="55" rx="12"/></g>
+<g fill="#dff4e5" stroke="#368650" stroke-width="2"><rect x="630" y="110" width="140" height="55" rx="12"/><rect x="630" y="180" width="140" height="55" rx="12"/><rect x="630" y="250" width="140" height="55" rx="12"/></g>
+<g font-size="24" font-weight="700"><text x="210" y="146" fill="#173f66">2</text><text x="210" y="216" fill="#173f66">1</text><text x="210" y="286" fill="#173f66">3</text><text x="450" y="146" fill="#6a4a11">0.5</text><text x="450" y="216" fill="#6a4a11">4</text><text x="450" y="286" fill="#6a4a11">-1</text><text x="700" y="146" fill="#1e5d35">1</text><text x="700" y="216" fill="#1e5d35">4</text><text x="700" y="286" fill="#1e5d35">-3</text></g>
+<text x="450" y="338" font-size="21" font-weight="700" fill="#172b4d">1 + 4 - 3 = 2</text>
+</g>
+<g stroke="#77869a" stroke-width="2"><path d="M285 137 H370 M358 125 L372 137 L358 149" fill="none"/><path d="M525 137 H620 M608 125 L622 137 L608 149" fill="none"/><path d="M285 207 H370 M358 195 L372 207 L358 219" fill="none"/><path d="M525 207 H620 M608 195 L622 207 L608 219" fill="none"/><path d="M285 277 H370 M358 265 L372 277 L358 289" fill="none"/><path d="M525 277 H620 M608 265 L622 277 L608 289" fill="none"/></g>
+</svg>
