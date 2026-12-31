@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (75 authored: 3 published and 72 completed; 17 lessons planned across Chapters 20–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (79 authored: 3 published and 76 completed; 13 lessons planned across Chapters 21–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -407,7 +407,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/20-transactions-and-concurrency-essentials`
 - **Purpose:** Coordinate simultaneous database work with transaction boundaries, isolation levels, row locks, and retry-safe writes.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. Transaction Boundaries and Savepoints
   - 2. Isolation Levels and Concurrent Reads
@@ -526,4 +526,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **19 chapters / 75 lesson files** (3 published, 72 completed). Planned: **4 chapters / 17 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **20 chapters / 79 lesson files** (3 published, 76 completed). Planned: **3 chapters / 13 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
