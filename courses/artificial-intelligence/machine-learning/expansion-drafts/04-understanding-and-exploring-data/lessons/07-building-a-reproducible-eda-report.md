@@ -47,6 +47,10 @@ A concise report can use the following structure:
 
 ![An EDA report turns a question, dataset checks and charts into findings and next steps.](./07-eda-report-structure.svg)
 
+The report should be generated from documented inputs and a repeatable script, with the charts and notes saved as project outputs.
+
+![A reproducible EDA pipeline records the source, code, analysis, outputs and report.](./07-reproducible-eda-pipeline.svg)
+
 ## Use a clearly labelled synthetic dataset
 
 The code below generates fictional shop orders. The dataset is synthetic: no real shop, customer or transaction is being described. Its purpose is to provide repeatable data for a complete EDA workflow.
