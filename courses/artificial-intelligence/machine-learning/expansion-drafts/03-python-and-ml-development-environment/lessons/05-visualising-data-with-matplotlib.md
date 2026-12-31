@@ -127,13 +127,14 @@ north = [18, 20, 22, 23, 24, 25, 28, 39]
 south = [14, 16, 18, 19, 20, 21, 22, 24]
 
 fig, ax = plt.subplots()
-ax.boxplot([north, south], tick_labels=["North", "South"])
+ax.boxplot([north, south])
+ax.set_xticks([1, 2], ["North", "South"])
 ax.set_title("Delivery time by region")
 ax.set_ylabel("Delivery time (minutes)")
 plt.show()
 ~~~
 
-Some older Matplotlib releases use the keyword `labels` where current releases use `tick_labels`. Check the documentation for the version installed in your environment if this line raises a keyword error. The statistical interpretation is unchanged.
+The explicit tick positions and labels are set separately so the example works across a wider range of Matplotlib releases.
 
 A point displayed beyond a whisker is not automatically a bad record. Investigate it before deciding what to do.
 
