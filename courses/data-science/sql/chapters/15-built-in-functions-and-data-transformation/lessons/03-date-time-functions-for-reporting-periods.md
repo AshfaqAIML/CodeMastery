@@ -126,7 +126,18 @@ SELECT
         AS quarter_start;
 ~~~
 
-For a report, use DATE_TRUNC to create a stable grouping key:
+For a report, use DATE_TRUNC to create a stable grouping key. When the source is TIMESTAMPTZ, pass the business reporting zone explicitly if it differs from the session TimeZone:
+
+~~~sql
+SELECT
+    DATE_TRUNC(
+        'month',
+        TIMESTAMPTZ '2026-12-31 20:00:00+00',
+        'Asia/Kolkata'
+    ) AS kolkata_month_start;
+~~~
+
+The instant is after midnight on January 1 in Kolkata, so this returns the start of the January reporting month in that zone.
 
 ~~~sql
 WITH sample_orders(created_at, order_total) AS (
