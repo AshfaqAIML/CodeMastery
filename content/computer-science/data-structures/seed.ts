@@ -752,6 +752,21 @@ const subject = {
         {"slug":"r-trees-and-bounding-rectangles","title":"R-Trees and Bounding Rectangles","summary":"Trace R-tree window search, minimum bounding rectangles and exact candidate refinement.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/04-r-trees-and-bounding-rectangles.md"},
         {"slug":"spatial-index-selection","title":"Spatial Index Selection and Case Studies","summary":"Compare spatial indexes by geometry, dimensionality, selectivity, update rate and memory.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/05-spatial-index-selection.md"}
       ]
+    },
+    {
+      "slug": "chapter-18",
+      "title": "Chapter 18 — Persistent and Immutable Data Structures",
+      "summary": "Five lessons covering immutability, version histories, persistent stacks, path copying, persistent segment trees and memory retention.",
+      "order": 18,
+      "difficulty": "advanced",
+      "estimatedMinutes": 235,
+      "tutorials": [
+        {"slug":"mutation-immutability-and-versions","title":"Mutation, Immutability and Versions","summary":"Distinguish mutation, immutable values, structural sharing, partial persistence and full persistence.","difficulty":"advanced","estimatedMinutes":40,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/01-mutation-immutability-and-versions.md"},
+        {"slug":"persistent-linked-structures","title":"Persistent Linked Structures and Stacks","summary":"Implement an immutable linked stack whose push and pop operations return new versions.","difficulty":"advanced","estimatedMinutes":45,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/02-persistent-linked-structures.md"},
+        {"slug":"path-copying-in-trees","title":"Path Copying in Search Trees","summary":"Use immutable BST nodes to rebuild the changed search path while sharing untouched subtrees.","difficulty":"advanced","estimatedMinutes":50,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/03-path-copying-in-trees.md"},
+        {"slug":"persistent-segment-trees","title":"Persistent Segment Trees","summary":"Build historical range-sum versions through immutable point updates and path copying.","difficulty":"advanced","estimatedMinutes":55,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/04-persistent-segment-trees.md"},
+        {"slug":"version-lifetimes-and-trade-offs","title":"Version Lifetimes and Engineering Trade-offs","summary":"Estimate retained memory and define version-root lifetime, garbage collection and persistence trade-offs.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/05-version-lifetimes-and-trade-offs.md"}
+      ]
     }
   ]
 }
@@ -958,8 +973,8 @@ async function main() {
   })
   const moduleCount = await db.module.count({ where: { subjectId: subjectRecord.id } })
   const expectedCount = subject.modules.reduce((total, item) => total + item.tutorials.length, 0)
-  if (expectedCount !== 74 || moduleCount < 17 || publishedCount < 74) {
-    throw new Error("Publication verification failed: expected 74 published lessons across at least 17 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
+  if (expectedCount !== 79 || moduleCount < 18 || publishedCount < 79) {
+    throw new Error("Publication verification failed: expected 79 published lessons across at least 18 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
   }
 
   console.log("Data Structures seed completed.")

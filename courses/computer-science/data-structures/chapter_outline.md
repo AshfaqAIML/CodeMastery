@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 70 completed manuscripts; 15 planned extension lessons).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 75 completed manuscripts; 10 planned extension lessons).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -399,18 +399,18 @@ The original 14 chapters form the preserved core track. Six new chapters extend 
 
 ### Chapter 18 — Persistent and Immutable Data Structures
 
-- **Directory:** `chapters/18-persistent-and-immutable-structures` · **Difficulty:** advanced · **Time:** 6–8 hours · **Status:** planned.
+- **Directory:** `chapters/18-persistent-and-immutable-structures` · **Difficulty:** advanced · **Time:** 6–8 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
 - **Purpose/dependencies:** Preserve historical states by structural sharing; builds on linked structures and trees (Chapters 4, 7, 8 and 15).
 - **Objectives/concepts:** Immutability, partial/full persistence, structural sharing, path copying, version roots, persistent stacks and segment trees, snapshots, garbage collection and memory growth.
 - **Lessons:**
-  1. **Mutation, Immutability and Versions** — Compare in-place changes with retained versions; inspect undo/snapshot use cases. Visuals: mutable/persistent state; version timeline.
-  2. **Persistent Linked Structures** — Prepend nodes while sharing the unchanged tail; implement a persistent stack. Visuals: list sharing; stack versions.
-  3. **Path Copying in Trees** — Copy only the changed root path; count new nodes and reused subtrees. Visuals: path-copy process; shared subtrees.
-  4. **Persistent Segment Trees** — Retain old roots and query historical versions. Exercise: compare old and updated range sums. Visuals: persistent roots; historical query.
-  5. **Version Lifetimes and Engineering Trade-offs** — Estimate retained memory and discuss garbage collection. Visuals: version retention; persistence use cases.
-- **Practical/assessment:** Build immutable stack and path-copy tree; test old-version correctness and memory reasoning.
-- **Visual asset index:** Ten SVGs planned, two per lesson, for versions, sharing, path copying, history and retention.
-- **Expected competency:** Implement a simple persistent structure and explain its memory cost.
+  1. [Mutation, Immutability and Versions](./chapters/18-persistent-and-immutable-structures/lessons/01-mutation-immutability-and-versions.md) — Compare mutation, immutable updates and persistence; distinguish partial and full persistence. Visuals: mutation comparison; version timeline.
+  2. [Persistent Linked Structures and Stacks](./chapters/18-persistent-and-immutable-structures/lessons/02-persistent-linked-structures.md) — Implement push, pop and peek with an immutable linked stack. Visuals: list sharing; stack versions.
+  3. [Path Copying in Search Trees](./chapters/18-persistent-and-immutable-structures/lessons/03-path-copying-in-trees.md) — Rebuild only the changed search path and share untouched subtrees. Visuals: path-copy process; retained roots.
+  4. [Persistent Segment Trees](./chapters/18-persistent-and-immutable-structures/lessons/04-persistent-segment-trees.md) — Retain old roots and query historical range sums after point updates. Visuals: persistent update; historical range query.
+  5. [Version Lifetimes and Engineering Trade-offs](./chapters/18-persistent-and-immutable-structures/lessons/05-version-lifetimes-and-trade-offs.md) — Estimate memory growth, reachability and version-retention policies. Visuals: retained roots; design trade-offs.
+- **Practical/assessment:** Build a persistent stack and path-copy tree or segment tree; test old-version correctness and explain memory cost.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for mutation, version graphs, list sharing, path copying, historical range queries and retained memory.
+- **Expected competency:** Implement a persistent structure and explain its allocation, sharing and memory-lifetime behaviour.
 
 ### Chapter 19 — External-Memory and Storage-Engine Structures
 
@@ -510,4 +510,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 17 authored chapters and 74 lessons (4 preserved published lessons plus 70 completed manuscripts). Chapters 18–20 contain 15 planned lessons awaiting manuscripts and visual assets.
+> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 18 authored chapters and 79 lessons (4 preserved published lessons plus 75 completed manuscripts). Chapters 19–20 contain 10 planned lessons awaiting manuscripts and visual assets.
