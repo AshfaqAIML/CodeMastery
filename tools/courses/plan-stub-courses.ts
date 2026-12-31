@@ -34,7 +34,7 @@ import { subjectsPart1 } from "../../prisma/seed-subjects-1"
 import { subjectsPart2 } from "../../prisma/seed-subjects-2"
 import { subjectsPart3 } from "../../prisma/seed-subjects-3"
 import { subjectsPart4 } from "../../prisma/seed-subjects-4"
-import type { PlannedCourse, PlannedChapter } from "./curricula/types"
+import type { PlannedCourse, PlannedChapter, PlannedLesson } from "./curricula/types"
 import { artificialIntelligence } from "./curricula/artificial-intelligence"
 import { backendSystems } from "./curricula/backend-systems"
 import { cloudDevops } from "./curricula/cloud-devops"
@@ -151,11 +151,11 @@ function validateCourse(course: PlannedCourse, domain: string) {
 // ---------- build the design model ----------
 type LessonModel = {
   no: number; title: string; scope: string; slug: string; file: string
-  published: boolean; seed?: SeedTutorial; chapterTitle: string
+  published: boolean; seed?: SeedTutorial; chapterTitle: string; spec: PlannedLesson
 }
 type ChapterModel = {
   no: number; title: string; slugDir: string; purpose: string; concepts: string[]
-  activities: string; difficulty: string; lessons: LessonModel[]; publishedCount: number
+  activities: string; difficulty: string; estimatedMinutes: number; objectives: string[]; lessons: LessonModel[]; publishedCount: number
 }
 type CourseModel = {
   slug: string; id: string; domain: string; name: string; tagline: string
@@ -178,13 +178,15 @@ function buildCourse(course: PlannedCourse, domain: string): CourseModel {
       return {
         no: li + 1, title: l.t, scope: l.s, slug: lslug,
         file: `lessons/${pad2(li + 1)}-${lslug}.md`,
-        published: !!seedT, seed: seedT, chapterTitle: ch.title,
+        published: !!seedT, seed: seedT, chapterTitle: ch.title, spec: l,
       }
     })
     return {
       no: ci + 1, title: ch.title, slugDir: `${pad2(ci + 1)}-${kebab(ch.title)}`,
       purpose: ch.purpose, concepts: ch.concepts, activities: ch.activities,
-      difficulty: difficultyFor(ci, course.chapters.length), lessons,
+      difficulty: ch.difficulty ?? difficultyFor(ci, course.chapters.length),
+      estimatedMinutes: ch.estimatedMinutes ?? lessons.length * 40 + 30,
+      objectives: ch.objectives ?? lessons.map((l) => l.scope), lessons,
       publishedCount: lessons.filter((l) => l.published).length,
     }
   })
@@ -316,6 +318,7 @@ function chapterFile(c: CourseModel, ch: ChapterModel): string {
   L.push(`course_id: ${c.id}`)
   L.push(`status: ${status}`)
   L.push(`difficulty: "${ch.difficulty}"`)
+  L.push(`estimated_minutes: ${ch.estimatedMinutes}`)
   L.push(`order: ${ch.no}`)
   L.push("---")
   L.push("")
