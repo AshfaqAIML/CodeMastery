@@ -12,6 +12,16 @@ tags: [sql, postgresql, bill-of-materials, graph, recursive-cte, aggregation]
 
 # Bill of Materials and Graph-Like SQL Queries
 
+![12 bom graph and edges](../assets/12-bom-graph-and-edges.svg)
+
+![13 bom quantity multiplication](../assets/13-bom-quantity-multiplication.svg)
+
+![14 aggregate requirements across paths](../assets/14-aggregate-requirements-across-paths.svg)
+
+![15 bom cycle validation](../assets/15-bom-cycle-validation.svg)
+
+![16 versioned bom costing](../assets/16-versioned-bom-costing.svg)
+
 ## Why This Lesson Matters
 
 A bill of materials (BOM) describes which components are needed to build a product. A bicycle may require a frame, two wheels, a chain, and a handlebar assembly. Each wheel may itself contain a rim, spokes, hub, and tyre. A component can be reused in several assemblies, so the structure is not always a simple tree.
