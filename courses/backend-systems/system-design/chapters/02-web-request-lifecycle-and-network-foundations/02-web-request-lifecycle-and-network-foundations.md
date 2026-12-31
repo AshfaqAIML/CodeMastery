@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH02
 chapter_number: 2
 title: "The Web Request Lifecycle and Network Foundations"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Beginner"
 estimated_minutes: 210
@@ -18,72 +18,32 @@ Follow requests from browser through DNS, transport, TLS, HTTP, proxies and back
 
 ## Why This Chapter Matters
 
-Network behavior is hidden in many diagrams, yet real latency and partial failure occur between components.
+Network behavior is hidden in many diagrams, yet real latency and partial failure occur between components. A backend cannot be designed or diagnosed well if the network path is treated as an invisible pipe.
 
 ## Course Connection and Prerequisites
 
-Builds on Chapter 1. Any specialist term needed from earlier material is identified and briefly recapped in its lesson.
+Builds on Chapter 1. Learners should know the terms client, server, system boundary, component, interface, request and response. Specialist terms are introduced in the relevant lesson.
 
 ## Learning Objectives
 
 - Trace a request from URL to response.
-- Explain DNS, IP, ports, TCP, TLS and HTTP roles.
+- Explain DNS, IP, ports, TCP, TLS, HTTP and the role of QUIC in HTTP/3.
 - Locate connection and request latency contributors.
 - Read HTTP exchanges and diagnose network failures.
+- Create a latency budget and justify bounded timeout/retry behavior.
 
-## Lesson Index and Concept Coverage
+## Lesson Index
 
-### Lesson 1 — The End-to-End Request Lifecycle
-
-Trace how a browser reaches a backend and receives a response, including DNS, secure connection, routing and processing.
-
-**Concepts:** URL parsing and DNS lookup; connection setup and TLS; edge routing and reverse proxy; application processing and response.
-
-**Worked example:** Trace a product-detail request and mark which stages may use caches.
-
-**Practical activity:** Create a login-request sequence diagram with four possible failure points.
-
-**Misconceptions to address:** Assume DNS points to a permanent machine.; Forget the response path.
-
-### Lesson 2 — DNS, Addressing, Ports and Transport
-
-Explain how names become network destinations and transport connections reach the right service.
-
-**Concepts:** DNS records and recursive resolution; IP addressing and routing; ports and sockets; TCP handshake, retransmission and timeout.
-
-**Worked example:** Diagnose a service reachable by IP but not hostname, then a reachable host with a closed port.
-
-**Practical activity:** Draw DNS-to-TCP path for an API endpoint and label each stage.
-
-**Misconceptions to address:** Confuse DNS with app routing.; Treat open TCP as application health.
-
-### Lesson 3 — HTTP, HTTPS and the Request/Response Contract
-
-Teach methods, resources, headers, bodies and status codes, then explain TLS protection.
-
-**Concepts:** methods, paths and query strings; headers and message bodies; status-code families and errors; TLS certificates and encrypted transport.
-
-**Worked example:** Compare GET /products/42 with POST /orders and interpret expected responses.
-
-**Practical activity:** Write HTTP examples for create, read and invalid-input operations.
-
-**Misconceptions to address:** Use success codes for every outcome.; Assume HTTPS authorises a user.
-
-### Lesson 4 — Latency, Connections and Network Failure
-
-Connect network behavior to perceived latency and teach connection reuse and safe timeout/retry policies.
-
-**Concepts:** DNS and connection setup; round-trip time and bandwidth; keep-alive and pooling; timeouts, resets and packet loss.
-
-**Worked example:** Estimate the cost of three serial downstream calls on a user-facing request.
-
-**Practical activity:** Create a latency budget for a profile page and assign a limit to each hop.
-
-**Misconceptions to address:** Set unlimited timeouts.; Retry every error immediately.
+| Lesson | Title | Core coverage | Status |
+|---|---|---|---|
+| 1 | The End-to-End Request Lifecycle | URL parsing, DNS, connections, TLS, edge routing, reverse proxies, application processing, response path and caches | in-progress |
+| 2 | DNS, Addressing, Ports and Transport | DNS hierarchy and records, TTL, IPv4/IPv6, routing, ports, sockets, TCP handshake, retransmission and UDP/QUIC | in-progress |
+| 3 | HTTP, HTTPS and the Request/Response Contract | Methods, paths, query strings, headers, bodies, status codes, TLS certificates and HTTP versions | in-progress |
+| 4 | Latency, Connections and Network Failure | RTT, bandwidth, throughput, latency budget, serial/parallel calls, connection reuse, timeouts, retries and partial failures | in-progress |
 
 ## Practical Project
 
-Annotate browser request path from DNS to application server and mark failure boundaries.
+Annotate a browser request path from URL parsing to DNS and transport, TLS, edge routing and application processing. Show the response path and mark failure boundaries. Produce a latency budget for the request and justify one timeout/retry policy.
 
 ## Chapter Assessment
 
@@ -93,10 +53,10 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 
 | Topic | Lesson | SVG Filename | Visual Purpose |
 |---|---|---|---|
-| The End-to-End Request Lifecycle | 1 | [01-the-end-to-end-request-lifecycle.svg](./assets/svg/01-the-end-to-end-request-lifecycle.svg) | A sequence from browser and DNS through secure connection and application to response. |
-| DNS, Addressing, Ports and Transport | 2 | [02-dns-addressing-ports-and-transport.svg](./assets/svg/02-dns-addressing-ports-and-transport.svg) | A domain name becomes an IP-and-port endpoint and established TCP connection. |
-| HTTP, HTTPS and the Request/Response Contract | 3 | [03-http-https-and-the-request-response-contract.svg](./assets/svg/03-http-https-and-the-request-response-contract.svg) | HTTP message semantics compared with TLS transport protection. |
-| Latency, Connections and Network Failure | 4 | [04-latency-connections-and-network-failure.svg](./assets/svg/04-latency-connections-and-network-failure.svg) | A request timeline decomposes lookup, connection, transfer and processing time. |
+| The End-to-End Request Lifecycle | 1 | [01-the-end-to-end-request-lifecycle.svg](./assets/svg/01-the-end-to-end-request-lifecycle.svg) | Browser, DNS, transport/TLS, edge, application, data dependency and response path. |
+| DNS, Addressing, Ports and Transport | 2 | [02-dns-addressing-ports-and-transport.svg](./assets/svg/02-dns-addressing-ports-and-transport.svg) | DNS hierarchy, cached answer, IP/port endpoint and TCP handshake. |
+| HTTP, HTTPS and the Request/Response Contract | 3 | [03-http-https-and-the-request-response-contract.svg](./assets/svg/03-http-https-and-the-request-response-contract.svg) | HTTP request and response structures inside a TLS-protected channel. |
+| Latency, Connections and Network Failure | 4 | [04-latency-connections-and-network-failure.svg](./assets/svg/04-latency-connections-and-network-failure.svg) | Cold request latency budget, serial versus parallel downstream work and failure controls. |
 
 ## Chapter Completion Requirements
 
@@ -105,4 +65,8 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status at in-progress until review and validation are complete; use completed only after checks pass and published only after website verification.
+
+## Status
+
+The four learner-facing manuscripts and topic-specific SVGs have been drafted. This chapter remains unpublished and requires subject-matter review, XML/rendered SVG inspection, Markdown/frontmatter/link validation, repository checks and course-preview verification.

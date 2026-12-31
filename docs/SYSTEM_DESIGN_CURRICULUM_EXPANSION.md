@@ -6,14 +6,15 @@
 
 ## Preservation
 
-The existing live edition contained one published chapter and 18 lesson manuscripts. The original chapter plan and 18 source manuscripts are preserved under `courses/backend-systems/system-design/legacy/`. Their content bodies are unchanged. The deployment seed and course JSON under `content/backend-systems/system-design/` are not modified. This is a curriculum-specification update, not a live-site publication.
+The existing live edition contained one published chapter and 18 lesson manuscripts. The original chapter plan and 18 source manuscripts are preserved under `courses/backend-systems/system-design/legacy/`. The deployment seed and course JSON under `content/backend-systems/system-design/` are not modified. This is a curriculum-specification and manuscript-writing update, not a live-site publication.
 
 ## Revised curriculum
 
-- Expanded chapters: **22** (within 18–25).
+- Expanded chapters: **22**.
 - Planned lesson specifications: **88** (four per chapter).
-- Original SVG assets created: **88** (one per lesson).
+- Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
+- New learner-facing manuscripts drafted: **8** (Chapters 1 and 2).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -46,52 +47,35 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 
 - Chapter plans contain overview, rationale, prerequisites, objectives, lesson index, project, assessment and visual index.
 - Lesson specifications contain summary, objectives, topic coverage, teaching sequence, worked example, activity, misconceptions, knowledge checks and outcome.
-- Each lesson has a dedicated SVG referenced by the lesson and chapter index.
-- Chapter 1's four diagrams were refreshed to show its actual teaching concepts: system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
-- Four Chapter 1 lesson manuscripts now include verified further-reading links to primary architecture, software-quality and reliability references.
-- 84 remaining lesson specifications use `status: planned`; four Chapter 1 manuscripts use `status: in-progress` and `published: false`.
+- Each lesson has a dedicated SVG referenced by its lesson and chapter asset table.
+- Chapter 1's four diagrams were refreshed to show system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
+- Chapter 2's four diagrams were refreshed to show the complete request journey, DNS resolution and transport, HTTP/TLS message contract, and latency decomposition.
+- Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
+- Chapter 2 manuscripts contain references to IETF RFCs for URI syntax, DNS, TCP, HTTP semantics and versions, TLS, QUIC and the IANA port registry.
+- Eight learner-facing manuscripts now use `status: in-progress` and `published: false`; the other 80 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
-## Validation summary generated
+## Chapter 2 manuscript production
 
-- Chapters: 22.
-- Lesson specifications: 88.
-- SVG assets: 88.
-- IDs: sequential `SYSTEM-DESIGN-CHnn-Lnn`.
-- New assets are referenced from matching lesson files and chapter asset tables.
-- Existing seed, JSON, live website payload and unrelated courses remain unchanged.
+Four complete learner-facing drafts have been authored under `chapters/02-web-request-lifecycle-and-network-foundations/lessons/`:
+
+1. **The End-to-End Request Lifecycle** — URL parsing, DNS, transport/TLS, edge routing, reverse proxies, application processing, response path and cache layers.
+2. **DNS, Addressing, Ports and Transport** — resolver hierarchy, record types and TTL, IP addressing, routing, ports, sockets, TCP handshake and retransmission, UDP and QUIC.
+3. **HTTP, HTTPS and the Request/Response Contract** — methods, paths, query strings, headers, bodies, status codes, TLS certificates, trust boundaries and HTTP/1.1, HTTP/2 and HTTP/3.
+4. **Latency, Connections and Network Failure** — latency decomposition, RTT, bandwidth, throughput, TTFB, percentiles, connection reuse, serial/parallel calls, deadlines, timeouts and safe retries.
+
+Each manuscript contains learning objectives, detailed beginner explanations, worked examples, a practical activity, common misconceptions, knowledge checks with answer guidance, expected competency, a glossary and further reading. Each embeds its matching dedicated SVG.
 
 ## Manual repository validation still required
 
-1. Run repository Markdown/frontmatter validators and build/type checks.
-2. Parse all SVGs with an XML parser and render representative files at desktop/mobile widths.
-3. Verify relative Markdown links, image paths, IDs and chapter/lesson counts.
-4. Review technical diagrams/specifications for correctness and legibility.
+1. Parse all four Chapter 2 SVGs as XML and render representative files at desktop and mobile widths.
+2. Run repository Markdown/frontmatter validators, build/type checks and tests.
+3. Verify relative Markdown links, image paths, IDs, chapter and lesson counts.
+4. Review technical diagrams, protocols and examples for correctness and legibility.
 5. Verify importer and course-page behavior in preview before seeding.
 6. Publish expanded content only in a separate reviewed integration after complete manuscripts exist.
 
-## Remaining work
+## Publication boundary
 
-This branch now contains four Chapter 1 learner-facing manuscripts in progress; the other 84 lesson files remain specifications. It does not publish the expanded edition or modify the live deployment seed. The latest Chapter 1 commit had no GitHub Actions workflow runs or status checks returned.
-
-
-## Chapter 1 manuscript production update
-
-- Four full learner-facing manuscripts have now been authored under `chapters/01-foundations-of-system-design/lessons/`.
-- The four lesson frontmatter statuses are `in-progress`; all remain unpublished.
-- Each learner-facing manuscript embeds its dedicated SVG with descriptive alt text and a figure caption.
-- The chapter overview status is `in-progress`.
-- Existing SVG assets are linked from the corresponding manuscript.
-- `docs/SYSTEM_DESIGN_PROGRESS.md` records the chapter frontier and outstanding QA.
-
-The drafts include detailed definitions, beginner-focused explanations, worked examples, practical activities, answer guidance, misconceptions and terminology. They still require subject-matter review, XML/render validation, repository checks and preview integration. No deployment seed was changed.
-
-
-## Chapter 1 source and visual checks
-
-- The four lesson manuscripts contain 13,146 words in total (3,703; 3,123; 2,858; and 3,462 words respectively) and each includes objectives, detailed explanations, examples, practical work, knowledge checks, answer guidance and terminology.
-- Official further-reading links were added: the C4 model documentation, ISO/IEC 25010:2023 and the Google SRE introduction.
-- All four Chapter 1 SVGs were refreshed with lesson-specific labels and descriptions. Source inspection confirms a responsive `viewBox`, accessible `title` and `desc`, a closing SVG element and no script element.
-- The four lesson files remain `in-progress` and `published: false`. The chapter overview and progress tracker also remain `in-progress`.
-- Full XML parsing, browser rendering, subject-matter review, repository-native checks and preview integration remain outstanding.
+The live seed, course JSON and the original 18-lesson live edition remain unchanged. New manuscripts are drafts only. No automatic deployment or publication is claimed.

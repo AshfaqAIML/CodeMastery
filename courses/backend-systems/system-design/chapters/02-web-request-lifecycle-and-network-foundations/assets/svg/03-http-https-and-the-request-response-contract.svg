@@ -1,23 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 2.3: HTTP, HTTPS and the Request/Response Contract</title><desc id="d">HTTP message semantics compared with TLS transport protection.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 02 / LESSON 03</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">HTTP, HTTPS and the Request/Response Contract</text>
-<rect x="55" y="130" width="400" height="140" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="255" y="160" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION A</text>
-<text x="255" y="196" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">HTTP semantics</text>
-<text x="255" y="253" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Mechanism / benefit</text>
-<rect x="485" y="130" width="400" height="140" rx="18" fill="#E7F4F0" stroke="#71A99B" stroke-width="2"/>
-<text x="685" y="160" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION B</text>
-<text x="685" y="196" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">TLS encryption</text>
-<text x="685" y="253" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Use / trade-off</text>
-<rect x="55" y="300" width="400" height="140" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="255" y="330" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION C</text>
-<text x="255" y="366" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">Certificate identity</text>
-<text x="255" y="423" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Mechanism / benefit</text>
-<rect x="485" y="300" width="400" height="140" rx="18" fill="#E7F4F0" stroke="#71A99B" stroke-width="2"/>
-<text x="685" y="330" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION D</text>
-<text x="685" y="366" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">HTTPS connection</text>
-<text x="685" y="423" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Use / trade-off</text>
-<rect x="165" y="484" width="630" height="30" rx="10" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="480" y="505" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#10243A">Select by workload, correctness and operating cost</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">HTTP message semantics compared with TLS transport protection.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">HTTP, HTTPS and the Request/Response Contract</title>
+<desc id="desc">A structured HTTP request contains a method, path, headers and optional body. TLS protects the communication channel and presents a certificate for server identity validation. The server returns a status code, headers and optional body. HTTPS does not itself authorise a user.</desc>
+<defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315B7D"/></marker><style>.t{font:700 26px Arial,sans-serif;fill:#fff}.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.arr{stroke:#315B7D;stroke-width:3;fill:none;marker-end:url(#a3)}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/>
+<rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 02 / LESSON 03</text>
+<text x="58" y="85" class="t">HTTP, HTTPS and the Request/Response Contract</text>
+
+<rect x="48" y="145" width="330" height="355" rx="18" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/>
+<text x="213" y="181" text-anchor="middle" class="h">HTTP request</text>
+<rect x="75" y="206" width="276" height="62" rx="10" fill="#fff" stroke="#6F91B7"/>
+<text x="213" y="231" text-anchor="middle" class="h">Method + target</text>
+<text x="213" y="253" text-anchor="middle" class="b">POST /v1/orders</text>
+<rect x="75" y="284" width="276" height="84" rx="10" fill="#fff" stroke="#6F91B7"/>
+<text x="213" y="312" text-anchor="middle" class="h">Headers</text>
+<text x="213" y="337" text-anchor="middle" class="b">Content-Type, Accept</text>
+<text x="213" y="357" text-anchor="middle" class="b">Authorization, Cache-Control</text>
+<rect x="75" y="384" width="276" height="88" rx="10" fill="#fff" stroke="#6F91B7"/>
+<text x="213" y="414" text-anchor="middle" class="h">Optional body</text>
+<text x="213" y="442" text-anchor="middle" class="b">JSON product + quantity</text>
+
+<rect x="428" y="145" width="344" height="355" rx="18" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/>
+<text x="600" y="181" text-anchor="middle" class="h">TLS-protected channel</text>
+<rect x="464" y="211" width="272" height="100" rx="12" fill="#fff" stroke="#6AA997"/>
+<text x="600" y="242" text-anchor="middle" class="h">Certificate validation</text>
+<text x="600" y="270" text-anchor="middle" class="b">Does this endpoint match</text>
+<text x="600" y="291" text-anchor="middle" class="b">the expected host identity?</text>
+<rect x="464" y="329" width="272" height="135" rx="12" fill="#fff" stroke="#6AA997"/>
+<text x="600" y="361" text-anchor="middle" class="h">Protects traffic</text>
+<text x="600" y="391" text-anchor="middle" class="b">Confidentiality</text>
+<text x="600" y="416" text-anchor="middle" class="b">Integrity</text>
+<text x="600" y="441" text-anchor="middle" class="b">Server authentication</text>
+<path d="M378 319 H420" class="arr"/><path d="M772 319 H812" class="arr"/>
+
+<rect x="822" y="145" width="330" height="355" rx="18" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/>
+<text x="987" y="181" text-anchor="middle" class="h">HTTP response</text>
+<rect x="849" y="206" width="276" height="62" rx="10" fill="#fff" stroke="#C39A5F"/>
+<text x="987" y="231" text-anchor="middle" class="h">Status code</text>
+<text x="987" y="253" text-anchor="middle" class="b">201 Created</text>
+<rect x="849" y="284" width="276" height="84" rx="10" fill="#fff" stroke="#C39A5F"/>
+<text x="987" y="312" text-anchor="middle" class="h">Headers</text>
+<text x="987" y="338" text-anchor="middle" class="b">Content-Type, Location</text>
+<rect x="849" y="384" width="276" height="88" rx="10" fill="#fff" stroke="#C39A5F"/>
+<text x="987" y="414" text-anchor="middle" class="h">Optional body</text>
+<text x="987" y="442" text-anchor="middle" class="b">Created order representation</text>
+
+<rect x="50" y="530" width="1100" height="105" rx="16" fill="#102A43"/>
+<text x="600" y="564" text-anchor="middle" style="font:700 19px Arial,sans-serif;fill:#fff">TLS protects the channel; the application still checks identity and permission.</text>
+<text x="600" y="594" text-anchor="middle" style="font:15px Arial,sans-serif;fill:#D0E5EF">401: credentials missing or invalid   •   403: operation forbidden   •   5xx: server-side handling failure</text>
+<text x="600" y="617" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#D0E5EF">HTTP/1.1 and HTTP/2 commonly use TCP; HTTP/3 uses QUIC over UDP.</text>
+<text x="600" y="675" text-anchor="middle" class="s">Request and response semantics are separate from the security properties of the transport.</text>
 </svg>

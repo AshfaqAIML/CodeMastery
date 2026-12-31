@@ -1,24 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 2.2: DNS, Addressing, Ports and Transport</title><desc id="d">A domain name becomes an IP-and-port endpoint and established TCP connection.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 02 / LESSON 02</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">DNS, Addressing, Ports and Transport</text>
-<rect x="50" y="230" width="156" height="120" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<circle cx="128" cy="220" r="13" fill="#7293B8"/>
-<text x="128" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Domain name</text>
-<line x1="206" y1="290" x2="226" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="226" y="230" width="156" height="120" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<circle cx="304" cy="220" r="13" fill="#71A99B"/>
-<text x="304" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">DNS resolver</text>
-<line x1="382" y1="290" x2="402" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="402" y="230" width="156" height="120" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<circle cx="480" cy="220" r="13" fill="#C19A5D"/>
-<text x="480" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">IP address</text>
-<line x1="558" y1="290" x2="578" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="578" y="230" width="156" height="120" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<circle cx="656" cy="220" r="13" fill="#947DB2"/>
-<text x="656" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Destination port</text>
-<line x1="734" y1="290" x2="754" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="754" y="230" width="156" height="120" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<circle cx="832" cy="220" r="13" fill="#C17A7A"/>
-<text x="832" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">TCP connection</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">A domain name becomes an IP-and-port endpoint and established TCP connection.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">DNS, Addressing, Ports and Transport</title>
+<desc id="desc">A client asks a recursive DNS resolver for an address. The resolver may query root, top-level-domain and authoritative servers. The resulting IP address and port form the destination of a transport connection. A TCP handshake is shown separately from later application health.</desc>
+<defs>
+  <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315B7D"/></marker>
+  <style>.title{font:700 27px Arial,sans-serif;fill:#fff}.kicker{font:600 15px Arial,sans-serif;fill:#D0E5EF}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.arr{stroke:#315B7D;stroke-width:3;fill:none;marker-end:url(#a2)}.dash{stroke:#8A6AAE;stroke-width:2.5;stroke-dasharray:7 5;fill:none;marker-end:url(#a2)}</style>
+</defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/>
+<rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="kicker">SYSTEM DESIGN • CHAPTER 02 / LESSON 02</text>
+<text x="58" y="85" class="title">DNS, Addressing, Ports and Transport</text>
+
+<rect x="55" y="142" width="245" height="112" rx="16" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/>
+<text x="177" y="176" text-anchor="middle" class="h">Client / Stub Resolver</text>
+<text x="177" y="205" text-anchor="middle" class="b">api.example.com</text>
+<text x="177" y="229" text-anchor="middle" class="s">Use cached answer first</text>
+
+<rect x="385" y="142" width="245" height="112" rx="16" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/>
+<text x="507" y="176" text-anchor="middle" class="h">Recursive Resolver</text>
+<text x="507" y="205" text-anchor="middle" class="b">Looks up missing records</text>
+<text x="507" y="229" text-anchor="middle" class="s">Returns and caches answer</text>
+<path d="M300 197 H377" class="arr"/>
+
+<g>
+<rect x="730" y="130" width="132" height="70" rx="12" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/>
+<text x="796" y="158" text-anchor="middle" class="h">Root</text><text x="796" y="181" text-anchor="middle" class="s">Delegation</text>
+<rect x="888" y="130" width="132" height="70" rx="12" fill="#F2EAFB" stroke="#927EB5" stroke-width="2"/>
+<text x="954" y="158" text-anchor="middle" class="h">TLD</text><text x="954" y="181" text-anchor="middle" class="s">.com zone</text>
+<rect x="1046" y="130" width="132" height="70" rx="12" fill="#FCE8E8" stroke="#C47B7B" stroke-width="2"/>
+<text x="1112" y="158" text-anchor="middle" class="h">Authoritative</text><text x="1112" y="181" text-anchor="middle" class="s">example.com</text>
+<path d="M630 178 H722" class="arr"/><path d="M862 165 H880" class="arr"/><path d="M1020 165 H1038" class="arr"/>
+<path d="M1112 205 V274 H507 V262" class="dash"/>
+</g>
+
+<rect x="370" y="300" width="470" height="82" rx="16" fill="#E5F2EE" stroke="#6AA997" stroke-width="2"/>
+<text x="605" y="333" text-anchor="middle" class="h">DNS answer</text>
+<text x="605" y="360" text-anchor="middle" class="b">A: 203.0.113.42   |   AAAA: 2001:db8::42</text>
+<path d="M507 254 V292" class="arr"/>
+<path d="M370 340 H177 V262" class="dash"/>
+<text x="194" y="325" class="s">Answer returned to client</text>
+
+<rect x="55" y="430" width="400" height="126" rx="16" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/>
+<text x="255" y="466" text-anchor="middle" class="h">Destination endpoint</text>
+<text x="255" y="499" text-anchor="middle" class="b">203.0.113.42 : 443</text>
+<text x="255" y="529" text-anchor="middle" class="s">IP address + transport port</text>
+<path d="M177 382 V421" class="arr"/>
+
+<rect x="520" y="430" width="625" height="126" rx="16" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/>
+<text x="832" y="464" text-anchor="middle" class="h">TCP connection setup (for TCP-based HTTP)</text>
+<rect x="560" y="485" width="150" height="43" rx="9" fill="#fff" stroke="#6F91B7" stroke-width="1.5"/>
+<text x="635" y="512" text-anchor="middle" class="b">SYN</text>
+<rect x="750" y="485" width="150" height="43" rx="9" fill="#fff" stroke="#6AA997" stroke-width="1.5"/>
+<text x="825" y="512" text-anchor="middle" class="b">SYN-ACK</text>
+<rect x="940" y="485" width="150" height="43" rx="9" fill="#fff" stroke="#C39A5F" stroke-width="1.5"/>
+<text x="1015" y="512" text-anchor="middle" class="b">ACK</text>
+<path d="M710 506 H742" class="arr"/><path d="M900 506 H932" class="arr"/>
+
+<rect x="55" y="595" width="1090" height="68" rx="14" fill="#102A43"/>
+<text x="600" y="623" text-anchor="middle" style="font:700 17px Arial,sans-serif;fill:#fff">A successful transport connection is not proof of application health.</text>
+<text x="600" y="647" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#D0E5EF">HTTP/1.1 and HTTP/2 commonly use TCP; HTTP/3 uses QUIC over UDP.</text>
 </svg>

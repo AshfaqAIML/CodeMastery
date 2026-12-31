@@ -290,7 +290,7 @@ By completion, learners should be able to:
 #### Lesson 2.1 — The End-to-End Request Lifecycle
 
 **Lesson ID:** `SYSTEM-DESIGN-CH02-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Trace how a browser reaches a backend and receives a response, including DNS, secure connection, routing and processing.
 
 **Learning objectives:**
@@ -334,7 +334,7 @@ By completion, learners should be able to:
 #### Lesson 2.2 — DNS, Addressing, Ports and Transport
 
 **Lesson ID:** `SYSTEM-DESIGN-CH02-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain how names become network destinations and transport connections reach the right service.
 
 **Learning objectives:**
@@ -378,7 +378,7 @@ By completion, learners should be able to:
 #### Lesson 2.3 — HTTP, HTTPS and the Request/Response Contract
 
 **Lesson ID:** `SYSTEM-DESIGN-CH02-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Teach methods, resources, headers, bodies and status codes, then explain TLS protection.
 
 **Learning objectives:**
@@ -422,7 +422,7 @@ By completion, learners should be able to:
 #### Lesson 2.4 — Latency, Connections and Network Failure
 
 **Lesson ID:** `SYSTEM-DESIGN-CH02-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Connect network behavior to perceived latency and teach connection reuse and safe timeout/retry policies.
 
 **Learning objectives:**
