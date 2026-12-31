@@ -28,7 +28,7 @@ const subject = {
   "slug": "data-structures",
   "name": "Data Structures",
   "tagline": "How data is organised — the heart of computer science.",
-  "description": "A complete beginner-to-advanced course covering arrays, linked lists, stacks, queues, hash tables, recursion, trees, binary search trees, balancing, heaps, priority queues, graphs, tries, probabilistic structures, disjoint sets and practical implementation. Includes 14 chapters and 59 lessons with exercises, diagrams, assessment and a build-from-scratch capstone.",
+  "description": "A beginner-to-advanced Data Structures programme with a 14-chapter core and a six-chapter advanced extension. The full curriculum contains 20 chapters and 89 planned lessons; 15 chapters and 64 lesson manuscripts are currently authored.",
   "icon": "Layers",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -706,7 +706,21 @@ const subject = {
         }
       ]
     }
-  ]
+  ,\n    {
+      "slug": "chapter-15",
+      "title": "Chapter 15 — Advanced Range-Query Structures",
+      "summary": "Five lessons covering prefix sums, Fenwick trees, segment trees, lazy propagation, sparse tables and workload-based selection.",
+      "order": 15,
+      "difficulty": "advanced",
+      "estimatedMinutes": 185,
+      "tutorials": [
+        {"slug":"range-queries-and-prefix-sums","title":"Range Queries: From Prefix Sums to Updateable Queries","summary":"Define range-query workloads and use prefix sums for static range totals.","difficulty":"advanced","estimatedMinutes":30,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/01-range-queries-and-prefix-sums.md"},
+        {"slug":"fenwick-trees","title":"Fenwick Trees: Fast Prefix Sums with Point Updates","summary":"Implement point additions and prefix or range sums with a Binary Indexed Tree.","difficulty":"advanced","estimatedMinutes":35,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/02-fenwick-trees.md"},
+        {"slug":"segment-trees","title":"Segment Trees: Building a Queryable Hierarchy","summary":"Build a segment tree for range aggregation and point assignment.","difficulty":"advanced","estimatedMinutes":40,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/03-segment-trees.md"},
+        {"slug":"lazy-propagation","title":"Lazy Propagation: Efficient Range Updates","summary":"Support range additions and range sums with deferred child updates.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/04-lazy-propagation.md"},
+        {"slug":"sparse-tables-and-selection","title":"Sparse Tables and Choosing a Range-Query Structure","summary":"Answer static idempotent queries and choose a structure by workload.","difficulty":"advanced","estimatedMinutes":35,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/05-sparse-tables-and-selection.md"}
+      ]
+    }\n  ]
 }
 
 function parseFrontmatter(markdown: string): { meta: Record<string, string>; body: string } {
@@ -911,8 +925,8 @@ async function main() {
   })
   const moduleCount = await db.module.count({ where: { subjectId: subjectRecord.id } })
   const expectedCount = subject.modules.reduce((total, item) => total + item.tutorials.length, 0)
-  if (expectedCount !== 59 || moduleCount < 14 || publishedCount < 59) {
-    throw new Error("Publication verification failed: expected 59 published lessons across at least 14 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
+  if (expectedCount !== 64 || moduleCount < 15 || publishedCount < 64) {
+    throw new Error("Publication verification failed: expected 64 published lessons across at least 15 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
   }
 
   console.log("Data Structures seed completed.")
