@@ -66,7 +66,7 @@ The following original diagrams are linked from the lessons where the concepts a
 | 16.6 | Lesson 2 | [EXISTS relationship test](./assets/06-exists-relationship-test.svg) | Shows a correlated existence check for each outer row. |
 | 16.7 | Lesson 2 | [EXISTS versus join](./assets/07-exists-versus-join.svg) | Compares one output row per outer record with join row multiplication. |
 | 16.8 | Lesson 2 | [NOT EXISTS anti-join](./assets/08-not-exists-anti-join.svg) | Shows how to find outer records with no related match. |
-| 16.9 | Lesson 2 | [NOT IN NULL trap](./assets/09-not-in-null-trap.svg) | Explains why NULL can make a non-match unknown. |
+| 16.9 | Lessons 2–3 | [NOT IN NULL trap](./assets/09-not-in-null-trap.svg) | Explains why NULL can make a non-match unknown. |
 | 16.10 | Lesson 3 | [IN membership](./assets/10-in-set-membership.svg) | Shows membership of one value in a returned set. |
 | 16.11 | Lesson 3 | [ANY comparison](./assets/11-any-comparison.svg) | Shows the at-least-one rule. |
 | 16.12 | Lesson 3 | [ALL comparison](./assets/12-all-comparison.svg) | Shows the every-value rule. |
