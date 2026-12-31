@@ -12,6 +12,14 @@ tags: [sql, postgresql, jsonb, jsonb-set, json-aggregation]
 
 # Building and Updating JSON Documents
 
+![11 build json object array](../assets/11-build-json-object-array.svg)
+
+![12 jsonb aggregate relational](../assets/12-jsonb-aggregate-relational.svg)
+
+![13 jsonb set path update](../assets/13-jsonb-set-path-update.svg)
+
+![14 jsonb shallow merge delete](../assets/14-jsonb-shallow-merge-delete.svg)
+
 ## Why This Lesson Matters
 
 JSONB is not only a storage format. PostgreSQL can construct documents from relational rows, aggregate records into arrays and objects, and update selected paths inside an existing document. These capabilities are useful for API responses, event payloads, configuration records, and integrations.
