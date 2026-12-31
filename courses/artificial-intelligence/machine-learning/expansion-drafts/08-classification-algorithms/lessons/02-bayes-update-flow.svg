@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Bayes rule evidence update</title>
+<desc id="desc">A prior class probability and the likelihood of evidence feed into Bayes rule, which combines them with the overall evidence probability to produce a posterior class probability.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Bayes' rule updates a prior with evidence</text>
+<rect x="70" y="125" width="225" height="90" rx="16" fill="#dceeff" stroke="#3579b8" stroke-width="2"/>
+<text x="182" y="163" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#173f66">Prior</text>
+<text x="182" y="192" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#173f66">P(class)</text>
+<rect x="70" y="285" width="225" height="90" rx="16" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="182" y="323" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#6a4a11">Likelihood</text>
+<text x="182" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#6a4a11">P(evidence | class)</text>
+<path d="M295 170 H380 V245 H430 M295 330 H380 V245" fill="none" stroke="#64748b" stroke-width="3"/>
+<rect x="430" y="185" width="180" height="120" rx="18" fill="#f0e9ff" stroke="#8064b2" stroke-width="2"/>
+<text x="520" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#533c7c">Bayes' rule</text>
+<text x="520" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#533c7c">combine evidence</text>
+<path d="M610 245 H680" stroke="#64748b" stroke-width="3"/><path d="M668 233 L682 245 L668 257" fill="none" stroke="#64748b" stroke-width="3"/>
+<rect x="690" y="185" width="200" height="120" rx="18" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="790" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#1e5d35">Posterior</text>
+<text x="790" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#1e5d35">P(class | evidence)</text>
+<text x="480" y="438" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#475569">Divide by P(evidence) to normalise the class probabilities.</text>
+</svg>
