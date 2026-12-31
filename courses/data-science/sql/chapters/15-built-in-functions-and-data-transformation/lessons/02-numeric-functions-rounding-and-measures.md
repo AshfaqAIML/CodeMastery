@@ -79,7 +79,7 @@ The second argument is the number of decimal places. A positive value keeps digi
 
 In PostgreSQL, for the numeric type, ties are rounded away from zero. Thus 2.5 becomes 3 and -2.5 becomes -3. The tie behaviour for double precision can vary by platform; when an exact decimal rule matters, use numeric and verify the intended policy. This is especially important for financial work.
 
-![Rounding scale](../assets/05-rounding-scale.svg)
+![Rounding scale](../assets/04-rounding-scale.svg)
 
 ### Rounding a monetary measure
 
@@ -138,7 +138,7 @@ SELECT
     CEIL(25 / 12.0) AS boxes_required;
 ~~~
 
-![Floor and ceiling comparison](../assets/06-floor-ceil-boundaries.svg)
+![Floor and ceiling comparison](../assets/05-floor-ceil-boundaries.svg)
 
 The correct function depends on the question. "How many complete boxes can be filled?" is different from "How many boxes must be prepared?"
 
@@ -202,7 +202,7 @@ FROM amounts;
 
 Under PostgreSQL numeric rounding, the first result is 3.03 and the second is 3.02. Neither method is automatically correct for every organisation. The invoice, tax, and accounting rules determine where rounding belongs. The SQL query must implement that rule consistently.
 
-![Rounding each row or total](../assets/07-row-vs-total-rounding.svg)
+![Rounding each row or total](../assets/06-row-vs-total-rounding.svg)
 
 ## Build a Business Measure
 
