@@ -149,9 +149,7 @@ Fit one decision tree and random forests with 50, 150 and 300 trees. Keep the sa
 
 **Answer guidance:** A larger forest may reduce randomness but gains often diminish. More trees cost more. Larger minimum leaf size generally smooths predictions but may introduce underfitting. Do not select a model using the final test set.
 
-![A random forest averages predictions from many diverse regression trees.](./04-random-forest-ensemble.svg)
 
-![Bootstrap samples and random feature subsets create diversity among trees.](./04-bootstrap-and-feature-randomness.svg)
 
 ## Knowledge check
 
