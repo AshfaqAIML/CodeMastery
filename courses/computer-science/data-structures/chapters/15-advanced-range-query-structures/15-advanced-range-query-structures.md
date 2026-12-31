@@ -74,4 +74,4 @@ Ten original SVG diagrams are embedded beside the lessons. Each lesson has two d
 
 ## Status
 
-All five learner-facing lessons and ten original SVG diagrams are authored for this chapter. The chapter is marked completed. Chapters 16–20 remain planned until their manuscripts and assets are completed and validated.
+All five learner-facing lessons and ten original SVG diagrams are authored for this chapter. The chapter is marked completed. Chapter 16 is now authored and registered. Chapters 17–20 remain planned until their manuscripts and assets are completed and validated.
