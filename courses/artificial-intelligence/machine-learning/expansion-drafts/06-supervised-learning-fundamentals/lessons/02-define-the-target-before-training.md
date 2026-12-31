@@ -197,9 +197,7 @@ Write a target contract that answers:
 
 **Answer guidance:** There is no universal correct horizon. The horizon should match the business action. If retention staff need time to intervene, a 30-day prediction may be more useful than a 7-day prediction. Define cancellation and special account states before labelling. Use only information available at the chosen prediction time.
 
-![The target contract marks the prediction moment and the future observation horizon.](./02-target-contract-timeline.svg)
 
-![A field may be used to create a historical target while remaining forbidden as a prediction-time input.](./02-target-versus-feature-boundary.svg)
 
 ## Knowledge check
 
