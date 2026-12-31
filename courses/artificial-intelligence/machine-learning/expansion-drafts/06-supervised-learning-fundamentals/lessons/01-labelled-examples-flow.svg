@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Supervised learning uses labelled examples to learn a mapping</title><desc id="desc">Training examples pair features with known labels; the fitted model receives new features and produces a prediction.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Learn from examples with known outcomes</text>
+<rect x="48" y="130" width="255" height="250" rx="18" class="panel"/>
+<text x="75" y="175" class="ink">Training examples</text>
+<rect x="75" y="205" width="200" height="55" rx="10" class="blue"/><text x="95" y="240" class="sub">Features + label</text>
+<rect x="75" y="275" width="200" height="55" rx="10" class="blue"/><text x="95" y="310" class="sub">Features + label</text>
+<text x="75" y="360" class="small">Known answers supplied</text>
+<path d="M303 255H365" class="line" marker-end="url(#arr)"/>
+<rect x="375" y="185" width="210" height="145" rx="18" class="green"/>
+<text x="415" y="235" class="ink">Fit model</text><text x="402" y="275" class="sub">Learn parameters</text>
+<path d="M585 255H647" class="line" marker-end="url(#arr)"/>
+<rect x="657" y="130" width="255" height="250" rx="18" class="panel"/>
+<text x="685" y="175" class="ink">New example</text>
+<rect x="685" y="205" width="200" height="55" rx="10" class="amber"/><text x="704" y="240" class="sub">Features only</text>
+<path d="M785 260V295" class="line" marker-end="url(#arr)"/>
+<rect x="685" y="305" width="200" height="50" rx="10" class="green"/><text x="715" y="337" class="sub">Prediction</text>
+<text x="48" y="440" class="sub">The model learns from known outcomes, then predicts for examples whose outcomes are not yet known.</text>
+</svg>
