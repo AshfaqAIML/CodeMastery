@@ -51,6 +51,10 @@ EDA can help you discover:
 
 ![A planned EDA process moves from a question to checks, evidence and documented next steps.](./01-eda-investigation-workflow.svg)
 
+A report should keep a direct observation separate from a proposed explanation and a recommended next check.
+
+![An observation is separated from interpretation and the next evidence check.](./01-observation-interpretation-next-step.svg)
+
 ## EDA, cleaning and evaluation are different jobs
 
 These tasks are related, but they are not interchangeable.
