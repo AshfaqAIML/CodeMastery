@@ -214,14 +214,31 @@ Do not assume that one metadata query reveals every detail about every PostgreSQ
 
 ## Move an Object Between Schemas
 
-You can move a table to another schema with:
+To demonstrate a schema move, first create a disposable table in shop_ops:
 
 ~~~sql
-ALTER TABLE shop_ops.monthly_sales
+CREATE TABLE shop_ops.monthly_sales_to_move (
+    report_month DATE NOT NULL,
+    total_sales NUMERIC(14, 2) NOT NULL
+);
+~~~
+
+Now move that table:
+
+~~~sql
+ALTER TABLE shop_ops.monthly_sales_to_move
 SET SCHEMA reporting;
 ~~~
 
-This changes the table's namespace. Its new name is reporting.monthly_sales. The data remains in the table; the object has a new schema location. External application queries and scripts that use the old qualified name must be updated.
+Its new qualified name is reporting.monthly_sales_to_move. The data and table definition remain with the object; only its schema location changes. Verify the new location:
+
+~~~sql
+SELECT table_schema, table_name
+FROM information_schema.tables
+WHERE table_name = 'monthly_sales_to_move';
+~~~
+
+The result should identify reporting as the schema. External application queries and scripts that use the old qualified name must be updated.
 
 Use schema moves carefully. Check privileges, dependencies, views, migration files, and the application's assumptions before changing the namespace. A successful ALTER statement does not update every external configuration file.
 
