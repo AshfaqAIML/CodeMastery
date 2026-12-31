@@ -4,7 +4,7 @@ title: "Regression Algorithms"
 course_id: MACHINE-LEARNING
 status: review
 difficulty: beginner-to-intermediate
-estimated_minutes: 285
+estimated_minutes: 290
 order: 7
 tags: "regression,polynomial-regression,ridge,lasso,decision-tree,random-forest,gradient-boosting"
 ---
