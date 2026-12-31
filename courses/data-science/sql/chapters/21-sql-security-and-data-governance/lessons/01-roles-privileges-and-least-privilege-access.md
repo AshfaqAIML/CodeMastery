@@ -14,6 +14,14 @@ tags: [sql, postgresql, security, roles, privileges, least-privilege]
 
 ![Database identity and permission layers](../assets/01-identity-and-permission-layers.svg)
 
+## Learning Objectives
+
+By the end of this lesson, learners should be able to distinguish login roles from group roles, grant and revoke privileges at the correct scope, use default privileges deliberately, and apply least-privilege access to everyday database work.
+
+## Prerequisites
+
+Learners should understand tables, schemas, basic SELECT statements, and the idea that a database can have multiple users. The earlier SQL lessons provide the required relational foundations.
+
 ## Why database security starts with identity
 
 A database can contain customer details, payment records, employee information, operational data, and confidential business rules. Protecting that information requires more than a password on the database server. The database must know **who is connecting**, **what that identity is allowed to do**, and **which objects or rows the identity may access**.

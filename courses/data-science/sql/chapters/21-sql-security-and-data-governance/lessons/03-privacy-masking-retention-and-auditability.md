@@ -6,6 +6,9 @@ title: "Privacy, Masking, Retention, and Auditability"
 status: completed
 difficulty: intermediate
 order: 3
+difficulty: intermediate
+estimated_minutes: 105
+tags: [sql, postgresql, privacy, masking, retention, auditing]
 ---
 
 # Privacy, Masking, Retention, and Auditability
@@ -14,7 +17,7 @@ A secure database must do more than reject unauthorised connections. It must lim
 
 This lesson develops four connected practices: data minimisation and classification, masking and de-identification, retention and deletion, and auditability. PostgreSQL examples are used throughout. Exact capabilities and configuration can vary by PostgreSQL version, hosting provider, and installed extensions.
 
-## Learning objectives
+## Learning Objectives
 
 By the end, you should be able to:
 
@@ -24,7 +27,13 @@ By the end, you should be able to:
 - Explain what an audit event should record and how to protect audit evidence.
 - Identify common privacy mistakes in SQL queries, logs, and test environments.
 
+## Prerequisites
+
+Learners should understand table design, roles, views, and row-level security. The previous lessons in this chapter explain the access controls that support privacy-aware database design.
+
 ## Privacy starts with data minimisation
+
+![Data classification and minimisation](../assets/10-data-classification-and-minimisation.svg)
 
 Data minimisation means collecting and retaining only the information needed for a defined purpose. It is usually safer not to store a sensitive attribute than to store it and rely on access controls forever.
 
@@ -51,6 +60,8 @@ Before adding a column, ask: What purpose requires it? Could a less sensitive va
 A database schema is a privacy decision. Adding a column creates downstream copies and obligations: replicas, exports, reporting tables, backups, and development fixtures may all inherit it.
 
 ## Masking, pseudonymisation, anonymisation, and tokenisation
+
+![Masking, pseudonymisation, and tokenisation](../assets/11-masking-pseudonymisation-tokenisation.svg)
 
 These terms are related but not interchangeable.
 
@@ -111,6 +122,8 @@ Avoid simplistic transformations such as changing only the first name. Combinati
 
 ## Retention and deletion are lifecycle controls
 
+![Retention lifecycle and deletion](../assets/12-retention-lifecycle-and-deletion.svg)
+
 Retention defines how long a record is kept and what happens at the end of that period. “Keep everything forever” increases exposure and makes access, discovery, and incident response harder.
 
 A retention policy should specify the purpose and record category; the event that starts the retention clock; the duration and legal or contractual basis; who can approve exceptions or legal holds; the deletion or de-identification method; how replicas, exports, archives, and backups are handled; and evidence that the process ran.
@@ -150,6 +163,8 @@ A successful DELETE from the primary table does not instantly erase every copy. 
 A deletion policy must define propagation and backup expiry. If a legal hold applies, deletion may need to be suspended for the affected records, with the exception authorised and documented. Do not claim a record has been fully erased until the relevant lifecycle has been addressed.
 
 ## Auditability: evidence of important activity
+
+![Anatomy of an audit event](../assets/13-audit-event-record.svg)
 
 An audit trail helps answer: who performed an action, what happened, when it happened, where or through which application it occurred, and whether it succeeded. Auditability supports investigation and accountability; it does not automatically prove that an action was legitimate.
 
@@ -201,6 +216,8 @@ Database logs should have restricted read access, controlled retention, integrit
 </figure>
 
 ## Make audit evidence trustworthy
+
+![Audit data flow and controls](../assets/14-audit-data-flow-and-controls.svg)
 
 Consider these controls:
 

@@ -1,6 +1,6 @@
 # SQL
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots · status: **Core SQL complete; Professional SQL in progress** (20 chapters materialised; 3 published introductions and 76 completed manuscripts; 3 later chapters / 13 lessons planned).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots · status: **Core SQL complete; Professional SQL in progress** (23 chapters materialised; 3 published introductions and 87 completed manuscripts; 1 in-progress chapter / 2 lessons planned).
 
 Query, filter, join, and aggregate data with SQL — the universal language of databases.
 
@@ -31,9 +31,9 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 
 ## Current State and How to Continue
 
-The curriculum roadmap contains **23 chapters and 92 lesson slots**. Chapters 1–12 form the completed Core SQL course. Chapters 13–20 are now fully written: **DDL and Schema Lifecycle**; **Expressions, Conditional Logic, and Type Conversion**; **Built-In Functions and Data Transformation**; **Set Operations and Advanced Predicates**; **Data Loading, Cleaning, and Quality**; **Recursive SQL and Hierarchical Data**; **Semi-Structured Data with JSONB and Arrays**; and **Transactions and Concurrency Essentials**. Each contains four learner-facing lessons and original topic-specific SVG diagrams. Chapter 16 contains eighteen diagrams; Chapters 17–20 contain sixteen each. The repository currently contains 20 materialised chapter directories and 79 lesson files: the 3 original published introductions remain preserved, and 76 lesson manuscripts are marked `completed`. Chapters 21–23 contain 13 planned lesson slots and will be written in syllabus order.
+The curriculum roadmap contains **23 chapters and 92 lesson slots**. Chapters 1–12 form the completed Core SQL course. Chapters 13–22 are fully written: **DDL and Schema Lifecycle**; **Expressions, Conditional Logic, and Type Conversion**; **Built-In Functions and Data Transformation**; **Set Operations and Advanced Predicates**; **Data Loading, Cleaning, and Quality**; **Recursive SQL and Hierarchical Data**; **Semi-Structured Data with JSONB and Arrays**; **Transactions and Concurrency Essentials**; **SQL Security and Data Governance**; and **Production SQL Engineering and Testing**. Chapter 23, **Professional SQL Capstone and Final Assessment**, is now in progress. Its first three lessons define the Northstar Retail project, implement the relational schema through five ordered migrations, and build a staged CSV loading, validation, quarantine, and reconciliation workflow with a fictional sample batch. Two capstone lessons remain. The repository contains 23 materialised chapter directories and 90 lesson files: the 3 original published introductions remain preserved, and 87 lesson manuscripts are marked `completed`.
 
-The database publication adapter is intentionally unchanged. It still publishes only the original 12-chapter / 47-lesson Core SQL package. Chapters 13–20 and later professional-extension content must not be added to the seed until the complete extension has passed content review, audit, and website integration. Do not confuse a complete manuscript in Git with a lesson that is live on the website.
+The database publication adapter is intentionally unchanged. It still publishes only the original 12-chapter / 47-lesson Core SQL package. Chapters 13–23 and the professional-extension capstone must not be added to the seed until the complete extension has passed content review, audit, and website integration. Do not confuse a complete manuscript in Git with a lesson that is live on the website.
 
 ## Chapter-Generation Instructions
 
@@ -71,9 +71,9 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; sixty authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
+Planned lessons here carry status `planned`; 87 authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
 
 
 ## Repository status
 
-The syllabus contains 23 chapters and 92 lesson slots. Twenty chapters / 79 lessons are materialised (3 published introductions; 76 completed manuscripts); three later chapters / 13 lesson slots remain planned. The publication adapter remains at 12 chapters / 47 lessons and has not been expanded to include the professional extension. The live website subject remains COMING_SOON for the extension until publication and rendering are explicitly verified.
+The syllabus contains 23 chapters and 92 lesson slots. Twenty-three chapters / 90 lessons are materialised (3 published introductions; 87 completed manuscripts); Chapter 23 is in progress with 2 planned lessons remaining. The publication adapter remains at 12 chapters / 47 lessons and has not been expanded to include the professional extension. The live website subject remains COMING_SOON for the extension until publication and rendering are explicitly verified.

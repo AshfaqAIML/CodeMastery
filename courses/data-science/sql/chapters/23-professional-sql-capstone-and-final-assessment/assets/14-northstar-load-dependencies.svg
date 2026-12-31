@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Northstar parent-to-child load order</title>
+<desc id="svg-desc">Stores, customers, and products are loaded first. Sales orders follow. Sales order items and payment events are loaded after their parent orders exist, and order items also depend on products.</desc>
+<rect width="1200" height="430" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">Load records in foreign-key dependency order</text>
+<rect x="75" y="105" width="260" height="76" rx="14" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="205" y="151" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Stores</text><rect x="440" y="105" width="260" height="76" rx="14" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="570" y="151" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Customers</text><rect x="805" y="105" width="260" height="76" rx="14" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="935" y="151" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Products</text>
+<path d="M205 181 V225 H600 V248 M570 181 V225 H600 M935 181 V225 H600" fill="none" stroke="#334155" stroke-width="3"/>
+<rect x="435" y="248" width="330" height="75" rx="14" fill="#e0e7ff" stroke="#334155" stroke-width="2"/><text x="600" y="293" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Sales orders</text>
+<path d="M600 323 V350 H300 V365 M600 350 H900 V365" fill="none" stroke="#334155" stroke-width="3"/>
+<rect x="85" y="365" width="430" height="50" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="300" y="397" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#166534">Sales order items</text>
+<rect x="685" y="365" width="430" height="50" rx="12" fill="#fef3c7" stroke="#a16207" stroke-width="2"/><text x="900" y="397" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#854d0e">Payment events</text>
+</svg>

@@ -6,6 +6,9 @@ title: "Secure Dynamic SQL and Privileged Routines"
 status: completed
 difficulty: advanced
 order: 4
+difficulty: advanced
+estimated_minutes: 110
+tags: [sql, postgresql, dynamic-sql, injection, security-definer, routines]
 ---
 
 # Secure Dynamic SQL and Privileged Routines
@@ -16,7 +19,7 @@ Privileged routines require even more care. A function that runs with its owner'
 
 This lesson focuses on PostgreSQL and develops a safe approach to dynamic statements, parameter binding, identifier handling, search paths, and SECURITY DEFINER routines.
 
-## Learning objectives
+## Learning Objectives
 
 By the end, you should be able to:
 
@@ -26,7 +29,13 @@ By the end, you should be able to:
 - Design a SECURITY DEFINER function with a restricted search_path and minimal privileges.
 - Review privileged routines for unsafe assumptions and test them using realistic roles.
 
+## Prerequisites
+
+Learners should understand SQL parameters, identifiers, roles, schema privileges, and transaction boundaries. The earlier lessons in this chapter establish the access-control and privacy concepts used here.
+
 ## Why dynamic SQL creates a boundary
+
+![Static, parameterised, and dynamic SQL](../assets/15-static-parameterised-and-dynamic-sql.svg)
 
 A normal parameterised query keeps the SQL structure separate from the values supplied at execution time. The database receives a statement template and its values independently.
 
@@ -47,6 +56,8 @@ The input is being treated as SQL source code. Escaping quotes manually is error
 For ordinary application queries, use the database driver's parameter-binding feature. In PL/pgSQL dynamic statements, use EXECUTE with USING for data values.
 
 ## Values and identifiers are different
+
+![Values, identifiers, and allowlists](../assets/16-values-identifiers-and-allowlists.svg)
 
 A SQL value is data, such as a name, date, or numeric amount. An identifier is a database object name, such as a table or column. A parameter placeholder can represent a value, but it cannot generally stand in for a table name or column name.
 
@@ -150,6 +161,8 @@ Only the two fixed strings are allowed into the statement. Never accept a comple
 
 ## Understanding format() placeholders
 
+![PostgreSQL format placeholder safety](../assets/17-format-placeholder-safety.svg)
+
 PostgreSQL format() provides useful quoting conversions:
 
 - %I quotes an SQL identifier.
@@ -166,6 +179,8 @@ A common mistake is using %I for a value or %L for a table name. These placehold
 </figure>
 
 ## Privileged routines: SECURITY INVOKER and SECURITY DEFINER
+
+![SECURITY DEFINER trust boundary](../assets/18-security-definer-trust-boundary.svg)
 
 By default, PostgreSQL functions run with invoker privileges: permissions are those of the role calling the function. A SECURITY DEFINER function runs with the privileges of the function owner.
 

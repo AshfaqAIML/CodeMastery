@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Exact and conflicting duplicate decision</title>
+<desc id="svg-desc">Incoming records are compared by stable source identity and normalised business payload. Exact matches are counted as idempotent repeats; changed payloads are quarantined for investigation.</desc>
+<rect width="1200" height="410" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">A repeated key is not enough to call a record identical</text>
+<rect x="385" y="93" width="430" height="90" rx="15" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="600" y="130" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Same source identity?</text><text x="600" y="158" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Compare key + all business fields</text>
+<path d="M490 183 V235 H285 V267 M710 183 V235 H915 V267" fill="none" stroke="#334155" stroke-width="3"/>
+<rect x="65" y="267" width="440" height="90" rx="15" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="285" y="303" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Same payload</text><text x="285" y="331" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">Exact repeat → count; no new row</text>
+<rect x="695" y="267" width="440" height="90" rx="15" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="915" y="303" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#9a3412">Different payload</text><text x="915" y="331" text-anchor="middle" font-family="Arial" font-size="14" fill="#7c2d12">Conflicting duplicate → quarantine</text>
+<text x="45" y="390" font-family="Arial" font-size="14" fill="#475569">ON CONFLICT DO NOTHING protects a key; it does not perform this comparison for you.</text>
+</svg>
