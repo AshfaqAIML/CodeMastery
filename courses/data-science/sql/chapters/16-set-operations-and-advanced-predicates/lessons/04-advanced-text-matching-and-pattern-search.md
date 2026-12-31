@@ -154,7 +154,7 @@ SELECT
 
 The first expression is TRUE because the uppercase reference appears inside the longer text. The second is TRUE because ~* ignores letter case for the match.
 
-![Three pattern languages](../assets/17-pattern-language-comparison.svg)
+![Three pattern languages](../assets/14-pattern-language-comparison.svg)
 
 ## Anchor the Pattern
 
@@ -174,7 +174,7 @@ The first result is TRUE. The second is FALSE because the entire string contains
 
 Anchors are important for validation-like checks. But a pattern match only verifies the shape described by the pattern; it does not prove that a product reference exists or that a phone number belongs to a person.
 
-![Regular expression anchors](../assets/18-regex-anchors.svg)
+![Regular expression anchors](../assets/17-regex-anchors.svg)
 
 ## Choose the Simplest Suitable Pattern
 
@@ -198,7 +198,7 @@ If the application wants literal substring search, it must escape pattern metach
 
 Regular expressions and SIMILAR TO can express patterns that consume excessive time or memory. PostgreSQL warns against accepting hostile patterns without safeguards. Prefer LIKE when its simpler pattern model is sufficient, restrict who can submit complex patterns, and consider a suitable statement timeout for exposed search endpoints.
 
-![Safe pattern search flow](../assets/19-safe-pattern-search.svg)
+![Safe pattern search flow](../assets/18-safe-pattern-search.svg)
 
 ## Common Mistakes
 
