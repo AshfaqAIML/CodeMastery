@@ -1493,11 +1493,11 @@ function createClient(): PrismaClient {
 const db = createClient()
 
 function parseFrontmatter(markdown: string): { meta: Record<string,string>; body: string } {
-  const match = markdown.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*(?:\\n|$)/)
+  const match = markdown.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/)
   if (!match) throw new Error("DBMS lesson is missing YAML frontmatter")
   const meta: Record<string,string> = {}
-  for (const line of match[1].split("\\n")) {
-    const pair = line.match(/^([A-Za-z0-9_-]+):\\s*(.*)$/)
+  for (const line of match[1].split("\n")) {
+    const pair = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
     if (!pair) continue
     let value = pair[2].trim()
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1,-1)
@@ -1507,25 +1507,29 @@ function parseFrontmatter(markdown: string): { meta: Record<string,string>; body
 }
 function sectionItems(markdown: string, headings: string[]): string[] {
   for (const heading of headings) {
-    const escaped = heading.replace(/[.*+?^$()|[\\]\\\\]/g,"\\\\$&")
-    const match = markdown.match(new RegExp("^#{2,3}\\\\s+"+escaped+"\\\\s*\\\\n([\\\\s\\\\S]*?)(?=^#{1,3}\\\\s+|$)","im"))
+    const escaped = heading.replace(/[.*+?^$()|[\]\\]/g,"\\$&")
+    const match = markdown.match(new RegExp("^#{2,3}\\s+"+escaped+"\\s*\\n([\\s\\S]*?)(?=^#{1,3}\\s+|$)","im"))
     if (!match) continue
-    return match[1].split("\\n").map(line=>line.match(/^\\s*(?:[-*+]\\s+|\\d+[.)]\\s+)(.+)$/)?.[1]?.trim()).filter((x):x is string=>Boolean(x))
+    return match[1].split("\n")
+      .map(line=>line.match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)(.+)$/)?.[1]?.trim())
+      .filter((x):x is string=>Boolean(x))
   }
   return []
 }
 function lessonSummary(markdown: string, fallback: string): string {
-  const match=markdown.match(/^#{2,3}\\s+Why This Lesson Matters\\s*\\n+([\\s\\S]*?)(?=^#{2,3}\\s+|^!\\[|$)/im)
+  const match=markdown.match(/^#{2,3}\s+Why This Lesson Matters\s*\n+([\s\S]*?)(?=^#{2,3}\s+|^!\[|$)/im)
   if(!match)return fallback
-  return match[1].trim().split(/\\n\\s*\\n/)[0].replace(/\\s+/g," ").slice(0,420)||fallback
+  return match[1].trim().split(/\n\s*\n/)[0].replace(/\s+/g," ").slice(0,420)||fallback
 }
 function rewriteLocalSvgImages(markdown: string, sourcePath: string): string {
-  return markdown.replace(/(!\\[[^\\]]*\\]\\()((?:\\.\\./|\\.\\/)+[^)\\s]+\\.svg)(\\))/g,(_whole,before:string,relative:string,after:string)=>{
-    const asset=posix.normalize(posix.join(posix.dirname(sourcePath),relative))
-    if(!asset.startsWith("courses/data-science/dbms/"))throw new Error("DBMS SVG path escapes canonical source: "+sourcePath+" -> "+relative)
-    return before+RAW_BASE+asset+after
-  })
+  return markdown.replace(/(!\[[^\]]*\]\()((?:\.\.\/|\.\/)+[^)\s]+\.svg)(\))/g,
+    (_whole,before:string,relative:string,after:string)=>{
+      const asset=posix.normalize(posix.join(posix.dirname(sourcePath),relative))
+      if(!asset.startsWith("courses/data-science/dbms/"))throw new Error("DBMS SVG path escapes canonical source: "+sourcePath+" -> "+relative)
+      return before+RAW_BASE+asset+after
+    })
 }
+
 const baseSubject=subjectsPart1.find(item=>item.slug===subject.slug)
 if(!baseSubject)throw new Error("Original DBMS base-catalog subject missing")
 const legacyLessons=new Map(baseSubject.modules.flatMap(module=>module.tutorials).map(tutorial=>[tutorial.slug,tutorial] as const))
