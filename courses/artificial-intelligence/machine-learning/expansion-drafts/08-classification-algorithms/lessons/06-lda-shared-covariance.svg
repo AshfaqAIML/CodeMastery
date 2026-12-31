@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">LDA shared covariance assumption</title>
+<desc id="desc">Two class clouds have different centres but a similar elliptical orientation and spread, illustrating the shared covariance assumption used by standard linear discriminant analysis.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Different centres, shared covariance</text>
+<rect x="85" y="85" width="790" height="330" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<g stroke="#d9e2ec" stroke-width="1"><path d="M150 100 V400 M250 100 V400 M350 100 V400 M450 100 V400 M550 100 V400 M650 100 V400 M750 100 V400 M850 100 V400"/><path d="M100 150 H860 M100 230 H860 M100 310 H860 M100 390 H860"/></g>
+<ellipse cx="310" cy="235" rx="130" ry="70" transform="rotate(-25 310 235)" fill="#dceeff" fill-opacity="0.5" stroke="#3579b8" stroke-width="3"/>
+<ellipse cx="650" cy="270" rx="130" ry="70" transform="rotate(-25 650 270)" fill="#ffe7d4" fill-opacity="0.55" stroke="#c58b2b" stroke-width="3"/>
+<g fill="#3579b8"><circle cx="260" cy="215" r="7"/><circle cx="300" cy="250" r="7"/><circle cx="345" cy="220" r="7"/><circle cx="320" cy="280" r="7"/></g>
+<g fill="#c58b2b"><circle cx="600" cy="250" r="7"/><circle cx="645" cy="285" r="7"/><circle cx="690" cy="260" r="7"/><circle cx="665" cy="315" r="7"/></g>
+<g font-family="Arial,sans-serif" font-size="18" fill="#334155"><text x="310" y="120" text-anchor="middle">Class A mean</text><text x="650" y="150" text-anchor="middle">Class B mean</text><text x="480" y="455" text-anchor="middle">Similar spread and orientation are assumed; centres may differ.</text></g>
+</svg>
