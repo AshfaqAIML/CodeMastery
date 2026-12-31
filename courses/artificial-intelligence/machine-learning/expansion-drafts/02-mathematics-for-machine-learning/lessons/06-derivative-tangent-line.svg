@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 420" role="img" aria-labelledby="title desc">
 <title id="title">Derivative as tangent slope</title>
-<desc id="desc">A parabola y equals x squared is shown with a tangent line at x equals 2. The derivative there is 4, indicating the local slope of the curve.</desc>
+<desc id="desc">A curve representing y equals x squared passes through the point x equals 2, y equals 4. A tangent line touches the curve at that point. The derivative there is 4.</desc>
 <rect width="850" height="420" rx="22" fill="#fbfcfe"/>
 <text x="425" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172b4d">A derivative is the slope at one point</text>
-<g stroke="#d8e0ea" stroke-width="1"><path d="M100 80 V350 M180 80 V350 M260 80 V350 M340 80 V350 M420 80 V350 M500 80 V350 M580 80 V350 M660 80 V350 M740 80 V350"/><path d="M100 350 H760 M100 290 H760 M100 230 H760 M100 170 H760 M100 110 H760"/></g>
+<g stroke="#d8e0ea" stroke-width="1"><path d="M100 80 V350 M200 80 V350 M300 80 V350 M400 80 V350 M500 80 V350 M600 80 V350 M700 80 V350"/><path d="M100 350 H760 M100 320 H760 M100 280 H760 M100 240 H760 M100 200 H760 M100 160 H760 M100 120 H760 M100 80 H760"/></g>
 <path d="M100 350 H770 M758 338 L770 350 L758 362 M100 370 V65 M88 77 L100 65 L112 77" fill="none" stroke="#344563" stroke-width="3"/>
-<path d="M180 335 Q420 300 660 80" stroke="#2776b8" stroke-width="5" fill="none"/>
-<path d="M340 290 L580 110" stroke="#bc5b36" stroke-width="4" fill="none"/>
-<circle cx="500" cy="170" r="9" fill="#bc5b36" stroke="#fff" stroke-width="3"/>
-<g font-family="Arial,sans-serif" font-size="16" fill="#42526e"><text x="690" y="90">y = x²</text><text x="590" y="145" fill="#9c3b20">tangent at x = 2</text><text x="520" y="205" fill="#9c3b20">slope = 4</text><text x="775" y="355">x</text><text x="115" y="76">y</text></g>
+<path d="M100 320 C160 320 260 272 300 240 C340 208 380 156 400 140" stroke="#2776b8" stroke-width="5" fill="none"/>
+<path d="M200 320 L400 160" stroke="#bc5b36" stroke-width="4" fill="none"/>
+<circle cx="300" cy="240" r="9" fill="#bc5b36" stroke="#fff" stroke-width="3"/>
+<g font-family="Arial,sans-serif" font-size="16" fill="#42526e"><text x="415" y="138">y = x²</text><text x="420" y="185" fill="#9c3b20">tangent at x = 2</text><text x="315" y="226" fill="#9c3b20">slope = 4</text><text x="775" y="355">x</text><text x="115" y="76">y</text></g>
 </svg>
