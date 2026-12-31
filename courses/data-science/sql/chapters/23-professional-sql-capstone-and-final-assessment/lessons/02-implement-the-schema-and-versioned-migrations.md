@@ -75,9 +75,7 @@ A **natural key** is an identifier that already has meaning outside the database
 - A source order is identified by the pair `(source_system, source_order_ref)`.
 - A source payment event is identified by `(source_system, source_event_ref)`.
 
-The source-system pairs are important for import repeatability.
-
-![Keys and relationships in the Northstar schema](../assets/06-northstar-keys-and-relationships.svg) A source export may be loaded again after a failed batch. A unique source key lets the database recognise the same source record instead of treating every repeated import as a new business event. The later data-loading lesson will decide how duplicates are handled and reported; a uniqueness constraint is the final integrity guard, not a complete import workflow.
+The source-system pairs are important for import repeatability. A source export may be loaded again after a failed batch. A unique source key lets the database recognise the same source record instead of treating every repeated import as a new business event. The later data-loading lesson will decide how duplicates are handled and reported; a uniqueness constraint is the final integrity guard, not a complete import workflow.
 
 ## Migration sequence
 
@@ -100,8 +98,6 @@ The SQL files are stored in the chapter's `project/migrations/` directory. They 
 A table that contains a foreign key must reference a table that already exists. Therefore, the reference entities are created first. Orders follow because they reference stores and customers. Order items and payment events follow because they both reference orders; order items also reference products.
 
 The order of creation is a dependency order, not just a numbering preference. A migration that creates a child table before the referenced table exists will fail.
-
-![Northstar migration sequence](../assets/07-northstar-migration-sequence.svg)
 
 Each migration has one purpose and is intended to be applied once. If a migration has already been applied in a shared environment, do not edit it to change the schema. Create a new corrective migration instead. This keeps the history understandable and allows another environment to reproduce the same sequence.
 
@@ -379,8 +375,6 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
 The `ON_ERROR_STOP` option makes psql stop when a script reports an error. Each file owns its transaction boundary with `BEGIN` and `COMMIT`. If a migration framework wraps scripts in transactions automatically, remove the explicit transaction wrapper or configure the runner so that the transaction is not nested.
 
 These files are a learning project's migration sequence. In a shared environment, use the migration runner's version ledger and locking so that a migration is applied once and concurrent deployers do not race. Do not rerun an already applied migration against a database that already contains its objects.
-
-![Northstar schema build and verification workflow](../assets/09-northstar-schema-build-and-verify.svg)
 
 ## Inspect the resulting schema
 
