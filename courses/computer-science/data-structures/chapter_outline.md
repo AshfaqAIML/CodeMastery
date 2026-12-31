@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 planned lessons (4 published; 65 completed manuscripts; 20 planned extension lessons).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 70 completed manuscripts; 15 planned extension lessons).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -384,18 +384,18 @@ The original 14 chapters form the preserved core track. Six new chapters extend 
 
 ### Chapter 17 — Spatial Data Structures
 
-- **Directory:** `chapters/17-spatial-data-structures` · **Difficulty:** advanced · **Time:** 7–9 hours · **Status:** planned.
+- **Directory:** `chapters/17-spatial-data-structures` · **Difficulty:** advanced · **Time:** 7–9 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
 - **Purpose/dependencies:** Index points, regions and geometric objects; builds on recursion and trees (Chapters 7–10).
 - **Objectives/concepts:** Coordinate spaces, nearest neighbours, orthogonal range search, k-d trees, split axes, bounding boxes, quadtrees, octrees, R-trees, spatial joins and dimensionality limits.
 - **Lessons:**
-  1. **Spatial Queries and Coordinates** — Plot points; define window and nearest-neighbour queries; compare scan and index. Exercise: select map points in a boundary. Visuals: point cloud/window; spatial-query types.
-  2. **K-D Trees** — Partition alternating dimensions and trace nearest-neighbour pruning. Exercise: build a 2-D tree. Visuals: k-d partitions; nearest-neighbour path.
-  3. **Quadtrees and Octrees** — Recursively divide 2-D/3-D space; explain leaf capacity and empty-region pruning. Exercise: sketch a quadtree. Visuals: quadtree subdivision; octree cells.
-  4. **R-Trees and Bounding Rectangles** — Index extended objects with bounding regions; trace window queries and candidate filtering. Exercise: index building footprints. Visuals: R-tree boxes; window search.
-  5. **Spatial Index Selection** — Compare k-d, quad and R-trees by geometry and update profile. Exercise: write a short design rationale. Visuals: structure comparison; spatial workflow.
-- **Practical/assessment:** Implement a small k-d tree or quadtree; compare query answers to brute force; assess drawing, tracing and design selection.
-- **Visual asset index:** Ten SVGs planned, two per lesson, for coordinate windows, partitions, subdivisions, bounding boxes and index selection.
-- **Expected competency:** Model spatial queries and justify an index.
+  1. [Spatial Queries and Coordinates](./chapters/17-spatial-data-structures/lessons/01-spatial-queries-and-coordinates.md) — Define coordinate and query semantics; implement a brute-force inclusive window query. Visuals: point cloud/window; spatial-query types.
+  2. [K-D Trees: Partitioning Points](./chapters/17-spatial-data-structures/lessons/02-kd-trees.md) — Build a median-split tree and trace nearest-neighbour pruning. Visuals: k-d partitions; nearest-neighbour pruning.
+  3. [Quadtrees and Octrees: Dividing Space](./chapters/17-spatial-data-structures/lessons/03-quadtrees-and-octrees.md) — Subdivide 2D and 3D regions; manage capacity, depth and boundaries. Visuals: quadtree subdivision; octree cells.
+  4. [R-Trees and Bounding Rectangles](./chapters/17-spatial-data-structures/lessons/04-r-trees-and-bounding-rectangles.md) — Index extended geometries using MBRs and exact refinement. Visuals: R-tree hierarchy; window-search pipeline.
+  5. [Spatial Index Selection and Case Studies](./chapters/17-spatial-data-structures/lessons/05-spatial-index-selection.md) — Compare index families by geometry, dimension, updates and selectivity. Visuals: structure selection; spatial-query pipeline.
+- **Practical/assessment:** Implement a small k-d tree or quadtree; compare query answers to brute force; assess boundary handling, pruning traces and index-selection rationale.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for coordinates, query shapes, k-d partitions, range pruning, quadtree/octree subdivision, R-tree filtering and structure selection.
+- **Expected competency:** Model spatial queries, validate indexed answers and justify an index for a stated workload.
 
 ### Chapter 18 — Persistent and Immutable Data Structures
 
@@ -510,4 +510,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Curriculum chapter count: **20** (programme requirement: 18–25). Current authored status: 15 chapters and 64 lessons; Chapters 16–20 contain 25 planned lessons awaiting manuscripts and visual assets.
+> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 17 authored chapters and 74 lessons (4 preserved published lessons plus 70 completed manuscripts). Chapters 18–20 contain 15 planned lessons awaiting manuscripts and visual assets.

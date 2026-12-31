@@ -737,6 +737,21 @@ const subject = {
         {"slug":"suffix-trees-and-automata","title":"Suffix Trees and Suffix Automata","summary":"Explain compressed suffix trees, suffix links, automaton states and distinct-substring counting.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/04-suffix-trees-and-automata.md"},
         {"slug":"string-index-case-studies","title":"String-Index Case Studies and Structure Selection","summary":"Compare scans, KMP, tries, Aho–Corasick and suffix indexes by workload.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/05-string-index-case-studies.md"}
       ]
+    },
+    {
+      "slug": "chapter-17",
+      "title": "Chapter 17 — Spatial Data Structures",
+      "summary": "Five lessons covering coordinate queries, k-d trees, quadtrees, octrees, R-trees, bounding rectangles and spatial index selection.",
+      "order": 17,
+      "difficulty": "advanced",
+      "estimatedMinutes": 225,
+      "tutorials": [
+        {"slug":"spatial-queries-and-coordinates","title":"Spatial Queries and Coordinates","summary":"Define coordinate and query semantics, then implement a brute-force inclusive window query.","difficulty":"advanced","estimatedMinutes":40,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/01-spatial-queries-and-coordinates.md"},
+        {"slug":"kd-trees","title":"K-D Trees: Partitioning Points","summary":"Build a median-split k-d tree and implement nearest-neighbour search with geometric pruning.","difficulty":"advanced","estimatedMinutes":50,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/02-kd-trees.md"},
+        {"slug":"quadtrees-and-octrees","title":"Quadtrees and Octrees: Dividing Space","summary":"Explain adaptive 2D and 3D subdivision, leaf capacity, boundary handling and range-query pruning.","difficulty":"advanced","estimatedMinutes":45,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/03-quadtrees-and-octrees.md"},
+        {"slug":"r-trees-and-bounding-rectangles","title":"R-Trees and Bounding Rectangles","summary":"Trace R-tree window search, minimum bounding rectangles and exact candidate refinement.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/04-r-trees-and-bounding-rectangles.md"},
+        {"slug":"spatial-index-selection","title":"Spatial Index Selection and Case Studies","summary":"Compare spatial indexes by geometry, dimensionality, selectivity, update rate and memory.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/05-spatial-index-selection.md"}
+      ]
     }
   ]
 }
@@ -943,8 +958,8 @@ async function main() {
   })
   const moduleCount = await db.module.count({ where: { subjectId: subjectRecord.id } })
   const expectedCount = subject.modules.reduce((total, item) => total + item.tutorials.length, 0)
-  if (expectedCount !== 69 || moduleCount < 16 || publishedCount < 69) {
-    throw new Error("Publication verification failed: expected 69 published lessons across at least 16 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
+  if (expectedCount !== 74 || moduleCount < 17 || publishedCount < 74) {
+    throw new Error("Publication verification failed: expected 74 published lessons across at least 17 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
   }
 
   console.log("Data Structures seed completed.")
