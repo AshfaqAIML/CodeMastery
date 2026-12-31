@@ -294,6 +294,10 @@ Write a short decision memo that answers:
 
 **Answer guidance:** There is no universal winner. A strong submission explains the split, metrics, residual behaviour, model costs and why the selected model meets the task requirements.
 
+![A fair regression comparison uses shared partitions and a separate final test set.](./07-model-comparison-workflow.svg)
+
+![Validation guides model selection while final test data remains isolated until the end.](./07-validation-versus-test.svg)
+
 ## Knowledge check
 
 1. Why must all models use the same training and validation partitions?
