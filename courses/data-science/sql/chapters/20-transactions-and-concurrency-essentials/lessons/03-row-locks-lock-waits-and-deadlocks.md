@@ -12,6 +12,16 @@ tags: [sql, postgresql, row-locks, deadlocks, concurrency, for-update]
 
 # Row Locks, Lock Waits, and Deadlocks
 
+![10 row locking clause](../assets/10-row-locking-clause.svg)
+
+![11 skip locked job queue](../assets/11-skip-locked-job-queue.svg)
+
+![12 deadlock cycle](../assets/12-deadlock-cycle.svg)
+
+![13 consistent lock order](../assets/13-consistent-lock-order.svg)
+
+![14 lock wait diagnostics](../assets/14-lock-wait-diagnostics.svg)
+
 ## Why This Lesson Matters
 
 Isolation levels define what transactions can observe, but applications sometimes need to coordinate access to particular rows. A stock reservation, job queue, or bank transfer may require one transaction to claim or modify a row before another transaction proceeds.
