@@ -72,10 +72,13 @@ A cast succeeds only when a suitable conversion exists and the source value is a
 An **explicit conversion** is written in the query. It tells the reader exactly which type is intended:
 
 ~~~sql
+WITH daily_summary(revenue, order_count) AS (
+    VALUES (240, 8), (100, 0)
+)
 SELECT
     CAST(revenue AS numeric) / NULLIF(order_count, 0)
         AS average_revenue_per_order
-FROM shop_ops.daily_summary;
+FROM daily_summary;
 ~~~
 
 This table is only an illustrative reporting source; the expression's purpose is to show a deliberate numeric conversion. In a real project, use the actual table and column names from its schema.
