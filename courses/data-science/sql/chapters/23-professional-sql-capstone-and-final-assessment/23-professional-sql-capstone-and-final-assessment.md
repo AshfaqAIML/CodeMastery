@@ -37,7 +37,7 @@ Learners should have completed the preceding SQL chapters, especially table desi
 1. [Define Requirements, Entities, Grain, and Acceptance Criteria](./lessons/01-define-requirements-entities-grain-and-acceptance-criteria.md) — completed
 2. [Implement the Schema and Versioned Migrations](./lessons/02-implement-the-schema-and-versioned-migrations.md) — completed
 3. [Load, Clean, and Reconcile the Project Dataset](./lessons/03-load-clean-and-reconcile-the-project-dataset.md) — completed
-4. Build the Analytical and Advanced Query Portfolio — planned
+4. [Build the Analytical and Advanced Query Portfolio](./lessons/04-build-the-analytical-and-advanced-query-portfolio.md) — completed
 5. Secure, Test, Review, and Present the Solution — planned
 
 ## Visual asset index
@@ -58,6 +58,13 @@ Learners should have completed the preceding SQL chapters, especially table desi
 | 23.12 | [Staging and quarantine path](./assets/12-northstar-quarantine-path.svg) | Preserves raw input while routing invalid rows to an explainable quarantine. |
 | 23.13 | [Duplicate decision](./assets/13-northstar-duplicate-decision.svg) | Distinguishes an exact repeat from a conflicting payload. |
 | 23.14 | [Parent-to-child load order](./assets/14-northstar-load-dependencies.svg) | Shows the dependency order for Northstar destination tables. |
+| 23.15 | [Analytical portfolio workflow](./assets/15-northstar-analytics-portfolio.svg) | Connects business questions, metric definitions, query layers, and evidence. |
+| 23.16 | [Grain-safe aggregation](./assets/16-northstar-grain-safe-aggregation.svg) | Shows how child facts are rolled up to order grain before joining. |
+| 23.17 | [Multi-fact row multiplication](./assets/17-northstar-multi-fact-aggregation.svg) | Explains why raw order lines and payment events must not be joined before aggregation. |
+| 23.18 | [Product ranking partitions](./assets/18-northstar-product-ranking.svg) | Shows category partitions for window-function rankings. |
+| 23.19 | [Customer purchase sequence](./assets/19-northstar-customer-journey.svg) | Illustrates ROW_NUMBER and LAG within customer partitions. |
+| 23.20 | [Monthly time series](./assets/20-northstar-time-series.svg) | Shows previous-period comparisons and running totals. |
+| 23.21 | [Payment reconciliation](./assets/21-northstar-payment-reconciliation.svg) | Compares independently aggregated merchandise and payment measures. |
 
 
 ## Capstone scenario
@@ -76,7 +83,7 @@ The final assessment uses the capstone acceptance criteria and asks learners to 
 
 ## Current progress
 
-Lessons 1, 2, and 3 are complete. Lessons 4 and 5 remain planned. The chapter remains `in-progress` until all five lessons, the integrated project, and the final assessment have been completed and verified.
+Lessons 1–4 are complete. Lesson 5 remains planned. The chapter remains `in-progress` until all five lessons, the integrated project, and the final assessment have been completed and verified.
 
 ## Project migration files
 
@@ -92,3 +99,8 @@ The runnable PostgreSQL migrations and setup instructions are stored under [proj
 ## Sample source data and loading workspace
 
 The fictional sample batch is available under [project/data](./project/data/): [stores](./project/data/stores.csv), [customers](./project/data/customers.csv), [products](./project/data/products.csv), [orders](./project/data/orders.csv), [order items](./project/data/order_items.csv), and [payment events](./project/data/payment_events.csv). The [load workspace README](./project/load/README.md) documents the workflow. Supporting scripts create [raw staging and parsing helpers](./project/load/001_create_staging.sql), [validation and quarantine checks](./project/load/002_validate_and_quarantine.sql), and a [batch reconciliation report](./project/load/003_reconcile_batch.sql). These scripts do not automatically load destination tables: duplicate classification and missing-reference review must be performed before the parent-first insert workflow in Lesson 3.
+
+
+## Analytical query portfolio
+
+The fourteen-query report set is stored in [project/queries/northstar_analytics_portfolio.sql](./project/queries/northstar_analytics_portfolio.sql). Its [README](./project/queries/README.md) documents the metric contract, output grain, expected sample totals, and interpretation limits. The portfolio includes store and product scorecards, customer activity, daily and monthly trends, window-function rankings, payment summaries, order-level reconciliation, grouping sets, an exception query, and a representative plan inspection.
