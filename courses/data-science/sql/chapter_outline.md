@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (59 authored: 3 published and 56 completed; 33 lessons planned across Chapters 16–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (63 authored: 3 published and 60 completed; 29 lessons planned across Chapters 17–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -344,13 +344,28 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/16-set-operations-and-advanced-predicates`
 - **Purpose:** Combine query outputs and express existence, quantified comparisons, and structured text matching.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and eighteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Combine query results using UNION and UNION ALL; find overlap with INTERSECT and differences with EXCEPT.
+  - Check output-column compatibility and reason about duplicate multiplicity and set-operation order.
+  - Use correlated EXISTS and NOT EXISTS for relationship tests without multiplying outer rows.
+  - Explain the NULL risks of NOT IN and use NOT EXISTS for absence checks.
+  - Use IN, ANY, SOME, and ALL for membership and quantified comparisons.
+  - Predict empty-set and NULL outcomes in quantified predicates.
+  - Distinguish subquery ANY from PostgreSQL array ANY.
+  - Use LIKE, ILIKE, SIMILAR TO, and POSIX regular-expression operators.
+  - Escape literal wildcards, anchor regular expressions, and design parameterised pattern searches.
+  - Recognise resource risks from unrestricted complex patterns.
+- **Concepts:** set operations and result-set reconciliation; semi-joins and anti-joins; membership and quantified predicates; pattern languages and safe text search.
 - **Lessons:**
-  - 1. UNION, UNION ALL, INTERSECT, and EXCEPT
-  - 2. EXISTS and NOT EXISTS for Relationship Tests
-  - 3. IN, ANY, ALL, and Quantified Comparisons
-  - 4. Advanced Text Matching and Pattern Search
+  - 1. UNION, UNION ALL, INTERSECT, and EXCEPT *(completed)*
+  - 2. EXISTS and NOT EXISTS for Relationship Tests *(completed)*
+  - 3. IN, ANY, ALL, and Quantified Comparisons *(completed)*
+  - 4. Advanced Text Matching and Pattern Search *(completed)*
+- **Practical work:** Learners reconcile two customer exports, test relationships between customers and orders, compare prices with a set of competitor quotes, and build controlled product searches with LIKE, ILIKE, ESCAPE, and regular expressions.
+- **Assessment:** chapter knowledge check verifies set operations, correlation, NULL behaviour, quantified comparisons, and pattern selection.
 - **Dependencies:** Chapters 2–5.
+- **Expected competencies:** Can you combine and reconcile query results, identify existing and missing relationships, compare one value with a set, and search text with a safe and appropriate pattern?
 
 ### Chapter 17 — Data Loading, Cleaning, and Quality
 
@@ -511,4 +526,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **15 chapters / 59 lesson files** (3 published, 56 completed). Planned: **8 chapters / 33 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **16 chapters / 63 lesson files** (3 published, 60 completed). Planned: **7 chapters / 29 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
