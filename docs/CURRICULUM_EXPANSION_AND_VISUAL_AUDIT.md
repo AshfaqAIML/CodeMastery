@@ -28,7 +28,7 @@ This phase starts the curriculum-expansion programme with DBMS. The source curri
 | Planned lesson specifications | 13 | 55 |
 | **Total** | **47** | **90** |
 
-Chapter 9 Lesson 1, **Users, Roles and Grants**, remains a completed learner-facing manuscript and was excluded from the generated-file write. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
+Chapter 9 Lessons 1–2, **Users, Roles and Grants** and **Least Privilege in Practice**, are completed learner-facing manuscripts and were excluded from planned-file regeneration. Lesson 9.2 was completed after the initial expansion audit. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
 
 ## Expanded curriculum
 
