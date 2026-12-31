@@ -51,10 +51,10 @@ jobs:
             }
             const catalog = JSON.parse(await Bun.file("docs/course_catalog.json").text())
             const row = catalog.courses.find((item) => item.slug === "data-structures")
-            if (!row || !row.status.startsWith("Ready for publication") || !row.siteStatus.includes("awaiting database seed")) {
-              throw new Error("Data Structures must be listed as ready, not already live")
+            if (!row || row.status !== "Completed" || row.siteStatus !== "COMPLETE") {
+              throw new Error("Data Structures must remain listed as completed and published on the live site")
             }
-            console.log("Verified 16 authored chapters, 69 lessons and pending-publication status.")
+            console.log("Verified 16 authored chapters, 69 lessons and live publication status.")
           '
 
       - name: Audit canonical manuscripts, diagrams and publication seed
