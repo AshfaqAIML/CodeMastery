@@ -419,7 +419,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/21-sql-security-and-data-governance`
 - **Purpose:** Control access with roles, views, row-level security, privacy practices, and secure dynamic SQL.
-- **Status:** planned.
+- **Status:** completed.
 - **Lessons:**
   - 1. Roles, Privileges, and Least-Privilege Access
   - 2. Views and Row-Level Security
