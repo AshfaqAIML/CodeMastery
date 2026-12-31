@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (79 authored: 3 published and 76 completed; 13 lessons planned across Chapters 21–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (87 authored: 3 published and 84 completed; 5 lessons planned in Chapter 23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -431,13 +431,26 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/22-production-sql-engineering-and-testing`
 - **Purpose:** Make SQL maintainable and releasable through conventions, migrations, tests, review, and monitoring.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Apply consistent naming conventions and format SQL for review.
+  - Decompose complex queries into meaningful stages and state the grain of each stage.
+  - Create ordered, immutable migrations and test environment upgrades.
+  - Plan compatible live schema changes and controlled data backfills.
+  - Test SQL results, constraints, transformations, and migrations with deterministic fixtures.
+  - Review SQL for correctness, data safety, security, performance, and operability.
+  - Inspect execution plans, live sessions, and aggregate query statistics.
+  - Establish performance baselines and detect regressions.
+- **Concepts:** SQL maintainability; versioned schema changes; deterministic query and transformation tests; review gates; PostgreSQL monitoring; performance baselines and regression control.
 - **Lessons:**
-  - 1. Readable SQL, Naming, and Query Decomposition
-  - 2. Versioned Migrations and Environment Changes
-  - 3. Testing SQL Queries and Data Transformations
-  - 4. SQL Review, Monitoring, and Regression Control
+  - 1. Readable SQL, Naming, and Query Decomposition *(completed)*
+  - 2. Versioned Migrations and Environment Changes *(completed)*
+  - 3. Testing SQL Queries and Data Transformations *(completed)*
+  - 4. SQL Review, Monitoring, and Regression Control *(completed)*
+- **Practical work:** Learners refactor an opaque customer report, prepare a versioned migration, test a monthly paid-order transformation, inspect query performance, and write a post-deployment verification note.
+- **Assessment:** chapter knowledge check verifies naming, migrations, test design, result comparison, query-plan interpretation, monitoring, and regression control.
 - **Dependencies:** Chapters 8, 10, 13, 20, and 21.
+- **Expected competencies:** Can you take a database change from a clear requirement through readable SQL, versioned migration, repeatable tests, independent review, controlled deployment, and evidence-based monitoring?
 
 ### Chapter 23 — Professional SQL Capstone and Final Assessment
 
@@ -526,4 +539,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **20 chapters / 79 lesson files** (3 published, 76 completed). Planned: **3 chapters / 13 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **22 chapters / 87 lesson files** (3 published, 84 completed). Planned: **1 chapter / 5 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
