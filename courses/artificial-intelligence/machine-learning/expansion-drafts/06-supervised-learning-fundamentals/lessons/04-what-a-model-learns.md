@@ -178,9 +178,7 @@ Identify:
 
 **Answer guidance:** The tree-based classifier is the model family. Maximum depth is a hyperparameter. The fitted tree structure is learned from training data. `fit(X_train, y_train)` performs fitting. `predict(X_new)` generates predictions. The true labels for the new examples are not supplied to the prediction call.
 
-![A fitted model maps permitted features to predictions.](./04-model-input-to-output.svg)
 
-![Parameters are estimated during fitting while hyperparameters configure the learning process.](./04-parameters-vs-hyperparameters.svg)
 
 ## Knowledge check
 
