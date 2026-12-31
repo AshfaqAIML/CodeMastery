@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Privileges for existing and future database objects</title>
+<desc id="svg-desc">Existing tables receive explicit GRANT statements or grants on all current tables. Future tables receive ALTER DEFAULT PRIVILEGES only when created by the configured owner role. Schema USAGE remains a separate requirement.</desc>
+<rect width="1100" height="620" rx="24" fill="#f8fafc"/>
+<text x="550" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#102a43">Existing objects and future objects need different grants</text>
+<rect x="85" y="110" width="400" height="175" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="285" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a">Objects that exist now</text>
+<text x="285" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e40af">GRANT SELECT ON TABLE ...</text>
+<text x="285" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e40af">or ALL TABLES IN SCHEMA</text>
+<text x="285" y="257" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#1e40af">Affects existing objects only</text>
+<rect x="615" y="110" width="400" height="175" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+<text x="815" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#7c2d12">Objects created later</text>
+<text x="815" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#9a3412">ALTER DEFAULT PRIVILEGES</text>
+<text x="815" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#9a3412">FOR ROLE object_owner ...</text>
+<text x="815" y="257" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#9a3412">Applies when that role creates objects</text>
+<path d="M285 285 V350 H550 V385 M815 285 V350 H550" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="225" y="385" width="650" height="105" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="550" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#14532d">Role receives the intended object privilege</text>
+<text x="550" y="461" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#166534">The role still needs USAGE on the schema</text>
+<rect x="230" y="525" width="640" height="60" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="550" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#78350f">Default privileges do not modify objects that already exist</text>
+</svg>
