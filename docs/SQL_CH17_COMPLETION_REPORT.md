@@ -11,7 +11,7 @@
 | 1 | Importing CSV Data with COPY and Staging Tables | 1,851 | completed |
 | 2 | Profiling Data Before Cleaning | 1,826 | completed |
 | 3 | Cleaning and Standardising Imported Values | 1,841 | completed |
-| 4 | Deduplication, Validation, and Reconciliation | 2,134 | completed |
+| 4 | Deduplication, Validation, and Reconciliation | 2,245 | completed |
 
 Each manuscript exceeds the repository's 750-word release floor and includes learning objectives, prerequisites, detailed explanations, runnable PostgreSQL examples, topic-specific SVG diagrams, practice exercises with worked answers, operational checklists, common mistakes, summaries, key terminology, knowledge checks, and further reading.
 
