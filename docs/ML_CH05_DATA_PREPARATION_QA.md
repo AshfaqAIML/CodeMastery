@@ -10,11 +10,12 @@
 | Asset | Count | Status |
 |---|---:|---|
 | Chapter overview | 1 | Created |
+| Chapter README | 1 | Created |
 | Lesson manuscripts | 7 | Created |
 | Topic-specific SVGs | 14 | Created |
 | Lesson index | 1 | Created |
 | QA report | 1 | Created |
-| **Total files** | **24** | **Staged for review** |
+| **Total files** | **25** | **Staged for review** |
 
 ### Lesson inventory
 
