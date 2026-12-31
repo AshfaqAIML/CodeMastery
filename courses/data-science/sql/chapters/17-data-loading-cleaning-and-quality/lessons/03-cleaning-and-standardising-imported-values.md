@@ -141,7 +141,7 @@ validated AS (
     SELECT
         staging_row_id,
         amount_text,
-        amount_text ~ '^[0-9]+([.][0-9]{1,2})?$' AS syntax_is_valid
+        amount_text ~ '^[0-9]{1,10}([.][0-9]{1,2})?$' AS syntax_is_valid
     FROM source_values
 )
 SELECT
@@ -254,13 +254,13 @@ WITH preview AS (
         staging_row_id,
         amount_text AS raw_amount,
         CASE
-            WHEN NULLIF(btrim(amount_text), '') ~ '^[0-9]+([.][0-9]{1,2})?$'
+            WHEN NULLIF(btrim(amount_text), '') ~ '^[0-9]{1,10}([.][0-9]{1,2})?$'
             THEN btrim(amount_text)::numeric(12,2)
             ELSE NULL
         END AS amount_value,
         CASE
             WHEN NULLIF(btrim(amount_text), '') IS NULL THEN 'missing'
-            WHEN btrim(amount_text) ~ '^[0-9]+([.][0-9]{1,2})?$' THEN 'accepted'
+            WHEN btrim(amount_text) ~ '^[0-9]{1,10}([.][0-9]{1,2})?$' THEN 'accepted'
             ELSE 'invalid'
         END AS outcome
     FROM staging_order_rows
