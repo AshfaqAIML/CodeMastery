@@ -1,0 +1,4 @@
+batch_id,source_row_no,sku,product_name,category,current_catalogue_price,is_active
+DEMO-2026-01,1,SKU-1001,Everyday Notebook,Stationery,120.00,true
+DEMO-2026-01,2,SKU-1002,Blue Ballpoint Pen,Stationery,20.00,true
+DEMO-2026-01,3,SKU-1003,Steel Water Bottle,Accessories,350.00,true
