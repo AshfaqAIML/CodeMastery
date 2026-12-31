@@ -130,7 +130,7 @@ SELECT
     OCTET_LENGTH('café') AS accented_byte_count;
 ~~~
 
-For plain ASCII text in UTF-8, character count and byte count are often the same. A character outside the ASCII range may use multiple bytes. This distinction matters when validating field limits or investigating storage and import behaviour.
+For plain ASCII text in UTF-8, character count and byte count are the same. In UTF-8, the example value 'café' contains four characters but uses five bytes because 'é' is encoded with more than one byte. The exact byte count depends on the database encoding. This distinction matters when validating field limits or investigating storage and import behaviour.
 
 Do not confuse character count with the number of visible symbols in every possible language. Some displayed symbols can be made from multiple Unicode code points. LENGTH is a database text-length function, not a full visual grapheme counter.
 
