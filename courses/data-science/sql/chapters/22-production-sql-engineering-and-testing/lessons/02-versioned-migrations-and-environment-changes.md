@@ -34,7 +34,7 @@ A migration history gives the team answers to important questions:
 - Which version of the schema belongs with this application release?
 - Can the team reproduce a clean database for tests?
 
-A migration is not simply a SQL backup. It is a sequence of intentional changes that takes a known earlier state toward a later state.
+A migration is not simply a SQL backup. It is a sequence of intentional changes that takes a known earlier state toward a later state.\n\n![Ordered migration files and recorded versions](../assets/05-migration-history-and-version-order.svg)
 
 ## Organising migration files
 
@@ -158,7 +158,7 @@ Only after all deployed application versions no longer depend on the old represe
 
 A destructive cleanup should be a separate, reviewed migration. Confirm backups, dependencies, reports, exports, scheduled jobs, and older application instances before dropping anything.
 
-<escape>![Expand, migrate, switch, and contract rollout](../assets/06-expand-migrate-contract.svg)</escape>
+![Expand, migrate, switch, and contract rollout](../assets/06-expand-migrate-contract.svg)
 
 ## Transactional and non-transactional operations
 
@@ -237,7 +237,7 @@ Distinguish three recovery ideas:
 
 A deployment plan should specify the recovery path before the change starts. For high-risk changes, verify backup availability and restore procedures; a backup that has never been tested is not a complete recovery plan. PostgreSQL point-in-time recovery may be part of an organisation's recovery strategy, but it requires correct base backups and archived WAL configuration.
 
-Do not write a down migration that silently drops data merely to make the version number go backwards. Sometimes the safest response is to repair forward.
+Do not write a down migration that silently drops data merely to make the version number go backwards. Sometimes the safest response is to repair forward.\n\n![Migration risk assessment and recovery choices](../assets/08-migration-risk-and-recovery.svg)
 
 ## Migration review checklist
 
@@ -255,7 +255,7 @@ Before approving a migration, ask:
 - Is the rollback or roll-forward plan explicit?
 - How will the team verify success after deployment?
 
-<escape>![Migration review and promotion path](../assets/07-migration-promotion-pipeline.svg)</escape>
+![Migration review and promotion path](../assets/07-migration-promotion-pipeline.svg)
 
 ## Practical lab: introduce customer status safely
 
