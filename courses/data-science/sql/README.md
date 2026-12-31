@@ -1,6 +1,6 @@
 # SQL
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons · status: **content complete; publication pending** (12 chapters complete; 3 live intro lessons preserved; 44 new manuscripts completed; no lessons planned).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots · status: **Core SQL complete; Professional SQL in progress** (14 chapters materialised; 3 published introductions and 52 completed manuscripts; 9 later chapters / 37 lessons planned).
 
 Query, filter, join, and aggregate data with SQL — the universal language of databases.
 
@@ -13,7 +13,7 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 | Domain | `data-science` |
 | Course slug (permanent) | `sql` |
 | Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 3 intro lessons live; 44 completed manuscripts not yet published |
+| Site status | COMING SOON — 3 intro lessons live; 44 completed Core SQL manuscripts not yet published |
 | Tagline | The language of relational data. |
 
 **Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
@@ -31,7 +31,9 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (12 chapters, 47 lessons), and all twelve chapters are now complete as learner-facing content. Forty-four new manuscripts are marked `completed`, while the three original introductory lessons remain marked `published` and are preserved verbatim. No lessons remain planned. Chapter 11 contains the sourced capstone workflow, ten-query portfolio, validation checks, and findings report. Chapter 12 contains the course-wide skill review, a 100-mark mock assessment with a marking key, and DBMS/Data Science next-step guidance. The website subject remains `COMING_SOON`: the new manuscripts have not been deliberately published through the production database.
+The curriculum roadmap contains **23 chapters and 92 lesson slots**. Chapters 1–12 form the completed Core SQL course. Chapter 13, **DDL and Schema Lifecycle**, and Chapter 14, **Expressions, Conditional Logic, and Type Conversion**, are now fully written. Each contains four learner-facing lessons and fourteen original topic-specific SVG diagrams. The repository currently contains 14 materialised chapter directories and 55 lesson files: the 3 original published introductions remain preserved, and 52 lesson manuscripts are marked `completed`. Chapters 15–23 contain 37 planned lesson slots and will be written in syllabus order.
+
+The database publication adapter is intentionally unchanged. It still publishes only the original 12-chapter / 47-lesson Core SQL package. Chapters 13–14 and later professional-extension content must not be added to the seed until the complete extension has passed content review, audit, and website integration. Do not confuse a complete manuscript in Git with a lesson that is live on the website.
 
 ## Chapter-Generation Instructions
 
@@ -39,12 +41,12 @@ Any future agent generating a chapter of this course **must**:
 1. Read this README completely.
 2. Read `chapter_outline.md` — the approved syllabus and chapter order.
 3. Inspect the preceding chapter and its lessons before writing new material.
-4. Follow the approved lesson order; never renumber existing lessons.
+4. Follow the approved 23-chapter syllabus and lesson order; never renumber existing lessons.
 5. Avoid duplicating material already taught in earlier lessons.
 6. Preserve the difficulty progression (basic → intermediate → advanced).
 7. Match the established educational voice (simple, example-first, term-on-first-use).
 8. Write the complete chapter into its correct directory under `chapters/`.
-9. Include practical activities, worked examples and assessments in every lesson.
+9. Include practical activities, worked examples, answer guidance, assessments, key terminology, further reading, and topic-specific SVGs where they improve understanding.
 10. Validate the chapter (structure, numbering, links, frontmatter) before publishing.
 
 ### Mandatory Educational Writing Standard
@@ -57,7 +59,7 @@ When turning a planned lesson into a full manuscript, include: title and why-thi
 
 ### Visual and Document Standards
 
-When a diagram materially improves understanding: create an accurate original SVG, use a descriptive filename, store it beside the lesson or in the chapter's directory, embed it with Markdown image syntax and descriptive alt text, and keep tables and code examples portable for DOCX/PDF export and the website importer. Code examples must be complete and runnable.
+When a diagram materially improves understanding: create an accurate original SVG for the specific concept, use a descriptive filename, store it in the chapter's assets directory, embed it with Markdown image syntax and descriptive alt text, and keep tables and code examples portable for DOCX/PDF export and the website importer. Prefer a separate diagram for each distinct topic that benefits from visual explanation. Code examples must be complete and runnable.
 
 ### Research and Reference Policy
 
@@ -69,9 +71,9 @@ Every chapter-generation task must produce: the complete learner-facing lesson m
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; forty-four authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
+Planned lessons here carry status `planned`; fifty-two authored manuscripts carry status `completed`; the 3 original intro lessons carry status `published`. A file's existence never implies completion.
 
 
 ## Repository status
 
-The canonical course content is complete: 12 chapters, 47 lesson slots, three preserved published introductions and 44 completed manuscripts. The publication adapter and its static audit are prepared under this directory. The database seed has not been run; the live website subject remains COMING_SOON until publication is explicitly performed and verified.
+The syllabus contains 23 chapters and 92 lesson slots. Fourteen chapters / 55 lessons are materialised (3 published introductions; 52 completed manuscripts); nine later chapters / 37 lesson slots remain planned. The publication adapter remains at 12 chapters / 47 lessons and has not been expanded to include the professional extension. The live website subject remains COMING_SOON for the extension until publication and rendering are explicitly verified.

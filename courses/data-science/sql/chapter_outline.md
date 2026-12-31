@@ -1,11 +1,11 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 12 chapters · 47 lessons (3 published, 44 completed manuscripts, 0 planned).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (55 authored: 3 published and 52 completed; 37 lessons planned across Chapters 15–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
 
-Query, filter, join, and aggregate data with SQL — the universal language of databases. The language of relational data. The course is designed as a complete beginner-to-competency journey: What SQL Is → Your First Queries, Properly → Joining Tables, Properly → Aggregation, Properly → Subqueries and CTEs → Modifying Data Safely → Designing Tables in Practice → Views, Indexes and Query Plans → Analytical SQL → SQL inside Applications → Capstone Project → Final Assessment and Next Steps.
+Query, filter, join, aggregate, define, and maintain relational data with SQL. Chapters 1–12 establish Core SQL; Chapters 13–22 add professional schema, data-quality, advanced-query, concurrency, security, and production-engineering skills; Chapter 23 integrates the full curriculum in a final project.
 
 ## Target Audience
 
@@ -267,6 +267,160 @@ Learners who complete the course will be able to:
 - **Dependencies:** Chapter 11 (Capstone Project)
 - **Expected competencies:** Can you review and evidence your SQL skills, complete a course-wide mock assessment, and choose a reasoned next learning path?
 
+### Chapter 13 — DDL and Schema Lifecycle
+
+- **Directory:** `chapters/13-ddl-and-schema-lifecycle`
+- **Purpose:** Create, evolve, inspect, and retire database structures using DDL and a dependency-aware migration process.
+- **Status:** completed — four learner-facing manuscripts and fourteen topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Create tables with appropriate types, defaults, identity columns, and constraints.
+  - Safely alter and retire table structures after checking existing data and dependencies.
+  - Use identity columns, sequences, and RETURNING to manage generated identifiers.
+  - Organise objects into schemas and inspect tables, columns, and constraints.
+- **Concepts:** DDL; CREATE TABLE; data types; defaults; constraints; migrations; ALTER TABLE; DELETE/TRUNCATE/DROP; identity columns; sequences; RETURNING; schemas; search_path; information_schema.
+- **Lessons:**
+  - 1. DDL and the CREATE TABLE Blueprint *(completed)*
+  - 2. Changing and Retiring Tables Safely *(completed)*
+  - 3. Identity Columns, Sequences, and RETURNING *(completed)*
+  - 4. Schemas, Namespaces, and Database Introspection *(completed)*
+- **Practical work:** Build and inspect a shop operations schema, test constraints, perform a staged migration, compare destructive commands in disposable tables, use RETURNING for parent/child inserts, and inspect metadata.
+- **Dependencies:** Chapters 6–7, with Chapter 10 application context.
+- **Expected competencies:** Can you create a controlled schema, evolve it without losing data, and prove that the final database structure matches the intended design?
+
+### Chapter 14 — Expressions, Conditional Logic, and Type Conversion
+
+- **Directory:** `chapters/14-expressions-conditional-logic-and-type-conversion`
+- **Purpose:** Build precise SQL calculations, classifications, NULL-safe expressions, and explicit conversions.
+- **Status:** completed — four learner-facing manuscripts and fourteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Build arithmetic, comparison, text, and logical expressions in SELECT statements.
+  - Predict operator precedence and use parentheses to make intent explicit.
+  - Explain integer division and choose suitable numeric types for calculations.
+  - Write searched and simple CASE expressions for ordered business rules.
+  - Use COALESCE and NULLIF without confusing missing values with zero or empty text.
+  - Explain NULL comparisons and use NULL-aware predicates.
+  - Convert values with CAST and PostgreSQL's :: syntax.
+  - Validate imported text before attempting conversions that can fail.
+  - Recognise conversions that may lose precision or change meaning.
+- **Concepts:** SQL expressions and operator precedence; CASE classifications; NULL-safe calculations; explicit casting and validation.
+- **Lessons:**
+  - 1. SQL Expressions, Operators, and Precedence *(completed)*
+  - 2. CASE Expressions for Business Rules *(completed)*
+  - 3. NULL-Safe Calculations with COALESCE and NULLIF *(completed)*
+  - 4. Explicit Casting and Safe Type Conversion *(completed)*
+- **Practical work:** Learners build a business-rule calculator for shop orders, calculate line totals and discounts, classify order values, use safe fallbacks, guard ratios against zero denominators, and validate imported numeric text before conversion.
+- **Assessment:** chapter knowledge check re-verifies expression, CASE, NULL-handling, and type-conversion objectives.
+- **Dependencies:** Chapters 2 and 7; builds on expression previews and data types.
+- **Expected competencies:** Can you write a multi-step calculated report, classify rows with correctly ordered CASE rules, preserve the meaning of missing values, and convert imported data only after validation?
+
+### Chapter 15 — Built-In Functions and Data Transformation
+
+- **Directory:** `chapters/15-built-in-functions-and-data-transformation`
+- **Purpose:** Transform text, numbers, timestamps, and grouped measures for reliable analysis.
+- **Status:** planned.
+- **Lessons:**
+  - 1. String Functions for Text Cleaning
+  - 2. Numeric Functions, Rounding, and Measures
+  - 3. Date and Time Functions for Reporting Periods
+  - 4. Conditional Aggregates and Multi-Level Grouping
+- **Dependencies:** Chapters 4, 9, and 14.
+
+### Chapter 16 — Set Operations and Advanced Predicates
+
+- **Directory:** `chapters/16-set-operations-and-advanced-predicates`
+- **Purpose:** Combine query outputs and express existence, quantified comparisons, and structured text matching.
+- **Status:** planned.
+- **Lessons:**
+  - 1. UNION, UNION ALL, INTERSECT, and EXCEPT
+  - 2. EXISTS and NOT EXISTS for Relationship Tests
+  - 3. IN, ANY, ALL, and Quantified Comparisons
+  - 4. Advanced Text Matching and Pattern Search
+- **Dependencies:** Chapters 2–5.
+
+### Chapter 17 — Data Loading, Cleaning, and Quality
+
+- **Directory:** `chapters/17-data-loading-cleaning-and-quality`
+- **Purpose:** Import external data reproducibly, profile quality, transform values, and reconcile curated records.
+- **Status:** planned.
+- **Lessons:**
+  - 1. Importing CSV Data with COPY and Staging Tables
+  - 2. Profiling Data Before Cleaning
+  - 3. Cleaning and Standardising Imported Values
+  - 4. Deduplication, Validation, and Reconciliation
+- **Dependencies:** Chapters 6, 7, and 14.
+
+### Chapter 18 — Recursive SQL and Hierarchical Data
+
+- **Directory:** `chapters/18-recursive-sql-and-hierarchical-data`
+- **Purpose:** Traverse parent-child hierarchies, track paths, detect cycles, and expand nested component structures.
+- **Status:** planned.
+- **Lessons:**
+  - 1. Recursive CTE Structure: Anchor and Recursive Member
+  - 2. Traversing Parent-Child Trees
+  - 3. Paths, Depth, and Cycle Detection
+  - 4. Bill of Materials and Graph-Like SQL Queries
+- **Dependencies:** Chapters 3 and 5.
+
+### Chapter 19 — Semi-Structured Data with JSONB and Arrays
+
+- **Directory:** `chapters/19-semi-structured-data-jsonb-and-arrays`
+- **Purpose:** Query JSONB and array values while choosing relational modelling when it provides stronger integrity.
+- **Status:** planned.
+- **Lessons:**
+  - 1. JSON and JSONB: Choosing a Storage Type
+  - 2. Extracting and Filtering JSON Fields
+  - 3. Building and Updating JSON Documents
+  - 4. PostgreSQL Arrays and the Relational Trade-Off
+- **Dependencies:** Chapters 7 and 14.
+
+### Chapter 20 — Transactions and Concurrency Essentials
+
+- **Directory:** `chapters/20-transactions-and-concurrency-essentials`
+- **Purpose:** Coordinate simultaneous database work with transaction boundaries, isolation levels, row locks, and retry-safe writes.
+- **Status:** planned.
+- **Lessons:**
+  - 1. Transaction Boundaries and Savepoints
+  - 2. Isolation Levels and Concurrent Reads
+  - 3. Row Locks, Lock Waits, and Deadlocks
+  - 4. Idempotent Writes, UPSERT, and Safe Retries
+- **Dependencies:** Chapters 6 and 10.
+
+### Chapter 21 — SQL Security and Data Governance
+
+- **Directory:** `chapters/21-sql-security-and-data-governance`
+- **Purpose:** Control access with roles, views, row-level security, privacy practices, and secure dynamic SQL.
+- **Status:** planned.
+- **Lessons:**
+  - 1. Roles, Privileges, and Least-Privilege Access
+  - 2. Views and Row-Level Security
+  - 3. Privacy, Masking, Retention, and Auditability
+  - 4. Secure Dynamic SQL and Privileged Routines
+- **Dependencies:** Chapters 10 and 20.
+
+### Chapter 22 — Production SQL Engineering and Testing
+
+- **Directory:** `chapters/22-production-sql-engineering-and-testing`
+- **Purpose:** Make SQL maintainable and releasable through conventions, migrations, tests, review, and monitoring.
+- **Status:** planned.
+- **Lessons:**
+  - 1. Readable SQL, Naming, and Query Decomposition
+  - 2. Versioned Migrations and Environment Changes
+  - 3. Testing SQL Queries and Data Transformations
+  - 4. SQL Review, Monitoring, and Regression Control
+- **Dependencies:** Chapters 8, 10, 13, 20, and 21.
+
+### Chapter 23 — Professional SQL Capstone and Final Assessment
+
+- **Directory:** `chapters/23-professional-sql-capstone-and-final-assessment`
+- **Purpose:** Integrate the curriculum in a reproducible, secure, tested, and explainable project.
+- **Status:** planned.
+- **Lessons:**
+  - 1. Define Requirements, Entities, Grain, and Acceptance Criteria
+  - 2. Implement the Schema and Versioned Migrations
+  - 3. Load, Clean, and Reconcile the Project Dataset
+  - 4. Build the Analytical and Advanced Query Portfolio
+  - 5. Secure, Test, Review, and Present the Solution
+
 ## Course Progression Map
 
 ```text
@@ -283,7 +437,7 @@ START
   ↓ 10. SQL inside Applications
   ↓ 11. Capstone Project
   ↓ 12. Final Assessment and Next Steps
-END (consolidated assessment)
+END (professional capstone and consolidated assessment)
 ```
 
 ## Practical Work
@@ -300,7 +454,18 @@ Every chapter carries hands-on work (recorded in its chapter file):
 - Chapter 9: Learners build a monthly cohort retention report and a signup-funnel query on a real event table.
 - Chapter 10: Learners write a small program that queries the database safely, then break it with an injection attempt and watch it fail.
 - Chapter 11: Learners deliver a query portfolio: a loaded dataset, ten documented queries and a findings summary.
-- Chapter 12: Learners complete the consolidated assessment and grade it against written answer guidance.
+- Chapter 12: Learners complete the Core SQL assessment and grade it against written answer guidance.
+- Chapter 13: Learners create a shop schema, test table constraints, run a staged migration, use RETURNING for parent/child inserts, and inspect database metadata.
+- Chapter 14: Learners build a business-rule calculator with CASE, COALESCE, NULLIF, and explicit conversions.
+- Chapter 15: Learners standardise an imported dataset and produce date-based and conditional aggregate reports.
+- Chapter 16: Learners reconcile query outputs using set operations, EXISTS, quantified predicates, and pattern matching.
+- Chapter 17: Learners import a CSV into staging, profile it, clean it, quarantine rejected rows, and reconcile the batch.
+- Chapter 18: Learners traverse a hierarchy, detect a cycle, and calculate a nested bill of materials.
+- Chapter 19: Learners query a JSONB event payload, construct nested output, and compare arrays with child tables.
+- Chapter 20: Learners run a two-session concurrency lab and build an idempotent write workflow.
+- Chapter 21: Learners implement least-privilege roles, a safe view, and a tenant row-level security policy.
+- Chapter 22: Learners prepare a versioned migration, SQL test pack, and evidence-based query review.
+- Chapter 23: Learners deliver a secured, documented, tested SQL project with reproducible data preparation and a stakeholder summary.
 
 ## Assessment Framework
 
@@ -331,4 +496,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **12** (programme limit is 25 — within limit).
+> Chapter count: **23** (required range: 18–25). Materialised: **14 chapters / 55 lesson files** (3 published, 52 completed). Planned: **9 chapters / 37 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.

@@ -6,7 +6,9 @@
 
 **Domain:** data-science
 
-**Curriculum:** 12 chapter modules · 47 lessons · 3 original introductions preserved
+**Published Core SQL adapter:** 12 chapter modules · 47 lessons · 3 original introductions preserved
+
+**Canonical roadmap:** 23 chapters · 92 lesson slots; Chapters 13–14 add eight completed professional-extension manuscripts, while Chapters 15–23 remain planned.
 
 This directory is the database publication adapter for the canonical SQL manuscripts. Do not author lesson prose here. Edit the Markdown under courses/data-science/sql/; the seed loads each completed lesson from its canonical file when run.
 
@@ -26,7 +28,7 @@ The preserved tutorials retain their existing database slugs: select-and-where, 
 
 The seed imports the original SQL introductions from the base catalog only as a fallback for a fresh database. When a tutorial already exists, its content, title, summary, quizzes, and learner-progress references are left intact. The seed changes only its chapter module assignment, order, and published flag.
 
-The remaining 44 lessons load from canonical Markdown. Frontmatter is removed before storage, lesson metadata is mapped to platform tutorial fields, and relative SVG references are rewritten to stable raw GitHub URLs for the database-backed lesson reader. The canonical Markdown retains portable relative asset links.
+The remaining 44 Core SQL lessons load from canonical Markdown. Professional SQL extension lessons are not included in this adapter until their complete manuscripts and publication mapping are reviewed. Frontmatter is removed before storage, lesson metadata is mapped to platform tutorial fields, and relative SVG references are rewritten to stable raw GitHub URLs for the database-backed lesson reader. The canonical Markdown retains portable relative asset links.
 
 The seed upserts the subject, chapter modules, and tutorials by stable slugs. It does not delete tutorials, quizzes, progress, bookmarks, notes, or learning-path records. The old fundamentals module is deleted only when it is empty after its three introductions are moved.
 
