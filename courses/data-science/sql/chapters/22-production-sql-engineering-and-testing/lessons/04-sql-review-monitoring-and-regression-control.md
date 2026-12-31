@@ -1,4 +1,14 @@
-# SQL Review, Monitoring, and Regression Control
+---
+lesson_id: SQL-CH22-L04
+chapter_id: SQL-CH22
+course_id: SQL
+title: "SQL Review, Monitoring, and Regression Control"
+status: completed
+difficulty: intermediate
+estimated_minutes: 125
+order: 4
+tags: [sql, postgresql, code-review, monitoring, explain, performance, regression]
+---
 
 ## Lesson purpose
 
@@ -8,7 +18,7 @@ This lesson brings those practices together. You will learn how to review SQL ch
 
 The examples use PostgreSQL. Monitoring permissions, configuration, extension availability, and exact metrics can vary with the server version and hosting provider.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
@@ -20,6 +30,10 @@ By the end of this lesson, you should be able to:
 - Build a baseline using workload-relevant measures rather than one timing result.
 - Distinguish a performance regression from normal variation.
 - Plan post-release verification and a feedback loop into future reviews.
+
+## Prerequisites
+
+Learners should understand joins, indexes, query plans, application SQL, transactions, and database security. The earlier lessons in this chapter establish the review, migration, and testing practices used here.
 
 ## SQL review is more than formatting
 
@@ -158,7 +172,7 @@ ORDER BY sales_order.created_at DESC;
 
 A sequential scan is not automatically a defect. It can be the best choice for a small table or a query that reads a large fraction of a table. An index scan is not automatically better. Interpret the plan in the context of table size, selectivity, cache state, and the rows required.
 
-<escape>![Observe, diagnose, and investigate SQL performance](../assets/14-observe-and-diagnose-query-performance.svg)</escape>
+<escape>![SQL review quality gates](../assets/13-sql-review-quality-gates.svg)</escape>
 
 ## Inspect live database activity
 
