@@ -93,6 +93,10 @@ Skew does not mean that the data are wrong. It describes the shape. Do not remov
 
 ![Symmetric, right-skewed and left-skewed distributions have different tail shapes.](./02-distribution-skew-shapes.svg)
 
+A box plot provides another view of the centre and spread. Its whisker rule depends on the plotting convention, so a point beyond a whisker should be investigated rather than automatically removed.
+
+![A box plot labels the quartiles, median, whiskers and a possible outlier.](./02-boxplot-elements.svg)
+
 ## Box plots and unusual values
 
 A box plot gives a compact summary of a distribution. It typically displays the median, lower and upper quartiles, and whiskers. Depending on the plotting convention, individual points beyond the whiskers may be displayed separately.
