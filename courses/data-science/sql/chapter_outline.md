@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (67 authored: 3 published and 64 completed; 25 lessons planned across Chapters 18–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (71 authored: 3 published and 68 completed; 21 lessons planned across Chapters 19–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -383,7 +383,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/18-recursive-sql-and-hierarchical-data`
 - **Purpose:** Traverse parent-child hierarchies, track paths, detect cycles, and expand nested component structures.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. Recursive CTE Structure: Anchor and Recursive Member
   - 2. Traversing Parent-Child Trees
@@ -526,4 +526,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **17 chapters / 67 lesson files** (3 published, 64 completed). Planned: **6 chapters / 25 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **18 chapters / 71 lesson files** (3 published, 68 completed). Planned: **5 chapters / 21 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
