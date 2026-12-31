@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (71 authored: 3 published and 68 completed; 21 lessons planned across Chapters 19–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (75 authored: 3 published and 72 completed; 17 lessons planned across Chapters 20–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -395,7 +395,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/19-semi-structured-data-jsonb-and-arrays`
 - **Purpose:** Query JSONB and array values while choosing relational modelling when it provides stronger integrity.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and sixteen original topic-specific SVG diagrams are complete.
 - **Lessons:**
   - 1. JSON and JSONB: Choosing a Storage Type
   - 2. Extracting and Filtering JSON Fields
@@ -526,4 +526,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **18 chapters / 71 lesson files** (3 published, 68 completed). Planned: **5 chapters / 21 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **19 chapters / 75 lesson files** (3 published, 72 completed). Planned: **4 chapters / 17 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
