@@ -161,6 +161,8 @@ A retailer's order values range from ₹150 to ₹45,000. A few orders exceed �
 
 **Answer guidance:** Confirm whether the values represent the expected currency and whether refunds, bulk orders or multiple currencies are included. A verified currency conversion error may be corrected from source. A legitimate bulk order should usually remain, perhaps with a transformation or robust model. An unresolved suspicious record should be flagged and investigated, not silently deleted.
 
+![Different treatments preserve or modify different aspects of an unusual observation.](./05-outlier-treatment-options.svg)
+
 ## Knowledge check
 
 1. Does the IQR rule prove that an observation is invalid?
