@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 2.1: The End-to-End Request Lifecycle</title><desc id="d">A sequence from browser and DNS through secure connection and application to response.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
+<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 02 / LESSON 01</text>
+<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">The End-to-End Request Lifecycle</text>
+<rect x="55" y="120" width="210" height="48" rx="12" fill="#DCEBFA" stroke="#7293B8" stroke-width="2"/>
+<text x="160" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#10243A">CLIENT / PRODUCER</text>
+<line x1="160" y1="165" x2="160" y2="455" stroke="#9BB0C2" stroke-dasharray="7 7" stroke-width="2"/>
+<rect x="375" y="120" width="210" height="48" rx="12" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+<text x="480" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#10243A">SERVICE / COORDINATOR</text>
+<line x1="480" y1="165" x2="480" y2="455" stroke="#9BB0C2" stroke-dasharray="7 7" stroke-width="2"/>
+<rect x="695" y="120" width="210" height="48" rx="12" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+<text x="800" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#10243A">DATA / DEPENDENCY</text>
+<line x1="800" y1="165" x2="800" y2="455" stroke="#9BB0C2" stroke-dasharray="7 7" stroke-width="2"/>
+<line x1="160" y1="210" x2="480" y2="210" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<text x="320" y="202" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Browser</text>
+<line x1="480" y1="256" x2="800" y2="256" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<text x="640" y="248" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">DNS and edge</text>
+<line x1="800" y1="302" x2="160" y2="302" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<text x="480" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">TLS connection</text>
+<line x1="160" y1="348" x2="480" y2="348" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<text x="320" y="340" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Application server</text>
+<line x1="480" y1="394" x2="800" y2="394" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<text x="640" y="386" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Response</text>
+<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">A sequence from browser and DNS through secure connection and application to response.</text>
+</svg>

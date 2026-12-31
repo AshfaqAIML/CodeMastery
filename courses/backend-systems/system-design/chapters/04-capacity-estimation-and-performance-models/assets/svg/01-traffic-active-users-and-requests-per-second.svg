@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 4.1: Traffic, Active Users and Requests per Second</title><desc id="d">Traffic funnel from accounts to active/concurrent users and derived request rates.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
+<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 04 / LESSON 01</text>
+<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Traffic, Active Users and Requests per Second</text>
+<line x1="130" y1="435" x2="875" y2="435" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/><line x1="130" y1="435" x2="130" y2="140" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<text x="500" y="485" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600" fill="#10243A">Increasing load / elapsed time</text>
+<text x="67" y="285" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Observed</text>
+<path d="M150 390 C300 375 390 345 505 300 S720 225 850 160" fill="none" stroke="#267A78" stroke-width="6"/><path d="M150 405 C330 400 420 380 540 355 S720 320 850 305" fill="none" stroke="#C18B39" stroke-width="5" stroke-dasharray="10 7"/>
+<text x="760" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#267A78">Registered users</text>
+<text x="760" y="297" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#A36A18">Active users</text>
+<rect x="190" y="175" width="570" height="70" rx="14" fill="#FFFFFF" stroke="#AFC2D2" stroke-width="2"/>
+<text x="475" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="650" fill="#10243A">Concurrent users</text>
+<text x="475" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#52718D">Average QPS</text>
+<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Traffic funnel from accounts to active/concurrent users and derived request rates.</text>
+</svg>
