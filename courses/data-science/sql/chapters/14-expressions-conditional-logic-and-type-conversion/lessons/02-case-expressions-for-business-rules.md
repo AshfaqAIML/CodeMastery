@@ -121,7 +121,9 @@ SELECT
         WHEN 'bank' THEN 'Bank transfer'
         ELSE 'Other or not recorded'
     END AS payment_description
-FROM shop_ops.orders;
+FROM (
+    VALUES ('cash'), ('card'), ('bank'), ('wallet')
+) AS sample_payments(payment_method);
 ~~~
 
 This form is useful when one column is being matched to a set of exact alternatives. It is less suitable for ranges such as "greater than 5,000" because each WHEN value is compared for equality.
@@ -187,16 +189,20 @@ Another common pattern is conditional SUM:
 
 ~~~sql
 SELECT
+    COUNT(*) AS total_order_lines,
+    COUNT(
+        CASE WHEN quantity * unit_price >= 1000 THEN 1 END
+    ) AS high_value_lines,
     SUM(
-        CASE WHEN payment_status = 'paid'
-             THEN order_total
-             ELSE 0
+        CASE WHEN quantity * unit_price >= 1000
+             THEN quantity * unit_price
+             ELSE 0::numeric
         END
-    ) AS paid_order_value
-FROM shop_ops.orders;
+    ) AS high_value_line_amount
+FROM shop_ops.order_lines;
 ~~~
 
-This adds the order total only for paid orders. Be clear about NULL values in the source: if a paid order's amount is missing, that row's contribution may be NULL rather than a meaningful zero. A data-quality rule may be needed before the report is trusted.
+This counts and totals order lines whose calculated value is at least 1,000. It uses the order_lines table created in Chapter 13, so the example can be run after completing the preceding schema lesson. The ELSE value is numeric to keep the aggregate expression's result type deliberate.
 
 ## CASE Result Types
 
