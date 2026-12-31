@@ -86,13 +86,13 @@ BEGIN
     INTO v_units, v_sales, v_aov
     FROM order_totals;
 
-    IF v_units <> 11 THEN
+    IF v_units IS DISTINCT FROM 11 THEN
         RAISE EXCEPTION 'Expected 11 completed-order units; found %', v_units;
     END IF;
-    IF v_sales <> 684.00 THEN
+    IF v_sales IS DISTINCT FROM 684.00 THEN
         RAISE EXCEPTION 'Expected INR 684.00 merchandise sales; found %', v_sales;
     END IF;
-    IF v_aov <> 228.00 THEN
+    IF v_aov IS DISTINCT FROM 228.00 THEN
         RAISE EXCEPTION 'Expected INR 228.00 AOV; found %', v_aov;
     END IF;
 
@@ -123,19 +123,19 @@ BEGIN
           'PAY-7001', 'PAY-7002', 'PAY-7003', 'PAY-7004', 'PAY-7005'
       );
 
-    IF v_captures <> 709.00 THEN
+    IF v_captures IS DISTINCT FROM 709.00 THEN
         RAISE EXCEPTION 'Expected INR 709.00 successful captures; found %', v_captures;
     END IF;
-    IF v_refunds <> 25.00 THEN
+    IF v_refunds IS DISTINCT FROM 25.00 THEN
         RAISE EXCEPTION 'Expected INR 25.00 successful refunds; found %', v_refunds;
     END IF;
-    IF v_reversals <> 0.00 THEN
+    IF v_reversals IS DISTINCT FROM 0.00 THEN
         RAISE EXCEPTION 'Expected INR 0.00 successful reversals; found %', v_reversals;
     END IF;
     IF v_failed <> 1 THEN
         RAISE EXCEPTION 'Expected 1 failed payment event; found %', v_failed;
     END IF;
-    IF v_net_payments <> 684.00 THEN
+    IF v_net_payments IS DISTINCT FROM 684.00 THEN
         RAISE EXCEPTION 'Expected INR 684.00 net payment activity; found %', v_net_payments;
     END IF;
 
@@ -166,7 +166,7 @@ BEGIN
       AND o.source_order_ref = 'ORDER-9001'
       AND i.line_number = 1;
 
-    IF v_price <> 110.00 OR v_catalogue_price <> 120.00 THEN
+    IF v_price IS DISTINCT FROM 110.00 OR v_catalogue_price IS DISTINCT FROM 120.00 THEN
         RAISE EXCEPTION
             'Expected historical price INR 110.00 and current catalogue price INR 120.00; found % and %',
             v_price, v_catalogue_price;
@@ -178,7 +178,7 @@ BEGIN
     WHERE store_code = 'ST-001'
       AND month_start = DATE '2026-01-01';
 
-    IF v_store_sales <> 359.00 THEN
+    IF v_store_sales IS DISTINCT FROM 359.00 THEN
         RAISE EXCEPTION 'Expected ST-001 January net sales INR 359.00; found %', v_store_sales;
     END IF;
 
@@ -187,7 +187,7 @@ BEGIN
     WHERE store_code = 'ST-002'
       AND month_start = DATE '2026-01-01';
 
-    IF v_store_sales <> 325.00 THEN
+    IF v_store_sales IS DISTINCT FROM 325.00 THEN
         RAISE EXCEPTION 'Expected ST-002 January net sales INR 325.00; found %', v_store_sales;
     END IF;
 
@@ -208,6 +208,22 @@ BEGIN
         'SELECT'
     ) THEN
         RAISE EXCEPTION 'northstar_analyst cannot SELECT the store scorecard view';
+    END IF;
+
+    IF NOT has_table_privilege(
+        'northstar_analyst',
+        'northstar_reporting.product_performance',
+        'SELECT'
+    ) OR NOT has_table_privilege(
+        'northstar_analyst',
+        'northstar_reporting.customer_activity',
+        'SELECT'
+    ) OR NOT has_table_privilege(
+        'northstar_analyst',
+        'northstar_reporting.payment_reconciliation_by_order',
+        'SELECT'
+    ) THEN
+        RAISE EXCEPTION 'northstar_analyst lacks SELECT on one or more approved reporting views';
     END IF;
 
     IF has_table_privilege(
