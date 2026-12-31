@@ -77,11 +77,17 @@ The results are FALSE, TRUE, and TRUE. These predicates are helpful when compari
 COALESCE accepts two or more expressions and returns the first one that is not NULL. It checks the arguments from left to right.
 
 ~~~sql
+WITH customers(customer_id, phone_number, email) AS (
+    VALUES
+        (1, '01900-123456', 'amina@example.test'),
+        (2, NULL, 'bilal@example.test'),
+        (3, NULL, NULL)
+)
 SELECT
     customer_id,
     COALESCE(phone_number, email, 'No contact provided')
         AS preferred_contact
-FROM shop_ops.customers;
+FROM customers;
 ~~~
 
 For a customer with a phone number, that number is returned. If the phone is NULL, the email is returned when available. If both are NULL, the fallback text is returned.
@@ -98,10 +104,8 @@ For example, this query is reasonable for a display:
 
 ~~~sql
 SELECT
-    product_name,
-    COALESCE(description, 'Description not supplied')
-        AS report_description
-FROM shop_ops.products;
+    COALESCE(NULL::text, 'Description not supplied')
+        AS report_description;
 ~~~
 
 This does not update the description column. It only changes the value shown in this query result.
@@ -110,8 +114,12 @@ A more dangerous use is:
 
 ~~~sql
 -- Be careful: this changes the meaning of the average.
-SELECT AVG(COALESCE(supplier_cost, 0))
-FROM shop_ops.products;
+SELECT
+    AVG(supplier_cost) AS average_known_cost,
+    AVG(COALESCE(supplier_cost, 0)) AS average_if_missing_means_zero
+FROM (
+    VALUES (10::numeric), (NULL::numeric), (15::numeric)
+) AS sample_costs(supplier_cost);
 ~~~
 
 If supplier_cost is NULL because no supplier quote has been received, replacing it with zero says that the product costs nothing. The average is then pulled down. A normal AVG(supplier_cost) ignores NULL inputs. Decide what missing means before replacing it.
@@ -150,11 +158,17 @@ FROM shop_ops.daily_sales;
 When units_sold is zero, the division has no valid result. You can turn zero into NULL with NULLIF:
 
 ~~~sql
+WITH daily_sales(revenue, units_sold) AS (
+    VALUES
+        (120::numeric, 4),
+        (0::numeric, 0),
+        (75::numeric, 3)
+)
 SELECT
     revenue,
     units_sold,
     revenue / NULLIF(units_sold, 0) AS revenue_per_unit
-FROM shop_ops.daily_sales;
+FROM daily_sales;
 ~~~
 
 If units_sold is zero, NULLIF returns NULL and the division result becomes NULL rather than raising a division-by-zero error. If units_sold is non-zero, NULLIF returns that number and the calculation proceeds.
@@ -164,10 +178,16 @@ If units_sold is zero, NULLIF returns NULL and the division result becomes NULL 
 If both revenue and units_sold are integers, integer division still applies. To retain decimals, cast one operand:
 
 ~~~sql
+WITH daily_sales(revenue, units_sold) AS (
+    VALUES
+        (120::numeric, 4),
+        (0::numeric, 0),
+        (75::numeric, 3)
+)
 SELECT
     revenue::numeric
       / NULLIF(units_sold, 0) AS revenue_per_unit
-FROM shop_ops.daily_sales;
+FROM daily_sales;
 ~~~
 
 NULL output needs a clear interpretation. It may mean there were no units, the revenue was unknown, or a required input was missing. A dashboard should label this situation appropriately rather than silently displaying it as zero.
@@ -177,13 +197,19 @@ NULL output needs a clear interpretation. It may mean there were no units, the r
 These expressions can be combined, but every layer should have a clear purpose.
 
 ~~~sql
+WITH customers(phone_number, email) AS (
+    VALUES
+        (' 01900-123456 ', 'amina@example.test'),
+        ('   ', 'bilal@example.test'),
+        (NULL, NULL)
+)
 SELECT
     COALESCE(
         NULLIF(TRIM(phone_number), ''),
         email,
         'No contact provided'
     ) AS preferred_contact
-FROM shop_ops.customers;
+FROM customers;
 ~~~
 
 TRIM removes leading and trailing spaces. NULLIF turns the resulting empty text into NULL. COALESCE then chooses the email or a final label. This can be useful when imported data contains blank strings and whitespace-only values.
@@ -232,6 +258,12 @@ Write a SELECT expression that returns TRUE when old_email and new_email are dif
 **Exercise A**
 
 ~~~sql
+WITH customers(customer_id, phone_number, email) AS (
+    VALUES
+        (1, '01900-123456', 'amina@example.test'),
+        (2, NULL, 'bilal@example.test'),
+        (3, NULL, NULL)
+)
 SELECT
     customer_id,
     COALESCE(
@@ -239,16 +271,19 @@ SELECT
         email,
         'No contact provided'
     ) AS preferred_contact
-FROM shop_ops.customers;
+FROM customers;
 ~~~
 
 **Exercise B**
 
 ~~~sql
+WITH order_summary(completed_orders, total_orders) AS (
+    VALUES (8, 10), (2, 0), (NULL::integer, 5)
+)
 SELECT
     100.0 * completed_orders
       / NULLIF(total_orders, 0) AS completion_percent
-FROM shop_ops.order_summary;
+FROM order_summary;
 ~~~
 
 The decimal literal 100.0 ensures the calculation is not restricted to integer division, and NULLIF prevents division by zero.
@@ -256,9 +291,15 @@ The decimal literal 100.0 ensures the calculation is not restricted to integer d
 **Exercise C**
 
 ~~~sql
+WITH customer_email_review(old_email, new_email) AS (
+    VALUES
+        ('old@example.test', 'new@example.test'),
+        (NULL, NULL),
+        ('same@example.test', 'same@example.test')
+)
 SELECT
     old_email IS DISTINCT FROM new_email AS email_changed
-FROM shop_ops.customer_email_review;
+FROM customer_email_review;
 ~~~
 
 Two NULL values are treated as not distinct, while NULL and a real email are distinct.
