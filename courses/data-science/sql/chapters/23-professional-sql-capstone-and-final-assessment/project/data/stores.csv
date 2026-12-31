@@ -1,0 +1,3 @@
+batch_id,source_row_no,store_code,store_name,is_active
+DEMO-2026-01,1,ST-001,Northstar Central,true
+DEMO-2026-01,2,ST-002,Northstar Riverside,true
