@@ -1,8 +1,8 @@
 # Data Structures
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons · status: **coming soon** (catalog stub — 4 published intro lessons preserved verbatim).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89 planned lessons (4 preserved published lessons; 60 completed manuscripts; 25 planned extension lessons). Site status: **COMING SOON** until the complete advanced extension is deliberately published.
 
-Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the structures every engineer must know.
+Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and advanced structures used in indexing, storage, spatial search, persistent systems and concurrent software.
 
 ## Course Identity
 
@@ -11,74 +11,62 @@ Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the struct
 | Course title | Data Structures |
 | Course ID | `DATA-STRUCTURES` |
 | Domain | `computer-science` |
-| Course slug (permanent) | `data-structures` |
-| Level | beginner-friendly, progressive |
-| Site status | COMING SOON — 4 published intro lessons preserved verbatim |
+| Course slug | `data-structures` |
+| Level | beginner-friendly, progressive to advanced |
+| Curriculum | 20 chapters; 89 planned lessons |
+| Current authored content | 15 chapters; 64 learner-facing lesson manuscripts |
+| Site status | COMING SOON — do not mark published until the full course is intentionally released |
 | Tagline | How data is organised — the heart of computer science. |
 
-**Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use, in plain, everyday language.
-
-**Course objectives.** Explain what each classic data structure is, how it stores data, and what operations it supports at what cost. Implement arrays, linked lists, stacks, queues, hash tables, trees, heaps and graphs from scratch with tests. Choose the right structure for a real problem and defend the choice with complexity and memory reasoning. Read structure documentation in any language's standard library and predict its behaviour.
+**Target learners.** Absolute beginners. Every term is explained on first use. The first 14 chapters establish the core; Chapters 15–20 form the advanced extension.
 
 ## Repository Navigation
 
 | Path | Meaning |
 |---|---|
-| `README.md` | This file — the course's instruction manual and generation contract. |
-| `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
-| `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |
-| `chapters/NN-…/lessons/NN-….md` | Lesson files — retain the original body of published lessons; supplemental visual labs may be appended without rewriting that body. Planned lessons hold the generation spec. |
+| `README.md` | Course instructions and generation contract. |
+| `chapter_outline.md` | Authoritative 20-chapter syllabus, lesson plans, dependencies, visual asset index and completion criteria. |
+| `chapters/NN-…/NN-….md` | Chapter overview, objectives, lesson index, activities and assessment. |
+| `chapters/NN-…/lessons/NN-….md` | Learner-facing manuscripts with frontmatter, examples, exercises and embedded diagrams. |
+| `chapters/NN-…/lessons/*.svg` | Lesson-specific diagrams stored beside the lesson that references them. |
 
 ## Current State and How to Continue
 
-The curriculum is fully designed (14 chapters, 59 lessons). Four intro lessons are already published on the website and preserved verbatim here (marked `published`). All 14 chapters are now complete: fifty-five lessons have full learner-facing manuscripts and embedded SVG diagrams. Together with the four preserved published lessons, all 59 lessons have content. The current repository status is 4 published lessons and 55 completed manuscripts, with no planned lessons remaining. The website course remains marked COMING SOON until the content is deliberately published through the deployment pipeline.
+The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. The expanded programme contains 20 chapters and 89 planned lessons. Chapter 15 — Advanced Range-Query Structures — is authored with five complete lessons and ten original SVG diagrams. Chapters 16–20 have approved lesson plans in `chapter_outline.md`, but their manuscripts and SVG assets remain planned.
+
+Do not claim the whole course is complete while any of Chapters 16–20 remain planned. Do not mark the site published merely because Markdown files exist. Website content is controlled by the canonical seed and release pipeline.
 
 ## Latest Completed Chapter
 
-Chapter 14 — Final Assessment and Next Steps is complete. Its three lessons guide learners through a course-wide self-assessment, a 30-question mock final with answer guidance, and a practical transition into algorithms. Three original SVG diagrams are embedded in the learner-facing Markdown using relative paths.
+**Chapter 15 — Advanced Range-Query Structures** covers interval boundaries, prefix sums, Fenwick trees, segment trees, lazy propagation, sparse tables and workload-based structure selection. Five learner-facing lessons contain Python examples, complexity analysis, exercises, answer guidance, common mistakes, terminology and assessments. Ten original SVG diagrams are embedded with descriptive alt text and relative paths.
 
 ## Visual Upgrade Progress
 
-Chapter 1 has been upgraded to a real-time Three.js 3D guided workbench inspired by the referenced OS Visualized lesson experience. Its six lessons have synchronized step-by-step explanations alongside actual 3D geometry, perspective, lighting, shadows, animated state changes, orbit/zoom controls and object selection. The workbench includes lesson navigation, step progress, previous/next, replay, autoplay/pause and keyboard controls. It requires internet access for Three.js and OrbitControls from public CDNs. Existing lesson SVGs remain embedded as static fallbacks, and the original exploratory 3D playground remains available separately. This actual 3D, lesson-centred approach—not flat SVG slides or isometric-looking 2D artwork—is the visual standard for upcoming chapter upgrades.
-
-Chapter 2 has been enhanced with twelve original SVG diagrams (three per lesson) and an interactive Three.js lab for complexity growth, dynamic-array capacity, memory layout and optional browser benchmarking.
-
-Chapter 3 — Arrays and Dynamic Arrays — has been enhanced with fifteen original SVG diagrams (three per lesson) and a standalone interactive Three.js lab. The lab demonstrates indexed reads and updates, insertion/deletion shifts, append/pop, linear search, traversal, length versus capacity, geometric resizing and row-major matrix offsets. The SVGs are embedded directly in the five lesson Markdown files using relative paths. The 3D view is conceptual, depends on a Three.js CDN, and has static SVG fallbacks. Continue the visual upgrade in syllabus order; preserve existing lesson bodies and append visual sections rather than rewriting published material.
+Chapter 1 has a real-time Three.js guided workbench. Chapter 2 has twelve original SVG diagrams and an interactive Three.js lab for complexity growth, dynamic-array capacity, memory layout and benchmarking. Chapter 3 has fifteen original SVG diagrams and a Three.js lab for indexed operations, shifting, capacity, geometric growth and row-major offsets. Chapter 15 adds ten topic-specific, static SVGs for range boundaries, prefix-sum update costs, Fenwick blocks, segment-tree interval decomposition, lazy tags, sparse-table overlap and structure selection.
 
 ## Chapter-Generation Instructions
 
-Any future agent generating a chapter of this course **must**:
-1. Read this README completely.
-2. Read `chapter_outline.md` — the approved syllabus and chapter order.
-3. Inspect the preceding chapter and its lessons before writing new material.
-4. Follow the approved lesson order; never renumber existing lessons.
-5. Avoid duplicating material already taught in earlier lessons.
-6. Preserve the difficulty progression (basic → intermediate → advanced).
-7. Match the established educational voice (simple, example-first, term-on-first-use).
-8. Write the complete chapter into its correct directory under `chapters/`.
-9. Include practical activities, worked examples and assessments in every lesson.
-10. Validate the chapter (structure, numbering, links, frontmatter) before publishing.
+Any future agent generating a chapter **must**:
+
+1. Read this README and the authoritative `chapter_outline.md`.
+2. Follow the approved 20-chapter order and lesson titles. Never renumber existing chapters or lessons.
+3. Inspect preceding chapters and existing assets. Avoid repeating taught material; add genuine depth or a new application.
+4. Write for absolute beginners first, then build toward advanced professional understanding.
+5. Include measurable objectives, prerequisites, step-by-step teaching, worked examples, runnable demonstrations, real-world applications, exercises with answer guidance, common mistakes, a summary, key terminology, knowledge assessment and credible references.
+6. Create original, topic-specific SVGs for major concepts and embed them in the exact lesson where they are taught. Prefer one or more dedicated diagrams per lesson.
+7. Give every SVG a descriptive filename, responsive `viewBox`, accessible `<title>` and `<desc>`, readable labels, a consistent identity and no external dependencies. Add useful alt text and captions; do not leave unreferenced or broken assets.
+8. Use interactive labs only as supplements; static manuscripts and diagrams must remain independently understandable.
+9. Validate frontmatter, sequential IDs, word count, code examples, local links and image references.
+10. Update the canonical publication seed only when a lesson is ready for the website pipeline. Never report planned content as published.
 
 ### Mandatory Educational Writing Standard
 
-Write for absolute beginners. Use: simple natural language, short meaningful explanations, everyday analogies, step-by-step demonstrations, gradual concept introduction, practical examples, worked solutions, clear exercise instructions, chapter summaries, and glossaries for unfamiliar terminology. Avoid: unexplained jargon, complicated sentences, assumed prior knowledge, compressed explanations, repetition across chapters, and artificial length. Technical accuracy is never sacrificed for simplicity.
+Use plain natural language. Define unfamiliar terms at first use. Explain why each idea matters and show the steps of important operations. Do not compress complex ideas into a short paragraph. Cover normal cases, edge cases, trade-offs and common misconceptions without sacrificing technical accuracy.
 
-### Standard Chapter Manuscript Structure
+### Mandatory Visual Standard
 
-When turning a planned lesson into a full manuscript, include: title and why-this-matters opening · learning objectives · prerequisites · concept explanations with analogies · step-by-step examples · practical demonstrations (with an original SVG diagram where it materially helps) · exercises · worked solutions or answer guidance · common mistakes · summary · key terminology · knowledge assessment · further reading. Adapt the structure to the subject rather than applying it mechanically.
-
-### Visual and Document Standards
-
-When a diagram materially improves understanding: create an accurate original SVG, use a descriptive filename, store it beside the lesson or in the chapter's directory, embed it with Markdown image syntax and descriptive alt text, and keep tables and code examples portable for DOCX/PDF export and the website importer. Code examples must be complete and runnable. Add multiple original, lesson-specific SVGs when they improve comprehension, and embed them directly in Markdown with descriptive alt text and relative paths. For operations that benefit from experimentation, add a standalone interactive simulation with clear controls, reset behaviour and explanatory feedback. Three-dimensional demonstrations must include a static SVG fallback and document any external runtime dependency; never make core explanations depend on the simulation loading.
-
-### Research and Reference Policy
-
-Prefer official documentation and reputable sources. Verify claims. Never fabricate citations, publications or URLs. Keep a reference list for source-dependent material and distinguish established facts from illustrative examples.
-
-### Chapter-Generation Output Requirements
-
-Every chapter-generation task must produce: the complete learner-facing lesson manuscript(s) in the correct directory · relevant SVG diagrams or other supporting assets · exercises and assessments · references · and an honest status record (`planned` → `in-progress` → `review` → `completed`; `published` only when live on the website).
+Choose the diagram type that best explains the concept: memory layout, hierarchy, flowchart, decision map, comparison, operation trace, mathematical plot, spatial partition, state transition or system architecture. Avoid decorative shapes and generic artwork. Keep diagrams mobile-readable and dependency-free.
 
 ### Status Conventions
 
-Planned lessons here carry status `planned`; the 4 published intro lessons carry status `published`. A file's existence never implies completion.
+The four legacy lessons retain their `published` status and content. Completed manuscripts remain `completed`. Chapters 16–20 and their lessons remain `planned` until manuscripts and assets are actually authored, reviewed and validated. File existence alone does not mean a lesson is complete.
