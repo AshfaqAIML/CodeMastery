@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (51 authored: 3 published and 48 completed; 41 lessons planned across Chapters 14–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (55 authored: 3 published and 52 completed; 37 lessons planned across Chapters 15–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -291,13 +291,27 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/14-expressions-conditional-logic-and-type-conversion`
 - **Purpose:** Build precise SQL calculations, classifications, NULL-safe expressions, and explicit conversions.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and fourteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Build arithmetic, comparison, text, and logical expressions in SELECT statements.
+  - Predict operator precedence and use parentheses to make intent explicit.
+  - Explain integer division and choose suitable numeric types for calculations.
+  - Write searched and simple CASE expressions for ordered business rules.
+  - Use COALESCE and NULLIF without confusing missing values with zero or empty text.
+  - Explain NULL comparisons and use NULL-aware predicates.
+  - Convert values with CAST and PostgreSQL's :: syntax.
+  - Validate imported text before attempting conversions that can fail.
+  - Recognise conversions that may lose precision or change meaning.
+- **Concepts:** SQL expressions and operator precedence; CASE classifications; NULL-safe calculations; explicit casting and validation.
 - **Lessons:**
-  - 1. SQL Expressions, Operators, and Precedence
-  - 2. CASE Expressions for Business Rules
-  - 3. NULL-Safe Calculations with COALESCE and NULLIF
-  - 4. Explicit Casting and Safe Type Conversion
+  - 1. SQL Expressions, Operators, and Precedence *(completed)*
+  - 2. CASE Expressions for Business Rules *(completed)*
+  - 3. NULL-Safe Calculations with COALESCE and NULLIF *(completed)*
+  - 4. Explicit Casting and Safe Type Conversion *(completed)*
+- **Practical work:** Learners build a business-rule calculator for shop orders, calculate line totals and discounts, classify order values, use safe fallbacks, guard ratios against zero denominators, and validate imported numeric text before conversion.
+- **Assessment:** chapter knowledge check re-verifies expression, CASE, NULL-handling, and type-conversion objectives.
 - **Dependencies:** Chapters 2 and 7; builds on expression previews and data types.
+- **Expected competencies:** Can you write a multi-step calculated report, classify rows with correctly ordered CASE rules, preserve the meaning of missing values, and convert imported data only after validation?
 
 ### Chapter 15 — Built-In Functions and Data Transformation
 
@@ -482,4 +496,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **13 chapters / 51 lesson files** (3 published, 48 completed). Planned: **10 chapters / 41 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **14 chapters / 55 lesson files** (3 published, 52 completed). Planned: **9 chapters / 37 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
