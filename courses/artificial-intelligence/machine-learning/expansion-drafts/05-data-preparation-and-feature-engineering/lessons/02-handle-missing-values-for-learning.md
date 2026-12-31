@@ -174,6 +174,8 @@ Propose a strategy for each cause. Should they be treated identically? Should a 
 
 **Answer guidance:** The causes have different meanings. A documented unknown start date may need a distinct missingness flag or a carefully justified constant/imputation approach. A failed join is a data-quality issue that may be recoverable from the source and should not automatically be imputed. Compare missingness by cohort and source system. Ensure all fitted estimates are learned from training data.
 
+![A decision path for investigating whether a missing value can be recovered or needs a justified modelling treatment.](./02-imputation-decision-path.svg)
+
 ## Knowledge check
 
 1. Why is replacing a missing age with zero usually misleading?
