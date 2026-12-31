@@ -46,14 +46,14 @@ function checkTarget(file:string,target:string){
 }
 if(!existsSync(CHAPTERS))issues.push("chapters/ directory is missing")
 const dirs=existsSync(CHAPTERS)?readdirSync(CHAPTERS,{withFileTypes:true}).filter(x=>x.isDirectory()&&/^\d{2}-/.test(x.name)).map(x=>x.name).sort():[]
-if(dirs.length!==22)issues.push("Expected 22 materialised chapter directories; found "+dirs.length)
+if(dirs.length!==23)issues.push("Expected 23 materialised chapter directories; found "+dirs.length)
 const titles=new Set<string>()
 for(let ci=0;ci<dirs.length;ci++){
  const dir=dirs[ci],chapterNo=ci+1,chapterFile=resolve(CHAPTERS,dir,dir+".md")
  if(!existsSync(chapterFile)){issues.push("Missing chapter overview: "+relative(ROOT,chapterFile));continue}
  const chapterRaw=readFileSync(chapterFile,"utf8"),chapter=parseFrontmatter(chapterRaw)
  const chapterId="SQL-CH"+String(chapterNo).padStart(2,"0")
- if(chapter.meta.chapter_id!==chapterId||chapter.meta.course_id!=="SQL"||chapter.meta.status!=="completed")issues.push(dir+" has incorrect chapter metadata/status")
+ if(chapter.meta.chapter_id!==chapterId||chapter.meta.course_id!=="SQL"||(chapterNo===23?chapter.meta.status!=="in-progress":chapter.meta.status!=="completed"))issues.push(dir+" has incorrect chapter metadata/status")
  const lessonDir=resolve(CHAPTERS,dir,"lessons")
  if(!existsSync(lessonDir)){issues.push(dir+" has no lessons directory");continue}
  const lessonFiles=readdirSync(lessonDir).filter(x=>x.endsWith(".md")).sort()
@@ -89,9 +89,9 @@ for(let ci=0;ci<dirs.length;ci++){
   lessonCount++
  }
 }
-if(lessonCount!==87)issues.push("Expected 87 materialised lessons; found "+lessonCount)
+if(lessonCount!==88)issues.push("Expected 88 materialised lessons; found "+lessonCount)
 if(publishedCount!==3)issues.push("Expected 3 published introductions; found "+publishedCount)
-if(completedCount!==84)issues.push("Expected 84 completed manuscripts; found "+completedCount)
+if(completedCount!==85)issues.push("Expected 85 completed manuscripts; found "+completedCount)
 const seed=readFileSync(resolve(ROOT,"content/data-science/sql/seed.ts"),"utf8")
 if((seed.match(/"slug": "chapter-\d{2}"/g)||[]).length!==12)issues.push("Publication seed must statically declare 12 modules")
 if((seed.match(/"sourcePath":/g)||[]).length!==44)issues.push("Publication seed must statically map 44 canonical lesson files")
@@ -101,6 +101,6 @@ for(const match of seed.matchAll(/"sourcePath":\s*"([^"]+)"/g)){
 }
 const config=JSON.parse(readFileSync(resolve(ROOT,"content/data-science/sql/course.json"),"utf8"))
 if(config.course?.slug!=="sql"||config.course?.status!=="COMPLETE"||config.sourceType!=="canonical-markdown")issues.push("course.json does not declare the SQL canonical Markdown adapter")
-console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,plannedChapters:1,plannedLessons:5,images:imageCount,svgAssets:svgCount})
+console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,inProgressChapters:1,plannedChapters:1,plannedLessons:4,images:imageCount,svgAssets:svgCount})
 if(issues.length){for(const issue of issues)console.error("FAIL:",issue);process.exitCode=1}
-else console.log("PASS: 22 materialised chapters, 87 lessons, 3 preserved introductions, 84 completed manuscripts and local assets are consistent. The 23-chapter syllabus retains 1 planned chapter / 5 lesson slots.")
+else console.log("PASS: 23 materialised chapters, 88 lessons, 3 preserved introductions, 85 completed manuscripts and local assets are consistent. Chapter 23 is in progress with 4 planned lessons remaining.")
