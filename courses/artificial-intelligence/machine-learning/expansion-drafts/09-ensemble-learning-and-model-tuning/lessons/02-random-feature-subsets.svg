@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Random feature subsets in a forest</title>
+<desc id="desc">Three trees are shown considering different candidate feature subsets at a split. Tree A sees features one and three, tree B sees features two and four, and tree C sees features one and four, illustrating how random subsets create different tree structures.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Each tree can consider a different feature subset</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<g transform="translate(55 105)">
+<rect width="250" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="125" y="38" font-size="22" font-weight="700" fill="#334155">Tree A</text>
+<rect x="45" y="75" width="160" height="52" rx="10" fill="#dceeff" stroke="#3579b8"/><text x="125" y="108" font-size="19" fill="#173f66">F1 + F3</text>
+<text x="125" y="170" font-size="17" fill="#475569">Candidate</text><text x="125" y="195" font-size="17" fill="#475569">split features</text>
+</g>
+<g transform="translate(355 105)">
+<rect width="250" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="125" y="38" font-size="22" font-weight="700" fill="#334155">Tree B</text>
+<rect x="45" y="75" width="160" height="52" rx="10" fill="#fff0d8" stroke="#c58b2b"/><text x="125" y="108" font-size="19" fill="#6a4a11">F2 + F4</text>
+<text x="125" y="170" font-size="17" fill="#475569">Candidate</text><text x="125" y="195" font-size="17" fill="#475569">split features</text>
+</g>
+<g transform="translate(655 105)">
+<rect width="250" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="125" y="38" font-size="22" font-weight="700" fill="#334155">Tree C</text>
+<rect x="45" y="75" width="160" height="52" rx="10" fill="#f0e9ff" stroke="#8064b2"/><text x="125" y="108" font-size="19" fill="#533c7c">F1 + F4</text>
+<text x="125" y="170" font-size="17" fill="#475569">Candidate</text><text x="125" y="195" font-size="17" fill="#475569">split features</text>
+</g>
+</g>
+<text x="480" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#475569">Different candidates can lead to different splits and different tree errors.</text>
+</svg>
