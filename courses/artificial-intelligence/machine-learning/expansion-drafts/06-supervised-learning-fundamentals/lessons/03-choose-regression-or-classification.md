@@ -161,9 +161,7 @@ Classify each task as regression, binary classification, multi-class classificat
 
 **Answer guidance:** 1 and 6 are regression/count forecasting. 2 is binary classification. 3 is multi-class classification. 4 is multi-label classification. 5 is ordinal classification or an ordinal prediction problem; do not assume equal spacing between levels without a reason.
 
-![Regression predicts a numerical quantity while classification predicts a category.](./03-regression-vs-classification.svg)
 
-![Binary, multi-class and multi-label classification have different target structures.](./03-classification-target-structures.svg)
 
 ## Knowledge check
 
