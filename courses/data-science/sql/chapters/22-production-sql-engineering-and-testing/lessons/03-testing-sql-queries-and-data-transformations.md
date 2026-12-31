@@ -140,7 +140,7 @@ Why use `EXCEPT ALL` rather than ordinary `EXCEPT`? Ordinary `EXCEPT` removes du
 
 If order is part of the contract, compare results with a complete, deterministic `ORDER BY` that includes tie-breaker columns. If order is not part of the contract, do not let an incidental row order cause a test failure.
 
-<escape>![Expected and actual SQL result comparison](../assets/09-expected-actual-result-comparison.svg)</escape>
+![Expected and actual SQL result comparison](../assets/09-expected-actual-result-comparison.svg)
 
 ## Test schema and constraints
 
@@ -254,7 +254,7 @@ An **invariant** is a condition that should remain true for every valid dataset.
 
 A reconciliation test for a customer summary could compare the sum of customer totals with the total of all eligible paid orders. Both calculations must use the same filters, time zone, currency, and rounding policy. Otherwise the test can fail for a reason unrelated to the transformation.
 
-<escape>![Transformation testing from source data to expected output](../assets/10-transformation-test-pipeline.svg)</escape>
+![Transformation testing from source data to expected output](../assets/10-transformation-test-pipeline.svg)
 
 ## Isolate tests and control side effects
 
@@ -313,7 +313,7 @@ A migration can work on a brand-new database and fail when upgrading a database 
 
 A successful clean install does not prove that an upgrade path is safe. Old data may contain duplicates, invalid values, or NULLs that the new constraint rejects. Migration tests should include representative historical edge cases.
 
-<escape>![Two migration test paths](../assets/11-migration-test-paths.svg)</escape>
+![Two migration test paths](../assets/11-migration-test-paths.svg)
 
 ## Keep test results deterministic
 
