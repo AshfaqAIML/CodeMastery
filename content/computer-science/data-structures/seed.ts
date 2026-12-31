@@ -28,7 +28,7 @@ const subject = {
   "slug": "data-structures",
   "name": "Data Structures",
   "tagline": "How data is organised — the heart of computer science.",
-  "description": "A beginner-to-advanced Data Structures programme with a 14-chapter core and a six-chapter advanced extension. The full curriculum contains 20 chapters and 89 planned lessons; 16 chapters and 69 lesson manuscripts are currently authored.",
+  "description": "A beginner-to-advanced Data Structures programme with a 14-chapter core and a six-chapter advanced extension. The full curriculum contains 20 chapters and 89 lessons; this branch registers 19 chapters and 84 lessons (80 completed manuscripts and four preserved legacy lessons), pending merge and publication.",
   "icon": "Layers",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -767,6 +767,21 @@ const subject = {
         {"slug":"persistent-segment-trees","title":"Persistent Segment Trees","summary":"Build historical range-sum versions through immutable point updates and path copying.","difficulty":"advanced","estimatedMinutes":55,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/04-persistent-segment-trees.md"},
         {"slug":"version-lifetimes-and-trade-offs","title":"Version Lifetimes and Engineering Trade-offs","summary":"Estimate retained memory and define version-root lifetime, garbage collection and persistence trade-offs.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/05-version-lifetimes-and-trade-offs.md"}
       ]
+    },
+    {
+      "slug": "chapter-19",
+      "title": "Chapter 19 — External-Memory and Storage-Engine Structures",
+      "summary": "Five lessons covering page-oriented storage, B-trees and B+ trees, LSM trees, compaction, Bloom filters and workload-based index selection.",
+      "order": 19,
+      "difficulty": "advanced",
+      "estimatedMinutes": 250,
+      "tutorials": [
+        {"slug":"why-storage-pages-change-the-design","title":"Why Storage Pages Change the Design","summary":"Explain page I/O, storage hierarchy, caching and high fan-out in external-memory indexes.","difficulty":"advanced","estimatedMinutes":45,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/01-why-storage-pages-change-the-design.md"},
+        {"slug":"b-trees-and-b-plus-trees","title":"B-Trees and B+ Trees","summary":"Trace page routing, B+ tree splits, separator keys and linked-leaf range scans.","difficulty":"advanced","estimatedMinutes":50,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/02-b-trees-and-b-plus-trees.md"},
+        {"slug":"log-structured-merge-trees","title":"Log-Structured Merge Trees","summary":"Follow WAL, memtable, SSTable flush, reads and LSM levels in a write-optimised structure.","difficulty":"advanced","estimatedMinutes":50,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/03-log-structured-merge-trees.md"},
+        {"slug":"compaction-filters-and-write-amplification","title":"Compaction, Filters and Write Amplification","summary":"Understand SSTable compaction, tombstones, Bloom-filter false positives and amplification costs.","difficulty":"advanced","estimatedMinutes":55,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/04-compaction-filters-and-write-amplification.md"},
+        {"slug":"storage-index-case-studies","title":"Storage Index Case Studies","summary":"Compare B+ tree and LSM indexes for transactional, ingestion and analytical workloads.","difficulty":"advanced","estimatedMinutes":50,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/05-storage-index-case-studies.md"}
+      ]
     }
   ]
 }
@@ -973,8 +988,8 @@ async function main() {
   })
   const moduleCount = await db.module.count({ where: { subjectId: subjectRecord.id } })
   const expectedCount = subject.modules.reduce((total, item) => total + item.tutorials.length, 0)
-  if (expectedCount !== 79 || moduleCount < 18 || publishedCount < 79) {
-    throw new Error("Publication verification failed: expected 79 published lessons across at least 18 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
+  if (expectedCount !== 84 || moduleCount < 19 || publishedCount < 84) {
+    throw new Error("Publication verification failed: expected 84 published lessons across at least 19 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
   }
 
   console.log("Data Structures seed completed.")

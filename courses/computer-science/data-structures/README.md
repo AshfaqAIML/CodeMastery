@@ -1,6 +1,6 @@
 # Data Structures
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89-lesson curriculum. Current branch: **18 authored chapters and 79 registered lessons** (four preserved legacy lessons and 75 completed manuscripts). Live site: **PUBLISHED** for the current 16-chapter, 69-lesson release; Chapters 17–18 are ready in this pull request but are not live until merge and seed deployment. Chapters 19–20 contain 10 planned lessons.
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89-lesson curriculum. Current branch: **19 authored chapters and 84 registered lessons** (four preserved legacy lessons and 80 completed manuscripts). Live site: **PUBLISHED** for the current 16-chapter, 69-lesson release; Chapters 17–19 are ready in this pull request but are not live until merge and seed deployment. Chapter 20 contains 5 planned lessons.
 
 Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and advanced structures used in indexing, storage, spatial search, persistent systems and concurrent software.
 
@@ -14,8 +14,8 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 | Course slug | `data-structures` |
 | Level | beginner-friendly, progressive to advanced |
 | Curriculum | 20 chapters; 89 planned lessons |
-| Current branch-authored content | 18 chapters; 79 registered lessons (75 completed manuscripts plus four legacy lessons) |
-| Site status | PUBLISHED — current site inventory: 16 chapters and 69 lessons; Chapters 17–18 await merge and seed deployment |
+| Current branch-authored content | 19 chapters; 84 registered lessons (80 completed manuscripts plus four legacy lessons) |
+| Site status | PUBLISHED — current site inventory: 16 chapters and 69 lessons; Chapters 17–19 await merge and seed deployment |
 | Tagline | How data is organised — the heart of computer science. |
 
 **Target learners.** Absolute beginners. Every term is explained on first use. The first 14 chapters establish the core; Chapters 15–20 form the advanced extension.
@@ -34,9 +34,9 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 
 ## Current State and How to Continue
 
-The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. Chapters 15–18 add twenty completed manuscripts, bringing the branch inventory to 79 lessons across 18 chapters (75 completed manuscripts plus four preserved legacy lessons). The expanded curriculum contains 20 chapters and 89 lessons in total. The live site remains at 16 chapters and 69 lessons until this pull request is merged and the publication seed is deployed. Chapters 19–20 have approved lesson plans but remain planned.
+The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. Chapters 15–19 add twenty-five completed manuscripts, bringing the branch inventory to 84 lessons across 19 chapters (80 completed manuscripts plus four preserved legacy lessons). The expanded curriculum contains 20 chapters and 89 lessons in total. The live site remains at 16 chapters and 69 lessons until this pull request is merged and the publication seed is deployed. Chapter 20 has an approved lesson plan but remains planned.
 
-Do not claim the full 20-chapter curriculum is complete while Chapters 19–20 remain planned. The current 16-chapter, 69-lesson release is published. Chapters 17 and 18 are complete in this branch but must pass the canonical seed, audit and release workflow and be merged before being described as live.
+Do not claim the full 20-chapter curriculum is complete while Chapter 20 remains planned. The current 16-chapter, 69-lesson release is published. Chapters 17–19 are complete in this branch but must pass the canonical seed, audit and release workflow and be merged before being described as live.
 
 ## Latest Completed Chapters
 
@@ -48,11 +48,13 @@ Do not claim the full 20-chapter curriculum is complete while Chapters 19–20 r
 
 **Chapter 18 — Persistent and Immutable Data Structures** covers mutation versus immutability, partial and full persistence, structural sharing, persistent stacks, path-copying search trees, persistent segment trees and version-memory management. It contains five complete learner-facing lessons and ten original SVG diagrams, with runnable Python examples and explicit historical-version correctness tests.
 
+**Chapter 19 — External-Memory and Storage-Engine Structures** covers page-oriented I/O, B-trees and B+ trees, LSM write paths, WALs, memtables, SSTables, compaction, tombstones, Bloom filters and amplification. It contains five complete learner-facing lessons and ten original SVG diagrams, with runnable Python demonstrations for fan-out estimation, internal-node routing, LSM flush/read behaviour and Bloom-filter membership.
+
 ## Visual Upgrade Progress
 
 Chapter 1 has a real-time Three.js guided workbench. Chapter 2 has twelve original SVG diagrams and an interactive Three.js lab for complexity growth, dynamic-array capacity, memory layout and benchmarking. Chapter 3 has fifteen original SVG diagrams and a Three.js lab for indexed operations, shifting, capacity, geometric growth and row-major offsets.
 
-Chapter 15 adds ten topic-specific SVGs for range boundaries, prefix-sum update costs, Fenwick blocks, segment-tree interval decomposition, lazy tags, sparse-table overlap and structure selection. Chapter 16 adds eleven visuals for suffix formation, trie/index comparison, suffix ordering, prefix doubling, pattern intervals, LCP values, repeated substrings, suffix-tree compression, suffix-automaton states and workload selection. Chapter 17 adds eleven visuals for coordinate windows, query types, k-d partitions, nearest-neighbour pruning, quadtree subdivision and range pruning, octree cells, R-tree bounding boxes, candidate refinement and index selection. Chapter 18 adds ten visuals for immutable versions, version graphs, structural sharing, path-copy tree updates, persistent segment trees, historical queries and version retention. All these diagrams are static, responsive and dependency-free.
+Chapter 15 adds ten topic-specific SVGs for range boundaries, prefix-sum update costs, Fenwick blocks, segment-tree interval decomposition, lazy tags, sparse-table overlap and structure selection. Chapter 16 adds eleven visuals for suffix formation, trie/index comparison, suffix ordering, prefix doubling, pattern intervals, LCP values, repeated substrings, suffix-tree compression, suffix-automaton states and workload selection. Chapter 17 adds eleven visuals for coordinate windows, query types, k-d partitions, nearest-neighbour pruning, quadtree subdivision and range pruning, octree cells, R-tree bounding boxes, candidate refinement and index selection. Chapter 18 adds ten visuals for immutable versions, version graphs, structural sharing, path-copy tree updates, persistent segment trees, historical queries and version retention. Chapter 19 adds ten diagrams for storage hierarchy, page-oriented trees, B+ tree fan-out and leaf scans, LSM write paths and levels, compaction, Bloom-filter reads and index selection. All these diagrams are static, responsive and dependency-free.
 
 ## Chapter-Generation Instructions
 
@@ -79,4 +81,4 @@ Choose the diagram type that best explains the concept: memory layout, hierarchy
 
 ### Status Conventions
 
-The four legacy lessons retain their `published` status and content. Completed manuscripts remain `completed`. Chapters 19–20 and their lessons remain `planned` until manuscripts and assets are actually authored, reviewed and validated. Chapters 17–18 are complete in this branch but are not live until merge and seed deployment. File existence alone does not mean a lesson is complete.
+The four legacy lessons retain their `published` status and content. Completed manuscripts remain `completed`. Chapter 20 and its lessons remain `planned` until manuscripts and assets are actually authored, reviewed and validated. Chapters 17–19 are complete in this branch but are not live until merge and seed deployment. File existence alone does not mean a lesson is complete.

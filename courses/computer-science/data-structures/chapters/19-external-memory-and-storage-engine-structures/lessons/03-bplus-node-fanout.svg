@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">B+ tree internal node fan-out</title>
+<desc id="svg-desc">An internal B+ tree page stores separator keys and one more child pointer than separators. The key ranges represented by the child pointers are shown below the page.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">Internal page: separators divide child ranges</text>
+<rect x="125" y="105" width="710" height="150" rx="16" class="node"/>
+<text x="150" y="135" class="small">One storage page</text>
+<g>
+ <rect x="180" y="164" width="74" height="58" rx="8" class="muted"/><text x="217" y="200" text-anchor="middle" class="label">P0</text>
+ <rect x="265" y="164" width="105" height="58" rx="8" class="warm"/><text x="317" y="200" text-anchor="middle" class="label">25</text>
+ <rect x="381" y="164" width="74" height="58" rx="8" class="muted"/><text x="418" y="200" text-anchor="middle" class="label">P1</text>
+ <rect x="466" y="164" width="105" height="58" rx="8" class="warm"/><text x="518" y="200" text-anchor="middle" class="label">50</text>
+ <rect x="582" y="164" width="74" height="58" rx="8" class="muted"/><text x="619" y="200" text-anchor="middle" class="label">P2</text>
+ <rect x="667" y="164" width="105" height="58" rx="8" class="warm"/><text x="719" y="200" text-anchor="middle" class="label">75</text>
+ <rect x="778" y="164" width="42" height="58" rx="8" class="muted"/><text x="799" y="200" text-anchor="middle" class="label">P3</text>
+</g>
+<path d="M217 255 L217 320 M418 255 L418 320 M619 255 L619 320 M799 255 L799 320" class="line"/>
+<g class="small" text-anchor="middle">
+ <text x="217" y="352">less than 25</text><text x="418" y="352">25 to 50</text><text x="619" y="352">50 to 75</text><text x="799" y="352">75 or more</text>
+</g>
+<rect x="110" y="402" width="740" height="60" rx="12" class="accent"/>
+<text x="480" y="439" text-anchor="middle" class="label">F child pointers are separated by F − 1 keys</text>
+</svg>

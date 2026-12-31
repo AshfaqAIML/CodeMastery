@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">LSM tree write path</title>
+<desc id="svg-desc">A write flows from the client through the write-ahead log and active memtable, then through an immutable memtable flush to an SSTable. Compaction later merges sorted files.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">An LSM tree turns small writes into sorted batches</text>
+<g>
+ <rect x="45" y="145" width="145" height="92" rx="14" class="muted"/><text x="117" y="183" text-anchor="middle" class="label">Client</text><text x="117" y="208" text-anchor="middle" class="small">put(key,value)</text>
+ <rect x="225" y="145" width="150" height="92" rx="14" class="warm"/><text x="300" y="183" text-anchor="middle" class="label">WAL</text><text x="300" y="208" text-anchor="middle" class="small">append / recover</text>
+ <rect x="410" y="145" width="150" height="92" rx="14" class="accent"/><text x="485" y="183" text-anchor="middle" class="label">Memtable</text><text x="485" y="208" text-anchor="middle" class="small">mutable memory</text>
+ <rect x="595" y="145" width="150" height="92" rx="14" class="node"/><text x="670" y="183" text-anchor="middle" class="label">Immutable</text><text x="670" y="208" text-anchor="middle" class="small">memtable</text>
+ <rect x="780" y="145" width="145" height="92" rx="14" class="node"/><text x="852" y="183" text-anchor="middle" class="label">SSTable</text><text x="852" y="208" text-anchor="middle" class="small">sorted file</text>
+</g>
+<path d="M190 191 L225 191 M375 191 L410 191 M560 191 L595 191 M745 191 L780 191" class="line"/>
+<path d="M852 237 L852 320 L670 320 L670 348" class="line"/>
+<rect x="500" y="348" width="340" height="88" rx="14" class="warm"/><text x="670" y="382" text-anchor="middle" class="label">Compaction</text><text x="670" y="408" text-anchor="middle" class="small">merge sorted runs / levels</text>
+<text x="48" y="470" class="small">WAL durability policy determines when the client can safely receive success.</text>
+</svg>

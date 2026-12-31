@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 75 completed manuscripts; 10 planned extension lessons).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 80 completed manuscripts; 5 planned extension lessons).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -414,18 +414,18 @@ The original 14 chapters form the preserved core track. Six new chapters extend 
 
 ### Chapter 19 — External-Memory and Storage-Engine Structures
 
-- **Directory:** `chapters/19-external-memory-and-storage-engine-structures` · **Difficulty:** advanced · **Time:** 8–10 hours · **Status:** planned.
+- **Directory:** `chapters/19-external-memory-and-storage-engine-structures` · **Difficulty:** advanced · **Time:** 8–10 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
 - **Purpose/dependencies:** Explain page-oriented indexes and log-structured storage; builds on hashing, trees, heaps and Bloom filters (Chapters 6, 8, 9, 11 and 15).
 - **Objectives/concepts:** Memory hierarchy, pages, fan-out, B/B+ trees, database indexes, LSM trees, memtables, SSTables, compaction, write-ahead logs, Bloom filters, caching and write amplification.
 - **Lessons:**
-  1. **Why Storage Pages Change the Design** — Compare memory/storage access and reason about page size and fan-out. Visuals: storage hierarchy; page-oriented tree.
-  2. **B-Trees and B+ Trees** — Trace search, splits and linked-leaf scans. Exercise: show a range scan. Visuals: node fan-out; leaf chain.
-  3. **Log-Structured Merge Trees** — Follow writes through memtable, SSTables and levels. Visuals: LSM write path; SSTable levels.
-  4. **Compaction, Filters and Write Amplification** — Explain merge operations, Bloom-filter false positives and extra writes. Visuals: compaction; filter read path.
-  5. **Storage Index Case Studies** — Compare B+ and LSM structures for reads, range scans and heavy writes. Exercise: recommend an index for log ingestion. Visuals: B+ versus LSM; workload map.
-- **Practical/assessment:** Simulate a small LSM flush/merge and trace a B+ tree range scan; assess I/O reasoning and design memo.
-- **Visual asset index:** Ten SVGs planned, two per lesson, for pages, fan-out, leaf scans, write paths, compaction and selection.
-- **Expected competency:** Explain and compare storage-engine index trade-offs.
+  1. [Why Storage Pages Change the Design](./chapters/19-external-memory-and-storage-engine-structures/lessons/01-why-storage-pages-change-the-design.md) — Compare storage layers, page transfers, cache behaviour and fan-out. Visuals: storage hierarchy; page-oriented tree.
+  2. [B-Trees and B+ Trees](./chapters/19-external-memory-and-storage-engine-structures/lessons/02-b-trees-and-b-plus-trees.md) — Trace page routing, splits, separators and linked-leaf range scans. Visuals: internal-node fan-out; linked leaves.
+  3. [Log-Structured Merge Trees](./chapters/19-external-memory-and-storage-engine-structures/lessons/03-log-structured-merge-trees.md) — Follow writes through the WAL, memtables, SSTable flushes and levels. Visuals: LSM write path; SSTable levels.
+  4. [Compaction, Filters and Write Amplification](./chapters/19-external-memory-and-storage-engine-structures/lessons/04-compaction-filters-and-write-amplification.md) — Explain leveled/tiered compaction, tombstones, amplification and Bloom-filter false positives. Visuals: compaction merge; Bloom-filter read path.
+  5. [Storage Index Case Studies](./chapters/19-external-memory-and-storage-engine-structures/lessons/05-storage-index-case-studies.md) — Compare B+ tree and LSM behaviour for transactions, ingestion and analytics; produce a workload-based design memo. Visuals: B+ versus LSM; workload map.
+- **Practical/assessment:** Simulate an LSM flush and merge, trace a B+ tree range scan, calculate amplification and recommend an index for a write-heavy log-ingestion workload.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for access hierarchy, page fan-out, B+ tree routing and leaf scans, LSM write/level structure, compaction, Bloom-filter lookup and workload selection.
+- **Expected competency:** Explain and compare storage-engine index trade-offs, trace the key I/O paths and defend a storage-index recommendation using workload evidence.
 
 ### Chapter 20 — Concurrent Data Structures and Professional Practice
 
@@ -510,4 +510,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 18 authored chapters and 79 lessons (4 preserved published lessons plus 75 completed manuscripts). Chapters 19–20 contain 10 planned lessons awaiting manuscripts and visual assets.
+> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 19 authored chapters and 84 lessons (4 preserved published lessons plus 80 completed manuscripts). Chapter 20 contains 5 planned lessons awaiting manuscripts and visual assets.
