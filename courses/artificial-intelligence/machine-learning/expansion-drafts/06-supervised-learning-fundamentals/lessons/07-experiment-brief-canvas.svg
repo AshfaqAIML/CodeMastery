@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc"><title id="title">A supervised experiment brief records the question the target the inputs and the evaluation plan</title><desc id="desc">The experiment document joins task framing, target specification, feature eligibility, evaluation plan and intended decision.</desc><defs><style>.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs><rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">One-page experiment brief</text>
+<rect x="55" y="110" width="400" height="140" rx="16" class="blue"/>
+<text x="85" y="155" class="ink">Problem</text><text x="85" y="190" class="sub">Question • user • decision</text><text x="85" y="220" class="sub">Prediction unit • prediction moment</text>
+<rect x="505" y="110" width="400" height="140" rx="16" class="green"/>
+<text x="535" y="155" class="ink">Target</text><text x="535" y="190" class="sub">Event • horizon • label rule</text><text x="535" y="220" class="sub">Unknowns • quality • label source</text>
+<rect x="55" y="285" width="400" height="140" rx="16" class="amber"/>
+<text x="85" y="330" class="ink">Inputs + model</text><text x="85" y="365" class="sub">Allowed features • exclusions</text><text x="85" y="395" class="sub">Model family • objective • baseline</text>
+<rect x="505" y="285" width="400" height="140" rx="16" class="panel"/>
+<text x="535" y="330" class="ink">Evaluation + risk</text><text x="535" y="365" class="sub">Split • metrics • final test</text><text x="535" y="395" class="sub">Limitations • action • review owner</text>
+</svg>
