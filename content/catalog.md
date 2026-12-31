@@ -188,3 +188,6 @@ individual course seeds. Full list lives in the site API: `/api/paths`.
 3. **No per-course URLs.** The web app is a single-page app with in-memory navigation;
    subjects have no deep-link URLs. The deep-linkable reference for each course is the
    public API endpoint `/api/subjects/<slug>`.
+
+
+> **DBMS publication adapter staged:** 22 chapter modules / 90 lesson slots are described in `content/data-science/dbms/`. The subject remains `COMING_SOON`: 31 completed manuscripts are imported from canonical Markdown, three original introductions are preserved and 56 lesson pages remain planned. Do not run the seed until the read-only audit passes and the intended database is confirmed.
