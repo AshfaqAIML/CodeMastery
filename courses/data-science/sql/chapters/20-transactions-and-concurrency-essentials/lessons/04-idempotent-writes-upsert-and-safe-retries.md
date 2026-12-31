@@ -12,6 +12,10 @@ tags: [sql, postgresql, upsert, idempotency, retries, concurrency]
 
 # Idempotent Writes, UPSERT, and Safe Retries
 
+![15 idempotency key ledger](../assets/15-idempotency-key-ledger.svg)
+
+![16 transactional outbox](../assets/16-transactional-outbox.svg)
+
 ## Why This Lesson Matters
 
 Network failures do not always tell an application whether a database operation succeeded. A client may send a request, PostgreSQL may commit it, and the connection may fail before the client receives the response. The client now faces uncertainty: should it retry?
