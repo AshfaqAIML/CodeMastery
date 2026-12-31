@@ -47,7 +47,9 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter plans contain overview, rationale, prerequisites, objectives, lesson index, project, assessment and visual index.
 - Lesson specifications contain summary, objectives, topic coverage, teaching sequence, worked example, activity, misconceptions, knowledge checks and outcome.
 - Each lesson has a dedicated SVG referenced by the lesson and chapter index.
-- New lesson frontmatter uses `status: planned` and `published: false`.
+- Chapter 1's four diagrams were refreshed to show its actual teaching concepts: system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
+- Four Chapter 1 lesson manuscripts now include verified further-reading links to primary architecture, software-quality and reliability references.
+- 84 remaining lesson specifications use `status: planned`; four Chapter 1 manuscripts use `status: in-progress` and `published: false`.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -71,7 +73,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 
 ## Remaining work
 
-This change specifies the expanded syllabus, lesson-generation plans and SVGs. It does not write the 88 final learner-facing manuscripts, run the site's local test suite or publish the expanded edition.
+This branch now contains four Chapter 1 learner-facing manuscripts in progress; the other 84 lesson files remain specifications. It does not publish the expanded edition or modify the live deployment seed. The latest Chapter 1 commit had no GitHub Actions workflow runs or status checks returned.
 
 
 ## Chapter 1 manuscript production update
@@ -84,3 +86,12 @@ This change specifies the expanded syllabus, lesson-generation plans and SVGs. I
 - `docs/SYSTEM_DESIGN_PROGRESS.md` records the chapter frontier and outstanding QA.
 
 The drafts include detailed definitions, beginner-focused explanations, worked examples, practical activities, answer guidance, misconceptions and terminology. They still require subject-matter review, XML/render validation, repository checks and preview integration. No deployment seed was changed.
+
+
+## Chapter 1 source and visual checks
+
+- The four lesson manuscripts contain approximately 12,900 words in total and each includes objectives, detailed explanations, examples, practical work, knowledge checks, answer guidance and terminology.
+- Official further-reading links were added: the C4 model documentation, ISO/IEC 25010:2023 and the Google SRE introduction.
+- All four Chapter 1 SVGs were refreshed with lesson-specific labels and descriptions. Source inspection confirms a responsive `viewBox`, accessible `title` and `desc`, a closing SVG element and no script element.
+- The four lesson files remain `in-progress` and `published: false`. The chapter overview and progress tracker also remain `in-progress`.
+- Full XML parsing, browser rendering, subject-matter review, repository-native checks and preview integration remain outstanding.
