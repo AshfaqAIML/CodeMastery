@@ -24,7 +24,7 @@ The project will continue through the remaining four lessons. The goal is not to
 
 The examples use PostgreSQL. The business and records are fictional teaching examples; they do not describe a real retailer or real customers.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
@@ -36,6 +36,10 @@ By the end of this lesson, you should be able to:
 - Define business rules for dates, status, currency, optional customers, and refunds.
 - Write acceptance criteria that can be checked using SQL and documented evidence.
 - Establish the capstone's scope, assumptions, exclusions, and deliverables.
+
+## Prerequisites
+
+Learners should have completed the preceding SQL lessons on relational tables, keys and constraints, joins, aggregation, date/time values, data loading, CTEs, transactions, security, and production query engineering. The capstone is an integration exercise and assumes familiarity with these topics, but the project brief explains the specific business rules used here.
 
 ## The capstone brief
 
