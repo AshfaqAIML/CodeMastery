@@ -24,7 +24,7 @@ Think of staging as a receiving desk in a warehouse. Every parcel is logged befo
 
 By the end, you can:
 
-- Explain the difference between server-side COPY and the psql client command \\copy.
+- Explain the difference between server-side COPY and the psql client command \copy.
 - Prepare a staging table that preserves imported values as text.
 - Import a CSV with an explicit column list and format options.
 - Distinguish a file header, an empty field, a quoted value, and a database NULL.
@@ -33,7 +33,7 @@ By the end, you can:
 
 ## Prerequisites
 
-You should understand INSERT, transactions, table definitions, constraints, and explicit type conversion from Chapters 6, 7, and 14. The examples use PostgreSQL and the psql command-line client. The \\copy command is a psql instruction, not SQL sent to the server.
+You should understand INSERT, transactions, table definitions, constraints, and explicit type conversion from Chapters 6, 7, and 14. The examples use PostgreSQL and the psql command-line client. The \copy command is a psql instruction, not SQL sent to the server.
 
 ## The Import Pipeline
 
@@ -50,13 +50,13 @@ The safe sequence is:
 
 A staging table is not a permanent excuse to store everything as text. It is a controlled boundary between an unpredictable external format and a database model that expects dependable values.
 
-## COPY and \\copy Are Different
+## COPY and \copy Are Different
 
 PostgreSQL COPY moves rows between a table and a file or stream. When COPY names a filename, the PostgreSQL server reads that path. The file must be visible to the server process and permitted by its operating-system and database privileges.
 
-The psql command \\copy instead reads or writes a file on the computer running psql and streams the data through the database connection. This is usually convenient when the CSV is on your laptop but the database is hosted elsewhere.
+The psql command \copy instead reads or writes a file on the computer running psql and streams the data through the database connection. This is usually convenient when the CSV is on your laptop but the database is hosted elsewhere.
 
-![Server-side COPY reads from the database server; psql \\copy reads from the client machine.](../assets/02-copy-server-vs-psql-client.svg)
+![Server-side COPY reads from the database server; psql \copy reads from the client machine.](../assets/02-copy-server-vs-psql-client.svg)
 
 Server-side example:
 
@@ -70,7 +70,7 @@ WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
 For a local file in psql, use a client-side command:
 
 ~~~text
-\\copy staging_order_rows (source_order_id, customer_email, order_date_text, amount_text, status_text) FROM 'C:/data/orders.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+\copy staging_order_rows (source_order_id, customer_email, order_date_text, amount_text, status_text) FROM 'C:/data/orders.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 ~~~
 
 Do not paste the second command into an application as if it were ordinary SQL. It is interpreted by psql. Other database clients may provide their own import interface.
@@ -98,7 +98,7 @@ The table has a stable local row key, a batch label, a source filename, and the 
 The import command names the five file columns explicitly. This prevents a future metadata column from accidentally changing the expected CSV mapping:
 
 ~~~text
-\\copy staging_order_rows (source_order_id, customer_email, order_date_text, amount_text, status_text) FROM 'orders.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+\copy staging_order_rows (source_order_id, customer_email, order_date_text, amount_text, status_text) FROM 'orders.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 ~~~
 
 After the load, label the batch and source file:
@@ -123,7 +123,7 @@ PostgreSQL's CSV mode understands quoting and escaping. It also has explicit rul
 
 ~~~sql
 COPY staging_order_rows (source_order_id, customer_email, order_date_text, amount_text, status_text)
-FROM STDIN
+FROM '/srv/imports/orders-with-null-marker.csv'
 WITH (FORMAT csv, HEADER true, NULL 'NULL', ENCODING 'UTF8');
 ~~~
 
@@ -166,7 +166,7 @@ Keep an external record of the original filename, file size, source system, arri
 ## Common Mistakes
 
 - **Loading straight into a production table.** One malformed amount or date can stop the job. Stage first, then validate.
-- **Using COPY with a laptop path on a remote server.** The server cannot automatically see a path from your workstation. Use \\copy or a supported client import tool.
+- **Using COPY with a laptop path on a remote server.** The server cannot automatically see a path from your workstation. Use \copy or a supported client import tool.
 - **Assuming CSV is simple comma splitting.** Quoted commas, escaped quotes, and embedded newlines break that shortcut.
 - **Leaving out a column list.** A schema change can shift the file-to-column mapping. Name the columns explicitly.
 - **Treating row count as quality.** A batch can contain every row and still have invalid, duplicated, or semantically incorrect values.
@@ -182,7 +182,7 @@ Keep an external record of the original filename, file size, source system, arri
 
 ## Worked Answers
 
-**A.** Use the database client's client-side import function or psql \\copy. A server-side COPY filename refers to a path accessible by the database server, not your local workstation.
+**A.** Use the database client's client-side import function or psql \copy. A server-side COPY filename refers to a path accessible by the database server, not your local workstation.
 
 **B.** Keep all five source fields as text in the raw stage. Add a generated staging row identifier, batch identifier, source filename, and load timestamp. Convert quantity, price, and date only after profiling.
 
@@ -198,12 +198,12 @@ Staging is a deliberate boundary, not a dumping ground. Define its retention per
 
 ## Summary
 
-COPY is PostgreSQL's table/file transfer command. Server-side COPY reads a server-visible path; psql \\copy reads a client-visible path. CSV parsing must respect quoting, escaping, encoding, and NULL conventions. A staging table preserves source values and load metadata so profiling and cleaning can happen deliberately. A successful load is only the beginning of data-quality work.
+COPY is PostgreSQL's table/file transfer command. Server-side COPY reads a server-visible path; psql \copy reads a client-visible path. CSV parsing must respect quoting, escaping, encoding, and NULL conventions. A staging table preserves source values and load metadata so profiling and cleaning can happen deliberately. A successful load is only the beginning of data-quality work.
 
 ## Key Terminology
 
 - **COPY:** PostgreSQL command for moving rows between a table and a file or stream.
-- **\\copy:** psql client command that reads or writes a file on the client machine.
+- **\copy:** psql client command that reads or writes a file on the client machine.
 - **CSV:** A delimited text format with defined quoting and escaping rules.
 - **Staging table:** A controlled landing area for raw imported records.
 - **Batch:** A named group of rows imported together from one source delivery.
@@ -212,7 +212,7 @@ COPY is PostgreSQL's table/file transfer command. Server-side COPY reads a serve
 
 ## Knowledge Check
 
-1. Why is \\copy often easier than server-side COPY for a local CSV and hosted database?
+1. Why is \copy often easier than server-side COPY for a local CSV and hosted database?
 2. Why should imported dates and amounts remain text during the first landing?
 3. Does HEADER true guarantee that CSV fields are mapped by their header names?
 4. Why can a comma-delimited file not safely be parsed by splitting each line on commas?
