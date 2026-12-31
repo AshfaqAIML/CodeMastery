@@ -138,7 +138,7 @@ Each outer fold is held out from the inner search. The search only sees the oute
 For a final applied project, you can also keep a completely separate test set. Nested CV is especially useful when a reliable performance estimate is needed and the dataset is not large enough to reserve a large independent test set.
 
 ~~~python
-from sklearn.datasets import load_breast_cancer
+from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import (
     RandomizedSearchCV,
@@ -146,23 +146,24 @@ from sklearn.model_selection import (
     cross_val_score,
 )
 
-data = load_breast_cancer()
-X, y = data.data, data.target
+# Iris keeps this nested-search demonstration small enough to run quickly.
+iris = load_iris()
+X, y = iris.data, iris.target
 
 space = {
-    "n_estimators": [100, 200, 300],
+    "n_estimators": [30, 50],
     "max_depth": [None, 4, 8],
-    "min_samples_leaf": [1, 2, 4],
+    "min_samples_leaf": [1, 2],
     "max_features": ["sqrt", 0.5],
 }
 
-inner = StratifiedKFold(n_splits=4, shuffle=True, random_state=10)
-outer = StratifiedKFold(n_splits=5, shuffle=True, random_state=20)
+inner = StratifiedKFold(n_splits=3, shuffle=True, random_state=10)
+outer = StratifiedKFold(n_splits=3, shuffle=True, random_state=20)
 
 search = RandomizedSearchCV(
     RandomForestClassifier(random_state=42, n_jobs=1),
     param_distributions=space,
-    n_iter=8,
+    n_iter=3,
     scoring="f1_macro",
     cv=inner,
     refit=True,
@@ -174,12 +175,11 @@ outer_scores = cross_val_score(
     search, X, y,
     scoring="f1_macro",
     cv=outer,
-    n_jobs=-1,
+    n_jobs=1,
 )
 print("Outer scores:", outer_scores.round(3))
 print("Nested-CV mean:", round(outer_scores.mean(), 3))
 print("Nested-CV standard deviation:", round(outer_scores.std(), 3))
-~~~
 
 The nested result estimates the generalisation of the full search procedure on this dataset and setup. It is not a guarantee of future performance and may still have uncertainty, especially with limited examples or unstable splits.
 
