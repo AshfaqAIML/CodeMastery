@@ -706,7 +706,8 @@ const subject = {
         }
       ]
     }
-  ,\n    {
+  ,
+    {
       "slug": "chapter-15",
       "title": "Chapter 15 — Advanced Range-Query Structures",
       "summary": "Five lessons covering prefix sums, Fenwick trees, segment trees, lazy propagation, sparse tables and workload-based selection.",
@@ -720,7 +721,8 @@ const subject = {
         {"slug":"lazy-propagation","title":"Lazy Propagation: Efficient Range Updates","summary":"Support range additions and range sums with deferred child updates.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/04-lazy-propagation.md"},
         {"slug":"sparse-tables-and-selection","title":"Sparse Tables and Choosing a Range-Query Structure","summary":"Answer static idempotent queries and choose a structure by workload.","difficulty":"advanced","estimatedMinutes":35,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/05-sparse-tables-and-selection.md"}
       ]
-    }\n  ]
+    }
+  ]
 }
 
 function parseFrontmatter(markdown: string): { meta: Record<string, string>; body: string } {
