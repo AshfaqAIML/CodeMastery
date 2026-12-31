@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A regression tree follows threshold questions to a numerical leaf prediction</title><desc id="desc">An example input follows feature threshold tests to a terminal leaf; each leaf stores a numerical prediction learned from training examples in that region.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Follow the decision path to a prediction</text>
+<rect x="345" y="100" width="270" height="70" rx="13" class="blue"/><text x="395" y="145" class="ink">Distance &gt; 12 km?</text>
+<path d="M480 170V215H250V250M480 215H710V250" class="line"/>
+<rect x="135" y="250" width="230" height="65" rx="12" class="green"/><text x="185" y="290" class="sub">No: predict 28 min</text>
+<rect x="595" y="250" width="230" height="65" rx="12" class="amber"/><text x="638" y="290" class="sub">Yes: stops &gt; 5?</text>
+<path d="M710 315V360H590V385M710 360H830V385" class="line"/>
+<rect x="495" y="385" width="190" height="55" rx="10" class="green"/><text x="525" y="420" class="small">No: 42 min</text>
+<rect x="735" y="385" width="190" height="55" rx="10" class="red"/><text x="765" y="420" class="small">Yes: 58 min</text>
+<text x="48" y="475" class="small">Values are illustrative; a fitted leaf predicts from training targets in that region.</text>
+</svg>
