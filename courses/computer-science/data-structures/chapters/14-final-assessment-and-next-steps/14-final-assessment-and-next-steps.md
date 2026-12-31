@@ -1,18 +1,18 @@
 ---
 chapter_id: DATA-STRUCTURES-CH14
 chapter_number: 14
-title: "Final Assessment and Next Steps"
+title: "Core Track Assessment and Next Steps"
 course_id: DATA-STRUCTURES
 status: completed
 difficulty: "advanced"
 order: 14
 ---
 
-# Chapter 14 — Final Assessment and Next Steps
+# Chapter 14 — Core Track Assessment and Next Steps
 
 ## Chapter overview
 
-This final chapter verifies the learner's understanding across the complete Data Structures course and provides a clear route into algorithm study. It combines a structured self-audit, a course-wide mock examination and a practical next-step learning plan.
+This chapter closes the 14-chapter core track. It verifies the learner's understanding of the foundational structures and provides a route into algorithm study and the advanced Data Structures extension. It combines a structured self-audit, a core-track mock examination and a practical next-step learning plan.
 
 ## Why this chapter matters
 
@@ -37,7 +37,7 @@ Chapter 13 — Capstone: Build Your Own. The chapter assumes familiarity with th
 
 ## Practical activities
 
-- Audit all 14 chapters using the 0–3 evidence-based rubric.
+- Audit all 14 core chapters using the 0–3 evidence-based rubric.
 - Identify three priority gaps and create a focused revision plan.
 - Complete the 30-question mock examination under timed conditions.
 - Review the answer guidance and record missed topics.
@@ -89,4 +89,4 @@ Three original SVG diagrams are embedded in the learner-facing lessons using por
 
 ## Status
 
-All three learner-facing lessons are complete. The final chapter is marked completed. The course curriculum now has complete manuscripts for all 59 lessons; the course website remains marked Coming Soon until content is deliberately published through the deployment pipeline.
+All three learner-facing lessons are complete. This chapter is the assessment checkpoint for the 14-chapter core track. The advanced extension continues in Chapters 15–20; the website remains marked Coming Soon until the complete curriculum is deliberately published through the deployment pipeline.
