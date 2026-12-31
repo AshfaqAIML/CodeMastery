@@ -122,6 +122,7 @@ function validateCourse(course: PlannedCourse, domain: string) {
   const seed = seedBySlug.get(course.slug)
   if (!seed) problems.push(`slug "${course.slug}" not found in prisma/seed-subjects-*.ts`)
   if (course.chapters.length === 0) problems.push("no chapters")
+  if (course.slug === "dbms" && course.chapters.length < 18) problems.push("DBMS requires at least 18 chapters")
   if (course.chapters.length > 25) problems.push(`${course.chapters.length} chapters exceeds the 25-chapter limit`)
   const seenTitles = new Set<string>()
   course.chapters.forEach((ch, i) => {
@@ -377,70 +378,46 @@ function chapterFile(c: CourseModel, ch: ChapterModel): string {
 
 // ---------- Prompt 04: lesson planning file ----------
 function plannedLessonFile(c: CourseModel, ch: ChapterModel, l: LessonModel): string {
-  const prev = l.no > 1 ? ch.lessons[l.no - 2] : null
-  const next = l.no < ch.lessons.length ? ch.lessons[l.no] : null
+  const spec = l.spec
   const L: string[] = []
   L.push("---")
-  L.push(`lesson_id: ${c.id}-CH${pad2(ch.no)}-L${pad2(l.no)}`)
-  L.push(`title: "${l.title}"`)
-  L.push(`chapter_id: ${c.id}-CH${pad2(ch.no)}`)
-  L.push(`course_id: ${c.id}`)
+  L.push("lesson_id: " + c.id + "-CH" + pad2(ch.no) + "-L" + pad2(l.no))
+  L.push('title: "' + l.title.replace(/"/g, '\\"') + '"')
+  L.push("chapter_id: " + c.id + "-CH" + pad2(ch.no))
+  L.push("course_id: " + c.id)
   L.push("status: planned")
-  L.push(`order: ${l.no}`)
-  L.push("---")
-  L.push("")
-  L.push(`# ${l.title}`)
-  L.push("")
-  L.push("## Lesson Overview")
-  L.push("")
-  L.push(`Planned lesson ${l.no} of ${ch.lessons.length} in Chapter ${ch.no} (${ch.title}) of ${c.name}. ${l.scope}`)
-  L.push("")
-  L.push("## Learning Objectives")
-  L.push("")
-  L.push("By the end of this lesson, learners should be able to:")
-  L.push(`- ${l.scope}`)
-  L.push("- Connect this lesson's topic to what came before, in simple, everyday language.")
-  L.push("")
-  L.push("## Concepts to Be Explained")
-  L.push("")
-  const conceptStart = Math.max(0, Math.min(ch.concepts.length - 1, l.no - 2))
-  const lessonConcepts = [ch.concepts[conceptStart], ...ch.concepts.slice(0, 2)].filter(
-    (v, i, a) => v && a.indexOf(v) === i
-  )
-  for (const k of lessonConcepts) L.push(`- ${k} — define it on first use, in plain language, before using it further.`)
-  L.push("- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.")
-  L.push("")
-  L.push("## Teaching Sequence")
-  L.push("")
-  L.push(`1. Open by connecting to ${prev ? `the previous lesson (${prev.title})` : "the learner's everyday experience"}: why today's topic matters.`)
-  L.push(`2. Introduce ${ch.concepts[conceptStart] ?? l.title} step by step with a concrete, everyday analogy.`)
-  L.push(`3. Work through a complete worked example, one small step at a time.`)
-  L.push(`4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.`)
-  L.push(`5. Practise: the learner completes the exercise below before reading any answer guidance.`)
-  L.push(`6. Close with the knowledge check and the expected outcome.`)
-  L.push("")
-  L.push("## Examples and Demonstrations")
-  L.push("")
-  L.push(ch.activities)
-  L.push(` Demonstrations for this lesson focus on: ${l.scope.replace(/\.$/, "")}.`)
-  L.push(" Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.")
-  L.push("")
-  L.push("## Practical Exercise")
-  L.push("")
-  L.push(`Work through a small, realistic example until you can ${l.scope.trim().replace(/\.$/, "")[0].toLowerCase() + l.scope.trim().replace(/\.$/, "").slice(1)} — then repeat it once from scratch, without help. ${next ? `Completing it prepares the learner for the next lesson (${next.title}).` : ""}`.trim())
-  L.push("")
-  L.push("## Knowledge Check")
-  L.push("")
-  L.push(`- ${asCheck(l.scope)}`)
-  L.push(`- Restate ${ch.concepts[conceptStart] ?? ch.title} in one sentence a total beginner would understand.`)
-  L.push("")
-  L.push("## Expected Learning Outcome")
-  L.push("")
-  L.push(`After this lesson the learner can ${l.scope.replace(/\.$/, "").toLowerCase()}, and is ready for ${next ? next.title : "the chapter's knowledge check and the next chapter"}.`)
-  L.push("")
-  L.push("## References")
-  L.push("")
-  for (const r of c.resources) L.push(`- ${r}`)
+  L.push('difficulty: "' + ch.difficulty + '"')
+  L.push("estimated_minutes: 40")
+  L.push("order: " + l.no)
+  L.push("---", "", "# " + l.title, "")
+  L.push("## Lesson Overview", "", spec.summary ?? l.scope, "")
+  L.push("## Why This Lesson Matters", "", l.scope, "")
+  L.push("## Learning Objectives", "", "By the end of this lesson, learners should be able to:")
+  for (const x of (spec.objectives ?? [l.scope])) L.push("- " + x)
+  L.push("", "## Prerequisites", "", "Complete the preceding lesson in this chapter. Review relevant earlier ideas before using them; define every new technical term in plain language.", "")
+  L.push("## Concepts to Be Explained", "")
+  for (const x of (spec.concepts ?? ch.concepts)) L.push("- " + x)
+  L.push("", "## Step-by-Step Teaching Sequence", "")
+  const steps = spec.teachingSteps ?? ["Introduce the practical problem.", "Define new terminology.", "Trace the mechanism with a small example.", "Work through intermediate states.", "Compare a safe approach with a common mistake.", "Complete and verify the practical task."]
+  steps.forEach((x, i) => L.push((i + 1) + ". " + x))
+  L.push("", "## Worked Example and Demonstration", "", spec.workedExample ?? (ch.activities + " Focus on: " + l.scope), "")
+  L.push("Show the starting state, assumptions, intermediate work and expected output. SQL examples must be complete and runnable.")
+  if (spec.visual) {
+    L.push("", "## Topic-Specific Visual Explanation", "")
+    L.push("![" + spec.visual.title + "](../assets/svg/" + spec.visual.filename + ")")
+    L.push("", "**Figure:** " + spec.visual.description)
+    L.push("Explain every label and the mechanism represented. The image supports rather than replaces the written teaching.")
+  }
+  L.push("", "## Practical Exercise", "", spec.practicalExercise ?? ch.activities, "")
+  L.push("## Common Mistakes and Misconceptions", "")
+  for (const x of (spec.commonMistakes ?? ["Applying a rule without checking its assumptions.", "Ignoring integrity, concurrency or operational trade-offs."])) L.push("- " + x)
+  L.push("", "## Knowledge Check and Assessment", "")
+  for (const x of (spec.assessment ?? ["Explain the central rule.", "Apply it to a changed scenario.", "Identify one failure mode and how to test it."])) L.push("- " + x)
+  L.push("", "## Expected Learning Outcome", "", spec.expectedOutcome ?? l.scope, "")
+  L.push("## Key Terminology", "")
+  for (const x of (spec.concepts ?? ch.concepts)) L.push("- " + x)
+  L.push("", "## References", "")
+  for (const r of c.resources) L.push("- " + r)
   L.push("")
   return L.join("\n")
 }
@@ -715,8 +692,53 @@ function libraryReadme(): string {
 }
 
 // ---------- generation ----------
+function renderPlannedSvg(v: NonNullable<LessonModel["spec"]["visual"]>): string {
+  const esc = (s: string) => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")
+  const lines = (s: string) => {
+    const out: string[] = []; let line = ""
+    for (const word of s.split(/\s+/)) {
+      const next = (line + " " + word).trim()
+      if (next.length > 24 && line) { out.push(line); line = word } else line = next
+    }
+    if (line) out.push(line)
+    return out.slice(0,3)
+  }
+  const label = (x:number,y:number,s:string,size=18) => '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" class="label">'+lines(s).map((t,i)=>'<tspan x="'+x+'" dy="'+(i?24:0)+'">'+esc(t)+'</tspan>').join("")+'</text>'
+  const arrow = (x1:number,y1:number,x2:number,y2:number) => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="arrow"/>'
+  const a=v.labels.slice(0,4), b=(v.secondaryLabels??[]).slice(0,4); let body=""
+  if(v.kind==="comparison"){
+    body='<rect x="55" y="160" width="520" height="455" rx="22" class="panel"/><rect x="625" y="160" width="520" height="455" rx="22" class="panel alt"/>'
+    a.forEach((s,i)=>{let y=245+i*82;body+='<rect x="100" y="'+y+'" width="430" height="58" rx="12" class="node"/>'+label(315,y+36,s)})
+    b.forEach((s,i)=>{let y=245+i*82;body+='<rect x="670" y="'+y+'" width="430" height="58" rx="12" class="node altNode"/>'+label(885,y+36,s)})
+  }else if(v.kind==="table"){
+    const w=1030/Math.max(a.length,1)
+    a.forEach((s,i)=>{let x=85+i*w;body+='<rect x="'+x+'" y="195" width="'+(w-4)+'" height="64" rx="8" class="head"/>'+label(x+(w-4)/2,234,s,16)})
+    b.forEach((row,j)=>row.split("|").forEach((s,i)=>{let x=85+i*w;body+='<rect x="'+x+'" y="'+(270+j*72)+'" width="'+(w-4)+'" height="58" rx="8" class="cell"/>'+label(x+(w-4)/2,307+j*72,s,15)}))
+  }else if(v.kind==="graph"){
+    const p=[[165,315],[450,230],[750,315],[1035,230]]
+    ;(v.edges??["0-1","1-2","2-3"]).forEach(e=>{const q=e.split("-").map(Number);if(p[q[0]]&&p[q[1]])body+=arrow(p[q[0]][0]+90,p[q[0]][1],p[q[1]][0]-90,p[q[1]][1])})
+    a.forEach((s,i)=>{let q=p[i];body+='<rect x="'+(q[0]-95)+'" y="'+(q[1]-48)+'" width="190" height="96" rx="17" class="node"/>'+label(q[0],q[1]+7,s,17)})
+  }else if(v.kind==="timeline"||v.kind==="cycle"){
+    body='<line x1="120" y1="360" x2="1080" y2="360" class="timeline"/>'
+    a.forEach((s,i)=>{let x=150+i*300,y=i%2?430:185;body+='<circle cx="'+x+'" cy="360" r="22" class="dot"/><rect x="'+(x-110)+'" y="'+y+'" width="220" height="112" rx="14" class="panel"/>'+label(x,y+54,s,17)})
+  }else if(v.kind==="matrix"){
+    const p=[[75,185],[625,185],[75,415],[625,415]]
+    a.forEach((s,i)=>{let q=p[i];body+='<rect x="'+q[0]+'" y="'+q[1]+'" width="500" height="170" rx="18" class="panel"/>'+label(q[0]+250,q[1]+70,s,19);if(b[i])body+=label(q[0]+250,q[1]+115,b[i],15)})
+  }else if(v.kind==="decision"){
+    body='<polygon points="600,170 825,325 600,480 375,325" class="decision"/>'+label(600,315,a[0]??"Decision",22)+arrow(375,325,225,520)+arrow(825,325,975,520)
+    body+='<rect x="55" y="520" width="340" height="78" rx="14" class="node"/>'+label(225,567,a[1]??"Yes")
+    body+='<rect x="805" y="520" width="340" height="78" rx="14" class="node altNode"/>'+label(975,567,a[2]??"No")
+  }else if(v.kind==="layers"||v.kind==="architecture"||v.kind==="hierarchy"){
+    a.forEach((s,i)=>{let y=155+i*94;body+='<rect x="160" y="'+y+'" width="880" height="68" rx="14" class="node"/>'+label(600,y+42,s,18);if(i<a.length-1)body+=arrow(600,y+68,600,y+90)})
+  }else{
+    const xs=[55,345,635,925]
+    a.forEach((s,i)=>{body+='<rect x="'+xs[i]+'" y="275" width="220" height="145" rx="18" class="node"/>'+label(xs[i]+110,340,s,18);if(i<a.length-1)body+=arrow(xs[i]+220,345,xs[i+1]-8,345)})
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">'+esc(v.title)+'</title><desc id="svg-desc">'+esc(v.description)+'</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">'+esc(v.title)+'</text><text x="65" y="110" class="label" font-size="17">'+esc(v.caption??"Topic-specific visual explanation")+'</text>'+body+'</svg>'
+}
+
 function generate(courses: CourseModel[]) {
-  // Safe by default: never remove a course directory or overwrite finished work.
+  // Additive by default. Never delete course directories or overwrite finished manuscripts.
   const refreshPlans = process.argv.includes("--refresh-plans")
   const refreshDocs = process.argv.includes("--refresh-docs")
   for (const c of courses) {
@@ -728,9 +750,7 @@ function generate(courses: CourseModel[]) {
       const chapterPath = join(chDir, ch.slugDir + ".md")
       const chapterText = existsSync(chapterPath) ? readFileSync(chapterPath, "utf8") : ""
       const chapterStatus = chapterText.match(/^status:\s*([a-z-]+)/m)?.[1]
-      if (!existsSync(chapterPath) || (refreshPlans && chapterStatus === "planned")) {
-        writeFileSync(chapterPath, chapterFile(c, ch))
-      }
+      if (!existsSync(chapterPath) || (refreshPlans && chapterStatus === "planned")) writeFileSync(chapterPath, chapterFile(c, ch))
       for (const l of ch.lessons) {
         const lessonPath = join(chDir, "lessons", pad2(l.no) + "-" + l.slug + ".md")
         const current = existsSync(lessonPath) ? readFileSync(lessonPath, "utf8") : ""
@@ -738,10 +758,17 @@ function generate(courses: CourseModel[]) {
         if (!existsSync(lessonPath) || (refreshPlans && currentStatus === "planned")) {
           writeFileSync(lessonPath, l.published ? publishedLessonFile(c, ch, l) : plannedLessonFile(c, ch, l))
         }
+        if (l.spec.visual) {
+          const assetDir = join(chDir, "assets", "svg")
+          const assetPath = join(assetDir, l.spec.visual.filename)
+          if (!existsSync(assetPath)) {
+            mkdirSync(assetDir, { recursive: true })
+            writeFileSync(assetPath, renderPlannedSvg(l.spec.visual))
+          }
+        }
       }
     }
-    const readmePath = join(dir, "README.md")
-    const outlinePath = join(dir, "chapter_outline.md")
+    const readmePath = join(dir, "README.md"), outlinePath = join(dir, "chapter_outline.md")
     if (!existsSync(readmePath) || refreshDocs) writeFileSync(readmePath, readmeFile(c))
     if (!existsSync(outlinePath) || refreshDocs) writeFileSync(outlinePath, outlineFile(c))
     console.log("generated safely " + c.domain + "/" + c.slug + ": " + c.chapters.length + " chapters, " + c.totalLessons + " lessons")
@@ -765,6 +792,8 @@ function verify(courses: CourseModel[]): number {
     if (!existsSync(join(dir, "README.md"))) problems.push("README missing")
     if (!existsSync(join(dir, "chapter_outline.md"))) problems.push("outline missing")
     if (c.chapters.length > 25) problems.push("chapter limit exceeded")
+    if (c.slug === "dbms" && (c.chapters.length < 18 || c.chapters.length > 25)) problems.push("DBMS must contain 18–25 chapters")
+    if (c.slug === "dbms" && c.chapters.some((ch) => ch.lessons.length < 4 || ch.lessons.length > 8)) problems.push("DBMS chapters must contain 4–8 lessons")
     let files = 0, empty = 0
     for (const ch of c.chapters) {
       const chDir = join(dir, "chapters", ch.slugDir)
@@ -779,7 +808,18 @@ function verify(courses: CourseModel[]): number {
         const txt = readFileSync(lf, "utf8")
         if (txt.trim().length < (l.published ? 300 : 400)) { problems.push(`lesson too small: ${l.title}`); empty++ }
         if (l.published && txt.includes("status: planned")) problems.push(`published lesson marked planned: ${l.title}`)
-        if (!l.published && !txt.includes("status: planned")) problems.push(`planned lesson not marked: ${l.title}`)
+        if (l.spec.visual) {
+          const asset = join(chDir, "assets", "svg", l.spec.visual.filename)
+          if (!existsSync(asset)) problems.push("SVG missing for " + l.title + ": " + l.spec.visual.filename)
+          else {
+            const svg = readFileSync(asset, "utf8")
+            if (!/viewBox=/.test(svg) || !/<title/.test(svg) || !/<desc/.test(svg) || !/aria-labelledby/.test(svg)) problems.push("SVG accessibility/viewBox missing: " + l.spec.visual.filename)
+            if (!txt.includes(l.spec.visual.filename)) problems.push("lesson does not reference SVG: " + l.title)
+          }
+        }
+        const lessonStatus = txt.match(/^status:\s*([a-z-]+)/m)?.[1]
+        if (l.published && lessonStatus !== "published") problems.push(`published lesson status changed: ${l.title}`)
+        if (!l.published && !["planned", "completed", "in-progress", "review"].includes(lessonStatus ?? "")) problems.push(`lesson has invalid status: ${l.title}`)
         if (!txt.includes(`title: "${l.title.replace(/"/g, '\\"').replace(/&/g, "&")}"`)) { /* tolerate quoting */ }
       }
     }
