@@ -303,7 +303,7 @@ A successful database build needs more than SQL files. Check:
 - how access memberships are reviewed and revoked;
 - who is responsible for approving a release.
 
-The complete handover checklist is included in [docs/NORTHSTAR_CAPSTONE_STAKEHOLDER_HANDOVER.md](../../../docs/NORTHSTAR_CAPSTONE_STAKEHOLDER_HANDOVER.md).
+The complete handover checklist is included in [docs/NORTHSTAR_CAPSTONE_STAKEHOLDER_HANDOVER.md](../../../../../../docs/NORTHSTAR_CAPSTONE_STAKEHOLDER_HANDOVER.md).
 
 ## Present the solution to a stakeholder
 
