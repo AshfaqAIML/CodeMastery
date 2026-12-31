@@ -197,6 +197,10 @@ Compare a random forest and histogram gradient boosting regressor on the same tr
 
 **Answer guidance:** Select based on the task and validation evidence. A slightly weaker model may be preferable when it is faster, easier to maintain or more stable. Do not use the final test score to tune the settings.
 
+![Gradient boosting adds successive learners to improve the current prediction.](./05-gradient-boosting-stages.svg)
+
+![Random forests average independent trees while boosting adds trees sequentially.](./05-random-forest-vs-boosting.svg)
+
 ## Knowledge check
 
 1. How does gradient boosting differ from random forest averaging?
