@@ -425,3 +425,8 @@ You have now learned four foundational ideas:
 You should now be able to look at a small product idea, identify its boundary and major responsibilities, trace one important interaction and explain which qualities its design must protect.
 
 The next chapter follows a request across the web and network infrastructure. After that, the course will teach requirements analysis, workload estimation, APIs, data and the mechanisms needed to build dependable systems.
+
+## Further reading and references
+
+- [ISO/IEC 25010:2023 — Product Quality Model](https://www.iso.org/standard/25010): an international reference model for specifying, measuring and evaluating software product quality. The lesson introduces quality attributes at a beginner level; consult the standard for its formal model and definitions.
+- [Google Site Reliability Engineering — Introduction](https://sre.google/sre-book/introduction/): describes production-service responsibilities including availability, latency, performance, efficiency, monitoring, emergency response and capacity planning.
