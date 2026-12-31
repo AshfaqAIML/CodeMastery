@@ -42,7 +42,7 @@ This chapter intentionally does not re-teach:
 | SVG files | 14 |
 | Unique lesson IDs | 7 |
 | Lessons with exactly two distinct SVG embeds | 7 of 7 |
-| Python code blocks | 10 |
+| Python code blocks | 9 |
 | Balanced fenced code blocks | 7 of 7 lessons |
 | Missing referenced SVG paths | 0 |
 | Existing canonical chapter/lesson files edited | 0 |
