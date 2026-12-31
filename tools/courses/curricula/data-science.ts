@@ -185,7 +185,7 @@ export const dataScience: PlannedCourse[] = [
     scopeNote:
       "This course teaches how database systems work and how to design for them. Writing SQL queries in depth belongs to the SQL course; running databases in production at scale belongs to the Data Engineering course.",
     chapters: [
-      {
+{
         title: "What a DBMS Is",
         purpose: "Define the DBMS by the guarantees it gives, preview its three famous levers — normalisation, transactions and indexing — and tour the database family tree.",
         concepts: ["files vs database systems", "concurrency and recovery", "database families"],
@@ -198,7 +198,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "A Tour of Database Types", s: "Place relational, document, key-value and graph families on an honest map." },
         ],
       },
-      {
+{
         title: "How Databases Store Data",
         purpose: "Open the storage engine: pages, records and the buffer pool — the machinery behind every query you will ever write.",
         concepts: ["pages and files", "record layout", "disk vs memory", "buffering"],
@@ -210,7 +210,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "The Buffer Pool, Gently", s: "Explain how a database caches pages and why repeated reads are much faster." },
         ],
       },
-      {
+{
         title: "Relational Modelling",
         purpose: "Turn real-world requirements into honest schemas: entities, relationships, keys and diagrams that survive review.",
         concepts: ["entities and relationships", "primary and foreign keys", "ER diagrams", "cardinality"],
@@ -222,7 +222,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Cardinality in Practice", s: "Get one-to-one, one-to-many and many-to-many right with join tables." },
         ],
       },
-      {
+{
         title: "Normalisation, Properly",
         purpose: "Take the published preview to working skill: the normal forms by example, and the deliberate decision to denormalise.",
         concepts: ["redundancy and anomalies", "1NF to 3NF", "denormalisation"],
@@ -234,7 +234,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Anomalies You Now Avoid", s: "Verify the normalised design against the anomaly checklist." },
         ],
       },
-      {
+{
         title: "How Queries Execute",
         purpose: "Follow a query through the engine: parse, plan, execute — and read the plan the way professionals tune with.",
         concepts: ["parse and plan", "operators", "query plans", "tuning basics"],
@@ -246,7 +246,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Making Queries Faster", s: "Apply the standard tuning moves and measure each one." },
         ],
       },
-      {
+{
         title: "Indexing, Properly",
         purpose: "Take the published preview into the engine: B-tree structure, index design and the writes that indexes tax.",
         concepts: ["index structure", "B-trees", "composite and covering indexes", "write costs"],
@@ -258,7 +258,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "When Indexes Hurt", s: "Quantify the write and storage costs and stop over-indexing." },
         ],
       },
-      {
+{
         title: "Transactions and Isolation",
         purpose: "Deepen the published ACID preview: isolation levels, their anomalies, and the locking machinery that enforces them.",
         concepts: ["isolation levels", "read anomalies", "locking", "MVCC"],
@@ -270,7 +270,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Deadlocks and MVCC, Gently", s: "Explain deadlock detection and how multi-version concurrency avoids blocking readers." },
         ],
       },
-      {
+{
         title: "Reliability: Logging, Recovery, Replication",
         purpose: "Learn why databases survive crashes: write-ahead logging, checkpointing, backups and replication concepts.",
         concepts: ["write-ahead logging", "checkpoints", "backup and restore", "replication"],
@@ -282,7 +282,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Replication Concepts", s: "Explain primary/standby replication and what it does and does not guarantee." },
         ],
       },
-      {
+{
         title: "Multi-User Databases",
         purpose: "Run a database others can safely use: users, roles, permissions and the audit trail that answers 'who did what'.",
         concepts: ["users and roles", "least privilege", "connection handling", "auditing"],
@@ -294,7 +294,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Auditing: Who Did What", s: "Turn on and read audit logging that stands up to review." },
         ],
       },
-      {
+{
         title: "Modern Database Families",
         purpose: "Place the relational model in the wider world: OLTP versus OLAP, column stores, NoSQL families and distributed SQL.",
         concepts: ["OLTP vs OLAP", "column stores", "NoSQL families", "distributed SQL"],
@@ -306,422 +306,7 @@ export const dataScience: PlannedCourse[] = [
           { t: "Distributed SQL, Gently", s: "Explain the consistency trade-offs that come with spreading a database out." },
         ],
       },
-      {
-        "title": "Multi-User Databases",
-        "purpose": "Operate a shared database safely by separating identities, capabilities and ownership, controlling connection use, and creating an evidence trail for important changes.",
-        "concepts": [
-          "role membership and object privileges",
-          "least privilege and negative testing",
-          "connection pooling and exhaustion",
-          "audit events, log integrity and retention"
-        ],
-        "activities": "Build a three-role application access model, test it with separate login sessions, simulate connection saturation, and inspect a small audit trail.",
-        "difficulty": "intermediate",
-        "estimatedMinutes": 210,
-        "objectives": [
-          "Create role groups that match application responsibilities rather than granting broad access to individual users.",
-          "Prove least-privilege access with positive and negative permission tests.",
-          "Explain how connection limits and pooling affect availability and transaction behaviour.",
-          "Design an audit approach that records important actions without leaking secrets or collecting unnecessary data."
-        ],
-        "lessons": [
-          {
-            "t": "Least Privilege in Practice",
-            "s": "Restrict table, column and operation access to the minimum needed, and prove the policy with explicit allow-and-deny tests.",
-            "summary": "Restrict table, column and operation access to the minimum needed, and prove the policy with explicit allow-and-deny tests.",
-            "objectives": [
-              "Explain least privilege in practice using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "USAGE permits access to a schema but does not itself permit table reads",
-              "Column privileges limit access to sensitive fields",
-              "Default privileges control grants on objects created later"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that least privilege in practice is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "A support account can read order status and update a support note but cannot read payment tokens or change invoice totals.",
-            "practicalExercise": "Implement support and reporting roles; run a permission matrix across SELECT, INSERT, UPDATE and DELETE.",
-            "commonMistakes": [
-              "Memorising the name of least privilege in practice without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of least privilege in practice without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain least privilege in practice, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "02-least-privilege-permission-matrix.svg",
-              "title": "Least-privilege permission matrix",
-              "description": "A role-to-action matrix distinguishes permitted reads and updates from prohibited access to payment data or schema changes.",
-              "kind": "matrix",
-              "labels": [
-                "Support role",
-                "Reporting role",
-                "Application writer",
-                "Schema owner"
-              ],
-              "secondaryLabels": [
-                "Read orders: yes",
-                "Update notes: yes",
-                "Read payment tokens: no",
-                "Alter schema: owner only"
-              ],
-              "caption": "Test denied actions as carefully as successful actions.",
-              "edges": []
-            }
-          },
-          {
-            "t": "Connection Handling",
-            "s": "Explain the cost of database sessions, identify exhaustion symptoms, and size and use a connection pool without hiding long transactions.",
-            "summary": "Explain the cost of database sessions, identify exhaustion symptoms, and size and use a connection pool without hiding long transactions.",
-            "objectives": [
-              "Explain connection handling using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "A connection is a database session with resource cost",
-              "A pool bounds concurrent database sessions and queues excess work",
-              "Session, transaction and statement pooling have different state guarantees"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that connection handling is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "An API with six worker processes and ten request threads each estimates why opening sixty independent sessions may be wasteful and how a bounded pool queues work.",
-            "practicalExercise": "Configure a small pool, generate controlled concurrent requests, observe queueing, and document pool and timeout limits.",
-            "commonMistakes": [
-              "Memorising the name of connection handling without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of connection handling without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain connection handling, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "03-connection-pool-request-flow.svg",
-              "title": "Application requests flow through a bounded connection pool",
-              "description": "Requests wait for a limited set of database connections; each checked-out connection performs a short transaction and returns to the pool.",
-              "kind": "flow",
-              "labels": [
-                "Request arrives",
-                "Pool checkout",
-                "Database transaction",
-                "Return connection"
-              ],
-              "secondaryLabels": [],
-              "caption": "Keep transactions short and make pool limits observable.",
-              "edges": []
-            }
-          },
-          {
-            "t": "Auditing: Who Did What",
-            "s": "Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.",
-            "summary": "Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.",
-            "objectives": [
-              "Explain auditing: who did what using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "An audit event records actor, object, action, time and result",
-              "Diagnostic logs and audit records have different purposes",
-              "Retention, access restrictions and redaction protect audit evidence"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that auditing: who did what is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "A finance application records who exported a defined report, when it happened, which report scope was involved and whether it succeeded—without copying the report contents into the log.",
-            "practicalExercise": "Define an audit-event schema for an order system and provide example events plus a retention and access policy.",
-            "commonMistakes": [
-              "Memorising the name of auditing: who did what without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of auditing: who did what without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain auditing: who did what, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "04-audit-event-lifecycle.svg",
-              "title": "Audit events move from capture to protected review",
-              "description": "A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy.",
-              "kind": "timeline",
-              "labels": [
-                "Action occurs",
-                "Capture and redact",
-                "Protected storage",
-                "Review and retention"
-              ],
-              "secondaryLabels": [],
-              "caption": "An audit record should establish who did what, when and with what result.",
-              "edges": []
-            }
-          }
-        ]
-      },
-      {
-        "title": "Modern Database Families",
-        "purpose": "Choose database technologies by workload and data relationships rather than by trend. Compare operational, analytical, relational, non-relational and distributed systems with explicit trade-offs.",
-        "concepts": [
-          "OLTP and OLAP workload patterns",
-          "row and column storage",
-          "document, key-value and graph models",
-          "distributed SQL and consistency"
-        ],
-        "activities": "Classify four workload briefs, compare row-store and column-store query patterns, and write a database selection decision with the rejected alternative and its cost.",
-        "difficulty": "intermediate",
-        "estimatedMinutes": 240,
-        "objectives": [
-          "Distinguish transaction-processing workloads from analytical workloads using measurable characteristics.",
-          "Explain why columnar layouts and compression help analytical scans.",
-          "Compare document, key-value, graph and relational models by access pattern and integrity needs.",
-          "Describe the benefits and constraints of distributed SQL without treating distribution as free scale."
-        ],
-        "lessons": [
-          {
-            "t": "OLTP versus OLAP",
-            "s": "Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.",
-            "summary": "Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.",
-            "objectives": [
-              "Explain oltp versus olap using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "OLTP handles short, concurrent operational transactions",
-              "OLAP focuses on broad scans, aggregation and historical analysis",
-              "Operational data may be copied or transformed for analytical use"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that oltp versus olap is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "An online shop needs low-latency order placement and stock updates, while analysts need multi-year revenue summaries by region and product.",
-            "practicalExercise": "Classify four workload briefs and recommend a system for each, stating what data movement is justified.",
-            "commonMistakes": [
-              "Memorising the name of oltp versus olap without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of oltp versus olap without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain oltp versus olap, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "01-oltp-vs-olap-workloads.svg",
-              "title": "OLTP and OLAP optimise for different work",
-              "description": "The comparison contrasts small concurrent transactional changes with large analytical scans, aggregation and historical comparisons.",
-              "kind": "comparison",
-              "labels": [
-                "Short transactions",
-                "Many concurrent users",
-                "Point reads and writes"
-              ],
-              "secondaryLabels": [
-                "Large scans",
-                "Aggregations and history",
-                "Throughput per query"
-              ],
-              "caption": "Choose for the dominant workload, not for a database label.",
-              "edges": []
-            }
-          },
-          {
-            "t": "Column Stores, Gently",
-            "s": "Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.",
-            "summary": "Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.",
-            "objectives": [
-              "Explain column stores, gently using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "Row stores group the fields of one record",
-              "Column stores group values from the same attribute",
-              "Column projection and compression reduce work for analytical scans"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that column stores, gently is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "A dashboard reads date, region and sales amount from a wide event table; learners compare how much data a row store and column store need to read.",
-            "practicalExercise": "Use a wide sample table to calculate projection for three analytical queries and explain where row storage is a better fit.",
-            "commonMistakes": [
-              "Memorising the name of column stores, gently without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of column stores, gently without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain column stores, gently, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "02-row-store-vs-column-store.svg",
-              "title": "The same records can be laid out by row or by column",
-              "description": "One panel groups fields record by record; another groups values column by column. A query selecting only three fields illustrates projection.",
-              "kind": "table",
-              "labels": [
-                "ID",
-                "Region",
-                "Date",
-                "Amount"
-              ],
-              "secondaryLabels": [
-                "101|North|Jan|120",
-                "102|South|Jan|90",
-                "103|North|Feb|155"
-              ],
-              "caption": "Storage layout changes which bytes a query needs to read.",
-              "edges": []
-            }
-          },
-          {
-            "t": "NoSQL Families and When They Fit",
-            "s": "Compare key-value, document and graph databases by data shape, query needs, consistency expectations and operational cost.",
-            "summary": "Compare key-value, document and graph databases by data shape, query needs, consistency expectations and operational cost.",
-            "objectives": [
-              "Explain nosql families and when they fit using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "Key-value models retrieve an item by a key",
-              "Document models store nested records with flexible fields",
-              "Graph models make entities and relationships first-class"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that nosql families and when they fit is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "A shop can use relational orders and inventory, a document for a flexible product catalogue, and a key-value store for short-lived sessions.",
-            "practicalExercise": "For four scenarios, choose relational, key-value, document or graph storage and write one rejected alternative with its drawback.",
-            "commonMistakes": [
-              "Memorising the name of nosql families and when they fit without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of nosql families and when they fit without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain nosql families and when they fit, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "03-nosql-data-model-families.svg",
-              "title": "Three NoSQL families organise information in different ways",
-              "description": "The illustration contrasts a key-to-value lookup, a nested document and a graph of connected entities.",
-              "kind": "graph",
-              "labels": [
-                "Session key",
-                "Product document",
-                "Learner node",
-                "Course node"
-              ],
-              "secondaryLabels": [],
-              "caption": "Model the access pattern before selecting the database.",
-              "edges": [
-                "0-1",
-                "1-2",
-                "2-3"
-              ]
-            }
-          },
-          {
-            "t": "Distributed SQL, Gently",
-            "s": "Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.",
-            "summary": "Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.",
-            "objectives": [
-              "Explain distributed sql, gently using correct terminology and a plain-language example.",
-              "Trace the mechanism or decision process involved and identify its important assumptions.",
-              "Apply the concept to a new database scenario and justify the chosen approach."
-            ],
-            "concepts": [
-              "A coordinator routes a query to the relevant partitions",
-              "Replication maintains additional copies; partitioning distributes data",
-              "Cross-partition transactions need coordination and incur network cost"
-            ],
-            "teachingSteps": [
-              "Begin with the practical problem that distributed sql, gently is intended to solve.",
-              "Define each new term and distinguish it from the nearest related concept.",
-              "Trace the mechanism step by step using the lesson's diagram and a small example.",
-              "Work through the example, showing intermediate states and the result.",
-              "Compare a safe approach with a common incorrect or inefficient approach.",
-              "Complete the practical exercise and explain the reasoning behind the result."
-            ],
-            "workedExample": "A customer transfer touches accounts placed on two shards. Learners trace why the system needs coordination and why a local transaction is simpler.",
-            "practicalExercise": "Draw a two-node placement for a customer table, route three queries and document the effects of one unavailable replica.",
-            "commonMistakes": [
-              "Memorising the name of distributed sql, gently without understanding the condition under which it applies.",
-              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
-              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
-            ],
-            "assessment": [
-              "Explain the central rule of distributed sql, gently without looking at the lesson.",
-              "Apply the rule to a changed scenario and show the intermediate reasoning.",
-              "Identify one failure mode and describe how you would test for it."
-            ],
-            "expectedOutcome": "The learner can explain distributed sql, gently, apply it to a realistic example, and recognise the main trade-off or failure mode.",
-            "visual": {
-              "filename": "04-distributed-sql-placement.svg",
-              "title": "A distributed SQL query is routed to data partitions and replicas",
-              "description": "A coordinator receives SQL, identifies owning partitions, communicates with replicas, coordinates transaction decisions and returns results.",
-              "kind": "architecture",
-              "labels": [
-                "SQL client",
-                "Coordinator",
-                "Partition A",
-                "Partition B"
-              ],
-              "secondaryLabels": [],
-              "caption": "Distribution changes placement and coordination; it does not remove trade-offs.",
-              "edges": []
-            }
-          }
-        ]
-      },
-      {
+{
         "title": "Relational Model and Algebra",
         "purpose": "Move from practical schema design to the formal relational model that explains what tables represent and why relational query operations compose predictably.",
         "concepts": [
@@ -957,7 +542,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Database Architecture and Data Independence",
         "purpose": "Explain how a DBMS separates user views, logical structure, physical storage and application deployment so that parts of a database system can evolve independently.",
         "concepts": [
@@ -1185,7 +770,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Integrity Constraints and Declarative Rules",
         "purpose": "Turn business rules into database-enforced constraints so invalid states are rejected even when several applications or users write to the same data.",
         "concepts": [
@@ -1418,7 +1003,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Functional Dependencies and Advanced Normal Forms",
         "purpose": "Extend practical normalisation into formal reasoning about keys, dependencies and decomposition so complex schemas can be reviewed rigorously.",
         "concepts": [
@@ -1648,7 +1233,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Views and Database Programmability",
         "purpose": "Understand how database objects expose stable interfaces, encapsulate repeated logic and maintain derived results without turning the database into an unstructured application layer.",
         "concepts": [
@@ -1877,7 +1462,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Concurrency Control and Serializability",
         "purpose": "Formalise concurrent transaction behaviour so learners can reason about schedules, serial equivalence and advanced concurrency strategies beyond individual isolation-level examples.",
         "concepts": [
@@ -2106,7 +1691,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Database Security, Privacy and Governance",
         "purpose": "Extend role management into a practical security model covering data sensitivity, secure transport, row-level isolation, audit evidence and responsible data lifecycle controls.",
         "concepts": [
@@ -2340,7 +1925,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Database Administration and Observability",
         "purpose": "Introduce repeatable database operations: configuration, workload observation, maintenance, capacity planning and incident response.",
         "concepts": [
@@ -2570,7 +2155,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Distributed Databases and Scaling",
         "purpose": "Build a practical mental model of distributed storage and coordination, separating partitioning, replication, consistency and distributed transactions.",
         "concepts": [
@@ -2803,7 +2388,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Schema Evolution and Migration Lifecycle",
         "purpose": "Teach safe database change as a versioned production process, including compatibility, data backfills, migration testing and deployment sequencing.",
         "concepts": [
@@ -3028,7 +2613,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Capstone Project",
         "purpose": "Design, implement, secure, operate and defend a complete database for a realistic application using relational, transactional and operational skills.",
         "concepts": [
@@ -3310,7 +2895,7 @@ export const dataScience: PlannedCourse[] = [
           }
         ]
       },
-      {
+{
         "title": "Final Assessment and Next Steps",
         "purpose": "Verify the learner's ability to reason about database behaviour, design a sound schema, secure it, investigate performance and choose a sensible next learning path.",
         "concepts": [
