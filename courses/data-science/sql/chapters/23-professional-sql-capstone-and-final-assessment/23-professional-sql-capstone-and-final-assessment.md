@@ -35,7 +35,7 @@ Learners should have completed the preceding SQL chapters, especially table desi
 ## Lessons
 
 1. [Define Requirements, Entities, Grain, and Acceptance Criteria](./lessons/01-define-requirements-entities-grain-and-acceptance-criteria.md) — completed
-2. Implement the Schema and Versioned Migrations — planned
+2. [Implement the Schema and Versioned Migrations](./lessons/02-implement-the-schema-and-versioned-migrations.md) — completed
 3. Load, Clean, and Reconcile the Project Dataset — planned
 4. Build the Analytical and Advanced Query Portfolio — planned
 5. Secure, Test, Review, and Present the Solution — planned
@@ -48,6 +48,12 @@ Learners should have completed the preceding SQL chapters, especially table desi
 | 23.2 | [Core entity relationship model](./assets/02-capstone-entity-relationship.svg) | Shows six core entities and their relationships. |
 | 23.3 | [Table grain and measures](./assets/03-capstone-grain-and-measures.svg) | Separates order, order-item, and payment-event grains. |
 | 23.4 | [Requirement-to-acceptance traceability](./assets/04-requirement-to-acceptance-matrix.svg) | Connects requirements with entities, implementation, tests, and evidence. |
+| 23.5 | [Northstar relational schema](./assets/05-northstar-relational-schema.svg) | Shows the six project tables and their relationships. |
+| 23.6 | [Keys and relationships](./assets/06-northstar-keys-and-relationships.svg) | Explains primary, unique, foreign, and optional keys. |
+| 23.7 | [Migration sequence](./assets/07-northstar-migration-sequence.svg) | Shows the dependency order for the five schema migrations. |
+| 23.8 | [Integrity controls](./assets/08-northstar-integrity-controls.svg) | Distinguishes row-level constraints from cross-row business rules. |
+| 23.9 | [Schema build and verification](./assets/09-northstar-schema-build-and-verify.svg) | Shows migration, catalogue inspection, and controlled testing. |
+
 
 ## Capstone scenario
 
@@ -65,4 +71,14 @@ The final assessment uses the capstone acceptance criteria and asks learners to 
 
 ## Current progress
 
-Lesson 1 is complete. Four further lessons remain planned. The chapter must remain `in-progress` until all five lessons, the integrated project, and the final assessment have been completed and verified.
+Lessons 1 and 2 are complete. Three further lessons remain planned. The chapter remains `in-progress` until all five lessons, the integrated project, and the final assessment have been completed and verified.
+
+## Project migration files
+
+The runnable PostgreSQL migrations and setup instructions are stored under [project/migrations](./project/README.md):
+
+1. [001 — Create reference tables](./project/migrations/001_create_reference_tables.sql)
+2. [002 — Create sales orders](./project/migrations/002_create_sales_orders.sql)
+3. [003 — Create sales order items](./project/migrations/003_create_sales_order_items.sql)
+4. [004 — Create payment events](./project/migrations/004_create_payment_events.sql)
+5. [005 — Add reporting indexes](./project/migrations/005_add_reporting_indexes.sql)
