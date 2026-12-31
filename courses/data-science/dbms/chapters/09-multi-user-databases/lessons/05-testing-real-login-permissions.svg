@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Verify database permissions using real login identities</title>
+<desc id="svg-desc">An administrator provisions roles and grants, then separate analyst and operator connections run allowed and denied queries. Successful and denied operations are both recorded as test evidence.</desc>
+<rect width="1100" height="600" rx="24" fill="#f8fafc"/>
+<text x="550" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#102a43">Verify the policy with the identity that will use it</text>
+<rect x="360" y="95" width="380" height="90" rx="16" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+<text x="550" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Administrator</text>
+<text x="550" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#334155">Creates roles, objects and grants</text>
+<path d="M550 185 V228 H270 V265 M550 228 H830 V265" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="85" y="265" width="370" height="125" rx="17" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="270" y="307" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1e3a8a">Analyst connection</text>
+<text x="270" y="341" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e40af">Allowed: read approved columns</text>
+<text x="270" y="367" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1e40af">Denied: insert or read private fields</text>
+<rect x="645" y="265" width="370" height="125" rx="17" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+<text x="830" y="307" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#7c2d12">Operator connection</text>
+<text x="830" y="341" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#9a3412">Allowed: insert and update status</text>
+<text x="830" y="367" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#9a3412">Denied: change totals or delete</text>
+<path d="M270 390 V430 H550 M830 390 V430 H550 V460" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="230" y="460" width="640" height="90" rx="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="550" y="497" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#14532d">Evidence and review</text>
+<text x="550" y="526" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#166534">Record both successful actions and expected denials</text>
+<text x="550" y="582" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">A superuser test is not proof that an application login is correctly restricted.</text>
+</svg>

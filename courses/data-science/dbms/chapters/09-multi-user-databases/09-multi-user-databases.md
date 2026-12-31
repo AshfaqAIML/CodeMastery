@@ -40,13 +40,13 @@ Chapter 8 (Reliability: Logging, Recovery, Replication). Each lesson below state
 ## Lessons
 
 1. [Users, Roles and Grants](./lessons/01-users-roles-and-grants.md) — status: completed
-2. [Least Privilege in Practice](./lessons/02-least-privilege-in-practice.md) — status: planned
+2. [Least Privilege in Practice](./lessons/02-least-privilege-in-practice.md) — status: completed
 3. [Connection Handling](./lessons/03-connection-handling.md) — status: planned
 4. [Auditing: Who Did What](./lessons/04-auditing-who-did-what.md) — status: planned
 
 ## Practical Activities
 
-Lesson 1 introduces a three-team model with separate login identities, non-login capability roles and a non-login owner role. Later lessons will narrow the grants, verify access with real logins, manage connections and build an audit trail.
+Lesson 1 introduces separate login identities, capability roles and an owner role. Lesson 2 applies least privilege through database, schema, table and column grants; tests allowed and denied actions with separate login identities; and distinguishes existing-object grants from default privileges for future objects. Lessons 3 and 4 will cover connection handling and auditing.
 
 ## Knowledge Check
 
