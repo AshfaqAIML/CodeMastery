@@ -89,4 +89,4 @@ Three original SVG diagrams are embedded in the learner-facing lessons using por
 
 ## Status
 
-All three learner-facing lessons are complete. This chapter is the assessment checkpoint for the 14-chapter core track. The advanced extension continues in Chapters 15–20; the website remains marked Coming Soon until the complete curriculum is deliberately published through the deployment pipeline.
+All three learner-facing lessons are complete. This chapter is the assessment checkpoint for the 14-chapter core track. The advanced extension continues in Chapters 15–20. Chapters 15 and 16 are now part of the published 16-chapter, 69-lesson inventory; Chapters 17–20 remain planned extensions.
