@@ -1,3 +1,15 @@
+---
+lesson_id: SQL-CH22-L01
+chapter_id: SQL-CH22
+course_id: SQL
+title: "Readable SQL, Naming, and Query Decomposition"
+status: completed
+difficulty: intermediate
+estimated_minutes: 90
+order: 1
+tags: [sql, postgresql, readability, naming, cte, query-design]
+---
+
 # Readable SQL, Naming, and Query Decomposition
 
 ## Lesson purpose
@@ -6,7 +18,7 @@ Production SQL must be understandable by someone other than the person who wrote
 
 The examples use PostgreSQL. The principles apply broadly, but exact syntax and catalogue behaviour can differ between database systems.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
@@ -16,6 +28,10 @@ By the end of this lesson, you should be able to:
 - Decompose a complex query into meaningful stages using CTEs and well-chosen subqueries.
 - Recognise when decomposition improves clarity and when it adds unnecessary complexity.
 - Review a query for correctness, maintainability, and operational risk.
+
+## Prerequisites
+
+Learners should be comfortable writing SELECT queries, joining related tables, grouping rows, and reading simple CTEs. Earlier lessons on views and query plans provide useful context.
 
 ## Why readability is an engineering requirement
 
@@ -51,7 +67,7 @@ HAVING SUM(sales_order.total_amount) > 1000;
 
 The second query is longer, but its entities and relationships are visible. It is easier to inspect for a wrong join, a missing filter, or an incorrect aggregate.
 
-**Engineering principle:** optimise for clear intent first. Optimise performance using evidence, not by making SQL cryptic.
+**Engineering principle:** optimise for clear intent first. Optimise performance using evidence, not by making SQL cryptic.\n\n![SQL readability before and after](../assets/01-sql-readability-before-and-after.svg)
 
 ## Naming conventions that scale
 
@@ -215,7 +231,7 @@ ORDER BY
     customer.customer_id;
 ```
 
-The first CTE defines the qualifying orders. The second aggregates them to one row per customer. The final query adds customer names and applies the business threshold.
+The first CTE defines the qualifying orders. The second aggregates them to one row per customer. The final query adds customer names and applies the business threshold.\n\n![Query decomposition and grain](../assets/03-query-decomposition-and-grain.svg)
 
 ### State the grain of each stage
 
@@ -239,7 +255,7 @@ Do not assume that every CTE creates a temporary table or that every CTE improve
 
 Use a CTE when a named intermediate stage makes one statement easier to understand. Use a subquery when the intermediate result is small in conceptual scope and does not need a separate name. Use a view when a stable, reusable query interface is useful across multiple statements or consumers.
 
-Do not split every expression into a separate CTE. Excessive decomposition can make readers jump between many tiny stages. Each stage should represent a meaningful operation or business concept.
+Do not split every expression into a separate CTE. Excessive decomposition can make readers jump between many tiny stages. Each stage should represent a meaningful operation or business concept.\n\n![Choosing between CTEs, subqueries, and views](../assets/04-cte-subquery-view-choice.svg)
 
 A correlated subquery can be clear when the question is naturally existential:
 
@@ -385,3 +401,4 @@ When a stable, reusable query interface is needed across multiple statements or 
 - Decompose queries around meaningful business stages and state the grain of each stage.
 - CTEs improve expression of intent but are not a guaranteed performance optimisation.
 - Validate correctness with tests and performance with execution plans; readability supports engineering quality but does not replace evidence.
+\n\n## Further reading\n\n- [PostgreSQL table expressions](https://www.postgresql.org/docs/current/queries-table-expressions.html) — joins, grouping, and table expressions.\n- [PostgreSQL SELECT](https://www.postgresql.org/docs/current/sql-select.html) — query structure and grouping syntax.\n- [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html) — index definitions and operational considerations.\n
