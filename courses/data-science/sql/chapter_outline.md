@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (55 authored: 3 published and 52 completed; 37 lessons planned across Chapters 15–23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (59 authored: 3 published and 56 completed; 33 lessons planned across Chapters 16–23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -317,13 +317,28 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/15-built-in-functions-and-data-transformation`
 - **Purpose:** Transform text, numbers, timestamps, and grouped measures for reliable analysis.
-- **Status:** planned.
+- **Status:** completed — four learner-facing manuscripts and fourteen original topic-specific SVG diagrams are complete.
+- **Learning objectives:**
+  - Clean text using TRIM, case functions, string extraction, replacement, and concatenation.
+  - Explain character length versus byte length and use regular expressions for controlled transformations.
+  - Calculate business measures with ABS, ROUND, TRUNC, FLOOR, CEIL, MOD, POWER, and related functions.
+  - Choose numeric types and rounding policies deliberately.
+  - Use DATE, TIMESTAMP, TIMESTAMPTZ, and INTERVAL according to the meaning of the data.
+  - Extract date parts, group events into reporting periods, and format timestamps for display.
+  - Filter time-based reports using explicit time-zone boundaries and half-open ranges.
+  - Use aggregate FILTER and CASE for conditional measures.
+  - Build GROUPING SETS, ROLLUP, and CUBE summaries, and distinguish subtotal placeholders with GROUPING.
+  - Validate grouping grain and avoid double-counting overlapping totals.
+- **Concepts:** string cleaning and normalisation; numeric functions and rounding policies; time-zone-aware reporting periods; conditional aggregates and multi-level grouping.
 - **Lessons:**
-  - 1. String Functions for Text Cleaning
-  - 2. Numeric Functions, Rounding, and Measures
-  - 3. Date and Time Functions for Reporting Periods
-  - 4. Conditional Aggregates and Multi-Level Grouping
+  - 1. String Functions for Text Cleaning *(completed)*
+  - 2. Numeric Functions, Rounding, and Measures *(completed)*
+  - 3. Date and Time Functions for Reporting Periods *(completed)*
+  - 4. Conditional Aggregates and Multi-Level Grouping *(completed)*
+- **Practical work:** Learners clean a small customer and product dataset, calculate financial measures with a documented rounding rule, group timestamps into months in a chosen reporting time zone, and produce conditional, regional, category, and grand-total summaries.
+- **Assessment:** chapter knowledge check verifies string transformations, numeric calculations, reporting periods, conditional aggregates, and grouping levels.
 - **Dependencies:** Chapters 4, 9, and 14.
+- **Expected competencies:** Can you transform raw text, calculate precise measures, group events into the correct local reporting periods, and produce multi-level summaries without changing the meaning of the data?
 
 ### Chapter 16 — Set Operations and Advanced Predicates
 
@@ -496,4 +511,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **14 chapters / 55 lesson files** (3 published, 52 completed). Planned: **9 chapters / 37 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **15 chapters / 59 lesson files** (3 published, 56 completed). Planned: **8 chapters / 33 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
