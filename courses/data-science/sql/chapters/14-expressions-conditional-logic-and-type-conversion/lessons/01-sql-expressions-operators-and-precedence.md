@@ -131,9 +131,12 @@ A denominator of zero is not a meaningful divisor. A query such as `revenue / un
 PostgreSQL uses `||` to join text expressions:
 
 ~~~sql
+WITH customers(first_name, last_name) AS (
+    VALUES ('Amina', 'Khan'), ('Bilal', 'Ahmed')
+)
 SELECT
     first_name || ' ' || last_name AS full_name
-FROM shop_ops.customers;
+FROM customers;
 ~~~
 
 If one part is NULL, the concatenation result can also be NULL. Lesson 3 explains how to handle that deliberately.
@@ -177,14 +180,23 @@ The safe habit is simple: when an expression contains different operator familie
 For example, calculate the discounted amount like this:
 
 ~~~sql
+WITH sample_lines AS (
+    SELECT
+        order_id,
+        quantity,
+        unit_price,
+        0.10::numeric AS discount_rate
+    FROM shop_ops.order_lines
+)
 SELECT
+    order_id,
     unit_price,
     quantity,
     discount_rate,
     (unit_price * quantity)
       - ((unit_price * quantity) * discount_rate)
         AS net_amount
-FROM shop_ops.order_lines;
+FROM sample_lines;
 ~~~
 
 The formula is longer than a single line, but each stage is visible. You can also split the calculation into named steps with a common table expression when that improves readability.
@@ -241,7 +253,7 @@ SELECT
 
 ### Exercise C — Make a filter readable
 
-Write a filter that selects products that are active and either have fewer than five units in stock or have a unit price above 1,000. Use parentheses so the OR condition is clear.
+Write a filter that selects products with stock available and either fewer than five units in stock or a unit price above 1,000. Use parentheses so the OR condition is clear.
 
 ## Worked Answers
 
@@ -263,7 +275,7 @@ FROM shop_ops.order_lines;
 ~~~sql
 SELECT product_name, stock_quantity, unit_price
 FROM shop_ops.products
-WHERE is_active = TRUE
+WHERE stock_quantity > 0
   AND (stock_quantity < 5 OR unit_price > 1000);
 ~~~
 
