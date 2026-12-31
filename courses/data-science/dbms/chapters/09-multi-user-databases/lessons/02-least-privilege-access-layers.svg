@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">The layers of database access control</title>
+<desc id="svg-desc">A user identity must pass connection authentication, database CONNECT, schema USAGE, and table or column privileges before performing an operation.</desc>
+<rect width="1100" height="620" rx="24" fill="#f8fafc"/>
+<text x="550" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#102a43">Database access is a sequence of separate checks</text>
+<rect x="80" y="104" width="190" height="100" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="175" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">Login identity</text>
+<text x="175" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#1e3a8a">Who is connecting?</text>
+<path d="M270 154 H330" stroke="#475569" stroke-width="4" fill="none"/><path d="M318 143 L330 154 L318 165" stroke="#475569" stroke-width="4" fill="none"/>
+<rect x="340" y="104" width="190" height="100" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="435" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#14532d">Database</text>
+<text x="435" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#14532d">CONNECT</text>
+<path d="M530 154 H590" stroke="#475569" stroke-width="4" fill="none"/><path d="M578 143 L590 154 L578 165" stroke="#475569" stroke-width="4" fill="none"/>
+<rect x="600" y="104" width="190" height="100" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+<text x="695" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#78350f">Schema</text>
+<text x="695" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#78350f">USAGE / CREATE</text>
+<path d="M790 154 H850" stroke="#475569" stroke-width="4" fill="none"/><path d="M838 143 L850 154 L838 165" stroke="#475569" stroke-width="4" fill="none"/>
+<rect x="860" y="104" width="170" height="100" rx="16" fill="#f3e8ff" stroke="#9333ea" stroke-width="3"/>
+<text x="945" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#581c87">Object</text>
+<text x="945" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#581c87">Table / column</text>
+<rect x="120" y="278" width="860" height="100" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="550" y="318" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#102a43">The operation is checked at the object level</text>
+<text x="550" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#334e68">SELECT, INSERT, UPDATE, DELETE — or a narrower column permission</text>
+<path d="M945 204 V245 H550 V278" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="120" y="430" width="400" height="118" rx="16" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+<text x="320" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#164e63">A successful connection</text>
+<text x="320" y="502" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#155e75">does not guarantee table access</text>
+<rect x="580" y="430" width="400" height="118" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+<text x="780" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#881337">A schema grant</text>
+<text x="780" y="502" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#9f1239">does not grant SELECT on every table</text>
+<text x="550" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Least privilege means checking every layer, not relying on one broad grant.</text>
+</svg>
