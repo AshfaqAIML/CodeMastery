@@ -394,7 +394,7 @@ The original 14 chapters form the preserved core track. Six new chapters extend 
   4. [R-Trees and Bounding Rectangles](./chapters/17-spatial-data-structures/lessons/04-r-trees-and-bounding-rectangles.md) — Index extended geometries using MBRs and exact refinement. Visuals: R-tree hierarchy; window-search pipeline.
   5. [Spatial Index Selection and Case Studies](./chapters/17-spatial-data-structures/lessons/05-spatial-index-selection.md) — Compare index families by geometry, dimension, updates and selectivity. Visuals: structure selection; spatial-query pipeline.
 - **Practical/assessment:** Implement a small k-d tree or quadtree; compare query answers to brute force; assess boundary handling, pruning traces and index-selection rationale.
-- **Visual asset index:** Ten original SVGs completed, two per lesson, for coordinates, query shapes, k-d partitions, range pruning, quadtree/octree subdivision, R-tree filtering and structure selection.
+- **Visual asset index:** Eleven original SVGs completed: two per lesson, plus a dedicated quadtree range-pruning diagram in Lesson 3. The diagrams cover coordinates, query shapes, k-d partitions, pruning, quadtree/octree subdivision, R-tree filtering and structure selection.
 - **Expected competency:** Model spatial queries, validate indexed answers and justify an index for a stated workload.
 
 ### Chapter 18 — Persistent and Immutable Data Structures
