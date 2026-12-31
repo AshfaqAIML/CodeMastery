@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Gradient boosting additive stages</title>
+<desc id="desc">An initial classifier score is progressively adjusted by three small tree contributions. The contributions are scaled by the learning rate and added to the current ensemble score.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Each tree adds a correction to the model</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="55" y="150" width="175" height="95" rx="15" fill="#e9eef8" stroke="#64748b" stroke-width="2"/>
+<text x="142" y="188" font-size="20" font-weight="700" fill="#263b5b">Initial score</text><text x="142" y="218" font-size="17" fill="#263b5b">F₀(x)</text>
+<rect x="300" y="150" width="155" height="95" rx="15" fill="#dceeff" stroke="#3579b8" stroke-width="2"/>
+<text x="377" y="188" font-size="20" font-weight="700" fill="#173f66">Tree 1</text><text x="377" y="218" font-size="17" fill="#173f66">η h₁(x)</text>
+<rect x="525" y="150" width="155" height="95" rx="15" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="602" y="188" font-size="20" font-weight="700" fill="#6a4a11">Tree 2</text><text x="602" y="218" font-size="17" fill="#6a4a11">η h₂(x)</text>
+<rect x="750" y="150" width="155" height="95" rx="15" fill="#f0e9ff" stroke="#8064b2" stroke-width="2"/>
+<text x="827" y="188" font-size="20" font-weight="700" fill="#533c7c">Tree 3</text><text x="827" y="218" font-size="17" fill="#533c7c">η h₃(x)</text>
+</g>
+<path d="M230 198 H295 M455 198 H520 M680 198 H745" stroke="#64748b" stroke-width="3"/><g stroke="#64748b" stroke-width="3" fill="none"><path d="M283 186 L297 198 L283 210"/><path d="M508 186 L522 198 L508 210"/><path d="M733 186 L747 198 L733 210"/></g>
+<rect x="235" y="320" width="490" height="85" rx="16" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="480" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1e5d35">Updated ensemble score</text>
+<text x="480" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e5d35">F(x) = F₀(x) + ηh₁(x) + ηh₂(x) + ηh₃(x)</text>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Conceptual additive model; each new tree depends on the current loss.</text>
+</svg>
