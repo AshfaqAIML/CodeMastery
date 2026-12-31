@@ -62,7 +62,7 @@ This dataset is small enough to inspect by hand. The category and region columns
 
 The **grain** of a dataset describes what one row represents. In this sample, one row is an order line. If you join it to another table containing several payment events for the same order, the join could duplicate order lines and inflate totals. Before writing aggregates, state the grain and check that joins preserve it.
 
-![Grain before aggregation](../assets/12-grain-before-aggregation.svg)
+![Grain before aggregation](../assets/11-grain-before-aggregation.svg)
 
 A correct aggregation cannot repair a duplicated input dataset. Validate the number of rows and the uniqueness of keys before trusting the summary.
 
@@ -95,7 +95,7 @@ Each aggregate has its own filter. The query still returns one row per region, b
 
 If no row satisfies a SUM filter, the result is NULL rather than zero. That distinction may be important: no matching record is not always the same as a known amount of zero. Use COALESCE only when the report's definition explicitly says that an empty matching set should display as zero.
 
-![Conditional aggregate filter](../assets/13-aggregate-filter.svg)
+![Conditional aggregate filter](../assets/12-aggregate-filter.svg)
 
 ## Conditional Aggregation with CASE
 
@@ -184,7 +184,7 @@ The query returns three levels: detail by region and category, a subtotal for ea
 
 Choose GROUPING SETS when the report needs a specific combination of summaries rather than every possible combination.
 
-![Grouping sets levels](../assets/14-grouping-sets-levels.svg)
+![Grouping sets levels](../assets/13-grouping-sets-levels.svg)
 
 ## ROLLUP: Build Hierarchical Subtotals
 
@@ -216,7 +216,7 @@ GROUP BY ROLLUP(region, category);
 
 The output includes each region/category pair, a region subtotal, and a grand total. ROLLUP is well suited to reports that show a hierarchy such as year → quarter → month or region → category → product.
 
-![Rollup hierarchy](../assets/15-rollup-hierarchy.svg)
+![Rollup hierarchy](../assets/14-rollup-cube-comparison.svg)
 
 ## CUBE: Generate Every Combination
 
@@ -245,7 +245,7 @@ GROUP BY CUBE(region, category);
 
 CUBE can grow rapidly because the number of possible grouping sets increases with each added dimension. With n dimensions, the full cube contains 2^n grouping combinations. Use it when those combinations are genuinely needed, not simply because the syntax is available.
 
-![Cube combinations](../assets/16-cube-combinations.svg)
+![Cube combinations](../assets/14-rollup-cube-comparison.svg)
 
 ## GROUPING: Identify Subtotal Rows
 
