@@ -28,7 +28,7 @@ const subject = {
   "slug": "data-structures",
   "name": "Data Structures",
   "tagline": "How data is organised — the heart of computer science.",
-  "description": "A beginner-to-advanced Data Structures programme with a 14-chapter core and a six-chapter advanced extension. The full curriculum contains 20 chapters and 89 planned lessons; 15 chapters and 64 lesson manuscripts are currently authored.",
+  "description": "A beginner-to-advanced Data Structures programme with a 14-chapter core and a six-chapter advanced extension. The full curriculum contains 20 chapters and 89 planned lessons; 16 chapters and 69 lesson manuscripts are currently authored.",
   "icon": "Layers",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -722,6 +722,22 @@ const subject = {
         {"slug":"sparse-tables-and-selection","title":"Sparse Tables and Choosing a Range-Query Structure","summary":"Answer static idempotent queries and choose a structure by workload.","difficulty":"advanced","estimatedMinutes":35,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/05-sparse-tables-and-selection.md"}
       ]
     }
+  ,
+    {
+      "slug": "chapter-16",
+      "title": "Chapter 16 — Advanced String Indexes",
+      "summary": "Five lessons covering suffixes, suffix arrays, prefix doubling, LCP and Kasai, suffix trees, suffix automata and workload-based selection.",
+      "order": 16,
+      "difficulty": "advanced",
+      "estimatedMinutes": 210,
+      "tutorials": [
+        {"slug":"from-tries-to-suffix-indexes","title":"From Tries to Suffix Indexes","summary":"Define suffixes and explain how ordered suffixes turn substring search into a prefix query.","difficulty":"advanced","estimatedMinutes":35,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/01-from-tries-to-suffix-indexes.md"},
+        {"slug":"suffix-arrays","title":"Suffix Arrays: Ordering Every Starting Position","summary":"Build suffix arrays with prefix doubling and search the matching interval using binary bounds.","difficulty":"advanced","estimatedMinutes":45,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/02-suffix-arrays.md"},
+        {"slug":"lcp-arrays-and-kasai","title":"Longest Common Prefix Arrays and Kasai's Algorithm","summary":"Build LCP values in linear time and identify longest repeated substrings.","difficulty":"advanced","estimatedMinutes":40,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/03-lcp-arrays-and-kasai.md"},
+        {"slug":"suffix-trees-and-automata","title":"Suffix Trees and Suffix Automata","summary":"Explain compressed suffix trees, suffix links, automaton states and distinct-substring counting.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/04-suffix-trees-and-automata.md"},
+        {"slug":"string-index-case-studies","title":"String-Index Case Studies and Structure Selection","summary":"Compare scans, KMP, tries, Aho–Corasick and suffix indexes by workload.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/05-string-index-case-studies.md"}
+      ]
+    }
   ]
 }
 
@@ -927,8 +943,8 @@ async function main() {
   })
   const moduleCount = await db.module.count({ where: { subjectId: subjectRecord.id } })
   const expectedCount = subject.modules.reduce((total, item) => total + item.tutorials.length, 0)
-  if (expectedCount !== 64 || moduleCount < 15 || publishedCount < 64) {
-    throw new Error("Publication verification failed: expected 64 published lessons across at least 15 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
+  if (expectedCount !== 69 || moduleCount < 16 || publishedCount < 69) {
+    throw new Error("Publication verification failed: expected 69 published lessons across at least 16 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
   }
 
   console.log("Data Structures seed completed.")
