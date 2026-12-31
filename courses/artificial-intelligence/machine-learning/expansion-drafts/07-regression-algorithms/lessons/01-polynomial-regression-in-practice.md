@@ -197,6 +197,10 @@ Use the same synthetic relationship and compare degrees 1, 2, 3 and 5. Record tr
 
 **Answer guidance:** The exact selected degree depends on the random sample and noise. Choose based on validation results and visual plausibility, not on training error alone. Higher degree is not automatically the correct choice.
 
+![Polynomial feature expansion adds powers of the input before fitting a linear estimator.](./01-polynomial-feature-expansion.svg)
+
+![Two input features can produce squared terms and an interaction term.](./01-polynomial-interactions.svg)
+
 ## Knowledge check
 
 1. Why can a linear regression estimator produce a curved relationship after polynomial feature expansion?
