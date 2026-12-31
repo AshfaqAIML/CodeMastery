@@ -8,7 +8,7 @@
 
 After completing this chapter, learners can:
 
-- Load CSV files through PostgreSQL COPY or the psql client-side \\copy command.
+- Load CSV files through PostgreSQL COPY or the psql client-side \copy command.
 - Create raw staging tables that preserve source values and import metadata.
 - Profile completeness, validity, uniqueness, categories, numeric ranges, dates, and dataset grain.
 - Standardise text and categories without destroying source evidence.
@@ -21,7 +21,7 @@ After completing this chapter, learners can:
 
 | Lesson | Title | Main focus | Manuscript |
 |---|---|---|---|
-| 1 | Importing CSV Data with COPY and Staging Tables | COPY, \\copy, CSV format, raw staging, batch metadata | [Open lesson](lessons/01-importing-csv-data-with-copy-and-staging-tables.md) |
+| 1 | Importing CSV Data with COPY and Staging Tables | COPY, \copy, CSV format, raw staging, batch metadata | [Open lesson](lessons/01-importing-csv-data-with-copy-and-staging-tables.md) |
 | 2 | Profiling Data Before Cleaning | Grain, completeness, validity, distributions, candidate duplicates | [Open lesson](lessons/02-profiling-data-before-cleaning.md) |
 | 3 | Cleaning and Standardising Imported Values | Text normalisation, mappings, safe numeric/date conversion, previews | [Open lesson](lessons/03-cleaning-and-standardising-imported-values.md) |
 | 4 | Deduplication, Validation, and Reconciliation | Deterministic winner selection, quarantine, constraints, UPSERT, control totals | [Open lesson](lessons/04-deduplication-validation-and-reconciliation.md) |
@@ -33,7 +33,7 @@ All diagrams are original SVG files with accessible title and description elemen
 ### Import and staging
 
 - [01 — CSV import pipeline](assets/01-csv-to-staging-pipeline.svg)
-- [02 — Server-side COPY versus psql \\copy](assets/02-copy-server-vs-psql-client.svg)
+- [02 — Server-side COPY versus psql \copy](assets/02-copy-server-vs-psql-client.svg)
 - [03 — CSV quoting and NULL semantics](assets/03-csv-null-and-quote-semantics.svg)
 - [04 — Batch load audit trail](assets/04-batch-load-audit-trail.svg)
 
