@@ -72,6 +72,8 @@ Chapters 1–8.
 
 ### Lesson 9.2 — Least Privilege in Practice
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-least-privilege-in-practice.md`.
+
 **Summary:** Restrict table, column and operation access to the minimum needed, then prove the policy with explicit allow-and-deny tests.
 
 **Objectives:**
@@ -104,7 +106,7 @@ Chapters 1–8.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/02-least-privilege-permission-matrix.svg` — A role-to-action matrix distinguishes permitted support and reporting operations from prohibited access to payment data and schema changes.
+**SVG:** `assets/svg/02-least-privilege-permission-matrix.svg` — A five-row permission matrix shows approved order reads and support-note updates, while payment-reference reads, invoice updates and schema changes are denied where required.
 
 ### Lesson 9.3 — Connection Handling
 
@@ -195,7 +197,7 @@ Learners can explain the chapter concepts, perform the practical task, identify 
 | Lesson | SVG filename | Visual purpose |
 |---|---|---|
 | Users, Roles and Grants | lessons/01-users-roles-grants.svg | Existing completed lesson visual. |
-| Least Privilege in Practice | 02-least-privilege-permission-matrix.svg | A role-to-action matrix distinguishes permitted support and reporting operations from prohibited access to payment data and schema changes. |
+| Least Privilege in Practice | 02-least-privilege-permission-matrix.svg | A five-row permission matrix shows approved order reads and support-note updates, while payment-reference reads, invoice updates and schema changes are denied where required. |
 | Connection Handling | 03-connection-pool-request-flow.svg | Requests wait for a limited set of connections; a checked-out connection runs a short transaction and returns to the pool. |
 | Auditing: Who Did What | 04-audit-event-lifecycle.svg | A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy. |
 
