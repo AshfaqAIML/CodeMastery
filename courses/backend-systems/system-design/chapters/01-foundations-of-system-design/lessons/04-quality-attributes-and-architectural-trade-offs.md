@@ -319,6 +319,14 @@ A simple template:
 
 This ADR is an example of reasoning, not a recommendation for every global application.
 
+## Topic-specific visual
+
+![A trade-off matrix relating user impact and quality targets to competing options.](../assets/svg/04-quality-attributes-and-architectural-trade-offs.svg)
+
+**Figure 1.4:** A conceptual trade-off matrix. Place design options by their impact and fit against the requirements; do not treat the positions as measured values.
+
+Use this diagram as a teaching aid. Explain every label and relationship. In particular, distinguish logical responsibility from deployment, and distinguish design trade-offs from measured performance results.
+
 ## Practical activity: write quality targets for an appointment system
 
 Use the clinic-booking system from the previous lesson.

@@ -79,7 +79,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner manuscript draft written; unpublished.  
 **Summary:** Introduce system design through a familiar product problem; define boundaries and the difference between writing a function and designing a dependable product.
 
 **Learning objectives:**
@@ -125,7 +125,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner manuscript draft written; unpublished.  
 **Summary:** Assign coherent responsibilities to components while exposing dependencies and avoiding accidental coupling.
 
 **Learning objectives:**
@@ -171,7 +171,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner manuscript draft written; unpublished.  
 **Summary:** Use context, container, component and deployment views to answer specific architecture questions.
 
 **Learning objectives:**
@@ -217,7 +217,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH01-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner manuscript draft written; unpublished.  
 **Summary:** Balance measurable qualities and justify a conditional choice from explicit workload constraints.
 
 **Learning objectives:**

@@ -367,6 +367,14 @@ When someone gives you an architecture diagram, ask:
 - **False deployment assumptions:** A component diagram is interpreted as proof that every component runs on a separate server.
 - **Only the happy path:** A design review cannot identify what happens when a critical dependency fails.
 
+## Topic-specific visual
+
+![A labelled request path across browser, API, domain component, data interface and external service.](../assets/svg/03-architecture-views-interfaces-and-communication-paths.svg)
+
+**Figure 1.3:** A labelled interaction path from the browser through the API and domain component to data and an external dependency.
+
+Use this diagram as a teaching aid. Explain every label and relationship. In particular, distinguish logical responsibility from deployment, and distinguish design trade-offs from measured performance results.
+
 ## Practical activity: draw two views of the same system
 
 Use a small appointment-booking platform.

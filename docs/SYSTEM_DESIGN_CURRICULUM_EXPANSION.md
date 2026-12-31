@@ -78,6 +78,7 @@ This change specifies the expanded syllabus, lesson-generation plans and SVGs. I
 
 - Four full learner-facing manuscripts have now been authored under `chapters/01-foundations-of-system-design/lessons/`.
 - The four lesson frontmatter statuses are `in-progress`; all remain unpublished.
+- Each learner-facing manuscript embeds its dedicated SVG with descriptive alt text and a figure caption.
 - The chapter overview status is `in-progress`.
 - Existing SVG assets are linked from the corresponding manuscript.
 - `docs/SYSTEM_DESIGN_PROGRESS.md` records the chapter frontier and outstanding QA.

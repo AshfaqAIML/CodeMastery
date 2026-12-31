@@ -306,6 +306,14 @@ Use these questions when reviewing a proposed component:
 
 A boundary is a design hypothesis, not a law. Real systems evolve, and boundaries should be revisited when evidence shows they are causing problems.
 
+## Topic-specific visual
+
+![A layered decomposition of interface, domain responsibilities, owned data and external dependencies.](../assets/svg/02-decomposing-a-product-into-components-and-responsibilities.svg)
+
+**Figure 1.2:** A product is decomposed into interface, domain responsibilities, data ownership and external dependencies. The layers represent logical responsibilities, not necessarily separate servers.
+
+Use this diagram as a teaching aid. Explain every label and relationship. In particular, distinguish logical responsibility from deployment, and distinguish design trade-offs from measured performance results.
+
 ## Practical activity: decompose a booking application
 
 Design a simple appointment-booking product for a clinic.

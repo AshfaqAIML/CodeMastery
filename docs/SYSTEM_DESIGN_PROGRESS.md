@@ -13,7 +13,7 @@
 - [x] Lesson 2 — Decomposing a Product into Components and Responsibilities — full learner-facing draft written
 - [x] Lesson 3 — Architecture Views, Interfaces and Communication Paths — full learner-facing draft written
 - [x] Lesson 4 — Quality Attributes and Architectural Trade-offs — full learner-facing draft written
-- [x] Existing lesson SVG references retained
+- [x] Dedicated SVG embedded and captioned in each of the four lesson manuscripts
 - [ ] Subject-matter review and technical edit
 - [ ] XML validation and rendered visual inspection for chapter SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks

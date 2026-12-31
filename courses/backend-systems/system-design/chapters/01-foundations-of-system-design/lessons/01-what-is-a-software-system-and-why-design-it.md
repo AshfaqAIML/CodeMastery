@@ -359,6 +359,14 @@ A better design reports that the operation could not be confirmed, avoids claimi
 
 The product's purpose stayed the same, but the number of actors, data-sharing rules, communication paths and failure cases changed. System design is the process of making those responsibilities and decisions explicit.
 
+## Topic-specific visual
+
+![A framing path from user goal through boundary definition and components to dependable outcome.](../assets/svg/01-what-is-a-software-system-and-why-design-it.svg)
+
+**Figure 1.1:** A system-design framing path: understand the user goal, define the boundary, identify cooperating components and define the dependable outcome.
+
+Use this diagram as a teaching aid. Explain every label and relationship. In particular, distinguish logical responsibility from deployment, and distinguish design trade-offs from measured performance results.
+
 ## Practical activity: define the boundary of a library-booking system
 
 A library-booking product lets members search a catalogue, reserve an available book, view their reservations and receive a notification when a reservation is ready.
