@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 31 completed manuscripts; 56 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 32 completed manuscripts; 55 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -308,6 +308,8 @@ Learners who complete the course will be able to:
 
 
 #### Lesson 9.2 — Least Privilege in Practice
+
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website.
 
 **Summary:** Restrict table, column and operation access to the minimum needed, then prove the policy with explicit allow-and-deny tests.
 
