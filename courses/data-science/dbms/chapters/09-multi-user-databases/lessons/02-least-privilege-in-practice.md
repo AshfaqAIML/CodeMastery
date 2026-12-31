@@ -497,9 +497,11 @@ The owner role owns the schema and tables. The analyst and operator roles do not
 
 ### Part C — Grant only the required access
 
-Give both capability roles access to the schema name, but do not give either role CREATE on the schema:
+Give both capability roles access to the schema name, but do not give either role CREATE on the schema. Run the grant as the schema owner:
 
 ~~~sql
+SET ROLE access_lab_owner;
+
 GRANT USAGE ON SCHEMA access_lab
 TO access_lab_readers, access_lab_order_entry;
 ~~~
@@ -530,6 +532,8 @@ TO access_lab_order_entry;
 GRANT UPDATE (status)
 ON TABLE access_lab.orders
 TO access_lab_order_entry;
+
+RESET ROLE;
 ~~~
 
 Do not grant the operator access to the customers table just because an order references a customer. The application can use the customer identifier it already has. If the actual workflow needs to look up customer data, grant only the specific columns and operations required by that workflow.
@@ -541,6 +545,8 @@ For a database that uses explicit CONNECT grants, the administrator should also 
 If the owner role will create new reporting tables in this schema and analysts should read them, configure a default privilege:
 
 ~~~sql
+SET ROLE access_lab_owner;
+
 ALTER DEFAULT PRIVILEGES
 FOR ROLE access_lab_owner
 IN SCHEMA access_lab
@@ -552,8 +558,6 @@ This does not grant access to the two tables already created. Those required exp
 For a clean demonstration, create a future table while acting as the owner:
 
 ~~~sql
-SET ROLE access_lab_owner;
-
 CREATE TABLE access_lab.monthly_summary (
     summary_month date PRIMARY KEY,
     order_count integer NOT NULL
@@ -691,7 +695,14 @@ SELECT *
 FROM access_lab.customers;
 ~~~
 
-The analyst should be able to read orders:
+The analyst should be able to read the future summary table. This confirms that the default privilege was applied when the owner created it:
+
+~~~sql
+SELECT summary_month, order_count
+FROM access_lab.monthly_summary;
+~~~
+
+The analyst should also be able to read orders:
 
 ~~~sql
 SELECT order_id, customer_id, order_total, status
