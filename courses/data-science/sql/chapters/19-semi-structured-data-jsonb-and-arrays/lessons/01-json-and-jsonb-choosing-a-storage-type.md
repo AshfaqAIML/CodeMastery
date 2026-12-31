@@ -12,6 +12,14 @@ tags: [sql, postgresql, json, jsonb, data-modelling]
 
 # JSON and JSONB: Choosing a Storage Type
 
+![01 json vs jsonb storage](../assets/01-json-vs-jsonb-storage.svg)
+
+![02 hybrid relational document model](../assets/02-hybrid-relational-document-model.svg)
+
+![03 sql null json null missing key](../assets/03-sql-null-json-null-missing-key.svg)
+
+![04 jsonb type check](../assets/04-jsonb-type-check.svg)
+
 ## Why This Lesson Matters
 
 Applications often receive data whose shape varies between records. A delivery provider may return different tracking fields for different carriers. An event payload may include optional attributes. A product catalogue may contain category-specific properties. PostgreSQL supports JSON so these documents can be stored and queried alongside relational data.
