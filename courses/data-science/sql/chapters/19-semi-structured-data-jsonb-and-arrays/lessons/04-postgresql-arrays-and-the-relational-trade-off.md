@@ -12,6 +12,10 @@ tags: [sql, postgresql, arrays, unnest, gin, relational-modelling]
 
 # PostgreSQL Arrays and the Relational Trade-Off
 
+![15 postgresql array operations](../assets/15-postgresql-array-operations.svg)
+
+![16 array or child table decision](../assets/16-array-or-child-table-decision.svg)
+
 ## Why This Lesson Matters
 
 PostgreSQL arrays let one column contain multiple values of the same element type. They can be useful for compact attributes such as a short list of labels, fixed-dimensional measurements, or values naturally processed together. PostgreSQL provides array constructors, subscripting, containment and overlap operators, unnest, and GIN indexing.
