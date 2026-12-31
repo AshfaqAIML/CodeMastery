@@ -191,7 +191,11 @@ if (publishedCount !== 4) issues.push("Expected 4 preserved published lessons; f
 if (completedCount !== 60) issues.push("Expected 60 completed manuscripts; found " + completedCount)
 if (seenLessonIds.size !== 64) issues.push("Expected 64 unique lesson IDs; found " + seenLessonIds.size)
 
-const outlinePath = resolve(COURSE, "chapter_outline.md")\nconst outline = existsSync(outlinePath) ? readFileSync(outlinePath, "utf8") : ""\nif ((outline.match(/^### Chapter [0-9]+ —/gm) || []).length !== 20) issues.push("Curriculum outline must contain exactly 20 chapters")\n\nconst seedPath = resolve(ROOT, "content/computer-science/data-structures/seed.ts")
+const outlinePath = resolve(COURSE, "chapter_outline.md")
+const outline = existsSync(outlinePath) ? readFileSync(outlinePath, "utf8") : ""
+if ((outline.match(/^### Chapter [0-9]+ —/gm) || []).length !== 20) issues.push("Curriculum outline must contain exactly 20 chapters")
+
+const seedPath = resolve(ROOT, "content/computer-science/data-structures/seed.ts")
 const configPath = resolve(ROOT, "content/computer-science/data-structures/course.json")
 const seed = existsSync(seedPath) ? readFileSync(seedPath, "utf8") : ""
 if (!seed) issues.push("Missing Data Structures publication seed")
@@ -221,7 +225,8 @@ if (belowGuideline.length) {
 
 console.log("Data Structures content audit")
 console.log({
-  authoredChapters: chapterDirs.length,\n  plannedCurriculumChapters: (outline.match(/^### Chapter [0-9]+ —/gm) || []).length,
+  authoredChapters: chapterDirs.length,
+  plannedCurriculumChapters: (outline.match(/^### Chapter [0-9]+ —/gm) || []).length,
   lessons: lessonCount,
   publishedLessons: publishedCount,
   completedManuscripts: completedCount,
