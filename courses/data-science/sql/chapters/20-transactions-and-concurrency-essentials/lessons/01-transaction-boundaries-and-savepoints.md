@@ -12,6 +12,14 @@ tags: [sql, postgresql, transactions, commit, rollback, savepoints]
 
 # Transaction Boundaries and Savepoints
 
+![01 acid transaction properties](../assets/01-acid-transaction-properties.svg)
+
+![02 transaction boundary](../assets/02-transaction-boundary.svg)
+
+![03 savepoint partial rollback](../assets/03-savepoint-partial-rollback.svg)
+
+![04 autocommit versus explicit transaction](../assets/04-autocommit-versus-explicit-transaction.svg)
+
 ## Why This Lesson Matters
 
 A database application rarely performs only one isolated statement. A checkout may create an order, reserve inventory, record a payment attempt, and write an audit event. If the order is created but inventory reservation fails, the database can be left in a state that does not represent a valid business outcome. Transactions allow a group of statements to be treated as one unit of work.
