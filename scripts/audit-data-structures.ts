@@ -88,7 +88,7 @@ const chapterDirs = existsSync(CHAPTERS)
       .sort()
   : []
 
-if (chapterDirs.length !== 15) issues.push("Expected 15 authored chapter folders; found " + chapterDirs.length)
+if (chapterDirs.length !== 16) issues.push("Expected 16 authored chapter folders; found " + chapterDirs.length)
 
 for (let chapterIndex = 0; chapterIndex < chapterDirs.length; chapterIndex++) {
   const dirName = chapterDirs[chapterIndex]
