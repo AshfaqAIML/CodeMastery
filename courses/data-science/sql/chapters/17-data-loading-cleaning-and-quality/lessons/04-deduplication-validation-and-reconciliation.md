@@ -115,6 +115,36 @@ WHERE batch_id = 'orders-2026-12-31-a'
 
 For larger pipelines, materialise each outcome so that counts and review queues are reproducible. The raw staging record should remain available even after a quarantine decision.
 
+## Materialise Candidate and Outcome Records
+
+The examples below use two batch-scoped tables. The candidate table holds typed rows that have passed the cleaning rules and duplicate decision. The outcome table stores one final disposition for every staged row. The rule identifier and reason explain rejected and review decisions.
+
+~~~sql
+CREATE TABLE accepted_order_candidates (
+    batch_id text NOT NULL,
+    source_order_id text NOT NULL,
+    customer_email text,
+    order_date date NOT NULL,
+    amount numeric(12,2) NOT NULL CHECK (amount >= 0),
+    status text NOT NULL,
+    PRIMARY KEY (batch_id, source_order_id)
+);
+
+CREATE TABLE order_batch_outcomes (
+    batch_id text NOT NULL,
+    staging_row_id bigint NOT NULL,
+    disposition text NOT NULL CHECK (
+        disposition IN ('accepted', 'rejected', 'duplicate', 'review')
+    ),
+    rule_id text,
+    reason text,
+    decided_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (batch_id, staging_row_id)
+);
+~~~
+
+Populate these tables from the validated candidate pipeline and the classification rules established in Lessons 2 and 3. Do not write an accepted disposition until the corresponding candidate row is ready for promotion. If multiple validation rules fire for one row, retain all rule-level findings in a separate detail table or define a documented priority for the single final disposition shown here.
+
 ## Enforce the Curated Table's Contract
 
 The curated table should express the rules that must always be true:
