@@ -141,10 +141,16 @@ SELECT
 This can be useful when imported data uses a placeholder that should be treated as missing. For example, if a source system stores an empty text value to mean no phone number, NULLIF can convert that empty value in a query:
 
 ~~~sql
+WITH imported_customers(customer_id, phone_number) AS (
+    VALUES
+        (1, '01900-123456'),
+        (2, ''),
+        (3, NULL)
+)
 SELECT
     customer_id,
     NULLIF(phone_number, '') AS cleaned_phone
-FROM import.customers_staging;
+FROM imported_customers;
 ~~~
 
 This expression does not alter the original column. It produces a cleaned view of the value.
@@ -154,8 +160,17 @@ This expression does not alter the original column. It produces a cleaned view o
 Suppose a report calculates the average value per unit:
 
 ~~~sql
-SELECT revenue / units_sold AS revenue_per_unit
-FROM shop_ops.daily_sales;
+WITH daily_sales(revenue, units_sold) AS (
+    VALUES
+        (120::numeric, 4),
+        (0::numeric, 0),
+        (75::numeric, 3)
+)
+SELECT
+    revenue,
+    units_sold,
+    revenue / NULLIF(units_sold, 0) AS revenue_per_unit
+FROM daily_sales;
 ~~~
 
 When units_sold is zero, the division has no valid result. You can turn zero into NULL with NULLIF:
