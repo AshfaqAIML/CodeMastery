@@ -12,6 +12,12 @@ tags: [sql, postgresql, recursive-cte, with-recursive, hierarchy]
 
 # Recursive CTE Structure: Anchor and Recursive Member
 
+![01 anchor and recursive member](../assets/01-anchor-and-recursive-member.svg)
+
+![02 recursive iteration frontier](../assets/02-recursive-iteration-frontier.svg)
+
+![03 carrying state depth and path](../assets/03-carrying-state-depth-and-path.svg)
+
 ## Why This Lesson Matters
 
 Many useful datasets contain relationships that repeat at multiple levels. An employee reports to a manager, who reports to another manager. A folder contains folders, which contain more folders. A product contains assemblies, which contain subassemblies. A normal join can connect a known number of levels, but it becomes awkward when the depth is unknown or changes over time.
