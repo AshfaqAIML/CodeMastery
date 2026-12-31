@@ -184,7 +184,6 @@ A polynomial can follow a curve within the training range but behave wildly outs
 
 Do not assume that a smooth fitted line remains realistic beyond the data that supported it. Mark the training range, identify where predictions are being used, and investigate whether physical or business constraints should limit the output.
 
-![A flexible polynomial may fit training observations while producing unstable predictions beyond the observed feature range.](./01-polynomial-extrapolation-risk.svg)
 
 ## Practical exercise
 
@@ -197,9 +196,7 @@ Use the same synthetic relationship and compare degrees 1, 2, 3 and 5. Record tr
 
 **Answer guidance:** The exact selected degree depends on the random sample and noise. Choose based on validation results and visual plausibility, not on training error alone. Higher degree is not automatically the correct choice.
 
-![Polynomial feature expansion adds powers of the input before fitting a linear estimator.](./01-polynomial-feature-expansion.svg)
 
-![Two input features can produce squared terms and an interaction term.](./01-polynomial-interactions.svg)
 
 ## Knowledge check
 
