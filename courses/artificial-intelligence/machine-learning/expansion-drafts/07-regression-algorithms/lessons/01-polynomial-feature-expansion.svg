@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Polynomial feature expansion adds powers of the input before fitting a linear estimator</title><desc id="desc">An original feature x is transformed into columns x, x squared and x cubed; a linear model combines these expanded columns to create a curved relationship.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Expand the input, then fit a linear model</text>
+<rect x="55" y="170" width="170" height="125" rx="16" class="blue"/><text x="95" y="220" class="ink">Original</text><text x="110" y="260" class="sub">x</text>
+<path d="M225 232H290" class="line" marker-end="url(#arr)"/>
+<rect x="300" y="120" width="310" height="225" rx="16" class="panel"/>
+<text x="335" y="165" class="ink">PolynomialFeatures</text>
+<rect x="340" y="195" width="220" height="40" rx="8" class="green"/><text x="435" y="222" class="sub">x</text>
+<rect x="340" y="245" width="220" height="40" rx="8" class="green"/><text x="435" y="272" class="sub">x²</text>
+<rect x="340" y="295" width="220" height="40" rx="8" class="green"/><text x="435" y="322" class="sub">x³</text>
+<path d="M610 232H675" class="line" marker-end="url(#arr)"/>
+<rect x="685" y="170" width="220" height="125" rx="16" class="amber"/>
+<text x="715" y="220" class="ink">Linear model</text><text x="715" y="260" class="sub">Combine columns</text>
+<text x="55" y="420" class="sub">The curve comes from transformed inputs; the estimator still learns coefficients.</text>
+</svg>
