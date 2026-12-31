@@ -345,26 +345,24 @@ export const dataScience: PlannedCourse[] = [
             "visual": {
               "filename": "02-least-privilege-permission-matrix.svg",
               "title": "Least-privilege permission matrix",
-              "description": "A role-to-action matrix distinguishes permitted support and reporting operations from prohibited access to payment data and schema changes.",
+              "description": "A five-row permission matrix shows approved order reads and support-note updates, while payment-reference reads, invoice updates and schema changes are denied where required.",
               "kind": "matrix",
               "labels": [
-                "Support role",
-                "Reporting role",
-                "App writer",
-                "Schema owner"
+                "Read approved order fields",
+                "Read payment_reference",
+                "Update support_note",
+                "Update invoice_total",
+                "Create or alter schema objects"
               ],
               "secondaryLabels": [
-                "Read orders: yes",
-                "Update notes: yes",
-                "Read tokens: no",
-                "Alter schema: owner only"
+                "Support: ALLOW · Reporting: ALLOW",
+                "Support: DENY · Reporting: DENY",
+                "Support: ALLOW · Reporting: DENY",
+                "Support: DENY · Reporting: DENY",
+                "Support: DENY · Reporting: DENY"
               ],
-              "caption": "Test denied actions as carefully as successful actions.",
-              "edges": [
-                "0-1",
-                "1-2",
-                "2-3"
-              ]
+              "caption": "Separate schema USAGE from table and column privileges; test both ALLOW and DENY cases.",
+              "edges": []
             }
           },
           {
