@@ -89,7 +89,7 @@ The algorithm works in rounds. In a round with span k, each suffix is sorted usi
 
 After sorting these pairs, the algorithm assigns new ranks. The next round doubles k. The compared prefix length grows from 1 to 2, then 4, then 8, and so on. When every suffix has a distinct rank, the suffix order is complete.
 
-![Prefix doubling repeatedly combines two ranked blocks and doubles the prefix length.](./04-suffix-array-pattern-search.svg)
+![Each round combines two ranked blocks; the compared prefix length doubles from one to two to four characters.](./11-prefix-doubling-ranks.svg)
 
 The special rank −1 sorts before all real ranks. It marks a suffix that has no second block. It does not represent an ordinary character in the source text.
 
@@ -196,6 +196,8 @@ print(matches)  # [3, 1]
 The interval contains suffix-array positions, not sorted text positions. The returned starts [3, 1] mean the pattern occurs at text positions 3 and 1. If an application wants occurrences in text order, it can sort those positions before returning them.
 
 A lower bound finds the first comparison that is not smaller than the pattern. An upper bound finds the first comparison that is greater than the pattern. Treating a suffix that begins with the pattern as equal is important: the suffix may continue after the pattern ends.
+
+![The pattern matches form a contiguous interval in the suffix-array order, found with two binary searches.](./04-suffix-array-pattern-search.svg)
 
 ## Complexity and practical limits
 
