@@ -105,12 +105,12 @@ The staging schema uses text columns for source fields. This is deliberate. If a
 With the project directory as the working directory, the psql commands look like this:
 
 ~~~sql
-\\copy northstar_stage.store_raw (batch_id, source_row_no, store_code, store_name, is_active) FROM 'data/stores.csv' WITH (FORMAT csv, HEADER true)
-\\copy northstar_stage.customer_raw (batch_id, source_row_no, customer_reference) FROM 'data/customers.csv' WITH (FORMAT csv, HEADER true)
-\\copy northstar_stage.product_raw (batch_id, source_row_no, sku, product_name, category, current_catalogue_price, is_active) FROM 'data/products.csv' WITH (FORMAT csv, HEADER true)
-\\copy northstar_stage.order_raw (batch_id, source_row_no, source_system, source_order_ref, store_code, customer_reference, order_status, currency_code, created_at) FROM 'data/orders.csv' WITH (FORMAT csv, HEADER true)
-\\copy northstar_stage.order_item_raw (batch_id, source_row_no, source_system, source_order_ref, line_number, sku, quantity, unit_price_at_sale, line_discount_amount) FROM 'data/order_items.csv' WITH (FORMAT csv, HEADER true)
-\\copy northstar_stage.payment_event_raw (batch_id, source_row_no, source_system, source_event_ref, order_source_system, order_source_ref, event_type, event_outcome, event_amount, occurred_at) FROM 'data/payment_events.csv' WITH (FORMAT csv, HEADER true)
+\copy northstar_stage.store_raw (batch_id, source_row_no, store_code, store_name, is_active) FROM 'data/stores.csv' WITH (FORMAT csv, HEADER true)
+\copy northstar_stage.customer_raw (batch_id, source_row_no, customer_reference) FROM 'data/customers.csv' WITH (FORMAT csv, HEADER true)
+\copy northstar_stage.product_raw (batch_id, source_row_no, sku, product_name, category, current_catalogue_price, is_active) FROM 'data/products.csv' WITH (FORMAT csv, HEADER true)
+\copy northstar_stage.order_raw (batch_id, source_row_no, source_system, source_order_ref, store_code, customer_reference, order_status, currency_code, created_at) FROM 'data/orders.csv' WITH (FORMAT csv, HEADER true)
+\copy northstar_stage.order_item_raw (batch_id, source_row_no, source_system, source_order_ref, line_number, sku, quantity, unit_price_at_sale, line_discount_amount) FROM 'data/order_items.csv' WITH (FORMAT csv, HEADER true)
+\copy northstar_stage.payment_event_raw (batch_id, source_row_no, source_system, source_event_ref, order_source_system, order_source_ref, event_type, event_outcome, event_amount, occurred_at) FROM 'data/payment_events.csv' WITH (FORMAT csv, HEADER true)
 ~~~
 
 These are psql meta-commands, not SQL statements sent by an ordinary application driver. The backslash COPY command reads a file from the client machine. A server-side COPY statement instead reads from a file visible to the database server and requires different privileges.
