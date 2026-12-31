@@ -1,3 +1,15 @@
+---
+lesson_id: SQL-CH22-L02
+chapter_id: SQL-CH22
+course_id: SQL
+title: "Versioned Migrations and Environment Changes"
+status: completed
+difficulty: intermediate
+estimated_minutes: 105
+order: 2
+tags: [sql, postgresql, migrations, schema, deployment, data-backfill]
+---
+
 # Versioned Migrations and Environment Changes
 
 ## Lesson purpose
@@ -8,7 +20,7 @@ A **database migration** is a controlled change to a database structure or data,
 
 The examples use PostgreSQL. Migration tools differ, but the engineering principles are widely applicable.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
@@ -19,6 +31,10 @@ By the end of this lesson, you should be able to:
 - Separate schema changes from large data backfills.
 - Promote the same migration history through development, testing, staging, and production.
 - Test migrations, plan recovery, and avoid unsafe manual edits.
+
+## Prerequisites
+
+Learners should understand table design, constraints, transactions, and basic database changes. Chapters on DDL and transaction safety provide the necessary foundation.
 
 ## Why database changes need a history
 
@@ -317,3 +333,4 @@ No. It may destroy newly written data. A roll-forward correction or restore proc
 - Separate schema work from large data transformations when their operational risks differ.
 - Promote the same migration files through environments; do not rely on undocumented manual changes.
 - Choose recovery based on data safety, not merely on reversing a version number.
+\n\n## Further reading\n\n- [PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html) — schema changes and supported operations.\n- [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html) — ordinary and concurrent index creation.\n- [PostgreSQL explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) — table and row lock behaviour.\n- [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) — enforcing data rules.\n
