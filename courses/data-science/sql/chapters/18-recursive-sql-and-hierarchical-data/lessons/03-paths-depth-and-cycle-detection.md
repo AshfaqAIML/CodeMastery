@@ -12,6 +12,12 @@ tags: [sql, postgresql, recursive-cte, cycle-detection, arrays, search]
 
 # Paths, Depth, and Cycle Detection
 
+![09 cycle detection by path](../assets/09-cycle-detection-by-path.svg)
+
+![10 depth cap is not cycle check](../assets/10-depth-cap-is-not-cycle-check.svg)
+
+![11 search depth first and breadth first](../assets/11-search-depth-first-and-breadth-first.svg)
+
 ## Why This Lesson Matters
 
 A hierarchy query often needs more than a list of reachable nodes. A reporting system may need each employee's full management path. A category browser may need depth for indentation. A dependency report may need to identify a loop that makes a build impossible. A recursive query can carry this information as state, but the state must be designed deliberately.
