@@ -173,6 +173,10 @@ Use the same training and validation partitions to fit trees with depths 2, 4, 6
 
 **Answer guidance:** More depth generally allows more regions, but validation evidence determines whether those regions help. Avoid interpreting a tree path as a causal explanation.
 
+![A regression tree follows threshold questions to a numerical leaf prediction.](./03-regression-tree-path.svg)
+
+![A regression tree creates piecewise constant predictions across input regions.](./03-piecewise-regression-regions.svg)
+
 ## Knowledge check
 
 1. What does a leaf node return in a regression tree?
