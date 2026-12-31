@@ -107,7 +107,7 @@ Hot standby can be useful for reports, dashboards, and read-heavy work. However,
 
 ### The replication path
 
-![Physical streaming replication topology](./lessons/04-replication-topology.svg)
+![Physical streaming replication topology](./04-replication-topology.svg)
 
 The essential flow is:
 

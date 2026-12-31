@@ -56,7 +56,7 @@ You need a local or training PostgreSQL server and its command-line client tools
 
 ## First Principle: A Backup Is Only Proven by a Restore
 
-![PostgreSQL backup, restore, and verification workflow](./lessons/03-backup-restore-verify.svg)
+![PostgreSQL backup, restore, and verification workflow](./03-backup-restore-verify.svg)
 
 Think of a backup like a spare key. Having a key-shaped object in a drawer does not prove it opens the door. You need to test it on the correct lock.
 

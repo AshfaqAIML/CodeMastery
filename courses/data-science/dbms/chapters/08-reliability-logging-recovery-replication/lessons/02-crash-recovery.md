@@ -264,7 +264,7 @@ At restart:
 
 Notice the subtle point: the WAL stream may contain update records for B, but that does not turn B into a committed transaction.
 
-![Crash recovery timeline](./lessons/02-crash-recovery-timeline.svg)
+![Crash recovery timeline](./02-crash-recovery-timeline.svg)
 
 **Read the diagram from left to right:** the checkpoint marks the redo start; WAL contains later records; the crash interrupts normal page flushing; startup reads the control file and checkpoint; and REDO replays the required records. Transaction status still determines visibility.
 

@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="0 0 1040 650">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="0 0 1040 650" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Database family models</title>
+  <desc id="svg-desc">The diagram compares relational tables, document records, key-value lookups and graph nodes and edges, showing how different models organise information and relationships.</desc>
 <rect width="1040" height="650" rx="22" fill="#f8fafc"/>
 <text x="520" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#0f172a">Four common ways to organise database information</text>
 <text x="520" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#475569">The model describes how data and relationships are represented, not a universal performance ranking.</text>
