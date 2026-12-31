@@ -294,7 +294,9 @@ SELECT
         WHEN 'bank' THEN 'Bank transfer'
         ELSE 'Other or unknown'
     END AS payment_description
-FROM shop_ops.orders;
+FROM (
+    VALUES ('cash'), ('card'), ('bank'), ('wallet')
+) AS sample_payments(payment_method);
 ~~~
 
 **Exercise C**
