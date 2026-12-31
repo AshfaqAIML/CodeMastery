@@ -59,7 +59,7 @@ A window query begins at the root. If a cell's rectangle does not intersect the 
 
 This process combines two checks. The cell-rectangle intersection test decides whether a region can contain results. The exact point predicate decides whether an individual stored point qualifies. It is still important to use the same inclusive or half-open boundary semantics as the reference scan.
 
-![Quadtree range search skips disjoint cells and examines points only in intersecting leaves.](./05-quadtree-subdivision.svg)
+![A quadtree range query visits intersecting cells and skips disjoint cells.](./05b-quadtree-range-pruning.svg)
 
 One common rectangle-intersection test for inclusive axis-aligned bounds is:
 

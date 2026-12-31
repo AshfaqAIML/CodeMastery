@@ -62,7 +62,7 @@ The practical assessment requires a small k-d tree or quadtree implementation, t
 
 ## Visual assets
 
-Ten original, dependency-free SVG diagrams are embedded in the lessons, two per lesson.
+Eleven original, dependency-free SVG diagrams are embedded in the lessons. Lessons 1, 2, 4 and 5 have two each; Lesson 3 has a third dedicated range-pruning diagram.
 
 | Lesson | SVG asset | Visual purpose |
 |---|---|---|
@@ -71,6 +71,7 @@ Ten original, dependency-free SVG diagrams are embedded in the lessons, two per 
 | 2 | 03-kd-tree-partitions.svg | Alternating axis-aligned splits and the corresponding tree. |
 | 2 | 04-nearest-neighbour-pruning.svg | Near-side search and the split-plane pruning test. |
 | 3 | 05-quadtree-subdivision.svg | Repeated four-way subdivision around a point distribution. |
+| 3 | 05b-quadtree-range-pruning.svg | Shows a window query visiting intersecting cells and pruning disjoint subtrees. |
 | 3 | 06-octree-cells.svg | Eight children of a three-dimensional cell. |
 | 4 | 07-rtree-bounding-rectangles.svg | Object rectangles grouped into minimum bounding rectangles. |
 | 4 | 08-rtree-window-search.svg | Branch pruning and candidate filtering for a window query. |
