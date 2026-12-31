@@ -46,7 +46,7 @@ function checkTarget(file:string,target:string){
 }
 if(!existsSync(CHAPTERS))issues.push("chapters/ directory is missing")
 const dirs=existsSync(CHAPTERS)?readdirSync(CHAPTERS,{withFileTypes:true}).filter(x=>x.isDirectory()&&/^\d{2}-/.test(x.name)).map(x=>x.name).sort():[]
-if(dirs.length!==19)issues.push("Expected 19 materialised chapter directories; found "+dirs.length)
+if(dirs.length!==20)issues.push("Expected 20 materialised chapter directories; found "+dirs.length)
 const titles=new Set<string>()
 for(let ci=0;ci<dirs.length;ci++){
  const dir=dirs[ci],chapterNo=ci+1,chapterFile=resolve(CHAPTERS,dir,dir+".md")
@@ -89,9 +89,9 @@ for(let ci=0;ci<dirs.length;ci++){
   lessonCount++
  }
 }
-if(lessonCount!==75)issues.push("Expected 75 materialised lessons; found "+lessonCount)
+if(lessonCount!==79)issues.push("Expected 79 materialised lessons; found "+lessonCount)
 if(publishedCount!==3)issues.push("Expected 3 published introductions; found "+publishedCount)
-if(completedCount!==72)issues.push("Expected 72 completed manuscripts; found "+completedCount)
+if(completedCount!==76)issues.push("Expected 76 completed manuscripts; found "+completedCount)
 const seed=readFileSync(resolve(ROOT,"content/data-science/sql/seed.ts"),"utf8")
 if((seed.match(/"slug": "chapter-\d{2}"/g)||[]).length!==12)issues.push("Publication seed must statically declare 12 modules")
 if((seed.match(/"sourcePath":/g)||[]).length!==44)issues.push("Publication seed must statically map 44 canonical lesson files")
@@ -101,6 +101,6 @@ for(const match of seed.matchAll(/"sourcePath":\s*"([^"]+)"/g)){
 }
 const config=JSON.parse(readFileSync(resolve(ROOT,"content/data-science/sql/course.json"),"utf8"))
 if(config.course?.slug!=="sql"||config.course?.status!=="COMPLETE"||config.sourceType!=="canonical-markdown")issues.push("course.json does not declare the SQL canonical Markdown adapter")
-console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,plannedChapters:4,plannedLessons:17,images:imageCount,svgAssets:svgCount})
+console.log("SQL course audit",{materialisedChapters:dirs.length,syllabusChapters:23,lessons:lessonCount,publishedLessons:publishedCount,completedManuscripts:completedCount,plannedChapters:3,plannedLessons:13,images:imageCount,svgAssets:svgCount})
 if(issues.length){for(const issue of issues)console.error("FAIL:",issue);process.exitCode=1}
-else console.log("PASS: 19 materialised chapters, 75 lessons, 3 preserved introductions, 72 completed manuscripts and local assets are consistent. The 23-chapter syllabus retains 4 planned chapters / 17 lesson slots.")
+else console.log("PASS: 20 materialised chapters, 79 lessons, 3 preserved introductions, 76 completed manuscripts and local assets are consistent. The 23-chapter syllabus retains 3 planned chapters / 13 lesson slots.")
