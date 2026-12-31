@@ -181,9 +181,7 @@ Create a dataset where target noise increases with the input value. Fit a linear
 
 **Answer guidance:** The fan-shaped spread suggests that error variability changes across the range. Consider whether a transformed target, a different model or a metric focused on high-value cases is appropriate. The diagnostic alone does not prove the data-generating mechanism.
 
-![Residuals scattered around zero provide a useful reference diagnostic pattern.](./06-residuals-versus-fitted.svg)
 
-![Curved, fan-shaped, grouped and time patterns suggest different regression diagnostic questions.](./06-residual-patterns.svg)
 
 ## Knowledge check
 
