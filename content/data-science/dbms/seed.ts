@@ -1486,6 +1486,7 @@ const LEGACY_MODULE_SLUG = "fundamentals"
 
 function createClient(): PrismaClient {
   const url = process.env.DATABASE_URL ?? ""
+  if (!url) throw new Error("DATABASE_URL is required before creating the DBMS seed client.")
   if (url.startsWith("file:")) return new PrismaClient()
   if (url.startsWith("neon://") || /neon\\.tech/.test(url)) return new PrismaClient({ adapter: new PrismaNeon({ connectionString: url }) })
   return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) })
