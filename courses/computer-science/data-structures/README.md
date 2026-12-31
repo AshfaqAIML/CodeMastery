@@ -1,6 +1,6 @@
 # Data Structures
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89 planned lessons (4 preserved published lessons; 65 completed manuscripts; 20 planned extension lessons). Site status: **COMING SOON** until the complete advanced extension is deliberately published.
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · **20-chapter curriculum** · 89-lesson curriculum (69 authored and published lessons; 20 lessons planned across Chapters 17–20). Site status: **PUBLISHED** for the current 16-chapter, 69-lesson release.
 
 Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and advanced structures used in indexing, storage, spatial search, persistent systems and concurrent software.
 
@@ -15,7 +15,7 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 | Level | beginner-friendly, progressive to advanced |
 | Curriculum | 20 chapters; 89 planned lessons |
 | Current authored content | 16 chapters; 69 learner-facing lessons |
-| Site status | COMING SOON — do not mark published until the full course is intentionally released |
+| Site status | PUBLISHED — current site inventory: 16 chapters and 69 lessons; Chapters 17–20 are planned extensions |
 | Tagline | How data is organised — the heart of computer science. |
 
 **Target learners.** Absolute beginners. Every term is explained on first use. The first 14 chapters establish the core; Chapters 15–20 form the advanced extension.
@@ -34,9 +34,9 @@ Arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs and adva
 
 ## Current State and How to Continue
 
-The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. Chapters 15 and 16 add ten more completed manuscripts, bringing the authored inventory to 69 lessons across 16 chapters. The expanded programme still contains 20 chapters and 89 planned lessons. Chapters 17–20 have approved lesson plans in `chapter_outline.md`, but their manuscripts and SVG assets remain planned.
+The original 14-chapter core track is preserved: 59 lessons, comprising four legacy lessons already published and 55 completed learner-facing manuscripts. Chapters 15 and 16 add ten more completed manuscripts, bringing the authored inventory to 69 lessons across 16 chapters. The expanded curriculum contains 20 chapters and 89 lessons in total. The current published site inventory is 16 chapters and 69 lessons. Chapters 17–20 have approved lesson plans in `chapter_outline.md`, but their manuscripts and SVG assets remain planned.
 
-Do not claim the whole course is complete while any of Chapters 17–20 remain planned. Do not mark the site published merely because Markdown files exist. Website content is controlled by the canonical seed and release pipeline.
+Do not claim the full 20-chapter curriculum is complete while any of Chapters 17–20 remain planned. The current 16-chapter release is already published; future chapters must pass the canonical seed, audit and release workflow before being described as live.
 
 ## Latest Completed Chapters
 
