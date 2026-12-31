@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Northstar test evidence pipeline</title>
+<desc id="svg-desc">A deterministic sample fixture is evaluated against schema, business measure, relationship, reporting view, and access assertions. Failures identify which rule needs investigation.</desc>
+<rect width="1200" height="390" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">A test proves a rule, not just successful execution</text>
+<rect x="55" y="130" width="220" height="115" rx="15" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="165" y="174" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#172554">Sample fixture</text><text x="165" y="204" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Known source rows</text>
+<path d="M275 187 H350" stroke="#334155" stroke-width="3"/>
+<rect x="350" y="105" width="470" height="165" rx="15" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+<text x="585" y="143" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Acceptance assertions</text>
+<rect x="390" y="173" width="95" height="54" rx="9" fill="#fff" stroke="#64748b"/><text x="437" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#172554">Schema</text><rect x="495" y="173" width="95" height="54" rx="9" fill="#fff" stroke="#64748b"/><text x="542" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#172554">Measures</text><rect x="600" y="173" width="95" height="54" rx="9" fill="#fff" stroke="#64748b"/><text x="647" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#172554">Relations</text><rect x="705" y="173" width="95" height="54" rx="9" fill="#fff" stroke="#64748b"/><text x="752" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#172554">Views + ACLs</text>
+<path d="M820 187 H895" stroke="#334155" stroke-width="3"/>
+<rect x="895" y="130" width="250" height="115" rx="15" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="1020" y="174" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Evidence</text><text x="1020" y="204" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">Pass / failure detail</text>
+<text x="45" y="345" font-family="Arial" font-size="14" fill="#475569">The output must be recorded with the database version, batch, run date, and test identity.</text>
+</svg>
