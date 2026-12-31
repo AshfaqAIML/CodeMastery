@@ -41,6 +41,8 @@ A common teaching example uses a **decision stump**, a decision tree with only o
 
 The exact update equations include weighted error and learner weights. You do not need to derive the full optimisation procedure to understand the central behaviour: mistakes change the training emphasis for later rounds, and the final ensemble combines the sequence.
 
+![AdaBoost adds weak learners one after another, with each stage depending on the preceding ensemble.](./04-adaboost-stages.svg)
+
 ## How is AdaBoost different from bagging?
 
 | Feature | Bagging | AdaBoost |
