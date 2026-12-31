@@ -65,6 +65,7 @@ from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import (
+    GridSearchCV,
     RandomizedSearchCV,
     StratifiedKFold,
     train_test_split,
@@ -106,6 +107,23 @@ test_prediction = search.predict(X_test)
 print("Final test accuracy:", round(
     accuracy_score(y_test, test_prediction), 3
 ))
+
+# A deliberately small grid: every listed combination is evaluated.
+small_grid = {
+    "max_depth": [None, 6],
+    "min_samples_leaf": [1, 2],
+}
+grid = GridSearchCV(
+    estimator=RandomForestClassifier(random_state=42, n_jobs=1),
+    param_grid=small_grid,
+    scoring="f1_macro",
+    cv=cv,
+    refit=True,
+    n_jobs=1,
+)
+grid.fit(X_dev, y_dev)
+print("Grid best settings:", grid.best_params_)
+print("Grid best mean CV score:", round(grid.best_score_, 3))
 ~~~
 
 The code keeps the test set separate. In a real project, report the metric chosen for the task rather than relying only on accuracy; the existing evaluation lessons explain how metrics should reflect error consequences.
