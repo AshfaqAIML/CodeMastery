@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Parameters are estimated by fitting while hyperparameters configure the learning process</title><desc id="desc">A model's learned parameter values are produced during fitting; hyperparameters are settings chosen or tuned during development.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0L0,6L9,3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Learned values and configuration settings</text>
+<rect x="60" y="130" width="370" height="280" rx="18" class="panel"/>
+<text x="95" y="180" class="ink">Parameters</text>
+<rect x="95" y="215" width="300" height="65" rx="12" class="green"/><text x="130" y="255" class="sub">Estimated from training data</text>
+<text x="95" y="325" class="sub">Examples:</text><text x="95" y="360" class="sub">Coefficients, weights, tree splits</text>
+<rect x="530" y="130" width="370" height="280" rx="18" class="panel"/>
+<text x="565" y="180" class="ink">Hyperparameters</text>
+<rect x="565" y="215" width="300" height="65" rx="12" class="amber"/><text x="600" y="255" class="sub">Set or tuned before fitting</text>
+<text x="565" y="325" class="sub">Examples:</text><text x="565" y="360" class="sub">Tree depth, neighbour count, penalty</text>
+<text x="60" y="455" class="sub">Hyperparameters are usually selected using validation or cross-validation, not the final test set.</text>
+</svg>
