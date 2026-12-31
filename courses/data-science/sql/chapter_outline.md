@@ -1,6 +1,6 @@
 # SQL — Chapter Outline
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (88 authored: 3 published and 85 completed; 4 lessons planned in Chapter 23).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots (89 authored: 3 published and 86 completed; 3 lessons planned in Chapter 23).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -456,7 +456,7 @@ Learners who complete the course will be able to:
 
 - **Directory:** `chapters/23-professional-sql-capstone-and-final-assessment`
 - **Purpose:** Integrate the curriculum in a reproducible, secure, tested, and explainable project.
-- **Status:** in-progress — Lesson 1 is complete; four lessons remain.
+- **Status:** in-progress — Lessons 1 and 2 are complete; three lessons remain.
 - **Learning objectives:**
   - Translate a business brief into prioritised and testable requirements.
   - Define entities, relationships, attributes, keys, and table grain.
@@ -468,7 +468,7 @@ Learners who complete the course will be able to:
 - **Concepts:** requirements and acceptance criteria; entity modelling and grain; versioned schema implementation; reproducible data preparation; analytical SQL; security and testing; stakeholder communication.
 - **Lessons:**
   - 1. Define Requirements, Entities, Grain, and Acceptance Criteria *(completed)*
-  - 2. Implement the Schema and Versioned Migrations *(planned)*
+  - 2. Implement the Schema and Versioned Migrations *(completed)*
   - 3. Load, Clean, and Reconcile the Project Dataset *(planned)*
   - 4. Build the Analytical and Advanced Query Portfolio *(planned)*
   - 5. Secure, Test, Review, and Present the Solution *(planned)*
@@ -552,4 +552,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **23** (required range: 18–25). Materialised: **23 chapters / 88 lesson files** (3 published, 85 completed). In progress: **1 chapter / 4 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
+> Chapter count: **23** (required range: 18–25). Materialised: **23 chapters / 89 lesson files** (3 published, 86 completed). In progress: **1 chapter / 3 lesson slots**. The Core SQL publication adapter remains limited to its original 12 chapters and 47 authored lessons until the professional extension is fully integrated and reviewed.
