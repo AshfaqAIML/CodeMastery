@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A random forest averages predictions from many diverse regression trees</title><desc id="desc">Multiple trees receive randomized training samples and feature subsets; each tree predicts a numerical target and the forest averages their outputs.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">From diverse trees to one averaged prediction</text>
+<rect x="55" y="185" width="185" height="110" rx="15" class="blue"/><text x="92" y="230" class="ink">Input X</text><text x="88" y="265" class="sub">Same example</text>
+<path d="M240 240H275V135H310" class="line"/><rect x="320" y="95" width="180" height="80" rx="12" class="green"/><text x="355" y="129" class="ink">Tree 1</text><text x="355" y="155" class="small">Prediction</text><path d="M500 135H560V240" class="line"/><path d="M240 240H275V260H310" class="line"/><rect x="320" y="220" width="180" height="80" rx="12" class="green"/><text x="355" y="254" class="ink">Tree 2</text><text x="355" y="280" class="small">Prediction</text><path d="M500 260H560V240" class="line"/><path d="M240 240H275V385H310" class="line"/><rect x="320" y="345" width="180" height="80" rx="12" class="green"/><text x="355" y="379" class="ink">Tree 3</text><text x="355" y="405" class="small">Prediction</text><path d="M500 385H560V240" class="line"/>
+<path d="M560 240H625" class="line" marker-end="url(#arr)"/>
+<rect x="635" y="175" width="265" height="130" rx="16" class="amber"/><text x="675" y="220" class="ink">Average</text><text x="675" y="260" class="sub">Forest prediction</text>
+<text x="55" y="440" class="sub">Randomised trees make different errors; averaging can reduce variance.</text>
+</svg>
