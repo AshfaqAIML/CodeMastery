@@ -1,0 +1,6 @@
+batch_id,source_row_no,source_system,source_event_ref,order_source_system,order_source_ref,event_type,event_outcome,event_amount,occurred_at
+DEMO-2026-01,1,pay-east,PAY-7001,pos-east,ORDER-9001,capture,succeeded,264.00,2026-01-15T10:31:00Z
+DEMO-2026-01,2,pay-east,PAY-7002,pos-east,ORDER-9002,capture,succeeded,350.00,2026-01-15T12:16:00+05:30
+DEMO-2026-01,3,pay-east,PAY-7003,pos-east,ORDER-9002,refund,succeeded,25.00,2026-01-15T13:00:00+05:30
+DEMO-2026-01,4,pay-east,PAY-7004,pos-east,ORDER-9003,capture,failed,100.00,2026-01-16T09:11:00Z
+DEMO-2026-01,5,pay-east,PAY-7005,pos-east,ORDER-9003,capture,succeeded,95.00,2026-01-16T09:12:00Z
