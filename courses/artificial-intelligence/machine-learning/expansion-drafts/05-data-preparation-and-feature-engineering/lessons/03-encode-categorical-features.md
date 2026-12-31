@@ -182,6 +182,8 @@ Choose a representation and defend it for each feature:
 
 **Answer guidance:** Payment method and region are nominal; one-hot encoding is a reasonable baseline. Satisfaction is ordinal if the order is meaningful, though the assumed spacing should be considered. Product SKU is high-cardinality and may be an identifier rather than a generalisable feature. Vehicle type is nominal unless the project has a defensible domain-specific ordering, which is uncommon.
 
+![One-hot encoding converts each nominal category into its own binary indicator column.](./03-one-hot-encoding.svg)
+
 ## Knowledge check
 
 1. Why is encoding North=1, South=2 and West=3 usually a poor nominal encoding?
