@@ -1,6 +1,6 @@
 # SQL
 
-> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots · status: **Core SQL complete; Professional SQL in progress** (17 chapters materialised; 3 published introductions and 64 completed manuscripts; 6 later chapters / 25 lessons planned).
+> Course ID `SQL` · domain `data-science` · 23 chapters · 92 lesson slots · status: **Core SQL complete; Professional SQL in progress** (18 chapters materialised; 3 published introductions and 68 completed manuscripts; 5 later chapters / 21 lessons planned).
 
 Query, filter, join, and aggregate data with SQL — the universal language of databases.
 
@@ -31,9 +31,9 @@ Query, filter, join, and aggregate data with SQL — the universal language of d
 
 ## Current State and How to Continue
 
-The curriculum roadmap contains **23 chapters and 92 lesson slots**. Chapters 1–12 form the completed Core SQL course. Chapters 13–17 are now fully written: **DDL and Schema Lifecycle**; **Expressions, Conditional Logic, and Type Conversion**; **Built-In Functions and Data Transformation**; **Set Operations and Advanced Predicates**; and **Data Loading, Cleaning, and Quality**. Each contains four learner-facing lessons and original topic-specific SVG diagrams. Chapter 16 contains eighteen diagrams and Chapter 17 contains sixteen. The repository currently contains 17 materialised chapter directories and 67 lesson files: the 3 original published introductions remain preserved, and 64 lesson manuscripts are marked `completed`. Chapters 18–23 contain 25 planned lesson slots and will be written in syllabus order.
+The curriculum roadmap contains **23 chapters and 92 lesson slots**. Chapters 1–12 form the completed Core SQL course. Chapters 13–18 are now fully written: **DDL and Schema Lifecycle**; **Expressions, Conditional Logic, and Type Conversion**; **Built-In Functions and Data Transformation**; **Set Operations and Advanced Predicates**; **Data Loading, Cleaning, and Quality**; and **Recursive SQL and Hierarchical Data**. Each contains four learner-facing lessons and original topic-specific SVG diagrams. Chapter 16 contains eighteen diagrams; Chapters 17 and 18 contain sixteen each. The repository currently contains 18 materialised chapter directories and 71 lesson files: the 3 original published introductions remain preserved, and 68 lesson manuscripts are marked `completed`. Chapters 19–23 contain 21 planned lesson slots and will be written in syllabus order.
 
-The database publication adapter is intentionally unchanged. It still publishes only the original 12-chapter / 47-lesson Core SQL package. Chapters 13–17 and later professional-extension content must not be added to the seed until the complete extension has passed content review, audit, and website integration. Do not confuse a complete manuscript in Git with a lesson that is live on the website.
+The database publication adapter is intentionally unchanged. It still publishes only the original 12-chapter / 47-lesson Core SQL package. Chapters 13–18 and later professional-extension content must not be added to the seed until the complete extension has passed content review, audit, and website integration. Do not confuse a complete manuscript in Git with a lesson that is live on the website.
 
 ## Chapter-Generation Instructions
 
@@ -76,4 +76,4 @@ Planned lessons here carry status `planned`; sixty authored manuscripts carry st
 
 ## Repository status
 
-The syllabus contains 23 chapters and 92 lesson slots. Seventeen chapters / 67 lessons are materialised (3 published introductions; 64 completed manuscripts); six later chapters / 25 lesson slots remain planned. The publication adapter remains at 12 chapters / 47 lessons and has not been expanded to include the professional extension. The live website subject remains COMING_SOON for the extension until publication and rendering are explicitly verified.
+The syllabus contains 23 chapters and 92 lesson slots. Eighteen chapters / 71 lessons are materialised (3 published introductions; 68 completed manuscripts); five later chapters / 21 lesson slots remain planned. The publication adapter remains at 12 chapters / 47 lessons and has not been expanded to include the professional extension. The live website subject remains COMING_SOON for the extension until publication and rendering are explicitly verified.
