@@ -21,6 +21,10 @@ A request may spend time resolving a name, establishing a connection, negotiatin
 
 This lesson turns the request path into a latency model and explains how connection reuse, timeouts and retries affect system behavior.
 
+![A cold-request latency budget and serial-versus-parallel downstream timing, with timeout and retry controls.](../assets/svg/04-latency-connections-and-network-failure.svg)
+
+**Figure 2.4:** Latency is the sum of the stages on the critical path; independent downstream work may overlap.
+
 ## Why it matters
 
 Network latency is not just a user-experience issue. Slow or blocked calls keep resources occupied, increase queue lengths and can cause a local problem to spread into other services. A retry policy that looks helpful for one request can multiply traffic during an outage. An unlimited timeout can leave threads, sockets and request state waiting long after the user has given up.

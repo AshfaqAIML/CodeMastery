@@ -23,6 +23,10 @@ This lesson builds that path in order:
 
 We will concentrate on DNS, IP addressing, routing, ports, sockets and TCP. We will also distinguish TCP from UDP and explain why HTTP/3 uses QUIC over UDP.
 
+![DNS hierarchy and transport path: resolver roles, IP address and port, followed by the TCP connection handshake.](../assets/svg/02-dns-addressing-ports-and-transport.svg)
+
+**Figure 2.2:** DNS resolution returns an address; routing and transport then attempt to reach the service endpoint.
+
 ## Why it matters
 
 Many backend incidents are described imprecisely as “the API is down”. A more useful diagnosis asks:
@@ -36,9 +40,13 @@ Many backend incidents are described imprecisely as “the API is down”. A mor
 
 These are different questions. A successful answer at one stage does not prove that every later stage works.
 
-## Prerequisites and learning objectives
+## Prerequisites
 
-You should understand the request lifecycle from Lesson 2.1. By the end of this lesson, you should be able to:
+You should understand the request lifecycle from Lesson 2.1.
+
+## Learning objectives
+
+By the end of this lesson, you should be able to:
 
 1. Explain how a recursive DNS lookup obtains and caches records.
 2. Distinguish a domain name, IP address, route, port and socket.

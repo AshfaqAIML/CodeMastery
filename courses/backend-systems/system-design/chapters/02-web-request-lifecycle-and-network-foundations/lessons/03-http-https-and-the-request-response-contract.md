@@ -21,6 +21,10 @@ HTTP defines how a client asks for a resource or requests an action and how a se
 
 This lesson examines the request and response contract, common methods and status codes, then explains what HTTPS and TLS add.
 
+![An HTTP request and response travel through a TLS-protected channel; the diagram distinguishes transport protection from application permissions.](../assets/svg/03-http-https-and-the-request-response-contract.svg)
+
+**Figure 2.3:** HTTP defines the message contract; TLS protects communication between its connection endpoints.
+
 ## Why it matters
 
 Poorly designed HTTP interfaces create confusion between clients and servers. A client may not know whether a request created a resource, whether authentication is required, whether the input is invalid or whether a server is temporarily unavailable. An unclear contract also makes retries dangerous: repeating a request to create an order may create a duplicate unless the API explicitly handles that possibility.
