@@ -4,7 +4,7 @@ title: "Data Preparation and Feature Engineering"
 course_id: MACHINE-LEARNING
 status: review
 difficulty: beginner-to-intermediate
-estimated_minutes: 260
+estimated_minutes: 275
 order: 5
 tags: "data-preparation,feature-engineering,encoding,scaling,imputation,feature-selection"
 ---
