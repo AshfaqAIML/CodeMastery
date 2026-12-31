@@ -307,27 +307,3240 @@ export const dataScience: PlannedCourse[] = [
         ],
       },
       {
-        title: "Capstone Project",
-        purpose: "Design, build and defend one real database end to end: schema, indexes, transactions and a tuning report.",
-        concepts: ["schema design", "index tuning", "design defence"],
-        activities: "Learners deliver a working database with a workload-tuned index set and a written design defence.",
-        lessons: [
-          { t: "Model a Real Domain", s: "Turn a written brief into a normalised, key-correct schema." },
-          { t: "Build and Load It", s: "Implement the schema, load realistic data and write the core queries." },
-          { t: "Tune and Defend the Design", s: "Index for a stated workload, measure and defend every design choice." },
+        "title": "Multi-User Databases",
+        "purpose": "Operate a shared database safely by separating identities, capabilities and ownership, controlling connection use, and creating an evidence trail for important changes.",
+        "concepts": [
+          "role membership and object privileges",
+          "least privilege and negative testing",
+          "connection pooling and exhaustion",
+          "audit events, log integrity and retention"
         ],
+        "activities": "Build a three-role application access model, test it with separate login sessions, simulate connection saturation, and inspect a small audit trail.",
+        "difficulty": "intermediate",
+        "estimatedMinutes": 210,
+        "objectives": [
+          "Create role groups that match application responsibilities rather than granting broad access to individual users.",
+          "Prove least-privilege access with positive and negative permission tests.",
+          "Explain how connection limits and pooling affect availability and transaction behaviour.",
+          "Design an audit approach that records important actions without leaking secrets or collecting unnecessary data."
+        ],
+        "lessons": [
+          {
+            "t": "Least Privilege in Practice",
+            "s": "Restrict table, column and operation access to the minimum needed, and prove the policy with explicit allow-and-deny tests.",
+            "summary": "Restrict table, column and operation access to the minimum needed, and prove the policy with explicit allow-and-deny tests.",
+            "objectives": [
+              "Explain least privilege in practice using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "USAGE permits access to a schema but does not itself permit table reads",
+              "Column privileges limit access to sensitive fields",
+              "Default privileges control grants on objects created later"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that least privilege in practice is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A support account can read order status and update a support note but cannot read payment tokens or change invoice totals.",
+            "practicalExercise": "Implement support and reporting roles; run a permission matrix across SELECT, INSERT, UPDATE and DELETE.",
+            "commonMistakes": [
+              "Memorising the name of least privilege in practice without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of least privilege in practice without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain least privilege in practice, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-least-privilege-permission-matrix.svg",
+              "title": "Least-privilege permission matrix",
+              "description": "A role-to-action matrix distinguishes permitted reads and updates from prohibited access to payment data or schema changes.",
+              "kind": "matrix",
+              "labels": [
+                "Support role",
+                "Reporting role",
+                "Application writer",
+                "Schema owner"
+              ],
+              "secondaryLabels": [
+                "Read orders: yes",
+                "Update notes: yes",
+                "Read payment tokens: no",
+                "Alter schema: owner only"
+              ],
+              "caption": "Test denied actions as carefully as successful actions.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Connection Handling",
+            "s": "Explain the cost of database sessions, identify exhaustion symptoms, and size and use a connection pool without hiding long transactions.",
+            "summary": "Explain the cost of database sessions, identify exhaustion symptoms, and size and use a connection pool without hiding long transactions.",
+            "objectives": [
+              "Explain connection handling using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A connection is a database session with resource cost",
+              "A pool bounds concurrent database sessions and queues excess work",
+              "Session, transaction and statement pooling have different state guarantees"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that connection handling is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "An API with six worker processes and ten request threads each estimates why opening sixty independent sessions may be wasteful and how a bounded pool queues work.",
+            "practicalExercise": "Configure a small pool, generate controlled concurrent requests, observe queueing, and document pool and timeout limits.",
+            "commonMistakes": [
+              "Memorising the name of connection handling without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of connection handling without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain connection handling, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-connection-pool-request-flow.svg",
+              "title": "Application requests flow through a bounded connection pool",
+              "description": "Requests wait for a limited set of database connections; each checked-out connection performs a short transaction and returns to the pool.",
+              "kind": "flow",
+              "labels": [
+                "Request arrives",
+                "Pool checkout",
+                "Database transaction",
+                "Return connection"
+              ],
+              "secondaryLabels": [],
+              "caption": "Keep transactions short and make pool limits observable.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Auditing: Who Did What",
+            "s": "Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.",
+            "summary": "Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.",
+            "objectives": [
+              "Explain auditing: who did what using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "An audit event records actor, object, action, time and result",
+              "Diagnostic logs and audit records have different purposes",
+              "Retention, access restrictions and redaction protect audit evidence"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that auditing: who did what is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A finance application records who exported a defined report, when it happened, which report scope was involved and whether it succeeded—without copying the report contents into the log.",
+            "practicalExercise": "Define an audit-event schema for an order system and provide example events plus a retention and access policy.",
+            "commonMistakes": [
+              "Memorising the name of auditing: who did what without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of auditing: who did what without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain auditing: who did what, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-audit-event-lifecycle.svg",
+              "title": "Audit events move from capture to protected review",
+              "description": "A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy.",
+              "kind": "timeline",
+              "labels": [
+                "Action occurs",
+                "Capture and redact",
+                "Protected storage",
+                "Review and retention"
+              ],
+              "secondaryLabels": [],
+              "caption": "An audit record should establish who did what, when and with what result.",
+              "edges": []
+            }
+          }
+        ]
       },
       {
-        title: "Final Assessment and Next Steps",
-        purpose: "Verify every outcome and point the learner toward data engineering or deeper database internals.",
-        concepts: ["consolidated assessment", "self-assessment", "further study"],
-        activities: "Learners complete the consolidated assessment and grade it against written answer guidance.",
-        lessons: [
-          { t: "Consolidated Self-Assessment", s: "Self-assess every chapter against its objectives and list remaining weak spots." },
-          { t: "Mock Final Assessment", s: "Pass a consolidated assessment sampling every chapter of the course." },
-          { t: "Where DBMS Skills Take You Next", s: "Continue toward data engineering or database internals with reasons." },
+        "title": "Modern Database Families",
+        "purpose": "Choose database technologies by workload and data relationships rather than by trend. Compare operational, analytical, relational, non-relational and distributed systems with explicit trade-offs.",
+        "concepts": [
+          "OLTP and OLAP workload patterns",
+          "row and column storage",
+          "document, key-value and graph models",
+          "distributed SQL and consistency"
         ],
+        "activities": "Classify four workload briefs, compare row-store and column-store query patterns, and write a database selection decision with the rejected alternative and its cost.",
+        "difficulty": "intermediate",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Distinguish transaction-processing workloads from analytical workloads using measurable characteristics.",
+          "Explain why columnar layouts and compression help analytical scans.",
+          "Compare document, key-value, graph and relational models by access pattern and integrity needs.",
+          "Describe the benefits and constraints of distributed SQL without treating distribution as free scale."
+        ],
+        "lessons": [
+          {
+            "t": "OLTP versus OLAP",
+            "s": "Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.",
+            "summary": "Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.",
+            "objectives": [
+              "Explain oltp versus olap using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "OLTP handles short, concurrent operational transactions",
+              "OLAP focuses on broad scans, aggregation and historical analysis",
+              "Operational data may be copied or transformed for analytical use"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that oltp versus olap is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "An online shop needs low-latency order placement and stock updates, while analysts need multi-year revenue summaries by region and product.",
+            "practicalExercise": "Classify four workload briefs and recommend a system for each, stating what data movement is justified.",
+            "commonMistakes": [
+              "Memorising the name of oltp versus olap without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of oltp versus olap without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain oltp versus olap, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-oltp-vs-olap-workloads.svg",
+              "title": "OLTP and OLAP optimise for different work",
+              "description": "The comparison contrasts small concurrent transactional changes with large analytical scans, aggregation and historical comparisons.",
+              "kind": "comparison",
+              "labels": [
+                "Short transactions",
+                "Many concurrent users",
+                "Point reads and writes"
+              ],
+              "secondaryLabels": [
+                "Large scans",
+                "Aggregations and history",
+                "Throughput per query"
+              ],
+              "caption": "Choose for the dominant workload, not for a database label.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Column Stores, Gently",
+            "s": "Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.",
+            "summary": "Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.",
+            "objectives": [
+              "Explain column stores, gently using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Row stores group the fields of one record",
+              "Column stores group values from the same attribute",
+              "Column projection and compression reduce work for analytical scans"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that column stores, gently is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A dashboard reads date, region and sales amount from a wide event table; learners compare how much data a row store and column store need to read.",
+            "practicalExercise": "Use a wide sample table to calculate projection for three analytical queries and explain where row storage is a better fit.",
+            "commonMistakes": [
+              "Memorising the name of column stores, gently without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of column stores, gently without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain column stores, gently, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-row-store-vs-column-store.svg",
+              "title": "The same records can be laid out by row or by column",
+              "description": "One panel groups fields record by record; another groups values column by column. A query selecting only three fields illustrates projection.",
+              "kind": "table",
+              "labels": [
+                "ID",
+                "Region",
+                "Date",
+                "Amount"
+              ],
+              "secondaryLabels": [
+                "101|North|Jan|120",
+                "102|South|Jan|90",
+                "103|North|Feb|155"
+              ],
+              "caption": "Storage layout changes which bytes a query needs to read.",
+              "edges": []
+            }
+          },
+          {
+            "t": "NoSQL Families and When They Fit",
+            "s": "Compare key-value, document and graph databases by data shape, query needs, consistency expectations and operational cost.",
+            "summary": "Compare key-value, document and graph databases by data shape, query needs, consistency expectations and operational cost.",
+            "objectives": [
+              "Explain nosql families and when they fit using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Key-value models retrieve an item by a key",
+              "Document models store nested records with flexible fields",
+              "Graph models make entities and relationships first-class"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that nosql families and when they fit is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A shop can use relational orders and inventory, a document for a flexible product catalogue, and a key-value store for short-lived sessions.",
+            "practicalExercise": "For four scenarios, choose relational, key-value, document or graph storage and write one rejected alternative with its drawback.",
+            "commonMistakes": [
+              "Memorising the name of nosql families and when they fit without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of nosql families and when they fit without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain nosql families and when they fit, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-nosql-data-model-families.svg",
+              "title": "Three NoSQL families organise information in different ways",
+              "description": "The illustration contrasts a key-to-value lookup, a nested document and a graph of connected entities.",
+              "kind": "graph",
+              "labels": [
+                "Session key",
+                "Product document",
+                "Learner node",
+                "Course node"
+              ],
+              "secondaryLabels": [],
+              "caption": "Model the access pattern before selecting the database.",
+              "edges": [
+                "0-1",
+                "1-2",
+                "2-3"
+              ]
+            }
+          },
+          {
+            "t": "Distributed SQL, Gently",
+            "s": "Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.",
+            "summary": "Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.",
+            "objectives": [
+              "Explain distributed sql, gently using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A coordinator routes a query to the relevant partitions",
+              "Replication maintains additional copies; partitioning distributes data",
+              "Cross-partition transactions need coordination and incur network cost"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that distributed sql, gently is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A customer transfer touches accounts placed on two shards. Learners trace why the system needs coordination and why a local transaction is simpler.",
+            "practicalExercise": "Draw a two-node placement for a customer table, route three queries and document the effects of one unavailable replica.",
+            "commonMistakes": [
+              "Memorising the name of distributed sql, gently without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of distributed sql, gently without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain distributed sql, gently, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-distributed-sql-placement.svg",
+              "title": "A distributed SQL query is routed to data partitions and replicas",
+              "description": "A coordinator receives SQL, identifies owning partitions, communicates with replicas, coordinates transaction decisions and returns results.",
+              "kind": "architecture",
+              "labels": [
+                "SQL client",
+                "Coordinator",
+                "Partition A",
+                "Partition B"
+              ],
+              "secondaryLabels": [],
+              "caption": "Distribution changes placement and coordination; it does not remove trade-offs.",
+              "edges": []
+            }
+          }
+        ]
       },
+      {
+        "title": "Relational Model and Algebra",
+        "purpose": "Move from practical schema design to the formal relational model that explains what tables represent and why relational query operations compose predictably.",
+        "concepts": [
+          "relation schemas and tuple sets",
+          "domains, keys and integrity constraints",
+          "relational algebra operators",
+          "joins, semi-joins and division"
+        ],
+        "activities": "Use a training-centre dataset to evaluate relational algebra expressions by hand, then translate the expressions into equivalent SQL shapes.",
+        "difficulty": "intermediate",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Describe a relation in terms of attributes, domains and tuples.",
+          "Identify candidate keys and integrity rules that make tuples valid.",
+          "Apply selection, projection, rename and set operations to small relations.",
+          "Use joins and division to express multi-table and for-all query requirements."
+        ],
+        "lessons": [
+          {
+            "t": "Relations, Attributes and Tuples",
+            "s": "Explain the formal relation model and distinguish a relation schema, a tuple, an attribute, a domain and a relation instance.",
+            "summary": "Explain the formal relation model and distinguish a relation schema, a tuple, an attribute, a domain and a relation instance.",
+            "objectives": [
+              "Explain relations, attributes and tuples using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A schema defines named attributes and their domains",
+              "A tuple maps each attribute to one value",
+              "The mathematical relation is unordered and set-based; SQL commonly has bag semantics"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that relations, attributes and tuples is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "For Learner(LearnerID, Name, JoinDate), identify the schema, one tuple, each domain and the current relation instance.",
+            "practicalExercise": "Write Course and Enrolment schemas, then classify statements about row order, duplicates and NULL.",
+            "commonMistakes": [
+              "Memorising the name of relations, attributes and tuples without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of relations, attributes and tuples without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain relations, attributes and tuples, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-relation-schema-and-tuples.svg",
+              "title": "A relation schema defines attributes and a relation instance contains tuples",
+              "description": "The table shows typed attributes, key identity and individual tuples, while a side label distinguishes schema from instance.",
+              "kind": "table",
+              "labels": [
+                "LearnerID",
+                "Name",
+                "JoinDate"
+              ],
+              "secondaryLabels": [
+                "101|Amina|2026-01-10",
+                "102|Rafiq|2026-02-04",
+                "103|Sana|2026-03-12"
+              ],
+              "caption": "A relation is not defined by the visual ordering of its rows.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Keys and Integrity in the Relational Model",
+            "s": "Explain superkeys, candidate keys, primary keys and referential integrity as formal rules on valid relation instances.",
+            "summary": "Explain superkeys, candidate keys, primary keys and referential integrity as formal rules on valid relation instances.",
+            "objectives": [
+              "Explain keys and integrity in the relational model using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A superkey uniquely identifies a tuple",
+              "A candidate key is a minimal superkey",
+              "Foreign-key values must resolve to an allowed parent key"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that keys and integrity in the relational model is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "In Enrolment(LearnerID, CourseID, EnrolledAt), determine whether LearnerID alone or the pair (LearnerID, CourseID) identifies one row.",
+            "practicalExercise": "Classify eight candidate tuples as valid or invalid and justify each result using key or reference rules.",
+            "commonMistakes": [
+              "Memorising the name of keys and integrity in the relational model without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of keys and integrity in the relational model without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain keys and integrity in the relational model, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-relational-integrity-links.svg",
+              "title": "Keys and foreign keys connect valid relation instances",
+              "description": "A parent Learner relation supplies a key; Enrolment rows reference that key. Duplicate identifiers and missing references are invalid.",
+              "kind": "graph",
+              "labels": [
+                "Learner 101",
+                "Learner 102",
+                "Enrolment A",
+                "Enrolment B"
+              ],
+              "secondaryLabels": [],
+              "caption": "A valid reference must resolve to an allowed parent key.",
+              "edges": [
+                "0-1",
+                "1-2",
+                "2-3"
+              ]
+            }
+          },
+          {
+            "t": "Relational Algebra: Selection, Projection and Sets",
+            "s": "Evaluate selection, projection, rename, union, difference and Cartesian product as operations that transform relations.",
+            "summary": "Evaluate selection, projection, rename, union, difference and Cartesian product as operations that transform relations.",
+            "objectives": [
+              "Explain relational algebra: selection, projection and sets using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Selection filters tuples using a predicate",
+              "Projection retains chosen attributes and removes duplicates under set semantics",
+              "Union and difference require compatible input schemas"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that relational algebra: selection, projection and sets is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Evaluate σCourse='DBMS'(Enrolment), then project LearnerID and CourseID; show each intermediate result.",
+            "practicalExercise": "Complete six relational-algebra expressions and show the intermediate relation after every operator.",
+            "commonMistakes": [
+              "Memorising the name of relational algebra: selection, projection and sets without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of relational algebra: selection, projection and sets without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain relational algebra: selection, projection and sets, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-basic-relational-algebra-operators.svg",
+              "title": "Relational algebra transforms an input relation into a result relation",
+              "description": "The visual shows selection filtering tuples, projection retaining chosen attributes, and set operators combining compatible relations.",
+              "kind": "flow",
+              "labels": [
+                "Input relation",
+                "Selection σ",
+                "Projection π",
+                "Result relation"
+              ],
+              "secondaryLabels": [],
+              "caption": "Write each intermediate relation instead of guessing the final result.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Joins, Semi-Joins and Relational Division",
+            "s": "Use relational joins to combine related tuples and relational division to express requirements involving all members of a set.",
+            "summary": "Use relational joins to combine related tuples and relational division to express requirements involving all members of a set.",
+            "objectives": [
+              "Explain joins, semi-joins and relational division using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Joins combine tuples that satisfy a matching predicate",
+              "Semi-joins and anti-joins test whether matches exist",
+              "Division represents a for-all requirement over a related set"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that joins, semi-joins and relational division is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Find every learner enrolled in all three required safety modules and show which learners satisfy every required pair.",
+            "practicalExercise": "Given Learner, Enrolment and RequiredCourse relations, calculate the division result and write the equivalent SQL query shape.",
+            "commonMistakes": [
+              "Memorising the name of joins, semi-joins and relational division without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of joins, semi-joins and relational division without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain joins, semi-joins and relational division, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-relational-joins-and-division.svg",
+              "title": "Joins combine matching rows while division checks every required relationship",
+              "description": "Learner, Enrolment and a required-course set combine to return learners connected to every required course.",
+              "kind": "graph",
+              "labels": [
+                "Learner",
+                "Enrolment",
+                "Required courses",
+                "Qualifying learner"
+              ],
+              "secondaryLabels": [],
+              "caption": "The for-all condition must be checked for every required item.",
+              "edges": [
+                "0-1",
+                "1-2",
+                "2-3"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Database Architecture and Data Independence",
+        "purpose": "Explain how a DBMS separates user views, logical structure, physical storage and application deployment so that parts of a database system can evolve independently.",
+        "concepts": [
+          "three-schema architecture",
+          "logical and physical data independence",
+          "catalog, parser, optimizer, executor and storage manager",
+          "client-server and multi-tier deployment"
+        ],
+        "activities": "Draw an architecture for an order-management application and show which changes can be made at each schema or deployment layer.",
+        "difficulty": "intermediate",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Describe external, conceptual and internal schema levels and their mappings.",
+          "Distinguish logical data independence from physical data independence.",
+          "Identify responsibilities of major DBMS engine components.",
+          "Trace a client request through two-tier and three-tier architectures."
+        ],
+        "lessons": [
+          {
+            "t": "The Three-Schema Architecture",
+            "s": "Explain external, conceptual and internal schemas and how mappings separate application views from stored representation.",
+            "summary": "Explain external, conceptual and internal schemas and how mappings separate application views from stored representation.",
+            "objectives": [
+              "Explain the three-schema architecture using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "External schemas expose role-specific views",
+              "The conceptual schema describes the logical data model",
+              "The internal schema describes storage structures and access paths"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that the three-schema architecture is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A finance analyst sees a view with order date and total while the conceptual schema contains Customer, Order and LineItem tables.",
+            "practicalExercise": "Create a three-layer diagram for a clinic database with a patient-facing and staff-facing view.",
+            "commonMistakes": [
+              "Memorising the name of the three-schema architecture without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of the three-schema architecture without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain the three-schema architecture, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-three-schema-architecture.svg",
+              "title": "External, conceptual and internal schemas separate views from storage",
+              "description": "Three levels show role-specific views above a shared logical schema and physical storage below.",
+              "kind": "layers",
+              "labels": [
+                "External user views",
+                "Conceptual logical model",
+                "Internal storage structures"
+              ],
+              "secondaryLabels": [],
+              "caption": "Mappings connect levels while keeping responsibilities distinct.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Logical and Physical Data Independence",
+            "s": "Distinguish logical and physical data independence and evaluate which changes can be hidden from applications.",
+            "summary": "Distinguish logical and physical data independence and evaluate which changes can be hidden from applications.",
+            "objectives": [
+              "Explain logical and physical data independence using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Physical changes alter files, indexes or placement without changing the logical model",
+              "Logical changes alter relations or attributes while preserving views where possible",
+              "Independence reduces change propagation but does not eliminate compatibility work"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that logical and physical data independence is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Adding an index to accelerate a report should be physically independent, while renaming a column used by an API may break clients.",
+            "practicalExercise": "Classify ten proposed changes and state the compatibility action required for each.",
+            "commonMistakes": [
+              "Memorising the name of logical and physical data independence without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of logical and physical data independence without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain logical and physical data independence, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-logical-vs-physical-independence.svg",
+              "title": "Logical and physical changes affect different schema layers",
+              "description": "The comparison separates changes to storage and access paths from changes to logical relations and attributes.",
+              "kind": "comparison",
+              "labels": [
+                "Index and page layout",
+                "Tablespace placement",
+                "Storage compression"
+              ],
+              "secondaryLabels": [
+                "Column rename",
+                "New relationship",
+                "Changed business meaning"
+              ],
+              "caption": "Independence reduces change propagation; it does not remove compatibility work.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Inside the DBMS Engine",
+            "s": "Trace a request through the catalog, parser, rewrite system, optimizer, executor, buffer manager, storage manager and transaction subsystems.",
+            "summary": "Trace a request through the catalog, parser, rewrite system, optimizer, executor, buffer manager, storage manager and transaction subsystems.",
+            "objectives": [
+              "Explain inside the dbms engine using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "The parser and analyser validate syntax and object references",
+              "The planner chooses physical operators using statistics",
+              "The executor, buffer and transaction managers perform and protect the work"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that inside the dbms engine is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Trace UPDATE orders SET status='packed' WHERE order_id=42 through parsing, index access, row locking, WAL generation and commit.",
+            "practicalExercise": "Draw separate SELECT and UPDATE paths and label the subsystem responsible for each stage.",
+            "commonMistakes": [
+              "Memorising the name of inside the dbms engine without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of inside the dbms engine without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain inside the dbms engine, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-dbms-engine-subsystems.svg",
+              "title": "A DBMS request crosses query, transaction and storage subsystems",
+              "description": "The diagram connects SQL input to parsing and planning, then to execution, transaction control, buffers, storage and WAL.",
+              "kind": "architecture",
+              "labels": [
+                "SQL interface",
+                "Parser and catalog",
+                "Planner and executor",
+                "Transactions and locks",
+                "Buffers, storage and WAL"
+              ],
+              "secondaryLabels": [],
+              "caption": "One query depends on several cooperating engine subsystems.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Client-Server and Multi-Tier Deployment",
+            "s": "Trace application requests across clients, application services, connection pools and database servers, and compare deployment choices.",
+            "summary": "Trace application requests across clients, application services, connection pools and database servers, and compare deployment choices.",
+            "objectives": [
+              "Explain client-server and multi-tier deployment using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Two-tier clients connect to database services directly",
+              "Three-tier clients call an application service that owns database access",
+              "Trust boundaries, pooling and network failures must be designed explicitly"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that client-server and multi-tier deployment is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A browser calls an API; the API authenticates the user and uses a bounded connection pool with a restricted database role.",
+            "practicalExercise": "Draw an appointment application deployment and identify TLS, authentication, pooling and backup locations.",
+            "commonMistakes": [
+              "Memorising the name of client-server and multi-tier deployment without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of client-server and multi-tier deployment without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain client-server and multi-tier deployment, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-client-server-three-tier.svg",
+              "title": "A three-tier application places database access behind a trusted service",
+              "description": "The client calls an application API which applies application rules and uses a bounded pool to reach the database.",
+              "kind": "architecture",
+              "labels": [
+                "Browser or mobile client",
+                "Application API",
+                "Connection pool",
+                "Database server"
+              ],
+              "secondaryLabels": [],
+              "caption": "The database should not be exposed directly to untrusted clients.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Integrity Constraints and Declarative Rules",
+        "purpose": "Turn business rules into database-enforced constraints so invalid states are rejected even when several applications or users write to the same data.",
+        "concepts": [
+          "domain and nullability rules",
+          "unique and primary-key constraints",
+          "foreign keys and referential actions",
+          "constraint validation and invariant testing"
+        ],
+        "activities": "Build an order schema whose constraints reject invalid quantities, duplicate invoice numbers, orphan order lines and impossible states.",
+        "difficulty": "intermediate",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Choose suitable data types, NOT NULL, DEFAULT, CHECK and generated-column rules.",
+          "Design primary and unique constraints that represent candidate business keys.",
+          "Configure foreign-key actions and understand deferred checks.",
+          "Test schema invariants and evolve constraints safely."
+        ],
+        "lessons": [
+          {
+            "t": "Domain, Nullability and Check Constraints",
+            "s": "Define valid attribute values using types, NOT NULL, DEFAULT, CHECK and generated expressions.",
+            "summary": "Define valid attribute values using types, NOT NULL, DEFAULT, CHECK and generated expressions.",
+            "objectives": [
+              "Explain domain, nullability and check constraints using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Types constrain the shape of values",
+              "NOT NULL expresses mandatory presence",
+              "CHECK expresses row predicates; DEFAULT applies when a value is omitted"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that domain, nullability and check constraints is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "An order line requires quantity greater than zero; delivery date may be unknown but cannot precede the order date.",
+            "practicalExercise": "Write a table definition with positive quantity, non-negative amount and controlled status; test boundary values.",
+            "commonMistakes": [
+              "Memorising the name of domain, nullability and check constraints without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of domain, nullability and check constraints without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain domain, nullability and check constraints, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-domain-and-check-constraints.svg",
+              "title": "Domain rules reject invalid values at the database boundary",
+              "description": "Incoming values pass through type and nullability checks, then CHECK validation before being stored.",
+              "kind": "flow",
+              "labels": [
+                "Incoming value",
+                "Type and NULL check",
+                "CHECK rule",
+                "Accept or reject"
+              ],
+              "secondaryLabels": [],
+              "caption": "A default is used when a value is omitted, not when an invalid value is supplied.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Primary, Unique and Candidate-Key Constraints",
+            "s": "Translate natural and surrogate identifiers into PRIMARY KEY, UNIQUE and composite constraints.",
+            "summary": "Translate natural and surrogate identifiers into PRIMARY KEY, UNIQUE and composite constraints.",
+            "objectives": [
+              "Explain primary, unique and candidate-key constraints using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Candidate keys are minimal unique attribute sets",
+              "A primary key is the selected row identifier",
+              "Alternate and composite uniqueness must be enforced during concurrent writes"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that primary, unique and candidate-key constraints is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Customer has a generated customer_id, while email must be unique when present; Enrolment is unique by learner_id plus course_run_id.",
+            "practicalExercise": "Design Customer and Enrolment tables with primary and alternate unique constraints; demonstrate a concurrent duplicate attempt.",
+            "commonMistakes": [
+              "Memorising the name of primary, unique and candidate-key constraints without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of primary, unique and candidate-key constraints without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain primary, unique and candidate-key constraints, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-primary-and-unique-constraints.svg",
+              "title": "Primary and alternate unique keys protect different business identifiers",
+              "description": "The table highlights a generated primary key, a unique alternate identifier and a composite key across two attributes.",
+              "kind": "table",
+              "labels": [
+                "customer_id PK",
+                "email UNIQUE",
+                "learner_id",
+                "course_run_id"
+              ],
+              "secondaryLabels": [
+                "1|a@example.test|11|2026-A",
+                "2|b@example.test|11|2026-A",
+                "3|NULL|12|2026-B"
+              ],
+              "caption": "Use a primary key for row identity and UNIQUE for additional business rules.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Foreign Keys and Referential Actions",
+            "s": "Define parent-child relationships and select RESTRICT, CASCADE, SET NULL or SET DEFAULT deliberately.",
+            "summary": "Define parent-child relationships and select RESTRICT, CASCADE, SET NULL or SET DEFAULT deliberately.",
+            "objectives": [
+              "Explain foreign keys and referential actions using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Foreign keys protect relationships between rows",
+              "Referential actions define the response to a parent-key change",
+              "Deferrable constraints can be checked at transaction end"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that foreign keys and referential actions is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Deleting a draft order may cascade to draft lines, while historical invoices should normally restrict or follow an explicit lifecycle policy.",
+            "practicalExercise": "Create a parent-child schema and test each referential action in a disposable database.",
+            "commonMistakes": [
+              "Memorising the name of foreign keys and referential actions without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of foreign keys and referential actions without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain foreign keys and referential actions, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-foreign-key-referential-actions.svg",
+              "title": "Foreign-key actions control what happens to dependent rows",
+              "description": "One parent row connects to several dependent rows; different policies block, cascade or clear references when the parent changes.",
+              "kind": "graph",
+              "labels": [
+                "Parent order",
+                "Order line 1",
+                "Order line 2",
+                "Order line 3"
+              ],
+              "secondaryLabels": [],
+              "caption": "Choose referential actions from the data lifecycle, not convenience.",
+              "edges": [
+                "0-1",
+                "1-2",
+                "2-3"
+              ]
+            }
+          },
+          {
+            "t": "Business Invariants and Constraint Testing",
+            "s": "Translate multi-field business rules into constraints or transactional logic and test their behaviour under concurrent access.",
+            "summary": "Translate multi-field business rules into constraints or transactional logic and test their behaviour under concurrent access.",
+            "objectives": [
+              "Explain business invariants and constraint testing using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "An invariant is a condition that every committed state must satisfy",
+              "Row checks differ from cross-row and time-range rules",
+              "Concurrency-safe tests are needed for unique and exclusion constraints"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that business invariants and constraint testing is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A room cannot have overlapping confirmed reservations; compare an application-only check with a database exclusion constraint over time ranges.",
+            "practicalExercise": "Create an invariants table with rule, scope, enforcement mechanism and a failing test for every rule.",
+            "commonMistakes": [
+              "Memorising the name of business invariants and constraint testing without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of business invariants and constraint testing without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain business invariants and constraint testing, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-schema-invariant-test-pipeline.svg",
+              "title": "Business invariants become explicit schema rules and repeatable tests",
+              "description": "A business statement becomes a predicate, an enforcement mechanism, and valid, invalid and concurrent test cases.",
+              "kind": "flow",
+              "labels": [
+                "Business rule",
+                "Choose constraint",
+                "Test valid data",
+                "Test invalid and concurrent data"
+              ],
+              "secondaryLabels": [],
+              "caption": "Every important invariant needs a demonstrated failure case.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Functional Dependencies and Advanced Normal Forms",
+        "purpose": "Extend practical normalisation into formal reasoning about keys, dependencies and decomposition so complex schemas can be reviewed rigorously.",
+        "concepts": [
+          "functional dependencies and attribute closure",
+          "candidate-key derivation",
+          "3NF and BCNF",
+          "lossless decomposition and dependency preservation",
+          "multivalued and join dependencies"
+        ],
+        "activities": "Analyse a supplier-and-parts schema, derive candidate keys, decompose it and prove that the decomposition preserves intended facts.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 300,
+        "objectives": [
+          "Represent functional dependencies and compute attribute closures.",
+          "Find candidate keys and evaluate 3NF and BCNF conditions.",
+          "Assess lossless-join and dependency-preservation properties.",
+          "Recognise multivalued and join dependencies and explain 4NF and 5NF."
+        ],
+        "lessons": [
+          {
+            "t": "Functional Dependencies and Attribute Closure",
+            "s": "Read a functional dependency as a rule about facts and compute attribute closure to discover what an attribute set determines.",
+            "summary": "Read a functional dependency as a rule about facts and compute attribute closure to discover what an attribute set determines.",
+            "objectives": [
+              "Explain functional dependencies and attribute closure using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "X → Y means equal X values imply equal Y values",
+              "Attribute closure repeatedly applies dependencies until no attributes are added",
+              "Dependencies must come from business meaning, not a small sample"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that functional dependencies and attribute closure is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "For CourseRun(CourseID, Term, Room, Instructor), use stated dependencies to compute the closure of (CourseID, Term).",
+            "practicalExercise": "Complete four closure calculations and explain one dependency that cannot be inferred from accidental sample equality.",
+            "commonMistakes": [
+              "Memorising the name of functional dependencies and attribute closure without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of functional dependencies and attribute closure without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain functional dependencies and attribute closure, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-functional-dependency-closure.svg",
+              "title": "Attribute closure repeatedly applies dependencies until no attributes appear",
+              "description": "A starting attribute set gains dependent attributes in successive passes and is compared with the full schema.",
+              "kind": "flow",
+              "labels": [
+                "Start: A, B",
+                "Apply A → C",
+                "Apply C, B → D",
+                "Closure: A, B, C, D"
+              ],
+              "secondaryLabels": [],
+              "caption": "Closure is a fixed-point calculation, not a guess.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Candidate Keys, 3NF and BCNF",
+            "s": "Derive candidate keys from dependencies and apply the formal tests for Third Normal Form and Boyce–Codd Normal Form.",
+            "summary": "Derive candidate keys from dependencies and apply the formal tests for Third Normal Form and Boyce–Codd Normal Form.",
+            "objectives": [
+              "Explain candidate keys, 3nf and bcnf using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A candidate key is a minimal attribute set whose closure contains all attributes",
+              "3NF checks every non-trivial dependency and prime-attribute status",
+              "BCNF requires every non-trivial determinant to be a superkey"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that candidate keys, 3nf and bcnf is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A timetable has overlapping candidate keys and a room-to-instructor dependency; determine whether it satisfies 3NF and BCNF.",
+            "practicalExercise": "Work through a supplied dependency set, submit all candidate keys and classify every dependency.",
+            "commonMistakes": [
+              "Memorising the name of candidate keys, 3nf and bcnf without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of candidate keys, 3nf and bcnf without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain candidate keys, 3nf and bcnf, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-3nf-vs-bcnf-test.svg",
+              "title": "Normal-form tests inspect each non-trivial dependency's determinant",
+              "description": "A dependency is checked for a superkey determinant, then the 3NF prime-attribute exception and stricter BCNF condition.",
+              "kind": "decision",
+              "labels": [
+                "Dependency X → A",
+                "Is X a superkey?",
+                "Check prime attribute for 3NF",
+                "BCNF requires a superkey"
+              ],
+              "secondaryLabels": [],
+              "caption": "Test every non-trivial dependency, not just the declared primary key.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Lossless Decomposition and Dependency Preservation",
+            "s": "Evaluate whether decomposed relations can reconstruct the original relation without spurious tuples and whether dependencies remain enforceable.",
+            "summary": "Evaluate whether decomposed relations can reconstruct the original relation without spurious tuples and whether dependencies remain enforceable.",
+            "objectives": [
+              "Explain lossless decomposition and dependency preservation using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A lossless join reconstructs exactly the original tuples",
+              "A spurious tuple is an extra combination created by an unsafe join",
+              "Dependency preservation allows constraints to be checked without rejoining"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that lossless decomposition and dependency preservation is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Decompose EmployeeDepartment(Employee, Department, Manager) and show how an incorrect join can create an employee-manager combination that never existed.",
+            "practicalExercise": "Classify three proposed decompositions as lossless and dependency-preserving using small relation instances.",
+            "commonMistakes": [
+              "Memorising the name of lossless decomposition and dependency preservation without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of lossless decomposition and dependency preservation without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain lossless decomposition and dependency preservation, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-lossless-vs-dependency-preservation.svg",
+              "title": "Lossless reconstruction and dependency preservation are separate tests",
+              "description": "One panel tests whether decomposed relations rejoin to exactly the original tuples; another checks whether dependencies remain local.",
+              "kind": "comparison",
+              "labels": [
+                "Rejoin gives original tuples",
+                "No spurious combinations"
+              ],
+              "secondaryLabels": [
+                "Dependencies remain local",
+                "No global rejoin needed"
+              ],
+              "caption": "Evaluate both properties before accepting a decomposition.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Multivalued Dependencies, 4NF and 5NF",
+            "s": "Recognise independent multivalued facts and join dependencies, then explain when Fourth and Fifth Normal Form reduce unnecessary combinations.",
+            "summary": "Recognise independent multivalued facts and join dependencies, then explain when Fourth and Fifth Normal Form reduce unnecessary combinations.",
+            "objectives": [
+              "Explain multivalued dependencies, 4nf and 5nf using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Multivalued dependencies represent independent sets of values",
+              "4NF requires non-trivial multivalued determinants to be superkeys",
+              "5NF addresses join dependencies that cannot be decomposed further safely"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that multivalued dependencies, 4nf and 5nf is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A lecturer has independent language and project lists; combining both creates every language-project pair even when the facts are unrelated.",
+            "practicalExercise": "Identify independent facts in two examples and decompose the relation; explain why the split removes a real dependency pattern.",
+            "commonMistakes": [
+              "Memorising the name of multivalued dependencies, 4nf and 5nf without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of multivalued dependencies, 4nf and 5nf without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain multivalued dependencies, 4nf and 5nf, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-4nf-5nf-decomposition.svg",
+              "title": "Independent multivalued facts should not be stored as artificial combinations",
+              "description": "Separate relations store a lecturer's language facts and project facts without generating redundant language-project pairs.",
+              "kind": "table",
+              "labels": [
+                "Lecturer",
+                "Language",
+                "Project"
+              ],
+              "secondaryLabels": [
+                "7|English|AI lab",
+                "7|Urdu|AI lab",
+                "7|English|Vision lab"
+              ],
+              "caption": "Decompose only when the independent facts are genuinely independent.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Views and Database Programmability",
+        "purpose": "Understand how database objects expose stable interfaces, encapsulate repeated logic and maintain derived results without turning the database into an unstructured application layer.",
+        "concepts": [
+          "views and updatability",
+          "materialized views and refresh",
+          "functions and procedures",
+          "triggers and generated values",
+          "database/application responsibility boundaries"
+        ],
+        "activities": "Build a reporting view, refresh a materialized summary and use a trigger or procedure only where the business rule benefits from database-side enforcement.",
+        "difficulty": "intermediate",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Create and explain views as named relational interfaces.",
+          "Distinguish ordinary views from materialized views and define refresh strategies.",
+          "Compare functions, procedures and triggers, including transaction implications.",
+          "Choose which rules belong in database objects and which belong in application services."
+        ],
+        "lessons": [
+          {
+            "t": "Views as Stable Interfaces",
+            "s": "Create a view that presents a useful subset or join of base tables and explain its benefits and limits.",
+            "summary": "Create a view that presents a useful subset or join of base tables and explain its benefits and limits.",
+            "objectives": [
+              "Explain views as stable interfaces using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A view is a named query, not necessarily stored result data",
+              "Views can expose a narrow interface and hide unused columns",
+              "Some simple views are updatable; grouped or joined views may not be"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that views as stable interfaces is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Create support_order_summary with order number, customer name, date and status while excluding internal fraud notes.",
+            "practicalExercise": "Build support and reporting views; prove a role can read its view without direct access to every base-table field.",
+            "commonMistakes": [
+              "Memorising the name of views as stable interfaces without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of views as stable interfaces without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain views as stable interfaces, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-view-abstraction.svg",
+              "title": "A view exposes a controlled query interface over base relations",
+              "description": "Application roles query a named view; the DBMS plans the view over underlying relations and exposes only selected data.",
+              "kind": "flow",
+              "labels": [
+                "Application query",
+                "Named view",
+                "Base relations",
+                "Filtered result"
+              ],
+              "secondaryLabels": [],
+              "caption": "A view simplifies access without duplicating the source rows.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Materialized Views and Refresh Strategies",
+            "s": "Explain how materialized views store derived results and choose refresh schedules or incremental maintenance based on freshness and workload.",
+            "summary": "Explain how materialized views store derived results and choose refresh schedules or incremental maintenance based on freshness and workload.",
+            "objectives": [
+              "Explain materialized views and refresh strategies using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Materialized views store query results and need refresh",
+              "Staleness measures the gap between stored results and source data",
+              "Refresh frequency trades freshness against write and compute cost"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that materialized views and refresh strategies is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A sales dashboard can tolerate five-minute delay in totals, but inventory availability cannot rely on stale data.",
+            "practicalExercise": "Choose refresh policies for three reporting requirements and measure refresh on a generated dataset.",
+            "commonMistakes": [
+              "Memorising the name of materialized views and refresh strategies without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of materialized views and refresh strategies without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain materialized views and refresh strategies, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-materialized-view-refresh-cycle.svg",
+              "title": "Materialized results move through source change, refresh and freshness checks",
+              "description": "Source tables change; a refresh updates the stored result and validation checks that it meets the freshness target.",
+              "kind": "timeline",
+              "labels": [
+                "Source changes",
+                "Refresh begins",
+                "Summary updates",
+                "Freshness checked"
+              ],
+              "secondaryLabels": [],
+              "caption": "A fast summary is useful only when its freshness is understood.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Functions, Procedures and Triggers",
+            "s": "Compare database functions, procedures and triggers and trace when each runs relative to a statement or transaction.",
+            "summary": "Compare database functions, procedures and triggers and trace when each runs relative to a statement or transaction.",
+            "objectives": [
+              "Explain functions, procedures and triggers using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Functions return values or rows when called",
+              "Procedures execute a sequence of operations",
+              "Triggers run automatically on configured table events as part of statement processing"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that functions, procedures and triggers is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A trigger records a status-change audit event, while a function returns a calculated order total to its caller.",
+            "practicalExercise": "Create one function and one small trigger in a practice schema; test success, failure, rollback and repeat invocation.",
+            "commonMistakes": [
+              "Memorising the name of functions, procedures and triggers without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of functions, procedures and triggers without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain functions, procedures and triggers, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-functions-procedures-triggers.svg",
+              "title": "Explicit routine calls differ from event-driven trigger execution",
+              "description": "A caller invokes a function or procedure directly; a trigger is attached to a table event and runs within the triggering transaction.",
+              "kind": "flow",
+              "labels": [
+                "Application call",
+                "Function or procedure",
+                "Table statement",
+                "Trigger fires"
+              ],
+              "secondaryLabels": [],
+              "caption": "Keep automatic trigger behaviour small and predictable.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Sequences, Generated Values and Logic Boundaries",
+            "s": "Use sequences and generated columns appropriately and decide which rules belong in database logic versus application services.",
+            "summary": "Use sequences and generated columns appropriately and decide which rules belong in database logic versus application services.",
+            "objectives": [
+              "Explain sequences, generated values and logic boundaries using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Sequences generate concurrent identifiers but are not normally gapless",
+              "Generated columns compute values from other row fields under DBMS rules",
+              "Data invariants belong near the data; external orchestration belongs at a service boundary"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that sequences, generated values and logic boundaries is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "An order_id uses an identity generator, a line_total is derived from quantity and price, and sending an email remains an application workflow.",
+            "practicalExercise": "Classify ten application rules and implement an identity column plus one generated expression.",
+            "commonMistakes": [
+              "Memorising the name of sequences, generated values and logic boundaries without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of sequences, generated values and logic boundaries without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain sequences, generated values and logic boundaries, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-database-vs-application-logic.svg",
+              "title": "Database and application layers own different responsibilities",
+              "description": "The diagram separates durable constraints and data operations from user interaction, external messaging and workflow orchestration.",
+              "kind": "comparison",
+              "labels": [
+                "Constraints and keys",
+                "Transactional updates",
+                "Views and stored routines"
+              ],
+              "secondaryLabels": [
+                "User interaction",
+                "External API calls",
+                "Workflow orchestration"
+              ],
+              "caption": "Put integrity close to the data and orchestration at the service boundary.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Concurrency Control and Serializability",
+        "purpose": "Formalise concurrent transaction behaviour so learners can reason about schedules, serial equivalence and advanced concurrency strategies beyond individual isolation-level examples.",
+        "concepts": [
+          "transaction schedules and conflicts",
+          "conflict serializability and precedence graphs",
+          "predicate locking and SSI",
+          "optimistic concurrency and retries"
+        ],
+        "activities": "Analyse inventory and booking schedules, classify them as serializable or not, and write a safe retry path for serialization failure.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 300,
+        "objectives": [
+          "Represent interleaved operations as schedules and identify conflicts.",
+          "Build a precedence graph and test conflict serializability.",
+          "Explain predicate conflicts, serializable snapshot isolation and retries.",
+          "Compare pessimistic and optimistic concurrency control."
+        ],
+        "lessons": [
+          {
+            "t": "Schedules, Conflicts and Anomalies",
+            "s": "Represent transactions as ordered read and write operations and identify interleavings that affect correctness.",
+            "summary": "Represent transactions as ordered read and write operations and identify interleavings that affect correctness.",
+            "objectives": [
+              "Explain schedules, conflicts and anomalies using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A schedule orders operations from multiple transactions",
+              "Conflicts occur when different transactions access the same data with at least one write",
+              "A serial schedule provides a correctness reference"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that schedules, conflicts and anomalies is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Two warehouse transactions both read stock=1 before either writes stock=0; show why two orders may reserve one item.",
+            "practicalExercise": "Create schedules for bank transfers and stock reservations; mark conflicts and explain possible final states.",
+            "commonMistakes": [
+              "Memorising the name of schedules, conflicts and anomalies without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of schedules, conflicts and anomalies without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain schedules, conflicts and anomalies, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-concurrent-transaction-schedules.svg",
+              "title": "Transactions interleave reads and writes on shared records",
+              "description": "Separate transaction lanes show operation order on the same inventory item and how conflicting writes alter the outcome.",
+              "kind": "timeline",
+              "labels": [
+                "T1 reads stock",
+                "T2 reads stock",
+                "T1 writes stock",
+                "T2 writes stock"
+              ],
+              "secondaryLabels": [],
+              "caption": "Conflict analysis starts with operations on the same data item.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Conflict Serializability and Precedence Graphs",
+            "s": "Build a precedence graph from conflicting operations and use cycles to decide whether a schedule is conflict-serializable.",
+            "summary": "Build a precedence graph from conflicting operations and use cycles to decide whether a schedule is conflict-serializable.",
+            "objectives": [
+              "Explain conflict serializability and precedence graphs using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A directed edge Ti → Tj requires Ti to precede Tj",
+              "Acyclic precedence graphs admit a serial order",
+              "A directed cycle proves the schedule is not conflict-serializable"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that conflict serializability and precedence graphs is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A schedule creates T1→T2 on one item and T2→T1 on another; the cycle proves it is not conflict-serializable.",
+            "practicalExercise": "Complete precedence graphs for four schedules and write a serial order for every acyclic graph.",
+            "commonMistakes": [
+              "Memorising the name of conflict serializability and precedence graphs without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of conflict serializability and precedence graphs without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain conflict serializability and precedence graphs, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-precedence-graph-cycle.svg",
+              "title": "A precedence graph captures required transaction order",
+              "description": "Transactions are nodes and conflict order is directed edges; the displayed cycle makes the schedule non-serializable by conflict equivalence.",
+              "kind": "graph",
+              "labels": [
+                "T1",
+                "T2",
+                "T3",
+                "Cycle detected"
+              ],
+              "secondaryLabels": [],
+              "caption": "A directed cycle is the decisive warning.",
+              "edges": [
+                "0-1",
+                "1-2",
+                "2-3"
+              ]
+            }
+          },
+          {
+            "t": "Predicate Conflicts and Serializable Snapshot Isolation",
+            "s": "Explain why row-level locks may not protect range-based business rules and how serializable systems detect dangerous dependency patterns.",
+            "summary": "Explain why row-level locks may not protect range-based business rules and how serializable systems detect dangerous dependency patterns.",
+            "objectives": [
+              "Explain predicate conflicts and serializable snapshot isolation using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A predicate describes a set of rows, including rows not yet present",
+              "A phantom enters a previously evaluated predicate result",
+              "Serializable Snapshot Isolation tracks dangerous dependencies and may abort a transaction"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that predicate conflicts and serializable snapshot isolation is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Two doctors each see no appointment in a time slot and then both insert one; explain why locking only returned rows is insufficient.",
+            "practicalExercise": "Reproduce a write-skew or overlapping-booking scenario under a practice DBMS and document a serializable retry.",
+            "commonMistakes": [
+              "Memorising the name of predicate conflicts and serializable snapshot isolation without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of predicate conflicts and serializable snapshot isolation without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain predicate conflicts and serializable snapshot isolation, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-predicate-conflict-and-ssi.svg",
+              "title": "Predicate conflicts can occur even when two transactions find no matching row",
+              "description": "Two sessions evaluate the same time-range predicate then insert overlapping bookings; a dependency detector identifies the dangerous pattern.",
+              "kind": "timeline",
+              "labels": [
+                "T1 checks empty range",
+                "T2 checks empty range",
+                "T1 inserts booking",
+                "T2 must retry"
+              ],
+              "secondaryLabels": [],
+              "caption": "Protect the rule over the range, not only the rows already found.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Optimistic Concurrency, Retries and Idempotency",
+            "s": "Compare optimistic and pessimistic concurrency approaches and design retry-safe operations that do not duplicate external effects.",
+            "summary": "Compare optimistic and pessimistic concurrency approaches and design retry-safe operations that do not duplicate external effects.",
+            "objectives": [
+              "Explain optimistic concurrency, retries and idempotency using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Version columns detect stale client updates",
+              "Conditional updates compare the expected version at write time",
+              "Idempotency keys make retries safe for repeated commands"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that optimistic concurrency, retries and idempotency is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "An operator edits stock version 12 while another transaction commits version 13; the stale update changes no row and forces a reload.",
+            "practicalExercise": "Implement version-checked updates with two concurrent editors and add an idempotency key to a payment-like command.",
+            "commonMistakes": [
+              "Memorising the name of optimistic concurrency, retries and idempotency without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of optimistic concurrency, retries and idempotency without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain optimistic concurrency, retries and idempotency, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-optimistic-concurrency-retry.svg",
+              "title": "Optimistic updates validate the expected version before commit",
+              "description": "A client reads a version, attempts a conditional write, checks whether one row changed and either commits or reloads with fresh state.",
+              "kind": "flow",
+              "labels": [
+                "Read version",
+                "Conditional update",
+                "Version matches?",
+                "Commit or reload"
+              ],
+              "secondaryLabels": [],
+              "caption": "Use bounded retries and make non-database side effects idempotent.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Database Security, Privacy and Governance",
+        "purpose": "Extend role management into a practical security model covering data sensitivity, secure transport, row-level isolation, audit evidence and responsible data lifecycle controls.",
+        "concepts": [
+          "data classification and threat modelling",
+          "credentials and encryption",
+          "row-level and column-level security",
+          "privacy, retention and governance"
+        ],
+        "activities": "Design database security controls for a multi-tenant support system and test that one tenant cannot read another tenant's rows.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Create a database threat model and classify sensitive data.",
+          "Explain authentication, authorization, encryption in transit and encryption at rest.",
+          "Apply row-level security and tenant isolation without bypassing policies accidentally.",
+          "Define retention, masking, audit and deletion controls for sensitive information."
+        ],
+        "lessons": [
+          {
+            "t": "Threat Modelling and Data Classification",
+            "s": "Identify database assets, actors, trust boundaries and threats, then classify data by confidentiality and business impact.",
+            "summary": "Identify database assets, actors, trust boundaries and threats, then classify data by confidentiality and business impact.",
+            "objectives": [
+              "Explain threat modelling and data classification using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A threat model maps assets, actors, boundaries and abuse paths",
+              "Data classification determines required handling controls",
+              "Preventive and detective controls produce different evidence"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that threat modelling and data classification is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A support analyst needs customer contact details but must not see authentication tokens or full payment credentials.",
+            "practicalExercise": "Produce a threat model for a multi-tenant support database with assets, actors, abuse cases and mitigations.",
+            "commonMistakes": [
+              "Memorising the name of threat modelling and data classification without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of threat modelling and data classification without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain threat modelling and data classification, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-database-threat-and-data-classification.svg",
+              "title": "Data classification guides controls applied to database assets",
+              "description": "Assets of different sensitivity map to access, encryption, audit and retention controls across the database trust boundary.",
+              "kind": "matrix",
+              "labels": [
+                "Public catalogue",
+                "Customer contact data",
+                "Payment references",
+                "Authentication secrets"
+              ],
+              "secondaryLabels": [
+                "Basic controls",
+                "Role controls",
+                "Restricted access",
+                "Never log in clear text"
+              ],
+              "caption": "Classify fields before deciding how they may be stored or exposed.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Authentication, Secrets and Encryption",
+            "s": "Explain credential handling and database transport security, and distinguish encryption in transit from encryption at rest.",
+            "summary": "Explain credential handling and database transport security, and distinguish encryption in transit from encryption at rest.",
+            "objectives": [
+              "Explain authentication, secrets and encryption using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "TLS protects data in transit between client and server",
+              "Storage encryption protects database files or media",
+              "Secret management controls credential creation, access, rotation and revocation"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that authentication, secrets and encryption is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A production API reads a password from a secret store, validates the server certificate and connects with a role that cannot alter schemas.",
+            "practicalExercise": "Write a deployment checklist for TLS verification, credential storage, rotation, revocation and least-privilege roles.",
+            "commonMistakes": [
+              "Memorising the name of authentication, secrets and encryption without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of authentication, secrets and encryption without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain authentication, secrets and encryption, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-database-security-layers.svg",
+              "title": "Database security uses layered controls around identity, transport and storage",
+              "description": "The stack shows identity and secret controls, encrypted transport, database authorization, protected storage and monitored audit evidence.",
+              "kind": "layers",
+              "labels": [
+                "Identity and secrets",
+                "TLS transport",
+                "Database privileges",
+                "Encrypted storage",
+                "Audit monitoring"
+              ],
+              "secondaryLabels": [],
+              "caption": "No single layer replaces the others.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Row-Level Security and Tenant Isolation",
+            "s": "Apply row-level policies and controlled views to isolate tenants, and test policy behaviour under the real application role.",
+            "summary": "Apply row-level policies and controlled views to isolate tenants, and test policy behaviour under the real application role.",
+            "objectives": [
+              "Explain row-level security and tenant isolation using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Row-level policies filter or validate rows",
+              "Tenant identity must come from a trusted server-side context",
+              "Owners and bypass roles may behave differently from restricted application roles"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that row-level security and tenant isolation is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Tenant A requests an order belonging to Tenant B; the policy returns no row and rejects attempts to move records across tenants.",
+            "practicalExercise": "Build a two-tenant test and prove neither tenant can read or modify the other's records.",
+            "commonMistakes": [
+              "Memorising the name of row-level security and tenant isolation without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of row-level security and tenant isolation without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain row-level security and tenant isolation, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-row-level-tenant-isolation.svg",
+              "title": "Row-level policies restrict each tenant to its own rows",
+              "description": "Two tenant sessions query one physical table; a policy exposes only rows matching the trusted tenant context.",
+              "kind": "matrix",
+              "labels": [
+                "Tenant A session",
+                "Tenant B session",
+                "Shared orders table",
+                "Filtered visible rows"
+              ],
+              "secondaryLabels": [
+                "Orders A1 and A2",
+                "Orders B1 and B2"
+              ],
+              "caption": "Test policies as the actual application role.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Privacy, Retention and Audit Governance",
+            "s": "Define purpose, retention, access review and deletion controls for personal data while preserving required operational evidence.",
+            "summary": "Define purpose, retention, access review and deletion controls for personal data while preserving required operational evidence.",
+            "objectives": [
+              "Explain privacy, retention and audit governance using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Data minimisation limits collection and retention to a stated purpose",
+              "Retention schedules cover source tables, logs, exports and derived copies",
+              "Lineage identifies where sensitive data has been copied"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that privacy, retention and audit governance is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A customer requests account closure; access is disabled and data is removed or anonymised under policy without retaining unnecessary personal content in logs.",
+            "practicalExercise": "Create a data inventory and retention matrix for five customer fields, including backups and analytics exports.",
+            "commonMistakes": [
+              "Memorising the name of privacy, retention and audit governance without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of privacy, retention and audit governance without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain privacy, retention and audit governance, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-data-privacy-retention-lifecycle.svg",
+              "title": "Personal data follows an explicit use, retention and disposal lifecycle",
+              "description": "Data is collected for a stated purpose, restricted to authorized use, reviewed against retention rules and deleted or anonymised under policy.",
+              "kind": "flow",
+              "labels": [
+                "Collect for purpose",
+                "Restrict and use",
+                "Review retention",
+                "Delete or anonymise"
+              ],
+              "secondaryLabels": [],
+              "caption": "A lifecycle policy must cover copies, exports and logs.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Database Administration and Observability",
+        "purpose": "Introduce repeatable database operations: configuration, workload observation, maintenance, capacity planning and incident response.",
+        "concepts": [
+          "database instance and configuration",
+          "monitoring and system statistics",
+          "vacuum, analyze and maintenance",
+          "capacity and incident runbooks"
+        ],
+        "activities": "Operate a practice database through a daily health review, a slow-query investigation, routine maintenance and a simulated connection incident.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 300,
+        "objectives": [
+          "Describe a safe baseline for creating and configuring a database instance.",
+          "Use system views and statistics to investigate sessions, locks and workload behaviour.",
+          "Explain VACUUM, ANALYZE, autovacuum and index maintenance.",
+          "Write incident runbooks for common availability and performance symptoms."
+        ],
+        "lessons": [
+          {
+            "t": "Database Instance, Cluster and Configuration",
+            "s": "Distinguish a server process, cluster, database and schema, and identify configuration choices that should be documented.",
+            "summary": "Distinguish a server process, cluster, database and schema, and identify configuration choices that should be documented.",
+            "objectives": [
+              "Explain database instance, cluster and configuration using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A cluster contains managed database storage and configuration",
+              "A database and schema are distinct logical boundaries",
+              "Some parameters reload while others require restart"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that database instance, cluster and configuration is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A PostgreSQL cluster contains separate databases for development and reporting, with schemas inside each database.",
+            "practicalExercise": "Create an instance inventory and safe baseline for connections, memory, logging and backups.",
+            "commonMistakes": [
+              "Memorising the name of database instance, cluster and configuration without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of database instance, cluster and configuration without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain database instance, cluster and configuration, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-database-cluster-hierarchy.svg",
+              "title": "Database objects sit inside a cluster and server environment",
+              "description": "The hierarchy runs from server instance to cluster, database, schema, tables and indexes.",
+              "kind": "hierarchy",
+              "labels": [
+                "Database server",
+                "Cluster",
+                "Database",
+                "Schema",
+                "Tables and indexes"
+              ],
+              "secondaryLabels": [],
+              "caption": "Identify the correct level before changing or backing up an object.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Monitoring Sessions, Locks and Workload",
+            "s": "Use activity, wait-event and statistics views to identify busy queries, blocked sessions and connection pressure.",
+            "summary": "Use activity, wait-event and statistics views to identify busy queries, blocked sessions and connection pressure.",
+            "objectives": [
+              "Explain monitoring sessions, locks and workload using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Activity views show current backend and statement state",
+              "Wait events identify resources a session is waiting for",
+              "Aggregated statistics provide evidence about workload behaviour"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that monitoring sessions, locks and workload is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A report waits behind an update left in an open transaction; learners identify the blocking session rather than tuning the waiting query.",
+            "practicalExercise": "Capture a monitoring snapshot during a test workload and diagnose one active query, one wait and one lock dependency.",
+            "commonMistakes": [
+              "Memorising the name of monitoring sessions, locks and workload without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of monitoring sessions, locks and workload without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain monitoring sessions, locks and workload, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-database-observability-map.svg",
+              "title": "Monitoring connects sessions, waits, query statistics and storage health",
+              "description": "The map groups live sessions, lock waits, query statistics, buffer activity and storage indicators as related evidence.",
+              "kind": "graph",
+              "labels": [
+                "Sessions",
+                "Wait events",
+                "Locks",
+                "Query statistics"
+              ],
+              "secondaryLabels": [],
+              "caption": "Combine multiple signals before diagnosing performance.",
+              "edges": [
+                "0-1",
+                "1-2",
+                "2-3"
+              ]
+            }
+          },
+          {
+            "t": "VACUUM, ANALYZE and Routine Maintenance",
+            "s": "Explain MVCC dead tuples, vacuum cleanup, planner statistics and the purpose of routine maintenance.",
+            "summary": "Explain MVCC dead tuples, vacuum cleanup, planner statistics and the purpose of routine maintenance.",
+            "objectives": [
+              "Explain vacuum, analyze and routine maintenance using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Updates and deletes can leave obsolete row versions",
+              "VACUUM cleans versions that are no longer needed and maintains visibility information",
+              "ANALYZE refreshes statistics used by the planner"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that vacuum, analyze and routine maintenance is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A frequently updated order-status table accumulates obsolete versions; the lesson explains reusable space and why it may not immediately return to the operating system.",
+            "practicalExercise": "Run controlled update/delete operations, inspect statistics before and after ANALYZE and explain autovacuum thresholds.",
+            "commonMistakes": [
+              "Memorising the name of vacuum, analyze and routine maintenance without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of vacuum, analyze and routine maintenance without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain vacuum, analyze and routine maintenance, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-vacuum-analyze-maintenance.svg",
+              "title": "Routine maintenance cleans obsolete versions and refreshes planner statistics",
+              "description": "Data changes create obsolete versions, VACUUM performs safe cleanup and ANALYZE updates statistics for planning.",
+              "kind": "cycle",
+              "labels": [
+                "Rows updated",
+                "Old versions remain",
+                "VACUUM cleans",
+                "ANALYZE refreshes"
+              ],
+              "secondaryLabels": [],
+              "caption": "Maintenance depends on transaction visibility and workload patterns.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Capacity, Incidents and Operational Runbooks",
+            "s": "Build a runbook for connection exhaustion, disk pressure, blocking, slow queries and recovery verification.",
+            "summary": "Build a runbook for connection exhaustion, disk pressure, blocking, slow queries and recovery verification.",
+            "objectives": [
+              "Explain capacity, incidents and operational runbooks using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Capacity signals include connections, disk, memory and replication lag",
+              "Runbooks move from symptoms to evidence and controlled action",
+              "Every recovery procedure ends with verification and documentation"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that capacity, incidents and operational runbooks is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A database volume approaches capacity while a report query generates temporary files; the runbook distinguishes emergency containment from the permanent fix.",
+            "practicalExercise": "Write runbooks for connection exhaustion and a blocked transaction, including evidence, action, rollback and verification.",
+            "commonMistakes": [
+              "Memorising the name of capacity, incidents and operational runbooks without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of capacity, incidents and operational runbooks without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain capacity, incidents and operational runbooks, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-database-incident-runbook.svg",
+              "title": "An incident runbook collects evidence before a controlled response",
+              "description": "The path identifies a symptom, gathers logs and metrics, chooses a safe action, verifies the result and records prevention work.",
+              "kind": "flow",
+              "labels": [
+                "Incident symptom",
+                "Collect evidence",
+                "Choose safe action",
+                "Verify and document"
+              ],
+              "secondaryLabels": [],
+              "caption": "Never skip verification after a recovery action.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Distributed Databases and Scaling",
+        "purpose": "Build a practical mental model of distributed storage and coordination, separating partitioning, replication, consistency and distributed transactions.",
+        "concepts": [
+          "partitioning, sharding and replication",
+          "consistency and quorum",
+          "distributed transactions and two-phase commit",
+          "routing, rebalancing and hot partitions"
+        ],
+        "activities": "Design a two-shard order dataset, choose a replication policy and trace a node failure and a cross-shard transfer.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 300,
+        "objectives": [
+          "Distinguish table partitioning, sharding and replication.",
+          "Explain consistency, availability and partition tolerance in failure scenarios.",
+          "Describe quorum and consensus as coordination tools.",
+          "Trace a distributed transaction and identify cross-shard coordination cost."
+        ],
+        "lessons": [
+          {
+            "t": "Partitioning, Sharding and Replication",
+            "s": "Compare how data is divided, placed and copied, and select the mechanism that addresses a scaling or availability problem.",
+            "summary": "Compare how data is divided, placed and copied, and select the mechanism that addresses a scaling or availability problem.",
+            "objectives": [
+              "Explain partitioning, sharding and replication using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Partitioning divides a logical dataset into pieces",
+              "Sharding places partitions on separate nodes",
+              "Replication maintains additional copies of data"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that partitioning, sharding and replication is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A retailer partitions orders by month for maintenance and distributes customer ranges across nodes to spread writes.",
+            "practicalExercise": "Draw a placement plan for a large order table and state which problem partitioning, sharding and replication each address.",
+            "commonMistakes": [
+              "Memorising the name of partitioning, sharding and replication without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of partitioning, sharding and replication without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain partitioning, sharding and replication, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-partition-shard-replica.svg",
+              "title": "Partitioning, sharding and replication solve different placement problems",
+              "description": "The comparison shows one table split into partitions, partitions distributed across nodes and a shard copied to a replica.",
+              "kind": "comparison",
+              "labels": [
+                "One database",
+                "Monthly partitions",
+                "Shard A on node 1"
+              ],
+              "secondaryLabels": [
+                "Shard B on node 2",
+                "Primary copy",
+                "Replica copy"
+              ],
+              "caption": "Do not treat splitting, distributing and copying as the same operation.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Consistency Models, Quorums and Failure",
+            "s": "Explain strong and eventual consistency and use a quorum example to reason about read and write acknowledgement during node failure.",
+            "summary": "Explain strong and eventual consistency and use a quorum example to reason about read and write acknowledgement during node failure.",
+            "objectives": [
+              "Explain consistency models, quorums and failure using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Consistency models define when changes become visible",
+              "A quorum requires a subset of replicas to acknowledge an operation",
+              "A network partition separates nodes that cannot coordinate normally"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that consistency models, quorums and failure is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A profile update reaches two of three replicas while one node is unreachable; compare quorum and stale reads.",
+            "practicalExercise": "Calculate majority quorums for three and five nodes and explain behaviour under two network partitions.",
+            "commonMistakes": [
+              "Memorising the name of consistency models, quorums and failure without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of consistency models, quorums and failure without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain consistency models, quorums and failure, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-replica-quorum-consistency.svg",
+              "title": "Quorum rules determine which replica acknowledgements are sufficient",
+              "description": "Three replicas receive a write; the diagram distinguishes majority acknowledgements, an isolated stale replica and a network partition.",
+              "kind": "matrix",
+              "labels": [
+                "Replica A",
+                "Replica B",
+                "Replica C",
+                "Client"
+              ],
+              "secondaryLabels": [
+                "Write accepted",
+                "Write accepted",
+                "Partitioned",
+                "Quorum reached"
+              ],
+              "caption": "State the consistency guarantee and failure scenario together.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Distributed Transactions and Two-Phase Commit",
+            "s": "Trace a transaction that touches multiple participants and explain prepare, commit, coordinator failure and operational cost.",
+            "summary": "Trace a transaction that touches multiple participants and explain prepare, commit, coordinator failure and operational cost.",
+            "objectives": [
+              "Explain distributed transactions and two-phase commit using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Participants vote during prepare",
+              "The coordinator persists one commit or abort decision",
+              "Prepared transactions can retain locks while waiting for a final decision"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that distributed transactions and two-phase commit is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A transfer debits an account on shard A and credits an account on shard B; trace what happens if one shard votes no or the coordinator fails.",
+            "practicalExercise": "Draw the two-phase commit message sequence for three participants and label failure and recovery points.",
+            "commonMistakes": [
+              "Memorising the name of distributed transactions and two-phase commit without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of distributed transactions and two-phase commit without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain distributed transactions and two-phase commit, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-two-phase-commit-sequence.svg",
+              "title": "Two-phase commit coordinates a prepare vote followed by a final decision",
+              "description": "The coordinator collects participant prepare votes, persists a global decision and notifies each participant to commit or abort.",
+              "kind": "timeline",
+              "labels": [
+                "Begin transaction",
+                "Prepare participants",
+                "Record decision",
+                "Commit or abort"
+              ],
+              "secondaryLabels": [],
+              "caption": "Distributed atomicity requires durable coordination.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Routing, Rebalancing and Hot Partitions",
+            "s": "Design shard keys and routing rules, detect hot partitions, and explain the operational steps needed to rebalance data safely.",
+            "summary": "Design shard keys and routing rules, detect hot partitions, and explain the operational steps needed to rebalance data safely.",
+            "objectives": [
+              "Explain routing, rebalancing and hot partitions using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A shard key maps records and requests to nodes",
+              "Hot keys concentrate traffic even when row counts appear balanced",
+              "Rebalancing copies data, catches up writes, verifies placement and changes routing"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that routing, rebalancing and hot partitions is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A celebrity customer generates many writes; learners evaluate why hashing only by customer_id may still concentrate load.",
+            "practicalExercise": "Create a shard-key decision record with locality, hot-key risk and a safe rebalance plan.",
+            "commonMistakes": [
+              "Memorising the name of routing, rebalancing and hot partitions without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of routing, rebalancing and hot partitions without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain routing, rebalancing and hot partitions, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-shard-routing-rebalance.svg",
+              "title": "Shard routing locates data and rebalancing changes placement safely",
+              "description": "Requests route by shard key; unhealthy placement is corrected through copying, catch-up, verification and a controlled routing cutover.",
+              "kind": "flow",
+              "labels": [
+                "Extract shard key",
+                "Route to shard",
+                "Copy and catch up",
+                "Verify and cut over"
+              ],
+              "secondaryLabels": [],
+              "caption": "Plan data movement and routing consistency before scaling.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Schema Evolution and Migration Lifecycle",
+        "purpose": "Teach safe database change as a versioned production process, including compatibility, data backfills, migration testing and deployment sequencing.",
+        "concepts": [
+          "migration versioning and ordering",
+          "expand-migrate-contract",
+          "backfills and compatibility",
+          "migration tests and production release controls"
+        ],
+        "activities": "Plan a production-safe change that replaces a legacy customer field while old and new application versions run concurrently.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 240,
+        "objectives": [
+          "Represent schema changes as versioned and reviewable migration files.",
+          "Use expand-migrate-contract for rolling application deployments.",
+          "Test migrations against realistic data and measure lock and rewrite risks.",
+          "Choose rollback or roll-forward procedures and detect schema drift."
+        ],
+        "lessons": [
+          {
+            "t": "Versioned Schema Migrations",
+            "s": "Explain why schema changes need ordering, review and repeatability, and build a migration history for a small application.",
+            "summary": "Explain why schema changes need ordering, review and repeatability, and build a migration history for a small application.",
+            "objectives": [
+              "Explain versioned schema migrations using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A migration records a versioned schema or data change",
+              "A migration history table records applied versions",
+              "Schema drift occurs when actual and expected structures diverge"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that versioned schema migrations is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Add preferred_name to Customer using a migration and confirm a new environment reaches the same schema by applying the full history.",
+            "practicalExercise": "Write two ordered migrations, apply them to clean and populated databases and compare the resulting schema.",
+            "commonMistakes": [
+              "Memorising the name of versioned schema migrations without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of versioned schema migrations without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain versioned schema migrations, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-versioned-migration-history.svg",
+              "title": "Schema migrations create a recorded sequence of database versions",
+              "description": "Ordered migration files are applied to a database and a history table records every successful version.",
+              "kind": "timeline",
+              "labels": [
+                "Migration 001",
+                "Migration 002",
+                "Migration 003",
+                "Current schema"
+              ],
+              "secondaryLabels": [],
+              "caption": "The same migration sequence should build every environment consistently.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Expand-Migrate-Contract and Backfills",
+            "s": "Use compatibility-first schema changes so old and new application versions can coexist while data is copied or transformed.",
+            "summary": "Use compatibility-first schema changes so old and new application versions can coexist while data is copied or transformed.",
+            "objectives": [
+              "Explain expand-migrate-contract and backfills using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Expand adds the new representation without deleting the old one",
+              "Backfills populate new fields in bounded, resumable batches",
+              "Contract removes old fields only after all consumers migrate"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that expand-migrate-contract and backfills is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Replace full_name with given_name and family_name while two application versions are serving traffic.",
+            "practicalExercise": "Write an expand-migrate-contract plan with deployment order, backfill checkpoints, validation queries and drop criteria.",
+            "commonMistakes": [
+              "Memorising the name of expand-migrate-contract and backfills without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of expand-migrate-contract and backfills without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain expand-migrate-contract and backfills, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-expand-migrate-contract.svg",
+              "title": "Expand, migrate and contract separates compatible schema-change stages",
+              "description": "The process adds a new field, supports old and new code, backfills and validates data, then removes the legacy representation.",
+              "kind": "flow",
+              "labels": [
+                "Expand schema",
+                "Deploy compatible code",
+                "Backfill and verify",
+                "Contract old schema"
+              ],
+              "secondaryLabels": [],
+              "caption": "Compatibility is preserved across the entire release window.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Migration Testing, Rollback and Roll-Forward",
+            "s": "Test schema changes on representative data, examine lock and rewrite risks, and plan recovery that does not rely on wishful reversal.",
+            "summary": "Test schema changes on representative data, examine lock and rewrite risks, and plan recovery that does not rely on wishful reversal.",
+            "objectives": [
+              "Explain migration testing, rollback and roll-forward using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Tests must include populated and empty schemas",
+              "DDL may take locks or rewrite large tables",
+              "Roll-forward may be safer when new data cannot be reversed"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that migration testing, rollback and roll-forward is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Adding a NOT NULL field to a large table requires a staged backfill and validation rather than assuming the DDL is instantaneous.",
+            "practicalExercise": "Create migration tests for clean, populated, interrupted and post-migration states; document recovery options.",
+            "commonMistakes": [
+              "Memorising the name of migration testing, rollback and roll-forward without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of migration testing, rollback and roll-forward without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain migration testing, rollback and roll-forward, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-migration-validation-and-recovery.svg",
+              "title": "A migration must pass structure, data, locking and recovery checks",
+              "description": "Validation checks schema state, representative data, lock impact, failure handling and post-change invariants.",
+              "kind": "flow",
+              "labels": [
+                "Clean-schema test",
+                "Populated-data test",
+                "Lock and runtime check",
+                "Recovery rehearsal"
+              ],
+              "secondaryLabels": [],
+              "caption": "Prove both the forward change and the recovery plan.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Zero-Downtime Releases and Schema Governance",
+            "s": "Coordinate application releases, feature flags, compatibility windows and schema deprecation so changes remain controlled.",
+            "summary": "Coordinate application releases, feature flags, compatibility windows and schema deprecation so changes remain controlled.",
+            "objectives": [
+              "Explain zero-downtime releases and schema governance using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Rolling deployments run old and new application versions together",
+              "Feature flags control transition behaviour",
+              "Schema owners define compatibility, monitoring and removal criteria"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that zero-downtime releases and schema governance is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A new service version writes a new address structure while an older version is still serving requests; both remain compatible until rollout completes.",
+            "practicalExercise": "Create a release plan with deployment order, feature flags, monitoring signals, owner and legacy-column removal criteria.",
+            "commonMistakes": [
+              "Memorising the name of zero-downtime releases and schema governance without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of zero-downtime releases and schema governance without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain zero-downtime releases and schema governance, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-zero-downtime-schema-release.svg",
+              "title": "A zero-downtime schema release coordinates application versions and contract timing",
+              "description": "The sequence shows expansion, compatible deployment, adoption monitoring and delayed removal until every consumer has migrated.",
+              "kind": "timeline",
+              "labels": [
+                "Expand",
+                "Roll out compatible code",
+                "Monitor adoption",
+                "Contract after proof"
+              ],
+              "secondaryLabels": [],
+              "caption": "Schema retirement is an evidence-based release decision.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Capstone Project",
+        "purpose": "Design, implement, secure, operate and defend a complete database for a realistic application using relational, transactional and operational skills.",
+        "concepts": [
+          "requirements and data modelling",
+          "schema implementation and constraints",
+          "workload and transaction testing",
+          "security and operational readiness",
+          "performance evidence and design defence"
+        ],
+        "activities": "Deliver a working training-centre or order-management database with schema scripts, migrations, sample data, workload queries, role tests, backup verification and a measured performance report.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 720,
+        "objectives": [
+          "Convert a written domain brief into requirements, ER diagrams and a justified relational schema.",
+          "Implement keys, constraints, migrations and realistic sample data.",
+          "Build a representative workload and validate transaction behaviour.",
+          "Apply roles, connection management, backup and monitoring controls.",
+          "Tune the workload using plans and measurements, then defend design trade-offs."
+        ],
+        "lessons": [
+          {
+            "t": "Model a Real Domain",
+            "s": "Turn a written brief into a domain model, relationship diagram, candidate keys and an initial normalised schema.",
+            "summary": "Turn a written brief into a domain model, relationship diagram, candidate keys and an initial normalised schema.",
+            "objectives": [
+              "Explain model a real domain using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Requirements reveal entities, events and business rules",
+              "The grain defines what one row represents",
+              "Keys and cardinality express identity and relationship rules"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that model a real domain is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Model a training centre with learners, instructors, course runs, enrolments, payments and certificates; define each table's row meaning.",
+            "practicalExercise": "Submit a requirements table, ER diagram, proposed relations, key choices and assumptions for stakeholder confirmation.",
+            "commonMistakes": [
+              "Memorising the name of model a real domain without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of model a real domain without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain model a real domain, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-capstone-requirements-to-data-model.svg",
+              "title": "A domain brief is translated into entities, relationships and a relational model",
+              "description": "The project moves from business statements to entities, a relationship diagram, key decisions and a validated initial schema.",
+              "kind": "flow",
+              "labels": [
+                "Business brief",
+                "Entities and attributes",
+                "Relationships and keys",
+                "Relational schema"
+              ],
+              "secondaryLabels": [],
+              "caption": "The schema must be justified by requirements rather than screen layout.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Build the Schema and Enforce Integrity",
+            "s": "Implement the approved schema using versioned DDL, keys, constraints and an initial migration.",
+            "summary": "Implement the approved schema using versioned DDL, keys, constraints and an initial migration.",
+            "objectives": [
+              "Explain build the schema and enforce integrity using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "DDL creates database objects and rules",
+              "Constraints encode business invariants at the data boundary",
+              "Migration ordering respects dependencies"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that build the schema and enforce integrity is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "Implement Learner, Course, CourseRun and Enrolment with keys, fee and status constraints, creating objects in dependency order.",
+            "practicalExercise": "Commit schema and migration files; provide one successful insert and one rejected insert for every important invariant.",
+            "commonMistakes": [
+              "Memorising the name of build the schema and enforce integrity without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of build the schema and enforce integrity without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain build the schema and enforce integrity, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-capstone-schema-integrity.svg",
+              "title": "The implementation turns a logical model into enforced database rules",
+              "description": "The diagram maps relations to DDL, keys and constraints, followed by migration execution and invalid-data rejection tests.",
+              "kind": "flow",
+              "labels": [
+                "Approved model",
+                "DDL and migrations",
+                "Keys and constraints",
+                "Integrity tests"
+              ],
+              "secondaryLabels": [],
+              "caption": "The database must enforce the invariants from the design.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Load Data and Implement the Workload",
+            "s": "Load representative data and implement core reads and writes with transaction boundaries and automated checks.",
+            "summary": "Load representative data and implement core reads and writes with transaction boundaries and automated checks.",
+            "objectives": [
+              "Explain load data and implement the workload using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Parent rows load before dependent rows",
+              "Reproducible seed data enables repeatable tests",
+              "Business operations should use transaction boundaries that match their invariants"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that load data and implement the workload is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "An enrolment transaction checks seat availability, creates an enrolment and updates the seat count without allowing two concurrent sessions to reserve the final seat.",
+            "practicalExercise": "Load reproducible data, run workload scripts and provide evidence for success, invalid operations and rollback.",
+            "commonMistakes": [
+              "Memorising the name of load data and implement the workload without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of load data and implement the workload without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain load data and implement the workload, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-capstone-data-load-workload.svg",
+              "title": "The capstone load proceeds through parent rows, child rows and validation",
+              "description": "Deterministic data generation, dependency-ordered loading and integrity checks precede the representative application workload.",
+              "kind": "flow",
+              "labels": [
+                "Generate repeatable data",
+                "Load parent rows",
+                "Load dependent rows",
+                "Validate workload"
+              ],
+              "secondaryLabels": [],
+              "caption": "A successful import proves relationships and counts, not just completion.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Secure and Operate the Database",
+            "s": "Create application roles, protect sensitive data, control connections, verify backups and monitor operational health.",
+            "summary": "Create application roles, protect sensitive data, control connections, verify backups and monitor operational health.",
+            "objectives": [
+              "Explain secure and operate the database using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Object ownership differs from application privileges",
+              "Least-privilege roles separate writing and reporting capabilities",
+              "A backup is proven only by a verified restore"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that secure and operate the database is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "The application role can create orders but cannot alter tables; reporting can read an approved view; migrations use a separate owner role.",
+            "practicalExercise": "Submit grants, a permission test matrix, backup and restore evidence, and a short operational health report.",
+            "commonMistakes": [
+              "Memorising the name of secure and operate the database without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of secure and operate the database without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain secure and operate the database, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-capstone-security-operations.svg",
+              "title": "The operational design separates ownership, application access and recovery",
+              "description": "The deployment identifies the schema owner, restricted application and reporting roles, protected backup destination and monitoring evidence.",
+              "kind": "architecture",
+              "labels": [
+                "Schema owner",
+                "Application role",
+                "Reporting role",
+                "Backup target",
+                "Monitoring"
+              ],
+              "secondaryLabels": [],
+              "caption": "Operational readiness includes access tests and a proven restore.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Tune and Defend the Design",
+            "s": "Measure the stated workload, inspect query plans, create only justified indexes and defend the final architecture with evidence.",
+            "summary": "Measure the stated workload, inspect query plans, create only justified indexes and defend the final architecture with evidence.",
+            "objectives": [
+              "Explain tune and defend the design using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "A baseline captures the initial workload performance",
+              "Query plans reveal operators and estimated work",
+              "Index decisions trade read speed against write and storage costs"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that tune and defend the design is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A composite index improves enrolment lookups but increases insert cost; the report explains whether the workload justifies it.",
+            "practicalExercise": "Submit schema and migrations, tests, access matrix, restore proof, query plans, benchmark table and design defence.",
+            "commonMistakes": [
+              "Memorising the name of tune and defend the design without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of tune and defend the design without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain tune and defend the design, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "05-capstone-performance-defence.svg",
+              "title": "The final design is defended by measured performance and explicit trade-offs",
+              "description": "Baseline and tuned plans are compared alongside read benefit, write cost, storage cost and the decision to keep or revert.",
+              "kind": "comparison",
+              "labels": [
+                "Baseline plan",
+                "Measured bottleneck",
+                "Tuned plan"
+              ],
+              "secondaryLabels": [
+                "Read benefit",
+                "Write and storage cost",
+                "Keep or revert"
+              ],
+              "caption": "A performance claim must include the workload and the cost of the change.",
+              "edges": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Final Assessment and Next Steps",
+        "purpose": "Verify the learner's ability to reason about database behaviour, design a sound schema, secure it, investigate performance and choose a sensible next learning path.",
+        "concepts": [
+          "outcome-based self-assessment",
+          "written and practical assessment",
+          "integrated database case analysis",
+          "professional pathways and portfolio evidence"
+        ],
+        "activities": "Complete a readiness checklist, a timed written and practical assessment, and an integrated database case before choosing the next specialisation.",
+        "difficulty": "advanced",
+        "estimatedMinutes": 300,
+        "objectives": [
+          "Audit mastery against every course outcome and identify gaps.",
+          "Complete a timed assessment covering concepts, SQL interpretation and applied reasoning.",
+          "Solve an integrated case involving modelling, integrity, concurrency, security and recovery.",
+          "Select a next specialisation using demonstrated strengths and a concrete portfolio plan."
+        ],
+        "lessons": [
+          {
+            "t": "Consolidated Self-Assessment",
+            "s": "Review every course outcome, classify evidence of mastery and create a targeted remediation plan.",
+            "summary": "Review every course outcome, classify evidence of mastery and create a targeted remediation plan.",
+            "objectives": [
+              "Explain consolidated self-assessment using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Competency evidence is an artefact or performance demonstrating a skill",
+              "A mastery gap is an outcome not yet explained or performed reliably",
+              "A remediation plan defines practice and a test of improvement"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that consolidated self-assessment is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A learner can explain ACID but has not reproduced an isolation anomaly; conceptual confidence and practical evidence must be assessed separately.",
+            "practicalExercise": "Complete an outcome matrix with evidence, confidence, gaps and a practical test for improvement.",
+            "commonMistakes": [
+              "Memorising the name of consolidated self-assessment without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of consolidated self-assessment without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain consolidated self-assessment, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "01-dbms-outcome-mastery-map.svg",
+              "title": "Course outcomes map to concrete evidence and remaining gaps",
+              "description": "The matrix connects modelling, storage, query, indexing, transactions, recovery, security and operations to artefacts or remediation tasks.",
+              "kind": "matrix",
+              "labels": [
+                "Design",
+                "Query and index",
+                "Transactions",
+                "Recovery and security"
+              ],
+              "secondaryLabels": [
+                "Evidence attached",
+                "Evidence attached",
+                "Practice needed",
+                "Practice needed"
+              ],
+              "caption": "Readiness should be supported by work, not familiarity.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Mock Final Assessment",
+            "s": "Complete a timed written assessment and a practical database task, then mark the work against explicit criteria.",
+            "summary": "Complete a timed written assessment and a practical database task, then mark the work against explicit criteria.",
+            "objectives": [
+              "Explain mock final assessment using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "An assessment blueprint defines course-outcome coverage",
+              "A rubric states the criteria for quality",
+              "Practical validation proves database behaviour"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that mock final assessment is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A mock exam asks for an order schema, transaction-anomaly analysis and a recovery method for a short incident.",
+            "practicalExercise": "Complete the timed paper and a practical task in a fresh database; submit answers, SQL and a self-marked rubric.",
+            "commonMistakes": [
+              "Memorising the name of mock final assessment without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of mock final assessment without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain mock final assessment, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "02-final-assessment-blueprint.svg",
+              "title": "The final assessment samples concepts, design reasoning and practical execution",
+              "description": "The assessment includes knowledge questions, applied scenarios, a practical database task and evidence-based reflection.",
+              "kind": "layers",
+              "labels": [
+                "Concept knowledge",
+                "Applied reasoning",
+                "Practical implementation",
+                "Reflection and evidence"
+              ],
+              "secondaryLabels": [],
+              "caption": "A balanced assessment tests both explanation and execution.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Integrated DBMS Case Study",
+            "s": "Solve one integrated case requiring schema design, constraints, workload reasoning, transaction safety, recovery and access control.",
+            "summary": "Solve one integrated case requiring schema design, constraints, workload reasoning, transaction safety, recovery and access control.",
+            "objectives": [
+              "Explain integrated dbms case study using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "An integrated scenario combines several course competencies",
+              "Trade-off analysis compares benefits, risks and costs",
+              "Acceptance evidence demonstrates the design meets requirements"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that integrated dbms case study is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A clinic appointment system must prevent double booking, protect patient notes, survive failed updates and support daily reporting.",
+            "practicalExercise": "Produce an ER diagram, schema sketch, integrity rules, transaction explanation, role matrix, backup plan and performance test.",
+            "commonMistakes": [
+              "Memorising the name of integrated dbms case study without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of integrated dbms case study without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain integrated dbms case study, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "03-integrated-case-study-path.svg",
+              "title": "An integrated case moves from requirements through correctness, operations and evidence",
+              "description": "The case combines modelling, constraints, transaction safety, security, recovery and measured performance.",
+              "kind": "flow",
+              "labels": [
+                "Requirements and model",
+                "Integrity and transactions",
+                "Security and recovery",
+                "Performance evidence"
+              ],
+              "secondaryLabels": [],
+              "caption": "A strong design connects correctness, safety and operational proof.",
+              "edges": []
+            }
+          },
+          {
+            "t": "Where DBMS Skills Take You Next",
+            "s": "Choose a focused next step in database administration, backend engineering, data engineering or database internals and define a portfolio artefact.",
+            "summary": "Choose a focused next step in database administration, backend engineering, data engineering or database internals and define a portfolio artefact.",
+            "objectives": [
+              "Explain where dbms skills take you next using correct terminology and a plain-language example.",
+              "Trace the mechanism or decision process involved and identify its important assumptions.",
+              "Apply the concept to a new database scenario and justify the chosen approach."
+            ],
+            "concepts": [
+              "Database administrators focus on reliability, access, maintenance and recovery",
+              "Backend engineers focus on data models and service transaction boundaries",
+              "Data engineers focus on ingestion, transformation, warehouses and distributed workloads"
+            ],
+            "teachingSteps": [
+              "Begin with the practical problem that where dbms skills take you next is intended to solve.",
+              "Define each new term and distinguish it from the nearest related concept.",
+              "Trace the mechanism step by step using the lesson's diagram and a small example.",
+              "Work through the example, showing intermediate states and the result.",
+              "Compare a safe approach with a common incorrect or inefficient approach.",
+              "Complete the practical exercise and explain the reasoning behind the result."
+            ],
+            "workedExample": "A learner with strong schema and transaction reasoning but limited operational experience chooses a database operations project with monitoring and restore verification.",
+            "practicalExercise": "Write a one-page next-step plan with pathway, rationale, portfolio deliverable and acceptance checklist.",
+            "commonMistakes": [
+              "Memorising the name of where dbms skills take you next without understanding the condition under which it applies.",
+              "Applying the technique without checking its integrity, concurrency or operational trade-offs.",
+              "Treating a product-specific implementation detail as a rule that every DBMS must follow."
+            ],
+            "assessment": [
+              "Explain the central rule of where dbms skills take you next without looking at the lesson.",
+              "Apply the rule to a changed scenario and show the intermediate reasoning.",
+              "Identify one failure mode and describe how you would test for it."
+            ],
+            "expectedOutcome": "The learner can explain where dbms skills take you next, apply it to a realistic example, and recognise the main trade-off or failure mode.",
+            "visual": {
+              "filename": "04-dbms-professional-pathways.svg",
+              "title": "DBMS foundations lead to several distinct professional pathways",
+              "description": "Shared database foundations branch into database administration, backend engineering, data engineering and database internals.",
+              "kind": "comparison",
+              "labels": [
+                "Database operations",
+                "Backend engineering"
+              ],
+              "secondaryLabels": [
+                "Data engineering",
+                "Database internals"
+              ],
+              "caption": "Choose the next path from demonstrated skills and a concrete project.",
+              "edges": []
+            }
+          }
+        ]
+      }
     ],
   },
 
