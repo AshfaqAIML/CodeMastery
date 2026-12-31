@@ -27,6 +27,10 @@ NFRs are not optional polish to add after the application works. They often dete
 
 The correct targets depend on the service's purpose. A search suggestion, an order confirmation and a notification delivery do not necessarily need the same latency, availability or recovery objective. Google Cloud's current reliability guidance recommends defining measurable SLOs for individual workloads and identifying critical operating periods. See [Assess reliability requirements for cloud workloads](https://docs.cloud.google.com/architecture/infra-reliability-guide/requirements).
 
+## Prerequisites
+
+You should understand the request lifecycle, latency and service dependencies from Chapter 2, and functional requirements from Lesson 3.2.
+
 ## Learning objectives
 
 By the end of this lesson, you should be able to:
@@ -145,6 +149,10 @@ A latency SLI needs a start and end point. Is it measured from the browser click
 If an SLO is 99.9% success, the remaining 0.1% is the error budget for that measurement window. The budget is not permission to harm users; it is a way to make reliability trade-offs visible. Google SRE describes using error budgets to balance feature development and reliability work. See [Production Services Best Practices](https://sre.google/sre-book/service-best-practices/) and [Error Budget Policy](https://sre.google/workbook/error-budget-policy/).
 
 A team may decide to reduce risky releases when it has spent most of its error budget. It should define this policy in advance rather than arguing about it during every incident.
+
+![Search, checkout and notification are compared using different latency, correctness, availability and measurement targets; SLI, SLO and SLA are distinguished.](../assets/svg/03-non-functional-requirements-and-service-objectives.svg)
+
+**Figure 3.3:** Quality targets depend on the workload and the user outcome being measured.
 
 ## Worked example: different targets for search, checkout and notification
 

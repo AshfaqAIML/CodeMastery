@@ -29,9 +29,13 @@ A technically polished system can still fail if it solves the wrong problem. Tea
 
 Requirements begin with evidence about people and work, not with a list of fashionable technologies.
 
-## Prerequisites and learning objectives
+## Prerequisites
 
-You should know the Chapter 1 idea of a system boundary and the Chapter 2 request path. By the end of this lesson, you should be able to:
+You should know the Chapter 1 idea of a system boundary and the Chapter 2 request path.
+
+## Learning objectives
+
+By the end of this lesson, you should be able to:
 
 1. Identify stakeholders, system actors and their different interests.
 2. Convert a broad solution request into a problem statement and measurable outcome.
@@ -167,6 +171,10 @@ For each dependency, ask what information crosses the boundary, who is responsib
 Do not draw an external payment provider as if the product team controls its internal processing. Your system can request payment and handle the result, but the provider owns its own network and payment-processing behavior.
 
 A dependency inventory should record an owner, purpose, data exchanged, availability expectation, cost model, contractual or operational dependency and failure behavior.
+
+![Stakeholder discovery from a broad product brief through stakeholder needs, user journeys and system boundaries to a measurable outcome hypothesis.](../assets/svg/01-frame-the-problem-and-identify-stakeholders.svg)
+
+**Figure 3.1:** Discovery turns a vague request into a bounded problem and a testable outcome.
 
 ## Worked example: scope “build a food delivery app”
 

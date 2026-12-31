@@ -27,6 +27,10 @@ Unrecorded assumptions become invisible architecture decisions. A team may build
 
 A disciplined scope makes the product testable, keeps estimates meaningful and shows which decisions still need evidence.
 
+## Prerequisites
+
+You should understand stakeholders and problem framing from Lesson 3.1, functional workflows from Lesson 3.2 and measurable quality requirements from Lesson 3.3.
+
 ## Learning objectives
 
 By the end of this lesson, you should be able to:
@@ -198,6 +202,10 @@ For example:
 | Operational metric | Percentage of orders with no seller response within the agreed window |
 
 If a stakeholder changes “seller has 10 minutes to respond” to “seller has 5 minutes”, traceability reveals which acceptance criteria, timers, tests, dashboards and support procedures may need an update.
+
+![Facts, assumptions and constraints flow through validation, MVP prioritisation and requirement traceability to test evidence.](../assets/svg/04-assumptions-scope-priorities-and-requirement-validation.svg)
+
+**Figure 3.4:** Record uncertainty, prioritise scope and connect every requirement to evidence.
 
 ## Worked example: prioritise a local marketplace MVP
 

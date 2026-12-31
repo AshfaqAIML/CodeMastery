@@ -27,9 +27,13 @@ Ambiguous requirements create inconsistent assumptions. A developer may treat a 
 
 Explicit workflows and rules reduce these gaps. They also reveal where data integrity, concurrency and external services matter.
 
-## Prerequisites and learning objectives
+## Prerequisites
 
-You should understand actors, journeys and system boundaries from Lesson 3.1. By the end, you should be able to:
+You should understand actors, journeys and system boundaries from Lesson 3.1.
+
+## Learning objectives
+
+By the end, you should be able to:
 
 1. Write functional requirements around an actor, action and observable outcome.
 2. Describe a workflow with preconditions, main path and alternative paths.
@@ -203,6 +207,10 @@ For every important action, ask:
 - What must be recorded for support and audit?
 
 A requirement is not complete simply because its happy path can be demonstrated once.
+
+![Appointment reservation lifecycle showing available, held, confirmed, cancelled and expired states with valid and rejected transitions.](../assets/svg/02-functional-requirements-workflows-and-business-rules.svg)
+
+**Figure 3.2:** Explicit states and transitions make business rules testable and expose prohibited outcomes.
 
 ## Worked example: booking, payment and cancellation rules
 
