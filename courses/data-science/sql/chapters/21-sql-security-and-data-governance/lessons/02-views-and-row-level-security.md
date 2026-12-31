@@ -14,6 +14,14 @@ tags: [sql, postgresql, security, views, row-level-security, rls]
 
 ![Views as controlled database interfaces](../assets/05-view-as-controlled-interface.svg)
 
+## Learning Objectives
+
+By the end of this lesson, learners should be able to create views as controlled data interfaces, explain view-owner and invoker behaviour, configure row-level security policies, and test permitted and denied access with representative roles.
+
+## Prerequisites
+
+Learners should understand SELECT queries, joins, schemas, roles, and table privileges. The preceding lesson on least-privilege access provides the role and grant foundations.
+
 ## Why views and row-level security matter
 
 A database table may contain far more information than a particular user or application should see. A customer-support employee might need to see an order number, status, and delivery date, but not payment credentials or internal fraud notes. A regional manager might need sales records for their own region without being able to query another region's records.
