@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **12** (Chapters 1–3).
+- New learner-facing manuscripts drafted: **16** (Chapters 1–4).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -51,32 +51,35 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 1's four diagrams show system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
 - Chapter 2's four diagrams show request journey, DNS and transport, HTTP/TLS message contract, and latency decomposition.
 - Chapter 3's four diagrams show stakeholder discovery, workflow state transitions, service objective differences and assumption-to-validation traceability.
+- Chapter 4's four diagrams show user-to-traffic conversion, Little's Law and queueing, separate storage and bandwidth paths, and a measured capacity/sensitivity comparison.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
-- Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, current Google Cloud workload reliability guidance, recovery testing guidance and the NIST Privacy Framework.
-- Twelve learner-facing manuscripts use `status: in-progress` and `published: false`; the other 76 lessons remain specifications.
+- Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
+- Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
+- Sixteen learner-facing manuscripts use `status: in-progress` and `published: false`; the other 72 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
-## Chapter 3 manuscript production
+## Chapter 4 manuscript production
 
-Four learner-facing drafts have been authored under `chapters/03-product-discovery-requirements-and-workload-modeling/lessons/`:
+Four learner-facing drafts have been authored under `chapters/04-capacity-estimation-and-performance-models/lessons/`:
 
-1. **Frame the Problem and Identify Stakeholders** — stakeholder/actor distinction, evidence-based problem statements, outcome and guardrail measures, journeys, use cases, system boundaries and dependencies.
-2. **Functional Requirements, Workflows and Business Rules** — observable requirements, use cases, workflow, states and transitions, business invariants, Given/When/Then acceptance criteria and final-seat concurrency.
-3. **Non-Functional Requirements and Service Objectives** — measurable NFRs, latency and availability, SLI/SLO/SLA, workload profiles, privacy and retention, RTO and RPO.
-4. **Assumptions, Scope, Priorities and Requirement Validation** — facts versus assumptions, risk register, MVP, MoSCoW prioritisation, constraints, dependencies, validation and traceability.
+1. **Traffic, Active Users and Requests per Second** — registered/active/concurrent users, behavior-to-request models, read/write mix, average and peak QPS, seasonality, retries and background jobs.
+2. **Latency, Throughput, Concurrency and Little's Law** — response time and percentiles, arrival/completion rates, saturation, queueing, unit-consistent Little's Law calculations and in-flight requests.
+3. **Storage, Bandwidth and Data-Growth Estimation** — record and object size, retention, daily/monthly/annual growth, metadata, indexes, replicas, backups, ingress, egress and bit/byte conversions.
+4. **Capacity Models, Bottlenecks and Sensitivity Analysis** — measured safe capacity, utilisation, headroom, CPU/memory/I/O/connections, N+1, bottleneck analysis, sensitivity and load testing.
 
-Each manuscript includes learning objectives, detailed explanations, worked examples, practical work, misconceptions, knowledge checks with answer guidance, expected competency, a glossary and further reading. Each embeds its matching dedicated SVG.
+Each manuscript includes learning objectives, detailed explanations, worked calculations, practical activities, misconceptions, knowledge checks with answer guidance, expected competency, glossary and further reading. Each embeds its matching dedicated SVG.
 
 ## Manual repository validation still required
 
-1. Parse all four Chapter 3 SVGs as XML and render representative files at desktop and mobile widths.
-2. Run repository Markdown/frontmatter validators, build/type checks and tests.
-3. Verify relative Markdown links, image paths, IDs, chapter and lesson counts.
-4. Review technical diagrams, requirements examples and targets for correctness and legibility.
-5. Verify importer and course-page behavior in preview before seeding.
-6. Publish expanded content only in a separate reviewed integration after complete manuscripts exist.
+1. Independently audit the worked arithmetic, units and assumptions.
+2. Parse all four Chapter 4 SVGs as XML and render representative files at desktop and mobile widths.
+3. Run repository Markdown/frontmatter validators, build/type checks and tests.
+4. Verify relative Markdown links, image paths, IDs, chapter and lesson counts.
+5. Review technical explanations and capacity examples for correctness.
+6. Verify importer and course-page behavior in preview before seeding.
+7. Publish expanded content only in a separate reviewed integration after complete manuscripts exist.
 
 ## Publication boundary
 

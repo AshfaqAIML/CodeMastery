@@ -700,7 +700,7 @@ By completion, learners should be able to:
 #### Lesson 4.1 — Traffic, Active Users and Requests per Second
 
 **Lesson ID:** `SYSTEM-DESIGN-CH04-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Convert user counts and behavior into average and peak rates, separating active, concurrent and background demand.
 
 **Learning objectives:**
@@ -744,7 +744,7 @@ By completion, learners should be able to:
 #### Lesson 4.2 — Latency, Throughput, Concurrency and Little's Law
 
 **Lesson ID:** `SYSTEM-DESIGN-CH04-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Relate arrival rate, completion rate and time spent in a system.
 
 **Learning objectives:**
@@ -788,7 +788,7 @@ By completion, learners should be able to:
 #### Lesson 4.3 — Storage, Bandwidth and Data-Growth Estimation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH04-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Estimate stored and transferred data from event volume, record size, retention and replication.
 
 **Learning objectives:**
@@ -832,7 +832,7 @@ By completion, learners should be able to:
 #### Lesson 4.4 — Capacity Models, Bottlenecks and Sensitivity Analysis
 
 **Lesson ID:** `SYSTEM-DESIGN-CH04-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Combine estimates into a testable model and vary assumptions to expose limiting resources.
 
 **Learning objectives:**

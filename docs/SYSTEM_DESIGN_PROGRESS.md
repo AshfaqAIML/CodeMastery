@@ -6,19 +6,19 @@
 
 ## Current frontier
 
-**Chapter 3 — Product Discovery, Requirements and Workload Modeling**
+**Chapter 4 — Capacity Estimation and Performance Models**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Frame the Problem and Identify Stakeholders — full learner-facing draft written
-- [x] Lesson 2 — Functional Requirements, Workflows and Business Rules — full learner-facing draft written
-- [x] Lesson 3 — Non-Functional Requirements and Service Objectives — full learner-facing draft written
-- [x] Lesson 4 — Assumptions, Scope, Priorities and Requirement Validation — full learner-facing draft written
-- [x] Four original topic-specific SVGs revised to show the concepts actually taught
-- [x] Each lesson embeds and captions its own matching SVG
-- [x] Worked examples, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
-- [x] Official product, SRE, reliability and privacy reading links added
+- [x] Lesson 1 — Traffic, Active Users and Requests per Second — full learner-facing draft written
+- [x] Lesson 2 — Latency, Throughput, Concurrency and Little's Law — full learner-facing draft written
+- [x] Lesson 3 — Storage, Bandwidth and Data-Growth Estimation — full learner-facing draft written
+- [x] Lesson 4 — Capacity Models, Bottlenecks and Sensitivity Analysis — full learner-facing draft written
+- [x] Four original topic-specific SVGs revised and embedded in matching lessons
+- [x] Worked calculations, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
+- [x] Official Google SRE, MIT OpenCourseWare, AWS Well-Architected and Google Cloud references added
+- [ ] Independent arithmetic, unit and assumption audit
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 3 SVG assets
+- [ ] XML validation and rendered visual inspection for Chapter 4 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
@@ -35,9 +35,14 @@
 - Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 3 — Product Discovery, Requirements and Workload Modeling**
+- Status: `in-progress`; four learner-facing drafts (10,988 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 4–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 5–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
