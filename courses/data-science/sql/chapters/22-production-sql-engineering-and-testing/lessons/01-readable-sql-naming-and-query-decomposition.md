@@ -129,6 +129,8 @@ CREATE INDEX sales_order_customer_created_idx
 
 Do not create indexes just because a name looks useful. Index selection must follow query patterns, selectivity, write costs, and measured plans.
 
+![Consistent database object naming](../assets/02-schema-naming-convention.svg)
+
 ## Formatting SQL for review
 
 Formatting is not cosmetic when it exposes the structure of a query.
