@@ -413,3 +413,8 @@ Clear ownership reduces conflicting decisions and gives the team a place to enfo
 ## Further study
 
 Review the next lesson on architecture views and interfaces. It shows how to communicate the boundaries created here. The later chapters on databases, API contracts, microservices and distributed systems will deepen the concepts without requiring you to use those technologies prematurely.
+
+## Further reading and references
+
+- [C4 Model — Abstractions](https://c4model.com/abstractions): explains the relationships among software systems, containers, components and code elements.
+- [C4 Model — Component Diagrams](https://c4model.com/diagrams/component): shows how to describe the responsibilities inside one application or container.
