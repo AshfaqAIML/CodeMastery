@@ -78,7 +78,7 @@ The suffix link of a state points toward the state for its longest proper suffix
 
 ![A suffix automaton uses labelled transitions to extend substrings and suffix links to connect related suffix classes.](./08-suffix-automaton-states.svg)
 
-A suffix automaton for a text of length n has O(n) states and O(n) transitions under the standard construction, with a constant-alphabet or suitably bounded transition representation. For a non-empty text, the number of states is at most 2n − 1. These bounds explain why it can represent all substrings without one state per substring.
+A suffix automaton for a text of length n has O(n) states and O(n) transitions under the standard construction, with a constant-alphabet or suitably bounded transition representation. For a text of length n ≥ 2, the number of states is at most 2n − 1; a one-character text has two states (the initial state and one accepting state). These bounds explain why it can represent all substrings without one state per substring.
 
 ## A mathematical use: counting distinct substrings
 
