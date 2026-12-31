@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Outlier review process</title><desc id="desc">An unusual observation is flagged, checked against its source and domain context, then retained, corrected, flagged, transformed or clipped with justification.</desc>
+  <defs><style>
+  .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Unusual value → investigation → documented decision</text>
+<rect x="55" y="170" width="185" height="125" rx="16" class="accent"/><text x="82" y="220" class="ink">Flag</text><text x="82" y="255" class="sub">Statistical signal</text>
+<path d="M240 232H290" class="line" marker-end="url(#arrow)"/>
+<rect x="300" y="170" width="220" height="125" rx="16" class="panel"/><text x="325" y="215" class="ink">Investigate</text><text x="325" y="250" class="sub">Source + domain rule</text>
+<path d="M520 232H570" class="line" marker-end="url(#arrow)"/>
+<rect x="580" y="115" width="325" height="230" rx="16" class="panel"/>
+<text x="610" y="158" class="ink">Choose with evidence</text>
+<rect x="610" y="185" width="270" height="42" rx="8" class="green"/><text x="630" y="213" class="sub">Retain valid rare case</text>
+<rect x="610" y="238" width="270" height="42" rx="8" class="amber"/><text x="630" y="266" class="sub">Correct / flag / transform</text>
+<rect x="610" y="291" width="270" height="42" rx="8" class="red"/><text x="630" y="319" class="sub">Exclude only with reason</text>
+<text x="55" y="390" class="sub">A statistical fence identifies candidates for review; it does not prove that a value is wrong.</text>
+<text x="55" y="430" class="small">Record the rule, affected rows, evidence, action and effect on the model.</text>
+</svg>
