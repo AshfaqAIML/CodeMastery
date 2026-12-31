@@ -214,6 +214,10 @@ Prepare an experiment brief that includes:
 
 **Answer guidance:** Many designs are possible. Choose one and justify it. If each account receives a monthly score, historical activity must be calculated as of each scoring date and the same account may appear in multiple periods. The evaluation must prevent future information and repeated-account overlap from overstating performance. A daily capacity limit suggests a ranking or top-K review policy, not necessarily a fixed 0.5 threshold.
 
+![A supervised experiment moves from problem definition through fitting and validation to a final test.](./07-supervised-experiment-sequence.svg)
+
+![An experiment brief records the problem, target, inputs, model and evaluation plan.](./07-experiment-brief-canvas.svg)
+
 ## Knowledge check
 
 1. Why is “use AI to improve deliveries” too vague for an experiment?
