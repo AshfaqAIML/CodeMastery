@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **8** (Chapters 1 and 2).
+- New learner-facing manuscripts drafted: **12** (Chapters 1–3).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -48,31 +48,33 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter plans contain overview, rationale, prerequisites, objectives, lesson index, project, assessment and visual index.
 - Lesson specifications contain summary, objectives, topic coverage, teaching sequence, worked example, activity, misconceptions, knowledge checks and outcome.
 - Each lesson has a dedicated SVG referenced by its lesson and chapter asset table.
-- Chapter 1's four diagrams were refreshed to show system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
-- Chapter 2's four diagrams were refreshed to show the complete request journey, DNS resolution and transport, HTTP/TLS message contract, and latency decomposition.
+- Chapter 1's four diagrams show system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
+- Chapter 2's four diagrams show request journey, DNS and transport, HTTP/TLS message contract, and latency decomposition.
+- Chapter 3's four diagrams show stakeholder discovery, workflow state transitions, service objective differences and assumption-to-validation traceability.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
-- Chapter 2 manuscripts contain references to IETF RFCs for URI syntax, DNS, TCP, HTTP semantics and versions, TLS, QUIC and the IANA port registry.
-- Eight learner-facing manuscripts now use `status: in-progress` and `published: false`; the other 80 lessons remain specifications.
+- Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
+- Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, current Google Cloud workload reliability guidance, recovery testing guidance and the NIST Privacy Framework.
+- Twelve learner-facing manuscripts use `status: in-progress` and `published: false`; the other 76 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
-## Chapter 2 manuscript production
+## Chapter 3 manuscript production
 
-Four complete learner-facing drafts have been authored under `chapters/02-web-request-lifecycle-and-network-foundations/lessons/`:
+Four learner-facing drafts have been authored under `chapters/03-product-discovery-requirements-and-workload-modeling/lessons/`:
 
-1. **The End-to-End Request Lifecycle** — URL parsing, DNS, transport/TLS, edge routing, reverse proxies, application processing, response path and cache layers.
-2. **DNS, Addressing, Ports and Transport** — resolver hierarchy, record types and TTL, IP addressing, routing, ports, sockets, TCP handshake and retransmission, UDP and QUIC.
-3. **HTTP, HTTPS and the Request/Response Contract** — methods, paths, query strings, headers, bodies, status codes, TLS certificates, trust boundaries and HTTP/1.1, HTTP/2 and HTTP/3.
-4. **Latency, Connections and Network Failure** — latency decomposition, RTT, bandwidth, throughput, TTFB, percentiles, connection reuse, serial/parallel calls, deadlines, timeouts and safe retries.
+1. **Frame the Problem and Identify Stakeholders** — stakeholder/actor distinction, evidence-based problem statements, outcome and guardrail measures, journeys, use cases, system boundaries and dependencies.
+2. **Functional Requirements, Workflows and Business Rules** — observable requirements, use cases, workflow, states and transitions, business invariants, Given/When/Then acceptance criteria and final-seat concurrency.
+3. **Non-Functional Requirements and Service Objectives** — measurable NFRs, latency and availability, SLI/SLO/SLA, workload profiles, privacy and retention, RTO and RPO.
+4. **Assumptions, Scope, Priorities and Requirement Validation** — facts versus assumptions, risk register, MVP, MoSCoW prioritisation, constraints, dependencies, validation and traceability.
 
-Each manuscript contains learning objectives, detailed beginner explanations, worked examples, a practical activity, common misconceptions, knowledge checks with answer guidance, expected competency, a glossary and further reading. Each embeds its matching dedicated SVG.
+Each manuscript includes learning objectives, detailed explanations, worked examples, practical work, misconceptions, knowledge checks with answer guidance, expected competency, a glossary and further reading. Each embeds its matching dedicated SVG.
 
 ## Manual repository validation still required
 
-1. Parse all four Chapter 2 SVGs as XML and render representative files at desktop and mobile widths.
+1. Parse all four Chapter 3 SVGs as XML and render representative files at desktop and mobile widths.
 2. Run repository Markdown/frontmatter validators, build/type checks and tests.
 3. Verify relative Markdown links, image paths, IDs, chapter and lesson counts.
-4. Review technical diagrams, protocols and examples for correctness and legibility.
+4. Review technical diagrams, requirements examples and targets for correctness and legibility.
 5. Verify importer and course-page behavior in preview before seeding.
 6. Publish expanded content only in a separate reviewed integration after complete manuscripts exist.
 

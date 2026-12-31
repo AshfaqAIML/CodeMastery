@@ -495,7 +495,7 @@ By completion, learners should be able to:
 #### Lesson 3.1 — Frame the Problem and Identify Stakeholders
 
 **Lesson ID:** `SYSTEM-DESIGN-CH03-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Move from a one-line request to a bounded problem statement grounded in user and business outcomes.
 
 **Learning objectives:**
@@ -539,7 +539,7 @@ By completion, learners should be able to:
 #### Lesson 3.2 — Functional Requirements, Workflows and Business Rules
 
 **Lesson ID:** `SYSTEM-DESIGN-CH03-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Specify observable behavior through capabilities, states, valid transitions and business invariants.
 
 **Learning objectives:**
@@ -583,7 +583,7 @@ By completion, learners should be able to:
 #### Lesson 3.3 — Non-Functional Requirements and Service Objectives
 
 **Lesson ID:** `SYSTEM-DESIGN-CH03-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Turn vague quality terms into measurable constraints that influence design.
 
 **Learning objectives:**
@@ -627,7 +627,7 @@ By completion, learners should be able to:
 #### Lesson 3.4 — Assumptions, Scope, Priorities and Requirement Validation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH03-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Make uncertainty visible, choose an MVP boundary and validate assumptions with stakeholders.
 
 **Learning objectives:**

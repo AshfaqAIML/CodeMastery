@@ -6,36 +6,38 @@
 
 ## Current frontier
 
-**Chapter 2 — The Web Request Lifecycle and Network Foundations**
+**Chapter 3 — Product Discovery, Requirements and Workload Modeling**
 
 - Status: `in-progress`
-- [x] Lesson 1 — The End-to-End Request Lifecycle — full learner-facing draft written
-- [x] Lesson 2 — DNS, Addressing, Ports and Transport — full learner-facing draft written
-- [x] Lesson 3 — HTTP, HTTPS and the Request/Response Contract — full learner-facing draft written
-- [x] Lesson 4 — Latency, Connections and Network Failure — full learner-facing draft written
+- [x] Lesson 1 — Frame the Problem and Identify Stakeholders — full learner-facing draft written
+- [x] Lesson 2 — Functional Requirements, Workflows and Business Rules — full learner-facing draft written
+- [x] Lesson 3 — Non-Functional Requirements and Service Objectives — full learner-facing draft written
+- [x] Lesson 4 — Assumptions, Scope, Priorities and Requirement Validation — full learner-facing draft written
 - [x] Four original topic-specific SVGs revised to show the concepts actually taught
 - [x] Each lesson embeds and captions its own matching SVG
 - [x] Worked examples, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
-- [x] Official standards and primary reading links added
+- [x] Official product, SRE, reliability and privacy reading links added
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 2 SVG assets
+- [ ] XML validation and rendered visual inspection for Chapter 3 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
 
-## Previous chapter
+## Previous chapters
 
 **Chapter 1 — Foundations of System Design and Systems Thinking**
+- Status: `in-progress`; four learner-facing drafts (13,146 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
-- Status: `in-progress`
-- Four full learner-facing manuscripts drafted (13,146 words total).
-- Four dedicated SVGs revised and embedded in matching lessons.
-- Further reading links added.
+**Chapter 2 — The Web Request Lifecycle and Network Foundations**
+- Status: `in-progress`; four learner-facing drafts (12,379 words total).
+- Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 ## Remaining chapters
 
-Chapters 3–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 4–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

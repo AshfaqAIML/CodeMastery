@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH03
 chapter_number: 3
 title: "Product Discovery, Requirements and Workload Modeling"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Beginner"
 estimated_minutes: 210
@@ -14,89 +14,61 @@ order: 3
 
 ## Chapter Overview
 
-Turn ambiguous product requests into designable problems through actors, workflows, functional behavior, quality constraints, assumptions and scope.
+Turn ambiguous product requests into designable problems through stakeholders, workflows, functional behavior, measurable quality constraints, workload characteristics, assumptions and scope.
 
 ## Why This Chapter Matters
 
-Weak designs solve imagined problems. Requirements clarify success and prevent overbuilding or missing critical constraints.
+Weak designs solve imagined problems. Requirements clarify success and prevent overbuilding or missing critical constraints. The system designer must understand both the intended behavior and the quality with which that behavior must be delivered.
 
 ## Course Connection and Prerequisites
 
-Builds on Chapter 2. Any specialist term needed from earlier material is identified and briefly recapped in its lesson.
+Builds on Chapter 2. Learners should understand request/response behavior, network dependencies and basic service boundaries. Earlier concepts are briefly recapped where needed.
 
 ## Learning Objectives
 
-- Elicit requirements from scenarios.
-- Write testable functional and measurable non-functional requirements.
-- Identify actors, constraints and assumptions.
-- Prioritise and validate requirements.
+- Elicit requirements from scenarios and stakeholder evidence.
+- Write testable functional requirements and business rules.
+- Model workflows, states, transitions and acceptance criteria.
+- Write measurable non-functional requirements and service objectives.
+- Identify workload shape, data sensitivity, retention and recovery needs.
+- Record assumptions, constraints and dependencies.
+- Prioritise a coherent MVP and validate requirements.
 
-## Lesson Index and Concept Coverage
+## Lesson Index
 
-### Lesson 1 — Frame the Problem and Identify Stakeholders
-
-Move from a one-line request to a bounded problem statement grounded in user and business outcomes.
-
-**Concepts:** stakeholders and roles; problem statement and success measure; user journey and use case; system boundary and dependencies.
-
-**Worked example:** Turn “build a food delivery app” into a bounded first release for customer, restaurant and courier.
-
-**Practical activity:** Produce a stakeholder map and primary user journey for appointment booking.
-
-**Misconceptions to address:** Confuse requested feature with underlying problem.; Ignore external providers.
-
-### Lesson 2 — Functional Requirements, Workflows and Business Rules
-
-Specify observable behavior through capabilities, states, valid transitions and business invariants.
-
-**Concepts:** functional requirement and use case; workflow and state transition; business rule and invariant; acceptance criteria.
-
-**Worked example:** Specify booking creation, confirmation, rescheduling and cancellation with payment rules.
-
-**Practical activity:** Write ticket-reservation acceptance criteria including final-seat race.
-
-**Misconceptions to address:** Describe only happy path.; Leave state transitions vague.
-
-### Lesson 3 — Non-Functional Requirements and Service Objectives
-
-Turn vague quality terms into measurable constraints that influence design.
-
-**Concepts:** latency and availability targets; SLI, SLO and SLA concepts; data sensitivity and retention; recovery requirements.
-
-**Worked example:** Define p95 latency and availability objectives for search, checkout and notification.
-
-**Practical activity:** Create NFR table for student-results portal and explain targets.
-
-**Misconceptions to address:** Use averages alone.; Defer security/privacy.
-
-### Lesson 4 — Assumptions, Scope, Priorities and Requirement Validation
-
-Make uncertainty visible, choose an MVP boundary and validate assumptions with stakeholders.
-
-**Concepts:** assumption and risk register; MVP and prioritisation; constraints and dependencies; traceability and validation.
-
-**Worked example:** Prioritise an MVP for a local marketplace while deferring recommendation features.
-
-**Practical activity:** Create assumption register and must/should/could/won't scope.
-
-**Misconceptions to address:** Treat assumptions as facts.; Expand scope without revising estimates.
+| Lesson | Title | Core coverage | Status |
+|---|---|---|---|
+| 1 | Frame the Problem and Identify Stakeholders | Stakeholders, actors, problem statements, success measures, journeys, use cases, system boundaries and dependencies | in-progress |
+| 2 | Functional Requirements, Workflows and Business Rules | Functional requirements, workflow, states, transitions, business rules, invariants and acceptance criteria | in-progress |
+| 3 | Non-Functional Requirements and Service Objectives | Latency, availability, SLI/SLO/SLA, workload characteristics, data privacy/retention and recovery objectives | in-progress |
+| 4 | Assumptions, Scope, Priorities and Requirement Validation | Facts and assumptions, risk register, MVP, MoSCoW, constraints, dependencies, traceability and validation | in-progress |
 
 ## Practical Project
 
-Create an appointment-booking requirements brief with actors, workflows, SLOs and open questions.
+Create an appointment-booking requirements brief with:
+- stakeholder and actor map;
+- user journeys and use cases;
+- functional requirements, workflow and business rules;
+- measurable NFRs with SLI/SLO definitions;
+- workload profile and critical periods;
+- data sensitivity and retention expectations;
+- RTO and RPO;
+- assumption/risk register;
+- MVP scope and open questions;
+- traceability from requirements to acceptance criteria and evidence.
 
 ## Chapter Assessment
 
-Learners must demonstrate conceptual accuracy, explain the relevant request/data/control flow, make assumptions visible, identify failure paths and justify their practical artefact.
+Learners must show that each requirement has a clear actor or purpose, observable behavior or measurable quality, known assumptions and explicit failure conditions. The brief must distinguish facts from assumptions and justify why some features are in or out of scope.
 
 ## Topic-Specific Visual Asset Index
 
 | Topic | Lesson | SVG Filename | Visual Purpose |
 |---|---|---|---|
-| Frame the Problem and Identify Stakeholders | 1 | [01-frame-the-problem-and-identify-stakeholders.svg](./assets/svg/01-frame-the-problem-and-identify-stakeholders.svg) | Discovery funnel from product brief through stakeholder needs and journeys to a bounded problem. |
-| Functional Requirements, Workflows and Business Rules | 2 | [02-functional-requirements-workflows-and-business-rules.svg](./assets/svg/02-functional-requirements-workflows-and-business-rules.svg) | Reservation state machine showing valid transitions and rejected states. |
-| Non-Functional Requirements and Service Objectives | 3 | [03-non-functional-requirements-and-service-objectives.svg](./assets/svg/03-non-functional-requirements-and-service-objectives.svg) | Quality-attribute matrix of measurable service targets. |
-| Assumptions, Scope, Priorities and Requirement Validation | 4 | [04-assumptions-scope-priorities-and-requirement-validation.svg](./assets/svg/04-assumptions-scope-priorities-and-requirement-validation.svg) | Validation sequence from facts and assumptions to agreed scope. |
+| Frame the Problem and Identify Stakeholders | 1 | [01-frame-the-problem-and-identify-stakeholders.svg](./assets/svg/01-frame-the-problem-and-identify-stakeholders.svg) | Discovery from the vague brief through stakeholders, journeys, boundaries and measurable outcome. |
+| Functional Requirements, Workflows and Business Rules | 2 | [02-functional-requirements-workflows-and-business-rules.svg](./assets/svg/02-functional-requirements-workflows-and-business-rules.svg) | Appointment reservation lifecycle, valid transitions and business invariant. |
+| Non-Functional Requirements and Service Objectives | 3 | [03-non-functional-requirements-and-service-objectives.svg](./assets/svg/03-non-functional-requirements-and-service-objectives.svg) | Search, checkout and notification have different quality measures; SLI/SLO/SLA distinction. |
+| Assumptions, Scope, Priorities and Requirement Validation | 4 | [04-assumptions-scope-priorities-and-requirement-validation.svg](./assets/svg/04-assumptions-scope-priorities-and-requirement-validation.svg) | Uncertainty register, validation, prioritised MVP and evidence traceability. |
 
 ## Chapter Completion Requirements
 
@@ -104,5 +76,9 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every lesson includes detailed concepts, worked examples, activities, misconceptions, knowledge checks and answer guidance.
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
-- The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- The chapter requirements brief demonstrates the stated learning objectives.
+- Keep status at in-progress until review and validation are complete; use completed only after checks pass and published only after website verification.
+
+## Status
+
+The four learner-facing manuscripts and topic-specific SVGs have been drafted. This chapter remains unpublished and requires subject-matter review, XML/rendered SVG inspection, Markdown/frontmatter/link validation, repository checks and course-preview verification.
