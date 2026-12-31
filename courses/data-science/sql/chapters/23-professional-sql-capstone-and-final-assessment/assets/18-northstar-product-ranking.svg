@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Product ranking inside category partitions</title>
+<desc id="svg-desc">A ranking window partitions products by category, orders each partition by net merchandise sales, and assigns dense ranks to products within that category.</desc>
+<rect width="1200" height="390" rx="22" fill="#f8fafc"/>
+<text x="45" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">Rank products within their own category</text>
+<rect x="75" y="105" width="430" height="215" rx="16" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="290" y="140" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Stationery partition</text>
+<rect x="120" y="166" width="340" height="45" rx="9" fill="#fff" stroke="#64748b"/><text x="152" y="195" font-family="Arial" font-size="17" font-weight="700" fill="#1e3a8a">1</text><text x="200" y="195" font-family="Arial" font-size="16" fill="#0f172a">SKU-1002</text>
+<rect x="120" y="228" width="340" height="45" rx="9" fill="#fff" stroke="#64748b"/><text x="152" y="257" font-family="Arial" font-size="17" font-weight="700" fill="#1e3a8a">2</text><text x="200" y="257" font-family="Arial" font-size="16" fill="#0f172a">SKU-1001</text>
+<rect x="695" y="105" width="430" height="215" rx="16" fill="#fef3c7" stroke="#334155" stroke-width="2"/><text x="910" y="140" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#854d0e">Accessories partition</text>
+<rect x="740" y="166" width="340" height="45" rx="9" fill="#fff" stroke="#64748b"/><text x="772" y="195" font-family="Arial" font-size="17" font-weight="700" fill="#854d0e">1</text><text x="820" y="195" font-family="Arial" font-size="16" fill="#0f172a">SKU-1003</text>
+<text x="45" y="360" font-family="Arial" font-size="15" fill="#475569">PARTITION BY category creates separate rank sequences; ORDER BY defines the measure order.</text>
+</svg>
