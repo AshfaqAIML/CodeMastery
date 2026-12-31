@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 planned lessons (4 published; 60 completed manuscripts; 25 planned extension lessons).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 planned lessons (4 published; 65 completed manuscripts; 20 planned extension lessons).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -352,18 +352,35 @@ The original 14 chapters form the preserved core track. Six new chapters extend 
 
 ### Chapter 16 — Advanced String Indexes
 
-- **Directory:** `chapters/16-advanced-string-indexes` · **Difficulty:** advanced · **Time:** 7–9 hours · **Status:** planned.
-- **Purpose/dependencies:** Full-text indexing beyond tries; builds on hashing and prefix trees (Chapters 6 and 11).
-- **Objectives/concepts:** Explain suffixes, lexicographic ordering, suffix arrays, binary search, LCP, Kasai's algorithm, repeated substrings, suffix trees, suffix links, suffix automata and memory trade-offs.
+- **Directory:** `chapters/16-advanced-string-indexes` · **Difficulty:** advanced · **Time:** 7–9 hours · **Status:** completed.
+- **Purpose:** Index every starting position in a text so substring search, repeated-substring discovery and related operations can reuse suffix order and shared-prefix information.
+- **Dependencies:** Chapters 6 and 11 (hash tables, tries and prefix sharing).
+- **Learning objectives:** Distinguish prefix, suffix, substring and subsequence; construct a suffix array with prefix doubling; search its pattern interval; build an LCP array with Kasai's algorithm; explain suffix trees, suffix links and suffix automata; choose an index for a workload.
+- **Concept coverage:** suffix enumeration, lexicographic order, sentinel symbols, suffix arrays, prefix doubling, lower and upper bounds, LCP arrays, inverse ranks, Kasai's algorithm, repeated substrings, suffix-tree compression, suffix links, end-position equivalence classes, suffix-automaton transitions and clone states.
 - **Lessons:**
-  1. **From Tries to Suffix Indexes** — Construct/sort suffixes and contrast prefix with substring search. Example: banana. Exercise: sort all suffixes of abracadabra. Visuals: suffix formation; prefix-versus-suffix indexing.
-  2. **Suffix Arrays** — Store suffix order as start positions and trace binary search for a pattern. Example: find ana in banana. Exercise: index mississippi. Visuals: suffix ordering; pattern-search interval.
-  3. **Longest Common Prefix Arrays** — Calculate adjacent LCP values and explain the central idea of Kasai's algorithm. Exercise: find the longest repeated substring. Visuals: neighbour LCP; repeated-substring extraction.
-  4. **Suffix Trees and Suffix Automata** — Explain compressed paths, suffix links and state equivalence conceptually. Exercise: sketch a small suffix tree. Visuals: compressed suffix tree; automaton states.
-  5. **String-Index Case Studies** — Compare tries, hashes, suffix arrays and automata for logs/documents. Exercise: justify an indexing choice. Visuals: index comparison; text-search pipeline.
-- **Practical/assessment:** Build a suffix array, LCP values and repeated-substring detector; assess tracing, search implementation and index selection.
-- **Visual asset index:** Ten lesson-specific SVGs planned, two per lesson, for suffix formation, search, LCP, compression and text-search architecture.
-- **Expected competency:** Trace suffix-based indexes and select one for a search problem.
+  1. **From Tries to Suffix Indexes** — Distinguish prefixes, suffixes, substrings and subsequences; enumerate and sort suffixes; explain why a substring is a prefix of one or more suffixes. Example: banana and mississippi. Exercise: list and sort suffixes of abracadabra. SVGs: `01-suffixes-of-a-string.svg` and `02-prefix-index-versus-suffix-index.svg`.
+  2. **Suffix Arrays: Ordering Every Starting Position** — Construct a suffix array directly and with prefix doubling; explain rank pairs; locate all occurrences with lower and upper binary-search bounds. Example: search ana in banana. Exercise: index mississippi and compare with direct sorting. SVGs: `03-suffix-array-order.svg`, `11-prefix-doubling-ranks.svg` and `04-suffix-array-pattern-search.svg`.
+  3. **Longest Common Prefix Arrays and Kasai's Algorithm** — Define LCP positions; construct the inverse rank; reuse a carried prefix length; find a longest repeated substring. Example: banana gives LCP [0, 1, 3, 0, 0, 2]. Exercise: compare Kasai with a naive reference on several strings. SVGs: `05-lcp-neighbour-comparison.svg` and `06-repeated-substring-from-lcp.svg`.
+  4. **Suffix Trees and Suffix Automata** — Explain a compressed suffix trie, unique terminal symbols, edge-label ranges, suffix links, end-position classes, transitions and clone states. Demonstration: the suffix tree of aba$ and a conceptual automaton state graph. Exercise: count distinct substrings by brute force for a short text. SVGs: `07-suffix-tree-compression.svg` and `08-suffix-automaton-states.svg`.
+  5. **String-Index Case Studies and Structure Selection** — Compare direct scanning, KMP, tries, Aho–Corasick, rolling hashes, suffix arrays, suffix trees and suffix automata. Teach index build costs, query costs, text updates, overlapping matches, benchmarking and security of derived indexes. Exercise: choose an approach for six real workloads. SVGs: `09-string-index-selection.svg` and `10-text-search-pipeline.svg`.
+- **Practical work:** Build a suffix array, search patterns, compute LCP values, detect a longest repeated substring and validate results against a simple reference implementation.
+- **Assessment:** Manual suffix enumeration, a tested prefix-doubling implementation, binary-search pattern lookup, Kasai trace, repeated-substring analysis and a workload-selection memo.
+- **Visual asset index:**
+
+| Topic | Lesson | SVG Filename | Visual Purpose |
+|---|---|---|---|
+| Suffix formation | 1 | `01-suffixes-of-a-string.svg` | Shows suffixes from each starting position. |
+| Prefix and suffix indexes | 1 | `02-prefix-index-versus-suffix-index.svg` | Contrasts dictionary-prefix and full-text indexing. |
+| Suffix-array order | 2 | `03-suffix-array-order.svg` | Maps sorted suffixes to starting positions. |
+| Prefix doubling | 2 | `11-prefix-doubling-ranks.svg` | Shows rank-pair rounds and doubling. |
+| Pattern interval | 2 | `04-suffix-array-pattern-search.svg` | Shows lower/upper bounds around matching suffixes. |
+| Adjacent LCP | 3 | `05-lcp-neighbour-comparison.svg` | Shows LCP values between ordered suffixes. |
+| Longest repeated substring | 3 | `06-repeated-substring-from-lcp.svg` | Highlights the maximum adjacent LCP. |
+| Suffix-tree compression | 4 | `07-suffix-tree-compression.svg` | Shows a compressed trie of suffixes. |
+| Automaton states | 4 | `08-suffix-automaton-states.svg` | Shows transitions and suffix links. |
+| Structure selection | 5 | `09-string-index-selection.svg` | Maps workloads to string indexes. |
+| Text-search pipeline | 5 | `10-text-search-pipeline.svg` | Shows index construction, querying and update handling. |
+- **Expected competency:** Can construct and query a suffix array, compute LCP information, explain tree/automaton representations and choose a string index from concrete workload evidence.
 
 ### Chapter 17 — Spatial Data Structures
 
