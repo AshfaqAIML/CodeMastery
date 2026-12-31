@@ -12,6 +12,16 @@ tags: [sql, postgresql, hierarchy, tree-traversal, recursive-cte]
 
 # Traversing Parent-Child Trees
 
+![04 downward tree traversal](../assets/04-downward-tree-traversal.svg)
+
+![05 upward ancestor traversal](../assets/05-upward-ancestor-traversal.svg)
+
+![06 forest and root identity](../assets/06-forest-and-root-identity.svg)
+
+![07 path based depth first order](../assets/07-path-based-depth-first-order.svg)
+
+![08 orphan and unreachable audit](../assets/08-orphan-and-unreachable-audit.svg)
+
 ## Why This Lesson Matters
 
 A parent-child table is one of the most common ways to store a hierarchy. Each row represents an entity, and a column points to its parent. Examples include employees and managers, product categories and subcategories, folders and subfolders, and comments and replies.
