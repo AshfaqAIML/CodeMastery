@@ -64,7 +64,23 @@ Learners complete increasingly independent tasks: suffix enumeration, suffix-arr
 
 ## Visual assets
 
-Eleven original SVG diagrams are embedded in the lessons. Most lessons have two; the suffix-array lesson has three so prefix doubling and binary-search pattern lookup each receive a dedicated visual. They explain suffix formation, prefix-versus-substring scope, lexicographic suffix order, binary-search intervals, adjacent LCP values, repeated-substring discovery, compressed suffix-tree paths, suffix-automaton states, index trade-offs and a text-search pipeline. Each diagram has a descriptive title, accessible description and responsive viewBox.
+Eleven original SVG diagrams are embedded in the lessons. Most lessons have two; the suffix-array lesson has three so prefix doubling and binary-search pattern lookup each receive a dedicated visual.
+
+| Lesson | SVG asset | Visual purpose |
+|---|---|---|
+| 1 | `01-suffixes-of-a-string.svg` | Shows every suffix beginning at each text position. |
+| 1 | `02-prefix-index-versus-suffix-index.svg` | Contrasts a word trie with a full-text suffix index. |
+| 2 | `03-suffix-array-order.svg` | Maps lexicographically sorted suffixes to their starts. |
+| 2 | `11-prefix-doubling-ranks.svg` | Shows rank-pair rounds and doubling prefix length. |
+| 2 | `04-suffix-array-pattern-search.svg` | Shows the contiguous pattern interval and its bounds. |
+| 3 | `05-lcp-neighbour-comparison.svg` | Shows LCP values between adjacent suffixes. |
+| 3 | `06-repeated-substring-from-lcp.svg` | Highlights the maximum LCP and a longest repeat. |
+| 4 | `07-suffix-tree-compression.svg` | Shows compressed suffix-tree edges for aba$. |
+| 4 | `08-suffix-automaton-states.svg` | Shows labelled transitions and suffix links conceptually. |
+| 5 | `09-string-index-selection.svg` | Maps search workloads to suitable structures. |
+| 5 | `10-text-search-pipeline.svg` | Shows index build, query and update-handling stages. |
+
+Each diagram has a descriptive title, accessible description, responsive viewBox and no external dependencies.
 
 ## Further reading
 
