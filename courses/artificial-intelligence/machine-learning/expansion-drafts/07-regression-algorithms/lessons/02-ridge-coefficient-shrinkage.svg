@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Ridge regression shrinks coefficients continuously as penalty strength increases</title><desc id="desc">Ridge applies an L2 penalty that pulls coefficient values toward zero; it generally reduces their magnitude without forcing most coefficients exactly to zero.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Ridge: stronger penalty, smaller coefficients</text>
+<line x1="130" y1="360" x2="850" y2="360" stroke="#64748b" stroke-width="3"/>
+<line x1="130" y1="115" x2="130" y2="360" stroke="#64748b" stroke-width="3"/>
+<text x="470" y="415" class="sub">Regularisation strength (alpha) →</text>
+<text x="40" y="245" class="sub" transform="rotate(-90 40 245)">Coefficient magnitude</text>
+<path d="M150 145 C260 160,350 205,450 255 S650 325,830 342" fill="none" stroke="#2563eb" stroke-width="5"/>
+<path d="M150 185 C270 195,365 235,465 275 S650 330,830 347" fill="none" stroke="#16a34a" stroke-width="5"/>
+<path d="M150 225 C280 235,370 265,480 300 S670 340,830 351" fill="none" stroke="#d97706" stroke-width="5"/>
+<text x="155" y="110" class="small">Different coefficients</text>
+<text x="780" y="330" class="small">Near zero</text>
+<text x="150" y="385" class="small">Small</text><text x="815" y="385" class="small">Large</text>
+<text x="48" y="470" class="small">Conceptual curves only: the exact shrinkage path depends on the data and features.</text>
+</svg>

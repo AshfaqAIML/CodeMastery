@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Validation guides model selection while the final test estimates performance after choices are fixed</title><desc id="desc">Training fits models, validation compares candidates and hyperparameters, and test data remains isolated until the final evaluation.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Keep development decisions away from the final test</text>
+<rect x="55" y="150" width="235" height="220" rx="16" class="blue"/><text x="88" y="195" class="ink">Training</text><text x="88" y="240" class="sub">Fit model parameters</text><text x="88" y="280" class="sub">Fit learned transforms</text><text x="88" y="330" class="small">Used repeatedly</text>
+<path d="M290 260H355" class="line" marker-end="url(#arr)"/>
+<rect x="365" y="150" width="235" height="220" rx="16" class="amber"/><text x="398" y="195" class="ink">Validation</text><text x="398" y="240" class="sub">Compare candidates</text><text x="398" y="280" class="sub">Select settings</text><text x="398" y="330" class="small">Development only</text>
+<path d="M600 260H665" class="line" marker-end="url(#arr)"/>
+<rect x="675" y="150" width="235" height="220" rx="16" class="red"/><text x="708" y="195" class="ink">Final test</text><text x="708" y="240" class="sub">Estimate once</text><text x="708" y="280" class="sub">After choices fixed</text><text x="708" y="330" class="small">Never a tuning set</text>
+<text x="55" y="435" class="sub">For time or grouped data, choose partitions that respect real-world dependencies.</text>
+</svg>

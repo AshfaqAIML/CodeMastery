@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Gradient boosting adds successive learners to improve the current prediction</title><desc id="desc">An initial prediction is progressively updated by small trees; each new tree is fitted to correction information from the current ensemble.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Boosting is sequential: each stage updates the ensemble</text>
+<rect x="45" y="185" width="145" height="115" rx="14" class="blue"/><text x="75" y="230" class="ink">Initial</text><text x="70" y="265" class="sub">prediction</text>
+<path d="M190 240H225" class="line" marker-end="url(#arr)"/>
+<rect x="235" y="185" width="175" height="115" rx="14" class="green"/><text x="270" y="230" class="ink">Tree 1</text><text x="260" y="265" class="sub">Correction</text><path d="M410 240H445" class="line" marker-end="url(#arr)"/><rect x="455" y="185" width="175" height="115" rx="14" class="amber"/><text x="490" y="230" class="ink">Tree 2</text><text x="480" y="265" class="sub">Correction</text><path d="M630 240H665" class="line" marker-end="url(#arr)"/><rect x="675" y="185" width="175" height="115" rx="14" class="green"/><text x="710" y="230" class="ink">Tree 3</text><text x="700" y="265" class="sub">Correction</text>
+<text x="48" y="375" class="sub">Stage 1 reduces remaining loss; Stage 2 uses the updated model; Stage 3 adds another correction.</text>
+<text x="48" y="425" class="small">The new learner depends on the current ensemble, so stages are fitted in sequence.</text>
+</svg>

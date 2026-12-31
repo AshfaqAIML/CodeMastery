@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Regression trees create piecewise constant prediction regions</title><desc id="desc">A regression tree divides the input axis into intervals; predictions remain constant within each leaf and change at split thresholds.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">A tree predicts a constant value within each region</text>
+<line x1="95" y1="390" x2="870" y2="390" stroke="#64748b" stroke-width="3"/>
+<line x1="95" y1="110" x2="95" y2="390" stroke="#64748b" stroke-width="3"/>
+<rect x="96" y="250" width="190" height="139" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<rect x="286" y="180" width="200" height="209" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<rect x="486" y="215" width="180" height="174" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<rect x="666" y="130" width="204" height="259" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<path d="M96 250H286V180H486V215H666V130H870" fill="none" stroke="#172033" stroke-width="5"/>
+<text x="160" y="225" class="sub">Leaf 1</text><text x="350" y="155" class="sub">Leaf 2</text><text x="545" y="190" class="sub">Leaf 3</text><text x="735" y="105" class="sub">Leaf 4</text>
+<text x="420" y="445" class="sub">Input feature →</text><text x="48" y="475" class="small">The step changes occur at learned split thresholds.</text>
+</svg>
