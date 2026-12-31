@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Raw staging and quarantine path</title>
+<desc id="svg-desc">The original raw row is preserved, then validation sends valid records toward normalisation and invalid records to a quarantine record with row number, reason code, explanation, and raw payload.</desc>
+<rect width="1200" height="390" rx="22" fill="#f8fafc"/>
+<text x="44" y="52" font-family="Arial" font-size="27" font-weight="700" fill="#172554">Preserve the evidence before cleaning</text>
+<rect x="45" y="125" width="220" height="112" rx="15" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="155" y="167" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Raw source row</text><text x="155" y="197" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Original text + row no.</text>
+<path d="M265 181 H360" stroke="#334155" stroke-width="3"/><path d="M350 173 L360 181 L350 189" stroke="#334155" stroke-width="3" fill="none"/>
+<rect x="360" y="125" width="200" height="112" rx="15" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+<text x="460" y="168" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172554">Validation</text><text x="460" y="197" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Field + business rules</text>
+<path d="M560 158 H690 V112 H755" stroke="#15803d" stroke-width="3" fill="none"/><path d="M745 104 L755 112 L745 120" stroke="#15803d" stroke-width="3" fill="none"/>
+<rect x="755" y="70" width="380" height="92" rx="15" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="945" y="107" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Valid candidate</text><text x="945" y="134" text-anchor="middle" font-family="Arial" font-size="14" fill="#166534">Normalise, resolve keys, load</text>
+<path d="M560 203 H690 V265 H755" stroke="#c2410c" stroke-width="3" fill="none"/><path d="M745 257 L755 265 L745 273" stroke="#c2410c" stroke-width="3" fill="none"/>
+<rect x="755" y="220" width="380" height="112" rx="15" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="945" y="255" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#9a3412">Quarantine record</text><text x="945" y="281" text-anchor="middle" font-family="Arial" font-size="14" fill="#7c2d12">Batch + row + reason code</text><text x="945" y="305" text-anchor="middle" font-family="Arial" font-size="14" fill="#7c2d12">Explanation + original payload</text>
+<text x="45" y="365" font-family="Arial" font-size="14" fill="#475569">Never “clean” the raw record in place or delete a row to make a batch appear complete.</text>
+</svg>
