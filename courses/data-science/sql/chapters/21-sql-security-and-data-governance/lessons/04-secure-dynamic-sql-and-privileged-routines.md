@@ -6,6 +6,9 @@ title: "Secure Dynamic SQL and Privileged Routines"
 status: completed
 difficulty: advanced
 order: 4
+difficulty: advanced
+estimated_minutes: 110
+tags: [sql, postgresql, dynamic-sql, injection, security-definer, routines]
 ---
 
 # Secure Dynamic SQL and Privileged Routines
@@ -16,7 +19,7 @@ Privileged routines require even more care. A function that runs with its owner'
 
 This lesson focuses on PostgreSQL and develops a safe approach to dynamic statements, parameter binding, identifier handling, search paths, and SECURITY DEFINER routines.
 
-## Learning objectives
+## Learning Objectives
 
 By the end, you should be able to:
 
@@ -25,6 +28,10 @@ By the end, you should be able to:
 - Use EXECUTE ... USING and format() correctly in PL/pgSQL.
 - Design a SECURITY DEFINER function with a restricted search_path and minimal privileges.
 - Review privileged routines for unsafe assumptions and test them using realistic roles.
+
+## Prerequisites
+
+Learners should understand SQL parameters, identifiers, roles, schema privileges, and transaction boundaries. The earlier lessons in this chapter establish the access-control and privacy concepts used here.
 
 ## Why dynamic SQL creates a boundary
 
