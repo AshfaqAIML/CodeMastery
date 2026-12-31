@@ -374,6 +374,8 @@ ORDER BY o.created_at, o.order_id;
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT order_id, created_at, store_id
 FROM northstar.sales_order
-WHERE store_id = 1
+WHERE store_id = (
+      SELECT store_id FROM northstar.store WHERE store_code = 'ST-001'
+  )
   AND created_at >= TIMESTAMPTZ '2026-01-01 00:00:00+00'
   AND created_at <  TIMESTAMPTZ '2026-02-01 00:00:00+00';
