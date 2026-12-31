@@ -81,7 +81,7 @@ SELECT
 FROM daily_summary;
 ~~~
 
-This table is only an illustrative reporting source; the expression's purpose is to show a deliberate numeric conversion. In a real project, use the actual table and column names from its schema.
+This inline sample is only an illustration of a reporting calculation. In a real project, use the actual table and column names from its documented schema.
 
 An **implicit conversion** is applied automatically when PostgreSQL's type-resolution rules allow it. This can be convenient, but it should not be used to hide an important assumption. When the result type matters to a calculation or an application interface, write the cast and make the intention clear.
 
