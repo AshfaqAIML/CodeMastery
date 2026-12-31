@@ -446,3 +446,9 @@ Answer: Yes. They describe who requests and who provides a capability in a parti
 ## Further study
 
 The course outline lists the standards and primary documentation used throughout the programme. At this stage, focus on understanding the system boundary and explaining the purpose of each part before moving into network protocols or database implementation.
+
+## Further reading and references
+
+- [C4 Model — System Context Diagram](https://c4model.com/diagrams/system-context): use this reference to practise drawing a system boundary, people and external software dependencies.
+- [C4 Model — Introduction](https://c4model.com/introduction): explains architecture diagrams as maps that can be viewed at different levels of detail.
+- [Google Site Reliability Engineering — Introduction](https://sre.google/sre-book/introduction/): introduces production-service concerns such as availability, latency, performance, monitoring and capacity.
