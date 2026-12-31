@@ -34,7 +34,7 @@ You should understand arrays, binary trees, interval boundaries and Big-O notati
 
 For an array of eight values, the root can represent [0, 8). Its left child represents [0, 4), and its right child represents [4, 8). Each interval splits again until every leaf represents one position.
 
-![A segment tree stores a summary for each interval in a hierarchy above the original array.](./05-segment-tree-interval-hierarchy.svg)
+![A segment tree stores a summary for each interval in a hierarchy above the original array.](./03-segment-tree-interval-hierarchy.svg)
 
 For a sum tree, the value of a parent is the sum of its two children. For a minimum tree, the parent stores the smaller child value. The tree does not store every possible interval separately. It stores a structured collection of larger and smaller intervals that can be combined to cover a requested range.
 
@@ -98,7 +98,7 @@ The tree is built from leaves upward. Each parent is calculated only after its c
 
 A query may not exactly match one stored interval. The algorithm chooses a small set of non-overlapping tree nodes whose intervals together make up the requested range. These are called **canonical covering nodes**.
 
-![A requested half-open interval is decomposed into a small set of stored segment-tree intervals.](./06-segment-tree-query-cover.svg)
+![A requested half-open interval is decomposed into a small set of stored segment-tree intervals.](./04-segment-tree-query-cover.svg)
 
 In the iterative implementation, left and right walk upward through the tree. When the left boundary is a right child, its entire interval belongs to the query and can be included immediately. When the right boundary is a right edge, the node just before it is included. The boundaries then move to their parents. This process avoids scanning each leaf.
 
