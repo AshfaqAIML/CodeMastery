@@ -28,7 +28,7 @@
 //     titles, published lessons present exactly once in relative order.
 //   - courses/ is .vercelignore-excluded -> zero deployment impact by design.
 // =============================================================================
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs"
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { subjectsPart1 } from "../../prisma/seed-subjects-1"
 import { subjectsPart2 } from "../../prisma/seed-subjects-2"
@@ -713,21 +713,37 @@ function libraryReadme(): string {
 
 // ---------- generation ----------
 function generate(courses: CourseModel[]) {
+  // Safe by default: never remove a course directory or overwrite finished work.
+  const refreshPlans = process.argv.includes("--refresh-plans")
+  const refreshDocs = process.argv.includes("--refresh-docs")
   for (const c of courses) {
     const dir = join(COURSES_DIR, c.domain, c.slug)
-    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(dir, { recursive: true })
     for (const ch of c.chapters) {
       const chDir = join(dir, "chapters", ch.slugDir)
       mkdirSync(join(chDir, "lessons"), { recursive: true })
-      writeFileSync(join(chDir, `${ch.slugDir}.md`), chapterFile(c, ch))
-      for (const l of ch.lessons)
-        writeFileSync(join(chDir, "lessons", `${pad2(l.no)}-${l.slug}.md`),
-          l.published ? publishedLessonFile(c, ch, l) : plannedLessonFile(c, ch, l))
+      const chapterPath = join(chDir, ch.slugDir + ".md")
+      const chapterText = existsSync(chapterPath) ? readFileSync(chapterPath, "utf8") : ""
+      const chapterStatus = chapterText.match(/^status:\s*([a-z-]+)/m)?.[1]
+      if (!existsSync(chapterPath) || (refreshPlans && chapterStatus === "planned")) {
+        writeFileSync(chapterPath, chapterFile(c, ch))
+      }
+      for (const l of ch.lessons) {
+        const lessonPath = join(chDir, "lessons", pad2(l.no) + "-" + l.slug + ".md")
+        const current = existsSync(lessonPath) ? readFileSync(lessonPath, "utf8") : ""
+        const currentStatus = current.match(/^status:\s*([a-z-]+)/m)?.[1]
+        if (!existsSync(lessonPath) || (refreshPlans && currentStatus === "planned")) {
+          writeFileSync(lessonPath, l.published ? publishedLessonFile(c, ch, l) : plannedLessonFile(c, ch, l))
+        }
+      }
     }
-    writeFileSync(join(dir, "README.md"), readmeFile(c))
-    writeFileSync(join(dir, "chapter_outline.md"), outlineFile(c))
-    console.log(`generated ${c.domain}/${c.slug}: ${c.chapters.length} chapters, ${c.totalLessons} lessons (${c.publishedLessonCount} published)`)
+    const readmePath = join(dir, "README.md")
+    const outlinePath = join(dir, "chapter_outline.md")
+    if (!existsSync(readmePath) || refreshDocs) writeFileSync(readmePath, readmeFile(c))
+    if (!existsSync(outlinePath) || refreshDocs) writeFileSync(outlinePath, outlineFile(c))
+    console.log("generated safely " + c.domain + "/" + c.slug + ": " + c.chapters.length + " chapters, " + c.totalLessons + " lessons")
   }
+}
   // domain READMEs (all domains touched by the generated set)
   for (const [domain, list] of Object.entries(DOMAIN_DATA)) {
     if (!courses.some((c) => c.domain === domain)) continue
