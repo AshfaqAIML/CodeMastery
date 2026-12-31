@@ -165,6 +165,10 @@ Write down:
 
 **Answer guidance:** The team must consult operational and patient-care stakeholders. Recall may help describe how many actual no-shows are detected, while precision describes how many flagged appointments truly result in a no-show. The costs and policy should not be invented by the model developer. Accuracy alone can hide poor performance on an uncommon class.
 
+![Training losses are aggregated into an objective that guides the fitting procedure.](./05-training-objective-flow.svg)
+
+![False positives and false negatives may have different operational costs.](./05-error-costs-matrix.svg)
+
 ## Knowledge check
 
 1. What does a loss function measure?
