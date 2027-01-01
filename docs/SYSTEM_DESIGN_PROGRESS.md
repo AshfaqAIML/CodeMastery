@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **85 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lesson 22.1); **3 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1 SVGs are referenced by the current drafts.
+> Manuscript count: **86 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.2); **2 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1–22.2 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -12,10 +12,10 @@
 
 - Status: in-progress
 - [x] Lesson 1 — A Repeatable System Design Interview and Discovery Method — learner-facing manuscript drafted
-- [ ] Lesson 2 — Architecture Review, Risks and Decision Documentation — specification only
+- [x] Lesson 2 — Architecture Review, Risks and Decision Documentation — learner-facing manuscript drafted
 - [ ] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — specification only
 - [ ] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — specification only
-- [x] Existing dedicated Chapter 22.1 SVG revised and referenced by the lesson manuscript
+- [x] Existing dedicated Chapter 22.1 and 22.2 SVGs revised and referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 22.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
@@ -26,6 +26,15 @@
 
 - Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
 - [x] Lessons 21.1–21.4 drafted with matching dedicated SVG references.
+
+**Chapter 22.2 production details**
+
+- One 9,188-word learner-facing manuscript drafted. It covers review scope and preparation; critical user journeys and invariants; correctness, scale/performance, reliability/recovery, security/privacy, operations/observability, cost and evolution; dependency graphs and cascading failures; shared-resource coupling; evidence-backed findings; severity, likelihood and prioritisation; risk registers and accepted-risk ownership; alternatives; ADR structure; validation plans; review communication; practical assessment and answer guidance.
+- Worked marketplace scenario analyses shared database write ownership, synchronous checkout fan-out to search/recommendations/notifications/email, weak observability, retry/idempotency evidence, recovery readiness and tenant isolation. It explicitly distinguishes confirmed findings from questions that require code/configuration/test evidence and avoids declaring a shared database inherently wrong.
+- Existing dedicated Chapter 22.2 SVG redesigned to show six review dimensions feeding evidence-based findings, prioritised risks, ADRs, risk ownership, actions and validation; embedded once in the lesson: `chapters/22-architecture-review-interviews-and-capstone/assets/svg/02-architecture-review-risks-and-decision-documentation.svg`.
+- Primary references include the AWS Well-Architected review phases and review-process guidance, its six pillars, Google Cloud ADR guidance and Google SRE postmortem practices. These are used as guidance, not treated as a mandatory vendor-neutral checklist.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 22.1 production details**
 
@@ -124,7 +133,7 @@
 
 ## Remaining chapters
 
-Chapter 22 lessons 22.2–22.4 remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+Chapter 22 lessons 22.3–22.4 remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
