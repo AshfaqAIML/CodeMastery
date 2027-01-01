@@ -8,12 +8,12 @@
 |---|---:|
 | Chapter modules | 22 |
 | Lesson slots | 90 |
-| Completed canonical Markdown manuscripts | 36 |
+| Completed canonical Markdown manuscripts | 37 |
 | Original live introductions preserved | 3 |
-| Planned Coming Soon lesson pages | 51 |
+| Planned Coming Soon lesson pages | 50 |
 | SVG assets | 87 |
 
-The adapter imports 36 completed manuscripts from canonical Markdown and preserves the three live introductions using their existing slugs: `normalization`, `acid-and-transactions` and `indexing`. The other 51 lesson slots are honest preview pages.
+The adapter imports 37 completed manuscripts from canonical Markdown and preserves the three live introductions using their existing slugs: `normalization`, `acid-and-transactions` and `indexing`. The other 50 lesson slots are honest preview pages.
 
 Existing legacy tutorial rows retain their IDs, titles, summaries, content and learner-related records; only module placement, order and published state change. Completed manuscripts are loaded from canonical Markdown and relative SVG image paths are rewritten to raw GitHub URLs. The seed does not delete tutorials, quizzes, progress, bookmarks, notes or learning-path records. The old fundamentals module is removed only after it is empty.
 
