@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 55 lessons remain planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 52 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 34 completed manuscripts, three preserved original introductions and 53 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 35 completed manuscripts, three preserved original introductions and 52 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -494,16 +494,10 @@ const subject: any = {
           "title": "OLTP versus OLAP",
           "summary": "Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 60,
           "order": 1,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/01-oltp-versus-olap.md",
-          "visual": {
-            "filename": "01-oltp-vs-olap-workloads.svg",
-            "title": "OLTP and OLAP optimise for different work",
-            "description": "The comparison contrasts small concurrent transactional changes with large analytical scans, aggregations and historical comparisons."
-          }
+          "sourcePath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/01-oltp-versus-olap.md"
         },
         {
           "slug": "column-stores-gently",
