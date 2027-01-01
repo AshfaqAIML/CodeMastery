@@ -1,23 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 5.4: API Styles, Webhooks and Traffic Protection</title><desc id="d">Comparison of API interaction patterns by direction and workload.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 05 / LESSON 04</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">API Styles, Webhooks and Traffic Protection</text>
-<rect x="55" y="130" width="400" height="140" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="255" y="160" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION A</text>
-<text x="255" y="196" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">REST request/response</text>
-<text x="255" y="253" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Mechanism / benefit</text>
-<rect x="485" y="130" width="400" height="140" rx="18" fill="#E7F4F0" stroke="#71A99B" stroke-width="2"/>
-<text x="685" y="160" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION B</text>
-<text x="685" y="196" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">RPC and gRPC</text>
-<text x="685" y="253" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Use / trade-off</text>
-<rect x="55" y="300" width="400" height="140" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="255" y="330" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION C</text>
-<text x="255" y="366" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">WebSocket stream</text>
-<text x="255" y="423" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Mechanism / benefit</text>
-<rect x="485" y="300" width="400" height="140" rx="18" fill="#E7F4F0" stroke="#71A99B" stroke-width="2"/>
-<text x="685" y="330" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#52718D">OPTION D</text>
-<text x="685" y="366" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="650" fill="#10243A">Webhook callback</text>
-<text x="685" y="423" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Use / trade-off</text>
-<rect x="165" y="484" width="630" height="30" rx="10" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="480" y="505" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#10243A">Select by workload, correctness and operating cost</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Comparison of API interaction patterns by direction and workload.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">API interaction patterns and traffic protection</title><desc id="desc">REST and RPC serve request response interactions, GraphQL shapes client queries, gRPC supports typed service calls, SSE and WebSockets support live connections, webhooks deliver signed callbacks, and a rate limiter protects the public edge.</desc>
+<defs><marker id="d" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<rect x="35" y="190" width="210" height="130" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="140" y="235" text-anchor="middle" font-size="23" fill="#1e3a8a">Client / Partner</text><text x="140" y="270" text-anchor="middle" font-size="16" fill="#1e3a8a">Web · Mobile · Service</text>
+<path d="M245 255 H330" stroke="#64748b" stroke-width="3" marker-end="url(#d)"/>
+<rect x="340" y="160" width="250" height="190" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="465" y="200" text-anchor="middle" font-size="22" fill="#1e40af">API gateway / edge</text><text x="465" y="238" text-anchor="middle" font-size="17" fill="#334155">Authentication</text><text x="465" y="270" text-anchor="middle" font-size="17" fill="#334155">Rate limits · quotas</text><text x="465" y="302" text-anchor="middle" font-size="17" fill="#334155">Validation · routing</text>
+<path d="M590 255 H675" stroke="#64748b" stroke-width="3" marker-end="url(#d)"/>
+<rect x="685" y="45" width="365" height="420" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="867" y="82" text-anchor="middle" font-size="23" fill="#334155">Interaction patterns</text>
+<rect x="720" y="105" width="140" height="65" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="790" y="145" text-anchor="middle" font-size="18" fill="#1e3a8a">REST / RPC</text>
+<rect x="875" y="105" width="140" height="65" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="945" y="145" text-anchor="middle" font-size="18" fill="#1e3a8a">GraphQL / gRPC</text>
+<rect x="720" y="195" width="140" height="65" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="790" y="235" text-anchor="middle" font-size="18" fill="#14532d">SSE / WebSocket</text>
+<rect x="875" y="195" width="140" height="65" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="945" y="235" text-anchor="middle" font-size="18" fill="#78350f">Signed webhook</text>
+<path d="M945 260 V300" stroke="#64748b" stroke-width="3" marker-end="url(#d)"/>
+<rect x="720" y="310" width="295" height="105" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="867" y="350" text-anchor="middle" font-size="20" fill="#991b1b">Delivery and abuse controls</text><text x="867" y="382" text-anchor="middle" font-size="16" fill="#991b1b">Sign · deduplicate · backoff · quota</text>
+<text x="465" y="410" text-anchor="middle" font-size="16" fill="#334155">429 + Retry-After</text>
+<text x="550" y="520" text-anchor="middle" font-size="18" fill="#475569">Choose by direction, freshness, payload and operational constraints</text>
 </svg>

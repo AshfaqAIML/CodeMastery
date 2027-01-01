@@ -1,27 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 5.1: Resources, Endpoints and API Boundaries</title><desc id="d">API contract layers from client needs through resources to implementation.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 05 / LESSON 01</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Resources, Endpoints and API Boundaries</text>
-<rect x="50" y="230" width="156" height="120" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<circle cx="128" cy="220" r="13" fill="#7293B8"/>
-<text x="128" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Client contract</text>
-<line x1="206" y1="290" x2="226" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="226" y="230" width="156" height="120" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<circle cx="304" cy="220" r="13" fill="#71A99B"/>
-<text x="304" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Resource model</text>
-<line x1="382" y1="290" x2="402" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="402" y="230" width="156" height="120" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<circle cx="480" cy="220" r="13" fill="#C19A5D"/>
-<text x="480" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Endpoint</text>
-<text x="480" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">operations</text>
-<line x1="558" y1="290" x2="578" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="578" y="230" width="156" height="120" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<circle cx="656" cy="220" r="13" fill="#947DB2"/>
-<text x="656" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Validation</text>
-<text x="656" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">boundary</text>
-<line x1="734" y1="290" x2="754" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="754" y="230" width="156" height="120" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<circle cx="832" cy="220" r="13" fill="#C17A7A"/>
-<text x="832" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Backend</text>
-<text x="832" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">implementation</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">API contract layers from client needs through resources to implementation.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">API contract boundary</title><desc id="desc">Client requests cross a stable public API contract with resource paths, schemas, validation and authorization before reaching domain logic and replaceable storage implementation.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<rect x="30" y="45" width="220" height="105" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="140" y="85" text-anchor="middle" font-size="24" font-weight="bold" fill="#1e3a8a">Clients</text><text x="140" y="118" text-anchor="middle" font-size="17" fill="#1e3a8a">Web · Mobile · Partner</text>
+<path d="M250 98 H325" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="335" y="25" width="420" height="480" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><text x="545" y="65" text-anchor="middle" font-size="25" font-weight="bold" fill="#1e40af">Public API boundary</text>
+<rect x="375" y="95" width="340" height="75" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/><text x="545" y="126" text-anchor="middle" font-size="21" fill="#1e3a8a">Resources and paths</text><text x="545" y="151" text-anchor="middle" font-size="15" fill="#334155">/v1/projects/{id}/tasks</text>
+<path d="M545 170 V205" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="375" y="210" width="340" height="75" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/><text x="545" y="241" text-anchor="middle" font-size="21" fill="#1e3a8a">Schemas and semantics</text><text x="545" y="266" text-anchor="middle" font-size="15" fill="#334155">Fields · methods · responses</text>
+<path d="M545 285 V320" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="375" y="325" width="340" height="75" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/><text x="545" y="356" text-anchor="middle" font-size="21" fill="#1e3a8a">Validation and authorization</text><text x="545" y="381" text-anchor="middle" font-size="15" fill="#334155">Trust boundary · business rules</text>
+<path d="M755 365 H830" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="840" y="305" width="225" height="120" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="952" y="350" text-anchor="middle" font-size="22" fill="#14532d">Domain logic</text><text x="952" y="380" text-anchor="middle" font-size="16" fill="#14532d">Business operations</text>
+<path d="M952 425 V460" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/><rect x="840" y="465" width="225" height="70" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="952" y="507" text-anchor="middle" font-size="19" fill="#334155">Storage / services</text>
+<text x="545" y="465" text-anchor="middle" font-size="17" fill="#1e40af">Stable contract; internals may change</text>
 </svg>

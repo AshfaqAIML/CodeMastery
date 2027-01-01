@@ -886,6 +886,8 @@ By completion, learners should be able to:
 
 ### Chapter 5 — API Contracts and Interface Design
 
+**Production status:** `in-progress` — four full learner-facing drafts written; review and validation remain outstanding.
+
 **Directory:** `chapters/05-api-contracts-and-interface-design/`  
 **Difficulty:** Beginner–Intermediate  
 **Estimated time:** 4 hours  
@@ -903,6 +905,8 @@ By completion, learners should be able to:
 **Practical project:** Design versioned task-service contract including validation, pagination, authorization, idempotency and errors.
 
 #### Lesson 5.1 — Resources, Endpoints and API Boundaries
+
+**Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L01`  
 **Status:** `planned`  
@@ -948,6 +952,8 @@ By completion, learners should be able to:
 
 #### Lesson 5.2 — HTTP Semantics, Idempotency and Error Design
 
+**Manuscript status:** `in-progress` — full draft written; unpublished.
+
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L02`  
 **Status:** `planned`  
 **Summary:** Choose methods/errors that match operation semantics and make retries safe.
@@ -992,6 +998,8 @@ By completion, learners should be able to:
 
 #### Lesson 5.3 — Pagination, Filtering, Versioning and Contract Evolution
 
+**Manuscript status:** `in-progress` — full draft written; unpublished.
+
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L03`  
 **Status:** `planned`  
 **Summary:** Design bounded collection APIs and evolve contracts without breaking existing clients.
@@ -1035,6 +1043,8 @@ By completion, learners should be able to:
 **Preserved source:** `legacy/published-lessons/04-chapter-4-apis-and-system-interfaces.md` (read-only reference; do not overwrite).
 
 #### Lesson 5.4 — API Styles, Webhooks and Traffic Protection
+
+**Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L04`  
 **Status:** `planned`  

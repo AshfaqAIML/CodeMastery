@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **16** (Chapters 1–4).
+- New learner-facing manuscripts drafted: **20** (Chapters 1–5).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -52,11 +52,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 2's four diagrams show request journey, DNS and transport, HTTP/TLS message contract, and latency decomposition.
 - Chapter 3's four diagrams show stakeholder discovery, workflow state transitions, service objective differences and assumption-to-validation traceability.
 - Chapter 4's four diagrams show user-to-traffic conversion, Little's Law and queueing, separate storage and bandwidth paths, and a measured capacity/sensitivity comparison.
+- Chapter 5's four diagrams show public API boundary layers, idempotent request replay, cursor pagination with contract evolution, and interaction styles with webhook/rate protection.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Sixteen learner-facing manuscripts use `status: in-progress` and `published: false`; the other 72 lessons remain specifications.
+- Twenty learner-facing manuscripts use `status: in-progress` and `published: false`; the other 68 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -70,6 +71,17 @@ Four learner-facing drafts have been authored under `chapters/04-capacity-estima
 4. **Capacity Models, Bottlenecks and Sensitivity Analysis** — measured safe capacity, utilisation, headroom, CPU/memory/I/O/connections, N+1, bottleneck analysis, sensitivity and load testing.
 
 Each manuscript includes learning objectives, detailed explanations, worked calculations, practical activities, misconceptions, knowledge checks with answer guidance, expected competency, glossary and further reading. Each embeds its matching dedicated SVG.
+
+## Chapter 5 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/05-api-contracts-and-interface-design/lessons/`:
+
+1. **Resources, Endpoints and API Boundaries** — resource naming, collection/item operations, schemas, validation, authorization and OpenAPI contract-first design.
+2. **HTTP Semantics, Idempotency and Error Design** — safe/idempotent semantics, status codes, RFC 9457 errors, idempotency keys, atomic reservation, replay and payment retry behavior.
+3. **Pagination, Filtering, Versioning and Contract Evolution** — offset/cursor trade-offs, deterministic ordering, page limits, filters, compatibility and measured deprecation.
+4. **API Styles, Webhooks and Traffic Protection** — REST/RPC/GraphQL/gRPC, SSE/WebSockets, signed webhooks, deduplication, quotas and rate limiting.
+
+All four manuscripts contain prerequisites, objectives, worked examples, practical activities, misconceptions, knowledge checks with answer guidance, glossary, further reading and one matching embedded SVG. Word counts: 1699, 1743, 1699, 1783.
 
 ## Manual repository validation still required
 

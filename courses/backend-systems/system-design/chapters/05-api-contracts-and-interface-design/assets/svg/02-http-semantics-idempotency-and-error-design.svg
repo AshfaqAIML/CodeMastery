@@ -1,20 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 5.2: HTTP Semantics, Idempotency and Error Design</title><desc id="d">Idempotent-write flow with key validation and replayed result.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 05 / LESSON 02</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">HTTP Semantics, Idempotency and Error Design</text>
-<rect x="65" y="240" width="150" height="102" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="140" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Request received</text>
-<line x1="215" y1="290" x2="235" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="235" y="240" width="150" height="102" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="310" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Key checked</text>
-<line x1="385" y1="290" x2="405" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="405" y="240" width="150" height="102" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="480" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Effect committed</text>
-<line x1="555" y1="290" x2="575" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="575" y="240" width="150" height="102" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<text x="650" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Result stored</text>
-<line x1="725" y1="290" x2="745" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="745" y="240" width="150" height="102" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<text x="820" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Retry replays</text>
-<text x="480" y="410" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600" fill="#52718D">Every transition must preserve the business invariant</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Idempotent-write flow with key validation and replayed result.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">Idempotent write and replay</title><desc id="desc">A client retry with the same idempotency key reaches an atomic key store. A new key executes the business action once and saves the result; a completed matching key replays the saved result; a changed payload is rejected.</desc>
+<defs><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<rect x="35" y="190" width="210" height="130" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="140" y="235" text-anchor="middle" font-size="23" fill="#1e3a8a">Client</text><text x="140" y="270" text-anchor="middle" font-size="16" fill="#1e3a8a">Same key on retry</text>
+<path d="M245 255 H325" stroke="#64748b" stroke-width="3" marker-end="url(#b)"/>
+<rect x="335" y="175" width="250" height="160" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="460" y="220" text-anchor="middle" font-size="22" fill="#1e40af">Atomic key lookup</text><text x="460" y="255" text-anchor="middle" font-size="16" fill="#334155">Scope + key + fingerprint</text><text x="460" y="285" text-anchor="middle" font-size="16" fill="#334155">Unique constraint</text>
+<path d="M585 220 H680" stroke="#64748b" stroke-width="3" marker-end="url(#b)"/><text x="630" y="200" text-anchor="middle" font-size="15" fill="#334155">New key</text>
+<rect x="690" y="90" width="350" height="110" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="865" y="135" text-anchor="middle" font-size="22" fill="#14532d">Execute once</text><text x="865" y="165" text-anchor="middle" font-size="16" fill="#14532d">Business effect + saved result</text>
+<path d="M865 200 V245" stroke="#64748b" stroke-width="3" marker-end="url(#b)"/>
+<rect x="690" y="255" width="350" height="90" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="865" y="292" text-anchor="middle" font-size="21" fill="#334155">Durable idempotency record</text><text x="865" y="320" text-anchor="middle" font-size="15" fill="#334155">Status · fingerprint · response</text>
+<path d="M460 335 V420 H690" stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#b)"/><text x="560" y="405" font-size="15" fill="#334155">Same key + same body</text>
+<rect x="700" y="430" width="340" height="85" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="870" y="465" text-anchor="middle" font-size="21" fill="#1e3a8a">Replay stored response</text><text x="870" y="492" text-anchor="middle" font-size="15" fill="#1e3a8a">No second business effect</text>
+<path d="M460 335 V500 H315" stroke="#dc2626" stroke-width="3" fill="none" marker-end="url(#b)"/><text x="385" y="485" text-anchor="middle" font-size="15" fill="#991b1b">Different body</text><rect x="35" y="440" width="270" height="80" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="170" y="487" text-anchor="middle" font-size="20" fill="#991b1b">Reject key conflict</text>
 </svg>

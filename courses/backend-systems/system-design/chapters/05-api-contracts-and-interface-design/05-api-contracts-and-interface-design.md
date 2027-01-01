@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH05
 chapter_number: 5
 title: "API Contracts and Interface Design"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Beginner–Intermediate"
 estimated_minutes: 240
@@ -97,6 +97,13 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | HTTP Semantics, Idempotency and Error Design | 2 | [02-http-semantics-idempotency-and-error-design.svg](./assets/svg/02-http-semantics-idempotency-and-error-design.svg) | Idempotent-write flow with key validation and replayed result. |
 | Pagination, Filtering, Versioning and Contract Evolution | 3 | [03-pagination-filtering-versioning-and-contract-evolution.svg](./assets/svg/03-pagination-filtering-versioning-and-contract-evolution.svg) | Contract evolution through additive changes, client migration and safe deprecation. |
 | API Styles, Webhooks and Traffic Protection | 4 | [04-api-styles-webhooks-and-traffic-protection.svg](./assets/svg/04-api-styles-webhooks-and-traffic-protection.svg) | Comparison of API interaction patterns by direction and workload. |
+
+## Manuscript Production Status
+
+- Four full learner-facing manuscripts authored and marked `in-progress` (`published: false`).
+- Four topic-specific SVGs refreshed and embedded in their matching lessons.
+- Draft word counts: Lesson 1 1,699; Lesson 2 1,743; Lesson 3 1,699; Lesson 4 1,783.
+- Technical review, XML parsing/rendering, repository validation and website integration remain outstanding.
 
 ## Chapter Completion Requirements
 

@@ -6,19 +6,18 @@
 
 ## Current frontier
 
-**Chapter 4 — Capacity Estimation and Performance Models**
+**Chapter 5 — API Contracts and Interface Design**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Traffic, Active Users and Requests per Second — full learner-facing draft written
-- [x] Lesson 2 — Latency, Throughput, Concurrency and Little's Law — full learner-facing draft written
-- [x] Lesson 3 — Storage, Bandwidth and Data-Growth Estimation — full learner-facing draft written
-- [x] Lesson 4 — Capacity Models, Bottlenecks and Sensitivity Analysis — full learner-facing draft written
-- [x] Four original topic-specific SVGs revised and embedded in matching lessons
-- [x] Worked calculations, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
-- [x] Official Google SRE, MIT OpenCourseWare, AWS Well-Architected and Google Cloud references added
-- [ ] Independent arithmetic, unit and assumption audit
+- [x] Lesson 1 — Resources, Endpoints and API Boundaries — full learner-facing draft written (1699 words)
+- [x] Lesson 2 — HTTP Semantics, Idempotency and Error Design — full learner-facing draft written (1743 words)
+- [x] Lesson 3 — Pagination, Filtering, Versioning and Contract Evolution — full learner-facing draft written (1699 words)
+- [x] Lesson 4 — API Styles, Webhooks and Traffic Protection — full learner-facing draft written (1783 words)
+- [x] Four topic-specific SVGs embedded in matching lessons
+- [x] Request/response examples, decision rules, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
+- [x] IETF RFC 9110, RFC 9457, RFC 5789, OpenAPI and Google API design references added
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 4 SVG assets
+- [ ] XML validation and rendered visual inspection for Chapter 5 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
