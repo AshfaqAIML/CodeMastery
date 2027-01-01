@@ -59,15 +59,15 @@ Review architecture across correctness/data integrity, scale/performance, reliab
 
 ### Lesson 3 — Capstone: Design a Complete Multi-Tenant Product
 
-Integrate course into end-to-end architecture with workload assumptions and explicit boundaries.
+**Status:** in-progress — complete learner-facing capstone manuscript drafted; unpublished.
 
-**Concepts:** tenant isolation and requirements; capacity and API/data; service architecture and paths; failure/security/observability/cost.
+Convert a multi-tenant collaboration workspace brief into an end-to-end, evidence-ready architecture. The design separates user identity, tenant and membership; establishes trusted tenant context; compares pooled, schema-per-tenant, database-per-tenant and hybrid isolation; models tenant-owned data and same-tenant relationships; sizes request, concurrency and storage workloads; and defines APIs, modules, synchronous/asynchronous paths, security, SLOs, cost, lifecycle and recovery.
 
-**Worked example:** Design team workspace, marketplace, learning platform or appointment service.
+**Worked example:** A collaboration workspace for an assumed 2,000 tenants, 80,000 provisioned members and 20,000 daily active members. The learner estimates 2 million API requests/day and approximately 185 requests/second at an illustrative 8× peak factor, then evaluates tenant skew and large-customer imports.
 
-**Practical activity:** Deliver diagrams, model, sequences, capacity, threat model, SLO and ADRs.
+**Practical activity:** Produce requirements and assumptions, context/container diagrams, tenant-aware data model, API contracts, request sequences, capacity estimate, threat model, SLOs, cost model, at least two ADRs, a risk register and a validation plan.
 
-**Misconceptions to address:** Skip distinctive constraints.; Ignore tenant isolation.
+**Misconceptions to address:** Treat tenant ID as permission; rely on UI filters or UUIDs; ignore cache/object/queue/search isolation; assume average-tenant capacity is enough; split into microservices without a reason.
 
 ### Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness
 
