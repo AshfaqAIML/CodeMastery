@@ -3,34 +3,37 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
-> Manuscript count: **76 of 88 drafted** (Chapters 1–19); **12 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 19 SVGs referenced by the new drafts.
+> Manuscript count: **80 of 88 drafted** (Chapters 1–20); **8 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs referenced by the new drafts.
 
 
 ## Current frontier
 
-**Chapter 19 — Advanced System Design Patterns and Cost Control**
+**Chapter 20 — Designing Foundational Backend Systems**
 
 - Status: in-progress
-- [x] Lesson 1 — Hotspots, Fan-Out and Traffic Amplification — learner-facing manuscript drafted
-- [x] Lesson 2 — Rate Limiting, Deduplication and Abuse Controls — learner-facing manuscript drafted
-- [x] Lesson 3 — Multi-Region Architecture, Locality and Failover — learner-facing manuscript drafted
-- [x] Lesson 4 — Cost, Efficiency and Architecture Decision Records — learner-facing manuscript drafted
+- [x] Lesson 1 — Design a URL Shortener and Paste Service — learner-facing manuscript drafted
+- [x] Lesson 2 — Design File Upload and Object Storage — learner-facing manuscript drafted
+- [x] Lesson 3 — Design Notifications and Webhook Delivery — learner-facing manuscript drafted
+- [x] Lesson 4 — Design Chat, Polling and Reservation Workflows — learner-facing manuscript drafted
 - [x] Four dedicated SVG assets referenced in matching lesson manuscripts
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 19 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 20 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
 
-**Chapter 19 production details**
+**Chapter 20 production details**
 - Four learner-facing manuscripts drafted; each includes objectives, concept teaching, worked example, activity, misconceptions, answer-guided knowledge checks, assessment, glossary and further reading.
-- Coverage includes hot keys and hybrid fan-out, rate limits and idempotency, multi-region locality/replication/failover, and full TCO with ADRs.
-- Four existing dedicated Chapter 19 SVGs referenced by matching manuscripts.
+- Coverage includes short-code generation and redirects, secure resumable object uploads, durable notifications and webhooks, and persistent chat/reservation correctness.
+- Four existing dedicated Chapter 20 SVGs referenced by matching manuscripts.
 - Technical review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 - No website integration, database seed or deployment was performed.
 
 ## Previous chapters
+
+**Chapter 19 — Advanced System Design Patterns and Cost Control**
+- Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.
 
 **Chapter 18 — Observability and Production Operations**
 - Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.

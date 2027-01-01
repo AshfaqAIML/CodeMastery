@@ -4003,7 +4003,7 @@ By completion, learners should be able to:
 #### Lesson 20.1 — Design a URL Shortener and Paste Service
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Work through identifier generation, redirects, read-heavy traffic, expiry and abuse controls.
 
 **Learning objectives:**
@@ -4047,7 +4047,7 @@ By completion, learners should be able to:
 #### Lesson 20.2 — Design File Upload and Object Storage
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design large-file ingestion/retrieval with metadata, object storage and asynchronous processing.
 
 **Learning objectives:**
@@ -4091,7 +4091,7 @@ By completion, learners should be able to:
 #### Lesson 20.3 — Design Notifications and Webhook Delivery
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design reliable messages with preferences, channel fan-out, retries and delivery status.
 
 **Learning objectives:**
@@ -4135,7 +4135,7 @@ By completion, learners should be able to:
 #### Lesson 20.4 — Design Chat, Polling and Reservation Workflows
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Apply data consistency and real-time delivery to interactive products.
 
 **Learning objectives:**
