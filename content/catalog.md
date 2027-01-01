@@ -190,4 +190,4 @@ individual course seeds. Full list lives in the site API: `/api/paths`.
    public API endpoint `/api/subjects/<slug>`.
 
 
-> **DBMS publication adapter staged:** 22 chapter modules / 90 lesson slots are described in `content/data-science/dbms/`. The subject remains `COMING_SOON`: 32 completed manuscripts are imported from canonical Markdown, three original introductions are preserved and 55 lesson pages remain planned. Do not run the seed until the read-only audit passes and the intended database is confirmed.
+> **DBMS publication adapter staged:** 22 chapter modules / 90 lesson slots are described in `content/data-science/dbms/`. The subject remains `COMING_SOON`: 33 completed manuscripts are imported from canonical Markdown, three original introductions are preserved and 54 lesson pages remain planned. Do not run the seed until the read-only audit passes and the intended database is confirmed.
