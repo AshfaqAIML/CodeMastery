@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 39 completed manuscripts; 48 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 40 completed manuscripts; 47 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -2590,3 +2590,27 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 
 > **DBMS target:** 22 chapters · 90 lessons · 49 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
+
+#### Lesson 11.2 — Keys and Integrity in the Relational Model
+
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-keys-and-integrity-in-the-relational-model.md`.
+
+**Summary:** Explain superkeys, candidate keys, primary and alternate keys, composite keys and foreign keys as formal rules that determine whether relation instances are valid.
+
+**Objectives:**
+- Distinguish superkeys, candidate keys, primary keys, alternate keys, composite keys and foreign keys.
+- Test whether an attribute set is unique and minimal.
+- Explain entity integrity and referential integrity.
+- Implement and test key and reference constraints in PostgreSQL.
+
+**Concepts:** Superkeys and minimal candidate keys; selected primary and alternate keys; composite, natural and surrogate keys; functional-dependency intuition; entity integrity; referential integrity; UNIQUE, NOT NULL, CHECK and FOREIGN KEY constraints; nullable references and referential actions.
+
+**Teaching sequence:** Start with identity ambiguity and orphan rows; define each key type; test uniqueness and minimality; model a learner-course enrolment; translate the rules into PostgreSQL constraints; inspect rejected inserts and parent deletion; complete the classification exercise and knowledge check.
+
+**Worked example:** In Enrolment(LearnerID, CourseID, EnrolledAt), determine why (LearnerID, CourseID) is a candidate key when one enrolment per learner-course pair is allowed, and why the key must change if re-enrolment is permitted.
+
+**Practical exercise:** Classify eight candidate enrolment rows and a parent deletion operation using composite-key, NOT NULL and foreign-key rules.
+
+**Visual asset:** `assets/svg/02-relational-integrity-links.svg` — Learner and Course parent keys referenced by Enrolment; duplicate pairs and missing parent references are rejected.
+
+**Assessment:** Ten knowledge-check questions with answer guidance and PostgreSQL constraint-failure demonstrations.
