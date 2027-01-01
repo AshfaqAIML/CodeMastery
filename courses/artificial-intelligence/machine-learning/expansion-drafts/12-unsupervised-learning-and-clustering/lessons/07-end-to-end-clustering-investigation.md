@@ -63,6 +63,8 @@ The candidates are:
 - DBSCAN, which discovers density-connected regions and may label points as noise.
 - A Gaussian mixture model, which estimates probabilistic components and returns hard labels for comparison.
 
+![Four clustering methods use different assumptions about compact groups, nested merges, dense regions and overlapping probability components.](./07-candidate-method-comparison.svg)
+
 Install the packages:
 
 ~~~bash
