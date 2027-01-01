@@ -46,15 +46,13 @@ Model feed generation, ranking, fan-out and freshness in a read-heavy product. C
 
 ### Lesson 2 — Design Ride Booking and Location-Aware Dispatch
 
-**Status:** planned.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-Design location-driven workflow with geospatial search and safe assignment.
+Design location-driven workflow with geospatial search and safe assignment. Covers spatial cells and neighboring search, H3/geohash/PostGIS/Redis alternatives, state-dependent location updates, freshness and stale-location rules, route-aware candidate ranking, batch matching, time-limited offers, atomic ride/driver assignment, concurrency races, privacy, operational recovery and monitoring.
 
-**Concepts:** geospatial cells and nearby search; location update frequency; candidate ranking and assignment; ride state and races.
+**Worked example:** Design nearby driver matching with a grid index, including an illustrative location-ingestion calculation.
 
-**Worked example:** Design nearby driver matching with a grid index.
-
-**Practical activity:** Draw the race where two drivers accept simultaneously.
+**Practical activity:** Design both driver-location ingestion and ride-dispatch paths; prove that two drivers cannot win one ride and one driver cannot be assigned twice.
 
 ### Lesson 3 — Design Video Streaming and Search/Autocomplete
 
