@@ -1727,6 +1727,7 @@ By completion, learners should be able to:
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
 **Prerequisite:** Chapter 8  
+**Production status:** `in-progress`; four learner-facing drafts are written and remain unpublished.  
 **Purpose:** Design caches across browser, edge, app and data layers. Compare patterns and handle invalidation, staleness, stampedes and cache outage.
 
 **Why it matters:** Caching reduces latency/load but poor cache design can return incorrect data or amplify outages.
@@ -1742,7 +1743,7 @@ By completion, learners should be able to:
 #### Lesson 9.1 — Cache Fundamentals, Keys, TTL and Eviction
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain what is cached, how key locates value and when entries expire or are evicted.
 
 **Learning objectives:**
@@ -1786,7 +1787,7 @@ By completion, learners should be able to:
 #### Lesson 9.2 — Cache Placement from Browser to Database
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Show how cache layer changes latency, reuse, invalidation and visibility.
 
 **Learning objectives:**
@@ -1830,7 +1831,7 @@ By completion, learners should be able to:
 #### Lesson 9.3 — Read/Write Cache Patterns and Data Flow
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare cache-aside, read-through, write-through, write-around and write-behind.
 
 **Learning objectives:**
@@ -1874,7 +1875,7 @@ By completion, learners should be able to:
 #### Lesson 9.4 — Invalidation, Stampedes and Stale-Data Control
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Handle freshness, simultaneous misses and cache outages that threaten origin.
 
 **Learning objectives:**
@@ -1914,6 +1915,8 @@ By completion, learners should be able to:
 **Visual purpose:** Freshness flow from expiry to controlled refresh and replacement.
 
 **Preserved source:** `legacy/published-lessons/07-chapter-7-caching.md` (read-only reference; do not overwrite).
+
+**Production note:** All four learner manuscripts are drafted (8,970 words total) and their dedicated SVGs are embedded. Subject-matter review, full SVG XML/render checks, repository validation and preview integration remain outstanding. Do not mark this chapter completed or published yet.
 
 **Visual asset index:**
 

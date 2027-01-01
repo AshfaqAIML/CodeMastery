@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **32** (Chapters 1–8).
+- New learner-facing manuscripts drafted: **36** (Chapters 1–9).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -56,11 +56,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 6's four diagrams show normalized domain relationships and join tables, storage-family selection by workload, concurrent final-ticket transaction outcomes, and expand-contract migration with derived-data lifecycle.
 - Chapter 7's four diagrams show index-versus-scan access paths, concurrent inventory transaction conflict resolution, bounded database connection pools with N+1 reduction, and the evidence-led performance tuning loop.
 - Chapter 8's four diagrams show evidence-led bottleneck diagnosis, primary/replica log propagation and freshness-aware routing, partition-versus-shard placement, and staged resharding with separate hot-key mitigation.
+- Chapter 9's four diagrams show cache hit/miss with separate TTL and eviction lifecycles, browser/CDN/application/database cache placement with a privacy boundary, read/write cache-pattern flows and durability risks, and invalidation with coalesced refresh and origin protection.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Thirty-two learner-facing manuscripts use `status: in-progress` and `published: false`; the other 56 lessons remain specifications.
+- Thirty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 52 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -118,6 +119,17 @@ Four learner-facing drafts have been authored under `chapters/08-database-scalin
 4. **Resharding, Hot Keys and Operational Data Placement** — consistent hashing, virtual nodes, snapshot plus change capture, verification, canary/cutover/rollback, hot-key mitigations and locality/residency considerations.
 
 All four manuscripts include prerequisites, objectives, concept explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, assessment, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 2,101, 2,098, 1,970 and 2,179 (8,348 total). References include PostgreSQL 18 replication and partitioning documentation, AWS DynamoDB partition-key guidance and Google Cloud Spanner key-design guidance. The four SVGs have accessible titles/descriptions and no scripts; full XML parsing and visual rendering remain outstanding.
+
+## Chapter 9 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/09-caching-and-content-delivery/lessons/`:
+
+1. **Cache Fundamentals, Keys, TTL and Eviction** — hits, misses, hit-rate calculations, complete key dimensions, tenant isolation, TTL/freshness, expiration versus eviction, LRU/LFU and memory pressure; separate catalogue description and inventory policies.
+2. **Cache Placement from Browser to Database** — browser/HTTP caching, Cache-Control, ETag/revalidation, CDN cache keys and TTLs, local versus distributed application cache, database buffer and OS page caches, plus a privacy-safe public asset path.
+3. **Read/Write Cache Patterns and Data Flow** — cache-aside, read-through, write-through, write-around and write-behind; durability and ordering failure windows; catalogue, session and click-counter pattern choices.
+4. **Invalidation, Stampedes and Stale-Data Control** — delete/versioned-key invalidation, the stale-fill race, request coalescing, TTL jitter, bounded stale-while-revalidate/stale-if-error, and cache/origin outage protection.
+
+All four manuscripts include prerequisites, objectives, concept explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessments, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 2,377, 2,055, 2,219 and 2,319 (8,970 total). References include Redis cache-aside/eviction guidance, RFC 9111 and RFC 5861, and Amazon CloudFront caching documentation. Four SVGs have accessible titles/descriptions, responsive viewBoxes and no scripts; full XML parsing and rendered inspection remain outstanding.
 
 ## Manual repository validation still required
 

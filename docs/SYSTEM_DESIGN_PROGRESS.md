@@ -6,18 +6,18 @@
 
 ## Current frontier
 
-**Chapter 8 — Database Scaling, Replication and Partitioning**
+**Chapter 9 — Caching and Content Delivery**
 
 - Status: `in-progress`
-- [x] Lesson 1 — A Database Bottleneck and the Scaling Decision Tree — full learner-facing draft written (2,101 words)
-- [x] Lesson 2 — Primary/Replica Replication and Read Consistency — full learner-facing draft written (2,098 words)
-- [x] Lesson 3 — Partitioning and Sharding Strategies — full learner-facing draft written (1,970 words)
-- [x] Lesson 4 — Resharding, Hot Keys and Operational Data Placement — full learner-facing draft written (2,179 words)
+- [x] Lesson 1 — Cache Fundamentals, Keys, TTL and Eviction — full learner-facing draft written (2,377 words)
+- [x] Lesson 2 — Cache Placement from Browser to Database — full learner-facing draft written (2,055 words)
+- [x] Lesson 3 — Read/Write Cache Patterns and Data Flow — full learner-facing draft written (2,219 words)
+- [x] Lesson 4 — Invalidation, Stampedes and Stale-Data Control — full learner-facing draft written (2,319 words)
 - [x] Four dedicated topic-specific SVGs replaced, embedded and matched to the lesson sequence
-- [x] Bottleneck decision tree, replication/freshness policy, workload-aligned shard keys, staged migration and hot-key examples included
-- [x] Official PostgreSQL, AWS DynamoDB and Google Cloud Spanner references added
+- [x] Key design, hit-rate and eviction, layered privacy-aware cache placement, read/write durability and stampede/origin-protection examples included
+- [x] Official Redis, HTTP RFC and Amazon CloudFront references added
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 8 SVG assets
+- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 9 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
@@ -59,9 +59,14 @@
 - Four dedicated SVGs embedded in matching lessons.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 8 — Database Scaling, Replication and Partitioning**
+- Status: `in-progress`; four learner-facing drafts (8,348 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 9–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 10–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
