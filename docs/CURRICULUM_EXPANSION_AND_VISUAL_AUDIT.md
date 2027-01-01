@@ -97,4 +97,4 @@ Remaining work:
 
 ## Publication adapter staged
 
-A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 39 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 48 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
+A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 40 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 47 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
