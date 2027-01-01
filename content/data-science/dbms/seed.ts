@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 49 lessons remain planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 48 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 38 completed manuscripts, three preserved original introductions and 49 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 39 completed manuscripts, three preserved original introductions and 48 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -549,15 +549,14 @@ const subject: any = {
           "title": "Relations, Attributes and Tuples",
           "summary": "Explain the formal relation model and distinguish a relation schema, a tuple, an attribute, a domain and a relation instance.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 55,
           "order": 1,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/11-relational-model-and-algebra/lessons/01-relations-attributes-and-tuples.md",
+          "sourcePath": "courses/data-science/dbms/chapters/11-relational-model-and-algebra/lessons/01-relations-attributes-and-tuples.md",
           "visual": {
             "filename": "01-relation-schema-and-tuples.svg",
             "title": "A relation schema defines attributes and a relation instance contains tuples",
-            "description": "The table shows typed attributes, key identity and individual tuples, while a side label distinguishes schema from instance."
+            "description": "The diagram separates a relation schema (attribute names and domains) from its current relation instance (tuples), and identifies degree, cardinality and the unordered nature of a mathematical relation."
           }
         },
         {
