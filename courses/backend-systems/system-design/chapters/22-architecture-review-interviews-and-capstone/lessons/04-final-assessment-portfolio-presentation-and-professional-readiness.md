@@ -763,5 +763,5 @@ These references provide methods and examples, not a universal scoring standard.
 - Specification: converted into a learner-facing final assessment and professional-readiness lesson.
 - Manuscript: drafted; status remains in-progress.
 - Publication: not published.
-- Next review: subject-matter and assessment-design review, review the worked calculations and failure answers, full SVG XML/render validation, complete relative-link checks, repository tests and preview integration.
+- Next review: subject-matter and assessment-design review, review the worked calculations and failure answers, full chapter-wide SVG validation (the Chapter 22.4 asset has passed XML parsing and desktop preview inspection; other Chapter 22 assets still require validation), complete relative-link checks, repository tests and preview integration.
 - No website integration, seed generation or deployment is claimed by this manuscript update.
