@@ -195,4 +195,4 @@ A written file is not automatically a completed or published lesson. Preserve th
 
 **Inventory note:** 88/88 means manuscripts have been drafted, not that the course is reviewed, technically validated or published. The Chapter 15/16 editorial remediation does not promote any lesson status. All expanded lessons remain unpublished and in-progress until the outstanding review and validation gates pass.
 
-**Branch/PR snapshot at audit time:** PR #96 was open, draft and reported mergeable. The branch compared with main as 13 commits ahead and 16 behind. Recheck both values before merging.
+**Initial audit snapshot:** PR #96 was open, draft and reported mergeable; the branch was 13 commits ahead and 16 behind main. **Latest recheck after Chapter 15/16 remediation and report updates:** PR #96 remains open, draft and reported mergeable; the branch is 33 commits ahead and 16 behind main. Refresh against main and recheck conflicts before merge.
