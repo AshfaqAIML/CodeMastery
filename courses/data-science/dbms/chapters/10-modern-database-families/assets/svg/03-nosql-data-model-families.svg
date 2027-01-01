@@ -1,1 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Three NoSQL families organise information in different ways</title><desc id="svg-desc">The illustration contrasts a key-to-value lookup, a nested document and a graph of connected entities.</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">Three NoSQL families organise information in different ways</text><text x="65" y="110" class="label" font-size="17">Model the access pattern before selecting the database.</text><line x1="255" y1="315" x2="360" y2="230" class="arrow"/><line x1="540" y1="230" x2="660" y2="315" class="arrow"/><line x1="840" y1="315" x2="945" y2="230" class="arrow"/><rect x="70" y="267" width="190" height="96" rx="17" class="node"/><text x="165" y="322" text-anchor="middle" class="label" font-size="17"><tspan x="165" dy="0">Session key</tspan></text><rect x="355" y="182" width="190" height="96" rx="17" class="node"/><text x="450" y="237" text-anchor="middle" class="label" font-size="17"><tspan x="450" dy="0">Product document</tspan></text><rect x="655" y="267" width="190" height="96" rx="17" class="node"/><text x="750" y="322" text-anchor="middle" class="label" font-size="17"><tspan x="750" dy="0">Learner node</tspan></text><rect x="940" y="182" width="190" height="96" rx="17" class="node"/><text x="1035" y="237" text-anchor="middle" class="label" font-size="17"><tspan x="1035" dy="0">Course node</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Three NoSQL data models and their natural access patterns</title>
+<desc id="svg-desc">Three panels compare a key-value model that retrieves a value using a known key, a document model that stores nested product information in one document, and a graph model with customer and product nodes connected by purchased and follows relationships. Each panel lists a fitting query pattern and a trade-off. A decision strip at the bottom reminds learners to choose by access pattern, integrity and operational requirements, not fashion.</desc>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172554}.h{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#475569}.panel{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}.kv{fill:#eff6ff;stroke:#2563eb;stroke-width:2}.doc{fill:#ecfdf5;stroke:#059669;stroke-width:2}.graph{fill:#fff7ed;stroke:#ea580c;stroke-width:2}.head{font-size:21px;font-weight:700}.label{font-size:15px;font-weight:700}.detail{font-size:13px;fill:#334155}.mini{font-size:12px;fill:#475569}.arrow{stroke:#475569;stroke-width:2.5;fill:none}.node{fill:#ffedd5;stroke:#ea580c;stroke-width:1.8}.edge{stroke:#c2410c;stroke-width:2.5;fill:none}
+</style>
+<rect width="1280" height="800" fill="#fff"/>
+<text x="55" y="55" class="h">Three data models. Three different access patterns.</text>
+<text x="55" y="86" class="sub">Choose the model that makes the important questions natural and safe.</text>
+
+<rect x="40" y="125" width="380" height="520" rx="20" class="panel"/>
+<rect x="450" y="125" width="380" height="520" rx="20" class="panel"/>
+<rect x="860" y="125" width="380" height="520" rx="20" class="panel"/>
+
+<text x="70" y="170" class="head">KEY-VALUE</text>
+<text x="70" y="198" class="detail">Known key → stored value</text>
+<rect x="75" y="245" width="130" height="66" rx="10" class="kv"/>
+<text x="140" y="272" text-anchor="middle" class="label">Key</text>
+<text x="140" y="293" text-anchor="middle" class="mini">session:8af2</text>
+<path d="M210 278 H260" class="arrow"/>
+<rect x="265" y="235" width="125" height="86" rx="10" class="kv"/>
+<text x="327" y="264" text-anchor="middle" class="label">Value</text>
+<text x="327" y="286" text-anchor="middle" class="mini">user: 204</text>
+<text x="327" y="304" text-anchor="middle" class="mini">expires: ...</text>
+<rect x="75" y="360" width="315" height="95" rx="12" fill="#fff" stroke="#bfdbfe"/>
+<text x="95" y="388" class="label">Natural query</text>
+<text x="95" y="415" class="detail">“Get the value for this session key.”</text>
+<text x="75" y="500" class="label">Fits</text>
+<text x="75" y="525" class="detail">Sessions · cache · counters · temporary state</text>
+<text x="75" y="565" class="label">Trade-off</text>
+<text x="75" y="590" class="detail">Rich filters may need extra indexes or another model.</text>
+
+<text x="480" y="170" class="head">DOCUMENT</text>
+<text x="480" y="198" class="detail">One ID → nested structured record</text>
+<rect x="480" y="230" width="320" height="220" rx="12" class="doc"/>
+<text x="500" y="260" class="label">product-501</text>
+<rect x="500" y="275" width="280" height="38" rx="7" fill="#fff" stroke="#86efac"/>
+<text x="515" y="299" class="mini">name: Wireless Headphones</text>
+<rect x="500" y="322" width="280" height="38" rx="7" fill="#fff" stroke="#86efac"/>
+<text x="515" y="346" class="mini">category: electronics</text>
+<rect x="500" y="369" width="280" height="61" rx="7" fill="#fff" stroke="#86efac"/>
+<text x="515" y="393" class="mini">attributes: { bluetooth, battery,</text>
+<text x="515" y="413" class="mini">colour } · tags: [audio, travel]</text>
+<rect x="480" y="475" width="320" height="65" rx="12" fill="#fff" stroke="#86efac"/>
+<text x="500" y="501" class="label">Natural query</text>
+<text x="500" y="522" class="detail">“Load one product with its attributes.”</text>
+<text x="480" y="565" class="label">Fits</text>
+<text x="480" y="590" class="detail">Catalogues · content · nested aggregates</text>
+<text x="480" y="620" class="mini">Trade-off: cross-document consistency needs design.</text>
+
+<text x="890" y="170" class="head">GRAPH</text>
+<text x="890" y="198" class="detail">Nodes connected by relationships</text>
+<circle cx="950" cy="290" r="38" class="node"/>
+<text x="950" y="294" text-anchor="middle" class="mini">Customer A</text>
+<circle cx="1147" cy="245" r="38" class="node"/>
+<text x="1147" y="249" text-anchor="middle" class="mini">Customer B</text>
+<circle cx="1045" cy="390" r="38" class="node"/>
+<text x="1045" y="394" text-anchor="middle" class="mini">Product X</text>
+<path d="M987 281 L1108 253" class="edge"/>
+<text x="1048" y="249" text-anchor="middle" class="mini">FOLLOWS</text>
+<path d="M973 325 L1022 357" class="edge"/>
+<text x="981" y="355" text-anchor="middle" class="mini">PURCHASED</text>
+<path d="M1134 283 L1068 353" class="edge"/>
+<text x="1120" y="333" text-anchor="middle" class="mini">PURCHASED</text>
+<rect x="885" y="475" width="330" height="65" rx="12" fill="#fff" stroke="#fdba74"/>
+<text x="905" y="501" class="label">Natural query</text>
+<text x="905" y="522" class="detail">“Follow multiple relationship steps.”</text>
+<text x="890" y="565" class="label">Fits</text>
+<text x="890" y="590" class="detail">Recommendations · fraud · knowledge graphs</text>
+<text x="890" y="620" class="mini">Trade-off: model and operations differ from tables.</text>
+
+<rect x="40" y="675" width="1200" height="83" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="65" y="708" class="label">Decision rule</text>
+<text x="65" y="735" class="detail">Start with access patterns, integrity needs, consistency guarantees and operating cost. Relational databases remain a strong default for connected business transactions.</text>
+</svg>
