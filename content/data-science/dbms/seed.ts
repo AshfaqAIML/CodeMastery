@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 48 lessons remain planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 47 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 39 completed manuscripts, three preserved original introductions and 48 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 40 completed manuscripts, three preserved original introductions and 47 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -562,17 +562,16 @@ const subject: any = {
         {
           "slug": "keys-and-integrity-in-the-relational-model",
           "title": "Keys and Integrity in the Relational Model",
-          "summary": "Explain superkeys, candidate keys, primary keys and referential integrity as formal rules on valid relation instances.",
+          "summary": "Distinguish superkeys, candidate and primary keys, then enforce entity and referential integrity with PostgreSQL constraints.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 60,
           "order": 2,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/11-relational-model-and-algebra/lessons/02-keys-and-integrity-in-the-relational-model.md",
+          "sourcePath": "courses/data-science/dbms/chapters/11-relational-model-and-algebra/lessons/02-keys-and-integrity-in-the-relational-model.md",
           "visual": {
             "filename": "02-relational-integrity-links.svg",
-            "title": "Keys and foreign keys connect valid relation instances",
-            "description": "A parent Learner relation supplies a key; Enrolment rows reference that key. Duplicate identifiers and missing references are invalid."
+            "title": "Primary and foreign keys enforce enrolment integrity",
+            "description": "Learner and Course parent tables expose primary keys. Enrolment references both keys and uses the learner-course pair as a composite primary key. A duplicate pair and a missing learner reference are shown as rejected examples."
           }
         },
         {
