@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 38 completed manuscripts; 49 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 39 completed manuscripts; 48 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -610,7 +610,7 @@ Learners who complete the course will be able to:
 ### Chapter 11 — Relational Model and Algebra
 
 - **Directory:** chapters/11-relational-model-and-algebra
-- **Status:** planned
+- **Status:** in-progress
 - **Difficulty / estimated time:** intermediate; 240 minutes.
 - **Purpose:** Move from practical schema design to the formal relational model that explains what tables represent and why relational query operations compose predictably.
 - **Learning objectives:**
@@ -622,6 +622,8 @@ Learners who complete the course will be able to:
 - **Practical work:** Use a training-centre dataset to evaluate relational algebra expressions by hand, then translate the expressions into equivalent SQL shapes.
 
 #### Lesson 11.1 — Relations, Attributes and Tuples
+
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/01-relations-attributes-and-tuples.md`.
 
 **Summary:** Explain the formal relation model and distinguish a relation schema, a tuple, an attribute, a domain and a relation instance.
 
@@ -653,7 +655,7 @@ Learners who complete the course will be able to:
 
 **Expected outcome:** The learner can explain relations, attributes and tuples, apply it to a realistic example, and recognise the main trade-off or failure mode.
 
-**SVG:** `assets/svg/01-relation-schema-and-tuples.svg` — The table shows typed attributes, key identity and individual tuples, while a side label distinguishes schema from instance.
+**SVG:** `assets/svg/01-relation-schema-and-tuples.svg` — The diagram separates a relation schema (attribute names and domains) from its current relation instance (tuples), and identifies degree, cardinality and the unordered nature of a mathematical relation.
 
 #### Lesson 11.2 — Keys and Integrity in the Relational Model
 
