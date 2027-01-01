@@ -191,8 +191,8 @@ A written file is not automatically a completed or published lesson. Preserve th
 - [ ] Run repository lint, test, build and appropriate E2E checks in a provisioned local checkout or CI environment.
 - [ ] Refresh the branch against main, resolve/inspect any conflicts, then complete course-preview and live-site verification.
 
-**Audit findings:** Chapter 15 lessons are 927–1,058 words and contain explicit generic scaffolding. Chapter 16 lessons have substantive bodies but repeat generic summary and prerequisite language. The other checked lessons passed the static content-structure checks; this is not a complete subject-matter approval.
+**Audit findings and remediation:** Chapter 15.1–15.4 have been rewritten to approximately 2,735–3,057 words each, with topic-specific summaries, prerequisites, objectives, decision paths, worked examples/calculations, failure analysis, acceptance criteria and figure walkthroughs. Chapter 16.1–16.4 summaries, prerequisites and learning objectives have been made lesson-specific. Read-back checks confirmed the eight revised lessons retain their IDs/status, each references its matching SVG once, and the four Chapter 15 template phrases are absent. Subject-matter review remains outstanding.
 
-**Inventory note:** 88/88 means manuscripts have been drafted, not that the course is reviewed, technically validated or published. All expanded lessons remain unpublished and in-progress until the outstanding review and validation gates pass.
+**Inventory note:** 88/88 means manuscripts have been drafted, not that the course is reviewed, technically validated or published. The Chapter 15/16 editorial remediation does not promote any lesson status. All expanded lessons remain unpublished and in-progress until the outstanding review and validation gates pass.
 
 **Branch/PR snapshot at audit time:** PR #96 was open, draft and reported mergeable. The branch compared with main as 13 commits ahead and 16 behind. Recheck both values before merging.
