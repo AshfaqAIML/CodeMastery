@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH16
 chapter_number: 16
 title: "Architecture Styles and Service Boundaries"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate–Advanced"
 estimated_minutes: 270
@@ -84,6 +84,10 @@ Show how architecture evolves and why boundaries must support software and team 
 ## Practical Project
 
 Review a growing commerce backend and recommend modularisation or extraction only when justified.
+
+## Production Status
+
+Four learner-facing manuscripts have been drafted and reference the four dedicated SVG assets. They remain unpublished pending subject-matter review, technical editing, link validation, SVG XML/render checks, repository validation and preview integration.
 
 ## Chapter Assessment
 

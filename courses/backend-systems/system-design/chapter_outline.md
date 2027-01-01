@@ -3183,7 +3183,7 @@ By completion, learners should be able to:
 #### Lesson 16.1 — Monoliths, Modular Monoliths and Microservices
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare deployment, modularity and operational costs rather than follow fashion.
 
 **Learning objectives:**
@@ -3227,7 +3227,7 @@ By completion, learners should be able to:
 #### Lesson 16.2 — Bounded Contexts, Domain Boundaries and Data Ownership
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Use business language and lifecycle differences to find boundaries and avoid shared DB coupling.
 
 **Learning objectives:**
@@ -3271,7 +3271,7 @@ By completion, learners should be able to:
 #### Lesson 16.3 — Inter-Service Communication and Contract Governance
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design service collaboration around latency, coupling, retry and compatibility.
 
 **Learning objectives:**
@@ -3315,7 +3315,7 @@ By completion, learners should be able to:
 #### Lesson 16.4 — Migration Patterns, Strangler Design and Team Topology
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Show how architecture evolves and why boundaries must support software and team ownership.
 
 **Learning objectives:**

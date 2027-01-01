@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **60** (Chapters 1–15).
+- New learner-facing manuscripts drafted: **64** (Chapters 1–16).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -42,6 +42,17 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 20. **Designing Foundational Backend Systems** — 4 lessons; Intermediate; 5 estimated hours.
 21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
 22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
+
+## Chapter 16 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/16-architecture-styles-and-service-boundaries/lessons/`:
+
+1. **Monoliths, Modular Monoliths and Microservices** — deployment boundaries, modularity, autonomy, distributed monoliths and architecture selection.
+2. **Bounded Contexts, Domain Boundaries and Data Ownership** — ubiquitous language, context maps, aggregates, ownership and cross-context reads.
+3. **Inter-Service Communication and Contract Governance** — request/response, RPC, events, deadlines, outbox, idempotency and compatibility.
+4. **Migration Patterns, Strangler Design and Team Topology** — routing seams, backfill, CDC, expand-contract, Conway's Law and incremental cutover.
+
+Each manuscript includes learning objectives, concept teaching, worked example, practical activity, misconceptions, answer-guided checks, assessment, glossary and further reading. Four existing dedicated Chapter 16 SVGs are referenced. Full XML/render validation remains outstanding. Manuscripts are in-progress and unpublished.
 
 ## Chapter 15 manuscript production
 
