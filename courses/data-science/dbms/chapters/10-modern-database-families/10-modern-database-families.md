@@ -121,6 +121,8 @@ Chapters 1–9.
 
 ### Lesson 10.3 — NoSQL Families and When They Fit
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/03-nosql-families-and-when-they-fit.md`.
+
 **Summary:** Compare key-value, document and graph databases by data shape, query needs, consistency expectations and operational cost.
 
 **Objectives:**
@@ -153,7 +155,7 @@ Chapters 1–9.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/03-nosql-data-model-families.svg` — The illustration contrasts a key-to-value lookup, a nested document and a graph of connected entities.
+**SVG:** `assets/svg/03-nosql-data-model-families.svg` — Three panels compare key-to-value retrieval, nested document records and graph traversal, with representative access patterns and trade-offs.
 
 ### Lesson 10.4 — Distributed SQL, Gently
 
