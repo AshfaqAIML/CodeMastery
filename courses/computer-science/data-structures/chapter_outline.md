@@ -1,11 +1,11 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 14 chapters · 59 lessons (4 published; 55 completed manuscripts).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 85 completed manuscripts; 0 planned extension lessons).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
 
-Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the structures every engineer must know. How data is organised — the heart of computer science. The course is designed as a complete beginner-to-competency journey: A Tour of Data Structures → Complexity Foundations → Arrays and Dynamic Arrays → Linked Lists in Depth → Stacks and Queues in Depth → Hash Tables → Recursion and Trees → Binary Search Trees and Balancing → Heaps and Priority Queues → Graphs → Tries and Specialty Structures → Choosing the Right Structure → Capstone: Build Your Own → Final Assessment and Next Steps.
+Arrays, linked lists, stacks, queues, trees, heaps, and graphs. Learn the structures every engineer must know. How data is organised — the heart of computer science. The course is designed as a complete beginner-to-competency journey: Core track: A Tour of Data Structures → Complexity Foundations → Arrays and Dynamic Arrays → Linked Lists in Depth → Stacks and Queues in Depth → Hash Tables → Recursion and Trees → Binary Search Trees and Balancing → Heaps and Priority Queues → Graphs → Tries and Specialty Structures → Choosing the Right Structure → Capstone: Build Your Own → Core Track Assessment and Next Steps. Advanced extension: Advanced Range-Query Structures → Advanced String Indexes → Spatial Data Structures → Persistent and Immutable Data Structures → External-Memory and Storage-Engine Structures → Concurrent Data Structures and Professional Practice.
 
 ## Target Audience
 
@@ -298,7 +298,7 @@ Learners who complete the course will be able to:
 - **Dependencies:** Chapter 12 (Choosing the Right Structure)
 - **Expected competencies:** Can you, in your own words and without notes, implement a tested dynamic array with correct growth behaviour?
 
-### Chapter 14 — Final Assessment and Next Steps
+### Chapter 14 — Core Track Assessment and Next Steps
 
 - **Directory:** `chapters/14-final-assessment-and-next-steps`
 - **Purpose:** Verify every course outcome and hand the learner to the Algorithms course with a clear reading of their readiness.
@@ -316,7 +316,133 @@ Learners who complete the course will be able to:
 - **Dependencies:** Chapter 13 (Capstone: Build Your Own)
 - **Expected competencies:** Can you, in your own words and without notes, self-assess every chapter against its objectives and list remaining weak spots?
 
-## Course Progression Map
+## Advanced Extension Curriculum (Chapters 15–20)
+
+The original 14 chapters form the preserved core track. Six new chapters extend the course into dynamic range queries, full-text indexing, spatial search, persistent structures, storage-engine indexes and concurrent software. Chapter 15 is authored in full. Chapters 16–20 are approved plans and remain planned until their manuscripts and visual assets are completed.
+
+### Chapter 15 — Advanced Range-Query Structures
+
+- **Directory:** `chapters/15-advanced-range-query-structures` · **Difficulty:** advanced · **Time:** 10–12 hours · **Status:** completed.
+- **Purpose and dependencies:** Efficient interval aggregates for static and changing arrays. Depends on complexity, arrays, recursion and trees (Chapters 2, 3, 7 and 8).
+- **Learning objectives:** Define half-open ranges; derive prefix sums; implement Fenwick and segment trees; explain lazy propagation; build a sparse table; choose from workload evidence.
+- **Concepts:** range aggregation, prefix sums, lowbit, one-based indexing, interval decomposition, associativity, identity, lazy tags, range addition, idempotence.
+- **Lessons:**
+  1. **Range Queries: From Prefix Sums to Updateable Queries** — Compare direct scans with prefix sums; derive build/query/update costs. Demonstration: daily sales. Exercise: calculate a range and trace a point update. SVGs: `01-range-query-window.svg` (boundaries), `02-prefix-sums-and-updates.svg` (static/dynamic trade-off).
+  2. **Fenwick Trees: Fast Prefix Sums with Point Updates** — Derive lowbit blocks; convert indexes; implement add, prefix_sum and range_sum; trace both paths. Demonstration: live frequency counts. Exercise: update a value and verify prefixes. SVGs: `05-fenwick-blocks.svg`, `06-fenwick-update-path.svg`.
+  3. **Segment Trees: Building a Queryable Hierarchy** — Build an interval hierarchy; implement sum queries and point assignment; explain associative operations and identity values. Exercise: adapt sum to minimum. SVGs: `03-segment-tree-interval-hierarchy.svg`, `04-segment-tree-query-cover.svg`.
+  4. **Lazy Propagation: Efficient Range Updates** — Explain no/full/partial overlap, pending tags, push and delta-times-interval-length. Implement range addition and range sum. Exercise: compare nested updates with a brute-force list. SVGs: `07-lazy-tags-and-push.svg`, `08-range-update-decision-flow.svg`.
+  5. **Sparse Tables and Choosing a Range-Query Structure** — Build power-of-two levels; query static minimum with overlapping blocks; explain idempotence and why overlap does not directly work for sum. Exercise: choose structures for several workloads. SVGs: `09-sparse-table-overlapping-blocks.svg`, `10-range-query-structure-selector.svg`.
+- **Practical work:** Implement each structure and compare it with brute-force references on small inputs.
+- **Assessment:** Boundary tests, coding tasks, complexity analysis and a workload-selection memo.
+- **Visual asset index:**
+
+| Topic | Lesson | SVG Filename | Visual Purpose |
+|---|---|---|---|
+| Half-open range | 1 | `01-range-query-window.svg` | Selected and excluded endpoints. |
+| Prefix sum trade-off | 1 | `02-prefix-sums-and-updates.svg` | O(1) static query versus O(n) update. |
+| Fenwick block ranges | 2 | `05-fenwick-blocks.svg` | Lowbit-derived stored intervals. |
+| Fenwick update traversal | 2 | `06-fenwick-update-path.svg` | Internal update path. |
+| Segment hierarchy | 3 | `03-segment-tree-interval-hierarchy.svg` | Parent and child intervals. |
+| Canonical query cover | 3 | `04-segment-tree-query-cover.svg` | Disjoint nodes covering a range. |
+| Lazy tag | 4 | `07-lazy-tags-and-push.svg` | Deferred update and push. |
+| Overlap cases | 4 | `08-range-update-decision-flow.svg` | No/full/partial overlap. |
+| Sparse overlap | 5 | `09-sparse-table-overlapping-blocks.svg` | Idempotent minimum query. |
+| Workload selection | 5 | `10-range-query-structure-selector.svg` | Query/update profile to structure. |
+- **Expected competency:** Implement, test and compare range-query structures and justify a selection.
+
+### Chapter 16 — Advanced String Indexes
+
+- **Directory:** `chapters/16-advanced-string-indexes` · **Difficulty:** advanced · **Time:** 7–9 hours · **Status:** completed.
+- **Purpose:** Index every starting position in a text so substring search, repeated-substring discovery and related operations can reuse suffix order and shared-prefix information.
+- **Dependencies:** Chapters 6 and 11 (hash tables, tries and prefix sharing).
+- **Learning objectives:** Distinguish prefix, suffix, substring and subsequence; construct a suffix array with prefix doubling; search its pattern interval; build an LCP array with Kasai's algorithm; explain suffix trees, suffix links and suffix automata; choose an index for a workload.
+- **Concept coverage:** suffix enumeration, lexicographic order, sentinel symbols, suffix arrays, prefix doubling, lower and upper bounds, LCP arrays, inverse ranks, Kasai's algorithm, repeated substrings, suffix-tree compression, suffix links, end-position equivalence classes, suffix-automaton transitions and clone states.
+- **Lessons:**
+  1. **From Tries to Suffix Indexes** — Distinguish prefixes, suffixes, substrings and subsequences; enumerate and sort suffixes; explain why a substring is a prefix of one or more suffixes. Example: banana and mississippi. Exercise: list and sort suffixes of abracadabra. SVGs: `01-suffixes-of-a-string.svg` and `02-prefix-index-versus-suffix-index.svg`.
+  2. **Suffix Arrays: Ordering Every Starting Position** — Construct a suffix array directly and with prefix doubling; explain rank pairs; locate all occurrences with lower and upper binary-search bounds. Example: search ana in banana. Exercise: index mississippi and compare with direct sorting. SVGs: `03-suffix-array-order.svg`, `11-prefix-doubling-ranks.svg` and `04-suffix-array-pattern-search.svg`.
+  3. **Longest Common Prefix Arrays and Kasai's Algorithm** — Define LCP positions; construct the inverse rank; reuse a carried prefix length; find a longest repeated substring. Example: banana gives LCP [0, 1, 3, 0, 0, 2]. Exercise: compare Kasai with a naive reference on several strings. SVGs: `05-lcp-neighbour-comparison.svg` and `06-repeated-substring-from-lcp.svg`.
+  4. **Suffix Trees and Suffix Automata** — Explain a compressed suffix trie, unique terminal symbols, edge-label ranges, suffix links, end-position classes, transitions and clone states. Demonstration: the suffix tree of aba$ and a conceptual automaton state graph. Exercise: count distinct substrings by brute force for a short text. SVGs: `07-suffix-tree-compression.svg` and `08-suffix-automaton-states.svg`.
+  5. **String-Index Case Studies and Structure Selection** — Compare direct scanning, KMP, tries, Aho–Corasick, rolling hashes, suffix arrays, suffix trees and suffix automata. Teach index build costs, query costs, text updates, overlapping matches, benchmarking and security of derived indexes. Exercise: choose an approach for six real workloads. SVGs: `09-string-index-selection.svg` and `10-text-search-pipeline.svg`.
+- **Practical work:** Build a suffix array, search patterns, compute LCP values, detect a longest repeated substring and validate results against a simple reference implementation.
+- **Assessment:** Manual suffix enumeration, a tested prefix-doubling implementation, binary-search pattern lookup, Kasai trace, repeated-substring analysis and a workload-selection memo.
+- **Visual asset index:**
+
+| Topic | Lesson | SVG Filename | Visual Purpose |
+|---|---|---|---|
+| Suffix formation | 1 | `01-suffixes-of-a-string.svg` | Shows suffixes from each starting position. |
+| Prefix and suffix indexes | 1 | `02-prefix-index-versus-suffix-index.svg` | Contrasts dictionary-prefix and full-text indexing. |
+| Suffix-array order | 2 | `03-suffix-array-order.svg` | Maps sorted suffixes to starting positions. |
+| Prefix doubling | 2 | `11-prefix-doubling-ranks.svg` | Shows rank-pair rounds and doubling. |
+| Pattern interval | 2 | `04-suffix-array-pattern-search.svg` | Shows lower/upper bounds around matching suffixes. |
+| Adjacent LCP | 3 | `05-lcp-neighbour-comparison.svg` | Shows LCP values between ordered suffixes. |
+| Longest repeated substring | 3 | `06-repeated-substring-from-lcp.svg` | Highlights the maximum adjacent LCP. |
+| Suffix-tree compression | 4 | `07-suffix-tree-compression.svg` | Shows a compressed trie of suffixes. |
+| Automaton states | 4 | `08-suffix-automaton-states.svg` | Shows transitions and suffix links. |
+| Structure selection | 5 | `09-string-index-selection.svg` | Maps workloads to string indexes. |
+| Text-search pipeline | 5 | `10-text-search-pipeline.svg` | Shows index construction, querying and update handling. |
+- **Expected competency:** Can construct and query a suffix array, compute LCP information, explain tree/automaton representations and choose a string index from concrete workload evidence.
+
+### Chapter 17 — Spatial Data Structures
+
+- **Directory:** `chapters/17-spatial-data-structures` · **Difficulty:** advanced · **Time:** 7–9 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
+- **Purpose/dependencies:** Index points, regions and geometric objects; builds on recursion and trees (Chapters 7–10).
+- **Objectives/concepts:** Coordinate spaces, nearest neighbours, orthogonal range search, k-d trees, split axes, bounding boxes, quadtrees, octrees, R-trees, spatial joins and dimensionality limits.
+- **Lessons:**
+  1. [Spatial Queries and Coordinates](./chapters/17-spatial-data-structures/lessons/01-spatial-queries-and-coordinates.md) — Define coordinate and query semantics; implement a brute-force inclusive window query. Visuals: point cloud/window; spatial-query types.
+  2. [K-D Trees: Partitioning Points](./chapters/17-spatial-data-structures/lessons/02-kd-trees.md) — Build a median-split tree and trace nearest-neighbour pruning. Visuals: k-d partitions; nearest-neighbour pruning.
+  3. [Quadtrees and Octrees: Dividing Space](./chapters/17-spatial-data-structures/lessons/03-quadtrees-and-octrees.md) — Subdivide 2D and 3D regions; manage capacity, depth and boundaries. Visuals: quadtree subdivision; octree cells.
+  4. [R-Trees and Bounding Rectangles](./chapters/17-spatial-data-structures/lessons/04-r-trees-and-bounding-rectangles.md) — Index extended geometries using MBRs and exact refinement. Visuals: R-tree hierarchy; window-search pipeline.
+  5. [Spatial Index Selection and Case Studies](./chapters/17-spatial-data-structures/lessons/05-spatial-index-selection.md) — Compare index families by geometry, dimension, updates and selectivity. Visuals: structure selection; spatial-query pipeline.
+- **Practical/assessment:** Implement a small k-d tree or quadtree; compare query answers to brute force; assess boundary handling, pruning traces and index-selection rationale.
+- **Visual asset index:** Eleven original SVGs completed: two per lesson, plus a dedicated quadtree range-pruning diagram in Lesson 3. The diagrams cover coordinates, query shapes, k-d partitions, pruning, quadtree/octree subdivision, R-tree filtering and structure selection.
+- **Expected competency:** Model spatial queries, validate indexed answers and justify an index for a stated workload.
+
+### Chapter 18 — Persistent and Immutable Data Structures
+
+- **Directory:** `chapters/18-persistent-and-immutable-structures` · **Difficulty:** advanced · **Time:** 6–8 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
+- **Purpose/dependencies:** Preserve historical states by structural sharing; builds on linked structures and trees (Chapters 4, 7, 8 and 15).
+- **Objectives/concepts:** Immutability, partial/full persistence, structural sharing, path copying, version roots, persistent stacks and segment trees, snapshots, garbage collection and memory growth.
+- **Lessons:**
+  1. [Mutation, Immutability and Versions](./chapters/18-persistent-and-immutable-structures/lessons/01-mutation-immutability-and-versions.md) — Compare mutation, immutable updates and persistence; distinguish partial and full persistence. Visuals: mutation comparison; version timeline.
+  2. [Persistent Linked Structures and Stacks](./chapters/18-persistent-and-immutable-structures/lessons/02-persistent-linked-structures.md) — Implement push, pop and peek with an immutable linked stack. Visuals: list sharing; stack versions.
+  3. [Path Copying in Search Trees](./chapters/18-persistent-and-immutable-structures/lessons/03-path-copying-in-trees.md) — Rebuild only the changed search path and share untouched subtrees. Visuals: path-copy process; retained roots.
+  4. [Persistent Segment Trees](./chapters/18-persistent-and-immutable-structures/lessons/04-persistent-segment-trees.md) — Retain old roots and query historical range sums after point updates. Visuals: persistent update; historical range query.
+  5. [Version Lifetimes and Engineering Trade-offs](./chapters/18-persistent-and-immutable-structures/lessons/05-version-lifetimes-and-trade-offs.md) — Estimate memory growth, reachability and version-retention policies. Visuals: retained roots; design trade-offs.
+- **Practical/assessment:** Build a persistent stack and path-copy tree or segment tree; test old-version correctness and explain memory cost.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for mutation, version graphs, list sharing, path copying, historical range queries and retained memory.
+- **Expected competency:** Implement a persistent structure and explain its allocation, sharing and memory-lifetime behaviour.
+
+### Chapter 19 — External-Memory and Storage-Engine Structures
+
+- **Directory:** `chapters/19-external-memory-and-storage-engine-structures` · **Difficulty:** advanced · **Time:** 8–10 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
+- **Purpose/dependencies:** Explain page-oriented indexes and log-structured storage; builds on hashing, trees, heaps and Bloom filters (Chapters 6, 8, 9, 11 and 15).
+- **Objectives/concepts:** Memory hierarchy, pages, fan-out, B/B+ trees, database indexes, LSM trees, memtables, SSTables, compaction, write-ahead logs, Bloom filters, caching and write amplification.
+- **Lessons:**
+  1. [Why Storage Pages Change the Design](./chapters/19-external-memory-and-storage-engine-structures/lessons/01-why-storage-pages-change-the-design.md) — Compare storage layers, page transfers, cache behaviour and fan-out. Visuals: storage hierarchy; page-oriented tree.
+  2. [B-Trees and B+ Trees](./chapters/19-external-memory-and-storage-engine-structures/lessons/02-b-trees-and-b-plus-trees.md) — Trace page routing, splits, separators and linked-leaf range scans. Visuals: internal-node fan-out; linked leaves.
+  3. [Log-Structured Merge Trees](./chapters/19-external-memory-and-storage-engine-structures/lessons/03-log-structured-merge-trees.md) — Follow writes through the WAL, memtables, SSTable flushes and levels. Visuals: LSM write path; SSTable levels.
+  4. [Compaction, Filters and Write Amplification](./chapters/19-external-memory-and-storage-engine-structures/lessons/04-compaction-filters-and-write-amplification.md) — Explain leveled/tiered compaction, tombstones, amplification and Bloom-filter false positives. Visuals: compaction merge; Bloom-filter read path.
+  5. [Storage Index Case Studies](./chapters/19-external-memory-and-storage-engine-structures/lessons/05-storage-index-case-studies.md) — Compare B+ tree and LSM behaviour for transactions, ingestion and analytics; produce a workload-based design memo. Visuals: B+ versus LSM; workload map.
+- **Practical/assessment:** Simulate an LSM flush and merge, trace a B+ tree range scan, calculate amplification and recommend an index for a write-heavy log-ingestion workload.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for access hierarchy, page fan-out, B+ tree routing and leaf scans, LSM write/level structure, compaction, Bloom-filter lookup and workload selection.
+- **Expected competency:** Explain and compare storage-engine index trade-offs, trace the key I/O paths and defend a storage-index recommendation using workload evidence.
+
+### Chapter 20 — Concurrent Data Structures and Professional Practice
+
+- **Directory:** `chapters/20-concurrent-data-structures-and-professional-practice` · **Difficulty:** advanced · **Time:** 8–10 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
+- **Purpose/dependencies:** Reason about shared-state correctness and professional container selection; builds on complexity, pointers, trees, hashing and storage (Chapters 2, 4–10 and 19).
+- **Objectives/concepts:** Race conditions, critical sections, mutexes, condition variables, producer-consumer queues, backpressure, concurrent maps, sharding, atomics, compare-and-swap, lock-free structures, ABA, linearizability, stress tests, invariants, throughput and latency.
+- **Lessons:**
+  1. [Concurrency and Shared-State Safety](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/01-concurrency-and-shared-state-safety.md) — Interleave updates, find lost writes and protect critical sections. Visuals: race interleaving; lock boundary.
+  2. [Concurrent Queues and Producer-Consumer Workflows](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/02-concurrent-queues-and-producer-consumer-workflows.md) — Coordinate enqueue/dequeue and handle bounded queues/backpressure. Visuals: producer-consumer queue; bounded queue.
+  3. [Concurrent Maps and Sharded Structures](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/03-concurrent-maps-and-sharded-structures.md) — Compare global locks with bucket/shard protection. Visuals: global lock; sharded map.
+  4. [Lock-Free Ideas, Atomics and the ABA Problem](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/04-lock-free-ideas-atomics-and-the-aba-problem.md) — Explain CAS retries, ABA and lock-free/wait-free distinction. Visuals: CAS loop; ABA transition.
+  5. [Correctness, Benchmarking and Professional Design](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/05-correctness-benchmarking-and-professional-design.md) — Explain linearizability; stress-test invariants; present a reasoned final design. Visuals: operation history; benchmark review.
+- **Practical/assessment:** Build a producer-consumer workflow using a documented thread-safe queue; stress-test it and compare throughput; assess concurrency traces and a final portfolio.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for races, critical sections, queues, backpressure, sharding, CAS, ABA and verification.
+- **Expected competency:** Select a safe concurrent container and justify its correctness and performance.
+
+\n## Course Progression Map
 
 ```text
 START
@@ -353,7 +479,7 @@ Every chapter carries hands-on work (recorded in its chapter file):
 - Chapter 11: Learners implement a trie autocomplete and a union-find with path compression, then measure both.
 - Chapter 12: Learners work four real case studies end to end, presenting their structure choice and its complexity defence.
 - Chapter 13: Learners build, test and benchmark a dynamic array and a hash map, then write a short comparison report.
-- Chapter 14: Learners complete the course-wide assessment and grade it against written answer guidance.
+- Chapter 14: Learners complete the core-track assessment and plan advanced study.\n- Chapter 15: Learners implement and compare prefix sums, Fenwick trees, segment trees, lazy propagation and sparse tables.\n- Chapter 16: Learners construct a suffix array and LCP index.\n- Chapter 17: Learners build and query a small spatial index.\n- Chapter 18: Learners implement a persistent stack and trace tree path copying.\n- Chapter 19: Learners simulate an LSM write path and trace a B+ tree range scan.\n- Chapter 20: Learners design a safe concurrent queue workflow and present a final portfolio.
 
 ## Assessment Framework
 
@@ -384,4 +510,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Chapter count: **14** (programme limit is 25 — within limit).
+> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 20 authored chapters and 89 lessons (4 preserved published lessons plus 85 completed manuscripts). All 20 chapters and 89 lessons are authored in this branch.

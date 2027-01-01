@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">LSM levels and SSTables</title>
+<desc id="svg-desc">Several overlapping Level 0 SSTables are merged into larger Level 1 files with more carefully separated key ranges. Lower levels contain progressively larger sorted files.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">Sorted runs are organised into levels</text>
+<text x="70" y="112" class="label">L0 · recent flushes</text>
+<g>
+ <rect x="70" y="135" width="240" height="64" rx="10" class="warm"/><text x="190" y="174" text-anchor="middle" class="label">SSTable A · 10–50</text>
+ <rect x="350" y="135" width="240" height="64" rx="10" class="warm"/><text x="470" y="174" text-anchor="middle" class="label">SSTable B · 30–70</text>
+ <rect x="630" y="135" width="240" height="64" rx="10" class="warm"/><text x="750" y="174" text-anchor="middle" class="label">SSTable C · 60–90</text>
+</g>
+<path d="M190 199 L420 270 M470 199 L480 270 M750 199 L540 270" class="line"/>
+<rect x="215" y="270" width="530" height="76" rx="12" class="accent"/>
+<text x="480" y="302" text-anchor="middle" class="label">L1 · compacted non-overlapping ranges</text>
+<text x="480" y="327" text-anchor="middle" class="small">[10–39]   [40–69]   [70–90]</text>
+<path d="M480 346 L480 390" class="line"/>
+<rect x="275" y="390" width="410" height="70" rx="12" class="node"/>
+<text x="480" y="421" text-anchor="middle" class="label">L2 · larger sorted capacity</text>
+<text x="480" y="444" text-anchor="middle" class="small">Further background compaction</text>
+</svg>

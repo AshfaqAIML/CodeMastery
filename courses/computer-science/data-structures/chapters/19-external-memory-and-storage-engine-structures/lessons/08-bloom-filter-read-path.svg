@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Bloom filter read path</title>
+<desc id="svg-desc">A Bloom filter checks whether an SSTable may contain a key. A definitely absent answer skips the file. A possibly present answer continues to the SSTable index and data block.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">A Bloom filter rejects; it never confirms</text>
+<rect x="60" y="205" width="145" height="84" rx="12" class="muted"/><text x="132" y="240" text-anchor="middle" class="label">Lookup key</text><text x="132" y="265" text-anchor="middle" class="small">"device-9"</text>
+<path d="M205 247 L270 247" class="line"/>
+<rect x="270" y="165" width="230" height="164" rx="14" class="accent"/>
+<text x="385" y="198" text-anchor="middle" class="label">Bloom filter</text>
+<g fill="#d8e2ec" stroke="#486581" stroke-width="1.5">
+ <rect x="305" y="222" width="25" height="35" rx="4"/><rect x="337" y="222" width="25" height="35" rx="4"/><rect x="369" y="222" width="25" height="35" rx="4"/><rect x="401" y="222" width="25" height="35" rx="4"/><rect x="433" y="222" width="25" height="35" rx="4"/>
+</g>
+<text x="385" y="293" text-anchor="middle" class="small">bit membership test</text>
+<path d="M500 210 L600 125 M500 285 L600 385" class="line"/>
+<rect x="600" y="80" width="300" height="92" rx="12" class="warm"/><text x="750" y="115" text-anchor="middle" class="label">Definitely absent</text><text x="750" y="142" text-anchor="middle" class="small">Skip this SSTable</text>
+<rect x="600" y="342" width="300" height="92" rx="12" class="node"/><text x="750" y="377" text-anchor="middle" class="label">Possibly present</text><text x="750" y="404" text-anchor="middle" class="small">Check index + data block</text>
+<text x="480" y="482" text-anchor="middle" class="small">A positive result may be a false positive; the real lookup confirms it.</text>
+</svg>

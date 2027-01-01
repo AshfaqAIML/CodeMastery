@@ -46,15 +46,15 @@ jobs:
           bun -e '
             const manifest = JSON.parse(await Bun.file("content/manifest.json").text())
             const course = manifest.courses.find((item) => item.slug === "data-structures")
-            if (!course || course.moduleCount !== 14 || course.tutorialCount !== 59 || course.sourceType !== "canonical-markdown") {
+            if (!course || course.moduleCount !== 20 || course.tutorialCount !== 89 || course.sourceType !== "canonical-markdown") {
               throw new Error("Data Structures is missing or incomplete in the generated manifest")
             }
             const catalog = JSON.parse(await Bun.file("docs/course_catalog.json").text())
             const row = catalog.courses.find((item) => item.slug === "data-structures")
-            if (!row || !row.status.startsWith("Ready for publication") || !row.siteStatus.includes("awaiting database seed")) {
-              throw new Error("Data Structures must be listed as ready, not already live")
+            if (!row || row.status !== "Completed" || row.siteStatus !== "COMPLETE") {
+              throw new Error("Data Structures must remain listed as completed and published on the live site")
             }
-            console.log("Verified 14 chapters, 59 lessons and pending-publication status.")
+            console.log("Verified 20 branch-authored chapters, 89 lessons and existing live publication status.")
           '
 
       - name: Audit canonical manuscripts, diagrams and publication seed

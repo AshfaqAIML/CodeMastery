@@ -28,7 +28,7 @@ const subject = {
   "slug": "data-structures",
   "name": "Data Structures",
   "tagline": "How data is organised — the heart of computer science.",
-  "description": "A complete beginner-to-advanced course covering arrays, linked lists, stacks, queues, hash tables, recursion, trees, binary search trees, balancing, heaps, priority queues, graphs, tries, probabilistic structures, disjoint sets and practical implementation. Includes 14 chapters and 59 lessons with exercises, diagrams, assessment and a build-from-scratch capstone.",
+  "description": "A beginner-to-advanced Data Structures programme with a 14-chapter core and a six-chapter advanced extension. The full curriculum contains 20 chapters and 89 lessons; this branch registers all 20 chapters and 89 lessons (85 completed manuscripts and four preserved legacy lessons), pending merge and publication.",
   "icon": "Layers",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -706,6 +706,98 @@ const subject = {
         }
       ]
     }
+  ,
+    {
+      "slug": "chapter-15",
+      "title": "Chapter 15 — Advanced Range-Query Structures",
+      "summary": "Five lessons covering prefix sums, Fenwick trees, segment trees, lazy propagation, sparse tables and workload-based selection.",
+      "order": 15,
+      "difficulty": "advanced",
+      "estimatedMinutes": 185,
+      "tutorials": [
+        {"slug":"range-queries-and-prefix-sums","title":"Range Queries: From Prefix Sums to Updateable Queries","summary":"Define range-query workloads and use prefix sums for static range totals.","difficulty":"advanced","estimatedMinutes":30,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/01-range-queries-and-prefix-sums.md"},
+        {"slug":"fenwick-trees","title":"Fenwick Trees: Fast Prefix Sums with Point Updates","summary":"Implement point additions and prefix or range sums with a Binary Indexed Tree.","difficulty":"advanced","estimatedMinutes":35,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/02-fenwick-trees.md"},
+        {"slug":"segment-trees","title":"Segment Trees: Building a Queryable Hierarchy","summary":"Build a segment tree for range aggregation and point assignment.","difficulty":"advanced","estimatedMinutes":40,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/03-segment-trees.md"},
+        {"slug":"lazy-propagation","title":"Lazy Propagation: Efficient Range Updates","summary":"Support range additions and range sums with deferred child updates.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/04-lazy-propagation.md"},
+        {"slug":"sparse-tables-and-selection","title":"Sparse Tables and Choosing a Range-Query Structure","summary":"Answer static idempotent queries and choose a structure by workload.","difficulty":"advanced","estimatedMinutes":35,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/15-advanced-range-query-structures/lessons/05-sparse-tables-and-selection.md"}
+      ]
+    }
+  ,
+    {
+      "slug": "chapter-16",
+      "title": "Chapter 16 — Advanced String Indexes",
+      "summary": "Five lessons covering suffixes, suffix arrays, prefix doubling, LCP and Kasai, suffix trees, suffix automata and workload-based selection.",
+      "order": 16,
+      "difficulty": "advanced",
+      "estimatedMinutes": 210,
+      "tutorials": [
+        {"slug":"from-tries-to-suffix-indexes","title":"From Tries to Suffix Indexes","summary":"Define suffixes and explain how ordered suffixes turn substring search into a prefix query.","difficulty":"advanced","estimatedMinutes":35,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/01-from-tries-to-suffix-indexes.md"},
+        {"slug":"suffix-arrays","title":"Suffix Arrays: Ordering Every Starting Position","summary":"Build suffix arrays with prefix doubling and search the matching interval using binary bounds.","difficulty":"advanced","estimatedMinutes":45,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/02-suffix-arrays.md"},
+        {"slug":"lcp-arrays-and-kasai","title":"Longest Common Prefix Arrays and Kasai's Algorithm","summary":"Build LCP values in linear time and identify longest repeated substrings.","difficulty":"advanced","estimatedMinutes":40,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/03-lcp-arrays-and-kasai.md"},
+        {"slug":"suffix-trees-and-automata","title":"Suffix Trees and Suffix Automata","summary":"Explain compressed suffix trees, suffix links, automaton states and distinct-substring counting.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/04-suffix-trees-and-automata.md"},
+        {"slug":"string-index-case-studies","title":"String-Index Case Studies and Structure Selection","summary":"Compare scans, KMP, tries, Aho–Corasick and suffix indexes by workload.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/16-advanced-string-indexes/lessons/05-string-index-case-studies.md"}
+      ]
+    },
+    {
+      "slug": "chapter-17",
+      "title": "Chapter 17 — Spatial Data Structures",
+      "summary": "Five lessons covering coordinate queries, k-d trees, quadtrees, octrees, R-trees, bounding rectangles and spatial index selection.",
+      "order": 17,
+      "difficulty": "advanced",
+      "estimatedMinutes": 225,
+      "tutorials": [
+        {"slug":"spatial-queries-and-coordinates","title":"Spatial Queries and Coordinates","summary":"Define coordinate and query semantics, then implement a brute-force inclusive window query.","difficulty":"advanced","estimatedMinutes":40,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/01-spatial-queries-and-coordinates.md"},
+        {"slug":"kd-trees","title":"K-D Trees: Partitioning Points","summary":"Build a median-split k-d tree and implement nearest-neighbour search with geometric pruning.","difficulty":"advanced","estimatedMinutes":50,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/02-kd-trees.md"},
+        {"slug":"quadtrees-and-octrees","title":"Quadtrees and Octrees: Dividing Space","summary":"Explain adaptive 2D and 3D subdivision, leaf capacity, boundary handling and range-query pruning.","difficulty":"advanced","estimatedMinutes":45,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/03-quadtrees-and-octrees.md"},
+        {"slug":"r-trees-and-bounding-rectangles","title":"R-Trees and Bounding Rectangles","summary":"Trace R-tree window search, minimum bounding rectangles and exact candidate refinement.","difficulty":"advanced","estimatedMinutes":45,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/04-r-trees-and-bounding-rectangles.md"},
+        {"slug":"spatial-index-selection","title":"Spatial Index Selection and Case Studies","summary":"Compare spatial indexes by geometry, dimensionality, selectivity, update rate and memory.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/17-spatial-data-structures/lessons/05-spatial-index-selection.md"}
+      ]
+    },
+    {
+      "slug": "chapter-18",
+      "title": "Chapter 18 — Persistent and Immutable Data Structures",
+      "summary": "Five lessons covering immutability, version histories, persistent stacks, path copying, persistent segment trees and memory retention.",
+      "order": 18,
+      "difficulty": "advanced",
+      "estimatedMinutes": 235,
+      "tutorials": [
+        {"slug":"mutation-immutability-and-versions","title":"Mutation, Immutability and Versions","summary":"Distinguish mutation, immutable values, structural sharing, partial persistence and full persistence.","difficulty":"advanced","estimatedMinutes":40,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/01-mutation-immutability-and-versions.md"},
+        {"slug":"persistent-linked-structures","title":"Persistent Linked Structures and Stacks","summary":"Implement an immutable linked stack whose push and pop operations return new versions.","difficulty":"advanced","estimatedMinutes":45,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/02-persistent-linked-structures.md"},
+        {"slug":"path-copying-in-trees","title":"Path Copying in Search Trees","summary":"Use immutable BST nodes to rebuild the changed search path while sharing untouched subtrees.","difficulty":"advanced","estimatedMinutes":50,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/03-path-copying-in-trees.md"},
+        {"slug":"persistent-segment-trees","title":"Persistent Segment Trees","summary":"Build historical range-sum versions through immutable point updates and path copying.","difficulty":"advanced","estimatedMinutes":55,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/04-persistent-segment-trees.md"},
+        {"slug":"version-lifetimes-and-trade-offs","title":"Version Lifetimes and Engineering Trade-offs","summary":"Estimate retained memory and define version-root lifetime, garbage collection and persistence trade-offs.","difficulty":"advanced","estimatedMinutes":45,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/18-persistent-and-immutable-structures/lessons/05-version-lifetimes-and-trade-offs.md"}
+      ]
+    },
+    {
+      "slug": "chapter-19",
+      "title": "Chapter 19 — External-Memory and Storage-Engine Structures",
+      "summary": "Five lessons covering page-oriented storage, B-trees and B+ trees, LSM trees, compaction, Bloom filters and workload-based index selection.",
+      "order": 19,
+      "difficulty": "advanced",
+      "estimatedMinutes": 250,
+      "tutorials": [
+        {"slug":"why-storage-pages-change-the-design","title":"Why Storage Pages Change the Design","summary":"Explain page I/O, storage hierarchy, caching and high fan-out in external-memory indexes.","difficulty":"advanced","estimatedMinutes":45,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/01-why-storage-pages-change-the-design.md"},
+        {"slug":"b-trees-and-b-plus-trees","title":"B-Trees and B+ Trees","summary":"Trace page routing, B+ tree splits, separator keys and linked-leaf range scans.","difficulty":"advanced","estimatedMinutes":50,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/02-b-trees-and-b-plus-trees.md"},
+        {"slug":"log-structured-merge-trees","title":"Log-Structured Merge Trees","summary":"Follow WAL, memtable, SSTable flush, reads and LSM levels in a write-optimised structure.","difficulty":"advanced","estimatedMinutes":50,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/03-log-structured-merge-trees.md"},
+        {"slug":"compaction-filters-and-write-amplification","title":"Compaction, Filters and Write Amplification","summary":"Understand SSTable compaction, tombstones, Bloom-filter false positives and amplification costs.","difficulty":"advanced","estimatedMinutes":55,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/04-compaction-filters-and-write-amplification.md"},
+        {"slug":"storage-index-case-studies","title":"Storage Index Case Studies","summary":"Compare B+ tree and LSM indexes for transactional, ingestion and analytical workloads.","difficulty":"advanced","estimatedMinutes":50,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/19-external-memory-and-storage-engine-structures/lessons/05-storage-index-case-studies.md"}
+      ]
+    },
+    {
+      "slug": "chapter-20",
+      "title": "Chapter 20 — Concurrent Data Structures and Professional Practice",
+      "summary": "Five lessons on shared-state safety, concurrent queues, sharded maps, atomics, ABA, linearizability and professional benchmarking.",
+      "order": 20,
+      "difficulty": "advanced",
+      "estimatedMinutes": 270,
+      "tutorials": [
+        {"slug":"concurrency-and-shared-state-safety","title":"Concurrency and Shared-State Safety","summary":"Identify race conditions, protect critical sections and preserve shared invariants.","difficulty":"advanced","estimatedMinutes":50,"order":1,"sourcePath":"courses/computer-science/data-structures/chapters/20-concurrent-data-structures-and-professional-practice/lessons/01-concurrency-and-shared-state-safety.md"},
+        {"slug":"concurrent-queues-and-producer-consumer-workflows","title":"Concurrent Queues and Producer-Consumer Workflows","summary":"Design bounded producer-consumer workflows with backpressure, failure handling and shutdown.","difficulty":"advanced","estimatedMinutes":55,"order":2,"sourcePath":"courses/computer-science/data-structures/chapters/20-concurrent-data-structures-and-professional-practice/lessons/02-concurrent-queues-and-producer-consumer-workflows.md"},
+        {"slug":"concurrent-maps-and-sharded-structures","title":"Concurrent Maps and Sharded Structures","summary":"Compare global locks, lock striping and sharding, including resize and hot-key trade-offs.","difficulty":"advanced","estimatedMinutes":50,"order":3,"sourcePath":"courses/computer-science/data-structures/chapters/20-concurrent-data-structures-and-professional-practice/lessons/03-concurrent-maps-and-sharded-structures.md"},
+        {"slug":"lock-free-ideas-atomics-and-the-aba-problem","title":"Lock-Free Ideas, Atomics and the ABA Problem","summary":"Explain atomics, CAS, progress guarantees, ABA and safe memory reclamation.","difficulty":"advanced","estimatedMinutes":55,"order":4,"sourcePath":"courses/computer-science/data-structures/chapters/20-concurrent-data-structures-and-professional-practice/lessons/04-lock-free-ideas-atomics-and-the-aba-problem.md"},
+        {"slug":"correctness-benchmarking-and-professional-design","title":"Correctness, Benchmarking and Professional Design","summary":"Use linearizability, invariants, stress tests and reproducible benchmarks to justify a concurrent design.","difficulty":"advanced","estimatedMinutes":60,"order":5,"sourcePath":"courses/computer-science/data-structures/chapters/20-concurrent-data-structures-and-professional-practice/lessons/05-correctness-benchmarking-and-professional-design.md"}
+      ]
+    }
   ]
 }
 
@@ -911,8 +1003,8 @@ async function main() {
   })
   const moduleCount = await db.module.count({ where: { subjectId: subjectRecord.id } })
   const expectedCount = subject.modules.reduce((total, item) => total + item.tutorials.length, 0)
-  if (expectedCount !== 59 || moduleCount < 14 || publishedCount < 59) {
-    throw new Error("Publication verification failed: expected 59 published lessons across at least 14 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
+  if (expectedCount !== 89 || moduleCount < 20 || publishedCount < 89) {
+    throw new Error("Publication verification failed: expected 89 published lessons across at least 20 chapter modules; got " + publishedCount + " published and " + moduleCount + " modules.")
   }
 
   console.log("Data Structures seed completed.")
