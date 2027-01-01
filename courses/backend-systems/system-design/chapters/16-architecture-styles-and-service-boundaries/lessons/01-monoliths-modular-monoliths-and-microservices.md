@@ -15,20 +15,20 @@ tags: "system-design,architecture,backend,scalability"
 
 ## Lesson Summary
 
-Monoliths, Modular Monoliths and Microservices. This lesson explains the concepts, trade-offs, worked example and practical decision task specified for Chapter 16.
+A monolith is one deployable application, but that does not make its codebase unstructured. This lesson separates deployment shape from module design, then compares a modular monolith with independently deployed services. You will weigh team size, release independence, failure isolation, data ownership, network calls and operational overhead before recommending an architecture for a small product and a larger marketplace.
 
 ## Prerequisites
 
-Review the preceding System Design chapters, especially distributed systems, consistency, messaging, resilience and edge networking. Key terms are recapped when needed.
+You should understand components and interfaces from Chapter 1, API boundaries from Chapter 5, data ownership from Chapter 6 and basic failure/capacity trade-offs from Chapters 10 and 14. You do not need to have built microservices. The lesson defines deployable unit, module, service and autonomy before using them.
 
 ## Learning Objectives
 
-By the end, learners should be able to:
-- explain every listed concept in technically correct, accessible language;
-- trace the relevant request, data and control paths;
-- compare alternatives and identify trade-offs and failure boundaries;
-- apply the method to the worked scenario and practical activity;
-- justify an architecture decision with explicit assumptions and evidence.
+By the end of this lesson, you should be able to:
+- distinguish a source-code module from a separately deployed runtime service;
+- explain how a modular monolith enforces boundaries inside one deployment;
+- compare deployment independence, failure isolation, data ownership and communication costs;
+- identify organizational and workload signals that justify extracting a service;
+- recommend a proportionate architecture for a small team and a growing multi-team product.
 
 ## Concept Coverage and Teaching Notes
 
