@@ -49,9 +49,14 @@
 - Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 6 — Data Modeling and Storage Architecture**
+- Status: `in-progress`; four learner-facing drafts (8,160 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 7–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 8–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
