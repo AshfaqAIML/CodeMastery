@@ -165,3 +165,22 @@ All 88 lesson manuscripts across Chapters 1–22 have been drafted. Chapter 21 h
 - `published`: content has been integrated and verified on the live website.
 
 A written file is not automatically a completed or published lesson. Preserve the original live 18-lesson edition under `legacy/` and do not edit the generated deployment seed during manuscript production.
+
+## Repository Quality Audit — 1 January 2027
+
+- [x] Confirmed the 22 chapter directories, 88 lesson Markdown files and 88 dedicated SVG assets exist on the working branch.
+- [x] Checked lesson frontmatter/ID patterns, course ID, in-progress status, published: false, one SVG image reference per lesson, knowledge-check/assessment section and further-reading/references section across all 88 lesson files.
+- [x] Ran static SVG source checks across all 88 assets: SVG root/namespace, viewBox, title, desc, closing root element, no script elements, no external HTTP(S) references and no duplicate source IDs.
+- [x] Documented the full findings in docs/SYSTEM_DESIGN_QUALITY_AUDIT.md.
+- [ ] Rewrite Chapter 15.1–15.4 to remove generic summary/prerequisite/objective/figure-walkthrough template residue and deepen the learner-facing teaching.
+- [ ] Replace generic lesson summaries and prerequisite blocks in Chapter 16.1–16.4 with lesson-specific framing.
+- [ ] Perform exhaustive relative-link and external-reference validation.
+- [ ] XML-parse all 88 SVGs and complete rendered desktop/mobile inspection; only Chapter 22.4 has previously passed XML parsing and a rendered desktop preview.
+- [ ] Run repository lint, test, build and appropriate E2E checks in a provisioned local checkout or CI environment.
+- [ ] Refresh the branch against main, resolve/inspect any conflicts, then complete course-preview and live-site verification.
+
+**Audit findings:** Chapter 15 lessons are 927–1,058 words and contain explicit generic scaffolding. Chapter 16 lessons have substantive bodies but repeat generic summary and prerequisite language. The other checked lessons passed the static content-structure checks; this is not a complete subject-matter approval.
+
+**Inventory note:** 88/88 means manuscripts have been drafted, not that the course is reviewed, technically validated or published. All expanded lessons remain unpublished and in-progress until the outstanding review and validation gates pass.
+
+**Branch/PR snapshot at audit time:** PR #96 was open, draft and reported mergeable. The branch compared with main as 13 commits ahead and 16 behind. Recheck both values before merging.
