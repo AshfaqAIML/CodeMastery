@@ -6,18 +6,18 @@
 
 ## Current frontier
 
-**Chapter 7 — Database Internals and Query Performance**
+**Chapter 8 — Database Scaling, Replication and Partitioning**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Indexes, Data Access Paths and Query Plans — full learner-facing draft written (2327 words)
-- [x] Lesson 2 — Transactions, Locks and Isolation Anomalies — full learner-facing draft written (2099 words)
-- [x] Lesson 3 — Connection Pools, Query Patterns and Resource Saturation — full learner-facing draft written (2128 words)
-- [x] Lesson 4 — Measure, Tune and Validate Database Performance — full learner-facing draft written (1987 words)
-- [x] Four topic-specific SVGs embedded in matching lessons
-- [x] Index/query-plan examples, concurrent transaction schedules, pool-budget and N+1 examples, benchmark and tuning guidance included
-- [x] Official PostgreSQL and PgBouncer references added
+- [x] Lesson 1 — A Database Bottleneck and the Scaling Decision Tree — full learner-facing draft written (2,101 words)
+- [x] Lesson 2 — Primary/Replica Replication and Read Consistency — full learner-facing draft written (2,098 words)
+- [x] Lesson 3 — Partitioning and Sharding Strategies — full learner-facing draft written (1,970 words)
+- [x] Lesson 4 — Resharding, Hot Keys and Operational Data Placement — full learner-facing draft written (2,179 words)
+- [x] Four dedicated topic-specific SVGs replaced, embedded and matched to the lesson sequence
+- [x] Bottleneck decision tree, replication/freshness policy, workload-aligned shard keys, staged migration and hot-key examples included
+- [x] Official PostgreSQL, AWS DynamoDB and Google Cloud Spanner references added
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 7 SVG assets
+- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 8 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
@@ -54,9 +54,14 @@
 - Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 7 — Database Internals and Query Performance**
+- Status: `in-progress`; four learner-facing drafts (8,541 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 8–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 9–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

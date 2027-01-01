@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **28** (Chapters 1–7).
+- New learner-facing manuscripts drafted: **32** (Chapters 1–8).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -55,11 +55,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 5's four diagrams show public API boundary layers, idempotent request replay, cursor pagination with contract evolution, and interaction styles with webhook/rate protection.
 - Chapter 6's four diagrams show normalized domain relationships and join tables, storage-family selection by workload, concurrent final-ticket transaction outcomes, and expand-contract migration with derived-data lifecycle.
 - Chapter 7's four diagrams show index-versus-scan access paths, concurrent inventory transaction conflict resolution, bounded database connection pools with N+1 reduction, and the evidence-led performance tuning loop.
+- Chapter 8's four diagrams show evidence-led bottleneck diagnosis, primary/replica log propagation and freshness-aware routing, partition-versus-shard placement, and staged resharding with separate hot-key mitigation.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Twenty-eight learner-facing manuscripts use `status: in-progress` and `published: false`; the other 60 lessons remain specifications.
+- Thirty-two learner-facing manuscripts use `status: in-progress` and `published: false`; the other 56 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -106,6 +107,17 @@ Four learner-facing drafts have been authored under `chapters/07-database-intern
 4. **Measure, Tune and Validate Database Performance** — slow-query evidence, pg_stat_statements, p95/p99, tenant skew, representative benchmarks, controlled tuning and regression checks.
 
 All four manuscripts include prerequisites, objectives, detailed explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, glossaries, further reading and one matching embedded SVG. Draft word counts: 2327, 2099, 2128, 1987. References include current PostgreSQL index, EXPLAIN, transaction isolation, locking, monitoring, pg_stat_statements and pgbench documentation plus PgBouncer configuration guidance.
+
+## Chapter 8 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/08-database-scaling-replication-and-partitioning/lessons/`:
+
+1. **A Database Bottleneck and the Scaling Decision Tree** — vertical scaling limits, query/index optimisation, connection and write contention, headroom, bottleneck isolation and an evidence-based choice between query improvement and read replicas.
+2. **Primary/Replica Replication and Read Consistency** — primary/standby roles, replication logs, synchronous and asynchronous acknowledgement, lag, read-your-own-writes, freshness-aware routing and failover safety.
+3. **Partitioning and Sharding Strategies** — range/hash/list partitioning, shard keys and maps, skew, hot partitions, scatter-gather and cross-shard transaction costs; worked event-time and multi-tenant document examples.
+4. **Resharding, Hot Keys and Operational Data Placement** — consistent hashing, virtual nodes, snapshot plus change capture, verification, canary/cutover/rollback, hot-key mitigations and locality/residency considerations.
+
+All four manuscripts include prerequisites, objectives, concept explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, assessment, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 2,101, 2,098, 1,970 and 2,179 (8,348 total). References include PostgreSQL 18 replication and partitioning documentation, AWS DynamoDB partition-key guidance and Google Cloud Spanner key-design guidance. The four SVGs have accessible titles/descriptions and no scripts; full XML parsing and visual rendering remain outstanding.
 
 ## Manual repository validation still required
 

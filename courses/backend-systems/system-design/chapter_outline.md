@@ -1519,6 +1519,7 @@ By completion, learners should be able to:
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
 **Prerequisite:** Chapter 7  
+**Production status:** `in-progress`; four learner-facing drafts are written and remain unpublished.  
 **Purpose:** Study vertical capacity, replicas, lag, partitioning, sharding, hot partitions and data placement.
 
 **Why it matters:** Database scale changes consistency and operations, not just performance.
@@ -1534,7 +1535,7 @@ By completion, learners should be able to:
 #### Lesson 8.1 — A Database Bottleneck and the Scaling Decision Tree
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Use measurements to choose an intervention before adding replicas or shards.
 
 **Learning objectives:**
@@ -1578,7 +1579,7 @@ By completion, learners should be able to:
 #### Lesson 8.2 — Primary/Replica Replication and Read Consistency
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain change propagation and how lag affects user-visible behavior.
 
 **Learning objectives:**
@@ -1622,7 +1623,7 @@ By completion, learners should be able to:
 #### Lesson 8.3 — Partitioning and Sharding Strategies
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Distribute records by workload-aligned key while understanding locality, skew and cross-shard work.
 
 **Learning objectives:**
@@ -1666,7 +1667,7 @@ By completion, learners should be able to:
 #### Lesson 8.4 — Resharding, Hot Keys and Operational Data Placement
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Handle an unbalanced partition scheme and geographic expansion.
 
 **Learning objectives:**
@@ -1706,6 +1707,8 @@ By completion, learners should be able to:
 **Visual purpose:** Resharding sequence from detection through verification and cutover.
 
 **Preserved source:** `legacy/published-lessons/06-chapter-6-database-scaling.md` (read-only reference; do not overwrite).
+
+**Production note:** All four learner manuscripts are drafted (8,348 words total), and their matching SVGs are embedded. Technical review, full SVG XML/render checks, repository validation and preview integration remain outstanding. Do not mark this chapter completed or published yet.
 
 **Visual asset index:**
 

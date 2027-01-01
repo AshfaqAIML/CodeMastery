@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH08
 chapter_number: 8
 title: "Database Scaling, Replication and Partitioning"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 240
@@ -98,6 +98,10 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Partitioning and Sharding Strategies | 3 | [03-partitioning-and-sharding-strategies.svg](./assets/svg/03-partitioning-and-sharding-strategies.svg) | Dataset mapped by partition key into independent shards. |
 | Resharding, Hot Keys and Operational Data Placement | 4 | [04-resharding-hot-keys-and-operational-data-placement.svg](./assets/svg/04-resharding-hot-keys-and-operational-data-placement.svg) | Resharding sequence from detection through verification and cutover. |
 
+## Production Status
+
+All four learner-facing manuscripts have been drafted and each embeds its matching dedicated SVG. Draft word counts are 2,101, 2,098, 1,970 and 2,179 respectively (8,348 words total). The lessons and chapter remain `in-progress`, with `published: false`. Subject-matter review, full XML parsing and rendered visual inspection, repository validation and website preview integration remain outstanding.
+
 ## Chapter Completion Requirements
 
 - All four learner-facing lesson manuscripts are complete and reviewed.
@@ -105,4 +109,4 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status `in-progress` while review and validation remain; move to `review` only when the full chapter is ready for independent technical review, and use `published` only after website verification.
