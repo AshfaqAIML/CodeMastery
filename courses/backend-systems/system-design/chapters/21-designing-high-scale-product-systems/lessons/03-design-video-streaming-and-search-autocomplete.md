@@ -614,6 +614,11 @@ PUT videos-v1
           }
         }
       },
+      "title_prefix": {
+        "type": "text",
+        "analyzer": "title_prefix_index",
+        "search_analyzer": "title_prefix_search"
+      },
       "category_ids": { "type": "keyword" },
       "visibility": { "type": "keyword" },
       "status": { "type": "keyword" },
