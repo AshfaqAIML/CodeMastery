@@ -47,13 +47,13 @@ Teach a repeatable 45-minute collaborative method: clarify product scope and ass
 
 ### Lesson 2 — Architecture Review, Risks and Decision Documentation
 
-Review proposals systematically and document assumptions, alternatives and unresolved risks.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-**Concepts:** quality review dimensions; dependency and failure analysis; decision alternatives; risk and validation plan.
+Review architecture across correctness/data integrity, scale/performance, reliability/recovery, security/privacy, operations/observability, cost and evolution. Covers evidence collection, critical-user-journey review, dependency graphs, synchronous failure chains, shared-resource coupling, findings versus assumptions, severity and likelihood, risk registers, accepted-risk governance, option comparison, ADRs and measurable validation plans.
 
-**Worked example:** Review marketplace proposal with shared DB, sync fan-out and poor observability.
+**Worked example:** Review a marketplace proposal with a shared database, synchronous checkout fan-out and weak observability. Identify risks in data ownership, downstream availability, idempotency, recovery evidence and tenant isolation without assuming that a shared database is automatically wrong.
 
-**Practical activity:** Produce review with severity and accepted risks.
+**Practical activity:** Produce an evidence-backed architecture review with prioritised findings, ADR, risk register, named owners, accepted risks and validation actions.
 
 **Misconceptions to address:** Review aesthetics not behavior.; Raise concern without evidence.
 
