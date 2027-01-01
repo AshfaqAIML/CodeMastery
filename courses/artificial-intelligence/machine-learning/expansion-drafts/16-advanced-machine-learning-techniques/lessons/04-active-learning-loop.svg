@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Active learning spends a label budget on selected examples</title>
+<desc id="desc">The model chooses candidates from an unlabelled pool, a human supplies labels and the model is updated.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Active learning spends a label budget on selected examples</text>
+
+<rect x="50" y="160" width="190" height="150" rx="18" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="145" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Unlabelled pool</text><text x="145" y="238" text-anchor="middle" font-size="15" fill="#5a6a80">candidate examples</text>
+<path d="M240 235 H300 M290 227 L302 235 L290 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="310" y="160" width="190" height="150" rx="18" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="405" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Query strategy</text><text x="405" y="238" text-anchor="middle" font-size="15" fill="#5a6a80">choose examples</text>
+<path d="M500 235 H560 M550 227 L562 235 L550 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="570" y="160" width="160" height="150" rx="18" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="650" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Human label</text><text x="650" y="238" text-anchor="middle" font-size="15" fill="#5a6a80">verify answer</text>
+<path d="M730 235 H785 M775 227 L787 235 L775 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="795" y="160" width="140" height="150" rx="18" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="865" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Retrain</text><text x="865" y="238" text-anchor="middle" font-size="15" fill="#5a6a80">update model</text>
+<path d="M865 310 V370 H405 V312" stroke="#71829a" stroke-width="3" fill="none"/><path d="M397 322 L405 310 L413 322" stroke="#71829a" stroke-width="3" fill="none"/>
+<text x="480" y="420" text-anchor="middle" font-size="16" fill="#5a6a80">Compare performance against the same budget spent randomly.</text>
+
+</svg>

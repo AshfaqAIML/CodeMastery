@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Right censoring ends observation before the event is seen</title>
+<desc id="desc">A subject may experience an event during follow-up or may still be event-free when observation ends.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Right censoring ends observation before the event is seen</text>
+
+<text x="80" y="120" font-size="18" font-weight="700" fill="#24334b">Time since study entry</text>
+<path d="M120 180 H865" stroke="#71829a" stroke-width="2"/>
+<g font-size="15" fill="#5a6a80"><text x="120" y="155">Start</text><text x="865" y="155" text-anchor="end">Study end</text></g>
+<g>
+<text x="85" y="235" font-size="16" fill="#24334b">Subject A</text><path d="M180 230 H540" stroke="#4775aa" stroke-width="7"/><path d="M540 215 L555 230 L540 245 L525 230 Z" fill="#4775aa"/><text x="570" y="235" font-size="15" fill="#5a6a80">event observed</text>
+<text x="85" y="305" font-size="16" fill="#24334b">Subject B</text><path d="M180 300 H800" stroke="#3b8d7b" stroke-width="7"/><path d="M800 285 V315" stroke="#3b8d7b" stroke-width="4"/><text x="820" y="305" font-size="15" fill="#5a6a80">censored</text>
+<text x="85" y="375" font-size="16" fill="#24334b">Subject C</text><path d="M180 370 H690" stroke="#c08b2e" stroke-width="7"/><path d="M690 355 V385" stroke="#c08b2e" stroke-width="4"/><text x="710" y="375" font-size="15" fill="#5a6a80">censored</text>
+</g>
+<text x="480" y="445" text-anchor="middle" font-size="16" fill="#5a6a80">Censored subjects remain at risk until their follow-up ends.</text>
+
+</svg>

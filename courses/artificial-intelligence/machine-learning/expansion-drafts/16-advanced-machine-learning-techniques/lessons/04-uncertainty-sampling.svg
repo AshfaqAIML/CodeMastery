@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Uncertainty sampling focuses on examples near the current boundary</title>
+<desc id="desc">Examples near a binary classifier's decision boundary have probabilities closer to one half and are often queried first.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Uncertainty sampling focuses on examples near the current boundary</text>
+
+<path d="M70 390 H890 M70 95 V390" stroke="#71829a" stroke-width="2"/>
+<path d="M110 360 L840 125" stroke="#24334b" stroke-width="3" stroke-dasharray="9 7"/>
+<g fill="#5b98d1"><circle cx="155" cy="170" r="9"/><circle cx="220" cy="205" r="9"/><circle cx="300" cy="150" r="9"/><circle cx="390" cy="250" r="9"/><circle cx="670" cy="145" r="9"/></g>
+<g fill="#d66a6a"><circle cx="180" cy="300" r="9"/><circle cx="275" cy="330" r="9"/><circle cx="470" cy="205" r="9"/><circle cx="610" cy="280" r="9"/><circle cx="770" cy="315" r="9"/></g>
+<g fill="#d59a42" stroke="#8c672b" stroke-width="2"><circle cx="430" cy="225" r="14"/><circle cx="500" cy="245" r="14"/><circle cx="560" cy="220" r="14"/></g>
+<text x="500" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Query candidates near the decision boundary</text>
+<text x="480" y="440" text-anchor="middle" font-size="16" fill="#5a6a80">Ambiguous points are not automatically informative; compare with random selection.</text>
+
+</svg>

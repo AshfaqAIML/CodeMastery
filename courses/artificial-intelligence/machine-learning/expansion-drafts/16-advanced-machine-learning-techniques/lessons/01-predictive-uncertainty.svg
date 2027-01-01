@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Predictions can have different levels of uncertainty</title>
+<desc id="desc">Two predictions may have similar means but different predictive spreads under the fitted model.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Predictions can have different levels of uncertainty</text>
+
+<path d="M85 380 H875 M85 115 V380" stroke="#71829a" stroke-width="2"/>
+<text x="280" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Narrow predictive spread</text>
+<path d="M115 250 C180 190 240 185 300 215 S420 285 470 230" fill="none" stroke="#4775aa" stroke-width="4"/>
+<path d="M115 230 C180 170 240 165 300 195 S420 265 470 210 L470 250 C420 305 360 235 300 235 S180 210 115 270 Z" fill="#8cb5df" fill-opacity="0.4"/>
+<text x="700" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Wide predictive spread</text>
+<path d="M520 250 C590 190 650 185 710 215 S820 285 860 230" fill="none" stroke="#3b8d7b" stroke-width="4"/>
+<path d="M520 195 C590 110 650 115 710 160 S820 230 860 170 L860 290 C820 345 760 275 710 270 S590 270 520 305 Z" fill="#8dd1c4" fill-opacity="0.4"/>
+<text x="480" y="435" text-anchor="middle" font-size="16" fill="#5a6a80">The spread describes uncertainty under model assumptions, not a guarantee.</text>
+
+</svg>

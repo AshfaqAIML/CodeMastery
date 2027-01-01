@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Prediction and causal questions are different</title>
+<desc id="desc">Prediction estimates observed outcomes; causal inference compares outcomes under alternative treatment conditions.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Prediction and causal questions are different</text>
+
+<rect x="55" y="130" width="390" height="245" rx="18" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="250" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#24334b">Prediction question</text>
+<rect x="105" y="225" width="110" height="72" rx="12" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="160" y="267" text-anchor="middle" font-size="18" fill="#24334b">Features</text>
+<path d="M215 261 H280 M270 253 L282 261 L270 269" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="290" y="225" width="110" height="72" rx="12" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="345" y="267" text-anchor="middle" font-size="18" fill="#24334b">Outcome</text>
+<text x="250" y="340" text-anchor="middle" font-size="15" fill="#5a6a80">Estimate what is likely to be observed.</text>
+<rect x="515" y="130" width="390" height="245" rx="18" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="710" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#24334b">Causal question</text>
+<rect x="555" y="225" width="120" height="72" rx="12" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="615" y="267" text-anchor="middle" font-size="16" fill="#24334b">Treatment</text>
+<path d="M675 261 H735 M725 253 L737 261 L725 269" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="745" y="225" width="120" height="72" rx="12" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="805" y="267" text-anchor="middle" font-size="16" fill="#24334b">Outcome</text>
+<text x="710" y="340" text-anchor="middle" font-size="15" fill="#5a6a80">Compare outcomes under alternatives.</text>
+
+</svg>

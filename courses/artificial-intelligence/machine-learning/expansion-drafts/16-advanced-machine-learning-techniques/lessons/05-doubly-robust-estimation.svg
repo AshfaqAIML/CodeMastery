@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">AIPW combines outcome predictions with propensity correction</title>
+<desc id="desc">The augmented inverse-probability weighted estimator combines estimated treated/control outcomes with a correction using treatment propensity.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">AIPW combines outcome predictions with propensity correction</text>
+
+<rect x="65" y="125" width="250" height="115" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="190" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Outcome models</text><text x="190" y="195" text-anchor="middle" font-size="15" fill="#5a6a80">estimate m0(x), m1(x)</text>
+<rect x="65" y="275" width="250" height="115" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="190" y="315" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Propensity model</text><text x="190" y="345" text-anchor="middle" font-size="15" fill="#5a6a80">estimate P(T=1 | X)</text>
+<path d="M315 182 H430 M315 332 H430 M420 174 L432 182 L420 190 M420 324 L432 332 L420 340" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="440" y="190" width="205" height="150" rx="18" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="542" y="235" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Combine</text><text x="542" y="270" text-anchor="middle" font-size="15" fill="#5a6a80">prediction +</text><text x="542" y="295" text-anchor="middle" font-size="15" fill="#5a6a80">residual correction</text>
+<path d="M645 265 H710 M700 257 L712 265 L700 273" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="720" y="190" width="180" height="150" rx="18" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="810" y="235" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">ATE estimate</text><text x="810" y="270" text-anchor="middle" font-size="15" fill="#5a6a80">under causal</text><text x="810" y="295" text-anchor="middle" font-size="15" fill="#5a6a80">assumptions</text>
+<text x="480" y="430" text-anchor="middle" font-size="16" fill="#5a6a80">Doubly robust does not fix unmeasured confounding or lack of overlap.</text>
+
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Observations constrain the Gaussian-process posterior</title>
+<desc id="desc">The posterior concentrates around observed points and expresses uncertainty between and beyond them.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Observations constrain the Gaussian-process posterior</text>
+
+<path d="M80 395 H890 M80 100 V395" stroke="#71829a" stroke-width="2"/>
+<path d="M100 235 C180 185 250 170 330 225 S470 305 560 235 S720 165 870 230 L870 315 C720 250 650 300 560 300 S410 360 330 295 S180 270 100 305 Z" fill="#9ec8ea" fill-opacity="0.45"/>
+<path d="M100 270 C180 220 250 200 330 260 S470 330 560 270 S720 195 870 270" fill="none" stroke="#4775aa" stroke-width="4"/>
+<g fill="#24334b" stroke="#ffffff" stroke-width="2"><circle cx="150" cy="242" r="8"/><circle cx="275" cy="215" r="8"/><circle cx="395" cy="290" r="8"/><circle cx="520" cy="286" r="8"/><circle cx="680" cy="218" r="8"/><circle cx="790" cy="230" r="8"/></g>
+<text x="480" y="448" text-anchor="middle" font-size="17" fill="#5a6a80">Band width is model-based uncertainty; kernel assumptions determine its shape.</text>
+
+</svg>
