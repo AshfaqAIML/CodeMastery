@@ -56,15 +56,13 @@ Design location-driven workflow with geospatial search and safe assignment. Cove
 
 ### Lesson 3 — Design Video Streaming and Search/Autocomplete
 
-**Status:** planned.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-Compare large media delivery with low-latency search and their specialised data paths.
+Compare large media delivery with low-latency search and their specialised data paths. Covers multipart upload, validation and outbox-driven transcode jobs; rendition ladders, HLS/DASH packaging and adaptive bitrate playback; object storage, CDN cache policy and private-media access; catalogue source-of-truth and search-index ingestion; event versioning, refresh lag and index aliases; prefix matching, edge n-grams, search-as-you-type, completion suggesters and ranking.
 
-**Concepts:** transcoding and adaptive bitrate; object storage and CDN; search index ingestion; prefix lookup and ranking.
+**Worked example:** Design video upload and adaptive playback with storage and egress estimates.
 
-**Worked example:** Design video upload and adaptive playback.
-
-**Practical activity:** Design autocomplete with a prefix index and update propagation.
+**Practical activity:** Design autocomplete with a prefix index and update propagation, including duplicate/out-of-order events and privacy changes.
 
 ### Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation
 
