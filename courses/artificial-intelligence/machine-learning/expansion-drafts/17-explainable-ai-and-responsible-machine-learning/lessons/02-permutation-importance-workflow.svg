@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Permutation importance workflow</title><desc id="desc">Baseline model score is compared with repeated scores after one evaluation feature is shuffled.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Permutation importance workflow</text>
+
+<rect x="45" y="155" width="190" height="66" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="140" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Held-out data</text>
+<line x1="235" y1="188" x2="300" y2="188" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="300" y="155" width="190" height="66" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="395" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Baseline score S</text>
+<line x1="490" y1="188" x2="555" y2="188" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="555" y="155" width="190" height="66" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="650" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Shuffle feature j</text>
+<line x1="745" y1="188" x2="810" y2="188" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="810" y="155" width="110" height="66" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="865" y="194" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Score</text>
+<rect x="185" y="280" width="590" height="92" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="316" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#0f172a">Importance = S − shuffled score</text>
+<text x="480" y="346" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Repeat the shuffle; report mean and spread</text>
+<text x="480" y="425" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Interpret only for this model, dataset and scoring rule</text>
+
+</svg>

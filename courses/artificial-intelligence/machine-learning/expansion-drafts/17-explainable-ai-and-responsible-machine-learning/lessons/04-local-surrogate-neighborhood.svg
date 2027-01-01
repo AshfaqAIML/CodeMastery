@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A local surrogate learns near one selected record</title><desc id="desc">Nearby perturbed records are weighted by distance, queried against the original model, then used to fit a simple surrogate.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">A local surrogate learns near one selected record</text>
+
+<circle cx="475" cy="258" r="145" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray="8 7"/>
+<circle cx="475" cy="258" r="72" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="475" cy="258" r="12" fill="#1e3a8a"/><text x="475" y="290" text-anchor="middle" font-family="Arial" font-size="15" fill="#1e3a8a">record x</text>
+<g fill="#16a34a"><circle cx="410" cy="230" r="7"/><circle cx="520" cy="220" r="7"/><circle cx="455" cy="310" r="7"/><circle cx="540" cy="285" r="7"/><circle cx="390" cy="295" r="7"/></g>
+<g fill="#d97706"><circle cx="340" cy="170" r="7"/><circle cx="600" cy="180" r="7"/><circle cx="630" cy="320" r="7"/><circle cx="315" cy="350" r="7"/></g>
+<rect x="65" y="105" width="220" height="68" rx="12" fill="#fff" stroke="#16a34a"/><text x="175" y="132" text-anchor="middle" font-family="Arial" font-size="16" fill="#14532d">Nearby perturbations</text><text x="175" y="155" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">higher weights</text>
+<rect x="675" y="105" width="220" height="68" rx="12" fill="#fff" stroke="#d97706"/><text x="785" y="132" text-anchor="middle" font-family="Arial" font-size="16" fill="#92400e">Farther samples</text><text x="785" y="155" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">lower weights</text>
+<text x="480" y="452" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">The surrogate is intended to approximate the black box locally</text>
+
+</svg>

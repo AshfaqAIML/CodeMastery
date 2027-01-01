@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">The background population defines the reference</title><desc id="desc">The same case can receive different attribution baselines when explanation reference populations differ.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">The background population defines the reference</text>
+
+<rect x="350" y="90" width="260" height="66" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="480" y="129" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Same person / same prediction</text>
+<line x1="480" y1="156" x2="220" y2="232" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="156" x2="740" y2="232" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="65" y="232" width="310" height="66" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="220" y="271" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Reference population A</text>
+<rect x="585" y="232" width="310" height="66" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="740" y="271" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Reference population B</text>
+<line x1="220" y1="298" x2="220" y2="352" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="740" y1="298" x2="740" y2="352" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="75" y="352" width="290" height="66" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="220" y="380" text-anchor="middle" font-family="Arial" font-size="16" fill="#14532d">Baseline A</text><text x="220" y="403" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Attribution set A</text>
+<rect x="595" y="352" width="290" height="66" rx="12" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="740" y="380" text-anchor="middle" font-family="Arial" font-size="16" fill="#92400e">Baseline B</text><text x="740" y="403" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Attribution set B</text>
+
+</svg>
