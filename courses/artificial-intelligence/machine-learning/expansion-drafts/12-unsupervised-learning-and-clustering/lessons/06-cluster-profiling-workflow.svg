@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Cluster profiling translates labels into cautious descriptions</title>
+<desc id="desc">A flow begins with algorithm-assigned cluster IDs, adds original feature values, summarises group sizes and distributions, and ends with a cautious description for human review.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">From a cluster ID to an interpretable profile</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="45" y="150" width="190" height="115" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="140" y="190" font-size="18" font-weight="700" fill="#075985">Cluster IDs</text><text x="140" y="222" font-size="14" fill="#0f172a">0, 1, 2 ...</text>
+<rect x="285" y="150" width="190" height="115" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="380" y="190" font-size="18" font-weight="700" fill="#166534">Original values</text><text x="380" y="222" font-size="14" fill="#0f172a">Visits, spend, etc.</text>
+<rect x="525" y="150" width="190" height="115" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="620" y="190" font-size="18" font-weight="700" fill="#92400e">Profile</text><text x="620" y="222" font-size="14" fill="#0f172a">Size + distributions</text>
+<rect x="765" y="150" width="150" height="115" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="840" y="190" font-size="18" font-weight="700" fill="#5b21b6">Review</text><text x="840" y="222" font-size="14" fill="#0f172a">Human context</text>
+</g>
+<g stroke="#475569" stroke-width="3" fill="none"><path d="M235 207 H285 M273 195 L285 207 L273 219"/><path d="M475 207 H525 M513 195 L525 207 L513 219"/><path d="M715 207 H765 M753 195 L765 207 L753 219"/></g>
+<rect x="205" y="340" width="550" height="75" rx="15" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="370" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#334155">Describe observed differences, not assumed causes</text>
+<text x="480" y="398" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Report overlap, within-group variation and limitations.</text>
+<path d="M840 265 V305 H480 V340" stroke="#7c3aed" stroke-width="2" fill="none"/>
+<text x="480" y="465" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Cluster IDs are arbitrary; profiles give them a defensible description.</text>
+</svg>

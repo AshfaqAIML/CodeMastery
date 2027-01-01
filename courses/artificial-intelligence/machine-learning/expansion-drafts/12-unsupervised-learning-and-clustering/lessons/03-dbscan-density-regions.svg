@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">DBSCAN identifies dense regions</title>
+<desc id="desc">Two curved dense point groups are shown with a few isolated points. Each dense region is outlined as a cluster, while isolated points are marked as noise under a selected neighbourhood radius and density threshold.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">DBSCAN follows dense regions, not centroids</text>
+<path d="M95 405 H875 M95 405 V110" stroke="#64748b" stroke-width="2"/>
+<g fill="#0284c7">
+<circle cx="170" cy="300" r="7"/><circle cx="205" cy="270" r="7"/><circle cx="245" cy="250" r="7"/><circle cx="285" cy="245" r="7"/><circle cx="325" cy="255" r="7"/><circle cx="360" cy="285" r="7"/><circle cx="390" cy="325" r="7"/><circle cx="220" cy="320" r="7"/><circle cx="270" cy="300" r="7"/><circle cx="320" cy="305" r="7"/>
+</g>
+<g fill="#16a34a">
+<circle cx="560" cy="245" r="7"/><circle cx="595" cy="210" r="7"/><circle cx="635" cy="190" r="7"/><circle cx="680" cy="195" r="7"/><circle cx="720" cy="220" r="7"/><circle cx="750" cy="260" r="7"/><circle cx="720" cy="300" r="7"/><circle cx="670" cy="315" r="7"/><circle cx="620" cy="300" r="7"/><circle cx="580" cy="275" r="7"/>
+</g>
+<g fill="#dc2626"><circle cx="470" cy="135" r="8"/><circle cx="820" cy="350" r="8"/><circle cx="135" cy="170" r="8"/><circle cx="480" cy="390" r="8"/></g>
+<ellipse cx="275" cy="285" rx="150" ry="95" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="8 6"/>
+<ellipse cx="655" cy="255" rx="135" ry="100" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="275" y="170" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#075985">Dense cluster A</text>
+<text x="655" y="125" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#166534">Dense cluster B</text>
+<text x="480" y="455" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Red points may be labelled noise under the chosen eps and min_samples.</text>
+</svg>

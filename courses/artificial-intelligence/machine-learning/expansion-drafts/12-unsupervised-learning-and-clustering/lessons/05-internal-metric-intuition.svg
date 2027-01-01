@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Internal clustering metrics examine compactness and separation</title>
+<desc id="desc">Three conceptual cards describe silhouette as within versus nearest-other closeness, Calinski-Harabasz as between versus within dispersion, and Davies-Bouldin as within-group spread relative to separation between groups.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Internal metrics look at different geometric properties</text>
+<g transform="translate(45 120)">
+<rect width="270" height="250" rx="17" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="135" y="42" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1d4ed8">Silhouette</text>
+<circle cx="78" cy="110" r="9" fill="#0284c7"/><circle cx="105" cy="125" r="9" fill="#0284c7"/><circle cx="86" cy="150" r="9" fill="#0284c7"/>
+<circle cx="195" cy="112" r="9" fill="#d97706"/><circle cx="220" cy="128" r="9" fill="#d97706"/><circle cx="200" cy="150" r="9" fill="#d97706"/>
+<path d="M114 135 H184" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="135" y="200" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Own-group closeness vs</text><text x="135" y="222" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">nearest other group</text>
+</g>
+<g transform="translate(345 120)">
+<rect width="270" height="250" rx="17" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="135" y="42" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Calinski–Harabasz</text>
+<circle cx="78" cy="120" r="11" fill="#0284c7"/><circle cx="105" cy="140" r="11" fill="#0284c7"/><circle cx="88" cy="158" r="11" fill="#0284c7"/>
+<circle cx="195" cy="120" r="11" fill="#d97706"/><circle cx="220" cy="140" r="11" fill="#d97706"/><circle cx="205" cy="158" r="11" fill="#d97706"/>
+<path d="M145 95 V180" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="135" y="200" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Between-group dispersion</text><text x="135" y="222" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">relative to within-group spread</text>
+</g>
+<g transform="translate(645 120)">
+<rect width="270" height="250" rx="17" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="135" y="42" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#92400e">Davies–Bouldin</text>
+<circle cx="80" cy="130" r="23" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><circle cx="198" cy="130" r="23" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<path d="M105 130 H173" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="135" y="200" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Within-group spread</text><text x="135" y="222" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">relative to group separation</text>
+</g>
+<text x="480" y="450" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Each score encodes a particular geometry assumption; none proves real-world usefulness.</text>
+</svg>
