@@ -76,7 +76,7 @@ model = RandomForestClassifier(
     n_estimators=200, min_samples_leaf=3,
     random_state=42, n_jobs=-1
 )
-model.fit(X_source, y_source)
+model.fit(X_source[:2000], y_source[:2000])
 
 for name, X_eval, y_eval in [
     ("source holdout", X_source[2000:], y_source[2000:]),
@@ -95,7 +95,7 @@ The example demonstrates comparison of feature distributions and scores. Because
 
 If you inspect target-domain labels repeatedly and tune the model in response, the target dataset gradually becomes development data. If adaptation is required, create a new protocol: define which target data can be used for adaptation, keep a separate target evaluation set, record all adaptation choices, evaluate on the untouched target holdout, and report pre/post-adaptation results.
 
-![External validation compares a development source with an independently collected target source.](./06-internal-external-validation.svg)
+![Covariate, label, concept and measurement shift describe different changes between source and target data.](./06-shift-types.svg)
 
 ## Practical exercise
 
