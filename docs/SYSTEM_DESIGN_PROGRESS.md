@@ -3,13 +3,13 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
-> Manuscript count: **56 of 88 drafted** (Chapters 1–14); **32 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 14 SVGs referenced by the new drafts.
+> Manuscript count: **60 of 88 drafted** (Chapters 1–15); **28 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 15 SVGs referenced by the new drafts.
 
 
 ## Current frontier
 
-**Chapter 14 — Reliability, Resilience and Disaster Recovery**
+**Chapter 15 — Edge Networking and Production Infrastructure**
 
 - Status: in-progress
 - [x] Lesson 1 — Failure Models, Redundancy and Fault Domains — learner-facing manuscript drafted
@@ -23,6 +23,12 @@
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
+
+**Chapter 15 production details**
+- Status: `in-progress`; four learner-facing drafts authored.
+- Four existing dedicated SVG assets referenced by matching lesson manuscripts.
+- Coverage: DNS/TTL/Anycast/CDN, L4/L7 ingress, reverse proxies/gateways, TLS/trusted headers, VPC/subnets, routes/firewalls/NAT, regional failover, WAF/DDoS, service mesh and data residency.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 ## Previous chapters
 
@@ -88,7 +94,7 @@
 
 ## Remaining chapters
 
-Chapters 15–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 16–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

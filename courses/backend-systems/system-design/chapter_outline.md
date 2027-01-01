@@ -2978,7 +2978,7 @@ By completion, learners should be able to:
 #### Lesson 15.1 — DNS Routing, Anycast and Content Delivery Networks
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain global routing and CDN origin-load reduction.
 
 **Learning objectives:**
@@ -3022,7 +3022,7 @@ By completion, learners should be able to:
 #### Lesson 15.2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare network/application responsibilities of ingress components.
 
 **Learning objectives:**
@@ -3066,7 +3066,7 @@ By completion, learners should be able to:
 #### Lesson 15.3 — Private Networks, Firewalls, Subnets and NAT
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design network segmentation and controlled service connectivity.
 
 **Learning objectives:**
@@ -3110,7 +3110,7 @@ By completion, learners should be able to:
 #### Lesson 15.4 — Global Routing, WAF, Service Mesh and Network Security
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Connect global placement and service-to-service controls to proximity, policy and complexity.
 
 **Learning objectives:**

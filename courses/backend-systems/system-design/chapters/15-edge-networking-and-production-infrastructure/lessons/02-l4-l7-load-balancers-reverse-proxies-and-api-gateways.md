@@ -3,107 +3,67 @@ lesson_id: SYSTEM-DESIGN-CH15-L02
 title: "L4/L7 Load Balancers, Reverse Proxies and API Gateways"
 chapter_id: SYSTEM-DESIGN-CH15
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 40
 order: 2
-tags: "system-design,architecture,backend,scalability"
+tags: "system-design,architecture,backend,networking,infrastructure"
 ---
 
 # L4/L7 Load Balancers, Reverse Proxies and API Gateways
 
 ## Lesson Summary
 
-Compare network/application responsibilities of ingress components.
-
-## Why This Lesson Matters
-
-The learner must understand the mechanism, connect it to a real user or system problem, and justify when it is appropriate. The completed manuscript should explain every new term at first use and avoid assuming prior specialist knowledge.
+L4/L7 Load Balancers, Reverse Proxies and API Gateways — a complete lesson on the chapter's specified concepts, worked scenario and design task.
 
 ## Prerequisites
 
-Complete preceding lessons in this chapter and the dependencies in `chapter_outline.md`. Review the earlier chapter concepts named in the course progression.
+Review the preceding System Design chapters and the concepts named in this lesson's outline. Specialist terms are explained before use.
 
 ## Learning Objectives
 
-By the end of the lesson, learners should be able to:
-- explain the concepts listed below in simple, technically correct language;
-- trace the relevant request, data or control path;
-- apply the technique to the worked scenario and practical task;
-- identify at least one trade-off, limitation and failure mode.
+By the end, learners can explain the listed concepts, trace the relevant request/data/control path, apply the technique to the worked scenario, identify trade-offs and diagnose a failure mode.
 
-## Concept Coverage
+## Concept Coverage and Teaching Notes
 
-Teach each topic in the sequence **meaning → problem solved → mechanism → example → limitation → design decision**.
+Layer 4 is the transport layer, such as TCP or UDP. Layer 7 is the application layer, such as HTTP. An L4 balancer distributes connections using network information such as destination address and port. It generally does not need to understand URL paths or HTTP headers. An L7 balancer understands the application protocol and can route /orders to one pool and /catalog to another, inspect hostnames and headers, apply selected policies and use HTTP health checks. This flexibility requires parsing and processing and introduces protocol-specific failure modes.
 
-1. **Layer 4 vs Layer 7.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+Use L4 when connection distribution or non-HTTP protocols dominate. Use L7 when routing depends on host, path, headers, cookies or application-level health. A system may use both: a network balancer at the public boundary and an HTTP proxy behind it.
 
-2. **reverse proxy and upstream.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+A proxy makes a request or connection on behalf of another party. A forward proxy typically helps clients reach external services. A reverse proxy sits in front of servers and accepts requests on their behalf. An upstream is the destination service or pool to which it forwards traffic. A reverse proxy can select a healthy instance, reuse backend connections, enforce request-size/time limits, add telemetry and hide internal topology.
 
-3. **API gateway policy.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+Health checks should represent readiness, not merely process liveness. If no upstream is healthy, fail predictably rather than route to a known-bad instance. Timeouts and retries must be bounded. Retrying a non-idempotent payment request can duplicate side effects unless the application uses idempotency protection.
 
-4. **TLS termination and trusted headers.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+An API gateway is an API-aware reverse-proxy entry point. Common responsibilities include token validation, consumer quotas, rate limits, request-size limits, routing, protocol mediation, analytics and carefully chosen transformations. It should not own core business workflows. Order eligibility, pricing and payment-state rules belong in the owning service. The gateway enforces cross-cutting edge policy and forwards identity context in a controlled way. It can become a shared bottleneck or failure domain, so run redundant instances, control configuration changes and measure synchronous dependencies.
 
-For every concept the full manuscript must explain what it means, why it matters, how it works, where it is used and what the learner should be able to decide or diagnose. Include a useful example and a counterexample or failure case.
+TLS protects data in transit and authenticates the server to the client. TLS termination means a proxy decrypts the incoming connection so it can inspect HTTP and forward the request. It may establish a second TLS connection to the backend. These are two separate legs: public HTTPS does not prove that the internal hop is encrypted. Define client-to-edge, edge-to-origin and service-to-service requirements separately. Restrict origin access so clients cannot bypass the edge.
 
-## Step-by-Step Teaching Sequence
+Proxies may add Forwarded or X-Forwarded-For metadata. Such headers are untrusted when supplied by arbitrary clients. The trusted edge must remove or overwrite incoming copies, then add its own values. Applications should accept them only from known proxy hops with a documented parsing rule. Otherwise an attacker can spoof client IP, bypass IP-based limits or poison audit logs.
 
-1. Introduce the user/system problem and establish assumptions and vocabulary.
-2. Explain the concepts in dependency order: Layer 4 vs Layer 7; reverse proxy and upstream.
-3. Trace the mechanism through the worked example: Route API paths to multiple services behind one entry point.
-4. Compare an alternative, expose a failure path and state the decision rule.
-5. Ask the learner to apply the method to a related scenario and explain their reasoning.
+Worked example: api.example.com serves orders, catalog and payments. Use L7 ingress because routing depends on HTTP path. The proxy terminates public TLS, validates request size and forwards to upstream pools. Gateway policy validates tokens and enforces quotas. Orders decides whether an order can be placed; Payments owns payment state. A POST /orders request resolves DNS, reaches edge, completes TLS, passes token/quota checks, routes to Orders and returns through the proxy. If Orders is unhealthy, return a controlled error. Do not route to Payments or replay an uncertain write.
 
-## Worked Example
+Activity: draw ingress for three services. Label L4/L7 boundaries, certificate ownership, TLS legs, authentication, rate limits, health checks, upstream pools and trusted forwarding headers. Add an unhealthy-service path and a forged X-Forwarded-For test.
 
-**Scenario:** Route API paths to multiple services behind one entry point.
+Misconceptions: business logic belongs in gateway (domain invariants belong to services); forwarding headers are trustworthy (only trusted proxy hops may assert metadata); TLS ends at browser (inspect every leg); every failure should be retried (timeouts do not prove writes failed); shallow health checks prove readiness (dependencies may still be unavailable).
 
-The completed manuscript must show inputs, assumptions, intermediate reasoning, diagrams, outcome and at least one alternative. Do not skip calculations or hide important decisions.
+Knowledge check with answers: L7 can inspect host/path/headers/cookies; reverse proxies provide controlled server-side routing, balancing and TLS; forwarding headers must be restricted because clients can forge them; order rules belong in Orders service.
 
-## Practical Activity
+Assessment: submit ingress diagram and explain responsibilities. Select a layer based on protocol and routing, show both TLS legs, identify trusted proxy boundaries and keep business invariants in the owning service. Score protocol correctness 30%, flow 30%, security 25%, failure behaviour 15%.
 
-**Learner task:** Draw ingress and label TLS, routing, auth and rate limits.
+Glossary: L4 transport layer; L7 application layer; reverse proxy server-side intermediary; upstream backend destination/pool; API gateway API-aware ingress; TLS termination decryption at intermediary; mTLS mutual TLS; forwarding header proxy metadata.
 
-**Expected artefact:** A diagram, table, capacity calculation, API contract, data model, decision record, runbook or written design review that demonstrates mastery.
-
-## Common Mistakes and Misconceptions
-
-- Put business logic in gateway.
-- Trust arbitrary forwarding headers.
-
-Explain why each mistake is tempting, what it breaks and how to detect or prevent it.
+Further reading: [NGINX reverse proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/), [Envoy](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy), [RFC 7239 Forwarded](https://www.rfc-editor.org/rfc/rfc7239), [RFC 8446 TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446), [OWASP HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html).
 
 ## Topic-Specific Visual
 
-![L4/L7 Load Balancers, Reverse Proxies and API Gateways: Ingress comparison across transport and HTTP/API layers.](../assets/svg/02-l4-l7-load-balancers-reverse-proxies-and-api-gateways.svg)
+![L4/L7 Load Balancers, Reverse Proxies and API Gateways.](../assets/svg/02-l4-l7-load-balancers-reverse-proxies-and-api-gateways.svg)
 
-**Figure 15.2:** Ingress comparison across transport and HTTP/API layers.
-
-Walk through the labels and connectors while teaching. This diagram is an instructional explanation, not decoration.
-
-## Knowledge Check
-
-1. What can Layer 7 inspect?
-2. Why restrict proxy headers?
-
-Provide answer guidance and reasoning in the completed manuscript.
-
-## Assessment and Expected Learning Outcome
-
-Learners demonstrate mastery by completing the practical task, explaining the relevant trade-off and identifying at least one failure mode without copying the answer.
-
-## Further Study
-
-Use official standards and primary references listed in the course outline. Verify that each cited page exists and supports the exact claim.
-
-## Preserved Source Material
-
-Related published material is preserved at `legacy/published-lessons/12-chapter-12-network-edge-and-infrastructure-components.md`. Use it as reference while producing the expanded lesson; do not overwrite it.
+**Figure 15.2:** Dedicated chapter diagram. Use it alongside the request-flow explanation above.
 
 ## Status
 
-- Specification: `planned`.
-- Learner-facing manuscript: not yet written.
-- Publication: not published.
-- Completion requires reviewed manuscript, checked examples, exercises, answer guidance, verified references, SVG validation and website integration.
+- Specification: in-progress.
+- Learner-facing manuscript: drafted; awaiting subject-matter and technical review.
+- Publication: false.
+- Website integration and live verification: not performed.
