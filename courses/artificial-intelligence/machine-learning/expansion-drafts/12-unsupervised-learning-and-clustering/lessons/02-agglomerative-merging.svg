@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Agglomerative clustering builds a hierarchy by merging groups</title>
+<desc id="desc">Four individual example nodes are progressively merged into pairs, then into a larger group, and finally into one cluster. The steps illustrate bottom-up agglomerative clustering.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Agglomerative clustering builds upward</text>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+<circle cx="180" cy="390" r="25"/><circle cx="320" cy="390" r="25"/><circle cx="640" cy="390" r="25"/><circle cx="780" cy="390" r="25"/>
+</g>
+<g font-family="Arial" font-size="17" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+<text x="180" y="396">A</text><text x="320" y="396">B</text><text x="640" y="396">C</text><text x="780" y="396">D</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" fill="none">
+<path d="M180 365 V290 H250 V260 M320 365 V290 H250"/>
+<path d="M640 365 V290 H710 V260 M780 365 V290 H710"/>
+<path d="M250 260 V185 H480 V145 M710 260 V185 H480"/>
+</g>
+<g fill="#dcfce7" stroke="#16a34a" stroke-width="2"><rect x="220" y="235" width="60" height="38" rx="9"/><rect x="680" y="235" width="60" height="38" rx="9"/></g>
+<g fill="#fef3c7" stroke="#d97706" stroke-width="2"><rect x="450" y="120" width="60" height="42" rx="9"/></g>
+<text x="250" y="260" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#166534">A+B</text>
+<text x="710" y="260" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#166534">C+D</text>
+<text x="480" y="148" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#92400e">All four</text>
+<text x="480" y="445" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">The sequence records which groups merge and at what distance or cost.</text>
+</svg>

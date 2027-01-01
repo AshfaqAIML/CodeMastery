@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Use scaled features for fitting and original features for profiling</title>
+<desc id="desc">The original feature table is copied into a scaling step and a transformed matrix for clustering. The resulting cluster IDs are joined back to the untouched original table to calculate profiles in original measurement units.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Keep the original table for interpretation</text>
+<rect x="45" y="160" width="190" height="130" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="140" y="200" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#075985">Original data</text>
+<text x="140" y="230" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Raw units retained</text>
+<text x="140" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">for profiles</text>
+<path d="M235 215 H300 V130 H345 M300 215 V300 H345" stroke="#475569" stroke-width="2.5" fill="none"/>
+<rect x="345" y="85" width="210" height="90" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="450" y="122" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#166534">Scale features</text>
+<text x="450" y="148" text-anchor="middle" font-family="Arial" font-size="13" fill="#0f172a">Fit transformation</text>
+<rect x="345" y="255" width="210" height="90" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="450" y="292" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#92400e">Preserve raw table</text>
+<text x="450" y="318" text-anchor="middle" font-family="Arial" font-size="13" fill="#0f172a">Do not overwrite it</text>
+<path d="M555 130 H620" stroke="#475569" stroke-width="2.5"/><path d="M608 118 L620 130 L608 142" stroke="#475569" stroke-width="2.5" fill="none"/>
+<rect x="620" y="85" width="285" height="90" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="762" y="122" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#5b21b6">Clustering algorithm</text>
+<text x="762" y="148" text-anchor="middle" font-family="Arial" font-size="13" fill="#0f172a">Fit on transformed matrix</text>
+<path d="M762 175 V255" stroke="#7c3aed" stroke-width="2.5"/><path d="M750 243 L762 255 L774 243" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+<rect x="620" y="255" width="285" height="90" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="762" y="292" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#9d174d">Cluster IDs</text>
+<text x="762" y="318" text-anchor="middle" font-family="Arial" font-size="13" fill="#0f172a">Join back to original rows</text>
+<path d="M555 300 H590 V390 H620" stroke="#d97706" stroke-width="2.5" fill="none"/>
+<path d="M608 378 L620 390 L608 402" stroke="#d97706" stroke-width="2.5" fill="none"/>
+<rect x="620" y="370" width="285" height="75" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="762" y="401" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#334155">Original-unit profiles</text>
+<text x="762" y="424" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Medians, ranges, proportions</text>
+</svg>

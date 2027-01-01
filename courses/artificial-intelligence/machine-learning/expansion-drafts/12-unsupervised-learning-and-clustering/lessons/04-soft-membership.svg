@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Soft membership probabilities compared with a hard cluster label</title>
+<desc id="desc">A single observation is shown near the overlap of two components. A bar chart displays estimated component probabilities 0.49, 0.46 and 0.05, while a note identifies component zero as the largest but highlights that membership is ambiguous.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Soft membership keeps information about uncertainty</text>
+<g transform="translate(80 120)">
+<rect width="270" height="250" rx="17" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<ellipse cx="105" cy="125" rx="90" ry="60" fill="#38bdf8" fill-opacity="0.26" stroke="#0284c7" stroke-width="2"/>
+<ellipse cx="175" cy="125" rx="90" ry="60" fill="#4ade80" fill-opacity="0.26" stroke="#16a34a" stroke-width="2"/>
+<circle cx="140" cy="125" r="9" fill="#dc2626"/>
+<text x="135" y="225" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Observation near overlap</text>
+</g>
+<g transform="translate(430 120)" font-family="Arial">
+<text x="0" y="20" font-size="18" font-weight="700" fill="#0f172a">Estimated membership probabilities</text>
+<text x="0" y="70" font-size="15" fill="#334155">Component 0</text><rect x="135" y="50" width="250" height="25" rx="7" fill="#e2e8f0"/><rect x="135" y="50" width="122.5" height="25" rx="7" fill="#0284c7"/><text x="400" y="69" font-size="15" fill="#0f172a">0.49</text>
+<text x="0" y="125" font-size="15" fill="#334155">Component 1</text><rect x="135" y="105" width="250" height="25" rx="7" fill="#e2e8f0"/><rect x="135" y="105" width="115" height="25" rx="7" fill="#16a34a"/><text x="400" y="124" font-size="15" fill="#0f172a">0.46</text>
+<text x="0" y="180" font-size="15" fill="#334155">Component 2</text><rect x="135" y="160" width="250" height="25" rx="7" fill="#e2e8f0"/><rect x="135" y="160" width="12.5" height="25" rx="7" fill="#d97706"/><text x="400" y="179" font-size="15" fill="#0f172a">0.05</text>
+<text x="0" y="230" font-size="16" font-weight="700" fill="#92400e">Largest probability is not certainty.</text>
+</g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">A hard label hides the fact that the first two components are nearly tied.</text>
+</svg>

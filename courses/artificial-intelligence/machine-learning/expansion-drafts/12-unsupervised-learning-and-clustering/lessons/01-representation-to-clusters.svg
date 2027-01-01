@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Representation choices shape clustering results</title>
+<desc id="desc">A question and raw table flow through feature selection, scaling and a similarity rule before producing clusters. A footer notes that changing those choices changes the meaning of the result.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Clustering starts before the algorithm</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="45" y="145" width="170" height="115" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="130" y="185" font-size="18" font-weight="700" fill="#075985">Question</text><text x="130" y="218" font-size="14" fill="#0f172a">What should</text><text x="130" y="239" font-size="14" fill="#0f172a">be grouped?</text>
+<rect x="265" y="145" width="170" height="115" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="350" y="185" font-size="18" font-weight="700" fill="#166534">Features</text><text x="350" y="218" font-size="14" fill="#0f172a">Relevant inputs</text><text x="350" y="239" font-size="14" fill="#0f172a">and row meaning</text>
+<rect x="485" y="145" width="170" height="115" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="570" y="185" font-size="18" font-weight="700" fill="#92400e">Transform</text><text x="570" y="218" font-size="14" fill="#0f172a">Scaling, weights</text><text x="570" y="239" font-size="14" fill="#0f172a">and encoding</text>
+<rect x="705" y="145" width="210" height="115" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="810" y="185" font-size="18" font-weight="700" fill="#5b21b6">Similarity rule</text><text x="810" y="218" font-size="14" fill="#0f172a">Distance or</text><text x="810" y="239" font-size="14" fill="#0f172a">similarity measure</text>
+</g>
+<g stroke="#475569" stroke-width="3" fill="none"><path d="M215 202 H265 M253 190 L265 202 L253 214"/><path d="M435 202 H485 M473 190 L485 202 L473 214"/><path d="M655 202 H705 M693 190 L705 202 L693 214"/></g>
+<path d="M810 260 V320 H480 V360" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+<rect x="300" y="360" width="360" height="72" rx="15" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="390" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#334155">Discovered clusters</text>
+<text x="480" y="415" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">A result conditional on all earlier choices</text>
+<text x="480" y="475" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Change the representation and the grouping may change.</text>
+</svg>

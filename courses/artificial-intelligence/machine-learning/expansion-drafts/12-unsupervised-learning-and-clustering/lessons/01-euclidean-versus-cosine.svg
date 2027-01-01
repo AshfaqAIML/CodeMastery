@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Euclidean distance and cosine similarity compare vectors differently</title>
+<desc id="desc">Two coordinate panels compare vectors. In the left panel straight-line distance separates endpoints. In the right panel vectors with similar directions form a small angle even when their lengths differ, illustrating cosine similarity.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Two ways to define similarity</text>
+<rect x="45" y="105" width="410" height="315" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="250" y="143" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1d4ed8">Euclidean distance</text>
+<path d="M105 355 H405 M125 375 V175" stroke="#64748b" stroke-width="2"/>
+<path d="M125 355 L230 290" stroke="#0284c7" stroke-width="5"/>
+<path d="M125 355 L350 205" stroke="#d97706" stroke-width="5"/>
+<circle cx="230" cy="290" r="7" fill="#0284c7"/><circle cx="350" cy="205" r="7" fill="#d97706"/>
+<path d="M230 290 L350 205" stroke="#334155" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="260" y="240" font-family="Arial" font-size="15" fill="#334155">Straight-line</text><text x="260" y="260" font-family="Arial" font-size="15" fill="#334155">separation</text>
+<rect x="505" y="105" width="410" height="315" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="710" y="143" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Cosine similarity</text>
+<path d="M565 355 H865 M585 375 V175" stroke="#64748b" stroke-width="2"/>
+<path d="M585 355 L710 285" stroke="#0284c7" stroke-width="5"/>
+<path d="M585 355 L825 220" stroke="#d97706" stroke-width="5"/>
+<path d="M710 285 A145 145 0 0 1 825 220" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+<path d="M585 355 L825 220" stroke="#d97706" stroke-width="2"/>
+<text x="725" y="310" font-family="Arial" font-size="17" font-weight="700" fill="#166534">Small angle</text>
+<text x="480" y="465" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Euclidean compares positions; cosine compares direction.</text>
+</svg>

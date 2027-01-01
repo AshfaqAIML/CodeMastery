@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">DBSCAN core, border and noise point roles</title>
+<desc id="desc">A large blue core point has a circular epsilon neighbourhood containing several neighbours. A green border point lies within a core point's neighbourhood but has too few neighbours to be core. A red isolated point lies outside dense regions and is noise.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Three DBSCAN point roles</text>
+<circle cx="300" cy="260" r="130" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5"/>
+<g fill="#2563eb"><circle cx="300" cy="260" r="14"/><circle cx="240" cy="220" r="8"/><circle cx="350" cy="205" r="8"/><circle cx="380" cy="270" r="8"/><circle cx="270" cy="320" r="8"/><circle cx="330" cy="330" r="8"/><circle cx="220" cy="275" r="8"/></g>
+<circle cx="400" cy="300 r="11" fill="#16a34a"/>
+<circle cx="720" cy="180" r="11" fill="#dc2626"/>
+<path d="M300 260 L460 120" stroke="#2563eb" stroke-width="2"/>
+<text x="470" y="112" font-family="Arial" font-size="18" font-weight="700" fill="#1d4ed8">Core point</text>
+<text x="470" y="138" font-family="Arial" font-size="14" fill="#334155">Enough neighbours inside eps</text>
+<path d="M400 300 L500 340" stroke="#16a34a" stroke-width="2"/>
+<text x="510" y="345" font-family="Arial" font-size="18" font-weight="700" fill="#166534">Border point</text>
+<text x="510" y="370" font-family="Arial" font-size="14" fill="#334155">Reached by a core point</text>
+<path d="M720 180 L760 110" stroke="#dc2626" stroke-width="2"/>
+<text x="770" y="105" font-family="Arial" font-size="18" font-weight="700" fill="#b91c1c">Noise</text>
+<text x="770" y="130" font-family="Arial" font-size="14" fill="#334155">Not density-connected</text>
+<text x="300" y="430" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Dashed circle illustrates one core point's eps neighbourhood.</text>
+</svg>
