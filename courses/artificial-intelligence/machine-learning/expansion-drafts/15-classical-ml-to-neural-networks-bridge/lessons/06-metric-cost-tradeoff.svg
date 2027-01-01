@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Model choice balances predictive evidence and operating cost</title>
+<desc id="desc">A practical comparison considers quality, latency, fit cost, memory and maintenance rather than one metric alone.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Model choice balances predictive evidence and operating cost</text>
+
+<path d="M100 380 V120 M100 380 H870" stroke="#71829a" stroke-width="2.5"/><text x="485" y="440" text-anchor="middle" font-size="17" fill="#24334b">Operational cost increases →</text><text x="65" y="110" font-size="16" fill="#24334b">Predictive quality ↑</text>
+<g fill="#5b98d1" stroke="#4775aa" stroke-width="2"><circle cx="260" cy="300" r="18"/><circle cx="500" cy="250" r="18"/><circle cx="720" cy="190" r="18"/></g>
+<g fill="#24334b" font-size="16"><text x="260" y="340" text-anchor="middle">Linear</text><text x="500" y="290" text-anchor="middle">Tree</text><text x="720" y="230" text-anchor="middle">Neural</text></g>
+<path d="M130 330 Q490 285 840 155" stroke="#c08b2e" stroke-width="3" stroke-dasharray="8 6" fill="none"/><text x="790" y="130" font-size="14" fill="#a87528">illustrative trade-off</text>
+<rect x="120" y="80" width="280" height="55" rx="12" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="260" y="115" text-anchor="middle" font-size="16" font-weight="700" fill="#24334b">Quality is not the only axis</text>
+
+</svg>

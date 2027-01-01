@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A dense layer has one weight per connection plus a bias per output</title>
+<desc id="desc">Input values connect to every output unit; parameter count equals inputs times outputs plus output biases.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A dense layer has one weight per connection plus a bias per output</text>
+
+<rect x="80" y="140" width="180" height="250" rx="18" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="170" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Inputs</text><g fill="#76a4d3"><circle cx="170" cy="230" r="13"/><circle cx="170" cy="280" r="13"/><circle cx="170" cy="330" r="13"/></g>
+<rect x="700" y="140" width="180" height="250" rx="18" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="790" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Outputs</text><g fill="#6bb7a7"><circle cx="790" cy="230" r="13"/><circle cx="790" cy="280" r="13"/><circle cx="790" cy="330" r="13"/></g>
+<g stroke="#9cabc0" stroke-width="2"><path d="M183 230 L777 230 M183 230 L777 280 M183 230 L777 330 M183 280 L777 230 M183 280 L777 280 M183 280 L777 330 M183 330 L777 230 M183 330 L777 280 M183 330 L777 330"/></g>
+<rect x="350" y="205" width="260" height="135" rx="18" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="480" y="250" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Parameter count</text><text x="480" y="290" text-anchor="middle" font-size="19" fill="#24334b">nᵢₙ × nₒᵤₜ + nₒᵤₜ</text><text x="480" y="320" text-anchor="middle" font-size="15" fill="#5a6a80">weights + biases</text>
+
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Different input structures carry different relationships</title>
+<desc id="desc">Tabular columns, image grids, ordered sequences and graphs have different useful structures.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Different input structures carry different relationships</text>
+
+<g>
+<rect x="55" y="110" width="195" height="260" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="152" y="145" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Tabular</text><g stroke="#4775aa" stroke-width="1.5"><path d="M82 185 H222 M82 225 H222 M82 265 H222 M82 305 H222 M128 165 V330 M175 165 V330"/></g><g fill="#6b92bb"><rect x="84" y="187" width="42" height="36"/><rect x="130" y="227" width="43" height="36"/><rect x="177" y="267" width="43" height="36"/></g><text x="152" y="350" text-anchor="middle" font-size="14" fill="#5a6a80">named columns</text>
+<rect x="275" y="110" width="195" height="260" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="372" y="145" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Image</text><g stroke="#3b8d7b" stroke-width="2" fill="#a6d9cf"><rect x="320" y="185" width="92" height="92"/><path d="M350 185 V277 M381 185 V277 M320 216 H412 M320 247 H412"/></g><text x="372" y="350" text-anchor="middle" font-size="14" fill="#5a6a80">spatial neighbourhood</text>
+<rect x="495" y="110" width="195" height="260" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="592" y="145" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Sequence</text><path d="M535 245 H650" stroke="#c08b2e" stroke-width="3"/><g fill="#d59a42"><circle cx="540" cy="245" r="15"/><circle cx="575" cy="245" r="15"/><circle cx="610" cy="245" r="15"/><circle cx="645" cy="245" r="15"/></g><g fill="#24334b" font-size="13" text-anchor="middle"><text x="540" y="290">t1</text><text x="575" y="290">t2</text><text x="610" y="290">t3</text><text x="645" y="290">t4</text></g><text x="592" y="350" text-anchor="middle" font-size="14" fill="#5a6a80">order and context</text>
+<rect x="715" y="110" width="195" height="260" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="812" y="145" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Graph</text><g stroke="#8873ba" stroke-width="3"><path d="M770 215 L840 195 L865 260 L800 300 L770 215 M840 195 L800 300"/></g><g fill="#aa96d5"><circle cx="770" cy="215" r="15"/><circle cx="840" cy="195" r="15"/><circle cx="865" cy="260" r="15"/><circle cx="800" cy="300" r="15"/></g><text x="812" y="350" text-anchor="middle" font-size="14" fill="#5a6a80">relationships</text>
+</g>
+
+</svg>
