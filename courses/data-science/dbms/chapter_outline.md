@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 35 completed manuscripts; 52 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 36 completed manuscripts; 51 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -486,6 +486,8 @@ Learners who complete the course will be able to:
 
 #### Lesson 10.2 — Column Stores, Gently
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-column-stores-gently.md`.
+
 **Summary:** Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.
 
 **Objectives:**
@@ -518,7 +520,7 @@ Learners who complete the course will be able to:
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/02-row-store-vs-column-store.svg` — One panel groups fields record by record; another groups values column by column to illustrate projection and avoided reads.
+**SVG:** `assets/svg/02-row-store-vs-column-store.svg` — The visual compares row and column layouts, highlights the four fields needed for a dashboard, and shows row-group metadata used for data skipping.
 
 #### Lesson 10.3 — NoSQL Families and When They Fit
 
@@ -2580,5 +2582,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 52 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 51 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
