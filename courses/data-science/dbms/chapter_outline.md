@@ -381,7 +381,9 @@ Learners who complete the course will be able to:
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/03-connection-pool-request-flow.svg` — Requests wait for a limited set of connections; a checked-out connection runs a short transaction and returns to the pool.
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website.
+
+**SVG:** `assets/svg/03-connection-pool-request-flow.svg` — A bounded pool queues excess requests, runs short transactions and returns reusable connections.
 
 #### Lesson 9.4 — Auditing: Who Did What
 
