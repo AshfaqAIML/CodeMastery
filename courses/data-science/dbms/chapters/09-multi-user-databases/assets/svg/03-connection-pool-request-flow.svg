@@ -1,1 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Application requests flow through a bounded connection pool</title><desc id="svg-desc">Requests wait for a limited set of connections; a checked-out connection runs a short transaction and returns to the pool.</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">Application requests flow through a bounded connection pool</text><text x="65" y="110" class="label" font-size="17">A pool controls concurrency; it does not make long transactions harmless.</text><rect x="55" y="275" width="220" height="145" rx="18" class="node"/><text x="165" y="340" text-anchor="middle" class="label" font-size="18"><tspan x="165" dy="0">Request arrives</tspan></text><line x1="275" y1="345" x2="337" y2="345" class="arrow"/><rect x="345" y="275" width="220" height="145" rx="18" class="node"/><text x="455" y="340" text-anchor="middle" class="label" font-size="18"><tspan x="455" dy="0">Pool checkout</tspan></text><line x1="565" y1="345" x2="627" y2="345" class="arrow"/><rect x="635" y="275" width="220" height="145" rx="18" class="node"/><text x="745" y="340" text-anchor="middle" class="label" font-size="18"><tspan x="745" dy="0">DB transaction</tspan></text><line x1="855" y1="345" x2="917" y2="345" class="arrow"/><rect x="925" y="275" width="220" height="145" rx="18" class="node"/><text x="1035" y="340" text-anchor="middle" class="label" font-size="18"><tspan x="1035" dy="0">Return connection</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="pool-title pool-desc">
+  <title id="pool-title">Application requests flow through a bounded connection pool</title>
+  <desc id="pool-desc">Six application requests enter a bounded queue. Two available pooled connections each run a short database transaction and return to the pool. Requests beyond the pool capacity wait or time out instead of creating unlimited database sessions.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172554}
+      .heading{font-size:30px;font-weight:700}
+      .sub{font-size:17px;fill:#475569}
+      .label{font-size:18px;font-weight:650}
+      .small{font-size:15px;fill:#475569}
+      .request{fill:#dbeafe;stroke:#2563eb;stroke-width:2}
+      .queue{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .pool{fill:#e0e7ff;stroke:#4f46e5;stroke-width:3}
+      .db{fill:#dcfce7;stroke:#15803d;stroke-width:3}
+      .line{stroke:#475569;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .return{stroke:#15803d;stroke-width:3;fill:none;stroke-dasharray:8 7;stroke-linecap:round}
+      .muted{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+    <marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="1280" height="820" rx="24" fill="#f8fafc"/>
+  <text x="64" y="64" class="heading">Bounded connection pool</text>
+  <text x="64" y="96" class="sub">Reuse a small number of database sessions; queue excess application work.</text>
+  <rect x="58" y="145" width="220" height="540" rx="18" class="muted"/>
+  <text x="168" y="184" text-anchor="middle" class="label">Application</text>
+  <text x="168" y="211" text-anchor="middle" class="small">Concurrent requests</text>
+  <g>
+    <rect x="88" y="245" width="160" height="48" rx="10" class="request"/><text x="168" y="276" text-anchor="middle" class="label">Request A</text>
+    <rect x="88" y="310" width="160" height="48" rx="10" class="request"/><text x="168" y="341" text-anchor="middle" class="label">Request B</text>
+    <rect x="88" y="375" width="160" height="48" rx="10" class="request"/><text x="168" y="406" text-anchor="middle" class="label">Request C</text>
+    <rect x="88" y="440" width="160" height="48" rx="10" class="request"/><text x="168" y="471" text-anchor="middle" class="label">Request D</text>
+    <rect x="88" y="505" width="160" height="48" rx="10" class="request"/><text x="168" y="536" text-anchor="middle" class="label">Request E</text>
+    <rect x="88" y="570" width="160" height="48" rx="10" class="request"/><text x="168" y="601" text-anchor="middle" class="label">Request F</text>
+  </g>
+  <path d="M278 420 H330" class="line" marker-end="url(#arrow)"/>
+  <rect x="342" y="145" width="230" height="540" rx="18" class="queue"/>
+  <text x="457" y="184" text-anchor="middle" class="label">Bounded pool</text>
+  <text x="457" y="211" text-anchor="middle" class="small">Maximum 2 connections</text>
+  <rect x="375" y="252" width="164" height="86" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="457" y="286" text-anchor="middle" class="label">Connection 1</text>
+  <text x="457" y="312" text-anchor="middle" class="small">checked out</text>
+  <rect x="375" y="370" width="164" height="86" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="457" y="404" text-anchor="middle" class="label">Connection 2</text>
+  <text x="457" y="430" text-anchor="middle" class="small">checked out</text>
+  <rect x="375" y="500" width="164" height="116" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="457" y="536" text-anchor="middle" class="label">Wait queue</text>
+  <text x="457" y="564" text-anchor="middle" class="small">C, D, E, F wait</text>
+  <text x="457" y="590" text-anchor="middle" class="small">or time out</text>
+  <path d="M572 295 H655" class="line" marker-end="url(#arrow)"/>
+  <path d="M572 413 H655" class="line" marker-end="url(#arrow)"/>
+  <rect x="670" y="145" width="260" height="540" rx="18" class="pool"/>
+  <text x="800" y="184" text-anchor="middle" class="label">Database work</text>
+  <text x="800" y="211" text-anchor="middle" class="small">Short transaction per task</text>
+  <rect x="704" y="255" width="192" height="102" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="800" y="289" text-anchor="middle" class="label">BEGIN</text>
+  <text x="800" y="317" text-anchor="middle" class="small">Run required SQL</text>
+  <text x="800" y="339" text-anchor="middle" class="small">COMMIT / ROLLBACK</text>
+  <rect x="704" y="390" width="192" height="102" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="800" y="424" text-anchor="middle" class="label">BEGIN</text>
+  <text x="800" y="452" text-anchor="middle" class="small">Run required SQL</text>
+  <text x="800" y="474" text-anchor="middle" class="small">COMMIT / ROLLBACK</text>
+  <rect x="704" y="535" width="192" height="88" rx="12" class="muted"/>
+  <text x="800" y="570" text-anchor="middle" class="label">Release connection</text>
+  <text x="800" y="596" text-anchor="middle" class="small">Return it cleanly</text>
+  <path d="M930 307 H1000" class="line" marker-end="url(#arrow)"/>
+  <path d="M930 441 H1000" class="line" marker-end="url(#arrow)"/>
+  <rect x="1014" y="145" width="210" height="540" rx="18" class="db"/>
+  <text x="1119" y="184" text-anchor="middle" class="label">PostgreSQL</text>
+  <text x="1119" y="211" text-anchor="middle" class="small">Limited backend slots</text>
+  <rect x="1048" y="270" width="142" height="70" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="1119" y="312" text-anchor="middle" class="label">Backend 1</text>
+  <rect x="1048" y="390" width="142" height="70" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="1119" y="432" text-anchor="middle" class="label">Backend 2</text>
+  <text x="1119" y="520" text-anchor="middle" class="small">No unbounded</text>
+  <text x="1119" y="544" text-anchor="middle" class="small">session creation</text>
+  <path d="M704 586 C650 640 600 640 539 600" class="return" marker-end="url(#green-arrow)"/>
+  <text x="624" y="672" text-anchor="middle" class="small">Released connections become available to waiting requests</text>
+  <rect x="58" y="724" width="1166" height="62" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="84" y="750" class="small">Pool controls concurrency; it does not make slow queries faster. Keep transactions short and set</text>
+  <text x="84" y="773" class="small">separate limits for pool acquisition, connection establishment, statement execution and idle transactions.</text>
+</svg>
