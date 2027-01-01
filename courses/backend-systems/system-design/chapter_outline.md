@@ -909,7 +909,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Translate business resources into stable interface contracts without exposing implementation details.
 
 **Learning objectives:**
@@ -955,7 +955,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Choose methods/errors that match operation semantics and make retries safe.
 
 **Learning objectives:**
@@ -1001,7 +1001,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Design bounded collection APIs and evolve contracts without breaking existing clients.
 
 **Learning objectives:**
@@ -1047,7 +1047,7 @@ By completion, learners should be able to:
 **Manuscript status:** `in-progress` — full draft written; unpublished.
 
 **Lesson ID:** `SYSTEM-DESIGN-CH05-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Compare interaction styles and specify rate limits and secure callback delivery.
 
 **Learning objectives:**
