@@ -3,26 +3,31 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
-> Manuscript count: **56 of 88 drafted** (Chapters 1–14); **32 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 14 SVGs referenced by the new drafts.
+> Manuscript count: **68 of 88 drafted** (Chapters 1–17); **20 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 17 SVGs referenced by the new drafts.
 
 
 ## Current frontier
 
-**Chapter 14 — Reliability, Resilience and Disaster Recovery**
+**Chapter 17 — Security, Privacy and Threat Modeling**
 
 - Status: in-progress
-- [x] Lesson 1 — Failure Models, Redundancy and Fault Domains — learner-facing manuscript drafted
-- [x] Lesson 2 — Timeouts, Retries, Circuit Breakers and Bulkheads — learner-facing manuscript drafted
-- [x] Lesson 3 — Backups, Replication and Disaster Recovery Objectives — learner-facing manuscript drafted
-- [x] Lesson 4 — Graceful Degradation, Error Budgets and Resilience Testing — learner-facing manuscript drafted
+- [x] Lesson 1 — Security Goals, Assets, Trust Boundaries and Threat Modeling — learner-facing manuscript drafted
+- [x] Lesson 2 — Authentication, Authorization, Sessions and Tokens — learner-facing manuscript drafted
+- [x] Lesson 3 — Encryption, Secrets and Privacy by Design — learner-facing manuscript drafted
+- [x] Lesson 4 — API Abuse, Web Threats and Secure Service Communication — learner-facing manuscript drafted
 - [x] Four dedicated SVG assets referenced in matching lesson manuscripts
-- [x] Fault domains, correlated failures, redundancy, deadlines, retries, circuit breakers, bulkheads, backup/PITR, RPO/RTO, degraded modes, SLOs and resilience experiments covered
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 14 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 17 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
+
+**Chapter 17 production details**
+- Four learner-facing manuscripts drafted; each includes objectives, concept teaching, worked example, activity, misconceptions, answer-guided knowledge checks, assessment, glossary and further reading.
+- Four existing dedicated Chapter 17 SVGs referenced by matching manuscripts.
+- Technical review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 ## Previous chapters
 
@@ -88,7 +93,7 @@
 
 ## Remaining chapters
 
-Chapters 15–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 17–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

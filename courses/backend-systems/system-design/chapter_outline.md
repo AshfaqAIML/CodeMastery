@@ -2978,7 +2978,7 @@ By completion, learners should be able to:
 #### Lesson 15.1 — DNS Routing, Anycast and Content Delivery Networks
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain global routing and CDN origin-load reduction.
 
 **Learning objectives:**
@@ -3022,7 +3022,7 @@ By completion, learners should be able to:
 #### Lesson 15.2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare network/application responsibilities of ingress components.
 
 **Learning objectives:**
@@ -3066,7 +3066,7 @@ By completion, learners should be able to:
 #### Lesson 15.3 — Private Networks, Firewalls, Subnets and NAT
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design network segmentation and controlled service connectivity.
 
 **Learning objectives:**
@@ -3110,7 +3110,7 @@ By completion, learners should be able to:
 #### Lesson 15.4 — Global Routing, WAF, Service Mesh and Network Security
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Connect global placement and service-to-service controls to proximity, policy and complexity.
 
 **Learning objectives:**
@@ -3183,7 +3183,7 @@ By completion, learners should be able to:
 #### Lesson 16.1 — Monoliths, Modular Monoliths and Microservices
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare deployment, modularity and operational costs rather than follow fashion.
 
 **Learning objectives:**
@@ -3227,7 +3227,7 @@ By completion, learners should be able to:
 #### Lesson 16.2 — Bounded Contexts, Domain Boundaries and Data Ownership
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Use business language and lifecycle differences to find boundaries and avoid shared DB coupling.
 
 **Learning objectives:**
@@ -3271,7 +3271,7 @@ By completion, learners should be able to:
 #### Lesson 16.3 — Inter-Service Communication and Contract Governance
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design service collaboration around latency, coupling, retry and compatibility.
 
 **Learning objectives:**
@@ -3315,7 +3315,7 @@ By completion, learners should be able to:
 #### Lesson 16.4 — Migration Patterns, Strangler Design and Team Topology
 
 **Lesson ID:** `SYSTEM-DESIGN-CH16-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Show how architecture evolves and why boundaries must support software and team ownership.
 
 **Learning objectives:**
@@ -3388,7 +3388,7 @@ By completion, learners should be able to:
 #### Lesson 17.1 — Security Goals, Assets, Trust Boundaries and Threat Modeling
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Identify valuable assets, possible attackers and trust changes before selecting controls.
 
 **Learning objectives:**
@@ -3432,7 +3432,7 @@ By completion, learners should be able to:
 #### Lesson 17.2 — Authentication, Authorization, Sessions and Tokens
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain how identity is established and permissions enforced per operation.
 
 **Learning objectives:**
@@ -3476,7 +3476,7 @@ By completion, learners should be able to:
 #### Lesson 17.3 — Encryption, Secrets and Privacy by Design
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Protect data with suitable cryptography and explicit lifecycle decisions.
 
 **Learning objectives:**
@@ -3520,7 +3520,7 @@ By completion, learners should be able to:
 #### Lesson 17.4 — API Abuse, Web Threats and Secure Service Communication
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Recognise common web/API attack paths and layered mitigations.
 
 **Learning objectives:**

@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **56** (Chapters 1–14).
+- New learner-facing manuscripts drafted: **68** (Chapters 1–17).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -43,6 +43,39 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
 22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
 
+## Chapter 17 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/17-security-privacy-and-threat-modeling/lessons/`:
+
+1. **Security Goals, Assets, Trust Boundaries and Threat Modeling** — CIA goals, assets, threat actors, trust boundaries, STRIDE and risk prioritisation.
+2. **Authentication, Authorization, Sessions and Tokens** — authentication factors, session lifecycle, opaque tokens, JWTs, RBAC, ABAC and object-level authorization.
+3. **Encryption, Secrets and Privacy by Design** — TLS, encryption at rest, password hashing, key management, secret rotation, minimisation and retention.
+4. **API Abuse, Web Threats and Secure Service Communication** — injection, IDOR, XSS, CSRF, SSRF, workload identity and abuse controls.
+
+Four existing dedicated Chapter 17 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
+
+## Chapter 16 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/16-architecture-styles-and-service-boundaries/lessons/`:
+
+1. **Monoliths, Modular Monoliths and Microservices** — deployment boundaries, modularity, autonomy, distributed monoliths and architecture selection.
+2. **Bounded Contexts, Domain Boundaries and Data Ownership** — ubiquitous language, context maps, aggregates, ownership and cross-context reads.
+3. **Inter-Service Communication and Contract Governance** — request/response, RPC, events, deadlines, outbox, idempotency and compatibility.
+4. **Migration Patterns, Strangler Design and Team Topology** — routing seams, backfill, CDC, expand-contract, Conway's Law and incremental cutover.
+
+Each manuscript includes learning objectives, concept teaching, worked example, practical activity, misconceptions, answer-guided checks, assessment, glossary and further reading. Four existing dedicated Chapter 16 SVGs are referenced. Full XML/render validation remains outstanding. Manuscripts are in-progress and unpublished.
+
+## Chapter 15 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/15-edge-networking-and-production-infrastructure/lessons/`:
+
+1. **DNS Routing, Anycast and Content Delivery Networks** — DNS TTL and steering, Anycast, CDN edge/origin, cache keys, origin shield and private-content controls.
+2. **L4/L7 Load Balancers, Reverse Proxies and API Gateways** — transport/application ingress, upstream pools, gateway policy, TLS termination and trusted forwarding headers.
+3. **Private Networks, Firewalls, Subnets and NAT** — VPC/subnet segmentation, routes, security groups, ACLs, least-privilege flows and controlled egress.
+4. **Global Routing, WAF, Service Mesh and Network Security** — regional failover, WAF/DDoS limits, east-west mesh, mTLS and data residency.
+
+Each draft includes prerequisites, objectives, concept explanations, worked example, practical activity, misconceptions, answer-guided knowledge checks, assessment, glossary and further reading. Four existing dedicated Chapter 15 SVGs are referenced; full XML/render validation remains outstanding. Drafts remain in-progress and unpublished.
+
 ## Quality controls authored
 
 - Chapter plans contain overview, rationale, prerequisites, objectives, lesson index, project, assessment and visual index.
@@ -66,7 +99,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Fifty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 32 lessons remain specifications.
+- Fifty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 28 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 

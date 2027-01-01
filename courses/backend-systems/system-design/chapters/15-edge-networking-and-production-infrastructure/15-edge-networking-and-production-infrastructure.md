@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH15
 chapter_number: 15
 title: "Edge Networking and Production Infrastructure"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 270
@@ -97,6 +97,10 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | L4/L7 Load Balancers, Reverse Proxies and API Gateways | 2 | [02-l4-l7-load-balancers-reverse-proxies-and-api-gateways.svg](./assets/svg/02-l4-l7-load-balancers-reverse-proxies-and-api-gateways.svg) | Ingress comparison across transport and HTTP/API layers. |
 | Private Networks, Firewalls, Subnets and NAT | 3 | [03-private-networks-firewalls-subnets-and-nat.svg](./assets/svg/03-private-networks-firewalls-subnets-and-nat.svg) | Segmented network showing public ingress, private app/data and egress. |
 | Global Routing, WAF, Service Mesh and Network Security | 4 | [04-global-routing-waf-service-mesh-and-network-security.svg](./assets/svg/04-global-routing-waf-service-mesh-and-network-security.svg) | Global topology showing edge protection, routing, internal traffic and locality. |
+
+## Production Status
+
+Four learner-facing manuscripts have been drafted. They remain unpublished and await subject-matter review, link validation, SVG XML/render checks, repository validation and website integration.
 
 ## Chapter Completion Requirements
 

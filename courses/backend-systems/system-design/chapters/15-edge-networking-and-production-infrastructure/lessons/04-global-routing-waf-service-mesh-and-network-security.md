@@ -3,107 +3,85 @@ lesson_id: SYSTEM-DESIGN-CH15-L04
 title: "Global Routing, WAF, Service Mesh and Network Security"
 chapter_id: SYSTEM-DESIGN-CH15
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 40
 order: 4
-tags: "system-design,architecture,backend,scalability"
+tags: "system-design,architecture,backend,networking,infrastructure"
 ---
 
 # Global Routing, WAF, Service Mesh and Network Security
 
 ## Lesson Summary
 
-Connect global placement and service-to-service controls to proximity, policy and complexity.
-
-## Why This Lesson Matters
-
-The learner must understand the mechanism, connect it to a real user or system problem, and justify when it is appropriate. The completed manuscript should explain every new term at first use and avoid assuming prior specialist knowledge.
+Global Routing, WAF, Service Mesh and Network Security — a complete lesson on the chapter's specified concepts, worked scenario and design task.
 
 ## Prerequisites
 
-Complete preceding lessons in this chapter and the dependencies in `chapter_outline.md`. Review the earlier chapter concepts named in the course progression.
+Review the preceding System Design chapters and the concepts named in this lesson's outline. Specialist terms are explained before use.
 
 ## Learning Objectives
 
-By the end of the lesson, learners should be able to:
-- explain the concepts listed below in simple, technically correct language;
-- trace the relevant request, data or control path;
-- apply the technique to the worked scenario and practical task;
-- identify at least one trade-off, limitation and failure mode.
+By the end, learners can explain the listed concepts, trace the relevant request/data/control path, apply the technique to the worked scenario, identify trade-offs and diagnose a failure mode.
 
-## Concept Coverage
+## Concept Coverage and Teaching Notes
 
-Teach each topic in the sequence **meaning → problem solved → mechanism → example → limitation → design decision**.
+A multi-region system must decide where requests go, what happens when a region fails, which traffic is inspected, how services authenticate each other and where regulated data may be stored or processed. North-south traffic is client/external-to-service; east-west traffic is between internal services.
 
-1. **regional routing and failover.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+A multi-region system may be active-active, active-passive or hybrid. Active-active regions serve concurrently, improving proximity and capacity but requiring deliberate replication, conflict handling and global capacity planning. Active-passive has a primary and standby; it can simplify writes but standby readiness and failover time must be tested.
 
-2. **WAF/DDoS protection.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+Global traffic management may use DNS policy, Anycast, a global load balancer or a combination. Health checks should test the service's ability to perform its role, not merely whether a host responds. Failover must consider application health, dependencies, data freshness, write ownership, surviving-region capacity and flapping risk. A reachable region that cannot safely accept writes must not be promoted as healthy for write traffic. Define recovery objectives, promotion authority, fencing/leader-epoch controls where appropriate and rollback. DNS changes alone cannot guarantee rapid or safe failover.
 
-3. **east-west mesh.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+A web application firewall (WAF) evaluates HTTP requests against rules and signals such as protocol anomalies, known attack patterns, suspicious inputs, reputation and rate behaviour. It can block or challenge selected traffic before it reaches the application. A WAF is not a complete application-security solution. It cannot understand every business rule, prevent all credential abuse, fix insecure authorization or guarantee that a matching signature is malicious. False positives block legitimate users; false negatives allow attacks. Tune rules against representative traffic and keep emergency rollback.
 
-4. **data residency and TLS.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+DDoS attacks try to exhaust bandwidth, connection capacity or application resources. Volumetric attacks overwhelm links; protocol attacks consume network/transport state; application floods generate expensive HTTP requests. Upstream scrubbing, Anycast distribution, rate controls, caching, connection limits, autoscaling and admission control address different layers. No single WAF rule solves every DDoS scenario. Coordinate with providers and define an incident playbook.
 
-For every concept the full manuscript must explain what it means, why it matters, how it works, where it is used and what the learner should be able to decide or diagnose. Include a useful example and a counterexample or failure case.
+A service mesh manages service-to-service communication. A data plane (often proxies beside or in front of workloads) handles traffic; a control plane distributes identity, certificates and policy. Capabilities may include mTLS, service identity, retries, timeouts, traffic splitting, telemetry and authorization policy. A mesh can standardize transport concerns but does not remove application authentication, business authorization, safe retries or deadlines. It adds proxies, configuration, certificates, resource use, failure modes and debugging complexity. For a small system, a library or platform network policy may be simpler. Adopt a mesh when consistent cross-service controls justify the cost.
 
-## Step-by-Step Teaching Sequence
+East-west mTLS encrypts and authenticates service connections, but certificate issuance, rotation, trust roots and identity mapping must be operated correctly. An encrypted connection proves cryptographic peer identity; the application still decides whether that identity may perform a business action.
 
-1. Introduce the user/system problem and establish assumptions and vocabulary.
-2. Explain the concepts in dependency order: regional routing and failover; WAF/DDoS protection.
-3. Trace the mechanism through the worked example: Design global documentation site and regulated data service.
-4. Compare an alternative, expose a failure path and state the decision rule.
-5. Ask the learner to apply the method to a related scenario and explain their reasoning.
+Data residency concerns where data is stored or processed and which jurisdiction's rules apply. It may cover primary records, replicas, backups, logs, analytics exports, support access and disaster-recovery copies. A region label alone does not establish compliance. Map data classes, legal requirements, processors, encryption keys, backups and operational access; involve qualified legal/privacy stakeholders for actual obligations.
+
+TLS protects data in transit. Use supported protocol versions, certificate validation, private-key protection and automated renewal. Termination at a CDN or gateway creates a new trust boundary: decide whether the next hop also needs TLS and how origin verifies the edge. Use mTLS and workload identity where justified.
 
 ## Worked Example
 
-**Scenario:** Design global documentation site and regulated data service.
-
-The completed manuscript must show inputs, assumptions, intermediate reasoning, diagrams, outcome and at least one alternative. Do not skip calculations or hide important decisions.
+ a company runs a global public documentation site and an account service containing regulated customer data. Serve versioned documentation assets from a CDN. Route dynamic search to a healthy regional API with measured latency and capacity. Keep regulated data in approved regions; map replica, backup and support-access locations before global replication. Put WAF and DDoS protections at public edge. Keep account/payment services private; use service identity and mTLS where justified. Fail over only when target region has correct data, authority and capacity. If primary data region fails, do not automatically send writes to a stale replica; read-only mode or controlled recovery may be safer.
 
 ## Practical Activity
 
-**Learner task:** Prepare edge-security and regional-routing diagram.
-
-**Expected artefact:** A diagram, table, capacity calculation, API contract, data model, decision record, runbook or written design review that demonstrates mastery.
+ draw user locations, DNS/global routing, WAF/CDN, regional ingress, private services, data stores, mesh boundaries and residency zones. Annotate data crossing each boundary, TLS, failover trigger and health signal authorizing it.
 
 ## Common Mistakes and Misconceptions
 
-- Assume WAF prevents all vulnerabilities.
-- Ignore data residency.
+ WAF does not prevent all vulnerabilities; replicas/backups/logs/support can violate residency boundaries; reachability alone is not safe failover; a mesh adds complexity and should solve a real problem; TLS termination does not mean end-to-end encryption.
 
-Explain why each mistake is tempting, what it breaks and how to detect or prevent it.
+## Knowledge Check With Answer Guidance
 
-## Topic-Specific Visual
-
-![Global Routing, WAF, Service Mesh and Network Security: Global topology showing edge protection, routing, internal traffic and locality.](../assets/svg/04-global-routing-waf-service-mesh-and-network-security.svg)
-
-**Figure 15.4:** Global topology showing edge protection, routing, internal traffic and locality.
-
-Walk through the labels and connectors while teaching. This diagram is an instructional explanation, not decoration.
-
-## Knowledge Check
-
-1. What does WAF inspect?
-2. What does a service mesh add?
-
-Provide answer guidance and reasoning in the completed manuscript.
+ WAF inspects HTTP requests and selected attributes but is not a universal attack detector; a mesh adds service identity, mTLS, traffic controls and telemetry; write failover needs safe data state, authority, capacity and controlled promotion; residency map includes primary data, replicas, backups, logs, analytics, keys, support access and DR locations.
 
 ## Assessment and Expected Learning Outcome
 
-Learners demonstrate mastery by completing the practical task, explaining the relevant trade-off and identifying at least one failure mode without copying the answer.
+ submit regional architecture and explain routing, security, mesh adoption and data locality. Separate public/internal traffic, state WAF limits, secure service communication and define safe failover. Score topology 25%, security 25%, residency/TLS 25%, failover 25%.
 
-## Further Study
+## Glossary
 
-Use official standards and primary references listed in the course outline. Verify that each cited page exists and supports the exact claim.
+ north-south external-to-service traffic; east-west internal service traffic; active-active multiple regions serve concurrently; active-passive primary and standby; WAF web application firewall; DDoS distributed denial-of-service; service mesh infrastructure managing service traffic; data residency jurisdictional data-location requirements; mTLS mutual TLS.
 
-## Preserved Source Material
+## Further Reading
 
-Related published material is preserved at `legacy/published-lessons/12-chapter-12-network-edge-and-infrastructure-components.md`. Use it as reference while producing the expanded lesson; do not overwrite it.
+ [Cloudflare CDN architecture](https://developers.cloudflare.com/reference-architecture/architectures/cdn/), [AWS Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html), [OWASP Core Rule Set](https://coreruleset.org/), [Istio service mesh](https://istio.io/latest/about/service-mesh/), [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final), [RFC 8446 TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446).
+
+## Topic-Specific Visual
+
+![Global Routing, WAF, Service Mesh and Network Security.](../assets/svg/04-global-routing-waf-service-mesh-and-network-security.svg)
+
+**Figure 15.4:** Dedicated chapter diagram. Use it alongside the request-flow explanation above.
 
 ## Status
 
-- Specification: `planned`.
-- Learner-facing manuscript: not yet written.
-- Publication: not published.
-- Completion requires reviewed manuscript, checked examples, exercises, answer guidance, verified references, SVG validation and website integration.
+- Specification: in-progress.
+- Learner-facing manuscript: drafted; awaiting subject-matter and technical review.
+- Publication: false.
+- Website integration and live verification: not performed.
