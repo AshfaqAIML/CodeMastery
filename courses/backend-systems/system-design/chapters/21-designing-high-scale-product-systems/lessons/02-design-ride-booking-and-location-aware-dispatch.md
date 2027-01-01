@@ -179,6 +179,7 @@ CREATE TABLE driver_locations (
     speed_mps          REAL,
     observed_at        TIMESTAMPTZ NOT NULL,
     received_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+    driver_session_id  UUID NOT NULL,
     sequence_number    BIGINT NOT NULL,
     service_cell       TEXT,
     status             TEXT NOT NULL
@@ -523,14 +524,14 @@ PostgreSQL row-level locks such as SELECT FOR UPDATE protect rows from concurren
 acceptOffer(offerId, authenticatedDriver):
     begin transaction
 
-    offer = load offer
-    verify offer.driver_id == authenticatedDriver
-    verify offer.status == PENDING
-    verify offer.expires_at > current_database_time
-
+    offer = read offer identity to discover ride_id
     lock ride row
     lock driver row
+    lock this offer row
 
+    re-check offer.driver_id == authenticatedDriver
+    re-check offer.status == PENDING
+    re-check offer.expires_at > current_database_time
     verify ride.status is still OFFERED
     verify ride has no active driver
     verify driver.status is still AVAILABLE or OFFERED
@@ -777,6 +778,8 @@ Design a location-aware dispatch service for a city with the following exercise 
 - 20% stationary and 80% moving;
 - moving drivers report a valid location every 4 seconds on average;
 - riders create 1,500 ride requests per minute at peak;
+
+With 30,000 online drivers and 80% moving, the moving cohort contains 24,000 drivers. At one update per four seconds, that cohort contributes about 6,000 updates per second on average (24,000 ÷ 4), before stationary heartbeats, retries and peak multipliers. State your heartbeat assumption for the stationary 20%.
 - the initial search should return a bounded shortlist, not every driver;
 - a ride may be offered to a small batch, but only one driver can be assigned;
 - a driver may hold at most one active ride.
