@@ -6,24 +6,6 @@
 
 ## Current frontier
 
-**Chapter 10 — Traffic Management and Load Balancing**
-
-- Status: `in-progress`
-- [x] Lesson 1 — Stateless Application Servers and Horizontal Scaling — full learner-facing draft written (1,899 words)
-- [x] Lesson 2 — Load-Balancing Algorithms, Health and Session Affinity — full learner-facing draft written (1,871 words)
-- [x] Lesson 3 — Reverse Proxies, Gateways and Service Discovery — full learner-facing draft written (1,837 words)
-- [x] Lesson 4 — Autoscaling, Backpressure and Overload Protection — full learner-facing draft written (2,137 words)
-- [x] Four dedicated topic-specific SVGs created, embedded and matched to the lesson sequence
-- [x] Stateless session design, workload-aware routing, health/readiness, ingress/discovery, autoscaling delay and overload controls included
-- [x] Official Kubernetes, NGINX, IETF TLS and Google SRE references added
-- [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 10 SVG assets
-- [ ] Markdown/frontmatter/link validation and repository checks
-- [ ] Preview integration and chapter review
-- [ ] Mark completed only after all checks pass; publish only after live-site verification
-
-## Current frontier
-
 **Chapter 11 — Asynchronous Messaging and Event-Driven Design**
 
 - Status: in-progress
