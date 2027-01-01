@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **82 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.2); **6 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1 and 21.2 SVGs are referenced by the current drafts.
+> Manuscript count: **83 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.3); **5 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2 and 21.3 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -13,14 +13,24 @@
 - Status: in-progress
 - [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
 - [x] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — learner-facing manuscript drafted
-- [ ] Lesson 3 — Design Video Streaming and Search/Autocomplete — specification only
+- [x] Lesson 3 — Design Video Streaming and Search/Autocomplete — learner-facing manuscript drafted
 - [ ] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — specification only
-- [x] Matching dedicated Chapter 21.1 and 21.2 SVGs referenced by the lesson manuscripts
+- [x] Matching dedicated Chapter 21.1, 21.2 and 21.3 SVGs referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 21.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
+
+**Chapter 21.3 production details**
+
+- One learner-facing manuscript drafted. It covers direct-to-object-storage upload, multipart/resumable transfers, validation and quarantine, transactional outbox, idempotent transcode jobs, rendition ladders, codecs, keyframe alignment, HLS/DASH packaging, ABR playback, object storage/CDN caching and private-media authorization.
+- Search coverage includes canonical catalogue ownership, outbox/queue ingestion, source-version protection, near-real-time refresh, tombstones, index aliases, prefix matching, edge n-grams, search-as-you-type, completion suggesters, relevance ranking, UI debounce and privacy-safe filtering.
+- Worked capacity example assumes 50,000 four-minute uploads/day and 10.6 Mb/s summed rendition bitrate, estimating about 318 MB per video and 15.9 TB/day of video renditions. A separate delivery estimate assumes 500,000 concurrent viewers at 2 Mb/s and a 95% byte hit ratio, producing about 1 Tb/s viewer egress and 50 Gb/s origin egress. These are illustrative assumptions, not benchmarks or capacity guarantees.
+- Search workload example assumes 8 million catalogue records and 30,000 autocomplete requests/second, returning up to eight suggestions; query capacity and ranking still require representative load tests.
+- Existing dedicated SVG asset referenced: `chapters/21-designing-high-scale-product-systems/assets/svg/03-design-video-streaming-and-search-autocomplete.svg`.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 21.2 production details**
 
@@ -90,7 +100,7 @@
 
 ## Remaining chapters
 
-Chapter 21 lessons 21.3–21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+Chapter 21 lesson 21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
