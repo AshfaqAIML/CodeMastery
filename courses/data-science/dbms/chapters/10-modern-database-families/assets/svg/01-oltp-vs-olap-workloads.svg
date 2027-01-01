@@ -1,1 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">OLTP and OLAP optimise for different work</title><desc id="svg-desc">The comparison contrasts small concurrent transactional changes with large analytical scans, aggregations and historical comparisons.</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">OLTP and OLAP optimise for different work</text><text x="65" y="110" class="label" font-size="17">Choose for the dominant workload, not for a database label.</text><rect x="55" y="160" width="520" height="455" rx="22" class="panel"/><rect x="625" y="160" width="520" height="455" rx="22" class="panel alt"/><rect x="100" y="245" width="430" height="58" rx="12" class="node"/><text x="315" y="281" text-anchor="middle" class="label" font-size="18"><tspan x="315" dy="0">Short transactions</tspan></text><rect x="100" y="327" width="430" height="58" rx="12" class="node"/><text x="315" y="363" text-anchor="middle" class="label" font-size="18"><tspan x="315" dy="0">Concurrent users</tspan></text><rect x="100" y="409" width="430" height="58" rx="12" class="node"/><text x="315" y="445" text-anchor="middle" class="label" font-size="18"><tspan x="315" dy="0">Point reads/writes</tspan></text><rect x="670" y="245" width="430" height="58" rx="12" class="node altNode"/><text x="885" y="281" text-anchor="middle" class="label" font-size="18"><tspan x="885" dy="0">Large scans</tspan></text><rect x="670" y="327" width="430" height="58" rx="12" class="node altNode"/><text x="885" y="363" text-anchor="middle" class="label" font-size="18"><tspan x="885" dy="0">Aggregations</tspan></text><rect x="670" y="409" width="430" height="58" rx="12" class="node altNode"/><text x="885" y="445" text-anchor="middle" class="label" font-size="18"><tspan x="885" dy="0">Historical analysis</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">OLTP operations and OLAP analysis use different data paths</title>
+<desc id="svg-desc">The upper path shows customers and staff issuing short concurrent transactions to an operational database for selective reads and writes. The lower path shows batch or change-data-capture pipelines copying selected data into an analytical store, where large scans and aggregations produce reports. A labelled data-lag interval separates source commits from analytical freshness.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172554}.h{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#475569}.head{font-size:22px;font-weight:700}.label{font-size:17px;font-weight:600}.detail{font-size:14px;fill:#334155}.oltp{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5}.olap{fill:#ecfdf5;stroke:#059669;stroke-width:2.5}.pipe{fill:#fff7ed;stroke:#ea580c;stroke-width:2.5}.arrow{stroke:#475569;stroke-width:3.5;fill:none;marker-end:url(#arrow)}.dashed{stroke:#ea580c;stroke-width:2.5;stroke-dasharray:8 6;fill:none;marker-end:url(#arrow)}
+</style>
+<rect width="1280" height="760" fill="#fff"/>
+<text x="60" y="58" class="h">Two workload patterns, two data paths</text>
+<text x="60" y="92" class="sub">OLTP protects current operations. OLAP turns large collections of records into insight.</text>
+
+<rect x="55" y="135" width="1170" height="225" rx="22" fill="#f8fbff" stroke="#93c5fd" stroke-width="2"/>
+<text x="85" y="175" class="head">OLTP · Online Transaction Processing</text>
+<rect x="90" y="210" width="205" height="105" rx="15" class="oltp"/>
+<text x="192" y="247" text-anchor="middle" class="label">Customers / staff</text>
+<text x="192" y="275" text-anchor="middle" class="detail">Place order · reserve stock</text>
+<text x="192" y="296" text-anchor="middle" class="detail">Update account</text>
+<rect x="390" y="210" width="250" height="105" rx="15" class="oltp"/>
+<text x="515" y="247" text-anchor="middle" class="label">Short transactions</text>
+<text x="515" y="275" text-anchor="middle" class="detail">Many concurrent requests</text>
+<text x="515" y="296" text-anchor="middle" class="detail">Selective reads and writes</text>
+<rect x="735" y="210" width="235" height="105" rx="15" class="oltp"/>
+<text x="852" y="247" text-anchor="middle" class="label">Operational database</text>
+<text x="852" y="275" text-anchor="middle" class="detail">Current business records</text>
+<text x="852" y="296" text-anchor="middle" class="detail">Constraints · transactions</text>
+<rect x="1060" y="210" width="130" height="105" rx="15" class="oltp"/>
+<text x="1125" y="247" text-anchor="middle" class="label">Fast</text>
+<text x="1125" y="275" text-anchor="middle" class="detail">Correct</text>
+<text x="1125" y="296" text-anchor="middle" class="detail">Response</text>
+<path d="M295 262 H385 M640 262 H730 M970 262 H1055" class="arrow"/>
+
+<rect x="55" y="405" width="1170" height="260" rx="22" fill="#f4fdf8" stroke="#86efac" stroke-width="2"/>
+<text x="85" y="445" class="head">OLAP · Online Analytical Processing</text>
+<rect x="90" y="495" width="205" height="115" rx="15" class="pipe"/>
+<text x="192" y="533" text-anchor="middle" class="label">Data pipeline</text>
+<text x="192" y="561" text-anchor="middle" class="detail">Batch load or CDC</text>
+<text x="192" y="583" text-anchor="middle" class="detail">Extract · prepare · load</text>
+<rect x="390" y="495" width="250" height="115" rx="15" class="olap"/>
+<text x="515" y="533" text-anchor="middle" class="label">Analytical store</text>
+<text x="515" y="561" text-anchor="middle" class="detail">Historical / combined data</text>
+<text x="515" y="583" text-anchor="middle" class="detail">Prepared for analysis</text>
+<rect x="735" y="495" width="235" height="115" rx="15" class="olap"/>
+<text x="852" y="533" text-anchor="middle" class="label">Analytical queries</text>
+<text x="852" y="561" text-anchor="middle" class="detail">Large scans · joins</text>
+<text x="852" y="583" text-anchor="middle" class="detail">Aggregations · trends</text>
+<rect x="1060" y="495" width="130" height="115" rx="15" class="olap"/>
+<text x="1125" y="533" text-anchor="middle" class="label">Reports</text>
+<text x="1125" y="561" text-anchor="middle" class="detail">Dashboards</text>
+<text x="1125" y="583" text-anchor="middle" class="detail">Insights</text>
+<path d="M295 552 H385 M640 552 H730 M970 552 H1055" class="arrow"/>
+
+<path d="M852 317 V385 H192 V490" class="dashed"/>
+<rect x="410" y="372" width="410" height="35" rx="10" fill="#fff" stroke="#fdba74" stroke-width="1.5"/>
+<text x="615" y="396" text-anchor="middle" class="detail">Copied data arrives later: measure and monitor data lag</text>
+
+<text x="60" y="710" class="detail">Choose by workload evidence: concurrency, p95 latency, rows scanned, transaction duration and freshness target.</text>
+</svg>
