@@ -71,15 +71,15 @@ Convert a multi-tenant collaboration workspace brief into an end-to-end, evidenc
 
 ### Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness
 
-Validate independent competence and present architecture as a reviewable portfolio artefact.
+**Status:** in-progress — complete learner-facing final assessment and portfolio-readiness manuscript drafted; unpublished.
 
-**Concepts:** design rubric and competencies; scenario assessment; portfolio documentation; revision and learning plan.
+Evaluate independent system-design competence through a structured rubric, timed scenario, panel defence and revision exercise. The assessment checks problem framing, workload, data correctness, APIs, architecture boundaries, scalability, reliability, security, operations, cost and communication. Critical correctness and safety failures are treated as gates rather than compensated by presentation quality.
 
-**Worked example:** Present capstone to panel challenging consistency, failover and cost.
+**Worked example:** Design a reserved-seat ticketing and flash-sale platform with 12,000 tickets and 250,000 expected visitors in ten minutes. Calculate traffic and concurrency, protect the inventory invariant, handle unknown payment outcomes, then respond to changed regional RPO/RTO and cost requirements.
 
-**Practical activity:** Create portfolio brief with diagrams, ADRs and self-assessment.
+**Practical activity:** Complete an independent design pack, defend consistency/failover/cost decisions, revise from reviewer feedback and publish an honest portfolio README with diagrams, calculations, ADRs, evidence levels and unresolved risks.
 
-**Misconceptions to address:** Claim readiness from diagram alone.; Hide unresolved risks.
+**Misconceptions to address:** Claim readiness from a diagram or score alone; hide unresolved risks; present a plan as a test result; claim production experience from a prototype; optimise for technology fashion instead of requirements.
 
 ## Practical Project
 
