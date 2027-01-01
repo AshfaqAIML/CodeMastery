@@ -3,7 +3,7 @@ chapter_id: DBMS-CH11
 chapter_number: 11
 title: "Relational Model and Algebra"
 course_id: DBMS
-status: planned
+status: in-progress
 difficulty: "intermediate"
 estimated_minutes: 240
 order: 11
@@ -45,6 +45,8 @@ Complete the preceding chapters in sequence; relevant concepts are reviewed befo
 
 ### Lesson 11.1 — Relations, Attributes and Tuples
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/01-relations-attributes-and-tuples.md`.
+
 **Summary:** Explain the formal relation model and distinguish a relation schema, a tuple, an attribute, a domain and a relation instance.
 
 **Objectives:**
@@ -75,7 +77,7 @@ Complete the preceding chapters in sequence; relevant concepts are reviewed befo
 
 **Expected outcome:** The learner can explain relations, attributes and tuples, apply it to a realistic example, and recognise the main trade-off or failure mode.
 
-**SVG:** `assets/svg/01-relation-schema-and-tuples.svg` — The table shows typed attributes, key identity and individual tuples, while a side label distinguishes schema from instance.
+**SVG:** `assets/svg/01-relation-schema-and-tuples.svg` — The diagram separates a relation schema (attribute names and domains) from its current relation instance (tuples), and identifies degree, cardinality and the unordered nature of a mathematical relation.
 
 ### Lesson 11.2 — Keys and Integrity in the Relational Model
 
