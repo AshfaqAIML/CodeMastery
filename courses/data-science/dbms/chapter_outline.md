@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 32 completed manuscripts; 55 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 33 completed manuscripts; 54 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -2576,5 +2576,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 55 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 54 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
