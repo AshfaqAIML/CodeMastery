@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH22
 chapter_number: 22
 title: "Architecture Review, System Design Interviews and Capstone"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Advanced"
 estimated_minutes: 360
@@ -35,13 +35,13 @@ Builds on Chapter 21. Any specialist term needed from earlier material is identi
 
 ### Lesson 1 — A Repeatable System Design Interview and Discovery Method
 
-Teach a time-boxed collaborative method demonstrating reasoning rather than memorised tools.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-**Concepts:** time-boxed stages; requirements and workload; high-level design and deep dive; trade-off communication.
+Teach a repeatable 45-minute collaborative method: clarify product scope and assumptions; define functional and quality requirements; estimate average and peak workload; model APIs and data invariants; draw context, containers and request paths; select a deep dive by impact, likelihood, uncertainty and irreversibility; explain recommendations, alternatives, downside, mitigation and validation; finish with a concise synthesis.
 
-**Worked example:** Run 45-minute URL shortener design with changed traffic/durability assumptions.
+**Worked example:** Run a 45-minute URL-shortener design using 10 million new links/month and 100 million redirects/day, then adapt to 10× redirect traffic and zero-RPO survival of a primary-region loss.
 
-**Practical activity:** Complete timed practice and self-score with a rubric.
+**Practical activity:** Complete timed practice, produce discovery notes, workload estimates, API/data models, architecture paths, deep-dive analysis and a self-scored review.
 
 **Misconceptions to address:** Jump to tools before requirements.; Draw boxes without request paths.
 
