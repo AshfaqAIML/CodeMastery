@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **83 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.3); **5 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2 and 21.3 SVGs are referenced by the current drafts.
+> Manuscript count: **84 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.4); **4 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3 and 21.4 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -14,13 +14,22 @@
 - [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
 - [x] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — learner-facing manuscript drafted
 - [x] Lesson 3 — Design Video Streaming and Search/Autocomplete — learner-facing manuscript drafted
-- [ ] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — specification only
-- [x] Matching dedicated Chapter 21.1, 21.2 and 21.3 SVGs referenced by the lesson manuscripts
+- [x] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — learner-facing manuscript drafted
+- [x] Matching dedicated Chapter 21.1, 21.2, 21.3 and 21.4 SVGs referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 21.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
+
+**Chapter 21.4 production details**
+
+- One 10,304-word learner-facing manuscript drafted. It covers the inventory invariant; queue/admission policies and scoped tokens; quantity-based conditional updates; seat-level claims; constraints and hot-row trade-offs; reservation states and bounded expiry; idempotency for purchase and provider operations; transactional outbox; payment authorisation/capture options; webhook verification and deduplication; unknown payment outcomes; reconciliation; late-success compensation; security; observability; runbooks; worked concurrency scenario; practical assignment and answer guidance.
+- Worked workload assumptions: 4,000 tickets, 200,000 visitors, 50:1 visitor-to-ticket competition, a provisional 75 admission sessions/second and a six-minute hold. At 75 sessions/second, the theoretical admission ceiling is 4,500 sessions/minute and 4,000 successful single-ticket holds would take about 53.3 seconds if every admitted session secured one ticket. These are illustrative calculations; production thresholds require end-to-end load testing.
+- Existing dedicated SVG asset referenced once: `chapters/21-designing-high-scale-product-systems/assets/svg/04-design-flash-sales-ticketing-and-inventory-reservation.svg`.
+- References include PostgreSQL 19 UPDATE and SELECT locking documentation, Cloudflare Waiting Room, Stripe idempotency and post-payment event guidance, and Amazon SQS FIFO documentation.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 21.3 production details**
 
@@ -100,7 +109,7 @@
 
 ## Remaining chapters
 
-Chapter 21 lesson 21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+All four Chapter 22 lessons remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
