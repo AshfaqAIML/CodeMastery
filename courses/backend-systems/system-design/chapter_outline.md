@@ -4252,7 +4252,7 @@ By completion, learners should be able to:
 #### Lesson 21.2 — Design Ride Booking and Location-Aware Dispatch
 
 **Lesson ID:** `SYSTEM-DESIGN-CH21-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing manuscript draft written; unpublished.  
 **Summary:** Design location-driven workflow with geospatial search and safe assignment.
 
 **Learning objectives:**
@@ -4296,7 +4296,7 @@ By completion, learners should be able to:
 #### Lesson 21.3 — Design Video Streaming and Search/Autocomplete
 
 **Lesson ID:** `SYSTEM-DESIGN-CH21-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing manuscript draft written; unpublished.  
 **Summary:** Compare large media delivery with low-latency search and their specialised data paths.
 
 **Learning objectives:**
@@ -4340,8 +4340,8 @@ By completion, learners should be able to:
 #### Lesson 21.4 — Design Flash Sales, Ticketing and Inventory Reservation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH21-L04`  
-**Status:** `planned`  
-**Summary:** Design correctness under intense contention for limited inventory.
+**Status:** `in-progress` — complete learner-facing manuscript drafted; unpublished.  
+**Summary:** Design correctness under intense contention for limited inventory, from queue admission and atomic claims to temporary holds, payment state transitions and late-success reconciliation.
 
 **Learning objectives:**
 - explain each listed concept and its trade-off;

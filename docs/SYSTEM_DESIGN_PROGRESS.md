@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **81 of 88 drafted** (Chapters 1–21, Lesson 21.1); **7 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1 SVG are referenced by the current drafts.
+> Manuscript count: **84 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.4); **4 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3 and 21.4 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -12,15 +12,42 @@
 
 - Status: in-progress
 - [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
-- [ ] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — specification only
-- [ ] Lesson 3 — Design Video Streaming and Search/Autocomplete — specification only
-- [ ] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — specification only
-- [x] Matching dedicated Chapter 21.1 SVG referenced by the lesson manuscript
+- [x] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — learner-facing manuscript drafted
+- [x] Lesson 3 — Design Video Streaming and Search/Autocomplete — learner-facing manuscript drafted
+- [x] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — learner-facing manuscript drafted
+- [x] Matching dedicated Chapter 21.1, 21.2, 21.3 and 21.4 SVGs referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 21.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
+
+**Chapter 21.4 production details**
+
+- One 10,304-word learner-facing manuscript drafted. It covers the inventory invariant; queue/admission policies and scoped tokens; quantity-based conditional updates; seat-level claims; constraints and hot-row trade-offs; reservation states and bounded expiry; idempotency for purchase and provider operations; transactional outbox; payment authorisation/capture options; webhook verification and deduplication; unknown payment outcomes; reconciliation; late-success compensation; security; observability; runbooks; worked concurrency scenario; practical assignment and answer guidance.
+- Worked workload assumptions: 4,000 tickets, 200,000 visitors, 50:1 visitor-to-ticket competition, a provisional 75 admission sessions/second and a six-minute hold. At 75 sessions/second, the theoretical admission ceiling is 4,500 sessions/minute and 4,000 successful single-ticket holds would take about 53.3 seconds if every admitted session secured one ticket. These are illustrative calculations; production thresholds require end-to-end load testing.
+- Existing dedicated SVG asset referenced once: `chapters/21-designing-high-scale-product-systems/assets/svg/04-design-flash-sales-ticketing-and-inventory-reservation.svg`.
+- References include PostgreSQL 19 UPDATE and SELECT locking documentation, Cloudflare Waiting Room, Stripe idempotency and post-payment event guidance, and Amazon SQS FIFO documentation.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
+
+**Chapter 21.3 production details**
+
+- One learner-facing manuscript drafted. It covers direct-to-object-storage upload, multipart/resumable transfers, validation and quarantine, transactional outbox, idempotent transcode jobs, rendition ladders, codecs, keyframe alignment, HLS/DASH packaging, ABR playback, object storage/CDN caching and private-media authorization.
+- Search coverage includes canonical catalogue ownership, outbox/queue ingestion, source-version protection, near-real-time refresh, tombstones, index aliases, prefix matching, edge n-grams, search-as-you-type, completion suggesters, relevance ranking, UI debounce and privacy-safe filtering.
+- Worked capacity example assumes 50,000 four-minute uploads/day and 10.6 Mb/s summed rendition bitrate, estimating about 318 MB per video and 15.9 TB/day of video renditions. A separate delivery estimate assumes 500,000 concurrent viewers at 2 Mb/s and a 95% byte hit ratio, producing about 1 Tb/s viewer egress and 50 Gb/s origin egress. These are illustrative assumptions, not benchmarks or capacity guarantees.
+- Search workload example assumes 8 million catalogue records and 30,000 autocomplete requests/second, returning up to eight suggestions; query capacity and ranking still require representative load tests.
+- Existing dedicated SVG asset referenced: `chapters/21-designing-high-scale-product-systems/assets/svg/03-design-video-streaming-and-search-autocomplete.svg`.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
+
+**Chapter 21.2 production details**
+
+- One learner-facing manuscript drafted. It covers geospatial cells and neighboring-cell search; H3/geohash/S2/PostGIS/Redis index choices; adaptive location updates and freshness; out-of-order event protection; route ETA and candidate ranking; batch matching; time-limited offers; atomic ride and driver assignment; two distinct concurrency races; privacy; failure recovery; operational metrics; practical activity; answer-guided knowledge checks; assessment; glossary and references.
+- The workload exercise assumes 30,000 active drivers and a four-second average update interval, yielding 7,500 location updates/second; a 2.5× peak multiplier gives 18,750/second. These are illustrative design assumptions, not measured traffic or a performance guarantee.
+- Existing dedicated SVG asset referenced: `chapters/21-designing-high-scale-product-systems/assets/svg/02-design-ride-booking-and-location-aware-dispatch.svg`.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 21.1 production details**
 
@@ -82,7 +109,7 @@
 
 ## Remaining chapters
 
-Chapter 21 lessons 21.2–21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+All four Chapter 22 lessons remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

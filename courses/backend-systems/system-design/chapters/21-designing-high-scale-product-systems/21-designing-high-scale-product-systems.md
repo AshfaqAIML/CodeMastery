@@ -46,39 +46,33 @@ Model feed generation, ranking, fan-out and freshness in a read-heavy product. C
 
 ### Lesson 2 — Design Ride Booking and Location-Aware Dispatch
 
-**Status:** planned.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-Design location-driven workflow with geospatial search and safe assignment.
+Design location-driven workflow with geospatial search and safe assignment. Covers spatial cells and neighboring search, H3/geohash/PostGIS/Redis alternatives, state-dependent location updates, freshness and stale-location rules, route-aware candidate ranking, batch matching, time-limited offers, atomic ride/driver assignment, concurrency races, privacy, operational recovery and monitoring.
 
-**Concepts:** geospatial cells and nearby search; location update frequency; candidate ranking and assignment; ride state and races.
+**Worked example:** Design nearby driver matching with a grid index, including an illustrative location-ingestion calculation.
 
-**Worked example:** Design nearby driver matching with a grid index.
-
-**Practical activity:** Draw the race where two drivers accept simultaneously.
+**Practical activity:** Design both driver-location ingestion and ride-dispatch paths; prove that two drivers cannot win one ride and one driver cannot be assigned twice.
 
 ### Lesson 3 — Design Video Streaming and Search/Autocomplete
 
-**Status:** planned.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-Compare large media delivery with low-latency search and their specialised data paths.
+Compare large media delivery with low-latency search and their specialised data paths. Covers multipart upload, validation and outbox-driven transcode jobs; rendition ladders, HLS/DASH packaging and adaptive bitrate playback; object storage, CDN cache policy and private-media access; catalogue source-of-truth and search-index ingestion; event versioning, refresh lag and index aliases; prefix matching, edge n-grams, search-as-you-type, completion suggesters and ranking.
 
-**Concepts:** transcoding and adaptive bitrate; object storage and CDN; search index ingestion; prefix lookup and ranking.
+**Worked example:** Design video upload and adaptive playback with storage and egress estimates.
 
-**Worked example:** Design video upload and adaptive playback.
-
-**Practical activity:** Design autocomplete with a prefix index and update propagation.
+**Practical activity:** Design autocomplete with a prefix index and update propagation, including duplicate/out-of-order events and privacy changes.
 
 ### Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation
 
-**Status:** planned.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-Design correctness under intense contention for limited inventory.
+Design correctness under intense contention for limited inventory. Covers queue and admission policy, scoped tokens, quantity and seat-level allocation, conditional atomic updates, inventory conservation constraints, hot-row trade-offs, temporary holds and safe expiry, idempotent purchase/payment attempts, transactional outbox, webhook verification and deduplication, payment authorisation/capture options, ambiguous outcomes, late payment success, refund compensation, reconciliation, load estimation, runbooks and correctness monitoring.
 
-**Concepts:** atomic inventory update; reservation hold and expiry; queue/admission; payment timeout and reconciliation.
+**Worked example:** Sell the final ticket during thousands of concurrent purchases; two requests race for one remaining unit and only one conditional inventory transaction commits.
 
-**Worked example:** Sell the final ticket during thousands of concurrent purchases.
-
-**Practical activity:** Design admission, reservation tokens and payment reconciliation.
+**Practical activity:** Design admission, reservation tokens and payment reconciliation for a 2,500-seat event with 150,000 potential visitors, including a seat-claim transaction, state machine, idempotency contract, failure matrix and operational controls.
 
 ## Practical Project
 
