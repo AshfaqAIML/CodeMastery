@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **68** (Chapters 1–17).
+- New learner-facing manuscripts drafted: **80** (Chapters 1–20).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -42,6 +42,39 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 20. **Designing Foundational Backend Systems** — 4 lessons; Intermediate; 5 estimated hours.
 21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
 22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
+
+## Chapter 20 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/20-designing-foundational-backend-systems/lessons/`:
+
+1. **Design a URL Shortener and Paste Service** — code generation, collisions, redirects, caching, ownership, expiry, abuse controls and asynchronous analytics.
+2. **Design File Upload and Object Storage** — metadata separation, multipart/resumable uploads, scoped signed URLs, quarantine, scanning, preview and cleanup.
+3. **Design Notifications and Webhook Delivery** — durable intent, channel preferences, transactional outbox, retries, delivery receipts, webhook signing and deduplication.
+4. **Design Chat, Polling and Reservation Workflows** — durable messages, ephemeral presence, WebSocket reconnect, message ordering, unique votes and atomic reservation holds.
+
+Four existing dedicated Chapter 20 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
+
+## Chapter 19 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/19-advanced-system-design-patterns-and-cost-control/lessons/`:
+
+1. **Hotspots, Fan-Out and Traffic Amplification** — skew, hot keys/partitions, read/write fan-out, sharded counters and request amplification.
+2. **Rate Limiting, Deduplication and Abuse Controls** — fixed/sliding windows, token/leaky buckets, tenant quotas, idempotency and replay.
+3. **Multi-Region Architecture, Locality and Failover** — regional deployment, active-passive/active-active, replication, conflicts, residency, RPO/RTO and fencing.
+4. **Cost, Efficiency and Architecture Decision Records** — compute, memory, storage, backup, egress, managed/self-managed TCO, unit cost and ADR revisit triggers.
+
+Four existing dedicated Chapter 19 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
+
+## Chapter 18 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/18-observability-and-production-operations/lessons/`:
+
+1. **Logs, Metrics, Traces and Correlation** — structured logs, metric types and histograms, traces/spans, queue context propagation, cardinality and privacy-aware telemetry.
+2. **SLI, SLO, SLA, Dashboards and Alert Design** — user-centred indicators, error budgets, burn rates, golden signals, RED/USE and actionable page/ticket policies.
+3. **Load Testing, Profiling and Production Diagnosis** — load/stress/spike/soak profiles, saturation, tail latency, fan-out and hypothesis-driven diagnosis.
+4. **Incidents, Runbooks, On-Call and Postmortems** — severity, incident roles, mitigation-first response, operational runbooks and blameless corrective actions.
+
+Four existing dedicated Chapter 18 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
 
 ## Chapter 17 manuscript production
 

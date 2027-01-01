@@ -2,98 +2,87 @@
 
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
-> Publication state: no expanded chapters have been published.
-> Manuscript count: **68 of 88 drafted** (Chapters 1–17); **20 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 17 SVGs referenced by the new drafts.
-
+> Publication state: no expanded chapters have been published.  
+> Manuscript count: **81 of 88 drafted** (Chapters 1–21, Lesson 21.1); **7 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1 SVG are referenced by the current drafts.
 
 ## Current frontier
 
-**Chapter 17 — Security, Privacy and Threat Modeling**
+**Chapter 21 — Designing High-Scale Product Systems**
 
 - Status: in-progress
-- [x] Lesson 1 — Security Goals, Assets, Trust Boundaries and Threat Modeling — learner-facing manuscript drafted
-- [x] Lesson 2 — Authentication, Authorization, Sessions and Tokens — learner-facing manuscript drafted
-- [x] Lesson 3 — Encryption, Secrets and Privacy by Design — learner-facing manuscript drafted
-- [x] Lesson 4 — API Abuse, Web Threats and Secure Service Communication — learner-facing manuscript drafted
-- [x] Four dedicated SVG assets referenced in matching lesson manuscripts
-- [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 17 SVGs
+- [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
+- [ ] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — specification only
+- [ ] Lesson 3 — Design Video Streaming and Search/Autocomplete — specification only
+- [ ] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — specification only
+- [x] Matching dedicated Chapter 21.1 SVG referenced by the lesson manuscript
+- [ ] Subject-matter review and technical edit of Lesson 21.1
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
-- [ ] Mark completed only after validation; publish only after live-site verification
+- [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
 
-**Chapter 17 production details**
-- Four learner-facing manuscripts drafted; each includes objectives, concept teaching, worked example, activity, misconceptions, answer-guided knowledge checks, assessment, glossary and further reading.
-- Four existing dedicated Chapter 17 SVGs referenced by matching manuscripts.
-- Technical review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+**Chapter 21.1 production details**
+
+- One learner-facing manuscript drafted. It covers follow graph and candidate generation; fan-out-on-write, fan-out-on-read and hybrid strategies; celebrity hotspots; ranking and freshness; cursor pagination; cache invalidation; end-to-end APIs/data ownership; operational failure handling; privacy; worked capacity estimate; practical activity; answer-guided knowledge checks; assessment; glossary and references.
+- The ten-million-follower example assumes four posts/day and an illustrative ten-minute distribution window: up to 40 million derived feed-entry attempts/day, or about 66.7k attempts/second during that window. This is a workload illustration, not a benchmark or sizing guarantee.
+- Existing dedicated SVG asset referenced: `chapters/21-designing-high-scale-product-systems/assets/svg/01-design-a-social-feed-and-recommendation-path.svg`.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
 - No website integration, database seed or deployment was performed.
 
 ## Previous chapters
 
+**Chapter 20 — Designing Foundational Backend Systems**
+- Status: in-progress; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Subject-matter review, SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 19 — Advanced System Design Patterns and Cost Control**
+- Status: in-progress; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.
+
+**Chapter 18 — Observability and Production Operations**
+- Status: in-progress; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.
+
+**Chapter 17 — Security, Privacy and Threat Modeling**
+- Status: in-progress; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.
+
 **Chapter 1 — Foundations of System Design and Systems Thinking**
-- Status: `in-progress`; four learner-facing drafts (13,146 words total).
-- Four dedicated SVGs revised and embedded.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (13,146 words total). Four dedicated SVGs revised and embedded. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 2 — The Web Request Lifecycle and Network Foundations**
-- Status: `in-progress`; four learner-facing drafts (12,379 words total).
-- Four dedicated SVGs revised and embedded.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (12,379 words total). Four dedicated SVGs revised and embedded. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 3 — Product Discovery, Requirements and Workload Modeling**
-- Status: `in-progress`; four learner-facing drafts (10,988 words total).
-- Four dedicated SVGs revised and embedded.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (10,988 words total). Four dedicated SVGs revised and embedded. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 4 — Capacity Estimation and Performance Models**
-- Status: `in-progress`; four learner-facing drafts (9,795 words total).
-- Four dedicated SVGs revised and embedded.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (9,795 words total). Four dedicated SVGs revised and embedded. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 5 — API Contracts and Interface Design**
-- Status: `in-progress`; four learner-facing drafts (6,924 words total).
-- Four dedicated SVGs revised and embedded.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (6,924 words total). Four dedicated SVGs revised and embedded. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 6 — Data Modeling and Storage Architecture**
-- Status: `in-progress`; four learner-facing drafts (8,160 words total).
-- Four dedicated SVGs revised and embedded.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (8,160 words total). Four dedicated SVGs revised and embedded. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 7 — Database Internals and Query Performance**
-- Status: `in-progress`; four learner-facing drafts (8,541 words total).
-- Four dedicated SVGs embedded in matching lessons.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (8,541 words total). Four dedicated SVGs embedded in matching lessons. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 8 — Database Scaling, Replication and Partitioning**
-- Status: `in-progress`; four learner-facing drafts (8,348 words total).
-- Four dedicated SVGs embedded in matching lessons.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (8,348 words total). Four dedicated SVGs embedded in matching lessons. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 9 — Caching and Content Delivery**
-- Status: `in-progress`; four learner-facing drafts (8,970 words total).
-- Four dedicated SVGs embedded in matching lessons.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (8,970 words total). Four dedicated SVGs embedded in matching lessons. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 10 — Traffic Management and Load Balancing**
-- Status: in-progress; four learner-facing drafts (7,744 words total).
-- Four dedicated SVGs embedded in matching lessons.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
-
-**Chapter 12 — Distributed Systems Fundamentals**
-- Status: `in-progress`; four learner-facing drafts (9,199 words total).
-- Four dedicated topic-specific SVGs referenced in matching lesson manuscripts.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (7,744 words total). Four dedicated SVGs embedded in matching lessons. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 **Chapter 11 — Asynchronous Messaging and Event-Driven Design**
-- Status: `in-progress`; four learner-facing drafts (6,628 words total).
-- Four dedicated topic-specific SVGs referenced in matching lessons.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+- Status: in-progress; four learner-facing drafts (6,628 words total). Four dedicated topic-specific SVGs referenced in matching lessons. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 12 — Distributed Systems Fundamentals**
+- Status: in-progress; four learner-facing drafts (9,199 words total). Four dedicated topic-specific SVGs referenced in matching lesson manuscripts. Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 ## Remaining chapters
 
-Chapters 17–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapter 21 lessons 21.2–21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH18
 chapter_number: 18
 title: "Observability and Production Operations"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate–Advanced"
 estimated_minutes: 270
@@ -106,3 +106,12 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
 - Keep status `planned` until all work is complete; use `published` only after website verification.
+
+
+## Manuscript Production — 2027-01-01
+
+- Four learner-facing lesson manuscripts drafted with the required instructional sections.
+- Four existing dedicated SVG assets are referenced by the corresponding lessons.
+- Manuscripts remain in-progress and unpublished.
+- Subject-matter review, reference/link validation, full SVG XML/render inspection, repository checks and preview integration remain outstanding.
+- No deployment seed, course JSON or live-site publication was changed.

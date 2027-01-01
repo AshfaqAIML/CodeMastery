@@ -3593,7 +3593,7 @@ By completion, learners should be able to:
 #### Lesson 18.1 — Logs, Metrics, Traces and Correlation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain the three telemetry signals and their diagnostic roles.
 
 **Learning objectives:**
@@ -3637,7 +3637,7 @@ By completion, learners should be able to:
 #### Lesson 18.2 — SLI, SLO, SLA, Dashboards and Alert Design
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Connect user outcomes to service objectives and actionable alerting.
 
 **Learning objectives:**
@@ -3681,7 +3681,7 @@ By completion, learners should be able to:
 #### Lesson 18.3 — Load Testing, Profiling and Production Diagnosis
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Teach controlled tests and evidence-based diagnosis of bottlenecks.
 
 **Learning objectives:**
@@ -3725,7 +3725,7 @@ By completion, learners should be able to:
 #### Lesson 18.4 — Incidents, Runbooks, On-Call and Postmortems
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Show how teams detect, mitigate, communicate and learn from production failures.
 
 **Learning objectives:**
@@ -3798,7 +3798,7 @@ By completion, learners should be able to:
 #### Lesson 19.1 — Hotspots, Fan-Out and Traffic Amplification
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain how few keys or requests create disproportionate work and change capacity.
 
 **Learning objectives:**
@@ -3842,7 +3842,7 @@ By completion, learners should be able to:
 #### Lesson 19.2 — Rate Limiting, Deduplication and Abuse Controls
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare rate algorithms and deduplication as protection for APIs and side effects.
 
 **Learning objectives:**
@@ -3886,7 +3886,7 @@ By completion, learners should be able to:
 #### Lesson 19.3 — Multi-Region Architecture, Locality and Failover
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Evaluate regional data patterns including latency, consistency, residency and DR.
 
 **Learning objectives:**
@@ -3930,7 +3930,7 @@ By completion, learners should be able to:
 #### Lesson 19.4 — Cost, Efficiency and Architecture Decision Records
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Treat cost as measurable quality and record assumptions, alternatives and revisit conditions.
 
 **Learning objectives:**
@@ -4003,7 +4003,7 @@ By completion, learners should be able to:
 #### Lesson 20.1 — Design a URL Shortener and Paste Service
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Work through identifier generation, redirects, read-heavy traffic, expiry and abuse controls.
 
 **Learning objectives:**
@@ -4047,7 +4047,7 @@ By completion, learners should be able to:
 #### Lesson 20.2 — Design File Upload and Object Storage
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design large-file ingestion/retrieval with metadata, object storage and asynchronous processing.
 
 **Learning objectives:**
@@ -4091,7 +4091,7 @@ By completion, learners should be able to:
 #### Lesson 20.3 — Design Notifications and Webhook Delivery
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Design reliable messages with preferences, channel fan-out, retries and delivery status.
 
 **Learning objectives:**
@@ -4135,7 +4135,7 @@ By completion, learners should be able to:
 #### Lesson 20.4 — Design Chat, Polling and Reservation Workflows
 
 **Lesson ID:** `SYSTEM-DESIGN-CH20-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Apply data consistency and real-time delivery to interactive products.
 
 **Learning objectives:**

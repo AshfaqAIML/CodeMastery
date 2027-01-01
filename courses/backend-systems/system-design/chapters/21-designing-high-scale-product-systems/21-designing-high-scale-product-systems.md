@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH21
 chapter_number: 21
 title: "Designing High-Scale Product Systems"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Advanced"
 estimated_minutes: 330
@@ -18,76 +18,75 @@ Apply architecture to social feeds, location dispatch, media, search and high-co
 
 ## Why This Chapter Matters
 
-Large products combine fan-out, freshness, real-time coordination and global delivery constraints.
+Large products combine fan-out, freshness, real-time coordination and global delivery constraints. Their bottlenecks are often uneven: a small number of creators, locations, media objects or sale events can dominate the workload. A design must scale without weakening business invariants or privacy.
 
 ## Course Connection and Prerequisites
 
-Builds on Chapter 20. Any specialist term needed from earlier material is identified and briefly recapped in its lesson.
+Builds on Chapter 20. Learners should be comfortable with APIs, data modelling, indexes, caches, queues, transactions, idempotency, replication, observability and failure handling. Any specialist term needed from earlier material is identified and briefly recapped in its lesson.
 
 ## Learning Objectives
 
 - Design high-scale products.
-- Identify geospatial/ranking/inventory bottlenecks.
-- Choose consistency and async patterns.
-- Evaluate 10×/100× workload.
+- Identify geospatial, ranking, media-delivery and inventory bottlenecks.
+- Choose consistency and asynchronous patterns appropriate to each workload.
+- Evaluate 10× and 100× workload growth.
+- Protect privacy, correctness and operability while degrading safely.
 
 ## Lesson Index and Concept Coverage
 
 ### Lesson 1 — Design a Social Feed and Recommendation Path
 
-Model feed generation, ranking, fan-out and freshness in a read-heavy product.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-**Concepts:** follow graph and candidates; fan-out and celebrity hotspot; ranking and freshness; cursor pagination/cache.
+Model feed generation, ranking, fan-out and freshness in a read-heavy product. Covers follow graphs, candidate retrieval, fan-out-on-write/read, celebrity hotspots, staged ranking, freshness, cursor pagination, cache invalidation and privacy-safe fallback.
 
-**Worked example:** Handle celebrity post with ten million followers.
+**Worked example:** Handle a celebrity post with ten million followers.
 
-**Practical activity:** Draw feed write/read path and identify hotspot mitigation.
-
-**Misconceptions to address:** Use one strategy for all followers.; Rank all candidates synchronously.
+**Practical activity:** Draw feed write/read paths and identify hotspot mitigation.
 
 ### Lesson 2 — Design Ride Booking and Location-Aware Dispatch
 
+**Status:** planned.
+
 Design location-driven workflow with geospatial search and safe assignment.
 
-**Concepts:** geospatial cells and nearby search; location update frequency; candidate ranking and assignment; ride state/races.
+**Concepts:** geospatial cells and nearby search; location update frequency; candidate ranking and assignment; ride state and races.
 
-**Worked example:** Design nearby driver matching with grid index.
+**Worked example:** Design nearby driver matching with a grid index.
 
-**Practical activity:** Draw race where two drivers accept simultaneously.
-
-**Misconceptions to address:** Search all global drivers.; Allow duplicate assignment.
+**Practical activity:** Draw the race where two drivers accept simultaneously.
 
 ### Lesson 3 — Design Video Streaming and Search/Autocomplete
 
+**Status:** planned.
+
 Compare large media delivery with low-latency search and their specialised data paths.
 
-**Concepts:** transcoding/adaptive bitrate; object storage/CDN; search index ingestion; prefix lookup/ranking.
+**Concepts:** transcoding and adaptive bitrate; object storage and CDN; search index ingestion; prefix lookup and ranking.
 
 **Worked example:** Design video upload and adaptive playback.
 
-**Practical activity:** Design autocomplete with prefix index and update propagation.
-
-**Misconceptions to address:** Serve original without processing.; Assume search index instantly current.
+**Practical activity:** Design autocomplete with a prefix index and update propagation.
 
 ### Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation
 
+**Status:** planned.
+
 Design correctness under intense contention for limited inventory.
 
-**Concepts:** atomic inventory update; reservation hold/expiry; queue/admission; payment timeout/reconciliation.
+**Concepts:** atomic inventory update; reservation hold and expiry; queue/admission; payment timeout and reconciliation.
 
-**Worked example:** Sell final ticket during thousands of concurrent purchases.
+**Worked example:** Sell the final ticket during thousands of concurrent purchases.
 
 **Practical activity:** Design admission, reservation tokens and payment reconciliation.
 
-**Misconceptions to address:** Read then decrement without atomicity.; Retry payment without idempotency.
-
 ## Practical Project
 
-Design a high-scale social or marketplace product with hotspot, multi-region, cost and failure analysis.
+Design a high-scale social or marketplace product with hotspot, multi-region, cost and failure analysis. State assumptions, estimate the workload at baseline and 10×, identify the dominant bottlenecks, protect critical invariants and propose a staged migration path.
 
 ## Chapter Assessment
 
-Learners must demonstrate conceptual accuracy, explain the relevant request/data/control flow, make assumptions visible, identify failure paths and justify their practical artefact.
+Learners must demonstrate conceptual accuracy, explain the relevant request/data/control flow, make assumptions visible, identify failure paths and justify their practical artefact. A complete submission includes architecture diagrams, API and data contracts, capacity estimates, consistency decisions, security controls, observability, cost trade-offs and an architecture decision record.
 
 ## Topic-Specific Visual Asset Index
 
@@ -105,4 +104,4 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status in-progress while manuscripts or validation remain outstanding; use published only after website verification.
