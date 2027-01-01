@@ -77,6 +77,12 @@ Use a visible time budget. Tell the interviewer how you plan to structure the di
 | 35–41 min | Trade-offs and validation | Why this option? What could change the decision? | Decision rationale and validation plan |
 | 41–45 min | Summary | What is solved, what remains uncertain? | Concise final walkthrough |
 
+## Topic-Specific Visual
+
+![A Repeatable System Design Interview and Discovery Method: Seven timed stages from clarification through final synthesis.](../assets/svg/01-a-repeatable-system-design-interview-and-discovery-method.svg)
+
+**Figure 22.1 — The 45-minute design conversation.** Read the flow from left to right. Clarify scope before estimating; define requirements and workload before modelling APIs and data; draw the high-level path before choosing one deep dive; then explain trade-offs and validation before summarising. The minute ranges are a suggested budget, not a company-specific interview rubric. Move time when the interviewer changes the priority, but preserve enough time to communicate the final decision and its risks.
+
 This is a default allocation, not a rigid law. If the interviewer asks to spend more time on data consistency, move time from a less important stage and explain the adjustment. If the prompt is narrow, the clarification stage may be shorter. If the prompt is ambiguous, do not skip discovery just to draw more boxes.
 
 ### Before the clock starts: listen to the product request
