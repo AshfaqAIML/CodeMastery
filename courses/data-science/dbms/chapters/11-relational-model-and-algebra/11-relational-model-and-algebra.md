@@ -206,3 +206,26 @@ Learners can explain the chapter concepts, perform the practical task, identify 
 
 - Database System Concepts — Silberschatz, Korth and Sudarshan.
 - PostgreSQL documentation: https://www.postgresql.org/docs/current/
+
+
+### Lesson 11.2 — Keys and Integrity in the Relational Model
+
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-keys-and-integrity-in-the-relational-model.md`.
+
+**Summary:** Explain superkeys, candidate keys, primary and alternate keys, composite keys and foreign keys as formal rules that determine whether relation instances are valid.
+
+**Objectives:**
+- Distinguish superkeys, candidate keys, primary keys, alternate keys, composite keys and foreign keys.
+- Test whether an attribute set is unique and minimal.
+- Explain entity integrity and referential integrity.
+- Implement and test key and reference constraints in PostgreSQL.
+
+**Concepts:** Superkeys and minimal candidate keys; selected primary and alternate keys; composite, natural and surrogate keys; functional-dependency intuition; entity integrity; referential integrity; UNIQUE, NOT NULL, CHECK and FOREIGN KEY constraints; nullable references and referential actions.
+
+**Worked example:** In Enrolment(LearnerID, CourseID, EnrolledAt), determine why (LearnerID, CourseID) is a candidate key when one enrolment per learner-course pair is allowed, and why the key must change if re-enrolment is permitted.
+
+**Practical exercise:** Classify eight candidate enrolment rows and a parent deletion operation using composite-key, NOT NULL and foreign-key rules.
+
+**Visual asset:** `assets/svg/02-relational-integrity-links.svg` — Learner and Course parent keys referenced by Enrolment, with valid and rejected cases.
+
+**Assessment:** Ten knowledge-check questions with answer guidance and PostgreSQL constraint-failure demonstrations.
