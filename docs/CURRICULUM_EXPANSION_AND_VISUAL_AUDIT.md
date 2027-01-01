@@ -24,11 +24,11 @@ This phase starts the curriculum-expansion programme with DBMS. The source curri
 | Status | Before | Revised |
 |---|---:|---:|
 | Published introductory lessons | 3 | 3 preserved |
-| Completed manuscripts | 31 | 37 (31 preserved + Lessons 9.2–9.4 and 10.1–10.3) |
-| Planned lesson specifications | 13 | 50 |
+| Completed manuscripts | 31 | 38 (31 preserved + Lessons 9.2–9.4 and 10.1–10.4) |
+| Planned lesson specifications | 13 | 49 |
 | **Total** | **47** | **90** |
 
-Chapter 9 Lessons 1–4, **Users, Roles and Grants**, **Least Privilege in Practice**, **Connection Handling** and **Auditing: Who Did What**, and Chapter 10 Lessons 1–3, **OLTP versus OLAP**, **Column Stores, Gently** and **NoSQL Families and When They Fit**, are completed learner-facing manuscripts and were excluded from planned-file regeneration. Lessons 9.2–9.4 and 10.1–10.3 were completed after the initial expansion audit. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
+Chapter 9 Lessons 1–4, **Users, Roles and Grants**, **Least Privilege in Practice**, **Connection Handling** and **Auditing: Who Did What**, and Chapter 10 Lessons 1–4, **OLTP versus OLAP**, **Column Stores, Gently**, **NoSQL Families and When They Fit** and **Distributed SQL, Gently**, are completed learner-facing manuscripts and were excluded from planned-file regeneration. Lessons 9.2–9.4 and 10.1–10.4 were completed after the initial expansion audit. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
 
 ## Expanded curriculum
 
@@ -47,7 +47,7 @@ Chapters 11–20 add the following areas:
 
 Chapter 21 is the five-lesson Capstone Project. Chapter 22 is the four-lesson Final Assessment and Next Steps.
 
-The 50 remaining planned lesson files contain structured specifications: objectives, concept coverage, a teaching sequence, a worked example, a practical exercise, common mistakes, assessment criteria and an expected outcome. They are planning specifications, not completed learner-facing manuscripts.
+The 49 remaining planned lesson files contain structured specifications: objectives, concept coverage, a teaching sequence, a worked example, a practical exercise, common mistakes, assessment criteria and an expected outcome. They are planning specifications, not completed learner-facing manuscripts.
 
 ## SVG and Markdown audit
 
@@ -55,7 +55,7 @@ The 50 remaining planned lesson files contain structured specifications: objecti
 - 56 new original lesson-specific SVG files are generated under chapter-local `assets/svg/` folders.
 - The verified branch tree contains 87 SVG assets.
 - New visuals use responsive `viewBox` dimensions, accessible `title` and `desc` elements, `role="img"`, `aria-labelledby` and readable labels.
-- Each of the 56 added lesson visuals is linked from its corresponding lesson file; completed manuscripts now include Chapter 9 Lessons 9.2–9.4 and Chapter 10 Lessons 10.1–10.3.
+- Each of the 56 added lesson visuals is linked from its corresponding lesson file; completed manuscripts now include Chapter 9 Lessons 9.2–9.4 and Chapter 10 Lessons 10.1–10.4.
 - Two older Chapter 1 SVG files now have accessible title and description metadata.
 - Three incorrect Chapter 8 relative image paths were corrected so the Markdown links point to the SVGs beside the lesson files.
 
@@ -92,9 +92,9 @@ Remaining work:
 2. Resolve any TypeScript, file-import or frontend asset-path errors found by that run.
 3. Generate and review the DBMS deployment seed.
 4. Apply the seed and verify all 22 chapters, 90 lessons and 87 diagrams in the live site.
-5. Write and review the remaining 50 planned lessons as complete learner-facing manuscripts.
+5. Write and review the remaining 49 planned lessons as complete learner-facing manuscripts.
 
 
 ## Publication adapter staged
 
-A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 37 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 50 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
+A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 38 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 49 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
