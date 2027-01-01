@@ -4252,7 +4252,7 @@ By completion, learners should be able to:
 #### Lesson 21.2 — Design Ride Booking and Location-Aware Dispatch
 
 **Lesson ID:** `SYSTEM-DESIGN-CH21-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing manuscript draft written; unpublished.  
 **Summary:** Design location-driven workflow with geospatial search and safe assignment.
 
 **Learning objectives:**
