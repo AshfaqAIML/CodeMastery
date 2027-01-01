@@ -66,15 +66,13 @@ Compare large media delivery with low-latency search and their specialised data 
 
 ### Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation
 
-**Status:** planned.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-Design correctness under intense contention for limited inventory.
+Design correctness under intense contention for limited inventory. Covers queue and admission policy, scoped tokens, quantity and seat-level allocation, conditional atomic updates, inventory conservation constraints, hot-row trade-offs, temporary holds and safe expiry, idempotent purchase/payment attempts, transactional outbox, webhook verification and deduplication, payment authorisation/capture options, ambiguous outcomes, late payment success, refund compensation, reconciliation, load estimation, runbooks and correctness monitoring.
 
-**Concepts:** atomic inventory update; reservation hold and expiry; queue/admission; payment timeout and reconciliation.
+**Worked example:** Sell the final ticket during thousands of concurrent purchases; two requests race for one remaining unit and only one conditional inventory transaction commits.
 
-**Worked example:** Sell the final ticket during thousands of concurrent purchases.
-
-**Practical activity:** Design admission, reservation tokens and payment reconciliation.
+**Practical activity:** Design admission, reservation tokens and payment reconciliation for a 2,500-seat event with 150,000 potential visitors, including a seat-claim transaction, state machine, idempotency contract, failure matrix and operational controls.
 
 ## Practical Project
 
