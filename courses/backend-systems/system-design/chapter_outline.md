@@ -4296,7 +4296,7 @@ By completion, learners should be able to:
 #### Lesson 21.3 — Design Video Streaming and Search/Autocomplete
 
 **Lesson ID:** `SYSTEM-DESIGN-CH21-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing manuscript draft written; unpublished.  
 **Summary:** Compare large media delivery with low-latency search and their specialised data paths.
 
 **Learning objectives:**
