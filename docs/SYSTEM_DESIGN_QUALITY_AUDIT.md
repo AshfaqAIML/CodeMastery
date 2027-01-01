@@ -120,14 +120,14 @@ The existing `tools/courses/audit-library.ts` is a useful repository-wide audit 
 
 ## Branch and pull-request context
 
-At the time of this audit:
+At the initial audit snapshot:
 
 - Working branch: `curriculum/system-design-22-chapters`.
 - Pull request: [#96](https://github.com/AshfaqAIML/CodeMastery/pull/96), open and draft.
 - GitHub reported the PR as mergeable.
-- Branch comparison against `main`: 13 commits ahead and 16 commits behind; the branch has diverged.
+- Branch comparison against `main`: 13 commits ahead and 16 commits behind.
 
-The branch should be refreshed against the current `main` and conflicts rechecked before merge. Do not force-update the branch or merge it solely because GitHub reports it as mergeable.
+After the Chapter 15/16 remediation and report updates, the latest recheck showed PR #96 still open, draft and reported mergeable; the branch is now 33 commits ahead and 16 commits behind `main`. The branch has diverged. Refresh it against the current `main` and recheck the diff/conflicts before merge. Do not force-update or merge it solely because GitHub reports it as mergeable.
 
 ## Recommended remediation sequence
 
