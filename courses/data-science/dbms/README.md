@@ -1,6 +1,6 @@
 # DBMS
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons · 3 published lessons · 37 completed manuscripts · 50 planned lessons · site status: **coming soon**.
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons · 3 published lessons · 38 completed manuscripts · 49 planned lessons · site status: **coming soon**.
 
 Normalization, ACID, indexing, transactions, and concurrency. How real databases are designed.
 
@@ -31,7 +31,7 @@ Normalization, ACID, indexing, transactions, and concurrency. How real databases
 
 ## Current State and How to Continue
 
-The expanded curriculum contains 22 chapters and 90 lessons. Three introduction lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 8 are complete at manuscript level. Chapter 9 is complete at manuscript level. Chapter 10 is in progress: Lessons 10.1 (OLTP versus OLAP), 10.2 (Column Stores, Gently) and 10.3 (NoSQL Families and When They Fit) have complete learner-facing manuscripts; Lesson 10.4 remains planned. Across the course, 37 lessons have completed manuscripts, 3 are published introductions, and 50 lessons remain `planned`; each planned file records what must be taught, in what sequence, with which activities.
+The expanded curriculum contains 22 chapters and 90 lessons. Three introduction lessons are already published on the website and preserved verbatim here (marked `published`). Chapters 1 through 8 are complete at manuscript level. Chapter 9 is complete at manuscript level. Chapter 10 is complete at manuscript level: Lessons 10.1 (OLTP versus OLAP), 10.2 (Column Stores, Gently), 10.3 (NoSQL Families and When They Fit) and 10.4 (Distributed SQL, Gently) have complete learner-facing manuscripts. Across the course, 38 lessons have completed manuscripts, 3 are published introductions, and 49 lessons remain `planned`; each planned file records what must be taught, in what sequence, with which activities.
 
 **Mandatory DBMS rule:** keep the course between 18 and 25 meaningful chapters inclusive (approved plan: 22), with 4–8 lessons per chapter. Preserve completed and published manuscripts verbatim. Create original, topic-specific SVGs for major concepts, normally one per visualisable lesson, and link each diagram from the exact lesson with descriptive alt text and a caption.
 
