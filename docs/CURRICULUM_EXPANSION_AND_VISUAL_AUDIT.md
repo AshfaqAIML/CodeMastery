@@ -92,9 +92,9 @@ Remaining work:
 2. Resolve any TypeScript, file-import or frontend asset-path errors found by that run.
 3. Generate and review the DBMS deployment seed.
 4. Apply the seed and verify all 22 chapters, 90 lessons and 87 diagrams in the live site.
-5. Write and review the remaining 47 planned lessons as complete learner-facing manuscripts.
+5. Write and review the remaining 46 planned lessons as complete learner-facing manuscripts.
 
 
 ## Publication adapter staged
 
-A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 40 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 47 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
+A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 41 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 47 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
