@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 34 completed manuscripts; 53 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 35 completed manuscripts; 52 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -448,6 +448,8 @@ Learners who complete the course will be able to:
 
 #### Lesson 10.1 — OLTP versus OLAP
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/01-oltp-versus-olap.md`.
+
 **Summary:** Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.
 
 **Objectives:**
@@ -480,7 +482,7 @@ Learners who complete the course will be able to:
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/01-oltp-vs-olap-workloads.svg` — The comparison contrasts small concurrent transactional changes with large analytical scans, aggregations and historical comparisons.
+**SVG:** `assets/svg/01-oltp-vs-olap-workloads.svg` — The diagram contrasts short concurrent transactions in an operational database with batch/CDC movement and large analytical scans in a separate analytical store, including the data-freshness gap.
 
 #### Lesson 10.2 — Column Stores, Gently
 
@@ -2578,5 +2580,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 53 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 52 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
