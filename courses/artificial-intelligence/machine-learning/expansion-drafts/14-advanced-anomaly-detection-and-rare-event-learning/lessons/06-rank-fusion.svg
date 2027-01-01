@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Align detector outputs before score fusion</title>
+<desc id="desc">Raw score scales are converted to percentile ranks before aggregation using a chosen fusion rule.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Align detector outputs before score fusion</text>
+
+<rect x="55" y="110" width="220" height="82" rx="14" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="165" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Detector A</text><text x="165" y="169" text-anchor="middle" font-size="15" fill="#5a6a80">raw scale 0–1</text>
+<rect x="55" y="220" width="220" height="82" rx="14" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="165" y="253" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Detector B</text><text x="165" y="279" text-anchor="middle" font-size="15" fill="#5a6a80">raw scale −10–10</text>
+<rect x="55" y="330" width="220" height="82" rx="14" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="165" y="363" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Detector C</text><text x="165" y="389" text-anchor="middle" font-size="15" fill="#5a6a80">raw scale unbounded</text>
+<g stroke="#71829a" stroke-width="2.5" fill="none"><path d="M275 151 H355 L400 240"/><path d="M275 261 H400"/><path d="M275 371 H355 L400 282"/></g>
+<rect x="405" y="185" width="200" height="110" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="505" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Percentile</text><text x="505" y="253" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">rank scale</text>
+<path d="M605 240 H680 M670 232 L682 240 L670 248" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="690" y="185" width="220" height="110" rx="16" fill="#dff1dc" stroke="#6e9e68" stroke-width="2"/><text x="800" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Fusion rule</text><text x="800" y="253" text-anchor="middle" font-size="16" fill="#24334b">mean / max / weighted</text>
+
+</svg>

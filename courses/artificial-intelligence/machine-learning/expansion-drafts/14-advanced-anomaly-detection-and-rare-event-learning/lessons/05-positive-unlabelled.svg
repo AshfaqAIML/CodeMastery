@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">The unlabelled pool contains positives and negatives</title>
+<desc id="desc">Only a subset of true positive cases receives a positive label; the remaining observations are unlabelled.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">The unlabelled pool contains positives and negatives</text>
+
+<rect x="60" y="95" width="270" height="270" rx="18" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="195" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Population</text>
+<g fill="#d66a6a"><circle cx="110" cy="190" r="13"/><circle cx="160" cy="240" r="13"/><circle cx="260" cy="180" r="13"/><circle cx="235" cy="300" r="13"/></g><g fill="#5b98d1"><circle cx="110" cy="300" r="13"/><circle cx="180" cy="180" r="13"/><circle cx="270" cy="250" r="13"/><circle cx="155" cy="320" r="13"/><circle cx="215" cy="230" r="13"/></g>
+<path d="M330 230 H420 M410 222 L422 230 L410 238" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="430" y="95" width="220" height="270" rx="18" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="540" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Label process</text><text x="540" y="185" text-anchor="middle" font-size="17" fill="#24334b">Select some positives</text><text x="540" y="230" text-anchor="middle" font-size="15" fill="#5a6a80">propensity c</text>
+<path d="M650 230 H725 M715 222 L727 230 L715 238" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="735" y="95" width="170" height="118" rx="16" fill="#f8dede" stroke="#ba6767" stroke-width="2"/><text x="820" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Labelled</text><text x="820" y="165" text-anchor="middle" font-size="16" fill="#24334b">positives</text>
+<rect x="735" y="247" width="170" height="118" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="820" y="287" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Unlabelled</text><text x="820" y="317" text-anchor="middle" font-size="16" fill="#24334b">positives + negatives</text>
+
+</svg>
