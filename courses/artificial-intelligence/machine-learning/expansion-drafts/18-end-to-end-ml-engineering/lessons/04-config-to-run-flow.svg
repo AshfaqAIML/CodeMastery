@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Validated configuration controls a model run</title><desc id="desc">A named configuration is parsed and checked before it supplies settings to the training workflow and run manifest.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Validated configuration controls a model run</text>
+
+<rect x="55" y="160" width="200" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="155" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">JSON configuration</text><line x1="255" y1="194" x2="285" y2="194" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="285" y="160" width="190" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="380" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Parse + validate</text><line x1="475" y1="194" x2="505" y2="194" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="505" y="160" width="200" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="605" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Training workflow</text><line x1="705" y1="194" x2="735" y2="194" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="735" y="160" width="170" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="820" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Run manifest</text>
+<rect x="210" y="290" width="540" height="80" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="480" y="324" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#991b1b">Invalid settings fail before training</text>
+<text x="480" y="350" text-anchor="middle" font-family="Arial" font-size="15" fill="#7f1d1d">Do not silently substitute ambiguous defaults</text>
+
+</svg>

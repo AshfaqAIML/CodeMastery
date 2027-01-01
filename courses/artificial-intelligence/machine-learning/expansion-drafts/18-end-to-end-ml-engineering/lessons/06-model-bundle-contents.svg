@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A reusable artifact preserves the full fitted pipeline</title><desc id="desc">A model bundle contains preprocessing, estimator, schema, threshold and metadata so inference callers share the same contract.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">A reusable artifact preserves the full fitted pipeline</text>
+
+<rect x="240" y="110" width="480" height="290" rx="18" fill="#fff" stroke="#334155" stroke-width="2"/>
+<text x="480" y="150" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#0f172a">Model bundle</text>
+<rect x="285" y="175" width="390" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="480" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Fitted preprocessing + estimator</text>
+<rect x="285" y="260" width="185" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="377.5" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Feature schema</text><rect x="490" y="260" width="185" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="582.5" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Threshold + output</text>
+<rect x="335" y="345" width="290" height="34" rx="9" fill="#fce7f3" stroke="#db2777"/><text x="480" y="368" text-anchor="middle" font-family="Arial" font-size="15" fill="#9d174d">Version + configuration + metadata</text>
+<text x="480" y="450" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Preserve training-time transformations with the model</text>
+
+</svg>

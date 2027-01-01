@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Move stable logic out of exploration</title><desc id="desc">Notebooks remain a place to explore, while shared transformations and model logic move into reusable source modules.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Move stable logic out of exploration</text>
+
+<rect x="70" y="140" width="235" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="187.5" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Exploration notebook</text>
+<line x1="305" y1="174" x2="365" y2="174" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="365" y="140" width="230" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="480" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Reusable source modules</text>
+<line x1="595" y1="174" x2="655" y2="174" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="655" y="140" width="235" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="772.5" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project entry points</text>
+<rect x="115" y="275" width="730" height="110" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="315" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#0f172a">One implementation, multiple callers</text>
+<text x="480" y="349" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Notebook · command line · tests · other Python modules</text>
+<text x="480" y="442" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Exploration discovers; source code defines the shared behaviour</text>
+
+</svg>
