@@ -22,6 +22,24 @@
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
 
+## Current frontier
+
+**Chapter 11 — Asynchronous Messaging and Event-Driven Design**
+
+- Status: in-progress
+- [x] Lesson 1 — Synchronous Calls, Queues and Asynchronous Work — learner-facing manuscript drafted (1616 words)
+- [x] Lesson 2 — Queues, Topics, Events and Streams — learner-facing manuscript drafted (1656 words)
+- [x] Lesson 3 — Delivery Semantics, Retries, Ordering and Dead Letters — learner-facing manuscript drafted (1723 words)
+- [x] Lesson 4 — Outbox, Sagas and Long-Running Workflows — learner-facing manuscript drafted (1633 words)
+- [x] Four dedicated topic-specific SVGs referenced by matching lessons
+- [x] Request/worker separation, pub/sub, retained streams, delivery semantics, idempotency, retry/DLQ, transactional outbox and saga compensation covered
+- [x] Official HTTP, Kafka and AWS primary references included
+- [ ] Subject-matter review and technical edit
+- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 11 SVG assets
+- [ ] Markdown/frontmatter/link validation and repository checks
+- [ ] Preview integration and chapter review
+- [ ] Mark completed only after all checks pass; publish only after live-site verification
+
 ## Previous chapters
 
 **Chapter 1 — Foundations of System Design and Systems Thinking**
@@ -69,9 +87,14 @@
 - Four dedicated SVGs embedded in matching lessons.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 10 — Traffic Management and Load Balancing**
+- Status: in-progress; four learner-facing drafts (7,744 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 11–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 12–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

@@ -2158,7 +2158,7 @@ By completion, learners should be able to:
 #### Lesson 11.1 — Synchronous Calls, Queues and Asynchronous Work
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Identify when work should leave request path and how queue changes coupling/failure.
 
 **Learning objectives:**
@@ -2202,7 +2202,7 @@ By completion, learners should be able to:
 #### Lesson 11.2 — Queues, Topics, Events and Streams
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Compare message delivery models for tasks, fan-out and replay.
 
 **Learning objectives:**
@@ -2246,7 +2246,7 @@ By completion, learners should be able to:
 #### Lesson 11.3 — Delivery Semantics, Retries, Ordering and Dead Letters
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Handle duplicates, poison messages, retries and ordering constraints realistically.
 
 **Learning objectives:**
@@ -2290,7 +2290,7 @@ By completion, learners should be able to:
 #### Lesson 11.4 — Outbox, Sagas and Long-Running Workflows
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Coordinate operations across DB, broker and services without pretending one ACID transaction spans all.
 
 **Learning objectives:**

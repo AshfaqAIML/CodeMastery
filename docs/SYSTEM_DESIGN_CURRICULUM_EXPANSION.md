@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **40** (Chapters 1–10).
+- New learner-facing manuscripts drafted: **44** (Chapters 1–11).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -58,11 +58,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 8's four diagrams show evidence-led bottleneck diagnosis, primary/replica log propagation and freshness-aware routing, partition-versus-shard placement, and staged resharding with separate hot-key mitigation.
 - Chapter 9's four diagrams show cache hit/miss with separate TTL and eviction lifecycles, browser/CDN/application/database cache placement with a privacy boundary, read/write cache-pattern flows and durability risks, and invalidation with coalesced refresh and origin protection.
 - Chapter 10's four diagrams show a stateless application pool with shared session state, Layer 4/Layer 7 routing and health/affinity policy, reverse-proxy/gateway ingress with internal service discovery, and autoscaling feedback with bounded admission and graceful degradation.
+- Chapter 11's four diagrams show asynchronous request handoff, topic and consumer-group fan-out, delivery/acknowledgement/retry/dead-letter states, and transactional outbox relay with saga workflow state.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Forty learner-facing manuscripts use `status: in-progress` and `published: false`; the other 48 lessons remain specifications.
+- Forty-four learner-facing manuscripts use `status: in-progress` and `published: false`; the other 44 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -142,6 +143,17 @@ Four learner-facing drafts have been authored under `chapters/10-traffic-managem
 4. **Autoscaling, Backpressure and Overload Protection** — autoscaling feedback/cooldown, queue depth and queue age, saturation, rate/concurrency limits, backpressure, load shedding and graceful degradation for campaign checkout traffic.
 
 All four manuscripts include prerequisites, objectives, concept explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessments, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 1,899, 1,871, 1,837 and 2,137 (7,744 total). References include Kubernetes HPA, probes, Services and EndpointSlices documentation, NGINX load-balancing guidance, IETF TLS specification RFC 9846 and Google SRE overload guidance. Four SVGs have accessible titles/descriptions, responsive viewBoxes and no scripts; full XML parsing and rendered inspection remain outstanding.
+
+## Chapter 11 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/11-asynchronous-messaging-and-event-driven-design/lessons/`:
+
+1. **Synchronous Calls, Queues and Asynchronous Work** — blocking versus non-blocking dependencies, durable handoff, acknowledgement boundaries, truthful 202 Accepted responses and visible operation state.
+2. **Queues, Topics, Events and Streams** — task distribution versus independent pub/sub subscribers, retained logs and offsets, partition-scoped ordering, schema evolution and retention/privacy.
+3. **Delivery Semantics, Retries, Ordering and Dead Letters** — at-most/at-least-once boundaries, idempotent consumers, inbox deduplication, exponential backoff with jitter, poison messages, DLQ operations and entity-key ordering.
+4. **Outbox, Sagas and Long-Running Workflows** — dual-write failure windows, transactional outbox and relay, orchestration versus choreography, explicit saga state, compensation, timeout reconciliation and operator intervention.
+
+All four manuscripts include objectives, detailed explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching dedicated SVG. Word counts: 1616, 1656, 1723, 1633. Existing SVG assets are referenced; full XML parsing and rendered inspection remain outstanding. References include RFC 9110, Apache Kafka documentation/design, AWS transactional outbox/saga guidance and retry/backoff guidance.
 
 ## Manual repository validation still required
 
