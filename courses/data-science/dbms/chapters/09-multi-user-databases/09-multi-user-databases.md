@@ -150,6 +150,8 @@ Chapters 1–8.
 
 ### Lesson 9.4 — Auditing: Who Did What
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/04-auditing-who-did-what.md`.
+
 **Summary:** Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.
 
 **Objectives:**
@@ -182,7 +184,7 @@ Chapters 1–8.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/04-audit-event-lifecycle.svg` — A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy.
+**SVG:** `assets/svg/04-audit-event-lifecycle.svg` — The lifecycle diagram traces authentication, structured event capture, redaction, correlation, protected storage, authorised review, retention and pipeline monitoring.
 
 ## Practical Activities
 
