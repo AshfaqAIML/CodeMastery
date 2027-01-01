@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **48** (Chapters 1–12).
+- New learner-facing manuscripts drafted: **52** (Chapters 1–13).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -59,11 +59,13 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 9's four diagrams show cache hit/miss with separate TTL and eviction lifecycles, browser/CDN/application/database cache placement with a privacy boundary, read/write cache-pattern flows and durability risks, and invalidation with coalesced refresh and origin protection.
 - Chapter 10's four diagrams show a stateless application pool with shared session state, Layer 4/Layer 7 routing and health/affinity policy, reverse-proxy/gateway ingress with internal service discovery, and autoscaling feedback with bounded admission and graceful degradation.
 - Chapter 11's four diagrams show asynchronous request handoff, topic and consumer-group fan-out, delivery/acknowledgement/retry/dead-letter states, and transactional outbox relay with saga workflow state.
+- Chapter 12's four diagrams show partial network failure, replica consistency, causality/leader coordination and CAP/quorum trade-offs.
+- Chapter 13's four diagrams show saga transaction boundaries and compensation, consistency histories and session guarantees, idempotency with lease/fencing protection, and CQRS with event-driven materialised projections.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Forty-four learner-facing manuscripts use `status: in-progress` and `published: false`; the other 44 lessons remain specifications.
+- Fifty-two learner-facing manuscripts use `status: in-progress` and `published: false`; the other 36 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -179,3 +181,15 @@ All four manuscripts include objectives, detailed topic explanations, worked exa
 ## Publication boundary
 
 The live seed, course JSON and the original 18-lesson live edition remain unchanged. New manuscripts are drafts only. No automatic deployment or publication is claimed.
+
+
+## Chapter 13 manuscript production
+
+Four learner-facing manuscripts have been drafted under `chapters/13-consistency-transactions-and-coordination-patterns/lessons/`:
+
+1. **Transactions Across Boundaries: ACID, Sagas and Invariants** — local ACID boundaries, distributed transaction constraints, two-phase commit context, saga orchestration/choreography, reservations, compensation and recovery.
+2. **Consistency Guarantees and Session Semantics** — linearizability, sequential consistency, eventual convergence, read-your-writes, monotonic reads and history classification.
+3. **Idempotency, Deduplication, Locks and Coordination** — idempotency keys and fingerprints, atomic deduplication, retention, ambiguous payment outcomes, leases and fencing tokens.
+4. **CQRS, Event Sourcing and Materialised Views** — commands/queries, aggregates, event stores, projections, replay, snapshots, schema evolution and operational trade-offs.
+
+All four manuscripts include prerequisites, learning objectives, detailed explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching existing dedicated SVG. New manuscripts remain `status: in-progress` and `published: false`. Review, link validation, SVG XML/render validation, repository checks and preview integration remain outstanding.

@@ -6,18 +6,17 @@
 
 ## Current frontier
 
-**Chapter 12 — Distributed Systems Fundamentals**
+**Chapter 13 — Consistency, Transactions and Coordination Patterns**
 
 - Status: in-progress
-- [x] Lesson 1 — Nodes, Networks and Partial Failure — learner-facing manuscript drafted (2462 words)
-- [x] Lesson 2 — Replication, Availability and Consistency Models — learner-facing manuscript drafted (2187 words)
-- [x] Lesson 3 — Time, Ordering, Causality and Leader Coordination — learner-facing manuscript drafted (2378 words)
-- [x] Lesson 4 — Network Partitions, CAP and Quorum Reasoning — learner-facing manuscript drafted (2172 words)
-- [x] Four dedicated SVGs referenced in matching lesson manuscripts
-- [x] Partial failure, replication consistency, causality/ordering, leader coordination, CAP and quorum reasoning covered
-- [x] Primary references include Lamport's original clocks paper, Google SRE, Cassandra documentation and Cambridge course material
+- [x] Lesson 1 — Transactions Across Boundaries: ACID, Sagas and Invariants — learner-facing manuscript drafted
+- [x] Lesson 2 — Consistency Guarantees and Session Semantics — learner-facing manuscript drafted
+- [x] Lesson 3 — Idempotency, Deduplication, Locks and Coordination — learner-facing manuscript drafted
+- [x] Lesson 4 — CQRS, Event Sourcing and Materialised Views — learner-facing manuscript drafted
+- [x] Four dedicated SVG assets referenced in matching lesson manuscripts
+- [x] Local ACID boundaries, saga compensation, consistency histories, session semantics, idempotency, deduplication, leases, fencing, CQRS, event sourcing and projections covered
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 12 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 13 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
@@ -74,6 +73,11 @@
 - Four dedicated SVGs embedded in matching lessons.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 12 — Distributed Systems Fundamentals**
+- Status: `in-progress`; four learner-facing drafts (9,199 words total).
+- Four dedicated topic-specific SVGs referenced in matching lesson manuscripts.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 **Chapter 11 — Asynchronous Messaging and Event-Driven Design**
 - Status: `in-progress`; four learner-facing drafts (6,628 words total).
 - Four dedicated topic-specific SVGs referenced in matching lessons.
@@ -81,7 +85,7 @@
 
 ## Remaining chapters
 
-Chapters 12–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 14–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

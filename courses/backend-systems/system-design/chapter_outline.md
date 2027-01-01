@@ -2568,7 +2568,7 @@ By completion, learners should be able to:
 #### Lesson 13.1 — Transactions Across Boundaries: ACID, Sagas and Invariants
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Compare local transaction with workflows spanning independent services.
 
 **Learning objectives:**
@@ -2612,7 +2612,7 @@ By completion, learners should be able to:
 #### Lesson 13.2 — Consistency Guarantees and Session Semantics
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Make consistency concrete by describing observations after writes/concurrent operations.
 
 **Learning objectives:**
@@ -2656,7 +2656,7 @@ By completion, learners should be able to:
 #### Lesson 13.3 — Idempotency, Deduplication, Locks and Coordination
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Teach coordination and why explicit ownership/idempotent operations are often safer.
 
 **Learning objectives:**
@@ -2700,7 +2700,7 @@ By completion, learners should be able to:
 #### Lesson 13.4 — CQRS, Event Sourcing and Materialised Views
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Introduce command/query separation and event history and assess operational complexity.
 
 **Learning objectives:**
