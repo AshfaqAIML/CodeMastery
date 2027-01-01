@@ -1935,6 +1935,7 @@ By completion, learners should be able to:
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
 **Prerequisite:** Chapter 9  
+**Production status:** `in-progress`; four learner-facing drafts are written and remain unpublished.  
 **Purpose:** Scale application work across instances and manage ingress, routing, discovery, autoscaling and overload.
 
 **Why it matters:** More instances help only when traffic distribution, shared state, health and capacity are managed correctly.
@@ -1950,7 +1951,7 @@ By completion, learners should be able to:
 #### Lesson 10.1 — Stateless Application Servers and Horizontal Scaling
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain app-server limits and why statelessness enables horizontal scale.
 
 **Learning objectives:**
@@ -1994,7 +1995,7 @@ By completion, learners should be able to:
 #### Lesson 10.2 — Load-Balancing Algorithms, Health and Session Affinity
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare routing strategies and health signals, including session affinity trade-offs.
 
 **Learning objectives:**
@@ -2038,7 +2039,7 @@ By completion, learners should be able to:
 #### Lesson 10.3 — Reverse Proxies, Gateways and Service Discovery
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Clarify ingress roles and how services locate healthy instances.
 
 **Learning objectives:**
@@ -2082,7 +2083,7 @@ By completion, learners should be able to:
 #### Lesson 10.4 — Autoscaling, Backpressure and Overload Protection
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Control traffic spikes and overload using admission, queueing and graceful degradation.
 
 **Learning objectives:**
@@ -2122,6 +2123,8 @@ By completion, learners should be able to:
 **Visual purpose:** Control loop with admission, scale-out and graceful degradation.
 
 **Preserved source:** `legacy/published-lessons/08-chapter-8-scaling-application-servers-and-load-balancing.md` (read-only reference; do not overwrite).
+
+**Production note:** All four learner manuscripts are drafted (7,744 words total) and their dedicated SVGs are embedded. Subject-matter review, full SVG XML/render checks, repository validation and preview integration remain outstanding. Do not mark this chapter completed or published yet.
 
 **Visual asset index:**
 

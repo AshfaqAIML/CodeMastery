@@ -6,18 +6,18 @@
 
 ## Current frontier
 
-**Chapter 9 — Caching and Content Delivery**
+**Chapter 10 — Traffic Management and Load Balancing**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Cache Fundamentals, Keys, TTL and Eviction — full learner-facing draft written (2,377 words)
-- [x] Lesson 2 — Cache Placement from Browser to Database — full learner-facing draft written (2,055 words)
-- [x] Lesson 3 — Read/Write Cache Patterns and Data Flow — full learner-facing draft written (2,219 words)
-- [x] Lesson 4 — Invalidation, Stampedes and Stale-Data Control — full learner-facing draft written (2,319 words)
-- [x] Four dedicated topic-specific SVGs replaced, embedded and matched to the lesson sequence
-- [x] Key design, hit-rate and eviction, layered privacy-aware cache placement, read/write durability and stampede/origin-protection examples included
-- [x] Official Redis, HTTP RFC and Amazon CloudFront references added
+- [x] Lesson 1 — Stateless Application Servers and Horizontal Scaling — full learner-facing draft written (1,899 words)
+- [x] Lesson 2 — Load-Balancing Algorithms, Health and Session Affinity — full learner-facing draft written (1,871 words)
+- [x] Lesson 3 — Reverse Proxies, Gateways and Service Discovery — full learner-facing draft written (1,837 words)
+- [x] Lesson 4 — Autoscaling, Backpressure and Overload Protection — full learner-facing draft written (2,137 words)
+- [x] Four dedicated topic-specific SVGs created, embedded and matched to the lesson sequence
+- [x] Stateless session design, workload-aware routing, health/readiness, ingress/discovery, autoscaling delay and overload controls included
+- [x] Official Kubernetes, NGINX, IETF TLS and Google SRE references added
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 9 SVG assets
+- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 10 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
@@ -64,9 +64,14 @@
 - Four dedicated SVGs embedded in matching lessons.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 9 — Caching and Content Delivery**
+- Status: `in-progress`; four learner-facing drafts (8,970 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 10–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 11–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

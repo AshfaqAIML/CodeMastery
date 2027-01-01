@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **36** (Chapters 1–9).
+- New learner-facing manuscripts drafted: **40** (Chapters 1–10).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -57,11 +57,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 7's four diagrams show index-versus-scan access paths, concurrent inventory transaction conflict resolution, bounded database connection pools with N+1 reduction, and the evidence-led performance tuning loop.
 - Chapter 8's four diagrams show evidence-led bottleneck diagnosis, primary/replica log propagation and freshness-aware routing, partition-versus-shard placement, and staged resharding with separate hot-key mitigation.
 - Chapter 9's four diagrams show cache hit/miss with separate TTL and eviction lifecycles, browser/CDN/application/database cache placement with a privacy boundary, read/write cache-pattern flows and durability risks, and invalidation with coalesced refresh and origin protection.
+- Chapter 10's four diagrams show a stateless application pool with shared session state, Layer 4/Layer 7 routing and health/affinity policy, reverse-proxy/gateway ingress with internal service discovery, and autoscaling feedback with bounded admission and graceful degradation.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Thirty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 52 lessons remain specifications.
+- Forty learner-facing manuscripts use `status: in-progress` and `published: false`; the other 48 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -130,6 +131,17 @@ Four learner-facing drafts have been authored under `chapters/09-caching-and-con
 4. **Invalidation, Stampedes and Stale-Data Control** — delete/versioned-key invalidation, the stale-fill race, request coalescing, TTL jitter, bounded stale-while-revalidate/stale-if-error, and cache/origin outage protection.
 
 All four manuscripts include prerequisites, objectives, concept explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessments, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 2,377, 2,055, 2,219 and 2,319 (8,970 total). References include Redis cache-aside/eviction guidance, RFC 9111 and RFC 5861, and Amazon CloudFront caching documentation. Four SVGs have accessible titles/descriptions, responsive viewBoxes and no scripts; full XML parsing and rendered inspection remain outstanding.
+
+## Chapter 10 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/10-traffic-management-and-load-balancing/lessons/`:
+
+1. **Stateless Application Servers and Horizontal Scaling** — server resource limits, stateless request handling, shared session stores and signed tokens, instance-capacity arithmetic and N+1 headroom.
+2. **Load-Balancing Algorithms, Health and Session Affinity** — Layer 4 versus Layer 7, round-robin, least-connections, weighted/hash routing, liveness/readiness/startup checks, workload-specific pools and affinity trade-offs.
+3. **Reverse Proxies, Gateways and Service Discovery** — reverse proxy behavior, TLS termination/re-encryption, API gateway responsibilities, service registries and discovery, DNS distinctions, and north-south/east-west traffic.
+4. **Autoscaling, Backpressure and Overload Protection** — autoscaling feedback/cooldown, queue depth and queue age, saturation, rate/concurrency limits, backpressure, load shedding and graceful degradation for campaign checkout traffic.
+
+All four manuscripts include prerequisites, objectives, concept explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessments, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 1,899, 1,871, 1,837 and 2,137 (7,744 total). References include Kubernetes HPA, probes, Services and EndpointSlices documentation, NGINX load-balancing guidance, IETF TLS specification RFC 9846 and Google SRE overload guidance. Four SVGs have accessible titles/descriptions, responsive viewBoxes and no scripts; full XML parsing and rendered inspection remain outstanding.
 
 ## Manual repository validation still required
 
