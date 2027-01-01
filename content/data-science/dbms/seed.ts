@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 50 lessons remain planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 49 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 37 completed manuscripts, three preserved original introductions and 50 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 38 completed manuscripts, three preserved original introductions and 49 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -64,7 +64,7 @@ const subject: any = {
           "title": "Indexing",
           "summary": "Explain how indexes make lookups fast and what they cost at preview level.",
           "difficulty": "beginner",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 65,
           "order": 4,
           "tags": "dbms,database,postgresql",
           "legacySlug": "indexing"
@@ -527,12 +527,11 @@ const subject: any = {
           "estimatedMinutes": 40,
           "order": 4,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/04-distributed-sql-gently.md",
+          "sourcePath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/04-distributed-sql-gently.md",
           "visual": {
             "filename": "04-distributed-sql-placement.svg",
             "title": "A distributed SQL query is routed to data partitions and replicas",
-            "description": "A coordinator identifies the owning partitions, communicates with replicas and coordinates transaction decisions."
+            "description": "A client sends SQL to a coordinator, which routes a key-based lookup to Shard A or cross-shard work to Shards A and B; each shard has a leader and follower, and distributed transactions require coordination."
           }
         }
       ]
