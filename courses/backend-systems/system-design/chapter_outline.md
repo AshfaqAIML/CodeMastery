@@ -4457,8 +4457,8 @@ By completion, learners should be able to:
 #### Lesson 22.2 — Architecture Review, Risks and Decision Documentation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH22-L02`  
-**Status:** `planned`  
-**Summary:** Review proposals systematically and document assumptions, alternatives and unresolved risks.
+**Status:** `in-progress` — complete learner-facing manuscript drafted; unpublished.  
+**Summary:** Review architecture across correctness, scale, reliability, security, operations, observability and cost; trace dependencies and failure propagation; compare design alternatives; document evidence-backed findings, owned risks, ADRs and validation plans.
 
 **Learning objectives:**
 - explain each listed concept and its trade-off;
