@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **44** (Chapters 1–11).
+- New learner-facing manuscripts drafted: **48** (Chapters 1–12).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -154,6 +154,17 @@ Four learner-facing drafts have been authored under `chapters/11-asynchronous-me
 4. **Outbox, Sagas and Long-Running Workflows** — dual-write failure windows, transactional outbox and relay, orchestration versus choreography, explicit saga state, compensation, timeout reconciliation and operator intervention.
 
 All four manuscripts include objectives, detailed explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching dedicated SVG. Word counts: 1616, 1656, 1723, 1633. Existing SVG assets are referenced; full XML parsing and rendered inspection remain outstanding. References include RFC 9110, Apache Kafka documentation/design, AWS transactional outbox/saga guidance and retry/backoff guidance.
+
+## Chapter 12 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/12-distributed-systems-fundamentals/lessons/`:
+
+1. **Nodes, Networks and Partial Failure** — independent nodes and links, latency/loss/partitions, failure detection, timeout ambiguity, bounded retry and payment reconciliation.
+2. **Replication, Availability and Consistency Models** — replicas and lag, linearizability, eventual consistency, read-your-writes, monotonic reads, read routing and degraded behavior.
+3. **Time, Ordering, Causality and Leader Coordination** — wall/monotonic clocks, skew/drift, happens-before, Lamport/vector clocks, leaders, epochs, leases, fencing and quorum.
+4. **Network Partitions, CAP and Quorum Reasoning** — formal CAP definitions, CP/AP partition behavior, read/write overlap assumptions, majority quorum, PACELC context and recovery.
+
+All four manuscripts include objectives, detailed topic explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching dedicated SVG. Word counts: 2462, 2187, 2378, 2172. Existing SVG sources were retained and referenced; XML parsing and rendered inspection remain outstanding. Primary sources include Lamport's original clocks paper, Google SRE guidance, Apache Cassandra documentation and Cambridge distributed-systems teaching material.
 
 ## Manual repository validation still required
 

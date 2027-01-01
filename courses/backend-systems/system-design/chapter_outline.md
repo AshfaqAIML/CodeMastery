@@ -2363,7 +2363,7 @@ By completion, learners should be able to:
 #### Lesson 12.1 — Nodes, Networks and Partial Failure
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Explain why multi-node systems can be partly healthy and why remote calls differ from local ones.
 
 **Learning objectives:**
@@ -2407,7 +2407,7 @@ By completion, learners should be able to:
 #### Lesson 12.2 — Replication, Availability and Consistency Models
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Explain replicated state and guarantees users observe when reads reach different nodes.
 
 **Learning objectives:**
@@ -2451,7 +2451,7 @@ By completion, learners should be able to:
 #### Lesson 12.3 — Time, Ordering, Causality and Leader Coordination
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Explain clock disagreement and how systems reason about order, leadership and agreement.
 
 **Learning objectives:**
@@ -2495,7 +2495,7 @@ By completion, learners should be able to:
 #### Lesson 12.4 — Network Partitions, CAP and Quorum Reasoning
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Connect partition trade-offs to decisions for replicated data.
 
 **Learning objectives:**

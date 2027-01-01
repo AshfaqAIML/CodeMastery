@@ -6,21 +6,21 @@
 
 ## Current frontier
 
-**Chapter 11 — Asynchronous Messaging and Event-Driven Design**
+**Chapter 12 — Distributed Systems Fundamentals**
 
 - Status: in-progress
-- [x] Lesson 1 — Synchronous Calls, Queues and Asynchronous Work — learner-facing manuscript drafted (1616 words)
-- [x] Lesson 2 — Queues, Topics, Events and Streams — learner-facing manuscript drafted (1656 words)
-- [x] Lesson 3 — Delivery Semantics, Retries, Ordering and Dead Letters — learner-facing manuscript drafted (1723 words)
-- [x] Lesson 4 — Outbox, Sagas and Long-Running Workflows — learner-facing manuscript drafted (1633 words)
-- [x] Four dedicated topic-specific SVGs referenced by matching lessons
-- [x] Request/worker separation, pub/sub, retained streams, delivery semantics, idempotency, retry/DLQ, transactional outbox and saga compensation covered
-- [x] Official HTTP, Kafka and AWS primary references included
+- [x] Lesson 1 — Nodes, Networks and Partial Failure — learner-facing manuscript drafted (2462 words)
+- [x] Lesson 2 — Replication, Availability and Consistency Models — learner-facing manuscript drafted (2187 words)
+- [x] Lesson 3 — Time, Ordering, Causality and Leader Coordination — learner-facing manuscript drafted (2378 words)
+- [x] Lesson 4 — Network Partitions, CAP and Quorum Reasoning — learner-facing manuscript drafted (2172 words)
+- [x] Four dedicated SVGs referenced in matching lesson manuscripts
+- [x] Partial failure, replication consistency, causality/ordering, leader coordination, CAP and quorum reasoning covered
+- [x] Primary references include Lamport's original clocks paper, Google SRE, Cassandra documentation and Cambridge course material
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile visual inspection for Chapter 11 SVG assets
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 12 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
-- [ ] Mark completed only after all checks pass; publish only after live-site verification
+- [ ] Mark completed only after validation; publish only after live-site verification
 
 ## Previous chapters
 
