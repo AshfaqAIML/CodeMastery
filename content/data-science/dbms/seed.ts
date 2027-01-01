@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 52 lessons remain planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 51 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 35 completed manuscripts, three preserved original introductions and 52 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 36 completed manuscripts, three preserved original introductions and 51 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -504,16 +504,10 @@ const subject: any = {
           "title": "Column Stores, Gently",
           "summary": "Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 60,
           "order": 2,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/02-column-stores-gently.md",
-          "visual": {
-            "filename": "02-row-store-vs-column-store.svg",
-            "title": "The same records can be laid out by row or by column",
-            "description": "One panel groups fields record by record; another groups values column by column to illustrate projection and avoided reads."
-          }
+          "sourcePath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/02-column-stores-gently.md"
         },
         {
           "slug": "nosql-families-and-when-they-fit",
