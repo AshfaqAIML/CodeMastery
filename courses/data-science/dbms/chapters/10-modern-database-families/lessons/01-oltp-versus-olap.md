@@ -101,20 +101,28 @@ A checkout needs to reserve one unit and create an order. The following is a sim
 ```sql
 BEGIN;
 
-UPDATE inventory
-SET available_units = available_units - 1
-WHERE product_id = 42
-  AND available_units >= 1;
+WITH stock_reserved AS (
+    UPDATE inventory
+    SET available_units = available_units - 1
+    WHERE product_id = 42
+      AND available_units >= 1
+    RETURNING product_id
+),
+new_order AS (
+    INSERT INTO orders (customer_id)
+    SELECT 204
+    WHERE EXISTS (SELECT 1 FROM stock_reserved)
+    RETURNING order_id
+)
+INSERT INTO order_line (order_id, product_id, quantity)
+SELECT new_order.order_id, stock_reserved.product_id, 1
+FROM new_order
+CROSS JOIN stock_reserved
+RETURNING order_id, product_id, quantity;
 
--- Application checks the affected-row count.
--- If it is not exactly one, ROLLBACK: the item is unavailable.
-
-INSERT INTO orders (customer_id)
-VALUES (204)
-RETURNING order_id;
-
--- Use the returned order_id for the order_line row.
--- If any required step fails, ROLLBACK.
+-- The application checks the returned row count.
+-- Zero rows means no stock was reserved: ROLLBACK.
+-- One row means the reservation and order were created: COMMIT.
 
 COMMIT;
 ```
@@ -148,7 +156,28 @@ A typical OLAP workload has these characteristics:
 
 ### A small analytical example
 
-Assume the orders table is populated with completed transactions. A simple query can summarise the number and value of orders per month:
+For this separate reporting example, create a small analytical source table and load sample orders. It contains the dimensions and measure needed by the report:
+
+```sql
+CREATE TABLE sales_order (
+    order_id      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    created_at    timestamptz NOT NULL,
+    region        text NOT NULL,
+    category      text NOT NULL,
+    status        text NOT NULL,
+    total_amount  numeric(12, 2) NOT NULL CHECK (total_amount >= 0)
+);
+
+INSERT INTO sales_order (created_at, region, category, status, total_amount)
+VALUES
+    ('2026-01-10 10:00:00+00', 'North', 'Books', 'completed', 120.00),
+    ('2026-01-18 12:00:00+00', 'South', 'Games', 'completed', 250.00),
+    ('2026-02-02 09:00:00+00', 'North', 'Games', 'completed', 180.00),
+    ('2026-02-14 15:30:00+00', 'South', 'Books', 'cancelled', 90.00),
+    ('2026-02-20 11:15:00+00', 'North', 'Books', 'completed', 75.00);
+```
+
+The aggregation below returns a month-level summary. In this example, order value means the total of completed order amounts; a real business must define how refunds, discounts, tax and currency conversion are treated.
 
 ```sql
 SELECT
