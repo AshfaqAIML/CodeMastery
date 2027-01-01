@@ -1,3 +1,5 @@
+> **DBMS source-library note:** the canonical curriculum contains 22 chapters and 90 lessons. The deployed catalogue remains at its existing three introductory lessons until the content seed and SVG path are integrated and verified.
+
 # CodeMastery Course Catalog
 
 > The complete inventory of every course in this repository, cross-checked against
@@ -186,3 +188,6 @@ individual course seeds. Full list lives in the site API: `/api/paths`.
 3. **No per-course URLs.** The web app is a single-page app with in-memory navigation;
    subjects have no deep-link URLs. The deep-linkable reference for each course is the
    public API endpoint `/api/subjects/<slug>`.
+
+
+> **DBMS publication adapter staged:** 22 chapter modules / 90 lesson slots are described in `content/data-science/dbms/`. The subject remains `COMING_SOON`: 41 completed manuscripts are imported from canonical Markdown, three original introductions are preserved and 46 lesson pages remain planned. Do not run the seed until the read-only audit passes and the intended database is confirmed.

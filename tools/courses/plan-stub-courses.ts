@@ -28,13 +28,13 @@
 //     titles, published lessons present exactly once in relative order.
 //   - courses/ is .vercelignore-excluded -> zero deployment impact by design.
 // =============================================================================
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs"
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { subjectsPart1 } from "../../prisma/seed-subjects-1"
 import { subjectsPart2 } from "../../prisma/seed-subjects-2"
 import { subjectsPart3 } from "../../prisma/seed-subjects-3"
 import { subjectsPart4 } from "../../prisma/seed-subjects-4"
-import type { PlannedCourse, PlannedChapter } from "./curricula/types"
+import type { PlannedCourse, PlannedChapter, PlannedLesson } from "./curricula/types"
 import { artificialIntelligence } from "./curricula/artificial-intelligence"
 import { backendSystems } from "./curricula/backend-systems"
 import { cloudDevops } from "./curricula/cloud-devops"
@@ -122,6 +122,7 @@ function validateCourse(course: PlannedCourse, domain: string) {
   const seed = seedBySlug.get(course.slug)
   if (!seed) problems.push(`slug "${course.slug}" not found in prisma/seed-subjects-*.ts`)
   if (course.chapters.length === 0) problems.push("no chapters")
+  if (course.slug === "dbms" && course.chapters.length < 18) problems.push("DBMS requires at least 18 chapters")
   if (course.chapters.length > 25) problems.push(`${course.chapters.length} chapters exceeds the 25-chapter limit`)
   const seenTitles = new Set<string>()
   course.chapters.forEach((ch, i) => {
@@ -151,11 +152,11 @@ function validateCourse(course: PlannedCourse, domain: string) {
 // ---------- build the design model ----------
 type LessonModel = {
   no: number; title: string; scope: string; slug: string; file: string
-  published: boolean; seed?: SeedTutorial; chapterTitle: string
+  published: boolean; seed?: SeedTutorial; chapterTitle: string; spec: PlannedLesson
 }
 type ChapterModel = {
   no: number; title: string; slugDir: string; purpose: string; concepts: string[]
-  activities: string; difficulty: string; lessons: LessonModel[]; publishedCount: number
+  activities: string; difficulty: string; estimatedMinutes: number; objectives: string[]; lessons: LessonModel[]; publishedCount: number
 }
 type CourseModel = {
   slug: string; id: string; domain: string; name: string; tagline: string
@@ -178,13 +179,15 @@ function buildCourse(course: PlannedCourse, domain: string): CourseModel {
       return {
         no: li + 1, title: l.t, scope: l.s, slug: lslug,
         file: `lessons/${pad2(li + 1)}-${lslug}.md`,
-        published: !!seedT, seed: seedT, chapterTitle: ch.title,
+        published: !!seedT, seed: seedT, chapterTitle: ch.title, spec: l,
       }
     })
     return {
       no: ci + 1, title: ch.title, slugDir: `${pad2(ci + 1)}-${kebab(ch.title)}`,
       purpose: ch.purpose, concepts: ch.concepts, activities: ch.activities,
-      difficulty: difficultyFor(ci, course.chapters.length), lessons,
+      difficulty: ch.difficulty ?? difficultyFor(ci, course.chapters.length),
+      estimatedMinutes: ch.estimatedMinutes ?? lessons.length * 40 + 30,
+      objectives: ch.objectives ?? lessons.map((l) => l.scope), lessons,
       publishedCount: lessons.filter((l) => l.published).length,
     }
   })
@@ -307,137 +310,95 @@ function reportContent(courses: CourseModel[]): string {
 // ---------- Prompt 04: chapter planning file ----------
 function chapterFile(c: CourseModel, ch: ChapterModel): string {
   const L: string[] = []
-  const mixed = ch.publishedCount > 0 && ch.publishedCount < ch.lessons.length
-  const status = ch.publishedCount === ch.lessons.length ? "in-progress" : ch.publishedCount > 0 ? "in-progress" : "planned"
+  const status = ch.publishedCount > 0 ? "in-progress" : "planned"
   L.push("---")
-  L.push(`chapter_id: ${c.id}-CH${pad2(ch.no)}`)
-  L.push(`chapter_number: ${ch.no}`)
-  L.push(`title: "${ch.title}"`)
-  L.push(`course_id: ${c.id}`)
-  L.push(`status: ${status}`)
-  L.push(`difficulty: "${ch.difficulty}"`)
-  L.push(`order: ${ch.no}`)
-  L.push("---")
-  L.push("")
-  L.push(`# Chapter ${ch.no} — ${ch.title}`)
-  L.push("")
-  L.push("## Chapter Overview")
-  L.push("")
-  L.push(ch.purpose)
-  L.push("")
-  L.push("## Why This Chapter Matters")
-  L.push("")
+  L.push("chapter_id: " + c.id + "-CH" + pad2(ch.no))
+  L.push("chapter_number: " + ch.no)
+  L.push('title: "' + ch.title.replace(/"/g, '\\"') + '"')
+  L.push("course_id: " + c.id)
+  L.push("status: " + status)
+  L.push('difficulty: "' + ch.difficulty + '"')
+  L.push("estimated_minutes: " + ch.estimatedMinutes)
+  L.push("order: " + ch.no)
+  L.push("---", "", "# Chapter " + ch.no + " — " + ch.title, "")
+  L.push("## Chapter Overview", "", ch.purpose, "")
+  L.push("## Why This Chapter Matters", "")
   const prev = ch.no > 1 ? c.chapters[ch.no - 2] : null
-  if (prev) L.push(`This chapter builds directly on ${prev.title} (Chapter ${prev.no}). ${ch.purpose} Later chapters assume everything taught here.`)
-  else L.push(`${ch.purpose} Everything else in ${c.name} builds on the foundations laid here.`)
-  L.push("")
-  L.push("## Learning Objectives")
-  L.push("")
-  L.push("By the end of this chapter, learners should be able to:")
-  for (const l of ch.lessons) L.push(`- ${l.scope}`)
-  L.push("")
-  L.push("## Prerequisites")
-  L.push("")
-  if (prev) L.push(`Chapter ${prev.no} (${prev.title}). Each lesson below states its own starting point.`)
-  else L.push(`${c.prereq} Each lesson below states its own starting point.`)
-  L.push("")
-  L.push("## Chapter Concepts")
-  L.push("")
-  ch.concepts.forEach((k, i) => L.push(`${i + 1}. ${k}`))
-  L.push("")
-  L.push("## Lessons")
-  L.push("")
-  ch.lessons.forEach((l, i) => {
-    const ref = `[${l.title}](./lessons/${pad2(i + 1)}-${l.slug}.md)`
-    L.push(`${i + 1}. ${ref}${l.published ? " — **published** (intro lesson live on the website, content preserved)" : " — status: planned"}`)
-  })
-  L.push("")
-  L.push("## Practical Activities")
-  L.push("")
-  L.push(ch.activities)
-  L.push("")
-  L.push("## Knowledge Check")
-  L.push("")
-  L.push("A learner has mastered this chapter when they can:")
-  for (const l of ch.lessons.slice(0, 4)) L.push(`- ${asCheck(l.scope)}`)
-  L.push("")
-  L.push("## Key Takeaways")
-  L.push("")
-  for (const k of ch.concepts.slice(0, 4)) L.push(`- ${k} — taught, practised and checked in this chapter.`)
-  L.push("")
-  L.push("## Further Reading")
-  L.push("")
-  for (const r of c.resources) L.push(`- ${r}`)
+  L.push(prev ? "This chapter builds on " + prev.title + " (Chapter " + prev.no + "). " + ch.purpose : ch.purpose)
+  L.push("", "## Estimated Learning Time", "", ch.estimatedMinutes + " minutes including guided learning, worked examples, practical work and assessment.", "")
+  L.push("## Learning Objectives", "", "By the end of this chapter, learners should be able to:")
+  for (const objective of ch.objectives) L.push("- " + objective)
+  L.push("", "## Prerequisites", "", prev ? "Chapter " + prev.no + " (" + prev.title + "). Review relevant earlier concepts before use." : c.prereq, "")
+  L.push("## Chapter Concepts", "")
+  ch.concepts.forEach((concept, i) => L.push((i + 1) + ". " + concept))
+  L.push("", "## Lesson Architecture", "")
+  for (const l of ch.lessons) {
+    const spec = l.spec
+    L.push("### Lesson " + ch.no + "." + l.no + " — " + l.title, "")
+    L.push("**Summary:** " + (spec.summary ?? l.scope), "")
+    if (spec.objectives?.length) { L.push("**Learning objectives:**"); for (const x of spec.objectives) L.push("- " + x); L.push("") }
+    if (spec.concepts?.length) { L.push("**Concept coverage:**"); for (const x of spec.concepts) L.push("- " + x); L.push("") }
+    if (spec.teachingSteps?.length) { L.push("**Teaching sequence:**"); spec.teachingSteps.forEach((x, i) => L.push((i + 1) + ". " + x)); L.push("") }
+    if (spec.workedExample) L.push("**Worked example:** " + spec.workedExample, "")
+    if (spec.practicalExercise) L.push("**Practical exercise:** " + spec.practicalExercise, "")
+    if (spec.commonMistakes?.length) { L.push("**Common mistakes:**"); for (const x of spec.commonMistakes) L.push("- " + x); L.push("") }
+    if (spec.assessment?.length) { L.push("**Assessment:**"); for (const x of spec.assessment) L.push("- " + x); L.push("") }
+    if (spec.expectedOutcome) L.push("**Expected outcome:** " + spec.expectedOutcome, "")
+    if (spec.visual) L.push("**SVG:** assets/svg/" + spec.visual.filename + " — " + spec.visual.description, "")
+    L.push("**Status:** " + (l.published ? "published" : "planned"), "")
+  }
+  L.push("## Practical Activities", "", ch.activities, "")
+  L.push("## Chapter Assessment", "", "Assess every lesson objective through concept checks, a worked scenario, a practical task and an explanation of the selected design or operational trade-off.", "")
+  L.push("## Visual Asset Index", "", "| Lesson | SVG filename | Visual purpose |", "|---|---|---|")
+  for (const l of ch.lessons) if (l.spec.visual) L.push("| " + l.title + " | " + l.spec.visual.filename + " | " + l.spec.visual.description + " |")
+  L.push("", "## Further Reading", "")
+  for (const resource of c.resources) L.push("- " + resource)
   L.push("")
   return L.join("\n")
 }
 
 // ---------- Prompt 04: lesson planning file ----------
 function plannedLessonFile(c: CourseModel, ch: ChapterModel, l: LessonModel): string {
-  const prev = l.no > 1 ? ch.lessons[l.no - 2] : null
-  const next = l.no < ch.lessons.length ? ch.lessons[l.no] : null
+  const spec = l.spec
   const L: string[] = []
   L.push("---")
-  L.push(`lesson_id: ${c.id}-CH${pad2(ch.no)}-L${pad2(l.no)}`)
-  L.push(`title: "${l.title}"`)
-  L.push(`chapter_id: ${c.id}-CH${pad2(ch.no)}`)
-  L.push(`course_id: ${c.id}`)
+  L.push("lesson_id: " + c.id + "-CH" + pad2(ch.no) + "-L" + pad2(l.no))
+  L.push('title: "' + l.title.replace(/"/g, '\\"') + '"')
+  L.push("chapter_id: " + c.id + "-CH" + pad2(ch.no))
+  L.push("course_id: " + c.id)
   L.push("status: planned")
-  L.push(`order: ${l.no}`)
-  L.push("---")
-  L.push("")
-  L.push(`# ${l.title}`)
-  L.push("")
-  L.push("## Lesson Overview")
-  L.push("")
-  L.push(`Planned lesson ${l.no} of ${ch.lessons.length} in Chapter ${ch.no} (${ch.title}) of ${c.name}. ${l.scope}`)
-  L.push("")
-  L.push("## Learning Objectives")
-  L.push("")
-  L.push("By the end of this lesson, learners should be able to:")
-  L.push(`- ${l.scope}`)
-  L.push("- Connect this lesson's topic to what came before, in simple, everyday language.")
-  L.push("")
-  L.push("## Concepts to Be Explained")
-  L.push("")
-  const conceptStart = Math.max(0, Math.min(ch.concepts.length - 1, l.no - 2))
-  const lessonConcepts = [ch.concepts[conceptStart], ...ch.concepts.slice(0, 2)].filter(
-    (v, i, a) => v && a.indexOf(v) === i
-  )
-  for (const k of lessonConcepts) L.push(`- ${k} — define it on first use, in plain language, before using it further.`)
-  L.push("- Every technical term introduced in this lesson must be explained with an everyday analogy before it is used.")
-  L.push("")
-  L.push("## Teaching Sequence")
-  L.push("")
-  L.push(`1. Open by connecting to ${prev ? `the previous lesson (${prev.title})` : "the learner's everyday experience"}: why today's topic matters.`)
-  L.push(`2. Introduce ${ch.concepts[conceptStart] ?? l.title} step by step with a concrete, everyday analogy.`)
-  L.push(`3. Work through a complete worked example, one small step at a time.`)
-  L.push(`4. Show a second example that varies the conditions so the learner sees the idea, not just the instance.`)
-  L.push(`5. Practise: the learner completes the exercise below before reading any answer guidance.`)
-  L.push(`6. Close with the knowledge check and the expected outcome.`)
-  L.push("")
-  L.push("## Examples and Demonstrations")
-  L.push("")
-  L.push(ch.activities)
-  L.push(` Demonstrations for this lesson focus on: ${l.scope.replace(/\.$/, "")}.`)
-  L.push(" Where a diagram would materially help (flow, structure or process), create an original SVG next to this file and embed it with descriptive alt text.")
-  L.push("")
-  L.push("## Practical Exercise")
-  L.push("")
-  L.push(`Work through a small, realistic example until you can ${l.scope.trim().replace(/\.$/, "")[0].toLowerCase() + l.scope.trim().replace(/\.$/, "").slice(1)} — then repeat it once from scratch, without help. ${next ? `Completing it prepares the learner for the next lesson (${next.title}).` : ""}`.trim())
-  L.push("")
-  L.push("## Knowledge Check")
-  L.push("")
-  L.push(`- ${asCheck(l.scope)}`)
-  L.push(`- Restate ${ch.concepts[conceptStart] ?? ch.title} in one sentence a total beginner would understand.`)
-  L.push("")
-  L.push("## Expected Learning Outcome")
-  L.push("")
-  L.push(`After this lesson the learner can ${l.scope.replace(/\.$/, "").toLowerCase()}, and is ready for ${next ? next.title : "the chapter's knowledge check and the next chapter"}.`)
-  L.push("")
-  L.push("## References")
-  L.push("")
-  for (const r of c.resources) L.push(`- ${r}`)
+  L.push('difficulty: "' + ch.difficulty + '"')
+  L.push("estimated_minutes: 40")
+  L.push("order: " + l.no)
+  L.push("---", "", "# " + l.title, "")
+  L.push("## Lesson Overview", "", spec.summary ?? l.scope, "")
+  L.push("## Why This Lesson Matters", "", l.scope, "")
+  L.push("## Learning Objectives", "", "By the end of this lesson, learners should be able to:")
+  for (const x of (spec.objectives ?? [l.scope])) L.push("- " + x)
+  L.push("", "## Prerequisites", "", "Complete the preceding lesson in this chapter. Review relevant earlier ideas before using them; define every new technical term in plain language.", "")
+  L.push("## Concepts to Be Explained", "")
+  for (const x of (spec.concepts ?? ch.concepts)) L.push("- " + x)
+  L.push("", "## Step-by-Step Teaching Sequence", "")
+  const steps = spec.teachingSteps ?? ["Introduce the practical problem.", "Define new terminology.", "Trace the mechanism with a small example.", "Work through intermediate states.", "Compare a safe approach with a common mistake.", "Complete and verify the practical task."]
+  steps.forEach((x, i) => L.push((i + 1) + ". " + x))
+  L.push("", "## Worked Example and Demonstration", "", spec.workedExample ?? (ch.activities + " Focus on: " + l.scope), "")
+  L.push("Show the starting state, assumptions, intermediate work and expected output. SQL examples must be complete and runnable.")
+  if (spec.visual) {
+    L.push("", "## Topic-Specific Visual Explanation", "")
+    L.push("![" + spec.visual.title + "](../assets/svg/" + spec.visual.filename + ")")
+    L.push("", "**Figure:** " + spec.visual.description)
+    L.push("Explain every label and the mechanism represented. The image supports rather than replaces the written teaching.")
+  }
+  L.push("", "## Practical Exercise", "", spec.practicalExercise ?? ch.activities, "")
+  L.push("## Common Mistakes and Misconceptions", "")
+  for (const x of (spec.commonMistakes ?? ["Applying a rule without checking its assumptions.", "Ignoring integrity, concurrency or operational trade-offs."])) L.push("- " + x)
+  L.push("", "## Knowledge Check and Assessment", "")
+  for (const x of (spec.assessment ?? ["Explain the central rule.", "Apply it to a changed scenario.", "Identify one failure mode and how to test it."])) L.push("- " + x)
+  L.push("", "## Expected Learning Outcome", "", spec.expectedOutcome ?? l.scope, "")
+  L.push("## Key Terminology", "")
+  for (const x of (spec.concepts ?? ch.concepts)) L.push("- " + x)
+  L.push("", "## References", "")
+  for (const r of c.resources) L.push("- " + r)
   L.push("")
   return L.join("\n")
 }
@@ -489,91 +450,62 @@ function publishedLessonFile(c: CourseModel, ch: ChapterModel, l: LessonModel): 
 // ---------- Prompt 05 Part A: chapter_outline.md ----------
 function outlineFile(c: CourseModel): string {
   const L: string[] = []
-  L.push(`# ${c.name} — Chapter Outline`)
-  L.push("")
-  L.push(`> Course ID \`${c.id}\` · domain \`${c.domain}\` · ${c.chapters.length} chapters · ${c.totalLessons} lessons (${c.publishedLessonCount} published).`)
-  L.push(`> This outline is the definitive syllabus and chapter-generation specification for the course.`)
-  L.push("")
-  L.push("## Course Overview")
-  L.push("")
-  L.push(`${c.description} ${c.tagline} The course is designed as a complete beginner-to-competency journey: ${c.chapters.map((ch) => ch.title).join(" → ")}.`)
-  L.push("")
-  L.push("## Target Audience")
-  L.push("")
-  L.push(c.audience)
-  L.push("")
-  L.push("## Learning Philosophy")
-  L.push("")
-  L.push("Concepts progress from the easiest to the most advanced. Every lesson opens with why the topic matters, teaches it with an everyday analogy and a worked example, then checks understanding with an exercise and a knowledge check before moving on. Technical accuracy is never sacrificed for simplicity, and no term is used before it has been explained.")
-  L.push("")
-  L.push("## Prerequisites")
-  L.push("")
-  L.push(c.prereq)
-  L.push("")
-  L.push("## Learning Outcomes")
-  L.push("")
-  L.push("Learners who complete the course will be able to:")
-  for (const o of c.outcomes) L.push(`- ${o}`)
-  L.push("")
-  L.push("## Complete Chapter Index")
-  L.push("")
+  L.push("# " + c.name + " — Chapter Outline", "")
+  L.push("> Course ID " + c.id + " · domain " + c.domain + " · " + c.chapters.length + " chapters · " + c.totalLessons + " lessons (" + c.publishedLessonCount + " published).")
+  L.push("> This is the authoritative syllabus and detailed lesson-generation specification.", "")
+  L.push("## Course Overview", "", c.description + " " + c.tagline, "")
+  L.push("## Target Audience", "", c.audience, "")
+  L.push("## Learning Philosophy", "", "Every lesson contains measurable objectives, concepts, a step-by-step teaching sequence, a worked example, practical work, common mistakes and assessment. Visuals explain individual concepts and never replace written instruction.", "")
+  L.push("## Prerequisites", "", c.prereq, "")
+  L.push("## Learning Outcomes", "", "Learners who complete the course will be able to:")
+  for (const outcome of c.outcomes) L.push("- " + outcome)
+  L.push("", "## Complete Chapter Index", "")
   c.chapters.forEach((ch, i) => {
-    L.push(`### Chapter ${ch.no} — ${ch.title}`)
-    L.push("")
-    L.push(`- **Directory:** \`chapters/${ch.slugDir}\``)
-    L.push(`- **Purpose:** ${ch.purpose}`)
-    L.push(`- **Learning objectives:**`)
-    for (const l of ch.lessons.slice(0, 4)) L.push(`  - ${l.scope}`)
-    if (ch.lessons.length > 4) L.push(`  - …plus ${ch.lessons.length - 4} more lesson objectives recorded in the chapter file.`)
-    L.push(`- **Concepts:** ${ch.concepts.join("; ")}.`)
-    L.push(`- **Lessons:**`)
-    ch.lessons.forEach((l, j) => L.push(`  - ${j + 1}. ${l.title}${l.published ? " *(published)*" : " *(planned)*"}`))
-    L.push(`- **Practical work:** ${ch.activities}`)
-    L.push(`- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.`)
-    L.push(`- **Dependencies:** ${i === 0 ? "none (course start)" : `Chapter ${c.chapters[i - 1].no} (${c.chapters[i - 1].title})`}`)
-    L.push(`- **Expected competencies:** ${asCheck(ch.lessons[0].scope)}`)
+    L.push("### Chapter " + ch.no + " — " + ch.title, "")
+    L.push("- **Directory:** chapters/" + ch.slugDir)
+    L.push("- **Difficulty / estimated time:** " + ch.difficulty + "; " + ch.estimatedMinutes + " minutes.")
+    L.push("- **Purpose:** " + ch.purpose)
+    L.push("- **Learning objectives:**")
+    for (const objective of ch.objectives) L.push("  - " + objective)
+    L.push("- **Concepts:** " + ch.concepts.join("; "))
+    L.push("- **Lessons:**")
+    for (const l of ch.lessons) {
+      const spec = l.spec
+      L.push("  - **" + l.no + ". " + l.title + "** — " + (spec.summary ?? l.scope) + (l.published ? " (published)" : " (planned)"))
+      for (const objective of (spec.objectives ?? [])) L.push("    - Objective: " + objective)
+      for (const concept of (spec.concepts ?? [])) L.push("    - Concept: " + concept)
+      for (const step of (spec.teachingSteps ?? [])) L.push("    - Teaching step: " + step)
+      if (spec.workedExample) L.push("    - Worked example: " + spec.workedExample)
+      if (spec.practicalExercise) L.push("    - Practical exercise: " + spec.practicalExercise)
+      if (spec.visual) L.push("    - SVG: " + spec.visual.filename + " — " + spec.visual.description)
+    }
+    L.push("- **Practical work:** " + ch.activities)
+    L.push("- **Assessment:** lesson checks plus a chapter scenario and practical competency task.")
+    L.push("- **Dependencies:** " + (i === 0 ? "none (course start)" : "Chapter " + (ch.no - 1) + " (" + c.chapters[i - 1].title + ")"))
+    L.push("- **Visual asset index:**")
+    L.push("| Lesson | SVG filename | Visual purpose |")
+    L.push("|---|---|---|")
+    for (const l of ch.lessons) if (l.spec.visual) L.push("| " + l.title + " | " + l.spec.visual.filename + " | " + l.spec.visual.description + " |")
     L.push("")
   })
-  L.push("## Course Progression Map")
-  L.push("")
-  L.push("```text")
-  L.push("START")
-  c.chapters.forEach((ch, i) => { L.push(`  ↓ ${i + 1}. ${ch.title}`) })
-  L.push("END (consolidated assessment)")
-  L.push("```")
-  L.push("")
-  L.push("## Practical Work")
-  L.push("")
-  L.push("Every chapter carries hands-on work (recorded in its chapter file):")
-  for (const ch of c.chapters) L.push(`- Chapter ${ch.no}: ${ch.activities.replace(/\.$/, "")}.`)
-  L.push("")
-  L.push("## Assessment Framework")
-  L.push("")
-  L.push("Assessment is continuous and layered: (1) every lesson ends with an exercise and a knowledge check; (2) every chapter ends with a consolidated knowledge check across its lessons; (3) the final chapter runs a consolidated course assessment that samples every chapter. A chapter is mastered when a learner can explain its concepts in their own words and pass its checks without notes.")
-  L.push("")
-  L.push("## Glossary Requirements")
-  L.push("")
-  L.push(`Important ${c.name} terminology (for example: ${c.chapters.flatMap((ch) => ch.concepts).slice(0, 8).join(", ")}) must be defined in simple language on first use. Every chapter ends with a key-terminology list; future chapter generation must keep that rule.`)
-  L.push("")
-  L.push("## Learning Resources")
-  L.push("")
-  for (const r of c.resources) L.push(`- ${r}`)
-  L.push("- The course manuscripts themselves (`chapters/…/lessons/*.md`) — the primary, authoritative source.")
-  L.push("")
-  L.push("## Scope Boundaries")
-  L.push("")
-  L.push(c.scopeNote || `This course teaches ${c.name} as scoped in this outline. Related-but-different subjects live in their own courses elsewhere in the library (see the domain README at \`../../README.md\` and the master catalog at \`docs/COURSE_CATALOG.md\`) — do not duplicate their material here.`)
-  L.push("")
-  L.push("## Chapter Completion Checklist")
-  L.push("")
-  L.push("A chapter is complete when:")
-  L.push("- its chapter file and every lesson file exist, and no lesson is a placeholder;")
-  L.push("- lesson numbering is sequential and matches this outline;")
-  L.push("- every planned lesson has been fully written (explanations, analogies, worked examples, exercises with answer guidance, common mistakes, summary, key terminology, assessment) and its `status` frontmatter moved to `completed`;")
-  L.push("- published lessons (if any) keep their content intact and their `published` status;")
-  L.push("- the chapter file's status is updated and its lesson list reflects reality.")
-  L.push("")
-  L.push(`> Chapter count: **${c.chapters.length}** (programme limit is 25 — ${c.chapters.length <= 25 ? "within limit" : "EXCEEDED"}).`)
+  L.push("## Course Progression Map", "", "Sequence:")
+  c.chapters.forEach(ch => L.push("Chapter " + ch.no + ": " + ch.title))
+  L.push("End — capstone and consolidated assessment.", "")
+  L.push("## Practical Work", "", "Every chapter includes reproducible work linked to its objectives:")
+  for (const ch of c.chapters) L.push("- Chapter " + ch.no + ": " + ch.activities)
+  L.push("", "## Assessment Framework", "", "Lesson checks assess explanation and application; chapter assessments combine concepts, scenarios and practical evidence; the capstone integrates design, integrity, workload, security, backup and performance; the final assessment combines written reasoning and a practical case.", "")
+  L.push("## Visual Learning Framework", "", "Every visualisable planned lesson has an original topic-specific SVG under its chapter assets/svg directory and a link from the exact lesson. Diagrams include accessible titles and descriptions, responsive viewBoxes, readable labels, descriptive filenames and captions.", "")
+  L.push("## Learning Resources", "")
+  for (const resource of c.resources) L.push("- " + resource)
+  L.push("", "## Scope Boundaries", "", c.scopeNote, "")
+  L.push("## Chapter Completion Checklist", "")
+  L.push("- DBMS contains 18–25 meaningful chapters.")
+  L.push("- Every chapter contains 4–8 purposeful lessons.")
+  L.push("- Each lesson includes objectives, concepts, teaching sequence, worked example, practical exercise, common mistakes, assessment and expected outcome.")
+  L.push("- Every planned lesson with a visual concept has an original SVG and exact lesson reference.")
+  L.push("- Completed and published manuscripts are preserved.")
+  L.push("- Planned files remain planned until full learner-facing manuscripts are written and reviewed.")
+  L.push("- A lesson is not marked published until it is verified live.")
   L.push("")
   return L.join("\n")
 }
@@ -612,6 +544,7 @@ function readmeFile(c: CourseModel): string {
   L.push("| `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |")
   L.push("| `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, activities, knowledge check. |")
   L.push("| `chapters/NN-…/lessons/NN-….md` | Lesson files — published lessons hold their live content verbatim; planned lessons hold the generation spec. |")
+  L.push("| `chapters/NN-…/assets/svg/` | Original topic-specific SVG diagrams linked from their lessons. |
   L.push("")
   L.push("## Current State and How to Continue")
   L.push("")
@@ -620,6 +553,9 @@ function readmeFile(c: CourseModel): string {
   L.push("## Chapter-Generation Instructions")
   L.push("")
   L.push("Any future agent generating a chapter of this course **must**:")
+  if (c.slug === "dbms") L.push("- keep the programme between 18 and 25 meaningful chapters, with 4–8 lessons per chapter;")
+  if (c.slug === "dbms") L.push("- create one original, topic-specific SVG for each visualisable lesson and link it from the exact lesson;")
+  if (c.slug === "dbms") L.push("- preserve completed and published manuscripts verbatim;
   L.push("1. Read this README completely.")
   L.push("2. Read `chapter_outline.md` — the approved syllabus and chapter order.")
   L.push("3. Inspect the preceding chapter and its lessons before writing new material.")
@@ -712,22 +648,88 @@ function libraryReadme(): string {
 }
 
 // ---------- generation ----------
+function renderPlannedSvg(v: NonNullable<LessonModel["spec"]["visual"]>): string {
+  const esc = (s: string) => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")
+  const lines = (s: string) => {
+    const out: string[] = []; let line = ""
+    for (const word of s.split(/\s+/)) {
+      const next = (line + " " + word).trim()
+      if (next.length > 24 && line) { out.push(line); line = word } else line = next
+    }
+    if (line) out.push(line)
+    return out.slice(0,3)
+  }
+  const label = (x:number,y:number,s:string,size=18) => '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" class="label">'+lines(s).map((t,i)=>'<tspan x="'+x+'" dy="'+(i?24:0)+'">'+esc(t)+'</tspan>').join("")+'</text>'
+  const arrow = (x1:number,y1:number,x2:number,y2:number) => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="arrow"/>'
+  const a=v.labels.slice(0,4), b=(v.secondaryLabels??[]).slice(0,4); let body=""
+  if(v.kind==="comparison"){
+    body='<rect x="55" y="160" width="520" height="455" rx="22" class="panel"/><rect x="625" y="160" width="520" height="455" rx="22" class="panel alt"/>'
+    a.forEach((s,i)=>{let y=245+i*82;body+='<rect x="100" y="'+y+'" width="430" height="58" rx="12" class="node"/>'+label(315,y+36,s)})
+    b.forEach((s,i)=>{let y=245+i*82;body+='<rect x="670" y="'+y+'" width="430" height="58" rx="12" class="node altNode"/>'+label(885,y+36,s)})
+  }else if(v.kind==="table"){
+    const w=1030/Math.max(a.length,1)
+    a.forEach((s,i)=>{let x=85+i*w;body+='<rect x="'+x+'" y="195" width="'+(w-4)+'" height="64" rx="8" class="head"/>'+label(x+(w-4)/2,234,s,16)})
+    b.forEach((row,j)=>row.split("|").forEach((s,i)=>{let x=85+i*w;body+='<rect x="'+x+'" y="'+(270+j*72)+'" width="'+(w-4)+'" height="58" rx="8" class="cell"/>'+label(x+(w-4)/2,307+j*72,s,15)}))
+  }else if(v.kind==="graph"){
+    const p=[[165,315],[450,230],[750,315],[1035,230]]
+    ;(v.edges??["0-1","1-2","2-3"]).forEach(e=>{const q=e.split("-").map(Number);if(p[q[0]]&&p[q[1]])body+=arrow(p[q[0]][0]+90,p[q[0]][1],p[q[1]][0]-90,p[q[1]][1])})
+    a.forEach((s,i)=>{let q=p[i];body+='<rect x="'+(q[0]-95)+'" y="'+(q[1]-48)+'" width="190" height="96" rx="17" class="node"/>'+label(q[0],q[1]+7,s,17)})
+  }else if(v.kind==="timeline"||v.kind==="cycle"){
+    body='<line x1="120" y1="360" x2="1080" y2="360" class="timeline"/>'
+    a.forEach((s,i)=>{let x=150+i*300,y=i%2?430:185;body+='<circle cx="'+x+'" cy="360" r="22" class="dot"/><rect x="'+(x-110)+'" y="'+y+'" width="220" height="112" rx="14" class="panel"/>'+label(x,y+54,s,17)})
+  }else if(v.kind==="matrix"){
+    const p=[[75,185],[625,185],[75,415],[625,415]]
+    a.forEach((s,i)=>{let q=p[i];body+='<rect x="'+q[0]+'" y="'+q[1]+'" width="500" height="170" rx="18" class="panel"/>'+label(q[0]+250,q[1]+70,s,19);if(b[i])body+=label(q[0]+250,q[1]+115,b[i],15)})
+  }else if(v.kind==="decision"){
+    body='<polygon points="600,170 825,325 600,480 375,325" class="decision"/>'+label(600,315,a[0]??"Decision",22)+arrow(375,325,225,520)+arrow(825,325,975,520)
+    body+='<rect x="55" y="520" width="340" height="78" rx="14" class="node"/>'+label(225,567,a[1]??"Yes")
+    body+='<rect x="805" y="520" width="340" height="78" rx="14" class="node altNode"/>'+label(975,567,a[2]??"No")
+  }else if(v.kind==="layers"||v.kind==="architecture"||v.kind==="hierarchy"){
+    a.forEach((s,i)=>{let y=155+i*94;body+='<rect x="160" y="'+y+'" width="880" height="68" rx="14" class="node"/>'+label(600,y+42,s,18);if(i<a.length-1)body+=arrow(600,y+68,600,y+90)})
+  }else{
+    const xs=[55,345,635,925]
+    a.forEach((s,i)=>{body+='<rect x="'+xs[i]+'" y="275" width="220" height="145" rx="18" class="node"/>'+label(xs[i]+110,340,s,18);if(i<a.length-1)body+=arrow(xs[i]+220,345,xs[i+1]-8,345)})
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">'+esc(v.title)+'</title><desc id="svg-desc">'+esc(v.description)+'</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">'+esc(v.title)+'</text><text x="65" y="110" class="label" font-size="17">'+esc(v.caption??"Topic-specific visual explanation")+'</text>'+body+'</svg>'
+}
+
 function generate(courses: CourseModel[]) {
+  // Additive by default. Never delete course directories or overwrite finished manuscripts.
+  const refreshPlans = process.argv.includes("--refresh-plans")
+  const refreshDocs = process.argv.includes("--refresh-docs")
   for (const c of courses) {
     const dir = join(COURSES_DIR, c.domain, c.slug)
-    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(dir, { recursive: true })
     for (const ch of c.chapters) {
       const chDir = join(dir, "chapters", ch.slugDir)
       mkdirSync(join(chDir, "lessons"), { recursive: true })
-      writeFileSync(join(chDir, `${ch.slugDir}.md`), chapterFile(c, ch))
-      for (const l of ch.lessons)
-        writeFileSync(join(chDir, "lessons", `${pad2(l.no)}-${l.slug}.md`),
-          l.published ? publishedLessonFile(c, ch, l) : plannedLessonFile(c, ch, l))
+      const chapterPath = join(chDir, ch.slugDir + ".md")
+      const chapterText = existsSync(chapterPath) ? readFileSync(chapterPath, "utf8") : ""
+      const chapterStatus = chapterText.match(/^status:\s*([a-z-]+)/m)?.[1]
+      if (!existsSync(chapterPath) || (refreshPlans && chapterStatus === "planned")) writeFileSync(chapterPath, chapterFile(c, ch))
+      for (const l of ch.lessons) {
+        const lessonPath = join(chDir, "lessons", pad2(l.no) + "-" + l.slug + ".md")
+        const current = existsSync(lessonPath) ? readFileSync(lessonPath, "utf8") : ""
+        const currentStatus = current.match(/^status:\s*([a-z-]+)/m)?.[1]
+        if (!existsSync(lessonPath) || (refreshPlans && currentStatus === "planned")) {
+          writeFileSync(lessonPath, l.published ? publishedLessonFile(c, ch, l) : plannedLessonFile(c, ch, l))
+        }
+        if (l.spec.visual) {
+          const assetDir = join(chDir, "assets", "svg")
+          const assetPath = join(assetDir, l.spec.visual.filename)
+          if (!existsSync(assetPath)) {
+            mkdirSync(assetDir, { recursive: true })
+            writeFileSync(assetPath, renderPlannedSvg(l.spec.visual))
+          }
+        }
+      }
     }
-    writeFileSync(join(dir, "README.md"), readmeFile(c))
-    writeFileSync(join(dir, "chapter_outline.md"), outlineFile(c))
-    console.log(`generated ${c.domain}/${c.slug}: ${c.chapters.length} chapters, ${c.totalLessons} lessons (${c.publishedLessonCount} published)`)
+    const readmePath = join(dir, "README.md"), outlinePath = join(dir, "chapter_outline.md")
+    if (!existsSync(readmePath) || refreshDocs) writeFileSync(readmePath, readmeFile(c))
+    if (!existsSync(outlinePath) || refreshDocs) writeFileSync(outlinePath, outlineFile(c))
+    console.log("generated safely " + c.domain + "/" + c.slug + ": " + c.chapters.length + " chapters, " + c.totalLessons + " lessons")
   }
+}
   // domain READMEs (all domains touched by the generated set)
   for (const [domain, list] of Object.entries(DOMAIN_DATA)) {
     if (!courses.some((c) => c.domain === domain)) continue
@@ -746,6 +748,8 @@ function verify(courses: CourseModel[]): number {
     if (!existsSync(join(dir, "README.md"))) problems.push("README missing")
     if (!existsSync(join(dir, "chapter_outline.md"))) problems.push("outline missing")
     if (c.chapters.length > 25) problems.push("chapter limit exceeded")
+    if (c.slug === "dbms" && (c.chapters.length < 18 || c.chapters.length > 25)) problems.push("DBMS must contain 18–25 chapters")
+    if (c.slug === "dbms" && c.chapters.some((ch) => ch.lessons.length < 4 || ch.lessons.length > 8)) problems.push("DBMS chapters must contain 4–8 lessons")
     let files = 0, empty = 0
     for (const ch of c.chapters) {
       const chDir = join(dir, "chapters", ch.slugDir)
@@ -760,7 +764,18 @@ function verify(courses: CourseModel[]): number {
         const txt = readFileSync(lf, "utf8")
         if (txt.trim().length < (l.published ? 300 : 400)) { problems.push(`lesson too small: ${l.title}`); empty++ }
         if (l.published && txt.includes("status: planned")) problems.push(`published lesson marked planned: ${l.title}`)
-        if (!l.published && !txt.includes("status: planned")) problems.push(`planned lesson not marked: ${l.title}`)
+        if (l.spec.visual) {
+          const asset = join(chDir, "assets", "svg", l.spec.visual.filename)
+          if (!existsSync(asset)) problems.push("SVG missing for " + l.title + ": " + l.spec.visual.filename)
+          else {
+            const svg = readFileSync(asset, "utf8")
+            if (!/viewBox=/.test(svg) || !/<title/.test(svg) || !/<desc/.test(svg) || !/aria-labelledby/.test(svg)) problems.push("SVG accessibility/viewBox missing: " + l.spec.visual.filename)
+            if (!txt.includes(l.spec.visual.filename)) problems.push("lesson does not reference SVG: " + l.title)
+          }
+        }
+        const lessonStatus = txt.match(/^status:\s*([a-z-]+)/m)?.[1]
+        if (l.published && lessonStatus !== "published") problems.push(`published lesson status changed: ${l.title}`)
+        if (!l.published && !["planned", "completed", "in-progress", "review"].includes(lessonStatus ?? "")) problems.push(`lesson has invalid status: ${l.title}`)
         if (!txt.includes(`title: "${l.title.replace(/"/g, '\\"').replace(/&/g, "&")}"`)) { /* tolerate quoting */ }
       }
     }

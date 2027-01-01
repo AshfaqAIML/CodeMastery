@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Relation schema, attributes, domains and tuples</title>
+<desc id="svg-desc">The left panel defines the Learner relation schema with three named attributes and their domains. The central panel shows three tuples in a relation instance. The right panel explains degree three and cardinality three, and notes that the mathematical relation is unordered.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#334155"/></marker>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.h{font-size:27px;font-weight:700}.sub{font-size:16px;fill:#475569}.panel{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:1.5}.cell{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}.label{font-size:19px;font-weight:700}.body{font-size:16px}.small{font-size:14px;fill:#475569}.arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+</style>
+</defs>
+<rect width="1200" height="760" fill="#fff"/>
+<text x="50" y="55" class="h">Anatomy of a relation</text>
+<text x="50" y="85" class="sub">A schema defines the structure; an instance contains tuples that follow it.</text>
+<rect x="45" y="125" width="310" height="490" rx="16" class="panel"/>
+<text x="200" y="165" text-anchor="middle" class="label">Relation schema</text>
+<text x="200" y="197" text-anchor="middle" class="body">Learner(LearnerID, Name, JoinDate)</text>
+<rect x="75" y="230" width="250" height="58" rx="8" class="head"/>
+<text x="200" y="266" text-anchor="middle" class="label">Attribute</text>
+<rect x="75" y="305" width="250" height="72" rx="8" class="cell"/>
+<text x="95" y="333" class="body">LearnerID</text><text x="95" y="357" class="small">Positive integer identifier</text>
+<rect x="75" y="390" width="250" height="72" rx="8" class="cell"/>
+<text x="95" y="418" class="body">Name</text><text x="95" y="442" class="small">Character string</text>
+<rect x="75" y="475" width="250" height="72" rx="8" class="cell"/>
+<text x="95" y="503" class="body">JoinDate</text><text x="95" y="527" class="small">Calendar date</text>
+<text x="200" y="582" text-anchor="middle" class="small">Schema = names + domains</text>
+<path d="M355 370 H415" class="arrow"/>
+<rect x="425" y="125" width="510" height="490" rx="16" class="panel"/>
+<text x="680" y="165" text-anchor="middle" class="label">Relation instance</text>
+<text x="680" y="197" text-anchor="middle" class="small">Current set of tuples for Learner</text>
+<rect x="455" y="230" width="450" height="55" class="head"/>
+<path d="M605 230 V465 M755 230 V465" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="530" y="264" text-anchor="middle" class="body" font-weight="700">LearnerID</text>
+<text x="680" y="264" text-anchor="middle" class="body" font-weight="700">Name</text>
+<text x="830" y="264" text-anchor="middle" class="body" font-weight="700">JoinDate</text>
+<rect x="455" y="285" width="450" height="60" class="cell"/>
+<text x="530" y="322" text-anchor="middle" class="body">104</text><text x="680" y="322" text-anchor="middle" class="body">Amina</text><text x="830" y="322" text-anchor="middle" class="body">2026-09-12</text>
+<rect x="455" y="345" width="450" height="60" class="cell"/>
+<text x="530" y="382" text-anchor="middle" class="body">108</text><text x="680" y="382" text-anchor="middle" class="body">Bilal</text><text x="830" y="382" text-anchor="middle" class="body">2026-09-15</text>
+<rect x="455" y="405" width="450" height="60" class="cell"/>
+<text x="530" y="442" text-anchor="middle" class="body">115</text><text x="680" y="442" text-anchor="middle" class="body">Sana</text><text x="830" y="442" text-anchor="middle" class="body">2026-10-02</text>
+<text x="680" y="510" text-anchor="middle" class="body">Each horizontal record is one tuple</text>
+<text x="680" y="545" text-anchor="middle" class="small">The instance can change while the schema stays fixed</text>
+<text x="680" y="580" text-anchor="middle" class="small">Mathematical relation: unordered set of tuples</text>
+<path d="M935 370 H985" class="arrow"/>
+<rect x="995" y="125" width="160" height="490" rx="16" class="panel"/>
+<text x="1075" y="165" text-anchor="middle" class="label">Counts</text>
+<rect x="1015" y="220" width="120" height="115" rx="10" class="head"/>
+<text x="1075" y="258" text-anchor="middle" class="small">Degree</text><text x="1075" y="303" text-anchor="middle" font-size="34" font-weight="700">3</text>
+<text x="1075" y="356" text-anchor="middle" class="small">attributes</text>
+<rect x="1015" y="390" width="120" height="115" rx="10" class="head"/>
+<text x="1075" y="428" text-anchor="middle" class="small">Cardinality</text><text x="1075" y="473" text-anchor="middle" font-size="34" font-weight="700">3</text>
+<text x="1075" y="526" text-anchor="middle" class="small">tuples</text>
+<text x="1075" y="580" text-anchor="middle" class="small">This instance</text>
+<rect x="45" y="655" width="1110" height="65" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="600" y="683" text-anchor="middle" class="body" font-weight="700">SQL nuance</text>
+<text x="600" y="706" text-anchor="middle" class="small">SQL can return duplicates; row order is guaranteed only when ORDER BY is requested.</text>
+</svg>

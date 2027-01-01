@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">How a DBMS manages data</title>
+  <desc id="svg-desc">An application sends a request to a database management system. The DBMS coordinates query processing, shared access, storage and safeguards before returning a result.</desc>
 <rect width="900" height="430" rx="20" fill="#f8fafc"/>
 <text x="450" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a">How a DBMS sits between applications and stored data</text>
 <g font-family="Arial, sans-serif" fill="#0f172a">

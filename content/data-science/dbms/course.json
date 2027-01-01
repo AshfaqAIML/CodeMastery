@@ -1,0 +1,23 @@
+{
+  "course": {
+    "slug": "dbms",
+    "name": "DBMS",
+    "tagline": "Understand how database systems store, protect, query and coordinate data.",
+    "description": "A 22-chapter DBMS pathway with 41 completed manuscripts, three preserved introductions and 46 planned lesson pages.",
+    "icon": "Database",
+    "color": "oklch(0.7 0.13 200)",
+    "category": "Data",
+    "order": 9,
+    "status": "COMING_SOON"
+  },
+  "domain": "data-science",
+  "codeLang": "sql",
+  "defaultTags": [
+    "dbms",
+    "database",
+    "postgresql",
+    "data-science"
+  ],
+  "minutesDefault": 40,
+  "sourceType": "canonical-markdown"
+}

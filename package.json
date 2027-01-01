@@ -33,7 +33,9 @@
     "content:audit:sql": "bun scripts/audit-sql-course.ts",
     "content:seed:sql": "bun content/data-science/sql/seed.ts",
     "content:audit:git-github": "bun scripts/audit-git-github-course.ts",
-    "content:seed:git-github": "bun content/software-engineering/git-github-and-developer-tools/seed.ts"
+    "content:seed:git-github": "bun content/software-engineering/git-github-and-developer-tools/seed.ts",
+    "content:audit:dbms": "bun scripts/audit-dbms-course.ts",
+    "content:seed:dbms": "bun content/data-science/dbms/seed.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1111.0",

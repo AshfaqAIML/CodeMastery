@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="matrix-title matrix-desc">
+  <title id="matrix-title">Least-privilege permission matrix</title>
+  <desc id="matrix-desc">A permission matrix for two PostgreSQL group roles. Support can read approved order fields and update support notes. Reporting can read approved order fields and invoice totals. Both roles are denied payment references, invoice updates, and schema creation or alteration.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172554}
+      .title{font-size:30px;font-weight:700}
+      .subtitle{font-size:17px;fill:#334155}
+      .head{font-size:19px;font-weight:700}
+      .rowlabel{font-size:17px;font-weight:600}
+      .cell{font-size:16px;font-weight:700}
+      .note{font-size:15px;fill:#334155}
+      .grid{stroke:#94a3b8;stroke-width:1.5}
+      .allow{fill:#dcfce7;stroke:#15803d;stroke-width:1.5}
+      .deny{fill:#fee2e2;stroke:#b91c1c;stroke-width:1.5}
+      .neutral{fill:#e2e8f0;stroke:#64748b;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="760" rx="22" fill="#f8fafc"/>
+  <text x="64" y="62" class="title">Least-privilege permission matrix</text>
+  <text x="64" y="96" class="subtitle">Grant each role only the columns and operations its work requires.</text>
+
+  <rect x="64" y="132" width="1072" height="496" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="64" y="132" width="1072" height="72" rx="14" fill="#dbeafe"/>
+  <rect x="64" y="190" width="1072" height="14" fill="#dbeafe"/>
+  <line x1="560" y1="132" x2="560" y2="628" class="grid"/>
+  <line x1="848" y1="132" x2="848" y2="628" class="grid"/>
+  <text x="88" y="176" class="head">Requested action</text>
+  <text x="704" y="176" text-anchor="middle" class="head">Support</text>
+  <text x="992" y="176" text-anchor="middle" class="head">Reporting</text>
+
+  <g>
+    <rect x="64" y="204" width="1072" height="84" fill="#ffffff"/>
+    <text x="88" y="238" class="rowlabel">Read approved order fields</text>
+    <text x="88" y="262" class="note">order_id, status, customer_display_name</text>
+    <rect x="578" y="222" width="252" height="48" rx="10" class="allow"/>
+    <text x="704" y="252" text-anchor="middle" class="cell">ALLOW</text>
+    <rect x="866" y="222" width="252" height="48" rx="10" class="allow"/>
+    <text x="992" y="252" text-anchor="middle" class="cell">ALLOW</text>
+  </g>
+  <line x1="64" y1="288" x2="1136" y2="288" class="grid"/>
+  <g>
+    <rect x="64" y="289" width="1072" height="84" fill="#f8fafc"/>
+    <text x="88" y="338" class="rowlabel">Read payment_reference</text>
+    <rect x="578" y="307" width="252" height="48" rx="10" class="deny"/>
+    <text x="704" y="337" text-anchor="middle" class="cell">DENY</text>
+    <rect x="866" y="307" width="252" height="48" rx="10" class="deny"/>
+    <text x="992" y="337" text-anchor="middle" class="cell">DENY</text>
+  </g>
+  <line x1="64" y1="373" x2="1136" y2="373" class="grid"/>
+  <g>
+    <rect x="64" y="374" width="1072" height="84" fill="#ffffff"/>
+    <text x="88" y="423" class="rowlabel">Update support_note</text>
+    <rect x="578" y="392" width="252" height="48" rx="10" class="allow"/>
+    <text x="704" y="422" text-anchor="middle" class="cell">ALLOW</text>
+    <rect x="866" y="392" width="252" height="48" rx="10" class="deny"/>
+    <text x="992" y="422" text-anchor="middle" class="cell">DENY</text>
+  </g>
+  <line x1="64" y1="458" x2="1136" y2="458" class="grid"/>
+  <g>
+    <rect x="64" y="459" width="1072" height="84" fill="#f8fafc"/>
+    <text x="88" y="508" class="rowlabel">Update invoice_total</text>
+    <rect x="578" y="477" width="252" height="48" rx="10" class="deny"/>
+    <text x="704" y="507" text-anchor="middle" class="cell">DENY</text>
+    <rect x="866" y="477" width="252" height="48" rx="10" class="deny"/>
+    <text x="992" y="507" text-anchor="middle" class="cell">DENY</text>
+  </g>
+  <line x1="64" y1="543" x2="1136" y2="543" class="grid"/>
+  <g>
+    <rect x="64" y="544" width="1072" height="84" fill="#ffffff"/>
+    <text x="88" y="593" class="rowlabel">Create or alter schema objects</text>
+    <rect x="578" y="562" width="252" height="48" rx="10" class="deny"/>
+    <text x="704" y="592" text-anchor="middle" class="cell">DENY</text>
+    <rect x="866" y="562" width="252" height="48" rx="10" class="deny"/>
+    <text x="992" y="592" text-anchor="middle" class="cell">DENY</text>
+  </g>
+
+  <rect x="64" y="655" width="1072" height="64" rx="12" class="neutral"/>
+  <text x="88" y="682" class="note">Schema USAGE is a separate check: it allows object lookup, not table or column access.</text>
+  <text x="88" y="704" class="note">Verify both allowed and denied operations while connected as the actual application role.</text>
+</svg>

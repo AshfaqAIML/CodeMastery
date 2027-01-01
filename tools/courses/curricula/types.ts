@@ -22,7 +22,32 @@
 
 /** A planned lesson. `t` = exact lesson title, `s` = one objective-style scope
  *  sentence describing what the learner will be able to do after the lesson. */
-export type PlannedLesson = { t: string; s: string }
+export type PlannedVisual = {
+  filename: string
+  title: string
+  description: string
+  kind: "flow" | "timeline" | "comparison" | "layers" | "table" | "graph" | "matrix" | "decision" | "architecture" | "cycle" | "hierarchy"
+  labels: string[]
+  secondaryLabels?: string[]
+  edges?: string[]
+  caption?: string
+}
+
+/** Rich lesson-generation specification. */
+export type PlannedLesson = {
+  t: string
+  s: string
+  summary?: string
+  objectives?: string[]
+  concepts?: string[]
+  teachingSteps?: string[]
+  workedExample?: string
+  practicalExercise?: string
+  commonMistakes?: string[]
+  assessment?: string[]
+  expectedOutcome?: string
+  visual?: PlannedVisual
+}
 
 /** A planned chapter (3–8 lessons). */
 export type PlannedChapter = {
@@ -34,6 +59,9 @@ export type PlannedChapter = {
   concepts: string[]
   /** 1–2 sentences describing the chapter's practical activities. */
   activities: string
+  difficulty?: "beginner" | "intermediate" | "advanced"
+  estimatedMinutes?: number
+  objectives?: string[]
   lessons: PlannedLesson[]
 }
 
