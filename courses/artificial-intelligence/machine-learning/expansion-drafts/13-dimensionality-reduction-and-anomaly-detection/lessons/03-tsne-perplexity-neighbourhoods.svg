@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">t-SNE perplexity changes the neighbourhood scale</title>
+<desc id="desc">Three conceptual diagrams show small, medium and larger neighbourhood circles around one observation. The circles illustrate that perplexity changes the neighbourhood scale used when t-SNE estimates local similarities.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Perplexity changes the neighbourhood scale</text>
+<g transform="translate(45 115)">
+<rect width="270" height="290" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="135" y="38" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1d4ed8">Lower perplexity</text>
+<circle cx="135" cy="160" r="55" fill="#bfdbfe" fill-opacity="0.5" stroke="#2563eb" stroke-width="2"/>
+<g fill="#2563eb"><circle cx="135" cy="160" r="8"/><circle cx="110" cy="140" r="5"/><circle cx="155" cy="145" r="5"/><circle cx="140" cy="190" r="5"/><circle cx="165" cy="175" r="5"/></g>
+<text x="135" y="250" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Smaller local scale</text>
+</g>
+<g transform="translate(345 115)">
+<rect width="270" height="290" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="135" y="38" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Medium perplexity</text>
+<circle cx="135" cy="160" r="85" fill="#bbf7d0" fill-opacity="0.45" stroke="#16a34a" stroke-width="2"/>
+<g fill="#16a34a"><circle cx="135" cy="160" r="8"/><circle cx="85" cy="140" r="5"/><circle cx="155" cy="145" r="5"/><circle cx="140" cy="190" r="5"/><circle cx="165" cy="175" r="5"/><circle cx="100" cy="200" r="5"/><circle cx="195" cy="160" r="5"/></g>
+<text x="135" y="250" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Broader local scale</text>
+</g>
+<g transform="translate(645 115)">
+<rect width="270" height="290" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="135" y="38" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#92400e">Higher perplexity</text>
+<circle cx="135" cy="160" r="112" fill="#fde68a" fill-opacity="0.35" stroke="#d97706" stroke-width="2"/>
+<g fill="#d97706"><circle cx="135" cy="160" r="8"/><circle cx="65" cy="140" r="5"/><circle cx="155" cy="95" r="5"/><circle cx="140" cy="190" r="5"/><circle cx="205" cy="175" r="5"/><circle cx="100" cy="225" r="5"/><circle cx="225" cy="115" r="5"/><circle cx="85" cy="100" r="5"/></g>
+<text x="135" y="250" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Larger local scale</text>
+</g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Conceptual only: perplexity is not an exact neighbour count or a cluster-count setting.</text>
+</svg>

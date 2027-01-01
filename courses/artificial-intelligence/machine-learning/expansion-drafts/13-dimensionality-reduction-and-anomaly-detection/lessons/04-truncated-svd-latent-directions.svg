@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">TruncatedSVD creates latent directions from sparse text features</title>
+<desc id="desc">Several original word columns contribute to a smaller set of latent directions. Each reduced coordinate combines information from many words and documents.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Many word features become fewer latent directions</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="55" y="125" width="230" height="275" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="170" y="160" font-size="19" font-weight="700" fill="#1d4ed8">Vocabulary features</text>
+<g fill="#bfdbfe" stroke="#2563eb"><rect x="95" y="190" width="150" height="32" rx="6"/><rect x="95" y="235" width="150" height="32" rx="6"/><rect x="95" y="280" width="150" height="32" rx="6"/><rect x="95" y="325" width="150" height="32" rx="6"/></g>
+<g font-size="14" fill="#1e3a8a"><text x="170" y="212">"data"</text><text x="170" y="257">"model"</text><text x="170" y="302">"text"</text><text x="170" y="347">"feature"</text></g>
+<rect x="365" y="205" width="210" height="110" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="470" y="245" font-size="18" font-weight="700" fill="#92400e">TruncatedSVD</text>
+<text x="470" y="275" font-size="14" fill="#0f172a">Low-rank approximation</text>
+<rect x="655" y="125" width="250" height="275" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="780" y="160" font-size="19" font-weight="700" fill="#166534">Latent coordinates</text>
+<g fill="#bbf7d0" stroke="#16a34a"><rect x="705" y="205" width="150" height="40" rx="7"/><rect x="705" y="270" width="150" height="40" rx="7"/><rect x="705" y="335" width="150" height="40" rx="7"/></g>
+<g font-size="14" fill="#166534"><text x="780" y="230">Component 1</text><text x="780" y="295">Component 2</text><text x="780" y="360">Component 3</text></g>
+</g>
+<g stroke="#475569" stroke-width="2.5" fill="none"><path d="M285 260 H365 M353 248 L365 260 L353 272"/><path d="M575 260 H655 M643 248 L655 260 L643 272"/></g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Each latent coordinate mixes information from many original terms.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Precision at k for a limited alert review queue</title>
+<desc id="desc">A ranked list of twenty alerts is shown with twelve confirmed relevant findings and eight not confirmed. A fraction callout explains that precision at twenty is twelve divided by twenty, or 0.60.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Precision at k matches a review capacity</text>
+<text x="95" y="125" font-family="Arial" font-size="18" font-weight="700" fill="#334155">Top 20 ranked alerts</text>
+<g>
+<g fill="#16a34a"><rect x="95" y="155" width="30" height="40" rx="5"/><rect x="135" y="155" width="30" height="40" rx="5"/><rect x="175" y="155" width="30" height="40" rx="5"/><rect x="215" y="155" width="30" height="40" rx="5"/><rect x="255" y="155" width="30" height="40" rx="5"/><rect x="295" y="155" width="30" height="40" rx="5"/><rect x="335" y="155" width="30" height="40" rx="5"/><rect x="375" y="155" width="30" height="40" rx="5"/><rect x="415" y="155" width="30" height="40" rx="5"/><rect x="455" y="155" width="30" height="40" rx="5"/><rect x="495" y="155" width="30" height="40" rx="5"/><rect x="535" y="155" width="30" height="40" rx="5"/></g>
+<g fill="#cbd5e1"><rect x="575" y="155" width="30" height="40" rx="5"/><rect x="615" y="155" width="30" height="40" rx="5"/><rect x="655" y="155" width="30" height="40" rx="5"/><rect x="695" y="155" width="30" height="40" rx="5"/><rect x="735" y="155" width="30" height="40" rx="5"/><rect x="775" y="155" width="30" height="40" rx="5"/><rect x="815" y="155" width="30" height="40" rx="5"/><rect x="855" y="155" width="30" height="40" rx="5"/></g>
+</g>
+<rect x="95" y="240" width="28" height="18" rx="4" fill="#16a34a"/><text x="135" y="254" font-family="Arial" font-size="14" fill="#334155">Confirmed relevant: 12</text>
+<rect x="375" y="240" width="28" height="18" rx="4" fill="#cbd5e1"/><text x="415" y="254" font-family="Arial" font-size="14" fill="#334155">Not confirmed: 8</text>
+<rect x="210" y="310" width="540" height="95" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="480" y="348" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1d4ed8">Precision@20 = 12 / 20 = 0.60</text>
+<text x="480" y="380" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">60% of the reviewed top-20 queue met the chosen positive label.</text>
+<text x="480" y="455" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">The result depends on the label definition and review process.</text>
+</svg>

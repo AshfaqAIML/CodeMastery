@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Scree and cumulative explained variance plots</title>
+<desc id="desc">The left panel shows per-component variance decreasing across components. The right panel shows cumulative explained variance increasing toward one, with a dashed horizontal reference at a selected retention level.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Two views of component retention</text>
+<g transform="translate(45 110)">
+<rect width="410" height="300" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="205" y="35" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1d4ed8">Scree plot</text>
+<path d="M55 245 H365 M55 245 V75" stroke="#475569" stroke-width="1.5" fill="none"/>
+<path d="M65 95 L100 145 L135 175 L170 195 L205 208 L240 217 L275 224 L310 230 L345 235" stroke="#0284c7" stroke-width="4" fill="none"/>
+<g fill="#0284c7"><circle cx="65" cy="95" r="5"/><circle cx="100" cy="145" r="5"/><circle cx="135" cy="175" r="5"/><circle cx="170" cy="195" r="5"/><circle cx="205" cy="208" r="5"/><circle cx="240" cy="217" r="5"/><circle cx="275" cy="224" r="5"/><circle cx="310" cy="230" r="5"/><circle cx="345" cy="235" r="5"/></g>
+<text x="205" y="275" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Component number</text>
+</g>
+<g transform="translate(505 110)">
+<rect width="410" height="300" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="205" y="35" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Cumulative variance</text>
+<path d="M55 245 H365 M55 245 V75" stroke="#475569" stroke-width="1.5" fill="none"/>
+<path d="M55 105 H365" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M65 228 L100 185 L135 150 L170 125 L205 105 L240 92 L275 84 L310 78 L345 75" stroke="#16a34a" stroke-width="4" fill="none"/>
+<text x="205" y="275" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Number of retained components</text>
+<text x="360" y="97" text-anchor="end" font-family="Arial" font-size="12" fill="#92400e">Chosen reference</text>
+</g>
+<text x="480" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Illustrative curves — choose components for a stated purpose, not a universal threshold.</text>
+</svg>

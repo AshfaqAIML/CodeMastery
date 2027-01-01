@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Anomaly detector families use different assumptions</title>
+<desc id="desc">Four cards describe isolation forest as random partitioning, local outlier factor as local-density comparison, elliptic envelope as robust global elliptical shape and one-class SVM as a learned boundary around reference examples.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Different detectors define unusualness differently</text>
+<g transform="translate(45 110)">
+<rect width="410" height="145" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="205" y="35" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1d4ed8">Isolation Forest</text>
+<path d="M85 65 V120 M130 65 V120 M175 65 V120 M220 65 V120 M265 65 V120 M310 65 V120" stroke="#93c5fd" stroke-width="2"/>
+<circle cx="100" cy="90" r="6" fill="#2563eb"/><circle cx="120" cy="104" r="6" fill="#2563eb"/><circle cx="150" cy="88" r="6" fill="#2563eb"/><circle cx="195" cy="100" r="6" fill="#2563eb"/><circle cx="340" cy="78" r="8" fill="#dc2626"/>
+<text x="205" y="135" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Unusual points isolated quickly</text>
+</g>
+<g transform="translate(505 110)">
+<rect width="410" height="145" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="205" y="35" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Local Outlier Factor</text>
+<circle cx="150" cy="90" r="42" fill="#bbf7d0" fill-opacity="0.4" stroke="#16a34a" stroke-width="2"/>
+<g fill="#16a34a"><circle cx="125" cy="80" r="5"/><circle cx="150" cy="65" r="5"/><circle cx="175" cy="85" r="5"/><circle cx="145" cy="110" r="5"/><circle cx="170" cy="110" r="5"/></g>
+<circle cx="300" cy="85" r="8" fill="#dc2626"/>
+<text x="205" y="135" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Compare local neighbourhood density</text>
+</g>
+<g transform="translate(45 290)">
+<rect width="410" height="145" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="205" y="35" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#92400e">Elliptic Envelope</text>
+<ellipse cx="200" cy="90" rx="115" ry="35" fill="#fde68a" fill-opacity="0.4" stroke="#d97706" stroke-width="2"/>
+<g fill="#d97706"><circle cx="135" cy="90" r="5"/><circle cx="175" cy="75" r="5"/><circle cx="205" cy="95" r="5"/><circle cx="240" cy="80" r="5"/><circle cx="270" cy="100" r="5"/></g><circle cx="350" cy="55" r="8" fill="#dc2626"/>
+<text x="205" y="135" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Robust distance from elliptical reference</text>
+</g>
+<g transform="translate(505 290)">
+<rect width="410" height="145" rx="16" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="205" y="35" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#9d174d">One-Class SVM</text>
+<path d="M90 70 Q205 30 315 75 Q340 100 290 120 Q170 140 95 115 Q65 95 90 70" fill="#fbcfe8" fill-opacity="0.4" stroke="#db2777" stroke-width="2.5"/>
+<g fill="#db2777"><circle cx="130" cy="85" r="5"/><circle cx="175" cy="65" r="5"/><circle cx="220" cy="85" r="5"/><circle cx="250" cy="110" r="5"/></g><circle cx="355" cy="65" r="8" fill="#dc2626"/>
+<text x="205" y="135" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Learn a boundary around reference data</text>
+</g>
+<text x="480" y="475" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Detector choice depends on the geometry and reference population.</text>
+</svg>

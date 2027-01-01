@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Reference calibration and evaluation datasets have separate roles</title>
+<desc id="desc">Three separate data blocks show reference data used to fit preprocessing and the detector, normal calibration data used to choose a score threshold, and evaluation data held aside to estimate performance after the workflow is fixed.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Separate data by purpose</text>
+<g transform="translate(45 120)">
+<rect width="270" height="245" rx="17" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="135" y="42" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1d4ed8">Reference data</text>
+<g fill="#60a5fa"><rect x="45" y="75" width="180" height="22" rx="5"/><rect x="45" y="110" width="180" height="22" rx="5"/><rect x="45" y="145" width="180" height="22" rx="5"/></g>
+<text x="135" y="205" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Fit scaler + detector</text>
+</g>
+<g transform="translate(345 120)">
+<rect width="270" height="245" rx="17" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="135" y="42" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Calibration data</text>
+<g fill="#4ade80"><rect x="45" y="75" width="180" height="22" rx="5"/><rect x="45" y="110" width="180" height="22" rx="5"/></g>
+<text x="135" y="165" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Choose threshold</text>
+<text x="135" y="190" text-anchor="middle" font-family="Arial" font-size="13" fill="#475569">Prefer trusted normal data</text>
+</g>
+<g transform="translate(645 120)">
+<rect width="270" height="245" rx="17" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="135" y="42" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#92400e">Evaluation data</text>
+<g fill="#fbbf24"><rect x="45" y="75" width="180" height="22" rx="5"/><rect x="45" y="110" width="180" height="22" rx="5"/><rect x="45" y="145" width="180" height="22" rx="5"/></g>
+<text x="135" y="205" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Assess fixed workflow</text>
+</g>
+<text x="480" y="430" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#334155">Do not use evaluation outcomes to refit or retune the selected workflow.</text>
+<text x="480" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">The separation prevents threshold choices from adapting to the final evaluation set.</text>
+</svg>

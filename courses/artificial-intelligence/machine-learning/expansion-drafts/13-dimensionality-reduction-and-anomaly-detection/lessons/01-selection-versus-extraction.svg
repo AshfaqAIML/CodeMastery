@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Feature selection and feature extraction compared</title>
+<desc id="desc">A feature table branches to feature selection, which retains selected original columns, and feature extraction, which combines original columns into new component coordinates. Both create a lower-dimensional representation by different routes.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Two routes to fewer dimensions</text>
+<rect x="340" y="100" width="280" height="80" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="480" y="132" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#075985">Original feature table</text>
+<text x="480" y="158" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Many columns</text>
+<path d="M480 180 V230 H245 V270 M480 230 H715 V270" stroke="#475569" stroke-width="2.5" fill="none"/>
+<g fill="#475569"><path d="M233 258 L245 270 L257 258"/><path d="M703 258 L715 270 L727 258"/></g>
+<rect x="65" y="270" width="360" height="125" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="245" y="308" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Feature selection</text>
+<text x="245" y="340" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f172a">Keep a subset of original columns</text>
+<text x="245" y="366" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Original names and units remain</text>
+<rect x="535" y="270" width="360" height="125" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="715" y="308" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#92400e">Feature extraction</text>
+<text x="715" y="340" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f172a">Combine inputs into new coordinates</text>
+<text x="715" y="366" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">PCA components or projected features</text>
+<text x="480" y="452" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Both reduce dimensions; only selection preserves original columns directly.</text>
+</svg>
