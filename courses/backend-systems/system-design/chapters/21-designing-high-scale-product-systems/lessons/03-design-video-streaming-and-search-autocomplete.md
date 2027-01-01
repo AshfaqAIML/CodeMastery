@@ -581,27 +581,6 @@ An illustrative mapping:
 ~~~json
 PUT videos-v1
 {
-  "settings": {
-    "analysis": {
-      "analyzer": {
-        "title_prefix_index": {
-          "tokenizer": "standard",
-          "filter": ["lowercase", "title_edge_prefix"]
-        },
-        "title_prefix_search": {
-          "tokenizer": "standard",
-          "filter": ["lowercase"]
-        }
-      },
-      "filter": {
-        "title_edge_prefix": {
-          "type": "edge_ngram",
-          "min_gram": 2,
-          "max_gram": 20
-        }
-      }
-    }
-  },
   "mappings": {
     "properties": {
       "video_id": { "type": "keyword" },
@@ -614,11 +593,6 @@ PUT videos-v1
           }
         }
       },
-      "title_prefix": {
-        "type": "text",
-        "analyzer": "title_prefix_index",
-        "search_analyzer": "title_prefix_search"
-      },
       "category_ids": { "type": "keyword" },
       "visibility": { "type": "keyword" },
       "status": { "type": "keyword" },
@@ -630,11 +604,43 @@ PUT videos-v1
 }
 ~~~
 
-This example uses a search_as_you_type field for the title. A separate edge-ngram analyzer can be appropriate if the product needs a custom partial-token field. Do not configure multiple overlapping prefix indexes without measuring their additional storage and refresh cost.
+This example uses the search_as_you_type field as the primary autocomplete representation. It does not also build an edge-ngram field; these are alternative indexing strategies. If query patterns or measurements justify a custom edge-ngram field, define a separate analyzer and attach it to an explicit text field. Do not maintain overlapping prefix indexes without measuring their additional storage, merge work and refresh cost.
 
 ### Query and ranking
 
 A query for "sys des" may match a document titled "System Design Foundations". A query can use a bool-prefix style multi-field match or a prefix query, then apply filters and a ranking policy.
+
+An illustrative search-as-you-type query:
+
+~~~json
+GET videos-v1/_search
+{
+  "size": 8,
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "multi_match": {
+            "query": "system des",
+            "type": "bool_prefix",
+            "fields": [
+              "title.suggest",
+              "title.suggest._2gram",
+              "title.suggest._3gram"
+            ]
+          }
+        }
+      ],
+      "filter": [
+        { "term": { "visibility": "public" } },
+        { "term": { "status": "published" } }
+      ]
+    }
+  }
+}
+~~~
+
+The visibility and status filters are only an example for a public catalogue. A private or tenant-scoped product needs its own authorization filters, and a search hit may still require a current canonical authorization check before the user is given a playback URL.
 
 A practical ranking approach could:
 1. boost exact title prefix matches;
