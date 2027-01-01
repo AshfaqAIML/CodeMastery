@@ -30,7 +30,11 @@
 - Technical review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 - No website integration, database seed or deployment was performed.
 
-## Chapter 17 — Security, Privacy and Threat Modeling\n- Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.\n\n## Previous chapters
+## Previous chapters
+
+**Chapter 17 — Security, Privacy and Threat Modeling**
+- Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.
+
 
 **Chapter 1 — Foundations of System Design and Systems Thinking**
 - Status: `in-progress`; four learner-facing drafts (13,146 words total).
