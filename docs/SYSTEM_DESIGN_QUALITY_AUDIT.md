@@ -8,9 +8,9 @@
 
 ## Executive verdict
 
-The 22-chapter curriculum is structurally present: **22 chapter directories, 88 lesson Markdown files and 88 dedicated SVG assets** were found in the branch. All 88 lesson files passed the metadata and minimum-content-structure checks described below. All 88 SVG sources passed the static source checks described below.
+The 22-chapter curriculum is structurally present: **22 chapter directories, 88 lesson Markdown files and 88 dedicated SVG assets** were found in the branch. All 88 lesson files passed the metadata and minimum-content-structure checks described below. All 88 SVG sources passed the static source checks described below. The audit initially found four template-heavy, under-developed lessons in Chapter 15 and generic opening text in Chapter 16; those eight lessons have now received targeted editorial remediation on this branch.
 
-This is **not a publication-readiness pass**. The content audit found four under-developed, template-heavy lessons in Chapter 15 and generic summary/prerequisite text in all four Chapter 16 lessons. Full XML parsing/rendering of all diagrams, repository build/lint/test execution, exhaustive link validation, technical review and site integration have not been completed.
+This is **not a publication-readiness pass**. Subject-matter review, full XML parsing/rendering of all diagrams, repository build/lint/test execution, exhaustive link validation and site integration have not been completed.
 
 The correct state remains **88/88 manuscripts drafted, all unpublished and in-progress pending editorial and technical review**.
 
