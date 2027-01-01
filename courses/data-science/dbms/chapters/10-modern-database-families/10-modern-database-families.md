@@ -211,7 +211,7 @@ Learners can explain the chapter concepts, perform the practical task, identify 
 |---|---|---|
 | OLTP versus OLAP | 01-oltp-vs-olap-workloads.svg | The diagram contrasts short concurrent transactions in an operational database with batch/CDC movement and large analytical scans in a separate analytical store, including the data-freshness gap. |
 | Column Stores, Gently | 02-row-store-vs-column-store.svg | The visual compares row and column layouts, highlights the four fields needed for a dashboard, and shows row-group metadata used for data skipping. |
-| NoSQL Families and When They Fit | 03-nosql-data-model-families.svg | The illustration contrasts a key-to-value lookup, a nested document and a graph of connected entities. |
+| NoSQL Families and When They Fit | 03-nosql-data-model-families.svg | Three panels compare key-to-value retrieval, nested document records and graph traversal, with representative access patterns and trade-offs. |
 | Distributed SQL, Gently | 04-distributed-sql-placement.svg | A coordinator identifies the owning partitions, communicates with replicas and coordinates transaction decisions. |
 
 ## Further Reading
