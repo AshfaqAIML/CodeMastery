@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">An advanced method report must connect assumptions with evidence</title>
+<desc id="desc">A credible project records the question, method assumptions, baseline, evaluation and limitations.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">An advanced method report must connect assumptions with evidence</text>
+
+<rect x="70" y="95" width="820" height="320" rx="18" fill="#ffffff" stroke="#b6c3d3" stroke-width="2"/>
+<rect x="100" y="130" width="350" height="105" rx="14" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="275" y="170" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Question + data</text><text x="275" y="202" text-anchor="middle" font-size="15" fill="#5a6a80">unit · target · time · provenance</text>
+<rect x="510" y="130" width="350" height="105" rx="14" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="685" y="170" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Method assumptions</text><text x="685" y="202" text-anchor="middle" font-size="15" fill="#5a6a80">overlap · censoring · label quality</text>
+<rect x="100" y="275" width="350" height="105" rx="14" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="275" y="315" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Baseline + evaluation</text><text x="275" y="347" text-anchor="middle" font-size="15" fill="#5a6a80">split · metric · uncertainty</text>
+<rect x="510" y="275" width="350" height="105" rx="14" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="685" y="315" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Conclusion + limitations</text><text x="685" y="347" text-anchor="middle" font-size="15" fill="#5a6a80">supported claim · unknowns · next test</text>
+
+</svg>

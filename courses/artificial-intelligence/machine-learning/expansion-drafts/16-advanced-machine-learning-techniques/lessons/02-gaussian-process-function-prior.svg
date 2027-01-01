@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A Gaussian process prior contains many plausible functions</title>
+<desc id="desc">Before observations, a Gaussian process represents a distribution over curves rather than one selected curve.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A Gaussian process prior contains many plausible functions</text>
+
+<path d="M80 400 H890 M80 100 V400" stroke="#71829a" stroke-width="2"/>
+<path d="M90 245 C150 120 220 130 280 245 S400 360 470 245 S600 120 670 245 S800 360 880 245" fill="none" stroke="#4775aa" stroke-width="3"/>
+<path d="M90 300 C160 330 220 275 280 190 S400 125 470 220 S600 330 670 290 S800 165 880 205" fill="none" stroke="#c08b2e" stroke-width="3"/>
+<path d="M90 190 C150 240 220 325 280 290 S400 160 470 170 S600 290 670 340 S800 260 880 150" fill="none" stroke="#3b8d7b" stroke-width="3"/>
+<path d="M90 260 C150 160 220 200 280 285 S400 300 470 180 S600 145 670 200 S800 290 880 310" fill="none" stroke="#8873ba" stroke-width="3"/>
+<text x="480" y="448" text-anchor="middle" font-size="17" fill="#5a6a80">Each curve is one plausible function sample from the prior.</text>
+
+</svg>

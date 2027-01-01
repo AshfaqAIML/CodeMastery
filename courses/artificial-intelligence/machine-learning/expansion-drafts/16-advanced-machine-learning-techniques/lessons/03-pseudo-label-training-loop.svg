@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Self-training adds selected model predictions back into training</title>
+<desc id="desc">The model predicts labels for unlabelled examples, filters by confidence and retrains with selected pseudo-labels.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Self-training adds selected model predictions back into training</text>
+
+<rect x="55" y="165" width="185" height="130" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="147" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Labelled data</text><text x="147" y="240" text-anchor="middle" font-size="15" fill="#5a6a80">verified examples</text>
+<path d="M240 230 H305 M295 222 L307 230 L295 238" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="315" y="165" width="185" height="130" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="407" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Train model</text><text x="407" y="240" text-anchor="middle" font-size="15" fill="#5a6a80">fit current labels</text>
+<path d="M500 230 H565 M555 222 L567 230 L555 238" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="575" y="165" width="185" height="130" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="667" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Predict + filter</text><text x="667" y="240" text-anchor="middle" font-size="15" fill="#5a6a80">confidence rule</text>
+<path d="M760 230 H825 M815 222 L827 230 L815 238" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="835" y="165" width="100" height="130" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="885" y="215" text-anchor="middle" font-size="16" font-weight="700" fill="#24334b">Add</text><text x="885" y="240" text-anchor="middle" font-size="13" fill="#5a6a80">pseudo</text>
+<path d="M885 295 V370 H147 V297" stroke="#71829a" stroke-width="3" fill="none"/><path d="M139 307 L147 295 L155 307" stroke="#71829a" stroke-width="3" fill="none"/>
+<text x="515" y="410" text-anchor="middle" font-size="16" fill="#5a6a80">Stop when the update rule or iteration limit is reached.</text>
+
+</svg>

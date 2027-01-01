@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Kaplan–Meier survival estimates step down at event times</title>
+<desc id="desc">The estimated probability of remaining event-free is updated at each observed event time, with censored cases leaving the risk set.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Kaplan–Meier survival estimates step down at event times</text>
+
+<path d="M95 390 V105 M95 390 H880" stroke="#71829a" stroke-width="2"/>
+<g stroke="#d7dee8" stroke-width="1"><path d="M95 170 H880 M95 245 H880 M95 320 H880"/></g>
+<path d="M110 130 H220 V165 H340 V205 H440 V245 H560 V280 H675 V315 H760 V340 H870" stroke="#4775aa" stroke-width="4" fill="none"/>
+<g fill="#4775aa"><circle cx="220" cy="165" r="6"/><circle cx="340" cy="205" r="6"/><circle cx="440" cy="245" r="6"/><circle cx="560" cy="280" r="6"/><circle cx="675" cy="315" r="6"/><circle cx="760" cy="340" r="6"/></g>
+<g stroke="#c08b2e" stroke-width="3"><path d="M280 165 V180 M500 245 V260 M620 280 V295 M820 340 V355"/></g>
+<text x="115" y="95" font-size="16" fill="#24334b">Survival probability</text><text x="860" y="430" text-anchor="end" font-size="16" fill="#5a6a80">Time</text>
+<text x="480" y="470" text-anchor="middle" font-size="15" fill="#5a6a80">Censoring changes the risk set; it does not create a downward event step.</text>
+
+</svg>
