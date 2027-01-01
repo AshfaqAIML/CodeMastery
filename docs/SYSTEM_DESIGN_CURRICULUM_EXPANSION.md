@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **24** (Chapters 1–6).
+- New learner-facing manuscripts drafted: **28** (Chapters 1–7).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -54,11 +54,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 4's four diagrams show user-to-traffic conversion, Little's Law and queueing, separate storage and bandwidth paths, and a measured capacity/sensitivity comparison.
 - Chapter 5's four diagrams show public API boundary layers, idempotent request replay, cursor pagination with contract evolution, and interaction styles with webhook/rate protection.
 - Chapter 6's four diagrams show normalized domain relationships and join tables, storage-family selection by workload, concurrent final-ticket transaction outcomes, and expand-contract migration with derived-data lifecycle.
+- Chapter 7's four diagrams show index-versus-scan access paths, concurrent inventory transaction conflict resolution, bounded database connection pools with N+1 reduction, and the evidence-led performance tuning loop.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Twenty-four learner-facing manuscripts use `status: in-progress` and `published: false`; the other 64 lessons remain specifications.
+- Twenty-eight learner-facing manuscripts use `status: in-progress` and `published: false`; the other 60 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -94,6 +95,17 @@ Four learner-facing drafts have been authored under `chapters/06-data-modeling-a
 4. **Schema Evolution, Ownership and Data Lifecycle** — expand-contract, compatibility, restartable backfill, source of truth, derived copies, retention, archive and deletion.
 
 All four manuscripts include prerequisites, objectives, detailed explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, glossaries, further reading and one matching embedded SVG. Draft word counts: 2039, 2282, 1937, 1902.
+
+## Chapter 7 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/07-database-internals-and-query-performance/lessons/`:
+
+1. **Indexes, Data Access Paths and Query Plans** — B-tree/hash concepts, selectivity, composite-index order, sequential/index/bitmap scans, planner estimates and EXPLAIN analysis.
+2. **Transactions, Locks and Isolation Anomalies** — PostgreSQL MVCC, Read Committed, Repeatable Read, Serializable, row/predicate locking, deadlocks and safe transaction retries.
+3. **Connection Pools, Query Patterns and Resource Saturation** — pool lifecycle, application and external poolers, N+1 and batch access, bounded pagination, connection budgets and CPU/I/O/connection saturation.
+4. **Measure, Tune and Validate Database Performance** — slow-query evidence, pg_stat_statements, p95/p99, tenant skew, representative benchmarks, controlled tuning and regression checks.
+
+All four manuscripts include prerequisites, objectives, detailed explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, glossaries, further reading and one matching embedded SVG. Draft word counts: 2327, 2099, 2128, 1987. References include current PostgreSQL index, EXPLAIN, transaction isolation, locking, monitoring, pg_stat_statements and pgbench documentation plus PgBouncer configuration guidance.
 
 ## Manual repository validation still required
 

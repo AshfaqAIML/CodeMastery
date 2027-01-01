@@ -1,14 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 7.4: Measure, Tune and Validate Database Performance</title><desc id="d">Optimisation loop from baseline to plan inspection and validated change.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 07 / LESSON 04</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Measure, Tune and Validate Database Performance</text>
-<line x1="130" y1="435" x2="875" y2="435" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/><line x1="130" y1="435" x2="130" y2="140" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="500" y="485" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600" fill="#10243A">Increasing load / elapsed time</text>
-<text x="67" y="285" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Observed</text>
-<path d="M150 390 C300 375 390 345 505 300 S720 225 850 160" fill="none" stroke="#267A78" stroke-width="6"/><path d="M150 405 C330 400 420 380 540 355 S720 320 850 305" fill="none" stroke="#C18B39" stroke-width="5" stroke-dasharray="10 7"/>
-<text x="760" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#267A78">Baseline p95</text>
-<text x="760" y="297" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#A36A18">Plan inspection</text>
-<rect x="190" y="175" width="570" height="70" rx="14" fill="#FFFFFF" stroke="#AFC2D2" stroke-width="2"/>
-<text x="475" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="650" fill="#10243A">One change</text>
-<text x="475" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#52718D">Repeat test</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Optimisation loop from baseline to plan inspection and validated change.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+<title id="title">Measure and tune database performance</title>
+<desc id="desc">A six-stage optimization loop records a baseline, identifies an expensive query, inspects an execution plan and data distribution, changes one variable, repeats a representative benchmark and validates read and write regressions before keeping or reverting the change.</desc>
+<defs><marker id="q4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<g font-size="18" text-anchor="middle">
+<rect x="40" y="70" width="300" height="110" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="190" y="112" fill="#1e3a8a" font-size="22" font-weight="bold">1. Baseline</text><text x="190" y="145" fill="#1e3a8a">p50 · p95 · p99 · QPS</text>
+<path d="M340 125 H400" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="410" y="70" width="300" height="110" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="560" y="112" fill="#1e3a8a" font-size="22" font-weight="bold">2. Find query</text><text x="560" y="145" fill="#1e3a8a">Logs · statistics · workload</text>
+<path d="M710 125 H770" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="780" y="70" width="300" height="110" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="930" y="112" fill="#1e3a8a" font-size="22" font-weight="bold">3. Inspect plan</text><text x="930" y="145" fill="#1e3a8a">Rows · buffers · skew</text>
+<path d="M930 180 V250" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="780" y="260" width="300" height="110" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="930" y="302" fill="#78350f" font-size="22" font-weight="bold">4. One change</text><text x="930" y="335" fill="#78350f">Index OR query OR setting</text>
+<path d="M780 315 H720" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="410" y="260" width="300" height="110" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="560" y="302" fill="#14532d" font-size="22" font-weight="bold">5. Benchmark</text><text x="560" y="335" fill="#14532d">Same data · concurrency · mix</text>
+<path d="M410 315 H350" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="40" y="260" width="300" height="110" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="190" y="302" fill="#14532d" font-size="22" font-weight="bold">6. Validate</text><text x="190" y="335" fill="#14532d">Read + write regressions</text>
+<path d="M190 370 V460 H560 V410" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<text x="560" y="505" text-anchor="middle" font-size="20" fill="#334155">Keep the change only when evidence supports it</text>
+<text x="560" y="550" text-anchor="middle" font-size="17" fill="#64748b">Record assumptions, sample window, dataset shape and remaining uncertainty</text>
+</g>
 </svg>

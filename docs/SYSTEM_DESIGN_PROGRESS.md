@@ -6,18 +6,18 @@
 
 ## Current frontier
 
-**Chapter 6 — Data Modeling and Storage Architecture**
+**Chapter 7 — Database Internals and Query Performance**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Domain Entities, Relationships and Identifiers — full learner-facing draft written (2039 words)
-- [x] Lesson 2 — Choose the Right Data Store for the Access Pattern — full learner-facing draft written (2282 words)
-- [x] Lesson 3 — Data Integrity, Transactions and Invariants — full learner-facing draft written (1937 words)
-- [x] Lesson 4 — Schema Evolution, Ownership and Data Lifecycle — full learner-facing draft written (1902 words)
+- [x] Lesson 1 — Indexes, Data Access Paths and Query Plans — full learner-facing draft written (2327 words)
+- [x] Lesson 2 — Transactions, Locks and Isolation Anomalies — full learner-facing draft written (2099 words)
+- [x] Lesson 3 — Connection Pools, Query Patterns and Resource Saturation — full learner-facing draft written (2128 words)
+- [x] Lesson 4 — Measure, Tune and Validate Database Performance — full learner-facing draft written (1987 words)
 - [x] Four topic-specific SVGs embedded in matching lessons
-- [x] Data-model examples, store-selection matrix, transaction scenarios, migration runbook, answer guidance and glossaries included
-- [x] Official PostgreSQL, MongoDB, Cassandra, Redis, Neo4j and AWS storage references added
+- [x] Index/query-plan examples, concurrent transaction schedules, pool-budget and N+1 examples, benchmark and tuning guidance included
+- [x] Official PostgreSQL and PgBouncer references added
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 6 SVG assets
+- [ ] XML validation and rendered visual inspection for Chapter 7 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification

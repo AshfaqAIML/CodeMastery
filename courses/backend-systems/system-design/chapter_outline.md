@@ -1308,6 +1308,8 @@ By completion, learners should be able to:
 
 ### Chapter 7 — Database Internals and Query Performance
 
+**Production status:** `in-progress` — four full learner-facing drafts written; review and validation remain outstanding.
+
 **Directory:** `chapters/07-database-internals-and-query-performance/`  
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
@@ -1327,7 +1329,7 @@ By completion, learners should be able to:
 #### Lesson 7.1 — Indexes, Data Access Paths and Query Plans
 
 **Lesson ID:** `SYSTEM-DESIGN-CH07-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Explain how indexes reduce search work and plans reveal operations performed.
 
 **Learning objectives:**
@@ -1371,7 +1373,7 @@ By completion, learners should be able to:
 #### Lesson 7.2 — Transactions, Locks and Isolation Anomalies
 
 **Lesson ID:** `SYSTEM-DESIGN-CH07-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Show concurrent transactions and why isolation changes correctness and throughput.
 
 **Learning objectives:**
@@ -1415,7 +1417,7 @@ By completion, learners should be able to:
 #### Lesson 7.3 — Connection Pools, Query Patterns and Resource Saturation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH07-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Explain DB connection lifecycle and query amplification from inefficient access patterns.
 
 **Learning objectives:**
@@ -1459,7 +1461,7 @@ By completion, learners should be able to:
 #### Lesson 7.4 — Measure, Tune and Validate Database Performance
 
 **Lesson ID:** `SYSTEM-DESIGN-CH07-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Use repeatable optimisation with representative data, baselines and regression checks.
 
 **Learning objectives:**

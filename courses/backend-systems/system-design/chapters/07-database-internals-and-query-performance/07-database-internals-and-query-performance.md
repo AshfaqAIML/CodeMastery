@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH07
 chapter_number: 7
 title: "Database Internals and Query Performance"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 240
@@ -97,6 +97,13 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Transactions, Locks and Isolation Anomalies | 2 | [02-transactions-locks-and-isolation-anomalies.svg](./assets/svg/02-transactions-locks-and-isolation-anomalies.svg) | Two transaction schedule showing shared-row conflict and resolution. |
 | Connection Pools, Query Patterns and Resource Saturation | 3 | [03-connection-pools-query-patterns-and-resource-saturation.svg](./assets/svg/03-connection-pools-query-patterns-and-resource-saturation.svg) | Pool diagram showing bounded connections and DB execution capacity. |
 | Measure, Tune and Validate Database Performance | 4 | [04-measure-tune-and-validate-database-performance.svg](./assets/svg/04-measure-tune-and-validate-database-performance.svg) | Optimisation loop from baseline to plan inspection and validated change. |
+
+## Manuscript Production Status
+
+- Four full learner-facing manuscripts authored and marked `in-progress` (`published: false`).
+- Four dedicated topic-specific SVGs refreshed and embedded in the matching lessons.
+- Draft word counts: Lesson 1 2,327; Lesson 2 2,099; Lesson 3 2,128; Lesson 4 1,987.
+- Technical review, XML parsing/rendering, repository validation and website integration remain outstanding.
 
 ## Chapter Completion Requirements
 
