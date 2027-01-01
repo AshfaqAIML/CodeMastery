@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH22
 chapter_number: 22
 title: "Architecture Review, System Design Interviews and Capstone"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Advanced"
 estimated_minutes: 360
@@ -35,25 +35,25 @@ Builds on Chapter 21. Any specialist term needed from earlier material is identi
 
 ### Lesson 1 — A Repeatable System Design Interview and Discovery Method
 
-Teach a time-boxed collaborative method demonstrating reasoning rather than memorised tools.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-**Concepts:** time-boxed stages; requirements and workload; high-level design and deep dive; trade-off communication.
+Teach a repeatable 45-minute collaborative method: clarify product scope and assumptions; define functional and quality requirements; estimate average and peak workload; model APIs and data invariants; draw context, containers and request paths; select a deep dive by impact, likelihood, uncertainty and irreversibility; explain recommendations, alternatives, downside, mitigation and validation; finish with a concise synthesis.
 
-**Worked example:** Run 45-minute URL shortener design with changed traffic/durability assumptions.
+**Worked example:** Run a 45-minute URL-shortener design using 10 million new links/month and 100 million redirects/day, then adapt to 10× redirect traffic and zero-RPO survival of a primary-region loss.
 
-**Practical activity:** Complete timed practice and self-score with a rubric.
+**Practical activity:** Complete timed practice, produce discovery notes, workload estimates, API/data models, architecture paths, deep-dive analysis and a self-scored review.
 
 **Misconceptions to address:** Jump to tools before requirements.; Draw boxes without request paths.
 
 ### Lesson 2 — Architecture Review, Risks and Decision Documentation
 
-Review proposals systematically and document assumptions, alternatives and unresolved risks.
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.
 
-**Concepts:** quality review dimensions; dependency and failure analysis; decision alternatives; risk and validation plan.
+Review architecture across correctness/data integrity, scale/performance, reliability/recovery, security/privacy, operations/observability, cost and evolution. Covers evidence collection, critical-user-journey review, dependency graphs, synchronous failure chains, shared-resource coupling, findings versus assumptions, severity and likelihood, risk registers, accepted-risk governance, option comparison, ADRs and measurable validation plans.
 
-**Worked example:** Review marketplace proposal with shared DB, sync fan-out and poor observability.
+**Worked example:** Review a marketplace proposal with a shared database, synchronous checkout fan-out and weak observability. Identify risks in data ownership, downstream availability, idempotency, recovery evidence and tenant isolation without assuming that a shared database is automatically wrong.
 
-**Practical activity:** Produce review with severity and accepted risks.
+**Practical activity:** Produce an evidence-backed architecture review with prioritised findings, ADR, risk register, named owners, accepted risks and validation actions.
 
 **Misconceptions to address:** Review aesthetics not behavior.; Raise concern without evidence.
 
@@ -105,4 +105,4 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status `in-progress` while manuscripts, review or validation remain outstanding; use `completed` only after the chapter review criteria pass and `published` only after website verification.

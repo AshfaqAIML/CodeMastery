@@ -1,27 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 22.1: A Repeatable System Design Interview and Discovery Method</title><desc id="d">A timed sequence from clarification through deep dive and review.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 01</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">A Repeatable System Design Interview and Discovery Method</text>
-<line x1="125" y1="290" x2="835" y2="290" stroke="#52718D" stroke-width="5"/>
-<circle cx="135" cy="290" r="17" fill="#7293B8" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="65" y="205" width="140" height="66" rx="12" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="135" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Clarify</text>
-<line x1="135" y1="271" x2="135" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="305" cy="290" r="17" fill="#71A99B" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="235" y="370" width="140" height="66" rx="12" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="305" y="396" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Estimate</text>
-<line x1="305" y1="307" x2="305" y2="370" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="475" cy="290" r="17" fill="#C19A5D" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="405" y="205" width="140" height="66" rx="12" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="475" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Model APIs/data</text>
-<line x1="475" y1="271" x2="475" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="645" cy="290" r="17" fill="#947DB2" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="575" y="370" width="140" height="66" rx="12" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<text x="645" y="396" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Draw</text>
-<text x="645" y="416" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">architecture</text>
-<line x1="645" y1="307" x2="645" y2="370" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="815" cy="290" r="17" fill="#C17A7A" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="745" y="205" width="140" height="66" rx="12" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<text x="815" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Deep dive/review</text>
-<line x1="815" y1="271" x2="815" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">A timed sequence from clarification through deep dive and review.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">System Design 22.1: A Repeatable System Design Interview and Discovery Method</title>
+  <desc id="desc">A flexible 45-minute interview sequence with seven timed stages: clarify scope, define requirements and workload, model APIs and data, draw the high-level design, deep dive, explain trade-offs and validation, and summarise.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L0 6 L9 3 Z" fill="#52718D"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFF"/>
+      <stop offset="1" stop-color="#EDF5F8"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; }
+      .time { font-size: 13px; font-weight: 700; fill: #52718D; text-anchor: middle; }
+      .stage { font-size: 14px; font-weight: 700; fill: #10243A; text-anchor: middle; }
+      .note { font-size: 14px; font-weight: 600; fill: #36516D; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1120" height="560" rx="24" fill="url(#bg)"/>
+  <rect x="28" y="24" width="1064" height="72" rx="15" fill="#10243A"/>
+  <text x="54" y="52" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 01</text>
+  <text x="54" y="79" font-size="23" font-weight="700" fill="#FFFFFF">A Repeatable System Design Interview and Discovery Method</text>
+
+  <path d="M160 268 H960" stroke="#52718D" stroke-width="4" fill="none"/>
+  <path d="M173 268 H181 M328 268 H336 M483 268 H491 M638 268 H646 M793 268 H801 M948 268 H956" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="30" y="190" width="130" height="156" rx="14" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+    <text class="time" x="95" y="218">0–5 min</text>
+    <circle cx="95" cy="268" r="9" fill="#7293B8" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="95" y="304">Clarify</text>
+    <text class="stage" x="95" y="324">scope</text>
+  </g>
+  <g>
+    <rect x="185" y="190" width="130" height="156" rx="14" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+    <text class="time" x="250" y="218">5–10 min</text>
+    <circle cx="250" cy="268" r="9" fill="#71A99B" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="250" y="304">Requirements</text>
+    <text class="stage" x="250" y="324">+ workload</text>
+  </g>
+  <g>
+    <rect x="340" y="190" width="130" height="156" rx="14" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+    <text class="time" x="405" y="218">10–15 min</text>
+    <circle cx="405" cy="268" r="9" fill="#C19A5D" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="405" y="304">APIs</text>
+    <text class="stage" x="405" y="324">+ data</text>
+  </g>
+  <g>
+    <rect x="495" y="190" width="130" height="156" rx="14" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+    <text class="time" x="560" y="218">15–23 min</text>
+    <circle cx="560" cy="268" r="9" fill="#947DB2" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="560" y="304">High-level</text>
+    <text class="stage" x="560" y="324">design</text>
+  </g>
+  <g>
+    <rect x="650" y="190" width="130" height="156" rx="14" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+    <text class="time" x="715" y="218">23–35 min</text>
+    <circle cx="715" cy="268" r="9" fill="#C17A7A" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="715" y="304">Deep</text>
+    <text class="stage" x="715" y="324">dive</text>
+  </g>
+  <g>
+    <rect x="805" y="190" width="130" height="156" rx="14" fill="#E6F0F7" stroke="#7293B8" stroke-width="2"/>
+    <text class="time" x="870" y="218">35–41 min</text>
+    <circle cx="870" cy="268" r="9" fill="#7293B8" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="870" y="304">Trade-offs</text>
+    <text class="stage" x="870" y="324">+ validation</text>
+  </g>
+  <g>
+    <rect x="960" y="190" width="130" height="156" rx="14" fill="#E0F3E8" stroke="#5B9A77" stroke-width="2"/>
+    <text class="time" x="1025" y="218">41–45 min</text>
+    <circle cx="1025" cy="268" r="9" fill="#5B9A77" stroke="#FFFFFF" stroke-width="3"/>
+    <text class="stage" x="1025" y="304">Summarise</text>
+    <text class="stage" x="1025" y="324">+ open risks</text>
+  </g>
+
+  <rect x="80" y="400" width="960" height="82" rx="16" fill="#FFFFFF" stroke="#CAD7E3" stroke-width="1.5"/>
+  <text class="note" x="560" y="434">Ask focused questions • expose assumptions • trace the request path</text>
+  <text class="note" x="560" y="459">Choose one consequential risk • explain the cost • state how to validate</text>
+  <text x="560" y="528" font-size="13" font-weight="500" fill="#52718D" text-anchor="middle">A time budget to keep reasoning structured — adjust it when the problem or interviewer changes the priority.</text>
 </svg>

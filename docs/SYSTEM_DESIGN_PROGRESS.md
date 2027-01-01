@@ -3,28 +3,52 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **84 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.4); **4 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3 and 21.4 SVGs are referenced by the current drafts.
+> Manuscript count: **86 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.2); **2 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1–22.2 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
-**Chapter 21 — Designing High-Scale Product Systems**
+**Chapter 22 — Architecture Review, System Design Interviews and Capstone**
 
 - Status: in-progress
-- [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
-- [x] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — learner-facing manuscript drafted
-- [x] Lesson 3 — Design Video Streaming and Search/Autocomplete — learner-facing manuscript drafted
-- [x] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — learner-facing manuscript drafted
-- [x] Matching dedicated Chapter 21.1, 21.2, 21.3 and 21.4 SVGs referenced by the lesson manuscripts
-- [ ] Subject-matter review and technical edit of Lesson 21.1
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
+- [x] Lesson 1 — A Repeatable System Design Interview and Discovery Method — learner-facing manuscript drafted
+- [x] Lesson 2 — Architecture Review, Risks and Decision Documentation — learner-facing manuscript drafted
+- [ ] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — specification only
+- [ ] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — specification only
+- [x] Existing dedicated Chapter 22.1 and 22.2 SVGs revised and referenced by the lesson manuscripts
+- [ ] Subject-matter review and technical edit of Lesson 22.1
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
-- [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
+- [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
+
+**Chapter 21 — Designing High-Scale Product Systems**
+
+- Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
+- [x] Lessons 21.1–21.4 drafted with matching dedicated SVG references.
+
+**Chapter 22.2 production details**
+
+- One 9,188-word learner-facing manuscript drafted. It covers review scope and preparation; critical user journeys and invariants; correctness, scale/performance, reliability/recovery, security/privacy, operations/observability, cost and evolution; dependency graphs and cascading failures; shared-resource coupling; evidence-backed findings; severity, likelihood and prioritisation; risk registers and accepted-risk ownership; alternatives; ADR structure; validation plans; review communication; practical assessment and answer guidance.
+- Worked marketplace scenario analyses shared database write ownership, synchronous checkout fan-out to search/recommendations/notifications/email, weak observability, retry/idempotency evidence, recovery readiness and tenant isolation. It explicitly distinguishes confirmed findings from questions that require code/configuration/test evidence and avoids declaring a shared database inherently wrong.
+- Existing dedicated Chapter 22.2 SVG redesigned to show six review dimensions feeding evidence-based findings, prioritised risks, ADRs, risk ownership, actions and validation; embedded once in the lesson: `chapters/22-architecture-review-interviews-and-capstone/assets/svg/02-architecture-review-risks-and-decision-documentation.svg`.
+- Primary references include the AWS Well-Architected review phases and review-process guidance, its six pillars, Google Cloud ADR guidance and Google SRE postmortem practices. These are used as guidance, not treated as a mandatory vendor-neutral checklist.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
+
+**Chapter 22.1 production details**
+
+- One 8,531-word learner-facing manuscript drafted, including the matching seven-stage SVG reference and walkthrough. It covers the 45-minute time-boxed method; discovery questions and scope control; functional and quality requirements; workload and storage estimates; API contracts and data invariants; C4-style context/container views and request paths; risk-led deep-dive selection; cache hot-key analysis; clear recommendation/alternative/downside/mitigation/validation communication; final synthesis; common failure patterns; timed practical exercise; self-scoring rubric; answer guidance; glossary and references.
+- Worked baseline assumes 10 million new links/month, 100 million redirects/day and a 10× peak factor: about 3.86 creates/second average, 1,157 redirects/second average and 11,570 redirects/second at the assumed peak. The changed traffic scenario raises redirects to 1 billion/day, about 11,574/second average and approximately 115,740/second at 10× peak.
+- A second change raises durability from surviving a node/zone failure to RPO 0 after primary-region loss. The lesson compares asynchronous replication, synchronous zone replication, cross-region quorum/consensus and partitioned regional ownership, including latency and availability consequences.
+- Existing dedicated SVG revised to show all seven timed stages from clarification through summary and referenced once: `chapters/22-architecture-review-interviews-and-capstone/assets/svg/01-a-repeatable-system-design-interview-and-discovery-method.svg`.
+- Primary references include the C4 model, AWS Well-Architected review/trade-off guidance, Google Cloud ADR guidance, Google SRE SLO guidance and RFC 9110 redirect semantics.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 21.4 production details**
 
-- One 10,304-word learner-facing manuscript drafted. It covers the inventory invariant; queue/admission policies and scoped tokens; quantity-based conditional updates; seat-level claims; constraints and hot-row trade-offs; reservation states and bounded expiry; idempotency for purchase and provider operations; transactional outbox; payment authorisation/capture options; webhook verification and deduplication; unknown payment outcomes; reconciliation; late-success compensation; security; observability; runbooks; worked concurrency scenario; practical assignment and answer guidance.
+- One 10,412-word learner-facing manuscript drafted, including the corrected workflow SVG reference and outcome explanation. It covers the inventory invariant; queue/admission policies and scoped tokens; quantity-based conditional updates; seat-level claims; constraints and hot-row trade-offs; reservation states and bounded expiry; idempotency for purchase and provider operations; transactional outbox; payment authorisation/capture options; webhook verification and deduplication; unknown payment outcomes; reconciliation; late-success compensation; security; observability; runbooks; worked concurrency scenario; practical assignment and answer guidance.
 - Worked workload assumptions: 4,000 tickets, 200,000 visitors, 50:1 visitor-to-ticket competition, a provisional 75 admission sessions/second and a six-minute hold. At 75 sessions/second, the theoretical admission ceiling is 4,500 sessions/minute and 4,000 successful single-ticket holds would take about 53.3 seconds if every admitted session secured one ticket. These are illustrative calculations; production thresholds require end-to-end load testing.
 - Existing dedicated SVG asset referenced once: `chapters/21-designing-high-scale-product-systems/assets/svg/04-design-flash-sales-ticketing-and-inventory-reservation.svg`.
 - References include PostgreSQL 19 UPDATE and SELECT locking documentation, Cloudflare Waiting Room, Stripe idempotency and post-payment event guidance, and Amazon SQS FIFO documentation.
@@ -109,7 +133,7 @@
 
 ## Remaining chapters
 
-All four Chapter 22 lessons remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+Chapter 22 lessons 22.3–22.4 remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

@@ -1,21 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 21.4: Design Flash Sales, Ticketing and Inventory Reservation</title><desc id="d">Inventory workflow from admission and temporary hold to confirmation or release.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 21 / LESSON 04</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Design Flash Sales, Ticketing and Inventory Reservation</text>
-<rect x="65" y="240" width="150" height="102" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="140" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Available</text>
-<text x="140" y="305" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">inventory</text>
-<line x1="215" y1="290" x2="235" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="235" y="240" width="150" height="102" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="310" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Admission queue</text>
-<line x1="385" y1="290" x2="405" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="405" y="240" width="150" height="102" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="480" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Temporary hold</text>
-<line x1="555" y1="290" x2="575" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="575" y="240" width="150" height="102" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<text x="650" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Payment confirmed</text>
-<line x1="725" y1="290" x2="745" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="745" y="240" width="150" height="102" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<text x="820" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Release/fulfil</text>
-<text x="480" y="410" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600" fill="#52718D">Every transition must preserve the business invariant</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Inventory workflow from admission and temporary hold to confirmation or release.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">System Design 21.4: Flash Sales, Ticketing and Inventory Reservation</title>
+  <desc id="desc">Visitors pass through admission control, an atomic inventory claim and a temporary hold. Payment outcomes branch to confirmed ticket fulfilment, release after a definitive failure or expiry, or reconciliation when the payment result is unknown.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L0 6 L9 3 Z" fill="#52718D"/>
+    </marker>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFF"/>
+      <stop offset="1" stop-color="#EDF5F8"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; }
+      .node-title { font-size: 17px; font-weight: 700; fill: #10243A; text-anchor: middle; }
+      .node-sub { font-size: 13px; font-weight: 500; fill: #36516D; text-anchor: middle; }
+      .flow { fill: none; stroke: #52718D; stroke-width: 3; marker-end: url(#arrow); }
+      .small { font-size: 14px; font-weight: 600; fill: #52718D; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1120" height="650" rx="24" fill="url(#background)"/>
+  <rect x="28" y="24" width="1064" height="72" rx="15" fill="#10243A"/>
+  <text x="54" y="52" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 21 / LESSON 04</text>
+  <text x="54" y="79" font-size="23" font-weight="700" fill="#FFFFFF">Design Flash Sales, Ticketing and Inventory Reservation</text>
+
+  <rect x="38" y="265" width="180" height="112" rx="17" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+  <text class="node-title" x="128" y="307">Admission</text>
+  <text class="node-title" x="128" y="330">control</text>
+  <text class="node-sub" x="128" y="354">rate + token checks</text>
+
+  <rect x="258" y="265" width="190" height="112" rx="17" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+  <text class="node-title" x="353" y="307">Atomic inventory</text>
+  <text class="node-title" x="353" y="330">claim</text>
+  <text class="node-sub" x="353" y="354">conditional DB update</text>
+
+  <rect x="488" y="265" width="180" height="112" rx="17" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+  <text class="node-title" x="578" y="307">Temporary</text>
+  <text class="node-title" x="578" y="330">hold</text>
+  <text class="node-sub" x="578" y="354">server-side expiry</text>
+
+  <rect x="708" y="265" width="180" height="112" rx="17" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+  <text class="node-title" x="798" y="307">Payment</text>
+  <text class="node-title" x="798" y="330">outcome</text>
+  <text class="node-sub" x="798" y="354">verified provider state</text>
+
+  <path class="flow" d="M218 321 H252"/>
+  <path class="flow" d="M448 321 H482"/>
+  <path class="flow" d="M668 321 H702"/>
+
+  <path class="flow" d="M888 321 H916 V164 H946"/>
+  <path class="flow" d="M888 321 H946"/>
+  <path class="flow" d="M888 321 H916 V478 H946"/>
+
+  <rect x="946" y="112" width="146" height="104" rx="16" fill="#E0F3E8" stroke="#5B9A77" stroke-width="2"/>
+  <text class="node-title" x="1019" y="151">Confirmed</text>
+  <text class="node-title" x="1019" y="174">fulfilment</text>
+  <text class="node-sub" x="1019" y="198">held → sold</text>
+
+  <rect x="946" y="269" width="146" height="104" rx="16" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+  <text class="node-title" x="1019" y="307">Definitive</text>
+  <text class="node-title" x="1019" y="330">failure / expiry</text>
+  <text class="node-sub" x="1019" y="354">held → available</text>
+
+  <rect x="946" y="426" width="146" height="104" rx="16" fill="#E8EEF8" stroke="#7293B8" stroke-width="2"/>
+  <text class="node-title" x="1019" y="465">Unknown</text>
+  <text class="node-title" x="1019" y="488">outcome</text>
+  <text class="node-sub" x="1019" y="511">reconcile; do not guess</text>
+
+  <text class="small" x="560" y="570">Inventory correctness is enforced by the atomic claim and guarded state transitions.</text>
+  <text class="small" x="560" y="602">A queue admits visitors; a reservation allocates stock; payment reconciliation resolves money state.</text>
+  <text x="560" y="634" font-size="12" font-weight="500" fill="#52718D" text-anchor="middle">Conceptual workflow — provider callbacks and expiry jobs may arrive asynchronously.</text>
 </svg>

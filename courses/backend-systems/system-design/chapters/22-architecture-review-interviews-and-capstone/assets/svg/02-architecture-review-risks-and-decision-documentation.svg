@@ -1,16 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 22.2: Architecture Review, Risks and Decision Documentation</title><desc id="d">Architecture review across correctness, scale, reliability, security, operations and cost.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 02</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Architecture Review, Risks and Decision Documentation</text>
-<line x1="145" y1="440" x2="855" y2="440" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/><line x1="145" y1="440" x2="145" y2="140" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="505" y="480" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#10243A">Increasing fit / design benefit</text>
-<text x="75" y="275" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#10243A">Impact</text>
-<rect x="210" y="307" width="210" height="86" rx="14" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="315" y="350" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="650" fill="#10243A">Correctness</text>
-<rect x="565" y="307" width="210" height="86" rx="14" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="670" y="350" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="650" fill="#10243A">Scalability</text>
-<rect x="210" y="167" width="210" height="86" rx="14" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="315" y="210" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="650" fill="#10243A">Reliability</text>
-<rect x="565" y="167" width="210" height="86" rx="14" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<text x="670" y="210" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="650" fill="#10243A">Security/operations</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Architecture review across correctness, scale, reliability, security, operations and cost.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+  <title id="title">System Design 22.2: Architecture Review, Risks and Decision Documentation</title>
+  <desc id="desc">A review begins with scope and critical user journeys, examines six dimensions—correctness and data, scale and performance, reliability and recovery, security and privacy, operations and observability, and cost and evolution—and converts evidence into prioritised findings, ADRs, risk ownership, actions and validation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L0 6 L9 3 Z" fill="#52718D"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFF"/>
+      <stop offset="1" stop-color="#EDF5F8"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; }
+      .heading { font-size: 17px; font-weight: 700; fill: #10243A; text-anchor: middle; }
+      .sub { font-size: 13px; font-weight: 500; fill: #36516D; text-anchor: middle; }
+      .step { font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .small { font-size: 13px; font-weight: 600; fill: #52718D; text-anchor: middle; }
+      .connector { fill: none; stroke: #52718D; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1120" height="700" rx="24" fill="url(#bg)"/>
+  <rect x="28" y="24" width="1064" height="72" rx="15" fill="#10243A"/>
+  <text x="54" y="52" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 02</text>
+  <text x="54" y="79" font-size="23" font-weight="700" fill="#FFFFFF">Architecture Review, Risks and Decision Documentation</text>
+
+  <rect x="315" y="122" width="490" height="58" rx="14" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+  <text class="heading" x="560" y="147">Start with scope and critical user journeys</text>
+  <text class="sub" x="560" y="166">Requirements • invariants • workload • dependencies</text>
+
+  <path class="connector" d="M560 180 V204"/>
+  <path d="M184 204 H936" stroke="#9BAFC1" stroke-width="2" fill="none"/>
+  <path class="connector" d="M184 204 V220"/>
+  <path class="connector" d="M560 204 V220"/>
+  <path class="connector" d="M936 204 V220"/>
+
+  <rect x="35" y="220" width="298" height="102" rx="15" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+  <text class="heading" x="184" y="257">Correctness and data</text>
+  <text class="sub" x="184" y="282">Invariants • ownership • transactions</text>
+  <text class="sub" x="184" y="301">Retries • concurrency • integrity</text>
+
+  <rect x="411" y="220" width="298" height="102" rx="15" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+  <text class="heading" x="560" y="257">Scale and performance</text>
+  <text class="sub" x="560" y="282">Peak load • hot keys • queues</text>
+  <text class="sub" x="560" y="301">Latency • capacity • headroom</text>
+
+  <rect x="787" y="220" width="298" height="102" rx="15" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+  <text class="heading" x="936" y="257">Reliability and recovery</text>
+  <text class="sub" x="936" y="282">Failure domains • retries • failover</text>
+  <text class="sub" x="936" y="301">Backups • RPO/RTO • runbooks</text>
+
+  <rect x="35" y="344" width="298" height="102" rx="15" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+  <text class="heading" x="184" y="381">Security and privacy</text>
+  <text class="sub" x="184" y="406">Identity • tenant isolation • secrets</text>
+  <text class="sub" x="184" y="425">Data exposure • trust boundaries</text>
+
+  <rect x="411" y="344" width="298" height="102" rx="15" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+  <text class="heading" x="560" y="381">Operations and visibility</text>
+  <text class="sub" x="560" y="406">Logs • metrics • traces • SLOs</text>
+  <text class="sub" x="560" y="425">Deploy • diagnose • respond</text>
+
+  <rect x="787" y="344" width="298" height="102" rx="15" fill="#E8EEF8" stroke="#7293B8" stroke-width="2"/>
+  <text class="heading" x="936" y="381">Cost and evolution</text>
+  <text class="sub" x="936" y="406">Total cost • team ownership</text>
+  <text class="sub" x="936" y="425">Reversibility • migration risk</text>
+
+  <path class="connector" d="M184 446 V474 H560 V488"/>
+  <path class="connector" d="M560 446 V488"/>
+  <path class="connector" d="M936 446 V474 H560"/>
+  <rect x="330" y="488" width="460" height="60" rx="14" fill="#10243A"/>
+  <text class="step" x="560" y="513">Evidence → Finding → Risk priority</text>
+  <text x="560" y="533" font-size="13" font-weight="500" fill="#D8E6F1" text-anchor="middle">Separate confirmed defects from missing evidence and assumptions</text>
+
+  <path class="connector" d="M560 548 V574"/>
+  <rect x="62" y="574" width="300" height="68" rx="13" fill="#FFFFFF" stroke="#7293B8" stroke-width="2"/>
+  <text class="heading" x="212" y="601">ADR + alternatives</text>
+  <text class="sub" x="212" y="622">Record context, choice and consequences</text>
+  <rect x="410" y="574" width="300" height="68" rx="13" fill="#FFFFFF" stroke="#C19A5D" stroke-width="2"/>
+  <text class="heading" x="560" y="601">Risk register</text>
+  <text class="sub" x="560" y="622">Owner, mitigation and residual risk</text>
+  <rect x="758" y="574" width="300" height="68" rx="13" fill="#FFFFFF" stroke="#71A99B" stroke-width="2"/>
+  <text class="heading" x="908" y="601">Actions + validation</text>
+  <text class="sub" x="908" y="622">Test, measure and revisit</text>
+  <path d="M560 560 V566 H212 V574 M560 566 V574 M560 566 H908 V574" stroke="#52718D" stroke-width="2.2" fill="none"/>
+  <text x="560" y="676" font-size="12" font-weight="500" fill="#52718D" text-anchor="middle">Review is a repeatable improvement cycle, not a one-time diagram inspection.</text>
 </svg>
