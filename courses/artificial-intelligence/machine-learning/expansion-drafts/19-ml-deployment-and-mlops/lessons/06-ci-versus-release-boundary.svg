@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">CI validation and deployment approval are separate</title><desc id="desc">CI tests and builds candidate artifacts; protected release controls publish and deploy through approval and limited credentials.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">CI validation and deployment approval are separate</text>
+
+<rect x="80" y="145" width="340" height="210" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="250" y="190" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1e3a8a">CI</text><text x="250" y="235" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Test code</text><text x="250" y="270" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Validate artifact</text><text x="250" y="305" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Build image</text>
+<line x1="420" y1="250" x2="540" y2="250" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="145" width="340" height="210" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="710" y="190" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#14532d">Protected release</text><text x="710" y="235" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Approve release</text><text x="710" y="270" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Publish immutable image</text><text x="710" y="305" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Deploy with scoped secrets</text>
+<text x="480" y="430" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Untrusted pull requests do not receive production credentials</text>
+
+</svg>

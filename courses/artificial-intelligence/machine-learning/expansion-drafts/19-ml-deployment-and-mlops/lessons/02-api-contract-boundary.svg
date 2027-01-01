@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Stable API contract protects the model boundary</title><desc id="desc">Validation enforces allowed fields and constraints; the response model defines what callers can rely on.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Stable API contract protects the model boundary</text>
+
+<rect x="100" y="130" width="320" height="230" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="260" y="170" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1e3a8a">Incoming request</text>
+<text x="260" y="220" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Required fields</text><text x="260" y="252" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Types + ranges</text><text x="260" y="284" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">No unknown keys</text>
+<line x1="420" y1="245" x2="540" y2="245" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="130" width="320" height="230" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="700" y="170" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#14532d">Response contract</text>
+<text x="700" y="220" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Record identifier</text><text x="700" y="252" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Probability + decision</text><text x="700" y="284" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Model version</text>
+<text x="480" y="425" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">The contract remains stable even when internals change</text>
+
+</svg>

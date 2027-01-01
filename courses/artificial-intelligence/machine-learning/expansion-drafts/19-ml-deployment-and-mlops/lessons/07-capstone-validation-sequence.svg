@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Capstone validation sequence</title><desc id="desc">The release workflow moves from artifact and API verification through batch parity, container build, smoke tests and documented handoff.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Capstone validation sequence</text>
+
+<rect x="45" y="150" width="155" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="122.5" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Artifact</text>
+<rect x="220" y="150" width="155" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="297.5" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">API + batch</text>
+<rect x="395" y="150" width="155" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="472.5" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Parity tests</text>
+<rect x="570" y="150" width="155" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="647.5" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Image build</text>
+<rect x="745" y="150" width="170" height="68" rx="14" fill="#e0e7ff" stroke="#64748b" stroke-width="1.5"/><text x="830" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Smoke test</text>
+<line x1="200" y1="184" x2="220" y2="184" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="375" y1="184" x2="395" y2="184" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="550" y1="184" x2="570" y2="184" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="725" y1="184" x2="745" y2="184" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="245" y="290" width="470" height="75" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="335" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#0f172a">Release manifest + handoff</text>
+<line x1="830" y1="218" x2="830" y2="255" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="830" y1="255" x2="480" y2="255" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="255" x2="480" y2="290" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+
+</svg>

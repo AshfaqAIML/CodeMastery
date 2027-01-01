@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">The image contains software, not secrets</title><desc id="desc">A container image packages source, runtime dependencies and a selected artifact while secrets are injected at runtime.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">The image contains software, not secrets</text>
+
+<rect x="80" y="120" width="520" height="280" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="340" y="160" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1e3a8a">Container image</text>
+<rect x="145" y="195" width="390" height="68" rx="14" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="340" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Application + pinned dependencies</text>
+<rect x="145" y="285" width="390" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="340" y="325" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Approved model artifact</text>
+<rect x="660" y="180" width="220" height="110" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="770" y="225" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#991b1b">Secrets</text><text x="770" y="257" text-anchor="middle" font-family="Arial" font-size="15" fill="#7f1d1d">Runtime injection</text>
+<text x="480" y="445" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Never bake tokens, passwords or private keys into image layers</text>
+
+</svg>

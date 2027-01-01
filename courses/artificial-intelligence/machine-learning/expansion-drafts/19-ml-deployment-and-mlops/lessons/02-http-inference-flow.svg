@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">HTTP inference request flow</title><desc id="desc">A JSON request is validated, converted to an ordered feature input, scored and returned with version metadata.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">HTTP inference request flow</text>
+
+<rect x="45" y="160" width="160" height="68" rx="14" fill="#e0e7ff" stroke="#64748b" stroke-width="1.5"/><text x="125" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Client JSON</text>
+<rect x="245" y="160" width="180" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="335" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Pydantic validation</text>
+<rect x="465" y="160" width="170" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="550" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Model inference</text>
+<rect x="675" y="160" width="230" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="790" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Versioned response</text>
+<line x1="205" y1="194" x2="245" y2="194" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="425" y1="194" x2="465" y2="194" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="635" y1="194" x2="675" y2="194" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="180" y="300" width="600" height="70" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="342" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#0f172a">Invalid requests stop before model scoring</text>
+
+</svg>

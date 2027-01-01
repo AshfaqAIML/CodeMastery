@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Score and decision are separate components</title><desc id="desc">A model returns a probability or score; an approved decision policy maps that score to a downstream action.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Score and decision are separate components</text>
+
+<rect x="105" y="170" width="240" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="225" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Fitted ML model</text><line x1="345" y1="204" x2="420" y2="204" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="420" y="170" width="220" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="530" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Probability score</text><line x1="640" y1="204" x2="715" y2="204" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="715" y="170" width="160" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="795" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Policy rule</text>
+<rect x="220" y="300" width="520" height="80" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="333" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#0f172a">Action is defined by context</text>
+<text x="480" y="360" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569">Threshold and consequences must be explicit</text>
+
+</svg>
