@@ -659,37 +659,27 @@ Learners who complete the course will be able to:
 
 #### Lesson 11.2 — Keys and Integrity in the Relational Model
 
-**Summary:** Explain superkeys, candidate keys, primary keys and referential integrity as formal rules on valid relation instances.
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-keys-and-integrity-in-the-relational-model.md`.
+
+**Summary:** Explain superkeys, candidate keys, primary and alternate keys, composite keys and foreign keys as formal rules that determine whether relation instances are valid.
 
 **Objectives:**
-- Explain keys and integrity in the relational model using correct terminology and a plain-language example.
-- Trace the mechanism or decision process involved and identify its important assumptions.
-- Apply the concept to a new database scenario and justify the chosen approach.
+- Distinguish superkeys, candidate keys, primary keys, alternate keys, composite keys and foreign keys.
+- Test whether an attribute set is unique and minimal.
+- Explain entity integrity and referential integrity.
+- Implement and test key and reference constraints in PostgreSQL.
 
-**Concepts:**
-- A superkey uniquely identifies a tuple
-- A candidate key is a minimal superkey
-- Foreign-key values must resolve to an allowed parent key
+**Concepts:** Superkeys and minimal candidate keys; selected primary and alternate keys; composite, natural and surrogate keys; functional-dependency intuition; entity integrity; referential integrity; UNIQUE, NOT NULL, CHECK and FOREIGN KEY constraints; nullable references and referential actions.
 
-**Teaching sequence:**
-1. Begin with the practical problem that keys and integrity in the relational model is intended to solve.
-2. Define each new term and distinguish it from the nearest related concept.
-3. Trace the mechanism step by step using the lesson's diagram and a small example.
-4. Work through the example, showing intermediate states and the result.
-5. Compare a safe approach with a common incorrect or inefficient approach.
-6. Complete the practical exercise and explain the reasoning behind the result.
+**Teaching sequence:** Start with identity ambiguity and orphan rows; define each key type; test uniqueness and minimality; model a learner-course enrolment; translate the rules into PostgreSQL constraints; inspect rejected inserts and parent deletion; complete the classification exercise and knowledge check.
 
-**Worked example:** In Enrolment(LearnerID, CourseID, EnrolledAt), determine whether LearnerID alone or the pair (LearnerID, CourseID) identifies one row.
+**Worked example:** In Enrolment(LearnerID, CourseID, EnrolledAt), determine why (LearnerID, CourseID) is a candidate key when one enrolment per learner-course pair is allowed, and why the key must change if re-enrolment is permitted.
 
-**Practical:** Classify eight candidate tuples as valid or invalid and justify each result using key or reference rules.
+**Practical exercise:** Classify eight candidate enrolment rows and a parent deletion operation using composite-key, NOT NULL and foreign-key rules.
 
-**Common mistakes:** Memorising the name of keys and integrity in the relational model without understanding the condition under which it applies.; Applying the technique without checking its integrity, concurrency or operational trade-offs.; Treating a product-specific implementation detail as a rule that every DBMS must follow.
+**Visual asset:** `assets/svg/02-relational-integrity-links.svg` — Learner and Course parent keys referenced by Enrolment, with valid and rejected cases.
 
-**Assessment:** Explain the central rule of keys and integrity in the relational model without looking at the lesson.; Apply the rule to a changed scenario and show the intermediate reasoning.; Identify one failure mode and describe how you would test for it.
-
-**Expected outcome:** The learner can explain keys and integrity in the relational model, apply it to a realistic example, and recognise the main trade-off or failure mode.
-
-**SVG:** `assets/svg/02-relational-integrity-links.svg` — A parent Learner relation supplies a key; Enrolment rows reference that key. Duplicate identifiers and missing references are invalid.
+**Assessment:** Ten knowledge-check questions with answer guidance and PostgreSQL constraint-failure demonstrations.
 
 #### Lesson 11.3 — Relational Algebra: Selection, Projection and Sets
 
@@ -2588,29 +2578,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 49 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 47 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
-
-#### Lesson 11.2 — Keys and Integrity in the Relational Model
-
-**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-keys-and-integrity-in-the-relational-model.md`.
-
-**Summary:** Explain superkeys, candidate keys, primary and alternate keys, composite keys and foreign keys as formal rules that determine whether relation instances are valid.
-
-**Objectives:**
-- Distinguish superkeys, candidate keys, primary keys, alternate keys, composite keys and foreign keys.
-- Test whether an attribute set is unique and minimal.
-- Explain entity integrity and referential integrity.
-- Implement and test key and reference constraints in PostgreSQL.
-
-**Concepts:** Superkeys and minimal candidate keys; selected primary and alternate keys; composite, natural and surrogate keys; functional-dependency intuition; entity integrity; referential integrity; UNIQUE, NOT NULL, CHECK and FOREIGN KEY constraints; nullable references and referential actions.
-
-**Teaching sequence:** Start with identity ambiguity and orphan rows; define each key type; test uniqueness and minimality; model a learner-course enrolment; translate the rules into PostgreSQL constraints; inspect rejected inserts and parent deletion; complete the classification exercise and knowledge check.
-
-**Worked example:** In Enrolment(LearnerID, CourseID, EnrolledAt), determine why (LearnerID, CourseID) is a candidate key when one enrolment per learner-course pair is allowed, and why the key must change if re-enrolment is permitted.
-
-**Practical exercise:** Classify eight candidate enrolment rows and a parent deletion operation using composite-key, NOT NULL and foreign-key rules.
-
-**Visual asset:** `assets/svg/02-relational-integrity-links.svg` — Learner and Course parent keys referenced by Enrolment; duplicate pairs and missing parent references are rejected.
-
-**Assessment:** Ten knowledge-check questions with answer guidance and PostgreSQL constraint-failure demonstrations.
