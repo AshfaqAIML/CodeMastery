@@ -74,6 +74,11 @@
 - Four dedicated SVGs embedded in matching lessons.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 11 — Asynchronous Messaging and Event-Driven Design**
+- Status: `in-progress`; four learner-facing drafts (6,628 words total).
+- Four dedicated topic-specific SVGs referenced in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
 Chapters 12–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
