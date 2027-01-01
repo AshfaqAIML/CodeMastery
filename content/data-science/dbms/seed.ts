@@ -524,7 +524,7 @@ const subject: any = {
           "title": "Distributed SQL, Gently",
           "summary": "Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 65,
           "order": 4,
           "tags": "dbms,database,postgresql",
           "sourcePath": "courses/data-science/dbms/chapters/10-modern-database-families/lessons/04-distributed-sql-gently.md",
