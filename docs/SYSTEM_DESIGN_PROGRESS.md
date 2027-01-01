@@ -12,23 +12,16 @@
 **Chapter 15 — Edge Networking and Production Infrastructure**
 
 - Status: in-progress
-- [x] Lesson 1 — Failure Models, Redundancy and Fault Domains — learner-facing manuscript drafted
-- [x] Lesson 2 — Timeouts, Retries, Circuit Breakers and Bulkheads — learner-facing manuscript drafted
-- [x] Lesson 3 — Backups, Replication and Disaster Recovery Objectives — learner-facing manuscript drafted
-- [x] Lesson 4 — Graceful Degradation, Error Budgets and Resilience Testing — learner-facing manuscript drafted
+- [x] Lesson 1 — DNS Routing, Anycast and Content Delivery Networks — learner-facing manuscript drafted
+- [x] Lesson 2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways — learner-facing manuscript drafted
+- [x] Lesson 3 — Private Networks, Firewalls, Subnets and NAT — learner-facing manuscript drafted
+- [x] Lesson 4 — Global Routing, WAF, Service Mesh and Network Security — learner-facing manuscript drafted
 - [x] Four dedicated SVG assets referenced in matching lesson manuscripts
-- [x] Fault domains, correlated failures, redundancy, deadlines, retries, circuit breakers, bulkheads, backup/PITR, RPO/RTO, degraded modes, SLOs and resilience experiments covered
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 14 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 15 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
-
-**Chapter 15 production details**
-- Status: `in-progress`; four learner-facing drafts authored.
-- Four existing dedicated SVG assets referenced by matching lesson manuscripts.
-- Coverage: DNS/TTL/Anycast/CDN, L4/L7 ingress, reverse proxies/gateways, TLS/trusted headers, VPC/subnets, routes/firewalls/NAT, regional failover, WAF/DDoS, service mesh and data residency.
-- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
 ## Previous chapters
 

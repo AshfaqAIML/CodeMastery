@@ -43,19 +43,33 @@ Network address translation (NAT) rewrites address information as packets cross 
 
 NAT gateways can be zonal or regional depending on provider. Availability, throughput, connection limits and billing matter. A single shared NAT may create a failure dependency or cross-zone cost. Design egress per failure domain or use a resilient regional service when appropriate.
 
-Worked example: public gateway, two application pools, workers and PostgreSQL. Allow Internet→gateway TCP 443; gateway→API TCP 8443; API→database TCP 5432; worker→database TCP 5432; worker→payment provider TCP 443 through controlled egress. Deny database→internet by default and deny direct internet access to API/worker/database nodes. If payment calls fail after egress controls, inspect DNS, route table, NAT health, outbound rules, TLS and provider allowlists. Do not fix it by opening every port.
+## Worked Example
 
-Activity: create a network diagram and access matrix for gateway, API, worker, database and payment provider. For each flow specify source, destination, protocol, port, direction, purpose, encryption and logging. Mark denied flows and include an egress-failure troubleshooting sequence.
+ public gateway, two application pools, workers and PostgreSQL. Allow Internet→gateway TCP 443; gateway→API TCP 8443; API→database TCP 5432; worker→database TCP 5432; worker→payment provider TCP 443 through controlled egress. Deny database→internet by default and deny direct internet access to API/worker/database nodes. If payment calls fail after egress controls, inspect DNS, route table, NAT health, outbound rules, TLS and provider allowlists. Do not fix it by opening every port.
 
-Misconceptions: public database exposure increases attack surface; broad east-west rules enable lateral movement; routing is not authorization; NAT is not a complete security boundary; stateless ACLs need return-flow rules.
+## Practical Activity
 
-Knowledge check with answers: a private subnet's routing/addressing does not expose workloads directly to unsolicited internet ingress; workers need narrowly scoped outbound access for APIs/packages/telemetry; security groups are commonly stateful workload-level allow controls while ACLs are stateless subnet-level allow/deny controls; route tables select next hops but do not grant permission.
+ create a network diagram and access matrix for gateway, API, worker, database and payment provider. For each flow specify source, destination, protocol, port, direction, purpose, encryption and logging. Mark denied flows and include an egress-failure troubleshooting sequence.
 
-Assessment: submit secure network diagram and access matrix. Expose only public gateway, isolate app/data tiers, specify narrow flows, provide controlled egress and explain debugging. Score segmentation 30%, least privilege 30%, egress 20%, clarity 20%.
+## Common Mistakes and Misconceptions
 
-Glossary: VPC logically isolated cloud network; CIDR notation for IP range; subnet subdivision; route table destination-to-next-hop rules; security group stateful workload policy; network ACL stateless subnet filter; firewall traffic control; NAT network address translation; egress outbound traffic.
+ public database exposure increases attack surface; broad east-west rules enable lateral movement; routing is not authorization; NAT is not a complete security boundary; stateless ACLs need return-flow rules.
 
-Further reading: [AWS VPC basics](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-subnet-basics.html), [AWS route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), [AWS VPC security](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html), [AWS network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html), [Google Cloud VPC](https://cloud.google.com/vpc/docs/overview).
+## Knowledge Check With Answer Guidance
+
+ a private subnet's routing/addressing does not expose workloads directly to unsolicited internet ingress; workers need narrowly scoped outbound access for APIs/packages/telemetry; security groups are commonly stateful workload-level allow controls while ACLs are stateless subnet-level allow/deny controls; route tables select next hops but do not grant permission.
+
+## Assessment and Expected Learning Outcome
+
+ submit secure network diagram and access matrix. Expose only public gateway, isolate app/data tiers, specify narrow flows, provide controlled egress and explain debugging. Score segmentation 30%, least privilege 30%, egress 20%, clarity 20%.
+
+## Glossary
+
+ VPC logically isolated cloud network; CIDR notation for IP range; subnet subdivision; route table destination-to-next-hop rules; security group stateful workload policy; network ACL stateless subnet filter; firewall traffic control; NAT network address translation; egress outbound traffic.
+
+## Further Reading
+
+ [AWS VPC basics](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-subnet-basics.html), [AWS route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), [AWS VPC security](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html), [AWS network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html), [Google Cloud VPC](https://cloud.google.com/vpc/docs/overview).
 
 ## Topic-Specific Visual
 

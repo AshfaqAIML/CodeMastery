@@ -39,19 +39,33 @@ A cache key identifies which requests may safely share a response. It commonly i
 
 An origin shield is a shared cache between edge POPs and origin. It can collapse repeated misses and protect origin concurrency, but adds a hop and may become a concentration point. Measure hit ratio, latency and regional effects. A cache stampede occurs when many requests miss or expire together. Request coalescing, staggered expiry, stale-while-revalidate, prewarming and origin rate limits can help, subject to freshness and privacy rules.
 
-Worked example: assume 8 million image requests/day and 400,000 authenticated account API requests. Images are identical for all users; account responses vary by identity. Put versioned images behind a CDN with long TTL; keep account endpoints uncached at shared edges; prevent origin bypass; add a shield if regional misses overload origin; monitor hit ratio, origin errors, stale responses and cache-key cardinality. If 90% of image requests hit cache, 7.2 million are served at edge and 800,000 reach origin, ignoring revalidation. This is an illustration, not a guaranteed hit rate.
+## Worked Example
 
-Activity: draw browser, resolver, DNS policy, edge POP, optional shield and origin. Add a policy table for path, audience, key dimensions, TTL, invalidation and privacy. Explain rollout of a new asset version and detection of accidental public caching.
+ assume 8 million image requests/day and 400,000 authenticated account API requests. Images are identical for all users; account responses vary by identity. Put versioned images behind a CDN with long TTL; keep account endpoints uncached at shared edges; prevent origin bypass; add a shield if regional misses overload origin; monitor hit ratio, origin errors, stale responses and cache-key cardinality. If 90% of image requests hit cache, 7.2 million are served at edge and 800,000 reach origin, ignoring revalidation. This is an illustration, not a guaranteed hit rate.
 
-Misconceptions: geo-DNS always picks nearest (measure real-user latency); cache private content publicly (test with multiple identities); TTL is a hard cutover timer (cached answers persist); every CDN request is a hit (dynamic paths consume origin capacity).
+## Practical Activity
 
-Knowledge check with answers: CDN reduces origin load by serving eligible reusable responses; cacheability depends on response directives, method, status, cookies, authorization, query parameters, headers and key design; Anycast follows routing policy rather than map distance; DNS failover is not instantaneous because resolvers cache and clients keep connections.
+ draw browser, resolver, DNS policy, edge POP, optional shield and origin. Add a policy table for path, audience, key dimensions, TTL, invalidation and privacy. Explain rollout of a new asset version and detection of accidental public caching.
 
-Assessment: submit edge diagram and cache-policy table. Distinguish name resolution, packet routing and HTTP caching; protect identity-specific data; explain hit/miss and identify DNS or origin failure. Score correctness 40%, privacy 30%, failure handling 20%, clarity 10%.
+## Common Mistakes and Misconceptions
 
-Glossary: authoritative DNS is source of zone records; recursive resolver obtains answers for a client; TTL is permitted reuse period; Anycast is one prefix announced at multiple locations; POP is point of presence; origin is source service/storage; cache key identifies reusable response; origin shield is shared cache; cache stampede is a burst of origin fetches.
+ geo-DNS always picks nearest (measure real-user latency); cache private content publicly (test with multiple identities); TTL is a hard cutover timer (cached answers persist); every CDN request is a hit (dynamic paths consume origin capacity).
 
-Further reading: [Cloudflare CDN architecture](https://developers.cloudflare.com/reference-architecture/architectures/cdn/), [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034), [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035), [RFC 9111 HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111), [CloudFront cache keys](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html).
+## Knowledge Check With Answer Guidance
+
+ CDN reduces origin load by serving eligible reusable responses; cacheability depends on response directives, method, status, cookies, authorization, query parameters, headers and key design; Anycast follows routing policy rather than map distance; DNS failover is not instantaneous because resolvers cache and clients keep connections.
+
+## Assessment and Expected Learning Outcome
+
+ submit edge diagram and cache-policy table. Distinguish name resolution, packet routing and HTTP caching; protect identity-specific data; explain hit/miss and identify DNS or origin failure. Score correctness 40%, privacy 30%, failure handling 20%, clarity 10%.
+
+## Glossary
+
+ authoritative DNS is source of zone records; recursive resolver obtains answers for a client; TTL is permitted reuse period; Anycast is one prefix announced at multiple locations; POP is point of presence; origin is source service/storage; cache key identifies reusable response; origin shield is shared cache; cache stampede is a burst of origin fetches.
+
+## Further Reading
+
+ [Cloudflare CDN architecture](https://developers.cloudflare.com/reference-architecture/architectures/cdn/), [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034), [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035), [RFC 9111 HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111), [CloudFront cache keys](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html).
 
 ## Topic-Specific Visual
 

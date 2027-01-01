@@ -45,19 +45,33 @@ Data residency concerns where data is stored or processed and which jurisdiction
 
 TLS protects data in transit. Use supported protocol versions, certificate validation, private-key protection and automated renewal. Termination at a CDN or gateway creates a new trust boundary: decide whether the next hop also needs TLS and how origin verifies the edge. Use mTLS and workload identity where justified.
 
-Worked example: a company runs a global public documentation site and an account service containing regulated customer data. Serve versioned documentation assets from a CDN. Route dynamic search to a healthy regional API with measured latency and capacity. Keep regulated data in approved regions; map replica, backup and support-access locations before global replication. Put WAF and DDoS protections at public edge. Keep account/payment services private; use service identity and mTLS where justified. Fail over only when target region has correct data, authority and capacity. If primary data region fails, do not automatically send writes to a stale replica; read-only mode or controlled recovery may be safer.
+## Worked Example
 
-Activity: draw user locations, DNS/global routing, WAF/CDN, regional ingress, private services, data stores, mesh boundaries and residency zones. Annotate data crossing each boundary, TLS, failover trigger and health signal authorizing it.
+ a company runs a global public documentation site and an account service containing regulated customer data. Serve versioned documentation assets from a CDN. Route dynamic search to a healthy regional API with measured latency and capacity. Keep regulated data in approved regions; map replica, backup and support-access locations before global replication. Put WAF and DDoS protections at public edge. Keep account/payment services private; use service identity and mTLS where justified. Fail over only when target region has correct data, authority and capacity. If primary data region fails, do not automatically send writes to a stale replica; read-only mode or controlled recovery may be safer.
 
-Misconceptions: WAF does not prevent all vulnerabilities; replicas/backups/logs/support can violate residency boundaries; reachability alone is not safe failover; a mesh adds complexity and should solve a real problem; TLS termination does not mean end-to-end encryption.
+## Practical Activity
 
-Knowledge check with answers: WAF inspects HTTP requests and selected attributes but is not a universal attack detector; a mesh adds service identity, mTLS, traffic controls and telemetry; write failover needs safe data state, authority, capacity and controlled promotion; residency map includes primary data, replicas, backups, logs, analytics, keys, support access and DR locations.
+ draw user locations, DNS/global routing, WAF/CDN, regional ingress, private services, data stores, mesh boundaries and residency zones. Annotate data crossing each boundary, TLS, failover trigger and health signal authorizing it.
 
-Assessment: submit regional architecture and explain routing, security, mesh adoption and data locality. Separate public/internal traffic, state WAF limits, secure service communication and define safe failover. Score topology 25%, security 25%, residency/TLS 25%, failover 25%.
+## Common Mistakes and Misconceptions
 
-Glossary: north-south external-to-service traffic; east-west internal service traffic; active-active multiple regions serve concurrently; active-passive primary and standby; WAF web application firewall; DDoS distributed denial-of-service; service mesh infrastructure managing service traffic; data residency jurisdictional data-location requirements; mTLS mutual TLS.
+ WAF does not prevent all vulnerabilities; replicas/backups/logs/support can violate residency boundaries; reachability alone is not safe failover; a mesh adds complexity and should solve a real problem; TLS termination does not mean end-to-end encryption.
 
-Further reading: [Cloudflare CDN architecture](https://developers.cloudflare.com/reference-architecture/architectures/cdn/), [AWS Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html), [OWASP Core Rule Set](https://coreruleset.org/), [Istio service mesh](https://istio.io/latest/about/service-mesh/), [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final), [RFC 8446 TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446).
+## Knowledge Check With Answer Guidance
+
+ WAF inspects HTTP requests and selected attributes but is not a universal attack detector; a mesh adds service identity, mTLS, traffic controls and telemetry; write failover needs safe data state, authority, capacity and controlled promotion; residency map includes primary data, replicas, backups, logs, analytics, keys, support access and DR locations.
+
+## Assessment and Expected Learning Outcome
+
+ submit regional architecture and explain routing, security, mesh adoption and data locality. Separate public/internal traffic, state WAF limits, secure service communication and define safe failover. Score topology 25%, security 25%, residency/TLS 25%, failover 25%.
+
+## Glossary
+
+ north-south external-to-service traffic; east-west internal service traffic; active-active multiple regions serve concurrently; active-passive primary and standby; WAF web application firewall; DDoS distributed denial-of-service; service mesh infrastructure managing service traffic; data residency jurisdictional data-location requirements; mTLS mutual TLS.
+
+## Further Reading
+
+ [Cloudflare CDN architecture](https://developers.cloudflare.com/reference-architecture/architectures/cdn/), [AWS Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html), [OWASP Core Rule Set](https://coreruleset.org/), [Istio service mesh](https://istio.io/latest/about/service-mesh/), [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final), [RFC 8446 TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446).
 
 ## Topic-Specific Visual
 
