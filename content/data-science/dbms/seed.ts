@@ -1,5 +1,5 @@
 /**
- * DBMS publication adapter. Subject stays COMING_SOON while 47 lessons remain planned.
+ * DBMS publication adapter. Subject stays COMING_SOON while 46 lessons remain planned.
  * This file is a staging adapter; it has not been run against a database in this PR.
  */
 import { PrismaClient } from "@prisma/client"
@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 40 completed manuscripts, three preserved original introductions and 47 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 41 completed manuscripts, three preserved original introductions and 46 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -577,13 +577,12 @@ const subject: any = {
         {
           "slug": "relational-algebra-selection-projection-and-sets",
           "title": "Relational Algebra: Selection, Projection and Sets",
-          "summary": "Evaluate selection, projection, rename, union, difference and Cartesian product as operations that transform relations.",
+          "summary": "Use relational algebra to filter tuples, choose attributes, rename relations and combine compatible sets; translate logical operators into SQL.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 65,
           "order": 3,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/11-relational-model-and-algebra/lessons/03-relational-algebra-selection-projection-and-sets.md",
+          "sourcePath": "courses/data-science/dbms/chapters/11-relational-model-and-algebra/lessons/03-relational-algebra-selection-projection-and-sets.md",
           "visual": {
             "filename": "03-basic-relational-algebra-operators.svg",
             "title": "Relational algebra transforms an input relation into a result relation",
@@ -1533,7 +1532,7 @@ async function main() {
   if(subject.status!=="COMING_SOON")throw new Error("DBMS must remain COMING_SOON while planned lessons exist.")
   const all=subject.modules.flatMap((chapter:any)=>chapter.tutorials)
   const sourceCount=all.filter((x:any)=>x.sourcePath).length,legacyCount=all.filter((x:any)=>x.legacySlug).length,plannedCount=all.filter((x:any)=>x.planned).length
-  if(subject.modules.length!==22||all.length!==90||sourceCount!==40||legacyCount!==3||plannedCount!==47)
+  if(subject.modules.length!==22||all.length!==90||sourceCount!==41||legacyCount!==3||plannedCount!==46)
     throw new Error("DBMS mapping count failure: "+JSON.stringify({chapters:subject.modules.length,lessons:all.length,sourceCount,legacyCount,plannedCount}))
   const domain=await db.domain.findUnique({where:{slug:"data-science"}})
   if(!domain)throw new Error("Data Science domain missing; run base catalog seed first.")
