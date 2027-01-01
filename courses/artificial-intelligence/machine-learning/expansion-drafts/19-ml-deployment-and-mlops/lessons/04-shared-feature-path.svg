@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">One feature path for training, API and batch</title><desc id="desc">Training and both inference callers reuse the same feature definitions and fitted transformations.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">One feature path for training, API and batch</text>
+
+<rect x="345" y="95" width="270" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="480" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Feature contract</text>
+<line x1="480" y1="163" x2="205" y2="235" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="163" x2="480" y2="235" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="163" x2="755" y2="235" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="80" y="235" width="250" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="205" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Training pipeline</text>
+<rect x="355" y="235" width="250" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="480" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">HTTP API caller</text>
+<rect x="630" y="235" width="250" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="755" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Batch caller</text>
+<line x1="205" y1="303" x2="205" y2="355" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="303" x2="480" y2="355" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="755" y1="303" x2="755" y2="355" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="80" y="355" width="800" height="65" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="395" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#0f172a">Same names · same units · same transformations</text>
+
+</svg>

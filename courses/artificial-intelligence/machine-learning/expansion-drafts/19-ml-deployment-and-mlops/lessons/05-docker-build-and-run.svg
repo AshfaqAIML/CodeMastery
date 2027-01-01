@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Container build and runtime</title><desc id="desc">The Docker build uses a curated context, pins dependencies, copies application files and starts the service as a limited user.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Container build and runtime</text>
+
+<rect x="55" y="155" width="190" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="150" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Curated context</text>
+<rect x="290" y="155" width="190" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="385" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Install dependencies</text>
+<rect x="525" y="155" width="170" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="610" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Copy app + model</text>
+<rect x="740" y="155" width="170" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="825" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Run as app user</text>
+<line x1="245" y1="189" x2="290" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="189" x2="525" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="695" y1="189" x2="740" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="205" y="300" width="550" height="75" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="345" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#0f172a">HTTP process + health endpoint</text>
+
+</svg>

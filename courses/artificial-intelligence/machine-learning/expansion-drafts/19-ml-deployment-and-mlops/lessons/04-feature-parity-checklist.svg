@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Feature parity includes meaning, not just names</title><desc id="desc">A feature contract covers types, units, valid ranges, timestamps and transformation versions.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Feature parity includes meaning, not just names</text>
+
+<rect x="105" y="120" width="330" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="270" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Feature schema</text>
+<rect x="525" y="120" width="330" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="690" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Feature semantics</text>
+<line x1="435" y1="154" x2="525" y2="154" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="130" y="245" width="700" height="145" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="285" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#0f172a">Parity checklist</text>
+<text x="480" y="322" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Names + order · types + units · event time · missingness</text>
+<text x="480" y="355" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Fitted transforms · golden prediction fixtures</text>
+
+</svg>
