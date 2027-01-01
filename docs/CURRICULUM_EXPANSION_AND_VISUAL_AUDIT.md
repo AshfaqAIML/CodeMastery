@@ -25,7 +25,7 @@ This phase starts the curriculum-expansion programme with DBMS. The source curri
 |---|---:|---:|
 | Published introductory lessons | 3 | 3 preserved |
 | Completed manuscripts | 31 | 34 (31 preserved + Lessons 9.2–9.4) |
-| Planned lesson specifications | 13 | 54 |
+| Planned lesson specifications | 13 | 53 |
 | **Total** | **47** | **90** |
 
 Chapter 9 Lessons 1–4, **Users, Roles and Grants**, **Least Privilege in Practice**, **Connection Handling** and **Auditing: Who Did What**, are completed learner-facing manuscripts and were excluded from planned-file regeneration. Lessons 9.2–9.4 were completed after the initial expansion audit. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
@@ -97,4 +97,4 @@ Remaining work:
 
 ## Publication adapter staged
 
-A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 34 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 54 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
+A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 34 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 53 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
