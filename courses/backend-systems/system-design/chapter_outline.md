@@ -4340,8 +4340,8 @@ By completion, learners should be able to:
 #### Lesson 21.4 — Design Flash Sales, Ticketing and Inventory Reservation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH21-L04`  
-**Status:** `planned`  
-**Summary:** Design correctness under intense contention for limited inventory.
+**Status:** `in-progress` — complete learner-facing manuscript drafted; unpublished.  
+**Summary:** Design correctness under intense contention for limited inventory, from queue admission and atomic claims to temporary holds, payment state transitions and late-success reconciliation.
 
 **Learning objectives:**
 - explain each listed concept and its trade-off;
