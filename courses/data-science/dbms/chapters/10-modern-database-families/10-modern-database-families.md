@@ -3,7 +3,7 @@ chapter_id: DBMS-CH10
 chapter_number: 10
 title: "Modern Database Families"
 course_id: DBMS
-status: in-progress
+status: completed
 difficulty: "intermediate"
 estimated_minutes: 240
 order: 10
@@ -159,6 +159,8 @@ Chapters 1–9.
 
 ### Lesson 10.4 — Distributed SQL, Gently
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/04-distributed-sql-gently.md`.
+
 **Summary:** Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.
 
 **Objectives:**
@@ -191,7 +193,7 @@ Chapters 1–9.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/04-distributed-sql-placement.svg` — A coordinator identifies the owning partitions, communicates with replicas and coordinates transaction decisions.
+**SVG:** `assets/svg/04-distributed-sql-placement.svg` — A client sends SQL to a coordinator, which routes a key-based lookup to Shard A or cross-shard work to Shards A and B; each shard has a leader and follower, and distributed transactions require coordination.
 
 ## Practical Activities
 
