@@ -753,8 +753,8 @@ Learners who complete the course will be able to:
 
 | Lesson | SVG filename | Visual purpose |
 |---|---|---|
-| Relations, Attributes and Tuples | 01-relation-schema-and-tuples.svg | The table shows typed attributes, key identity and individual tuples, while a side label distinguishes schema from instance. |
-| Keys and Integrity in the Relational Model | 02-relational-integrity-links.svg | A parent Learner relation supplies a key; Enrolment rows reference that key. Duplicate identifiers and missing references are invalid. |
+| Relations, Attributes and Tuples | 01-relation-schema-and-tuples.svg | The diagram separates a relation schema (attribute names and domains) from its current relation instance (tuples), and identifies degree, cardinality and the unordered nature of a mathematical relation. |
+| Keys and Integrity in the Relational Model | 02-relational-integrity-links.svg | Learner and Course parent tables expose primary keys. Enrolment references both keys and uses the learner-course pair as a composite primary key. A duplicate pair and a missing learner reference are shown as rejected examples. |
 | Relational Algebra: Selection, Projection and Sets | 03-basic-relational-algebra-operators.svg | The visual shows selection filtering tuples, projection retaining chosen attributes, and set operators combining compatible relations. |
 | Joins, Semi-Joins and Relational Division | 04-relational-joins-and-division.svg | Learner, Enrolment and a required-course set combine to return learners connected to every required course. |
 
