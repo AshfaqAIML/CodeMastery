@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Training data and unseen data serve different roles</title>
+<desc id="desc">A dataset is separated into a training sample used to fit a model and an unseen validation sample used to estimate generalisation. A final test sample is kept apart until the workflow is selected.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Three data roles, three different questions</text>
+<rect x="45" y="115" width="185" height="105" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="137" y="153" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#075985">Training sample</text>
+<text x="137" y="181" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Fit parameters</text>
+<text x="137" y="201" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">and learn patterns</text>
+<path d="M230 167 H340" stroke="#475569" stroke-width="3" fill="none"/>
+<path d="M328 155 L340 167 L328 179" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="340" y="115" width="210" height="105" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="445" y="153" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#166534">Fitted model</text>
+<text x="445" y="181" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Stores learned</text>
+<text x="445" y="201" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">parameters</text>
+<path d="M550 167 H650" stroke="#475569" stroke-width="3" fill="none"/>
+<path d="M638 155 L650 167 L638 179" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="650" y="115" width="260" height="105" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="780" y="153" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#92400e">Validation sample</text>
+<text x="780" y="181" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Estimate unseen-data</text>
+<text x="780" y="201" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">performance during development</text>
+<rect x="130" y="305" width="700" height="105" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="344" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#334155">Final test sample — held back</text>
+<text x="480" y="374" text-anchor="middle" font-family="Arial" font-size="15" fill="#334155">Used only after the workflow and model choices are fixed</text>
+<path d="M780 220 V270 H480 V305" stroke="#d97706" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+<text x="480" y="458" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Validation supports decisions; test data provides a final independent check.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Decision tree capacity levels</title>
+<desc id="desc">Three simplified tree diagrams show a shallow tree with one split, a moderate tree with several levels, and a deep tree with many branches. The labels explain that more branches increase the ability to fit detail but may also fit sample-specific noise.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Tree capacity grows as the allowed structure grows</text>
+<g transform="translate(40 105)">
+<rect width="270" height="300" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="135" y="35" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1d4ed8">Shallow</text>
+<rect x="100" y="65" width="70" height="42" rx="8" fill="#bfdbfe" stroke="#2563eb"/>
+<path d="M135 107 V145 M135 145 L75 180 M135 145 L195 180" stroke="#475569" stroke-width="2" fill="none"/>
+<rect x="42" y="180" width="66" height="40" rx="7" fill="#dbeafe" stroke="#2563eb"/>
+<rect x="162" y="180" width="66" height="40" rx="7" fill="#dbeafe" stroke="#2563eb"/>
+<text x="135" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Few splits</text>
+<text x="135" y="278" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">May miss structure</text>
+</g>
+<g transform="translate(345 105)">
+<rect width="270" height="300" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="135" y="35" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Moderate</text>
+<rect x="100" y="65" width="70" height="42" rx="8" fill="#bbf7d0" stroke="#16a34a"/>
+<path d="M135 107 V138 M135 138 L75 165 M135 138 L195 165 M75 205 V225 M195 205 V225 M75 205 L45 235 M75 205 L105 235 M195 205 L165 235 M195 205 L225 235" stroke="#475569" stroke-width="2" fill="none"/>
+<g fill="#dcfce7" stroke="#16a34a"><rect x="42" y="165" width="66" height="40" rx="7"/><rect x="162" y="165" width="66" height="40" rx="7"/></g>
+<text x="135" y="270" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Can capture useful</text>
+<text x="135" y="290" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">non-linear structure</text>
+</g>
+<g transform="translate(650 105)">
+<rect width="270" height="300" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="135" y="35" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#92400e">Deep</text>
+<g stroke="#475569" stroke-width="1.8" fill="none">
+<path d="M135 107 V135 M135 135 L85 158 M135 135 L185 158 M85 200 L55 225 M85 200 L115 225 M185 200 L155 225 M185 200 L215 225"/>
+<path d="M85 158 V200 M185 158 V200 M55 265 L35 282 M55 265 L75 282 M115 265 L95 282 M115 265 L135 282"/>
+</g>
+<g fill="#fde68a" stroke="#d97706"><rect x="100" y="65" width="70" height="42" rx="8"/><rect x="52" y="158" width="66" height="42" rx="7"/><rect x="152" y="158" width="66" height="42" rx="7"/></g>
+<text x="135" y="307" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">More detail, but more room</text>
+<text x="135" y="325" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">to fit sample-specific noise</text>
+</g>
+<text x="480" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Depth is one capacity control; the correct level depends on data and task.</text>
+</svg>

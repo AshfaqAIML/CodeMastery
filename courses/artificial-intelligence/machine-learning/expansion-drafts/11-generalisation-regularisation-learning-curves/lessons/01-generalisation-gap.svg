@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Visual comparison of training and validation mean absolute error</title>
+<desc id="desc">Two vertical bars show lower training MAE and higher validation MAE. A bracket labels the positive gap as validation error minus training error. A note warns that absolute scores must also be inspected.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="52" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Generalisation gap for a lower-is-better metric</text>
+<path d="M130 390 H820 M180 120 V390" stroke="#475569" stroke-width="2" fill="none"/>
+<text x="82" y="260" transform="rotate(-90 82 260)" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569">MAE (lower is better)</text>
+<rect x="260" y="300" width="150" height="90" rx="10" fill="#38bdf8"/>
+<rect x="580" y="145" width="150" height="245" rx="10" fill="#f59e0b"/>
+<text x="335" y="285" text-anchor="middle" font-family="Arial" font-size="23" font-weight="700" fill="#075985">2.1</text>
+<text x="655" y="130" text-anchor="middle" font-family="Arial" font-size="23" font-weight="700" fill="#92400e">5.8</text>
+<text x="335" y="425" text-anchor="middle" font-family="Arial" font-size="17" fill="#0f172a">Training MAE</text>
+<text x="655" y="425" text-anchor="middle" font-family="Arial" font-size="17" fill="#0f172a">Validation MAE</text>
+<path d="M430 300 H500 V145 H565" stroke="#475569" stroke-width="2" fill="none"/>
+<path d="M488 156 L500 145 L512 156" stroke="#475569" stroke-width="2" fill="none"/>
+<text x="500" y="110" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#334155">Gap = 5.8 − 2.1 = 3.7</text>
+<rect x="205" y="458" width="550" height="30" rx="9" fill="#f1f5f9"/>
+<text x="480" y="479" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">A gap is a clue, not a verdict: compare both scores with a baseline and the task requirement.</text>
+</svg>

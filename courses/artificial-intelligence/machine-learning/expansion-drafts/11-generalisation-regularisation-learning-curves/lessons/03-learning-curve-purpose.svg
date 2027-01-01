@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Learning curve relates performance to sample size</title>
+<desc id="desc">The horizontal axis is the number of training examples and the vertical axis is prediction error. Illustrative training error and validation error curves move closer as the sample size increases.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="56" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Learning curve: change the number of examples</text>
+<path d="M125 390 H855 M125 390 V105" stroke="#475569" stroke-width="2" fill="none"/>
+<text x="485" y="455" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Number of training examples</text>
+<text x="62" y="248" transform="rotate(-90 62 248)" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Error (lower is better)</text>
+<path d="M155 335 C290 290 430 255 820 245" stroke="#0284c7" stroke-width="5" fill="none"/>
+<path d="M155 140 C275 185 390 225 820 238" stroke="#d97706" stroke-width="5" fill="none"/>
+<text x="750" y="225" font-family="Arial" font-size="16" font-weight="700" fill="#92400e">Validation</text>
+<text x="750" y="278" font-family="Arial" font-size="16" font-weight="700" fill="#075985">Training</text>
+<g stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 5"><path d="M155 390 V125"/><path d="M375 390 V125"/><path d="M595 390 V125"/><path d="M820 390 V125"/></g>
+<g fill="#334155" font-family="Arial" font-size="13"><text x="155" y="414" text-anchor="middle">Small</text><text x="375" y="414" text-anchor="middle">Medium</text><text x="595" y="414" text-anchor="middle">Large</text><text x="820" y="414" text-anchor="middle">More</text></g>
+<text x="485" y="92" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Illustrative pattern only — real curves need not be smooth or monotonic.</text>
+</svg>
