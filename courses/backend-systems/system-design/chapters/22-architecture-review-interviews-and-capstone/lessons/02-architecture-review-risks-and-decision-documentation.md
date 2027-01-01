@@ -825,6 +825,12 @@ Before the meeting ends, confirm:
 
 Send a concise review report. Keep the raw conversation notes separate from the agreed findings and decisions.
 
+## Topic-Specific Visual
+
+![Architecture Review, Risks and Decision Documentation: Six review dimensions feed evidence-based findings, prioritised risks, ADRs, actions and validation.](../assets/svg/02-architecture-review-risks-and-decision-documentation.svg)
+
+**Figure 22.2 — From review dimensions to owned improvements.** Begin at scope and critical user journeys. Examine the six dimensions—correctness and data; scale and performance; reliability and recovery; security and privacy; operations and visibility; cost and evolution. Convert observations into evidence-backed findings, prioritise the risks, record significant choices in ADRs, assign owners in the risk register and close the loop with measurable actions and validation. The dimensions guide the conversation; they are not independent silos.
+
 ## Common Mistakes and Misconceptions
 
 ### Reviewing aesthetics instead of behavior
