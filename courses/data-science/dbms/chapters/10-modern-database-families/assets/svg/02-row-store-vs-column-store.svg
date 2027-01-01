@@ -1,1 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">The same records can be laid out by row or by column</title><desc id="svg-desc">One panel groups fields record by record; another groups values column by column to illustrate projection and avoided reads.</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">The same records can be laid out by row or by column</text><text x="65" y="110" class="label" font-size="17">Storage layout changes which bytes a query needs to read.</text><rect x="85" y="195" width="253.5" height="64" rx="8" class="head"/><text x="211.75" y="234" text-anchor="middle" class="label" font-size="16"><tspan x="211.75" dy="0">ID</tspan></text><rect x="342.5" y="195" width="253.5" height="64" rx="8" class="head"/><text x="469.25" y="234" text-anchor="middle" class="label" font-size="16"><tspan x="469.25" dy="0">Region</tspan></text><rect x="600" y="195" width="253.5" height="64" rx="8" class="head"/><text x="726.75" y="234" text-anchor="middle" class="label" font-size="16"><tspan x="726.75" dy="0">Date</tspan></text><rect x="857.5" y="195" width="253.5" height="64" rx="8" class="head"/><text x="984.25" y="234" text-anchor="middle" class="label" font-size="16"><tspan x="984.25" dy="0">Amount</tspan></text><rect x="85" y="270" width="253.5" height="58" rx="8" class="cell"/><text x="211.75" y="307" text-anchor="middle" class="label" font-size="15"><tspan x="211.75" dy="0">101</tspan></text><rect x="342.5" y="270" width="253.5" height="58" rx="8" class="cell"/><text x="469.25" y="307" text-anchor="middle" class="label" font-size="15"><tspan x="469.25" dy="0">North</tspan></text><rect x="600" y="270" width="253.5" height="58" rx="8" class="cell"/><text x="726.75" y="307" text-anchor="middle" class="label" font-size="15"><tspan x="726.75" dy="0">Jan</tspan></text><rect x="857.5" y="270" width="253.5" height="58" rx="8" class="cell"/><text x="984.25" y="307" text-anchor="middle" class="label" font-size="15"><tspan x="984.25" dy="0">120</tspan></text><rect x="85" y="342" width="253.5" height="58" rx="8" class="cell"/><text x="211.75" y="379" text-anchor="middle" class="label" font-size="15"><tspan x="211.75" dy="0">102</tspan></text><rect x="342.5" y="342" width="253.5" height="58" rx="8" class="cell"/><text x="469.25" y="379" text-anchor="middle" class="label" font-size="15"><tspan x="469.25" dy="0">South</tspan></text><rect x="600" y="342" width="253.5" height="58" rx="8" class="cell"/><text x="726.75" y="379" text-anchor="middle" class="label" font-size="15"><tspan x="726.75" dy="0">Jan</tspan></text><rect x="857.5" y="342" width="253.5" height="58" rx="8" class="cell"/><text x="984.25" y="379" text-anchor="middle" class="label" font-size="15"><tspan x="984.25" dy="0">90</tspan></text><rect x="85" y="414" width="253.5" height="58" rx="8" class="cell"/><text x="211.75" y="451" text-anchor="middle" class="label" font-size="15"><tspan x="211.75" dy="0">103</tspan></text><rect x="342.5" y="414" width="253.5" height="58" rx="8" class="cell"/><text x="469.25" y="451" text-anchor="middle" class="label" font-size="15"><tspan x="469.25" dy="0">North</tspan></text><rect x="600" y="414" width="253.5" height="58" rx="8" class="cell"/><text x="726.75" y="451" text-anchor="middle" class="label" font-size="15"><tspan x="726.75" dy="0">Feb</tspan></text><rect x="857.5" y="414" width="253.5" height="58" rx="8" class="cell"/><text x="984.25" y="451" text-anchor="middle" class="label" font-size="15"><tspan x="984.25" dy="0">155</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Row storage and column storage compared for an analytical query</title>
+<desc id="svg-desc">The upper panel shows records stored row by row, with every field in each record grouped together. The lower panel shows the same values grouped into columns, with only the event date, region, units and unit price columns highlighted for a sales summary; customer email and delivery note columns are not read. A side panel illustrates row groups, column chunks, min and max metadata and compression. The diagram explains possible I/O savings, not a guaranteed benchmark.</desc>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172554}.h{font-size:29px;font-weight:700}.sub{font-size:16px;fill:#475569}.panel{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}.rowhead{fill:#dbeafe;stroke:#2563eb;stroke-width:1.5}.colneed{fill:#dcfce7;stroke:#059669;stroke-width:1.8}.colskip{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.3}.label{font-size:15px;font-weight:700}.small{font-size:12px;fill:#334155}.mini{font-size:11px;fill:#475569}.arrow{stroke:#475569;stroke-width:2.5;fill:none}.accent{fill:#fff7ed;stroke:#ea580c;stroke-width:1.6}
+</style>
+<rect width="1280" height="780" fill="#fff"/>
+<text x="55" y="53" class="h">Same records. Different physical layout.</text>
+<text x="55" y="83" class="sub">A dashboard needs event_date, region, units and unit_price from a wide table.</text>
+
+<rect x="45" y="115" width="1190" height="220" rx="18" class="panel"/>
+<text x="70" y="150" class="label">ROW-ORIENTED · keep each record together</text>
+<g transform="translate(70 175)">
+<rect width="1110" height="42" rx="7" class="rowhead"/>
+<text x="55" y="26" class="small">row 1: [id 1 | date Jan 3 | North | product 10 | units 2 | price 250 | email | note]</text>
+<rect y="50" width="1110" height="42" rx="7" class="rowhead"/>
+<text x="55" y="76" class="small">row 2: [id 2 | date Jan 4 | South | product 20 | units 1 | price 900 | email | note]</text>
+<rect y="100" width="1110" height="42" rx="7" class="rowhead"/>
+<text x="55" y="126" class="small">row 3: [id 3 | date Jan 4 | North | product 10 | units 3 | price 250 | email | note]</text>
+</g>
+<text x="70" y="319" class="mini">Useful when a task reads or changes most fields of a small number of records.</text>
+
+<rect x="45" y="355" width="850" height="360" rx="18" class="panel"/>
+<text x="70" y="390" class="label">COLUMN-ORIENTED · group values by field</text>
+<g transform="translate(70 415)">
+<g>
+<rect width="124" height="54" class="colskip"/><text x="62" y="22" text-anchor="middle" class="small">event_id</text><text x="62" y="41" text-anchor="middle" class="mini">1 · 2 · 3</text>
+<rect x="132" width="124" height="54" class="colneed"/><text x="194" y="22" text-anchor="middle" class="small">event_date</text><text x="194" y="41" text-anchor="middle" class="mini">Jan 3 · Jan 4</text>
+<rect x="264" width="124" height="54" class="colneed"/><text x="326" y="22" text-anchor="middle" class="small">region</text><text x="326" y="41" text-anchor="middle" class="mini">N · S · N</text>
+<rect x="396" width="124" height="54" class="colskip"/><text x="458" y="22" text-anchor="middle" class="small">product_id</text><text x="458" y="41" text-anchor="middle" class="mini">10 · 20 · 10</text>
+<rect x="528" width="124" height="54" class="colneed"/><text x="590" y="22" text-anchor="middle" class="small">units</text><text x="590" y="41" text-anchor="middle" class="mini">2 · 1 · 3</text>
+<rect x="660" width="124" height="54" class="colneed"/><text x="722" y="22" text-anchor="middle" class="small">unit_price</text><text x="722" y="41" text-anchor="middle" class="mini">250 · 900 · 250</text>
+<rect y="68" width="382" height="54" class="colskip"/><text x="191" y="90" text-anchor="middle" class="small">customer_email</text><text x="191" y="108" text-anchor="middle" class="mini">not required by this query</text>
+<rect x="396" y="68" width="388" height="54" class="colskip"/><text x="590" y="90" text-anchor="middle" class="small">delivery_note</text><text x="590" y="108" text-anchor="middle" class="mini">not required by this query</text>
+</g>
+<path d="M194 142 V177 M326 142 V177 M590 142 V177 M722 142 V177" class="arrow"/>
+<rect x="132" y="184" width="652" height="55" rx="10" class="colneed"/>
+<text x="458" y="207" text-anchor="middle" class="label">Read only the needed columns</text>
+<text x="458" y="226" text-anchor="middle" class="mini">Filter dates · group by region · sum units × unit_price</text>
+</g>
+<text x="70" y="688" class="mini">Green = columns used by the query. Grey = unrelated fields it may skip.</text>
+
+<rect x="920" y="355" width="315" height="360" rx="18" class="accent"/>
+<text x="945" y="390" class="label">CHUNKS &amp; METADATA</text>
+<rect x="945" y="420" width="265" height="75" rx="9" fill="#fff" stroke="#ea580c"/>
+<text x="960" y="444" class="small">Row group 1</text>
+<rect x="960" y="455" width="70" height="27" rx="4" class="colneed"/><text x="995" y="473" text-anchor="middle" class="mini">date</text>
+<rect x="1038" y="455" width="70" height="27" rx="4" class="colneed"/><text x="1073" y="473" text-anchor="middle" class="mini">region</text>
+<rect x="1116" y="455" width="70" height="27" rx="4" class="colneed"/><text x="1151" y="473" text-anchor="middle" class="mini">amount</text>
+<rect x="945" y="510" width="265" height="75" rx="9" fill="#fff" stroke="#ea580c"/>
+<text x="960" y="534" class="small">Row group 2</text>
+<rect x="960" y="545" width="70" height="27" rx="4" class="colneed"/><text x="995" y="563" text-anchor="middle" class="mini">date</text>
+<rect x="1038" y="545" width="70" height="27" rx="4" class="colneed"/><text x="1073" y="563" text-anchor="middle" class="mini">region</text>
+<rect x="1116" y="545" width="70" height="27" rx="4" class="colneed"/><text x="1151" y="563" text-anchor="middle" class="mini">amount</text>
+<text x="945" y="614" class="small">Metadata can record:</text>
+<text x="945" y="638" class="mini">min / max dates · null counts</text>
+<text x="945" y="658" class="mini">compression &amp; encoding details</text>
+<text x="945" y="682" class="mini">Skip chunks that cannot match.</text>
+</svg>
