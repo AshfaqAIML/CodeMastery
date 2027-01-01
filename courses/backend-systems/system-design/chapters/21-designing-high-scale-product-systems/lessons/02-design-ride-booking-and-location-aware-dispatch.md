@@ -164,9 +164,22 @@ CREATE TABLE rides (
     assigned_driver_id UUID,
     version            BIGINT NOT NULL DEFAULT 1,
     requested_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
-    offer_expires_at   TIMESTAMPTZ,
     updated_at         TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE TABLE driver_offers (
+    offer_id            UUID PRIMARY KEY,
+    attempt_id          UUID NOT NULL,
+    ride_id             UUID NOT NULL REFERENCES rides(ride_id),
+    driver_id           UUID NOT NULL,
+    status              TEXT NOT NULL,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expires_at          TIMESTAMPTZ NOT NULL,
+    UNIQUE (attempt_id, driver_id)
+);
+
+CREATE INDEX driver_offers_by_ride_status
+    ON driver_offers (ride_id, status, expires_at);
 
 CREATE INDEX rides_by_rider_recent
     ON rides (rider_id, requested_at DESC);
@@ -485,11 +498,10 @@ SET status = 'ASSIGNED',
 WHERE ride_id = :ride_id
   AND status = 'OFFERED'
   AND assigned_driver_id IS NULL
-  AND offer_expires_at > now()
 RETURNING ride_id, assigned_driver_id, version;
 ~~~
 
-If exactly one row is returned, this transaction won the ride-level condition. If no row is returned, the ride was already assigned, expired or moved to another state. This conditional update alone does not protect the driver against another ride assignment; driver ownership must be protected in the same database transaction or by an equivalent strongly consistent reservation mechanism.
+If exactly one row is returned, this transaction won the ride-level condition. If no row is returned, the ride was already assigned, expired or moved to another state. The offer's own expiry and PENDING status must already have been rechecked under lock in the same transaction. Expiry belongs to each driver-offer record, not to one ride-wide timestamp, because different drivers may receive offers at different times. This conditional ride update alone does not protect the driver against another ride assignment; driver ownership must be protected in the same database transaction or by an equivalent strongly consistent reservation mechanism.
 
 One relational pattern is an active assignment table:
 
