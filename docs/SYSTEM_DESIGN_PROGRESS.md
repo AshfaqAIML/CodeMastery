@@ -3,24 +3,39 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **84 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.4); **4 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3 and 21.4 SVGs are referenced by the current drafts.
+> Manuscript count: **85 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lesson 22.1); **3 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
-**Chapter 21 — Designing High-Scale Product Systems**
+**Chapter 22 — Architecture Review, System Design Interviews and Capstone**
 
 - Status: in-progress
-- [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
-- [x] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — learner-facing manuscript drafted
-- [x] Lesson 3 — Design Video Streaming and Search/Autocomplete — learner-facing manuscript drafted
-- [x] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — learner-facing manuscript drafted
-- [x] Matching dedicated Chapter 21.1, 21.2, 21.3 and 21.4 SVGs referenced by the lesson manuscripts
-- [ ] Subject-matter review and technical edit of Lesson 21.1
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
+- [x] Lesson 1 — A Repeatable System Design Interview and Discovery Method — learner-facing manuscript drafted
+- [ ] Lesson 2 — Architecture Review, Risks and Decision Documentation — specification only
+- [ ] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — specification only
+- [ ] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — specification only
+- [x] Existing dedicated Chapter 22.1 SVG revised and referenced by the lesson manuscript
+- [ ] Subject-matter review and technical edit of Lesson 22.1
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
-- [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
+- [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
+
+**Chapter 21 — Designing High-Scale Product Systems**
+
+- Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
+- [x] Lessons 21.1–21.4 drafted with matching dedicated SVG references.
+
+**Chapter 22.1 production details**
+
+- One 8,437-word learner-facing manuscript drafted. It covers the 45-minute time-boxed method; discovery questions and scope control; functional and quality requirements; workload and storage estimates; API contracts and data invariants; C4-style context/container views and request paths; risk-led deep-dive selection; cache hot-key analysis; clear recommendation/alternative/downside/mitigation/validation communication; final synthesis; common failure patterns; timed practical exercise; self-scoring rubric; answer guidance; glossary and references.
+- Worked baseline assumes 10 million new links/month, 100 million redirects/day and a 10× peak factor: about 3.86 creates/second average, 1,157 redirects/second average and 11,570 redirects/second at the assumed peak. The changed traffic scenario raises redirects to 1 billion/day, about 11,574/second average and approximately 115,740/second at 10× peak.
+- A second change raises durability from surviving a node/zone failure to RPO 0 after primary-region loss. The lesson compares asynchronous replication, synchronous zone replication, cross-region quorum/consensus and partitioned regional ownership, including latency and availability consequences.
+- Existing dedicated SVG revised to show all seven timed stages from clarification through summary and referenced once: `chapters/22-architecture-review-interviews-and-capstone/assets/svg/01-a-repeatable-system-design-interview-and-discovery-method.svg`.
+- Primary references include the C4 model, AWS Well-Architected review/trade-off guidance, Google Cloud ADR guidance, Google SRE SLO guidance and RFC 9110 redirect semantics.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 21.4 production details**
 
@@ -109,7 +124,7 @@
 
 ## Remaining chapters
 
-All four Chapter 22 lessons remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+Chapter 22 lessons 22.2–22.4 remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
