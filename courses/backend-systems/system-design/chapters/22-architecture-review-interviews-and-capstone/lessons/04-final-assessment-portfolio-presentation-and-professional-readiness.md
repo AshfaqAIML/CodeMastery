@@ -292,6 +292,15 @@ Possible changes include CDN caching for public event data, event-aware autoscal
 
 A weak answer removes the inventory constraint, disables reconciliation, eliminates necessary recovery copies or cuts security controls without quantifying the consequence. Cost optimisation changes the design; it does not make the original guarantees disappear.
 
+
+## Topic-Specific Visual
+
+![Final Assessment, Portfolio Presentation and Professional Readiness: Six-stage path from clarification and independent design through evidence presentation, panel challenge, revision and portfolio publication, with critical quality gates.](../assets/svg/04-final-assessment-portfolio-presentation-and-professional-readiness.svg)
+
+**Figure 22.4:** The assessment moves from problem clarification to independent design, evidence presentation, challenge, revision and portfolio publication. The bottom row is not another stage; it identifies quality gates that apply throughout the process. A design cannot compensate for unsafe correctness or security behavior by scoring highly on presentation, and a portfolio must distinguish proposed work from tested or operated work.
+
+Read the stages from left to right. The first two stages establish the problem and produce a design. The candidate then presents artefacts and defends them against changed constraints. Review feedback drives a revision and a measurable validation plan. The final portfolio communicates the result and the remaining learning work. The dashed return path emphasizes that review is iterative rather than a one-way graduation ceremony.
+
 ## Scoring the Final Assessment
 
 ### Weighted rubric
