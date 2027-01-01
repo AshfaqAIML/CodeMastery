@@ -27,6 +27,18 @@
 - Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
 - [x] Lessons 21.1–21.4 drafted with matching dedicated SVG references.
 
+**Chapter 15 editorial remediation details**
+
+- Rewrote all four learner-facing lessons while preserving lesson IDs, filenames and the four existing SVG asset paths.
+- Chapter 15.1 — DNS Routing, Anycast and Content Delivery Networks: expanded to approximately 3,057 words. Adds resolver/authoritative behavior, TTL and failover limits, DNS steering, BGP/Anycast caveats, CDN hit/miss, cache-key privacy, origin shield, a 90% hit-ratio calculation and multi-identity testing.
+- Chapter 15.2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways: expanded to approximately 2,737 words. Adds transport/application routing comparison, upstream health/readiness/draining, gateway ownership, TLS legs, trusted forwarding headers, idempotency/retry boundaries and an ingress design exercise.
+- Chapter 15.3 — Private Networks, Firewalls, Subnets and NAT: expanded to approximately 2,735 words. Adds VPC/subnet/route concepts, public/private/isolated tiers, stateful versus stateless policy (with AWS-specific caveat), least-privilege access matrix, NAT/private endpoint egress, IPv6 caveat and a connection troubleshooting sequence.
+- Chapter 15.4 — Global Routing, WAF, Service Mesh and Network Security: expanded to approximately 2,996 words. Adds active-active/active-passive trade-offs, safe regional failover and fencing, WAF/DDoS limits, service-mesh data/control planes, mTLS versus authorization, residency mapping and failure analysis.
+- Replaced generic figure labels with walkthroughs of the actual matching SVG roles/connectors. Existing SVG assets are retained; no SVG source was changed in this remediation.
+
+**Chapter 16 editorial remediation details**
+
+- Replaced generic summaries, generic prerequisites and generic learning objectives across lessons 16.1–16.4 with lesson-specific framing, dependency knowledge and observable outcomes. Technical bodies and existing SVG assets were retained.
 **Chapter 22.4 production details**
 
 - One complete learner-facing final assessment and professional-readiness manuscript drafted. It covers observable competencies, a four-level rubric, consistent assessment conditions, an approximately three-hour independent exercise/panel/revision sequence, weighted scoring, non-compensable quality gates and evidence-based assessor feedback.
@@ -172,8 +184,8 @@ A written file is not automatically a completed or published lesson. Preserve th
 - [x] Checked lesson frontmatter/ID patterns, course ID, in-progress status, published: false, one SVG image reference per lesson, knowledge-check/assessment section and further-reading/references section across all 88 lesson files.
 - [x] Ran static SVG source checks across all 88 assets: SVG root/namespace, viewBox, title, desc, closing root element, no script elements, no external HTTP(S) references and no duplicate source IDs.
 - [x] Documented the full findings in docs/SYSTEM_DESIGN_QUALITY_AUDIT.md.
-- [ ] Rewrite Chapter 15.1–15.4 to remove generic summary/prerequisite/objective/figure-walkthrough template residue and deepen the learner-facing teaching.
-- [ ] Replace generic lesson summaries and prerequisite blocks in Chapter 16.1–16.4 with lesson-specific framing.
+- [x] Rewrite Chapter 15.1–15.4 to remove generic summary/prerequisite/objective/figure-walkthrough template residue and deepen the learner-facing teaching.
+- [x] Replace generic lesson summaries, prerequisites and learning objectives in Chapter 16.1–16.4 with lesson-specific framing.
 - [ ] Perform exhaustive relative-link and external-reference validation.
 - [ ] XML-parse all 88 SVGs and complete rendered desktop/mobile inspection; only Chapter 22.4 has previously passed XML parsing and a rendered desktop preview.
 - [ ] Run repository lint, test, build and appropriate E2E checks in a provisioned local checkout or CI environment.
