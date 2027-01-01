@@ -2978,179 +2978,205 @@ By completion, learners should be able to:
 #### Lesson 15.1 — DNS Routing, Anycast and Content Delivery Networks
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L01`  
-**Status:** `in-progress`  
-**Summary:** Explain global routing and CDN origin-load reduction.
+**Status:** `in-progress` — revised learner-facing manuscript drafted; unpublished.  
+**Summary:** Trace recursive DNS resolution, TTL caching, DNS traffic steering, Anycast and CDN hit/miss behavior. Design separate cache policies for reusable public assets and authenticated account data, then estimate origin load from a stated hit ratio.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- trace a lookup through a recursive resolver to an authoritative answer and explain TTL effects on migration and failover;
+- distinguish DNS traffic steering from Anycast packet routing;
+- trace a CDN request through edge cache, optional origin shield and origin;
+- design a cache key and privacy policy for public and identity-specific responses;
+- calculate edge hits and origin misses and identify stale-answer, cache-stampede and private-cache failure modes.
 
 **Topic-by-topic concept coverage:**
-1. **DNS routing and TTL.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **anycast and proximity.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **CDN edge/origin.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **cache keys and origin shield.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **DNS routing and TTL:** recursive and authoritative resolution; A/AAAA/CNAME records; resolver and client caching; TTL and negative caching; weighted, geographic, latency and health-aware policies; DNS migration sequence and stale-connection limitations.
+2. **Anycast and proximity:** shared prefix announcements; BGP route selection; POP reachability versus application health; route convergence; stateful connection caveats; coexistence of DNS steering and Anycast.
+3. **CDN edge and origin:** cache hit/miss path; origin fetch; request collapsing; origin shielding; cache-control directives; revalidation, purge and prewarming; origin protection and cold-cache load.
+4. **Cache keys and privacy:** URL/path/query/header/cookie dimensions; Vary behavior; public immutable versioned assets; private/no-store policies for sensitive data; cache-key fragmentation and cross-user leakage.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: DNS routing and TTL; anycast and proximity.
-3. Work through: Deliver product images globally while keeping account responses private.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Trace hostname resolution and explain which components cache DNS answers.
+2. Compare DNS steering and Anycast, then explain why neither guarantees nearest application capacity.
+3. Walk a cache hit and cache miss through an edge POP, origin shield and origin.
+4. Design a privacy-aware cache key/policy and calculate origin requests from an assumed hit ratio.
+5. Diagnose stale DNS, cache stampede, cache-key leakage and unhealthy-origin behavior.
 
-**Worked demonstration:** Deliver product images globally while keeping account responses private.
+**Worked demonstration:** Deliver eight million public product-image requests/day through a CDN while keeping 400,000 daily authenticated account API requests outside shared public caching. Assume a 90% image hit ratio; calculate edge and origin request rates and inspect a ten-times burst.
 
-**Practical application:** Design edge delivery for versioned assets and dynamic API traffic.
+**Practical application:** Draw the browser→resolver→DNS/routing→edge→shield→origin path. Create a policy matrix for versioned assets and account endpoints, including audience, cache key, TTL, invalidation, privacy and origin access.
 
 **Common misconceptions:**
-- Assume geo-DNS always picks nearest.
-- Cache private content publicly.
+- Geographic DNS always selects the physically nearest or fastest region.
+- Lowering TTL instantly moves all existing clients to the new origin.
+- Anycast reachability proves application readiness.
+- Every GET response is safe for public caching.
+- A CDN removes the need to capacity-plan the origin miss path.
 
 **Knowledge checks:**
-1. How does CDN reduce origin load?
-2. What affects cacheability?
+1. Why can a DNS change continue to reach an old origin after the record is updated?
+2. What is the distinction between DNS steering and Anycast?
+3. Why is cache hit ratio not evidence that an authenticated response is safe to share?
+4. What does origin shielding or request collapsing protect?
 
-**Expected competency:** Learner can explain DNS routing and TTL and anycast and proximity and apply them to the stated scenario.
+**Expected competency:** Learner can explain DNS/Anycast/CDN responsibilities, produce public/private caching policies, calculate origin impact and diagnose failover or cache correctness risks.
 
 **SVG asset:** `chapters/15-edge-networking-and-production-infrastructure/assets/svg/01-dns-routing-anycast-and-content-delivery-networks.svg`  
-**Visual purpose:** Global edge path from user through routing and CDN to origin.
+**Visual purpose:** User region, DNS/Anycast selection, edge POP, origin shield and origin service.
 
 **Preserved source:** `legacy/published-lessons/12-chapter-12-network-edge-and-infrastructure-components.md` (read-only reference; do not overwrite).
 
 #### Lesson 15.2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L02`  
-**Status:** `in-progress`  
-**Summary:** Compare network/application responsibilities of ingress components.
+**Status:** `in-progress` — revised learner-facing manuscript drafted; unpublished.  
+**Summary:** Compare L4 connection distribution with L7 HTTP routing, trace reverse-proxy upstream selection and API gateway policy, and identify TLS and trusted-header boundaries on a real request path.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- distinguish transport-layer connection routing from application-layer request routing;
+- select L4 or L7 based on protocol, routing metadata and TLS requirements;
+- explain reverse-proxy responsibilities, upstream pools, readiness and connection draining;
+- assign authentication/quota policy to the gateway and business invariants to the owning service;
+- design separate TLS legs, trusted proxy metadata and safe retry behavior.
 
 **Topic-by-topic concept coverage:**
-1. **Layer 4 vs Layer 7.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **reverse proxy and upstream.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **API gateway policy.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **TLS termination and trusted headers.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **Layer 4 vs Layer 7:** source/destination/protocol/port versus host/path/header/cookie; TCP/UDP connection distribution; HTTP-aware routing; pass-through versus TLS termination; parsing and failure trade-offs.
+2. **Reverse proxy and upstream:** forward versus reverse proxy; backend pools and selection; connection reuse; health/readiness/startup checks; slow draining; request-size limits; timeout and backpressure behavior.
+3. **API gateway policy:** token/API-key validation; quotas and rate limits; request validation and protocol mediation; cross-cutting ingress policy versus business rules owned by the domain service; gateway bottleneck and failure-domain risks.
+4. **TLS termination and trusted headers:** client-to-edge and edge-to-service TLS legs; backend TLS/mTLS; Forwarded/X-Forwarded-For trust; stripping/overwriting client-supplied values; idempotency and bounded retries for writes.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: Layer 4 vs Layer 7; reverse proxy and upstream.
-3. Work through: Route API paths to multiple services behind one entry point.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Compare L4 and L7 using a public API that routes catalogue, orders and payments.
+2. Trace reverse-proxy upstream selection and distinguish liveness from readiness.
+3. Place gateway authentication and quotas at ingress while keeping order/payment rules in owning services.
+4. Draw each TLS leg and define how the trusted proxy establishes client metadata.
+5. Analyse a backend timeout, unhealthy upstream and retry of a non-idempotent POST.
 
-**Worked demonstration:** Route API paths to multiple services behind one entry point.
+**Worked demonstration:** Route a single API hostname to catalogue, orders and payment services. Show a request from client DNS/TLS through gateway policy and upstream service, including a safe unhealthy-service response.
 
-**Practical application:** Draw ingress and label TLS, routing, auth and rate limits.
+**Practical application:** Submit an ingress diagram, route table, TLS trust-boundary map, forwarding-header policy and a failure/retry table.
 
 **Common misconceptions:**
-- Put business logic in gateway.
-- Trust arbitrary forwarding headers.
+- L4 and L7 differ only in speed rather than in the information used for routing.
+- The gateway should own every business rule.
+- Public HTTPS proves that internal hops are encrypted.
+- Forwarding headers supplied by clients are trustworthy.
+- Every proxy timeout or 5xx is safe to retry.
 
 **Knowledge checks:**
-1. What can Layer 7 inspect?
-2. Why restrict proxy headers?
+1. When is L4 routing sufficient and when does L7 add value?
+2. Why is order eligibility owned by an application domain service rather than gateway config?
+3. What trust boundary is created by TLS termination?
+4. Why must a proxy retry policy account for idempotency?
 
-**Expected competency:** Learner can explain Layer 4 vs Layer 7 and reverse proxy and upstream and apply them to the stated scenario.
+**Expected competency:** Learner can design a proportionate ingress stack and explain routing, proxy, gateway, TLS, identity and retry boundaries.
 
 **SVG asset:** `chapters/15-edge-networking-and-production-infrastructure/assets/svg/02-l4-l7-load-balancers-reverse-proxies-and-api-gateways.svg`  
-**Visual purpose:** Ingress comparison across transport and HTTP/API layers.
+**Visual purpose:** L4 balancer, L7 proxy, API gateway and application-service responsibilities.
 
 **Preserved source:** `legacy/published-lessons/12-chapter-12-network-edge-and-infrastructure-components.md` (read-only reference; do not overwrite).
 
 #### Lesson 15.3 — Private Networks, Firewalls, Subnets and NAT
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L03`  
-**Status:** `in-progress`  
-**Summary:** Design network segmentation and controlled service connectivity.
+**Status:** `in-progress` — revised learner-facing manuscript drafted; unpublished.  
+**Summary:** Place public ingress, private application and worker workloads, and isolated data services into network tiers. Write least-privilege route and firewall rules, design NAT/private-endpoint egress and troubleshoot failed dependency connections.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- explain VPC, subnet, CIDR, route table and next-hop responsibilities;
+- distinguish public, private and isolated subnet behavior from names and labels;
+- create a least-privilege access matrix for gateway, application, worker and data tiers;
+- compare stateful workload firewall and stateless subnet ACL behavior;
+- design controlled IPv4 NAT/egress and understand provider-specific IPv6/private-endpoint differences.
 
 **Topic-by-topic concept coverage:**
-1. **VPC/subnet.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **route tables and security groups.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **firewalls and ACLs.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **NAT and outbound access.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **VPC/subnet:** virtual network address space; subnet CIDRs; availability-zone placement; public/private/isolated routing; address assignment; connected networks and the danger of relying on names alone.
+2. **Route tables and security groups:** destination prefix→next hop; longest-prefix matching; route versus permission; AWS stateful security groups as a provider-specific example; least-privilege workload rules.
+3. **Firewalls and ACLs:** source/destination/protocol/port/direction; stateful versus stateless behavior; return-flow requirements; default-deny rollout; flow logs and rule ownership.
+4. **NAT and outbound access:** source translation for private IPv4 egress; return traffic; no unsolicited inbound path; NAT availability and cost; outbound proxies, egress filtering, private service endpoints and separate IPv6 controls.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: VPC/subnet; route tables and security groups.
-3. Work through: Place gateway, app pool and DB into isolated network zones.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Design public ingress, private API/worker and private data subnets.
+2. Trace route selection separately from firewall authorization.
+3. Create a flow matrix for load balancer→API, API/worker→database and worker→external payment provider.
+4. Add narrow NAT/egress paths and distinguish public internet from private service endpoints.
+5. Diagnose a failed payment API connection by checking DNS, route, firewall, NAT/proxy, allowlist and TLS.
 
-**Worked demonstration:** Place gateway, app pool and DB into isolated network zones.
+**Worked demonstration:** Isolate an online-store gateway, API pool, worker and PostgreSQL database. Only the public load balancer accepts internet ingress; the worker has controlled HTTPS egress to the payment provider; the database has no general internet route.
 
-**Practical application:** Create access matrix for web, worker, DB and payment.
+**Practical application:** Submit a segmented network diagram and an allow/deny access matrix. Include source, destination, protocol, port, direction, purpose, encryption, logging and owner for every flow.
 
 **Common misconceptions:**
-- Expose DB publicly.
-- Allow all ports between tiers.
+- A subnet becomes private because it is named private.
+- A route table grants permission.
+- All east-west traffic should be open inside a VPC.
+- NAT is a complete firewall or makes outbound destinations trusted.
+- IPv4 NAT policy automatically governs IPv6.
 
 **Knowledge checks:**
-1. What makes subnet private?
-2. Why does worker need outbound access?
+1. Which route and address properties make a workload publicly reachable?
+2. Why are routing and firewall controls separate?
+3. How do AWS security groups and network ACLs differ?
+4. Why might workers need outbound HTTPS while the database does not?
 
-**Expected competency:** Learner can explain VPC/subnet and route tables and security groups and apply them to the stated scenario.
+**Expected competency:** Learner can design segmented network paths and a controlled egress policy, and can distinguish network failures from application authorization errors.
 
 **SVG asset:** `chapters/15-edge-networking-and-production-infrastructure/assets/svg/03-private-networks-firewalls-subnets-and-nat.svg`  
-**Visual purpose:** Segmented network showing public ingress, private app/data and egress.
+**Visual purpose:** Public edge, private application subnet, private data subnet, firewall rules and controlled NAT egress.
 
 **Preserved source:** `legacy/published-lessons/12-chapter-12-network-edge-and-infrastructure-components.md` (read-only reference; do not overwrite).
 
 #### Lesson 15.4 — Global Routing, WAF, Service Mesh and Network Security
 
 **Lesson ID:** `SYSTEM-DESIGN-CH15-L04`  
-**Status:** `in-progress`  
-**Summary:** Connect global placement and service-to-service controls to proximity, policy and complexity.
+**Status:** `in-progress` — revised learner-facing manuscript drafted; unpublished.  
+**Summary:** Compare global routing and regional deployment choices, define safe regional promotion using data freshness and writer authority, and evaluate WAF/DDoS, service-mesh, mTLS and residency controls without confusing transport identity with business authorization.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- compare DNS/global load-balancer steering with Anycast and edge routing;
+- distinguish active-active and active-passive regional data ownership and capacity trade-offs;
+- define health, RPO/RTO and writer-fencing conditions for safe failover;
+- explain WAF/DDoS protection scope and false-positive/false-negative trade-offs;
+- describe service-mesh data-plane/control-plane roles and decide when its complexity is justified;
+- map residency and encryption across primary data, replicas, backups, logs, keys, exports and support access.
 
 **Topic-by-topic concept coverage:**
-1. **regional routing and failover.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **WAF/DDoS protection.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **east-west mesh.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **data residency and TLS.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **Regional routing and failover:** DNS/global load balancers/Anycast; active-active versus active-passive; application readiness; dependency and replica freshness; surviving capacity; RPO/RTO; promotion authority, fencing and reconciliation.
+2. **WAF/DDoS protection:** HTTP request filtering; managed and custom rules; false positives/negatives; volumetric, protocol and application-layer exhaustion; scrubbing, Anycast, rate limits, caching and admission controls.
+3. **East-west mesh:** data plane and control plane; service identity and certificate lifecycle; mTLS; traffic policy, timeout and retry controls; telemetry; avoiding retry multiplication; alternatives for smaller deployments.
+4. **Data residency and TLS:** location of primary records, replicas, backups, logs, analytics, exports, keys and support access; TLS termination as a new trust boundary; edge-to-origin/service-to-service TLS; mTLS versus business authorization.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: regional routing and failover; WAF/DDoS protection.
-3. Work through: Design global documentation site and regulated data service.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Compare global routing mechanisms and state which decisions belong to DNS, network routing and the application.
+2. Choose active-active or active-passive based on workload consistency, latency, residency and recovery requirements.
+3. Define health and promotion gates, including freshness, capacity, old-writer fencing and reconciliation.
+4. Add public-edge WAF/DDoS controls and state what they cannot protect.
+5. Decide whether service mesh and mTLS are justified; map all data copies and trust boundaries.
 
-**Worked demonstration:** Design global documentation site and regulated data service.
+**Worked demonstration:** Serve public documentation globally while restricting a regulated account service to approved data regions. Use CDN/WAF at the edge, regional routing for dynamic APIs, private service communication and a single-writer recovery model. Explain when a stale standby must remain read-only.
 
-**Practical application:** Prepare edge-security and regional-routing diagram.
+**Practical application:** Submit a regional topology, trust-boundary/data-residency map, failover sequence with RPO/RTO and fencing, WAF/DDoS scope, and service-mesh adoption decision.
 
 **Common misconceptions:**
-- Assume WAF prevents all vulnerabilities.
-- Ignore data residency.
+- The nearest region is automatically the correct write region.
+- A reachable host is sufficient evidence for failover.
+- A WAF prevents all application vulnerabilities.
+- mTLS authorizes every business action.
+- A service mesh is free of performance and operational overhead.
+- Data residency applies only to the primary database.
 
 **Knowledge checks:**
-1. What does WAF inspect?
-2. What does a service mesh add?
+1. Why is global routing not the same as safe regional failover?
+2. What must be true before a standby accepts authoritative writes?
+3. What can a WAF inspect and what remains an application responsibility?
+4. What does mTLS prove?
+5. Which data copies and operational paths belong in a residency map?
 
-**Expected competency:** Learner can explain regional routing and failover and WAF/DDoS protection and apply them to the stated scenario.
+**Expected competency:** Learner can defend global placement, regional recovery, edge protection, internal service identity, TLS boundaries and data-locality decisions.
 
 **SVG asset:** `chapters/15-edge-networking-and-production-infrastructure/assets/svg/04-global-routing-waf-service-mesh-and-network-security.svg`  
-**Visual purpose:** Global topology showing edge protection, routing, internal traffic and locality.
+**Visual purpose:** Global client, edge protection, regional router, private service mesh, coordination/ownership and data locality.
 
 **Preserved source:** `legacy/published-lessons/12-chapter-12-network-edge-and-infrastructure-components.md` (read-only reference; do not overwrite).
-
 **Visual asset index:**
 
 | Topic | Lesson | SVG Filename | Visual Purpose |
@@ -4500,91 +4526,102 @@ By completion, learners should be able to:
 
 #### Lesson 22.3 — Capstone: Design a Complete Multi-Tenant Product
 
-**Lesson ID:** `SYSTEM-DESIGN-CH22-L03`  
-**Status:** `planned`  
-**Summary:** Integrate course into end-to-end architecture with workload assumptions and explicit boundaries.
+**Lesson ID:** SYSTEM-DESIGN-CH22-L03  
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.  
+**Summary:** Turn a multi-tenant collaboration workspace brief into a complete architecture pack with explicit tenant boundaries, workload assumptions, data/API contracts, service paths, failure/security controls, SLOs, cost and ADRs.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- distinguish authentication, authorisation, membership and tenant isolation;
+- compare pooled, schema-per-tenant, database-per-tenant and hybrid isolation;
+- propagate trusted tenant context through database, cache, object storage, search, queues and operations;
+- model tenant-owned relationships and enforce same-tenant integrity;
+- calculate request rates, concurrency and data growth while accounting for workload skew;
+- define APIs, domain ownership, synchronous and asynchronous paths;
+- produce a threat model, SLOs, ADRs, lifecycle and recovery plan.
 
 **Topic-by-topic concept coverage:**
-1. **tenant isolation and requirements.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **capacity and API/data.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **service architecture and paths.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **failure/security/observability/cost.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **tenant isolation and requirements.** Separate user identity, tenant and membership; establish verified context; compare pool/schema/silo/bridge options; apply layered controls across every data path; define tenant lifecycle and invariants.
+2. **capacity and API/data.** Use stated tenant and active-user assumptions; estimate average/peak request rate, read/write mix, concurrency and storage; design composite tenant-aware keys, constraints, RLS, pagination, idempotency and optimistic concurrency.
+3. **service architecture and paths.** Start with explicit domain modules; assign data ownership; trace task reads, task creation with transactional outbox, invitations, file access and exports; use asynchronous workers where independent retries and resource controls are needed.
+4. **failure/security/observability/cost.** Examine cross-tenant access, noisy neighbours, cache/queue/search/file leakage, lifecycle and restore risks; define SLOs and signals; build a cost-driver model; document decision triggers and validation evidence.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: tenant isolation and requirements; capacity and API/data.
-3. Work through: Design team workspace, marketplace, learning platform or appointment service.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Establish the product boundary, user journeys, quality targets, invariants and assumptions.
+2. Explain identity/membership and tenant isolation before selecting a storage model.
+3. Estimate workload and model tenant-scoped APIs/data.
+4. Trace synchronous and asynchronous flows, then analyse failures and threat paths.
+5. Compare alternatives, write ADRs and assemble a testable capstone pack.
 
-**Worked demonstration:** Design team workspace, marketplace, learning platform or appointment service.
+**Worked demonstration:** Design a pooled-first collaboration workspace for 2,000 assumed tenants, 80,000 provisioned members and 20,000 daily active members; evaluate a large tenant, a cross-tenant identifier defect and a tenant-specific recovery requirement.
 
-**Practical application:** Deliver diagrams, model, sequences, capacity, threat model, SLO and ADRs.
+**Practical application:** Deliver requirements, diagrams, data model, API contract, sequences, capacity calculations, threat model, SLOs, cost model, ADRs, risk register and validation checklist.
 
 **Common misconceptions:**
-- Skip distinctive constraints.
-- Ignore tenant isolation.
+- Treating a tenant identifier as proof of membership.
+- Assuming unique IDs, frontend filtering or one database policy secures every access path.
+- Ignoring caches, files, search indexes, queues, backups and support tools.
+- Sizing from an average tenant and ignoring noisy neighbours.
+- Splitting into microservices before a real scaling, ownership or isolation need exists.
 
 **Knowledge checks:**
-1. Can every requirement map to a component?
-2. Which assumption is riskiest?
+1. Why are authentication, authorisation and tenant isolation separate?
+2. Why use tenant-aware composite relationships and what are the limits of RLS?
 
-**Expected competency:** Learner can explain tenant isolation and requirements and capacity and API/data and apply them to the stated scenario.
+**Expected competency:** Learner can defend an isolation model, trace tenant context end to end, produce capacity/API/data design and explain failure, security, operational and cost trade-offs.
 
-**SVG asset:** `chapters/22-architecture-review-interviews-and-capstone/assets/svg/03-capstone-design-a-complete-multi-tenant-product.svg`  
-**Visual purpose:** Capstone flow linking requirements and workload to architecture and controls.
+**SVG asset:** chapters/22-architecture-review-interviews-and-capstone/assets/svg/03-capstone-design-a-complete-multi-tenant-product.svg  
+**Visual purpose:** A tenant-aware request path from identity and membership through scoped application modules, storage, asynchronous processing and operational controls.
 
-**Preserved source:** `legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md` (read-only reference; do not overwrite).
-
+**Preserved source:** legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md (read-only reference; do not overwrite).
 #### Lesson 22.4 — Final Assessment, Portfolio Presentation and Professional Readiness
 
-**Lesson ID:** `SYSTEM-DESIGN-CH22-L04`  
-**Status:** `planned`  
-**Summary:** Validate independent competence and present architecture as a reviewable portfolio artefact.
+**Lesson ID:** SYSTEM-DESIGN-CH22-L04  
+**Status:** in-progress — complete learner-facing assessment manuscript drafted; unpublished.  
+**Summary:** Assess independent competence through a weighted rubric, timed design scenario, panel defence, changed-constraint exercise, revision and a truthful engineering portfolio.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- assess system-design ability through observable evidence;
+- complete and defend an independent scenario design;
+- adapt to changes in consistency, failover, security and cost constraints;
+- distinguish designed, prototyped, simulated, tested, deployed and operated evidence;
+- produce portfolio documentation with assumptions, diagrams, ADRs, risks, validation and honest limitations;
+- turn review feedback into a prioritised learning plan.
 
 **Topic-by-topic concept coverage:**
-1. **design rubric and competencies.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **scenario assessment.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **portfolio documentation.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **revision and learning plan.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **design rubric and competencies.** Define observable competency evidence; use four performance levels; assess requirements, capacity, correctness, APIs, architecture, reliability, security, operations, cost and communication; use gating failures for unsafe designs.
+2. **scenario assessment.** Complete a time-boxed ticketing/flash-sale design; calculate visitor, purchase and polling load; protect inventory and payment invariants; respond to concurrency, payment ambiguity, regional recovery and budget changes.
+3. **portfolio documentation.** Publish a reviewable design pack with README, context/container/sequence diagrams, assumptions, calculations, data/API contracts, threat model, SLOs, ADRs, risk register, evidence level and limitations; protect confidential information.
+4. **revision and learning plan.** Record evidence-based feedback, prioritise critical gaps, revise ADRs and diagrams, define validation and repeat assessment under a changed scenario.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: design rubric and competencies; scenario assessment.
-3. Work through: Present capstone to panel challenging consistency, failover and cost.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Explain assessment fairness, observable evidence and performance levels.
+2. Complete the initial scenario and workload calculations.
+3. Defend consistency, payment, failover and cost decisions under new constraints.
+4. Score the design with weighted criteria and non-compensable quality gates.
+5. Produce a portfolio, revision log and measurable development plan.
 
-**Worked demonstration:** Present capstone to panel challenging consistency, failover and cost.
+**Worked demonstration:** Present a reserved-seat ticketing design for 12,000 tickets and 250,000 visitors in ten minutes; defend inventory correctness and payment reconciliation; respond to RPO/RTO and cost changes.
 
-**Practical application:** Create portfolio brief with diagrams, ADRs and self-assessment.
+**Practical application:** Deliver a complete independent design pack, panel presentation, revision log and portfolio README that accurately labels proposed, simulated, tested, deployed and operated work.
 
 **Common misconceptions:**
-- Claim readiness from diagram alone.
-- Hide unresolved risks.
+- Claiming readiness from a diagram or assessment score alone.
+- Treating planned validation as completed evidence.
+- Hiding unresolved risks or inventing provider guarantees.
+- Optimising for a preferred technology rather than stated requirements.
+- Publishing confidential information or overstating personal contribution.
 
 **Knowledge checks:**
-1. Which competency is weakest?
-2. What should be validated first?
+1. What makes a competency assessable?
+2. Why are critical correctness failures treated as gates?
+3. What can a candidate claim when a design has a load-test plan but no measured run?
 
-**Expected competency:** Learner can explain design rubric and competencies and scenario assessment and apply them to the stated scenario.
+**Expected competency:** Learner can independently design, defend and revise a system; explain the evidence and limitations of the work; and present it as a reviewable professional portfolio.
 
-**SVG asset:** `chapters/22-architecture-review-interviews-and-capstone/assets/svg/04-final-assessment-portfolio-presentation-and-professional-readiness.svg`  
-**Visual purpose:** Readiness loop from concept mastery through independent design, review and revision.
+**SVG asset:** chapters/22-architecture-review-interviews-and-capstone/assets/svg/04-final-assessment-portfolio-presentation-and-professional-readiness.svg  
+**Visual purpose:** Six-stage readiness pathway from clarification and independent design through evidence presentation, panel challenge, revision and portfolio publication, with correctness, security, recovery and honesty as quality gates.
 
-**Preserved source:** `legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md` (read-only reference; do not overwrite).
+**Preserved source:** legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md (read-only reference; do not overwrite).
 
 **Visual asset index:**
 

@@ -1,24 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 22.3: Capstone: Design a Complete Multi-Tenant Product</title><desc id="d">Capstone flow linking requirements and workload to architecture and controls.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 03</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Capstone: Design a Complete Multi-Tenant Product</text>
-<rect x="50" y="230" width="156" height="120" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<circle cx="128" cy="220" r="13" fill="#7293B8"/>
-<text x="128" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Requirements</text>
-<line x1="206" y1="290" x2="226" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="226" y="230" width="156" height="120" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<circle cx="304" cy="220" r="13" fill="#71A99B"/>
-<text x="304" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Workload/data</text>
-<line x1="382" y1="290" x2="402" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="402" y="230" width="156" height="120" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<circle cx="480" cy="220" r="13" fill="#C19A5D"/>
-<text x="480" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Core architecture</text>
-<line x1="558" y1="290" x2="578" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="578" y="230" width="156" height="120" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<circle cx="656" cy="220" r="13" fill="#947DB2"/>
-<text x="656" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Risk controls</text>
-<line x1="734" y1="290" x2="754" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="754" y="230" width="156" height="120" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<circle cx="832" cy="220" r="13" fill="#C17A7A"/>
-<text x="832" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Trade-off review</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Capstone flow linking requirements and workload to architecture and controls.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">System Design 22.3: Multi-tenant collaboration workspace architecture</title>
+  <desc id="desc">A secure request path authenticates a user, verifies tenant membership, establishes tenant context, and passes through domain modules to tenant-scoped relational data. A transactional outbox sends tenant-aware events to workers. Private object storage, cache, search, audit, rate limits, observability and recovery are shown as cross-cutting controls.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6F9FF"/>
+      <stop offset="1" stop-color="#EAF2F7"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10243A"/>
+      <stop offset="1" stop-color="#1E4261"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L0 6 L9 3 Z" fill="#54728C"/>
+    </marker>
+    <marker id="arrowMint" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L0 6 L9 3 Z" fill="#268A78"/>
+    </marker>
+    <style>
+      .head { font: 700 26px Inter,Arial,sans-serif; fill: #FFFFFF; }
+      .kicker { font: 700 13px Inter,Arial,sans-serif; letter-spacing: 1.3px; fill: #9CDED3; }
+      .section { font: 700 15px Inter,Arial,sans-serif; fill: #29445C; }
+      .label { font: 700 16px Inter,Arial,sans-serif; fill: #142B40; }
+      .sub { font: 500 12px Inter,Arial,sans-serif; fill: #466176; }
+      .small { font: 600 12px Inter,Arial,sans-serif; fill: #315067; }
+      .tiny { font: 500 11px Inter,Arial,sans-serif; fill: #4E687A; }
+      .node { stroke-width: 2; }
+      .line { stroke: #54728C; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .async { stroke: #268A78; stroke-width: 3; stroke-dasharray: 8 6; fill: none; marker-end: url(#arrowMint); }
+    </style>
+  </defs>
+  <rect width="1280" height="820" rx="26" fill="url(#canvas)"/>
+  <rect x="28" y="24" width="1224" height="82" rx="18" fill="url(#header)"/>
+  <text x="58" y="53" class="kicker">SYSTEM DESIGN • CHAPTER 22 / LESSON 03</text>
+  <text x="58" y="84" class="head">Capstone: Design a Complete Multi-Tenant Product</text>
+
+  <text x="48" y="145" class="section">1 · Establish a trustworthy tenant boundary</text>
+  <rect x="48" y="166" width="168" height="104" rx="15" fill="#E4ECF8" stroke="#7895B8" class="node"/>
+  <text x="132" y="202" text-anchor="middle" class="label">Client</text>
+  <text x="132" y="226" text-anchor="middle" class="sub">Web / mobile</text>
+  <text x="132" y="246" text-anchor="middle" class="tiny">HTTPS request</text>
+  <path d="M216 218 H250" class="line"/>
+  <rect x="252" y="166" width="188" height="104" rx="15" fill="#DDF3EE" stroke="#68A99A" class="node"/>
+  <text x="346" y="199" text-anchor="middle" class="label">Identity</text>
+  <text x="346" y="221" text-anchor="middle" class="sub">Authenticate user</text>
+  <text x="346" y="242" text-anchor="middle" class="tiny">Validate credential</text>
+  <path d="M440 218 H474" class="line"/>
+  <rect x="476" y="166" width="196" height="104" rx="15" fill="#E5F2F2" stroke="#5A9E9B" class="node"/>
+  <text x="574" y="199" text-anchor="middle" class="label">Membership</text>
+  <text x="574" y="221" text-anchor="middle" class="sub">Verify tenant + role</text>
+  <text x="574" y="242" text-anchor="middle" class="tiny">Active membership</text>
+  <path d="M672 218 H706" class="line"/>
+  <rect x="708" y="166" width="218" height="104" rx="15" fill="#FFF0D9" stroke="#C59A5D" class="node"/>
+  <text x="817" y="199" text-anchor="middle" class="label">Tenant context</text>
+  <text x="817" y="221" text-anchor="middle" class="sub">Server-derived scope</text>
+  <text x="817" y="242" text-anchor="middle" class="tiny">Fail closed if absent</text>
+  <path d="M926 218 H960" class="line"/>
+  <rect x="962" y="166" width="270" height="104" rx="15" fill="#F1EAF8" stroke="#9784B2" class="node"/>
+  <text x="1097" y="199" text-anchor="middle" class="label">Authorisation policy</text>
+  <text x="1097" y="221" text-anchor="middle" class="sub">Role + resource permission</text>
+  <text x="1097" y="242" text-anchor="middle" class="tiny">Tenant ID is not proof</text>
+
+  <text x="48" y="321" class="section">2 · Apply the same scope through application and data paths</text>
+  <rect x="48" y="344" width="286" height="164" rx="17" fill="#FFFFFF" stroke="#8CA1B2" class="node"/>
+  <text x="191" y="377" text-anchor="middle" class="label">Modular application API</text>
+  <rect x="68" y="397" width="112" height="38" rx="9" fill="#E9F1FA" stroke="#9AB2C9"/>
+  <rect x="196" y="397" width="118" height="38" rx="9" fill="#E5F4F0" stroke="#8DBDAF"/>
+  <text x="124" y="421" text-anchor="middle" class="small">Workspace</text>
+  <text x="255" y="421" text-anchor="middle" class="small">Projects</text>
+  <rect x="68" y="451" width="112" height="38" rx="9" fill="#FFF2DE" stroke="#D5B57E"/>
+  <rect x="196" y="451" width="118" height="38" rx="9" fill="#F1EAF8" stroke="#B4A2CC"/>
+  <text x="124" y="475" text-anchor="middle" class="small">Tasks</text>
+  <text x="255" y="475" text-anchor="middle" class="small">Audit</text>
+  <path d="M817 270 V310 H191 V344" class="line"/>
+  <path d="M1097 270 V310 H191" stroke="#54728C" stroke-width="2" fill="none"/>
+  <text x="468" y="302" class="tiny">Verified tenant context + action policy</text>
+
+  <path d="M334 427 H380" class="line"/>
+  <rect x="382" y="344" width="314" height="164" rx="17" fill="#E4F2EE" stroke="#6FA99A" class="node"/>
+  <text x="539" y="378" text-anchor="middle" class="label">Relational database</text>
+  <text x="539" y="404" text-anchor="middle" class="sub">Tenant-scoped rows + composite keys</text>
+  <text x="539" y="427" text-anchor="middle" class="sub">Row policies + transaction context</text>
+  <rect x="414" y="451" width="250" height="38" rx="9" fill="#CDE7DF" stroke="#77AA9D"/>
+  <text x="539" y="475" text-anchor="middle" class="small">Business data + transactional outbox</text>
+
+  <path d="M334 468 H366 V558 H454" class="line"/>
+  <rect x="456" y="536" width="240" height="92" rx="15" fill="#FFF0D9" stroke="#C59A5D" class="node"/>
+  <text x="576" y="570" text-anchor="middle" class="label">Private object storage</text>
+  <text x="576" y="593" text-anchor="middle" class="sub">Tenant + resource-scoped access</text>
+  <text x="576" y="612" text-anchor="middle" class="tiny">Short-lived upload/download capability</text>
+
+  <path d="M696 394 H746" class="line"/>
+  <rect x="748" y="344" width="222" height="164" rx="17" fill="#F1EAF8" stroke="#9B88B7" class="node"/>
+  <text x="859" y="379" text-anchor="middle" class="label">Tenant-aware cache</text>
+  <text x="859" y="405" text-anchor="middle" class="sub">Tenant in every key</text>
+  <text x="859" y="430" text-anchor="middle" class="sub">Authorise before returning</text>
+  <rect x="777" y="451" width="164" height="35" rx="8" fill="#E1D8EE" stroke="#A998C1"/>
+  <text x="859" y="473" text-anchor="middle" class="small">No UI-only filtering</text>
+
+  <path d="M696 470 H1010" class="line"/>
+  <rect x="1012" y="344" width="220" height="164" rx="17" fill="#FCE8E8" stroke="#C98888" class="node"/>
+  <text x="1122" y="379" text-anchor="middle" class="label">Search / index</text>
+  <text x="1122" y="405" text-anchor="middle" class="sub">Server-side tenant filter</text>
+  <text x="1122" y="430" text-anchor="middle" class="sub">Scoped documents + deletion</text>
+  <rect x="1041" y="451" width="162" height="35" rx="8" fill="#F6DCDC" stroke="#CD9D9D"/>
+  <text x="1122" y="473" text-anchor="middle" class="small">Not a permission source</text>
+
+  <text x="48" y="670" class="section">3 · Make asynchronous work tenant-safe and operable</text>
+  <path d="M696 581 H754" class="async"/>
+  <rect x="756" y="536" width="196" height="92" rx="15" fill="#DDF3EE" stroke="#68A99A" class="node"/>
+  <text x="854" y="570" text-anchor="middle" class="label">Broker / outbox</text>
+  <text x="854" y="593" text-anchor="middle" class="sub">At-least-once delivery</text>
+  <text x="854" y="612" text-anchor="middle" class="tiny">Stable event ID + tenant context</text>
+  <path d="M952 581 H1010" class="async"/>
+  <rect x="1012" y="536" width="220" height="92" rx="15" fill="#E6EEF9" stroke="#829FC0" class="node"/>
+  <text x="1122" y="570" text-anchor="middle" class="label">Worker / notification</text>
+  <text x="1122" y="593" text-anchor="middle" class="sub">Validate + deduplicate</text>
+  <text x="1122" y="612" text-anchor="middle" class="tiny">Bounded retries + fair scheduling</text>
+
+  <rect x="48" y="710" width="1184" height="70" rx="15" fill="#10243A"/>
+  <text x="72" y="738" class="kicker">CROSS-CUTTING CONTROLS</text>
+  <text x="72" y="760" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Rate limits and quotas</text>
+  <text x="304" y="760" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Audit and least privilege</text>
+  <text x="552" y="760" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Traces, metrics and logs</text>
+  <text x="804" y="760" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Backup and recovery</text>
+  <text x="1040" y="760" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Tenant lifecycle</text>
 </svg>

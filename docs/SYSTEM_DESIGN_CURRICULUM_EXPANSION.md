@@ -2,7 +2,8 @@
 
 **Repository:** `AshfaqAIML/CodeMastery`  
 **Branch:** `curriculum/system-design-22-chapters`  
-**Scope:** System Design only, by explicit user-approved exception.
+**Scope:** System Design only, by explicit user-approved exception.  
+**Last updated:** 1 January 2027 — all 88 lesson drafts now exist; Chapter 15/16 editorial remediation and repository quality audit recorded.
 
 ## Preservation
 
@@ -14,7 +15,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **80** (Chapters 1–20).
+- New learner-facing manuscripts drafted: **88** (Chapters 1–22).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -54,6 +55,27 @@ Four learner-facing drafts have been authored under `chapters/20-designing-found
 
 Four existing dedicated Chapter 20 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
 
+## Chapter 22 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/22-architecture-review-interviews-and-capstone/lessons/`: 
+
+1. **A Repeatable System Design Interview and Discovery Method** — 8,531 words; 45-minute design method, requirements, capacity, APIs/data, architecture, deep-dive selection and synthesis.
+2. **Architecture Review, Risks and Decision Documentation** — 9,188 words; six review dimensions, evidence-backed findings, dependency/failure review, risk register, accepted risk, ADRs and validation.
+3. **Capstone: Design a Complete Multi-Tenant Product** — 8,291 words; tenant identity/isolation, pooled/schema/silo/hybrid choices, capacity, data/API model, request paths, threat model, SLOs, lifecycle, cost and ADRs.
+4. **Final Assessment, Portfolio Presentation and Professional Readiness** — 7,775 words; competency rubric, independent ticketing scenario, panel defence, consistency/payment/failover/cost challenges and truthful portfolio evidence.
+
+Four matching Chapter 22 SVGs are referenced and walkthroughs are embedded in their lessons. All Chapter 22 manuscripts remain unpublished/in-progress; subject-matter review, full XML/render verification, link validation, repository checks and preview integration are outstanding.
+
+## Chapter 21 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/21-designing-high-scale-product-systems/lessons/`: 
+
+1. **Design a Social Feed and Recommendation Path** — follow graph, fan-out-on-write/read/hybrid, celebrity hotspots, feed ranking, freshness, cursor pagination and cache invalidation.
+2. **Design Ride Booking and Location-Aware Dispatch** — geospatial indexing, location freshness, candidate matching, batch dispatch, offer expiry, atomic assignment and privacy.
+3. **Design Video Streaming and Search Autocomplete** — resumable uploads, validation, transcoding, ABR renditions, HLS/DASH, CDN delivery, indexing and query suggestions.
+4. **Design Flash Sales, Ticketing and Inventory Reservation** — admission control, atomic inventory, temporary holds, payment idempotency, unknown outcomes, reconciliation and compensation.
+
+Four matching Chapter 21 SVGs are referenced. Manuscripts remain in-progress and unpublished; subject-matter review and the same repository/visual validation gates remain outstanding.
 ## Chapter 19 manuscript production
 
 Four learner-facing drafts have been authored under `chapters/19-advanced-system-design-patterns-and-cost-control/lessons/`:
@@ -91,12 +113,12 @@ Four existing dedicated Chapter 17 SVGs are referenced by the matching manuscrip
 
 Four learner-facing drafts have been authored under `chapters/16-architecture-styles-and-service-boundaries/lessons/`:
 
-1. **Monoliths, Modular Monoliths and Microservices** — deployment boundaries, modularity, autonomy, distributed monoliths and architecture selection.
-2. **Bounded Contexts, Domain Boundaries and Data Ownership** — ubiquitous language, context maps, aggregates, ownership and cross-context reads.
-3. **Inter-Service Communication and Contract Governance** — request/response, RPC, events, deadlines, outbox, idempotency and compatibility.
-4. **Migration Patterns, Strangler Design and Team Topology** — routing seams, backfill, CDC, expand-contract, Conway's Law and incremental cutover.
+1. **Monoliths, Modular Monoliths and Microservices** — deployment/module boundaries, autonomy, failure isolation, team topology and architecture choice.
+2. **Bounded Contexts, Domain Boundaries and Data Ownership** — domain language, context maps, aggregates, ownership and cross-context data access.
+3. **Inter-Service Communication and Contract Governance** — synchronous/asynchronous interaction, dependency latency, idempotency, event/API compatibility and contract evolution.
+4. **Migration Patterns, Strangler Design and Team Topology** — routing seams, backfill, expand-contract, rollback, Conway's Law and incremental cutover.
 
-Each manuscript includes learning objectives, concept teaching, worked example, practical activity, misconceptions, answer-guided checks, assessment, glossary and further reading. Four existing dedicated Chapter 16 SVGs are referenced. Full XML/render validation remains outstanding. Manuscripts are in-progress and unpublished.
+Their summaries, prerequisites and learning objectives have been made lesson-specific. The four existing dedicated Chapter 16 SVGs remain referenced; technical bodies and visuals were retained. Full XML/render validation and subject-matter review remain outstanding. Manuscripts are in-progress and unpublished.
 
 ## Chapter 15 manuscript production
 
@@ -132,7 +154,7 @@ Each draft includes prerequisites, objectives, concept explanations, worked exam
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Fifty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 28 lessons remain specifications.
+- All 88 learner-facing manuscripts now use `status: in-progress` and `published: false`; no expanded lesson is marked published.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -240,7 +262,7 @@ All four manuscripts include objectives, detailed topic explanations, worked exa
 1. Independently audit the worked arithmetic, units and assumptions.
 2. Parse all four Chapter 4 SVGs as XML and render representative files at desktop and mobile widths.
 3. Run repository Markdown/frontmatter validators, build/type checks and tests.
-4. Verify relative Markdown links, image paths, IDs, chapter and lesson counts.
+4. Exhaustively verify relative Markdown links, image paths, IDs, chapter and lesson counts.
 5. Review technical explanations and capacity examples for correctness.
 6. Verify importer and course-page behavior in preview before seeding.
 7. Publish expanded content only in a separate reviewed integration after complete manuscripts exist.

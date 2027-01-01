@@ -15,20 +15,20 @@ tags: "system-design,architecture,backend,scalability"
 
 ## Lesson Summary
 
-Bounded Contexts, Domain Boundaries and Data Ownership. This lesson explains the concepts, trade-offs, worked example and practical decision task specified for Chapter 16.
+A bounded context is a boundary within which a domain model and its language have a consistent meaning. This lesson uses identity, billing and delivery in a commerce product to show why the word “customer” may represent different concepts in different parts of a business. You will identify context boundaries, assign ownership of state, protect aggregate invariants and design cross-context reads without shared-table coupling.
 
 ## Prerequisites
 
-Review the preceding System Design chapters, especially distributed systems, consistency, messaging, resilience and edge networking. Key terms are recapped when needed.
+You should understand entities and relationships from Chapter 6, transactions and invariants from Chapter 7, and modules/services from Lesson 16.1. Basic domain discovery is useful, but the lesson introduces ubiquitous language, bounded context, aggregate and context map before relying on them.
 
 ## Learning Objectives
 
-By the end, learners should be able to:
-- explain every listed concept in technically correct, accessible language;
-- trace the relevant request, data and control paths;
-- compare alternatives and identify trade-offs and failure boundaries;
-- apply the method to the worked scenario and practical activity;
-- justify an architecture decision with explicit assumptions and evidence.
+By the end of this lesson, you should be able to:
+- identify ambiguous business terms and document their meaning within a context;
+- map bounded contexts using workflows, lifecycle and ownership rather than nouns alone;
+- distinguish an aggregate consistency boundary from a service or database boundary;
+- assign one authoritative owner to mutable business state;
+- compare APIs, events, replicas and projections for cross-context data needs.
 
 ## Concept Coverage and Teaching Notes
 

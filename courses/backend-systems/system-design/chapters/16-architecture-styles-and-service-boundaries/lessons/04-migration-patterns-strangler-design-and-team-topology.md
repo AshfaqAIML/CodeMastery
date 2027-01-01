@@ -15,20 +15,20 @@ tags: "system-design,architecture,backend,scalability"
 
 ## Lesson Summary
 
-Migration Patterns, Strangler Design and Team Topology. This lesson explains the concepts, trade-offs, worked example and practical decision task specified for Chapter 16.
+Architecture migration is a controlled change to a running system, not a rewrite followed by a hopeful launch. This lesson uses a legacy notification module as the worked example and plans an incremental extraction through a routing seam, data backfill, compatibility period and measured cutover. It also connects module and service ownership to team boundaries, including the influence described by Conway's Law.
 
 ## Prerequisites
 
-Review the preceding System Design chapters, especially distributed systems, consistency, messaging, resilience and edge networking. Key terms are recapped when needed.
+You should understand architecture styles from Lesson 16.1, data ownership from Lesson 16.2, service contracts from Lesson 16.3, and schema evolution/expand-contract from Chapter 6. Familiarity with queues and operational recovery helps, but the lesson defines the migration terms and explains the risks of dual-running old and new paths.
 
 ## Learning Objectives
 
-By the end, learners should be able to:
-- explain every listed concept in technically correct, accessible language;
-- trace the relevant request, data and control paths;
-- compare alternatives and identify trade-offs and failure boundaries;
-- apply the method to the worked scenario and practical activity;
-- justify an architecture decision with explicit assumptions and evidence.
+By the end of this lesson, you should be able to:
+- explain the strangler pattern and identify a safe routing seam;
+- plan compatibility, backfill, reconciliation and cutover for a data-owning component;
+- apply expand-contract to schema and API changes across independently deployed versions;
+- define rollback conditions and evidence for each migration stage;
+- evaluate how team ownership and communication topology affect service boundaries.
 
 ## Concept Coverage and Teaching Notes
 

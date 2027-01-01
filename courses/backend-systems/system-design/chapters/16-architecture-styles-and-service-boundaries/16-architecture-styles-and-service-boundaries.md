@@ -87,7 +87,7 @@ Review a growing commerce backend and recommend modularisation or extraction onl
 
 ## Production Status
 
-Four learner-facing manuscripts have been drafted and reference the four dedicated SVG assets. They remain unpublished pending subject-matter review, technical editing, link validation, SVG XML/render checks, repository validation and preview integration.
+Four learner-facing manuscripts remain in-progress and unpublished. The opening summaries, prerequisites and learning objectives have been revised to identify the specific dependency and design decisions for each lesson: deployment/module boundaries; domain language and data ownership; inter-service interaction and contract evolution; and incremental migration/cutover. Technical review, exhaustive link validation, SVG XML/render checks, repository validation and preview integration remain outstanding.
 
 ## Chapter Assessment
 

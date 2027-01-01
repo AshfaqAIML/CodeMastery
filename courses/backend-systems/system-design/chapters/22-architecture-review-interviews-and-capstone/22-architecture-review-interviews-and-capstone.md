@@ -59,27 +59,27 @@ Review architecture across correctness/data integrity, scale/performance, reliab
 
 ### Lesson 3 — Capstone: Design a Complete Multi-Tenant Product
 
-Integrate course into end-to-end architecture with workload assumptions and explicit boundaries.
+**Status:** in-progress — complete learner-facing capstone manuscript drafted; unpublished.
 
-**Concepts:** tenant isolation and requirements; capacity and API/data; service architecture and paths; failure/security/observability/cost.
+Convert a multi-tenant collaboration workspace brief into an end-to-end, evidence-ready architecture. The design separates user identity, tenant and membership; establishes trusted tenant context; compares pooled, schema-per-tenant, database-per-tenant and hybrid isolation; models tenant-owned data and same-tenant relationships; sizes request, concurrency and storage workloads; and defines APIs, modules, synchronous/asynchronous paths, security, SLOs, cost, lifecycle and recovery.
 
-**Worked example:** Design team workspace, marketplace, learning platform or appointment service.
+**Worked example:** A collaboration workspace for an assumed 2,000 tenants, 80,000 provisioned members and 20,000 daily active members. The learner estimates 2 million API requests/day and approximately 185 requests/second at an illustrative 8× peak factor, then evaluates tenant skew and large-customer imports.
 
-**Practical activity:** Deliver diagrams, model, sequences, capacity, threat model, SLO and ADRs.
+**Practical activity:** Produce requirements and assumptions, context/container diagrams, tenant-aware data model, API contracts, request sequences, capacity estimate, threat model, SLOs, cost model, at least two ADRs, a risk register and a validation plan.
 
-**Misconceptions to address:** Skip distinctive constraints.; Ignore tenant isolation.
+**Misconceptions to address:** Treat tenant ID as permission; rely on UI filters or UUIDs; ignore cache/object/queue/search isolation; assume average-tenant capacity is enough; split into microservices without a reason.
 
 ### Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness
 
-Validate independent competence and present architecture as a reviewable portfolio artefact.
+**Status:** in-progress — complete learner-facing final assessment and portfolio-readiness manuscript drafted; unpublished.
 
-**Concepts:** design rubric and competencies; scenario assessment; portfolio documentation; revision and learning plan.
+Evaluate independent system-design competence through a structured rubric, timed scenario, panel defence and revision exercise. The assessment checks problem framing, workload, data correctness, APIs, architecture boundaries, scalability, reliability, security, operations, cost and communication. Critical correctness and safety failures are treated as gates rather than compensated by presentation quality.
 
-**Worked example:** Present capstone to panel challenging consistency, failover and cost.
+**Worked example:** Design a reserved-seat ticketing and flash-sale platform with 12,000 tickets and 250,000 expected visitors in ten minutes. Calculate traffic and concurrency, protect the inventory invariant, handle unknown payment outcomes, then respond to changed regional RPO/RTO and cost requirements.
 
-**Practical activity:** Create portfolio brief with diagrams, ADRs and self-assessment.
+**Practical activity:** Complete an independent design pack, defend consistency/failover/cost decisions, revise from reviewer feedback and publish an honest portfolio README with diagrams, calculations, ADRs, evidence levels and unresolved risks.
 
-**Misconceptions to address:** Claim readiness from diagram alone.; Hide unresolved risks.
+**Misconceptions to address:** Claim readiness from a diagram or score alone; hide unresolved risks; present a plan as a test result; claim production experience from a prototype; optimise for technology fashion instead of requirements.
 
 ## Practical Project
 
