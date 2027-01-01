@@ -3798,7 +3798,7 @@ By completion, learners should be able to:
 #### Lesson 19.1 — Hotspots, Fan-Out and Traffic Amplification
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain how few keys or requests create disproportionate work and change capacity.
 
 **Learning objectives:**
@@ -3842,7 +3842,7 @@ By completion, learners should be able to:
 #### Lesson 19.2 — Rate Limiting, Deduplication and Abuse Controls
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare rate algorithms and deduplication as protection for APIs and side effects.
 
 **Learning objectives:**
@@ -3886,7 +3886,7 @@ By completion, learners should be able to:
 #### Lesson 19.3 — Multi-Region Architecture, Locality and Failover
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Evaluate regional data patterns including latency, consistency, residency and DR.
 
 **Learning objectives:**
@@ -3930,7 +3930,7 @@ By completion, learners should be able to:
 #### Lesson 19.4 — Cost, Efficiency and Architecture Decision Records
 
 **Lesson ID:** `SYSTEM-DESIGN-CH19-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Treat cost as measurable quality and record assumptions, alternatives and revisit conditions.
 
 **Learning objectives:**

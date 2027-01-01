@@ -3,34 +3,37 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
-> Manuscript count: **72 of 88 drafted** (Chapters 1–18); **16 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 18 SVGs referenced by the new drafts.
+> Manuscript count: **76 of 88 drafted** (Chapters 1–19); **12 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 19 SVGs referenced by the new drafts.
 
 
 ## Current frontier
 
-**Chapter 18 — Observability and Production Operations**
+**Chapter 19 — Advanced System Design Patterns and Cost Control**
 
 - Status: in-progress
-- [x] Lesson 1 — Logs, Metrics, Traces and Correlation — learner-facing manuscript drafted
-- [x] Lesson 2 — SLI, SLO, SLA, Dashboards and Alert Design — learner-facing manuscript drafted
-- [x] Lesson 3 — Load Testing, Profiling and Production Diagnosis — learner-facing manuscript drafted
-- [x] Lesson 4 — Incidents, Runbooks, On-Call and Postmortems — learner-facing manuscript drafted
+- [x] Lesson 1 — Hotspots, Fan-Out and Traffic Amplification — learner-facing manuscript drafted
+- [x] Lesson 2 — Rate Limiting, Deduplication and Abuse Controls — learner-facing manuscript drafted
+- [x] Lesson 3 — Multi-Region Architecture, Locality and Failover — learner-facing manuscript drafted
+- [x] Lesson 4 — Cost, Efficiency and Architecture Decision Records — learner-facing manuscript drafted
 - [x] Four dedicated SVG assets referenced in matching lesson manuscripts
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 18 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 19 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
 
-**Chapter 18 production details**
+**Chapter 19 production details**
 - Four learner-facing manuscripts drafted; each includes objectives, concept teaching, worked example, activity, misconceptions, answer-guided knowledge checks, assessment, glossary and further reading.
-- Coverage includes telemetry signals and async context, SLI/SLO/error budgets and alerting, load testing/profiling/tail latency, and incident response/runbooks/postmortems.
-- Four existing dedicated Chapter 18 SVGs referenced by matching manuscripts.
+- Coverage includes hot keys and hybrid fan-out, rate limits and idempotency, multi-region locality/replication/failover, and full TCO with ADRs.
+- Four existing dedicated Chapter 19 SVGs referenced by matching manuscripts.
 - Technical review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 - No website integration, database seed or deployment was performed.
 
 ## Previous chapters
+
+**Chapter 18 — Observability and Production Operations**
+- Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.
 
 **Chapter 17 — Security, Privacy and Threat Modeling**
 - Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.

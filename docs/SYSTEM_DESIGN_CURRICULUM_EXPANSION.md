@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **72** (Chapters 1–18).
+- New learner-facing manuscripts drafted: **76** (Chapters 1–19).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -42,6 +42,17 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 20. **Designing Foundational Backend Systems** — 4 lessons; Intermediate; 5 estimated hours.
 21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
 22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
+
+## Chapter 19 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/19-advanced-system-design-patterns-and-cost-control/lessons/`:
+
+1. **Hotspots, Fan-Out and Traffic Amplification** — skew, hot keys/partitions, read/write fan-out, sharded counters and request amplification.
+2. **Rate Limiting, Deduplication and Abuse Controls** — fixed/sliding windows, token/leaky buckets, tenant quotas, idempotency and replay.
+3. **Multi-Region Architecture, Locality and Failover** — regional deployment, active-passive/active-active, replication, conflicts, residency, RPO/RTO and fencing.
+4. **Cost, Efficiency and Architecture Decision Records** — compute, memory, storage, backup, egress, managed/self-managed TCO, unit cost and ADR revisit triggers.
+
+Four existing dedicated Chapter 19 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
 
 ## Chapter 18 manuscript production
 
