@@ -30,7 +30,9 @@ By the end, learners should be able to:
 - apply the method to the worked scenario and practical activity;
 - justify an architecture decision with explicit assumptions and evidence.
 
-## Start with meaning, not database tables
+## Concept Coverage and Teaching Notes
+
+### Start with meaning, not database tables
 
 A business domain is the area of activity a system supports: retail, banking, healthcare, education or logistics. A **subdomain** is a meaningful part of that larger problem. In a university, admissions, enrolment, teaching, examination, finance and identity are related but not identical problem areas.
 
@@ -85,7 +87,7 @@ A context sometimes needs information owned by another. There are several patter
 
 A consumer should store only the fields it needs and identify the source and freshness of the projection. It must not assume a projection is instantly current. For critical decisions, query the owner or design a business process that explicitly tolerates delayed updates.
 
-## Worked example: identity, billing account and delivery recipient
+## Worked Example
 
 Consider a commerce platform. Identity manages login credentials, authentication factors and verified contact channels. Billing manages legal payer details, tax identifiers, invoices and payment terms. Shipping manages delivery addresses, recipient instructions and fulfilment eligibility.
 

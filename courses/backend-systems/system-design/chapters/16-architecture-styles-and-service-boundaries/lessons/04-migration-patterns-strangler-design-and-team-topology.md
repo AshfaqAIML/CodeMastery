@@ -30,7 +30,9 @@ By the end, learners should be able to:
 - apply the method to the worked scenario and practical activity;
 - justify an architecture decision with explicit assumptions and evidence.
 
-## Modernisation is a sequence of reversible decisions
+## Concept Coverage and Teaching Notes
+
+### Modernisation is a sequence of reversible decisions
 
 Replacing a mature application is risky because it contains years of business rules, data, integrations and operational knowledge. A rewrite attempts to recreate all of that before users can receive value. It also delays learning: teams discover hidden behaviours late, when migration has become expensive.
 
@@ -103,7 +105,7 @@ This does not mean the org chart mechanically determines the architecture. Teams
 
 A service boundary that requires five teams to coordinate every change is not truly autonomous. Conversely, splitting a team for every tiny service creates excessive handoffs. Align ownership to coherent capabilities and keep platform abstractions self-service where possible.
 
-## Worked example: extract notifications without interrupting delivery
+## Worked Example
 
 A legacy commerce monolith currently creates email and SMS notifications directly after order changes. The team wants an independently scalable notification capability. First, identify all notification triggers, templates, consent rules, delivery providers, retry behaviour and audit requirements. The monolith remains the source of business decisions; it writes a NotificationRequested record to its outbox in the same transaction as the order change.
 

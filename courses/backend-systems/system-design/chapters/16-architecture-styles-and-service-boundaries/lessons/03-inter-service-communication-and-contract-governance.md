@@ -30,7 +30,9 @@ By the end, learners should be able to:
 - apply the method to the worked scenario and practical activity;
 - justify an architecture decision with explicit assumptions and evidence.
 
-## Communication is an architectural dependency
+## Concept Coverage and Teaching Notes
+
+### Communication is an architectural dependency
 
 When components run in one process, a function call usually returns quickly or throws an exception. When they run as separate services, communication crosses a network. The caller must handle latency, timeouts, connection failures, partial responses, duplicate delivery, authentication and version differences. A service boundary therefore changes more than deployment: it changes the failure model.
 
@@ -84,7 +86,7 @@ For events, prefer additive evolution and stable event identity. Include event t
 
 Governance should not become a committee for every small change. Assign contract owners, publish schemas and examples, run consumer-driven contract tests where suitable, validate compatibility in CI, document deprecation windows and measure actual consumer usage before removal. A schema registry can help manage event schemas, but it does not replace semantic review.
 
-## Worked example: checkout across Orders, Payments and Shipping
+## Worked Example
 
 A customer submits checkout. Checkout synchronously asks Inventory to reserve stock and Payments to authorize the payment because the user needs an immediate acceptance or rejection. The request includes a unique checkout and payment-attempt identifier. If Payment times out, the system records an unknown/pending state and reconciles using the same idempotency key. It must not tell the user that payment definitely failed.
 

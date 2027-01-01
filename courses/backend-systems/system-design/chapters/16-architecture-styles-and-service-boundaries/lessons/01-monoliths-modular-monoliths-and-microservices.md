@@ -30,7 +30,9 @@ By the end, learners should be able to:
 - apply the method to the worked scenario and practical activity;
 - justify an architecture decision with explicit assumptions and evidence.
 
-## Why architecture style is a decision, not a fashion
+## Concept Coverage and Teaching Notes
+
+### Architecture style is a decision, not a fashion
 
 Imagine a three-engineer team building a booking application. It has users, bookings, payments, email notifications and an admin screen. The team needs to ship features quickly, understand production failures and keep hosting affordable. A microservice for every noun might sound scalable, but each service introduces deployment, network, security, monitoring and data-consistency work. The best architecture is the simplest structure that meets the system's real constraints while preserving a credible path to change.
 
@@ -82,7 +84,7 @@ Microservices buy independent scaling, deployment and failure isolation, but the
 
 A **distributed monolith** is a set of separately deployed services that remain tightly coupled. Examples include shared database tables, coordinated releases, long synchronous call chains and shared domain libraries that force lockstep upgrades. It combines distributed-system costs with monolithic coordination.
 
-## Worked example: startup versus marketplace
+## Worked Example
 
 For the three-engineer booking startup with modest traffic, choose a modular monolith. Define Booking, Billing, Identity and Notifications as modules. Keep a single deployable and managed database initially, but assign table ownership and forbid cross-module writes. Move notification delivery to a background worker or queue if it has a distinct execution profile. This gives a clear seam without introducing four independently operated services.
 
