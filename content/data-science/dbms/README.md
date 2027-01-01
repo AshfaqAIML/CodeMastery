@@ -8,9 +8,9 @@
 |---|---:|
 | Chapter modules | 22 |
 | Lesson slots | 90 |
-| Completed canonical Markdown manuscripts | 34 |
+| Completed canonical Markdown manuscripts | 35 |
 | Original live introductions preserved | 3 |
-| Planned Coming Soon lesson pages | 53 |
+| Planned Coming Soon lesson pages | 52 |
 | SVG assets | 87 |
 
 The adapter imports 34 completed manuscripts from canonical Markdown and preserves the three live introductions using their existing slugs: `normalization`, `acid-and-transactions` and `indexing`. The other 53 lesson slots are honest preview pages.
