@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 33 completed manuscripts; 54 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 34 completed manuscripts; 53 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -387,6 +387,8 @@ Learners who complete the course will be able to:
 
 #### Lesson 9.4 — Auditing: Who Did What
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/04-auditing-who-did-what.md`.
+
 **Summary:** Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.
 
 **Objectives:**
@@ -419,7 +421,7 @@ Learners who complete the course will be able to:
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/04-audit-event-lifecycle.svg` — A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy.
+**SVG:** `assets/svg/04-audit-event-lifecycle.svg` — The lifecycle diagram traces authentication, structured event capture, redaction, correlation, protected storage, authorised review, retention and pipeline monitoring.
 
 #### Visual Asset Index
 
@@ -2576,5 +2578,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 54 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 53 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
