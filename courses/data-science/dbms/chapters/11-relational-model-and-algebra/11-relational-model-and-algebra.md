@@ -197,7 +197,7 @@ Learners can explain the chapter concepts, perform the practical task, identify 
 
 | Lesson | SVG filename | Visual purpose |
 |---|---|---|
-| Relations, Attributes and Tuples | 01-relation-schema-and-tuples.svg | The table shows typed attributes, key identity and individual tuples, while a side label distinguishes schema from instance. |
+| Relations, Attributes and Tuples | 01-relation-schema-and-tuples.svg | The diagram separates a relation schema (attribute names and domains) from its current relation instance (tuples), and identifies degree, cardinality and the unordered nature of a mathematical relation. |
 | Keys and Integrity in the Relational Model | 02-relational-integrity-links.svg | A parent Learner relation supplies a key; Enrolment rows reference that key. Duplicate identifiers and missing references are invalid. |
 | Relational Algebra: Selection, Projection and Sets | 03-basic-relational-algebra-operators.svg | The visual shows selection filtering tuples, projection retaining chosen attributes, and set operators combining compatible relations. |
 | Joins, Semi-Joins and Relational Division | 04-relational-joins-and-division.svg | Learner, Enrolment and a required-course set combine to return learners connected to every required course. |
@@ -206,26 +206,3 @@ Learners can explain the chapter concepts, perform the practical task, identify 
 
 - Database System Concepts — Silberschatz, Korth and Sudarshan.
 - PostgreSQL documentation: https://www.postgresql.org/docs/current/
-
-
-### Lesson 11.2 — Keys and Integrity in the Relational Model
-
-**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-keys-and-integrity-in-the-relational-model.md`.
-
-**Summary:** Explain superkeys, candidate keys, primary and alternate keys, composite keys and foreign keys as formal rules that determine whether relation instances are valid.
-
-**Objectives:**
-- Distinguish superkeys, candidate keys, primary keys, alternate keys, composite keys and foreign keys.
-- Test whether an attribute set is unique and minimal.
-- Explain entity integrity and referential integrity.
-- Implement and test key and reference constraints in PostgreSQL.
-
-**Concepts:** Superkeys and minimal candidate keys; selected primary and alternate keys; composite, natural and surrogate keys; functional-dependency intuition; entity integrity; referential integrity; UNIQUE, NOT NULL, CHECK and FOREIGN KEY constraints; nullable references and referential actions.
-
-**Worked example:** In Enrolment(LearnerID, CourseID, EnrolledAt), determine why (LearnerID, CourseID) is a candidate key when one enrolment per learner-course pair is allowed, and why the key must change if re-enrolment is permitted.
-
-**Practical exercise:** Classify eight candidate enrolment rows and a parent deletion operation using composite-key, NOT NULL and foreign-key rules.
-
-**Visual asset:** `assets/svg/02-relational-integrity-links.svg` — Learner and Course parent keys referenced by Enrolment, with valid and rejected cases.
-
-**Assessment:** Ten knowledge-check questions with answer guidance and PostgreSQL constraint-failure demonstrations.
