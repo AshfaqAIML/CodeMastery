@@ -83,6 +83,8 @@ Chapters 1–9.
 
 ### Lesson 10.2 — Column Stores, Gently
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/02-column-stores-gently.md`.
+
 **Summary:** Explain row-oriented and column-oriented layouts, compression, projection and vectorised processing, including write and maintenance trade-offs.
 
 **Objectives:**
@@ -115,7 +117,7 @@ Chapters 1–9.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/02-row-store-vs-column-store.svg` — One panel groups fields record by record; another groups values column by column to illustrate projection and avoided reads.
+**SVG:** `assets/svg/02-row-store-vs-column-store.svg` — The visual compares the same sales records stored by row and by column, highlights the four columns needed for a dashboard, and shows row-group metadata used for data skipping.
 
 ### Lesson 10.3 — NoSQL Families and When They Fit
 
