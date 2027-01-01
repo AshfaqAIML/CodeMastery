@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Rare-event project separates fit, threshold and evaluation</title><desc id="desc">A reference window fits the baseline, a normal calibration window sets the alert threshold and a later window evaluates known events.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Rare-event project separates fit, threshold and evaluation</text>
+
+<rect x="55" y="160" width="240" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="175" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Reference period</text>
+<rect x="360" y="160" width="240" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="480" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Calibration period</text>
+<rect x="665" y="160" width="240" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="785" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Evaluation period</text>
+<text x="175" y="258" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e3a8a">Fit conditional baseline</text><text x="480" y="258" text-anchor="middle" font-family="Arial" font-size="16" fill="#92400e">Choose threshold</text><text x="785" y="258" text-anchor="middle" font-family="Arial" font-size="16" fill="#14532d">Measure events</text>
+<rect x="160" y="335" width="640" height="68" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="480" y="376" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#0f172a">Evaluation labels never tune the threshold</text>
+
+</svg>

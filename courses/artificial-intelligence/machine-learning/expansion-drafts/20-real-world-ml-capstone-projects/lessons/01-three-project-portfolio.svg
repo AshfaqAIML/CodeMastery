@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A balanced portfolio demonstrates different ML problem shapes</title><desc id="desc">Three complementary projects show classification, forecasting and rare-event detection, with different evaluation requirements.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">A balanced portfolio demonstrates different ML problem shapes</text>
+
+<rect x="80" y="140" width="230" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="195" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project A: Classification</text>
+<rect x="365" y="140" width="230" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="480" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project B: Forecasting</text>
+<rect x="650" y="140" width="230" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="765" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project C: Rare events</text>
+<rect x="110" y="270" width="740" height="110" rx="16" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="315" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#0f172a">Shared evidence standard</text>
+<text x="480" y="348" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Problem · data · baseline · validation · errors · limitations</text>
+<line x1="195" y1="208" x2="195" y2="270" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="208" x2="480" y2="270" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="765" y1="208" x2="765" y2="270" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+
+</svg>

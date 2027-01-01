@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Each project needs its own audit evidence</title><desc id="desc">Classification, forecasting and rare-event detection use different error measures and segment checks under one shared review standard.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Each project needs its own audit evidence</text>
+
+<rect x="70" y="115" width="240" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="190" y="155" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Classification</text>
+<rect x="360" y="115" width="240" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="480" y="155" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Forecasting</text>
+<rect x="650" y="115" width="240" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="770" y="155" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Rare events</text>
+<rect x="65" y="225" width="270" height="145" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="200" y="265" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Recall / precision</text><text x="200" y="300" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Calibration</text><text x="200" y="335" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Subgroup errors</text>
+<rect x="345" y="225" width="270" height="145" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="480" y="265" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">MAE / bias</text><text x="480" y="300" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Season / weekday</text><text x="480" y="335" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Rolling validation</text>
+<rect x="625" y="225" width="270" height="145" rx="12" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="760" y="265" text-anchor="middle" font-family="Arial" font-size="17" fill="#92400e">Event recall</text><text x="760" y="300" text-anchor="middle" font-family="Arial" font-size="17" fill="#92400e">False episodes</text><text x="760" y="335" text-anchor="middle" font-family="Arial" font-size="17" fill="#92400e">Detection delay</text>
+
+</svg>

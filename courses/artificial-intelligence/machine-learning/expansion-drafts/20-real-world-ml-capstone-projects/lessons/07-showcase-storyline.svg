@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Portfolio showcase tells one story across three projects</title><desc id="desc">The presentation begins with portfolio purpose, presents each project with appropriate evidence, audits limitations and concludes with next steps.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Portfolio showcase tells one story across three projects</text>
+
+<rect x="45" y="145" width="160" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="125" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Portfolio</text>
+<rect x="225" y="145" width="160" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="305" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project A</text>
+<rect x="405" y="145" width="160" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="485" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project B</text>
+<rect x="585" y="145" width="160" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="665" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project C</text>
+<rect x="765" y="145" width="150" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="840" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Audit</text>
+<line x1="205" y1="179" x2="225" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="385" y1="179" x2="405" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="565" y1="179" x2="585" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="745" y1="179" x2="765" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="245" y="300" width="470" height="75" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="480" y="331" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#0f172a">Evidence-backed conclusion</text><text x="480" y="358" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Limitations + next improvement</text>
+
+</svg>
