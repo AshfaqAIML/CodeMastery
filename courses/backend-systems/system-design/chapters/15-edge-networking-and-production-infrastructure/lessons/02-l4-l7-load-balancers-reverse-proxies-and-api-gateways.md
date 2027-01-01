@@ -279,10 +279,8 @@ Suggested scoring: protocol and routing correctness 25%; boundary/ownership clar
 
 - RFC 7239, *Forwarded HTTP Extension*: https://www.rfc-editor.org/rfc/rfc7239
 - RFC 8446, *The Transport Layer Security (TLS) Protocol Version 1.3*: https://www.rfc-editor.org/rfc/rfc8446
-- NGINX, *Reverse Proxy*: https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
-- Envoy, *What is Envoy?*: https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy
+- Envoy, *What is Envoy?*: https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy.html
 - AWS, *Application Load Balancer Listener Rules*: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html
-- OWASP, *HTTP Headers Cheat Sheet*: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
 
 Provider products differ in routing rules, health-check behavior and header handling. Verify the deployed product and configuration rather than assuming the same feature semantics everywhere.
 
