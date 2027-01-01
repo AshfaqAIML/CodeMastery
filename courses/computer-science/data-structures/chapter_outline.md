@@ -1,6 +1,6 @@
 # Data Structures — Chapter Outline
 
-> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 80 completed manuscripts; 5 planned extension lessons).
+> Course ID `DATA-STRUCTURES` · domain `computer-science` · 20 chapters · 89 curriculum lessons (4 preserved published lessons; 85 completed manuscripts; 0 planned extension lessons).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -429,17 +429,17 @@ The original 14 chapters form the preserved core track. Six new chapters extend 
 
 ### Chapter 20 — Concurrent Data Structures and Professional Practice
 
-- **Directory:** `chapters/20-concurrent-data-structures-and-professional-practice` · **Difficulty:** advanced · **Time:** 8–10 hours · **Status:** planned.
+- **Directory:** `chapters/20-concurrent-data-structures-and-professional-practice` · **Difficulty:** advanced · **Time:** 8–10 hours · **Status:** completed in this branch; publication follows merge and seed deployment.
 - **Purpose/dependencies:** Reason about shared-state correctness and professional container selection; builds on complexity, pointers, trees, hashing and storage (Chapters 2, 4–10 and 19).
 - **Objectives/concepts:** Race conditions, critical sections, mutexes, condition variables, producer-consumer queues, backpressure, concurrent maps, sharding, atomics, compare-and-swap, lock-free structures, ABA, linearizability, stress tests, invariants, throughput and latency.
 - **Lessons:**
-  1. **Concurrency and Shared-State Safety** — Interleave updates, find lost writes and protect critical sections. Visuals: race interleaving; lock boundary.
-  2. **Concurrent Queues and Producer-Consumer Workflows** — Coordinate enqueue/dequeue and handle bounded queues/backpressure. Visuals: producer-consumer queue; bounded queue.
-  3. **Concurrent Maps and Sharded Structures** — Compare global locks with bucket/shard protection. Visuals: map shards; lock contention.
-  4. **Lock-Free Ideas, Atomics and the ABA Problem** — Explain compare-and-swap retries, ABA and lock-free/wait-free distinction. Visuals: CAS loop; ABA state transition.
-  5. **Correctness, Benchmarking and Professional Design** — Explain linearizability; stress-test invariants; present a reasoned final design. Visuals: operation history; design review.
+  1. [Concurrency and Shared-State Safety](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/01-concurrency-and-shared-state-safety.md) — Interleave updates, find lost writes and protect critical sections. Visuals: race interleaving; lock boundary.
+  2. [Concurrent Queues and Producer-Consumer Workflows](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/02-concurrent-queues-and-producer-consumer-workflows.md) — Coordinate enqueue/dequeue and handle bounded queues/backpressure. Visuals: producer-consumer queue; bounded queue.
+  3. [Concurrent Maps and Sharded Structures](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/03-concurrent-maps-and-sharded-structures.md) — Compare global locks with bucket/shard protection. Visuals: global lock; sharded map.
+  4. [Lock-Free Ideas, Atomics and the ABA Problem](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/04-lock-free-ideas-atomics-and-the-aba-problem.md) — Explain CAS retries, ABA and lock-free/wait-free distinction. Visuals: CAS loop; ABA transition.
+  5. [Correctness, Benchmarking and Professional Design](./chapters/20-concurrent-data-structures-and-professional-practice/lessons/05-correctness-benchmarking-and-professional-design.md) — Explain linearizability; stress-test invariants; present a reasoned final design. Visuals: operation history; benchmark review.
 - **Practical/assessment:** Build a producer-consumer workflow using a documented thread-safe queue; stress-test it and compare throughput; assess concurrency traces and a final portfolio.
-- **Visual asset index:** Ten SVGs planned, two per lesson, for races, queues, locks, sharding, CAS, ABA and verification.
+- **Visual asset index:** Ten original SVGs completed, two per lesson, for races, critical sections, queues, backpressure, sharding, CAS, ABA and verification.
 - **Expected competency:** Select a safe concurrent container and justify its correctness and performance.
 
 \n## Course Progression Map
@@ -510,4 +510,4 @@ A chapter is complete when:
 - published lessons (if any) keep their content intact and their `published` status;
 - the chapter file's status is updated and its lesson list reflects reality.
 
-> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 19 authored chapters and 84 lessons (4 preserved published lessons plus 80 completed manuscripts). Chapter 20 contains 5 planned lessons awaiting manuscripts and visual assets.
+> Curriculum chapter count: **20** (programme requirement: 18–25). Current branch inventory: 20 authored chapters and 89 lessons (4 preserved published lessons plus 85 completed manuscripts). All 20 chapters and 89 lessons are authored in this branch.
