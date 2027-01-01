@@ -1533,7 +1533,7 @@ async function main() {
   if(subject.status!=="COMING_SOON")throw new Error("DBMS must remain COMING_SOON while planned lessons exist.")
   const all=subject.modules.flatMap((chapter:any)=>chapter.tutorials)
   const sourceCount=all.filter((x:any)=>x.sourcePath).length,legacyCount=all.filter((x:any)=>x.legacySlug).length,plannedCount=all.filter((x:any)=>x.planned).length
-  if(subject.modules.length!==22||all.length!==90||sourceCount!==33||legacyCount!==3||plannedCount!==54)
+  if(subject.modules.length!==22||all.length!==90||sourceCount!==40||legacyCount!==3||plannedCount!==47)
     throw new Error("DBMS mapping count failure: "+JSON.stringify({chapters:subject.modules.length,lessons:all.length,sourceCount,legacyCount,plannedCount}))
   const domain=await db.domain.findUnique({where:{slug:"data-science"}})
   if(!domain)throw new Error("Data Science domain missing; run base catalog seed first.")
