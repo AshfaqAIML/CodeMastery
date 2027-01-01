@@ -37,18 +37,18 @@ The 88 fetched lesson manuscripts contain approximately **229,000 words** in tot
 
 Word count is a diagnostic signal, not a quality score. A short lesson can be effective when the concept is narrow and the explanation, example and exercise are complete. The unusually short Chapter 15 lessons are a concern because their short length occurs together with generic template text and thin instructional sequences.
 
-Four lessons are below 1,100 words:
+Before the Chapter 15 rewrite, four lessons were below 1,100 words. Their revised word counts are now approximately 2,737–3,057 words:
 
 | Lesson | Approximate words | Audit observation |
 |---|---:|---|
-| Chapter 15.1 — DNS Routing, Anycast and Content Delivery Networks | 975 | Generic summary, prerequisites/objectives and diagram walkthrough |
-| Chapter 15.2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways | 927 | Generic summary, prerequisites/objectives and diagram walkthrough |
-| Chapter 15.3 — Private Networks, Firewalls, Subnets and NAT | 1,003 | Generic summary, prerequisites/objectives and diagram walkthrough |
-| Chapter 15.4 — Global Routing, WAF, Service Mesh and Network Security | 1,058 | Generic summary, prerequisites/objectives and diagram walkthrough |
+| Chapter 15.1 — DNS Routing, Anycast and Content Delivery Networks | 3,057 | Rewritten; subject-matter review pending |
+| Chapter 15.2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways | 2,737 | Rewritten; subject-matter review pending |
+| Chapter 15.3 — Private Networks, Firewalls, Subnets and NAT | 2,735 | Rewritten; subject-matter review pending |
+| Chapter 15.4 — Global Routing, WAF, Service Mesh and Network Security | 2,996 | Rewritten; subject-matter review pending |
 
 ## Editorial findings
 
-### P1 — Chapter 15 needs a substantive rewrite before review
+### P1 — Chapter 15 required substantive rewrite (remediated in this branch; review pending)
 
 All four lessons in \`15-edge-networking-and-production-infrastructure\` include obvious planning-template residue:
 
@@ -59,7 +59,7 @@ All four lessons in \`15-edge-networking-and-production-infrastructure\` include
 
 The technical notes do cover relevant ideas, and each lesson contains a worked example, practical activity, misconceptions, a knowledge check, an assessment, glossary and references. However, these sections are too compressed to function as the intended full learner-facing lessons. The chapter's own outline calls for practical, decision-oriented coverage of DNS/CDN, L4/L7 ingress, network segmentation/egress, and global security/locality. The current drafts do not yet deliver that depth consistently.
 
-**Required remediation for each of the four lessons:**
+**Remediation completed in the working branch:**
 
 1. Replace the generic summary with a plain-language description of the problem, mechanism and expected design decision.
 2. Name actual prerequisites and explain any specialist vocabulary at first use.
@@ -71,9 +71,9 @@ The technical notes do cover relevant ideas, and each lesson contains a worked e
 8. Replace the generic figure text with a walkthrough that refers to the actual labels and connectors in the matching SVG.
 9. Check that the references support the specific claims and that the chapter overview, lesson and diagram teach the same design.
 
-The four existing SVG assets are present and their source structure passes the static checks below. The main issue is the instructional manuscript around them, not missing assets.
+The four existing SVG assets were retained and their source structure passes the static checks below. The lesson manuscripts now include specific walkthroughs of the diagram nodes and paths. Rendered legibility and technical accuracy still require review.
 
-### P2 — Chapter 16 needs lesson-specific summaries and prerequisites
+### P2 — Chapter 16 framing update (remediated in this branch; review pending)
 
 All four lessons in \`16-architecture-styles-and-service-boundaries\` have substantial, subject-specific teaching content, topic headings and diagram walkthroughs. Their front matter and SVG references passed the lesson checks.
 
