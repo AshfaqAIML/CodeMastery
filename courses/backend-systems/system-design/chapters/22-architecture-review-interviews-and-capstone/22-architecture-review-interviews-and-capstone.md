@@ -105,4 +105,4 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status `in-progress` while manuscripts, review or validation remain outstanding; use `completed` only after the chapter review criteria pass and `published` only after website verification.
