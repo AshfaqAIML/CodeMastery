@@ -3,107 +3,115 @@ lesson_id: SYSTEM-DESIGN-CH17-L02
 title: "Authentication, Authorization, Sessions and Tokens"
 chapter_id: SYSTEM-DESIGN-CH17
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 40
 order: 2
-tags: "system-design,architecture,backend,scalability"
+tags: "system-design,security,identity,authorization"
 ---
 
 # Authentication, Authorization, Sessions and Tokens
 
 ## Lesson Summary
-
-Explain how identity is established and permissions enforced per operation.
-
-## Why This Lesson Matters
-
-The learner must understand the mechanism, connect it to a real user or system problem, and justify when it is appropriate. The completed manuscript should explain every new term at first use and avoid assuming prior specialist knowledge.
+Authentication establishes which user or workload makes a request. Authorization decides whether that identity may perform a particular action on a particular resource. Sessions and tokens carry or reference authentication state, but do not grant universal access.
 
 ## Prerequisites
-
-Complete preceding lessons in this chapter and the dependencies in `chapter_outline.md`. Review the earlier chapter concepts named in the course progression.
+Understand HTTP, APIs, users, tenants and trust boundaries. A principal is the identity under which an operation is evaluated.
 
 ## Learning Objectives
+- Distinguish identity proofing, authentication and authorization.
+- Explain authentication factors and session lifecycle.
+- Compare opaque tokens and signed JWTs.
+- Design RBAC, ABAC and object-ownership checks.
+- Identify token theft, fixation, replay and IDOR risks.
 
-By the end of the lesson, learners should be able to:
-- explain the concepts listed below in simple, technically correct language;
-- trace the relevant request, data or control path;
-- apply the technique to the worked scenario and practical task;
-- identify at least one trade-off, limitation and failure mode.
+## Concept Coverage and Teaching Notes
 
-## Concept Coverage
+### Identity and authentication factors
+Authentication verifies a claimant's control of one or more authenticators. Factor categories include something known (password), something possessed (security key or authenticator device) and something inherent (biometric characteristic). Two passwords are not two independent factor categories. Multi-factor authentication combines distinct categories.
 
-Teach each topic in the sequence **meaning → problem solved → mechanism → example → limitation → design decision**.
+Match assurance to risk. Reading public help may need no login; changing recovery details or exporting sensitive documents may justify step-up authentication. A successful login proves the claimant passed configured checks; it does not prove ownership of every resource identifier submitted.
 
-1. **identity and authentication factors.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+Federated identity lets an identity provider authenticate a user and issue an assertion to an application. The application must validate issuer, audience, signature, expiry and protocol state, then map the subject to local permissions.
 
-2. **session lifecycle/cookies.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+### Session lifecycle and cookies
+HTTP requests are independent unless state is carried between them. A session associates later requests with an authenticated interaction. Commonly, the browser stores a random session identifier in a cookie and the server maps it to a user and expiry.
 
-3. **opaque token and JWT.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+A secure lifecycle includes creation after authentication, rotation after login or privilege changes, idle and absolute expiry, logout invalidation, revocation after compromise and safe recovery. Regenerate identifiers after login to reduce session fixation. Protect cookies with Secure, HttpOnly and an appropriate SameSite policy, and use HTTPS. These attributes reduce exposure but do not replace authorization or CSRF controls.
 
-4. **RBAC, ABAC and ownership.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+The server must invalidate a session at logout or expiry. Deleting only the browser cookie leaves a stolen copy usable if the server still accepts it. High-risk actions may require reauthentication.
 
-For every concept the full manuscript must explain what it means, why it matters, how it works, where it is used and what the learner should be able to decide or diagnose. Include a useful example and a counterexample or failure case.
+### Opaque tokens and JWTs
+An opaque token is a random reference whose meaning is stored server-side. It supports central revocation but may require a lookup. A JSON Web Token (JWT) contains claims protected by a signature or MAC. A verifier checks the algorithm policy, signature, issuer, audience and expiry.
 
-## Step-by-Step Teaching Sequence
+A JWT is normally signed, not encrypted; its payload may be readable. Never put passwords or secrets inside it. Short expiry limits exposure but does not provide immediate revocation. Revocation lists, key rotation or token-version checks may be needed. Never accept arbitrary algorithms or skip issuer/audience checks.
 
-1. Introduce the user/system problem and establish assumptions and vocabulary.
-2. Explain the concepts in dependency order: identity and authentication factors; session lifecycle/cookies.
-3. Trace the mechanism through the worked example: Authorize document only for owner or approved collaborator.
-4. Compare an alternative, expose a failure path and state the decision rule.
-5. Ask the learner to apply the method to a related scenario and explain their reasoning.
+Choose opaque tokens when central revocation and simple policy dominate. JWTs can help when multiple services need verifiable claims without a central lookup, but add key distribution, claim design, clock-skew and revocation complexity. Token format is not a security strategy.
+
+### Authorization: RBAC, ABAC and ownership
+Authorization evaluates whether a principal may perform an action on a resource. Role-based access control (RBAC) maps users to roles and roles to permissions. Attribute-based access control (ABAC) evaluates attributes such as tenant, resource classification, time or device posture. Ownership checks verify a resource-specific relationship, such as document ownership or a collaboration grant.
+
+A role such as member is often too broad for object access. The server should evaluate the action, principal, resource tenant and ownership/collaboration policy. Enforce policy at the service or data-access boundary, not only in the interface. Deny by default and check downloads, previews, exports, background jobs and administrative endpoints.
+
+Avoid the confused deputy: a privileged service must not use broad storage credentials just because a caller supplied an object key. First establish that the caller is authorised for that object.
 
 ## Worked Example
+**Scenario:** Authorize a document only for its owner or an approved collaborator.
 
-**Scenario:** Authorize document only for owner or approved collaborator.
+For GET document 742, validate the session, resolve the principal, load document metadata using a tenant-safe query, and evaluate policy. Access is allowed only if the principal owns the document or has an active grant for the requested permission. Do not trust a tenant ID or user ID in the request body as proof of membership.
 
-The completed manuscript must show inputs, assumptions, intermediate reasoning, diagrams, outcome and at least one alternative. Do not skip calculations or hide important decisions.
+| Principal | Relationship | Read | Edit | Share |
+|---|---|---:|---:|---:|
+| Owner | Owner | Yes | Yes | Yes |
+| Collaborator A | Read grant | Yes | No | No |
+| Collaborator B | Edit grant | Yes | Yes | No |
+| Other tenant member | No grant | No | No | No |
+| Anonymous visitor | No identity | No* | No | No |
+
+*An anonymous visitor may read only when a separate active public-share capability permits it.*
+
+Decision sequence: validate session/token; identify principal; load resource under tenant-safe constraints; evaluate action-specific policy; perform operation; record security-relevant outcome.
 
 ## Practical Activity
-
-**Learner task:** Build authorization matrix for tenant roles and API clients.
-
-**Expected artefact:** A diagram, table, capacity calculation, API contract, data model, decision record, runbook or written design review that demonstrates mastery.
+Build an authorization matrix for tenant roles and API clients. Include read, edit, delete, invite, share, export and admin actions. Define ownership and collaborator grants, then write positive and negative tests for cross-tenant access, revoked grants, expired sessions and role changes.
 
 ## Common Mistakes and Misconceptions
+- **Treat a valid token as resource permission:** identity is an input to policy, not a substitute.
+- **Check only in the UI:** clients are under user control; enforce permissions server-side.
+- **Use long-lived bearer tokens without revocation:** stolen credentials remain useful.
+- **Assume JWT payload is secret:** signatures protect integrity, not confidentiality.
+- **Forget background jobs:** workers need trusted actor context and appropriate permission checks.
 
-- Treat valid token as resource permission.
-- Check only in UI.
-
-Explain why each mistake is tempting, what it breaks and how to detect or prevent it.
-
-## Topic-Specific Visual
-
-![Authentication, Authorization, Sessions and Tokens: Identity verification is separated from resource authorization.](../assets/svg/02-authentication-authorization-sessions-and-tokens.svg)
-
-**Figure 17.2:** Identity verification is separated from resource authorization.
-
-Walk through the labels and connectors while teaching. This diagram is an instructional explanation, not decoration.
-
-## Knowledge Check
-
-1. What does authentication prove?
-2. Why object-level authorization?
-
-Provide answer guidance and reasoning in the completed manuscript.
+## Knowledge Check With Answer Guidance
+1. **What does authentication prove?** That the claimant satisfied configured authenticator checks; it does not prove ownership of a requested object.
+2. **Why is object-level authorization necessary?** Attackers can change identifiers while signed in; each object operation needs a relationship/policy check.
+3. **When prefer an opaque token?** When immediate central revocation and server-controlled state matter.
+4. **Why rotate a session ID after login?** To prevent an attacker-chosen pre-authentication identifier becoming the authenticated session.
 
 ## Assessment and Expected Learning Outcome
+Submit the authorization matrix, a request decision sequence and test cases. A successful design separates AuthN from AuthZ, handles expiry/revocation, validates token claims and blocks cross-tenant object access.
 
-Learners demonstrate mastery by completing the practical task, explaining the relevant trade-off and identifying at least one failure mode without copying the answer.
+## Glossary
+- **Authentication:** Verification of a claimed identity.
+- **Authorization:** Decision that a principal may perform an action on a resource.
+- **Session:** Server-managed state associated with requests.
+- **Opaque token:** Random reference whose state is held by the issuer.
+- **JWT:** Signed or MAC-protected claims format; not inherently encrypted.
+- **RBAC:** Authorization based on assigned roles.
+- **ABAC:** Authorization based on subject, resource, action and environmental attributes.
+- **Bearer token:** Credential usable by whoever possesses it.
 
-## Further Study
+## Further Reading
+- OWASP Authentication Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+- OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- OWASP Session Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+- NIST SP 800-63B-4: https://pages.nist.gov/800-63-4/sp800-63b.html
 
-Use official standards and primary references listed in the course outline. Verify that each cited page exists and supports the exact claim.
+## Topic-Specific Visual
+![Authentication, Authorization, Sessions and Tokens: Identity verification is separated from resource authorization.](../assets/svg/02-authentication-authorization-sessions-and-tokens.svg)
 
-## Preserved Source Material
-
-Related published material is preserved at `legacy/published-lessons/14-chapter-14-security-fundamentals-for-backend-systems.md`. Use it as reference while producing the expanded lesson; do not overwrite it.
+**Figure 17.2:** Trace identity verification separately from the resource authorization decision. A session or token is an input to policy, not a replacement for it.
 
 ## Status
-
-- Specification: `planned`.
-- Learner-facing manuscript: not yet written.
-- Publication: not published.
-- Completion requires reviewed manuscript, checked examples, exercises, answer guidance, verified references, SVG validation and website integration.
+Manuscript drafted; technical review, link validation, SVG XML/render inspection and repository checks remain outstanding. Unpublished.

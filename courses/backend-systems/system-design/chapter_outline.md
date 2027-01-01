@@ -3388,7 +3388,7 @@ By completion, learners should be able to:
 #### Lesson 17.1 — Security Goals, Assets, Trust Boundaries and Threat Modeling
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Identify valuable assets, possible attackers and trust changes before selecting controls.
 
 **Learning objectives:**
@@ -3432,7 +3432,7 @@ By completion, learners should be able to:
 #### Lesson 17.2 — Authentication, Authorization, Sessions and Tokens
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain how identity is established and permissions enforced per operation.
 
 **Learning objectives:**
@@ -3476,7 +3476,7 @@ By completion, learners should be able to:
 #### Lesson 17.3 — Encryption, Secrets and Privacy by Design
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Protect data with suitable cryptography and explicit lifecycle decisions.
 
 **Learning objectives:**
@@ -3520,7 +3520,7 @@ By completion, learners should be able to:
 #### Lesson 17.4 — API Abuse, Web Threats and Secure Service Communication
 
 **Lesson ID:** `SYSTEM-DESIGN-CH17-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Recognise common web/API attack paths and layered mitigations.
 
 **Learning objectives:**

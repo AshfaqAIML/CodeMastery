@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **64** (Chapters 1–16).
+- New learner-facing manuscripts drafted: **68** (Chapters 1–17).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -42,6 +42,17 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 20. **Designing Foundational Backend Systems** — 4 lessons; Intermediate; 5 estimated hours.
 21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
 22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
+
+## Chapter 17 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/17-security-privacy-and-threat-modeling/lessons/`:
+
+1. **Security Goals, Assets, Trust Boundaries and Threat Modeling** — CIA goals, assets, threat actors, trust boundaries, STRIDE and risk prioritisation.
+2. **Authentication, Authorization, Sessions and Tokens** — authentication factors, session lifecycle, opaque tokens, JWTs, RBAC, ABAC and object-level authorization.
+3. **Encryption, Secrets and Privacy by Design** — TLS, encryption at rest, password hashing, key management, secret rotation, minimisation and retention.
+4. **API Abuse, Web Threats and Secure Service Communication** — injection, IDOR, XSS, CSRF, SSRF, workload identity and abuse controls.
+
+Four existing dedicated Chapter 17 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
 
 ## Chapter 16 manuscript production
 

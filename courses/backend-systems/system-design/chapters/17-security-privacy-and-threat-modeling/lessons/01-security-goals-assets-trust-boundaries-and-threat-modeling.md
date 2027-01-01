@@ -3,107 +3,108 @@ lesson_id: SYSTEM-DESIGN-CH17-L01
 title: "Security Goals, Assets, Trust Boundaries and Threat Modeling"
 chapter_id: SYSTEM-DESIGN-CH17
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 40
 order: 1
-tags: "system-design,architecture,backend,scalability"
+tags: "system-design,security,threat-modeling,architecture"
 ---
 
 # Security Goals, Assets, Trust Boundaries and Threat Modeling
 
 ## Lesson Summary
-
-Identify valuable assets, possible attackers and trust changes before selecting controls.
-
-## Why This Lesson Matters
-
-The learner must understand the mechanism, connect it to a real user or system problem, and justify when it is appropriate. The completed manuscript should explain every new term at first use and avoid assuming prior specialist knowledge.
+Security design begins by identifying what must be protected, who may threaten it, where trust changes and which failures cause unacceptable harm. This lesson introduces the CIA goals, assets, threat actors, trust boundaries, attack surfaces, STRIDE and risk prioritisation.
 
 ## Prerequisites
-
-Complete preceding lessons in this chapter and the dependencies in `chapter_outline.md`. Review the earlier chapter concepts named in the course progression.
+Understand the request lifecycle, APIs, data stores and service communication. A trust boundary is a point where data or control crosses between components with different trust assumptions.
 
 ## Learning Objectives
+- Distinguish confidentiality, integrity and availability.
+- Inventory assets and realistic threat actors.
+- Draw data flows and mark trust boundaries.
+- Use STRIDE prompts and prioritise threats.
+- Connect each threat to a mitigation and verification method.
 
-By the end of the lesson, learners should be able to:
-- explain the concepts listed below in simple, technically correct language;
-- trace the relevant request, data or control path;
-- apply the technique to the worked scenario and practical task;
-- identify at least one trade-off, limitation and failure mode.
+## Concept Coverage and Teaching Notes
 
-## Concept Coverage
+### Security goals: confidentiality, integrity and availability
+Confidentiality means information is disclosed only to authorised parties. A private document exposed through a predictable URL is a confidentiality failure. Integrity means data and operations cannot be changed improperly; changing a document owner without permission violates integrity. Availability means authorised users can access a service when needed; upload floods or expensive previews threaten availability.
 
-Teach each topic in the sequence **meaning → problem solved → mechanism → example → limitation → design decision**.
+These goals overlap but are not interchangeable. Encryption at rest may reduce exposure from stolen disks, but it does not stop an authenticated endpoint returning another tenant's document. Rate limits help availability but do not prove ownership. For each feature, name the asset, goal at risk, likely impact and control.
 
-1. **confidentiality/integrity/availability.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+### Assets and threat actors
+Assets include document contents, account credentials, share links, tenant membership, audit records, encryption keys, service capacity and billing integrity. Metadata such as filenames, access patterns and collaborator relationships can also be sensitive.
 
-2. **assets and threat actors.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+Threat actors may include anonymous internet users, malicious account holders, compromised devices, insiders, compromised dependencies and automated bots. A signed-in user may legitimately upload a file but still try to read another tenant's file by changing an identifier. Record asset owner, sensitivity, integrity requirement, retention need and consequence of loss.
 
-3. **trust boundary and attack surface.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+### Trust boundaries and attack surface
+A trust boundary separates components that do not share assumptions: browser to public API, API to identity provider, API to object storage, one tenant to another, or application to external preview provider. Data crossing a boundary must be authenticated, validated and authorised according to the receiving component's policy.
 
-4. **threat prioritisation.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+The attack surface is the set of reachable interfaces and behaviours an attacker can influence: upload endpoints, share-link resolution, preview workers, webhooks, admin APIs, file parsers and outbound network calls. A background worker fetching a URL supplied in a document expands the attack surface even if it adds no public route.
 
-For every concept the full manuscript must explain what it means, why it matters, how it works, where it is used and what the learner should be able to decide or diagnose. Include a useful example and a counterexample or failure case.
+Draw a data-flow diagram showing external entities, processes, data stores, labelled flows and trust boundaries. Mark sensitive data and security decisions. Infrastructure boxes alone are insufficient; show what data moves and which identity is evaluated.
 
-## Step-by-Step Teaching Sequence
+### Threat identification and STRIDE
+STRIDE provides six prompts: Spoofing (pretending to be another identity); Tampering (unauthorised changes); Repudiation (inability to establish what happened); Information disclosure (exposure); Denial of service (loss of availability); Elevation of privilege (gaining excessive rights).
 
-1. Introduce the user/system problem and establish assumptions and vocabulary.
-2. Explain the concepts in dependency order: confidentiality/integrity/availability; assets and threat actors.
-3. Trace the mechanism through the worked example: Threat-model public file upload with private documents and share links.
-4. Compare an alternative, expose a failure path and state the decision rule.
-5. Ask the learner to apply the method to a related scenario and explain their reasoning.
+Apply these prompts to components and flows. A share-link threat may involve token theft, altered object identifiers, disclosure of private files or repeated expensive downloads. STRIDE helps discover possibilities; it does not prove exploitability or calculate risk by itself.
+
+### Prioritising threats
+A first-pass register records threat, affected asset, attacker capability, preconditions, impact, likelihood, existing controls, residual risk, owner and verification. Prioritise using exploitability, exposure, business impact, affected population and recoverability. Numeric scores can help compare items but can create false precision. A low-likelihood catastrophic event may deserve attention.
+
+Mitigations may remove an endpoint, enforce object-level authorization, isolate file parsing, restrict outbound access, add quotas or improve audit evidence. Assign an owner and a test. “Use a WAF” is not a complete mitigation unless the threat, rule, bypass conditions and test are defined.
 
 ## Worked Example
+**Scenario:** A service accepts public uploads, stores private documents and creates share links.
 
-**Scenario:** Threat-model public file upload with private documents and share links.
+Assume users belong to tenants, documents have an owning tenant, collaborators receive explicit grants, share links are bearer capabilities, object storage is private and a preview worker extracts text.
 
-The completed manuscript must show inputs, assumptions, intermediate reasoning, diagrams, outcome and at least one alternative. Do not skip calculations or hide important decisions.
+| Threat | Goal at risk | Mitigation | Verification |
+|---|---|---|---|
+| User changes document ID | Confidentiality | Object-level authorization on every read | Cross-tenant negative test |
+| Stolen share token | Confidentiality | High-entropy token, expiry, revocation, no token logging | Revoke then replay |
+| Malicious parser input | Integrity/availability | Isolated worker, limits, patched parser | Fuzz and resource tests |
+| Upload flood | Availability | Per-tenant quotas and admission control | Load and quota tests |
+| Privileged change without evidence | Integrity/repudiation | Append-only audit trail and alerts | Audit completeness test |
+
+Keep object storage private and expose files only through an authorization service or narrowly scoped, expiring download capability. A public bucket with obscure filenames is not access control. A signed URL is a bearer credential: anyone who obtains it may use it until expiry or revocation takes effect.
 
 ## Practical Activity
-
-**Learner task:** Create threat register for multi-tenant project app.
-
-**Expected artefact:** A diagram, table, capacity calculation, API contract, data model, decision record, runbook or written design review that demonstrates mastery.
+Create a threat register for a multi-tenant project application. Include a context/data-flow diagram, at least eight threats, affected assets, trust boundaries, severity rationale, mitigations, owners and test cases. Include an abuse case involving a legitimate user acting outside their tenant.
 
 ## Common Mistakes and Misconceptions
+- **Start from tools, not assets:** begin with assets, flows and harms before selecting products.
+- **Trust the internal network automatically:** internal services can be compromised; authenticate service identities and authorise operations.
+- **Treat STRIDE as compliance:** categories prompt questions but do not replace system-specific reasoning.
+- **Record threats without tests:** a mitigation is incomplete until its effectiveness can be checked.
 
-- Start from tools not assets.
-- Trust internal network automatically.
-
-Explain why each mistake is tempting, what it breaks and how to detect or prevent it.
-
-## Topic-Specific Visual
-
-![Security Goals, Assets, Trust Boundaries and Threat Modeling: Threat-modelling flow from assets to actors, boundaries, threats and mitigations.](../assets/svg/01-security-goals-assets-trust-boundaries-and-threat-modeling.svg)
-
-**Figure 17.1:** Threat-modelling flow from assets to actors, boundaries, threats and mitigations.
-
-Walk through the labels and connectors while teaching. This diagram is an instructional explanation, not decoration.
-
-## Knowledge Check
-
-1. Which asset has highest impact?
-2. Where does untrusted input cross boundary?
-
-Provide answer guidance and reasoning in the completed manuscript.
+## Knowledge Check With Answer Guidance
+1. **Which asset has the highest impact?** There is no universal answer. Private documents, tenant permissions and signing keys are candidates; justify using impact and exposure.
+2. **Where does untrusted input cross a boundary?** Upload, API parameters, share-link resolution, file parsing and any URL fetched by a worker.
+3. **Why is a private bucket insufficient?** Application credentials may still be overbroad and authorization may be defective.
 
 ## Assessment and Expected Learning Outcome
+Submit a data-flow diagram and prioritised threat register. A competent submission identifies meaningful assets, marks boundaries, distinguishes threat from vulnerability and risk, maps mitigations to threats and defines repeatable tests.
 
-Learners demonstrate mastery by completing the practical task, explaining the relevant trade-off and identifying at least one failure mode without copying the answer.
+## Glossary
+- **Asset:** Data, capability or resource with value.
+- **Attack surface:** Reachable interfaces and behaviours an attacker may influence.
+- **Threat actor:** Person, group or system capable of causing harm.
+- **Trust boundary:** Transition between components with different trust assumptions.
+- **STRIDE:** Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege.
+- **Residual risk:** Risk remaining after controls.
 
-## Further Study
+## Further Reading
+- OWASP Threat Modeling Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+- NIST SP 800-30 Rev. 1: https://doi.org/10.6028/NIST.SP.800-30r1
+- NIST CSRC Threat Modeling glossary: https://csrc.nist.gov/glossary/term/threat_modeling
+- OWASP Threat Dragon: https://owasp.org/projects/threat-dragon
 
-Use official standards and primary references listed in the course outline. Verify that each cited page exists and supports the exact claim.
+## Topic-Specific Visual
+![Security Goals, Assets, Trust Boundaries and Threat Modeling: Threat-modelling flow from assets to actors, boundaries, threats and mitigations.](../assets/svg/01-security-goals-assets-trust-boundaries-and-threat-modeling.svg)
 
-## Preserved Source Material
-
-Related published material is preserved at `legacy/published-lessons/14-chapter-14-security-fundamentals-for-backend-systems.md`. Use it as reference while producing the expanded lesson; do not overwrite it.
+**Figure 17.1:** Follow the flow from assets and actors to boundaries, threats, mitigations and verification. The diagram is instructional, not decorative.
 
 ## Status
-
-- Specification: `planned`.
-- Learner-facing manuscript: not yet written.
-- Publication: not published.
-- Completion requires reviewed manuscript, checked examples, exercises, answer guidance, verified references, SVG validation and website integration.
+Manuscript drafted; technical review, link validation, SVG XML/render inspection and repository checks remain outstanding. Unpublished.
