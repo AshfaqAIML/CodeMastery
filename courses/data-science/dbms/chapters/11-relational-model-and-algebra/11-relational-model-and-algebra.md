@@ -101,13 +101,36 @@ Complete the preceding chapters in sequence; relevant concepts are reviewed befo
 
 **Assessment:** Ten knowledge-check questions with answer guidance and PostgreSQL constraint-failure demonstrations.
 
+### Lesson 11.3 — Relational Algebra: Selection, Projection and Sets
+
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/03-relational-algebra-selection-projection-and-sets.md`.
+
+**Summary:** Use relational algebra to filter tuples, choose attributes, rename relations and combine compatible sets; translate logical operators into SQL.
+
+**Objectives:**
+- Explain relational algebra and its role in relational query processing.
+- Distinguish selection, projection, rename, union, intersection, difference and Cartesian product.
+- Evaluate expressions step by step and show intermediate relations.
+- Check union compatibility and translate basic expressions into SQL.
+- Explain SQL bag semantics, NULL behaviour and safe operator rewrites.
+
+**Concepts:** Closure; selection (σ); projection (π); rename (ρ); union (∪); intersection (∩); difference (−); Cartesian product (×); union compatibility; relational set semantics versus SQL bag semantics; logical expressions versus physical execution plans.
+
+**Worked example:** Evaluate π LearnerID, CourseID (σ CourseID = 501 (Enrolment)), showing the original relation, selected tuples and projected result.
+
+**Practical exercise:** Complete six relational-algebra expressions, show each intermediate relation, and explain set compatibility, difference direction and Cartesian-product cardinality.
+
+**Visual asset:** `assets/svg/03-basic-relational-algebra-operators.svg` — An Enrolment relation passes through selection and projection; set-operation results and Cartesian-product cardinality are also illustrated.
+
+**Assessment:** Ten knowledge-check questions with answer guidance, including application and reasoning questions.
+
 ## Visual Asset Index
 
 | Lesson | SVG filename | Visual purpose |
 |---|---|---|
 | Relations, Attributes and Tuples | 01-relation-schema-and-tuples.svg | The diagram separates a relation schema (attribute names and domains) from its current relation instance (tuples), and identifies degree, cardinality and the unordered nature of a mathematical relation. |
 | Keys and Integrity in the Relational Model | 02-relational-integrity-links.svg | Learner and Course parent tables expose primary keys. Enrolment references both keys and uses the learner-course pair as a composite primary key. A duplicate pair and a missing learner reference are shown as rejected examples. |
-| Relational Algebra: Selection, Projection and Sets | 03-basic-relational-algebra-operators.svg | The visual shows selection filtering tuples, projection retaining chosen attributes, and set operators combining compatible relations. |
+| Relational Algebra: Selection, Projection and Sets | 03-basic-relational-algebra-operators.svg | An Enrolment relation passes through selection and projection; a second panel shows union, intersection and directional difference, while a Cartesian-product panel calculates the number and degree of paired tuples. |
 | Joins, Semi-Joins and Relational Division | 04-relational-joins-and-division.svg | Learner, Enrolment and a required-course set combine to return learners connected to every required course. |
 
 ## Further Reading
