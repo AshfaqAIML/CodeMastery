@@ -586,7 +586,7 @@ const subject: any = {
           "visual": {
             "filename": "03-basic-relational-algebra-operators.svg",
             "title": "Relational algebra transforms an input relation into a result relation",
-            "description": "The visual shows selection filtering tuples, projection retaining chosen attributes, and set operators combining compatible relations."
+            "description": "An Enrolment relation passes through selection and projection; a second panel shows union, intersection and directional difference, while a Cartesian-product panel calculates the number and degree of paired tuples."
           }
         },
         {
