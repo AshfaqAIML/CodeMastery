@@ -347,6 +347,8 @@ Learners who complete the course will be able to:
 
 #### Lesson 9.3 — Connection Handling
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website.
+
 **Summary:** Explain the cost of database sessions, identify exhaustion symptoms, and size and use a connection pool without hiding long transactions.
 
 **Objectives:**
