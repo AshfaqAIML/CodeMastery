@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Random forest compared with Extra Trees</title>
+<desc id="desc">Two side-by-side decision-tree split workflows show a random forest evaluating candidate thresholds and selecting a good split, while Extra Trees samples random thresholds before choosing among them. Both introduce random feature subsets.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Two forest methods, different threshold selection</text>
+<g transform="translate(55 90)">
+<rect width="400" height="315" rx="16" fill="#f1f7fc" stroke="#3579b8" stroke-width="2"/>
+<text x="200" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#173f66">Random forest</text>
+<rect x="90" y="70" width="220" height="55" rx="10" fill="#dceeff" stroke="#3579b8"/><text x="200" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#173f66">Random feature subset</text>
+<path d="M200 125 V150" stroke="#64748b" stroke-width="3"/>
+<rect x="90" y="150" width="220" height="55" rx="10" fill="#fff0d8" stroke="#c58b2b"/><text x="200" y="184" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#6a4a11">Evaluate split candidates</text>
+<path d="M200 205 V230" stroke="#64748b" stroke-width="3"/>
+<rect x="90" y="230" width="220" height="55" rx="10" fill="#dff4e5" stroke="#368650"/><text x="200" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e5d35">Choose strong split</text>
+</g>
+<g transform="translate(505 90)">
+<rect width="400" height="315" rx="16" fill="#faf7ff" stroke="#8064b2" stroke-width="2"/>
+<text x="200" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#533c7c">Extra Trees</text>
+<rect x="90" y="70" width="220" height="55" rx="10" fill="#dceeff" stroke="#3579b8"/><text x="200" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#173f66">Random feature subset</text>
+<path d="M200 125 V150" stroke="#64748b" stroke-width="3"/>
+<rect x="90" y="150" width="220" height="55" rx="10" fill="#fff0d8" stroke="#c58b2b"/><text x="200" y="184" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#6a4a11">Sample thresholds</text>
+<path d="M200 205 V230" stroke="#64748b" stroke-width="3"/>
+<rect x="90" y="230" width="220" height="55" rx="10" fill="#dff4e5" stroke="#368650"/><text x="200" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e5d35">Choose among samples</text>
+</g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Both methods combine many randomized trees; details vary by estimator settings.</text>
+</svg>

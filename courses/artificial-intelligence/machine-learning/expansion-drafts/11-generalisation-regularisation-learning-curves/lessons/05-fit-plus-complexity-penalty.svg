@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Regularised objective combines data loss and complexity penalty</title>
+<desc id="desc">A left panel represents data-fitting loss, a central plus sign represents addition, and a right panel represents a weighted complexity penalty. Together they form the objective used to fit a regularised model.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Regularisation balances two aims</text>
+<rect x="70" y="145" width="330" height="190" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="235" y="205" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#075985">Data-fitting loss</text>
+<text x="235" y="250" text-anchor="middle" font-family="Arial" font-size="16" fill="#0f172a">How closely does the</text>
+<text x="235" y="275" text-anchor="middle" font-family="Arial" font-size="16" fill="#0f172a">model match the sample?</text>
+<text x="480" y="257" text-anchor="middle" font-family="Arial" font-size="48" font-weight="700" fill="#334155">+</text>
+<rect x="560" y="145" width="330" height="190" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="725" y="205" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#92400e">λ × penalty</text>
+<text x="725" y="250" text-anchor="middle" font-family="Arial" font-size="16" fill="#0f172a">How strongly should</text>
+<text x="725" y="275" text-anchor="middle" font-family="Arial" font-size="16" fill="#0f172a">complexity be discouraged?</text>
+<path d="M235 335 V390 H725 V335" stroke="#475569" stroke-width="2" fill="none"/>
+<rect x="285" y="388" width="390" height="55" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="480" y="422" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Penalised fitting objective</text>
+<text x="480" y="478" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">The penalty and its scale depend on the model family and implementation.</text>
+</svg>

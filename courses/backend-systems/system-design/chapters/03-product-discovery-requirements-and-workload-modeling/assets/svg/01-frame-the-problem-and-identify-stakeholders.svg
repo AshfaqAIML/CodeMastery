@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Frame the Problem and Identify Stakeholders</title>
+<desc id="desc">Discovery starts from a broad request, maps customer, provider and operator stakeholders, traces their journeys, defines the system boundary and external dependencies, and ends in a testable outcome hypothesis.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315B7D"/></marker><style>.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.t{font:700 27px Arial,sans-serif;fill:#fff}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.line{stroke:#315B7D;stroke-width:3;fill:none;marker-end:url(#arrow)}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/><rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 03 / LESSON 01</text><text x="58" y="85" class="t">Frame the Problem and Identify Stakeholders</text>
+<rect x="55" y="145" width="230" height="92" rx="15" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/>
+<text x="170" y="181" text-anchor="middle" class="h">Broad request</text><text x="170" y="208" text-anchor="middle" class="b">“Build food delivery”</text>
+<path d="M285 191 H335" class="line"/>
+<rect x="345" y="130" width="485" height="310" rx="18" fill="#fff" stroke="#9DB3C6" stroke-width="2"/>
+<text x="587" y="162" text-anchor="middle" class="h">Stakeholder discovery</text>
+<rect x="370" y="185" width="132" height="76" rx="12" fill="#E3EFFB" stroke="#6F91B7"/><text x="436" y="215" text-anchor="middle" class="h">Customer</text><text x="436" y="239" text-anchor="middle" class="s">Find + order</text>
+<rect x="520" y="185" width="132" height="76" rx="12" fill="#DDF3ED" stroke="#6AA997"/><text x="586" y="215" text-anchor="middle" class="h">Restaurant</text><text x="586" y="239" text-anchor="middle" class="s">Accept + prepare</text>
+<rect x="670" y="185" width="132" height="76" rx="12" fill="#FFF0D8" stroke="#C39A5F"/><text x="736" y="215" text-anchor="middle" class="h">Courier</text><text x="736" y="239" text-anchor="middle" class="s">Collect + deliver</text>
+<rect x="370" y="282" width="205" height="76" rx="12" fill="#F2EAFB" stroke="#927EB5"/><text x="472" y="313" text-anchor="middle" class="h">Support / operations</text><text x="472" y="337" text-anchor="middle" class="s">Resolve exceptions</text>
+<rect x="598" y="282" width="204" height="76" rx="12" fill="#FCE8E8" stroke="#C47B7B"/><text x="700" y="313" text-anchor="middle" class="h">Business owner</text><text x="700" y="337" text-anchor="middle" class="s">Viability + cost</text>
+<text x="587" y="404" text-anchor="middle" class="s">Include external providers and people affected by decisions</text>
+<path d="M830 285 H878" class="line"/>
+<rect x="888" y="145" width="255" height="92" rx="15" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/>
+<text x="1015" y="181" text-anchor="middle" class="h">Journey + use cases</text><text x="1015" y="208" text-anchor="middle" class="b">Actions, decisions, friction</text>
+<path d="M1015 237 V280" class="line"/>
+<rect x="888" y="290" width="255" height="92" rx="15" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/>
+<text x="1015" y="326" text-anchor="middle" class="h">System boundary</text><text x="1015" y="353" text-anchor="middle" class="b">Owned vs external dependencies</text>
+<path d="M1015 382 V425 H1015 V475" class="line"/>
+<rect x="585" y="475" width="558" height="112" rx="16" fill="#102A43"/>
+<text x="864" y="514" text-anchor="middle" style="font:700 19px Arial,sans-serif;fill:#fff">Testable outcome hypothesis</text>
+<text x="864" y="544" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#D0E5EF">User outcome + measure + guardrail</text>
+<text x="864" y="567" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#D0E5EF">Validate with evidence before committing to a solution</text>
+<rect x="55" y="475" width="485" height="112" rx="16" fill="#E8EDF2" stroke="#9DB3C6"/>
+<text x="297" y="512" text-anchor="middle" class="h">Discovery questions</text>
+<text x="297" y="541" text-anchor="middle" class="b">Who is affected? What fails today?</text>
+<text x="297" y="565" text-anchor="middle" class="b">How will we know it improved?</text>
+<path d="M285 237 V530 H547" class="line"/>
+<text x="600" y="660" text-anchor="middle" class="s">The diagram is a discovery sequence, not a mandatory waterfall process; revisit findings as evidence changes.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 12.1: Nodes, Networks and Partial Failure</title><desc id="d">A broken network path isolates some running nodes while others remain available.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
+<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 12 / LESSON 01</text>
+<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Nodes, Networks and Partial Failure</text>
+<rect x="365" y="245" width="230" height="110" rx="20" fill="#10243A" stroke="#10243A" stroke-width="2"/>
+<text x="480" y="290" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Node A</text>
+<text x="480" y="319" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#93D7D0">coordination / ownership</text>
+<line x1="480" y1="300" x2="480" y2="165" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="380" y="127" width="200" height="76" rx="16" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+<text x="480" y="171" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Node B</text>
+<line x1="480" y1="300" x2="730" y2="285" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="630" y="247" width="200" height="76" rx="16" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+<text x="730" y="291" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Network path</text>
+<line x1="480" y1="300" x2="620" y2="430" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="520" y="392" width="200" height="76" rx="16" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+<text x="620" y="436" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Node C</text>
+<line x1="480" y1="300" x2="340" y2="430" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="240" y="392" width="200" height="76" rx="16" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+<text x="340" y="436" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Partial partition</text>
+<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">A broken network path isolates some running nodes while others remain available.</text>
+</svg>

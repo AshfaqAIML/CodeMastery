@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc"><title id="title">A supervised-learning experiment moves from question to final evaluation</title><desc id="desc">The workflow defines the problem and labels, selects permitted features, splits data, compares models on validation and uses the final test only after choices are fixed.</desc><defs><style>.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs><rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">A supervised experiment has explicit stages</text>
+<rect x="55" y="120" width="185" height="85" rx="13" class="blue"/><text x="82" y="155" class="ink">Question</text><text x="82" y="185" class="small">Decision need</text>
+<path d="M240 162H275" class="line" marker-end="url(#arr)"/>
+<rect x="285" y="120" width="185" height="85" rx="13" class="amber"/><text x="310" y="155" class="ink">Target + features</text><text x="310" y="185" class="small">Valid labels, inputs</text>
+<path d="M470 162H505" class="line" marker-end="url(#arr)"/>
+<rect x="515" y="120" width="185" height="85" rx="13" class="panel"/><text x="552" y="155" class="ink">Split data</text><text x="540" y="185" class="small">Match future use</text>
+<path d="M700 162H735" class="line" marker-end="url(#arr)"/>
+<rect x="745" y="120" width="170" height="85" rx="13" class="green"/><text x="785" y="155" class="ink">Fit</text><text x="770" y="185" class="small">Training data</text>
+<path d="M830 205V270H710" class="line" marker-end="url(#arr)"/>
+<rect x="515" y="285" width="195" height="85" rx="13" class="amber"/><text x="548" y="320" class="ink">Validate</text><text x="545" y="350" class="small">Compare choices</text>
+<path d="M515 328H470" class="line" marker-end="url(#arr)"/>
+<rect x="285" y="285" width="185" height="85" rx="13" class="blue"/><text x="325" y="320" class="ink">Freeze</text><text x="315" y="350" class="small">Select approach</text>
+<path d="M285 328H240" class="line" marker-end="url(#arr)"/>
+<rect x="55" y="285" width="185" height="85" rx="13" class="green"/><text x="82" y="320" class="ink">Final test</text><text x="85" y="350" class="small">One final estimate</text>
+<text x="55" y="435" class="sub">Do not use final-test results to keep changing the model.</text>
+</svg>

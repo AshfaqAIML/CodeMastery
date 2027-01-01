@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Bootstrap samples and forest voting</title>
+<desc id="desc">A training dataset feeds three different bootstrap samples, each of which trains a separate decision tree. The three tree predictions then combine in a majority vote to produce one class prediction.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Bootstrap rows, train trees, combine votes</text>
+<rect x="40" y="155" width="170" height="120" rx="15" fill="#e9eef8" stroke="#64748b" stroke-width="2"/>
+<text x="125" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#263b5b">Training</text><text x="125" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#263b5b">rows</text>
+<g stroke="#64748b" stroke-width="2.5" fill="none"><path d="M210 215 H250 V115 H285"/><path d="M250 215 V245 H285"/><path d="M250 215 V375 H285"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="285" y="80" width="165" height="70" rx="12" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="367" y="109" font-size="17" fill="#173f66">Bootstrap A</text><text x="367" y="132" font-size="15" fill="#173f66">sample with repeats</text>
+<rect x="285" y="210" width="165" height="70" rx="12" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="367" y="239" font-size="17" fill="#173f66">Bootstrap B</text><text x="367" y="262" font-size="15" fill="#173f66">sample with repeats</text>
+<rect x="285" y="340" width="165" height="70" rx="12" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="367" y="369" font-size="17" fill="#173f66">Bootstrap C</text><text x="367" y="392" font-size="15" fill="#173f66">sample with repeats</text>
+</g>
+<g stroke="#64748b" stroke-width="2.5" fill="none"><path d="M450 115 H500"/><path d="M450 245 H500"/><path d="M450 375 H500"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="500" y="80" width="145" height="70" rx="12" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/><text x="572" y="122" font-size="21" fill="#6a4a11">Tree A</text>
+<rect x="500" y="210" width="145" height="70" rx="12" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/><text x="572" y="252" font-size="21" fill="#6a4a11">Tree B</text>
+<rect x="500" y="340" width="145" height="70" rx="12" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/><text x="572" y="382" font-size="21" fill="#6a4a11">Tree C</text>
+</g>
+<path d="M645 115 H690 V245 H725 M645 245 H725 M645 375 H690 V245" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<rect x="725" y="195" width="195" height="100" rx="15" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="822" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1e5d35">Majority vote</text><text x="822" y="265" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e5d35">Final class</text>
+</svg>

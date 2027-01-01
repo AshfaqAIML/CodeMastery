@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Least privilege permission matrix</title>
+<desc id="svg-desc">A matrix compares analyst, operator and owner permissions for reading customer data, reading orders, inserting orders, updating order status, changing order totals, deleting orders and creating tables.</desc>
+<rect width="1100" height="590" rx="24" fill="#f8fafc"/>
+<text x="550" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#102a43">The permission matrix exposes unnecessary access</text>
+<rect x="65" y="100" width="970" height="395" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="65" y="100" width="970" height="65" rx="15" fill="#e2e8f0"/>
+<g font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#102a43">
+<text x="100" y="140">Capability</text><text x="625" y="140" text-anchor="middle">Analyst</text><text x="790" y="140" text-anchor="middle">Operator</text><text x="950" y="140" text-anchor="middle">Owner</text>
+</g>
+<g stroke="#cbd5e1" stroke-width="1.5"><path d="M530 100 V495 M710 100 V495 M870 100 V495"/><path d="M65 165 H1035 M65 212 H1035 M65 259 H1035 M65 306 H1035 M65 353 H1035 M65 400 H1035 M65 447 H1035"/></g>
+<g font-family="Arial,sans-serif" font-size="17" fill="#334155">
+<text x="100" y="196">Read selected customer columns</text><text x="100" y="243">Read orders</text><text x="100" y="290">Insert orders</text><text x="100" y="337">Update order status</text><text x="100" y="384">Change order total</text><text x="100" y="431">Delete orders</text><text x="100" y="478">Create application tables</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+<g fill="#166534"><text x="625" y="196">YES</text><text x="625" y="243">YES</text><text x="625" y="290">NO</text><text x="625" y="337">NO</text><text x="625" y="384">NO</text><text x="625" y="431">NO</text><text x="625" y="478">NO</text></g>
+<g fill="#166534"><text x="790" y="196">NO</text><text x="790" y="243">YES</text><text x="790" y="290">YES</text><text x="790" y="337">YES</text><text x="790" y="384">NO</text><text x="790" y="431">NO</text><text x="790" y="478">NO</text></g>
+<g fill="#166534"><text x="950" y="196">YES</text><text x="950" y="243">YES</text><text x="950" y="290">YES</text><text x="950" y="337">YES</text><text x="950" y="384">YES</text><text x="950" y="431">YES</text><text x="950" y="478">YES</text></g>
+</g>
+<text x="550" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">YES means required for the defined lab role — not a universal production recommendation.</text>
+</svg>

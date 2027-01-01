@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Kernel similarity intuition</title>
+<desc id="desc">Two example points close together have a high similarity score, while two points farther apart have a lower similarity score. A kernel SVM uses these pairwise similarities to model a richer boundary.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">A kernel measures similarity between examples</text>
+<rect x="70" y="90" width="820" height="315" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(130 120)">
+<circle cx="110" cy="110" r="18" fill="#d9485f"/><circle cx="170" cy="145" r="18" fill="#3579b8"/>
+<path d="M110 110 L170 145" stroke="#334155" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="140" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#334155">Close pair</text>
+<rect x="55" y="230" width="170" height="50" rx="12" fill="#dff4e5"/>
+<text x="140" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#1e5d35">High similarity</text>
+</g>
+<g transform="translate(530 120)">
+<circle cx="35" cy="110" r="18" fill="#d9485f"/><circle cx="245" cy="145" r="18" fill="#3579b8"/>
+<path d="M35 110 L245 145" stroke="#334155" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="140" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#334155">Far pair</text>
+<rect x="55" y="230" width="170" height="50" rx="12" fill="#fff0d8"/>
+<text x="140" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#6a4a11">Low similarity</text>
+</g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Similarity is computed from the feature representation and chosen kernel.</text>
+</svg>

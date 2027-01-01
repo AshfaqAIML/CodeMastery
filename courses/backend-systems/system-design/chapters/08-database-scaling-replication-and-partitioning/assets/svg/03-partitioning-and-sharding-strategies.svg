@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Partitioning and sharding strategies</title>
+  <desc id="desc">The diagram contrasts partitions within one logical database table with shards distributed across separate database nodes. It shows range, hash and list partition keys, a shard map and a warning that a hot tenant key can concentrate activity even when hash placement distributes many other tenants.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="720" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="27" font-weight="700" fill="#172b4d">Partition the dataset; shard only when placement requires it</text>
+  <rect x="55" y="100" width="500" height="455" rx="20" fill="#fff" stroke="#54799b" stroke-width="2"/>
+  <text x="305" y="140" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#17365d">One logical database</text>
+  <rect x="105" y="175" width="400" height="65" rx="12" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="305" y="203" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Logical table: events</text>
+  <text x="305" y="225" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Application queries one table name</text>
+  <path d="M305 240 V275" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="90" y="285" width="135" height="85" rx="12" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="157" y="318" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#40316f">Range</text>
+  <text x="157" y="344" text-anchor="middle" font-family="Arial" font-size="13" fill="#40316f">month / date</text>
+  <rect x="238" y="285" width="135" height="85" rx="12" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="305" y="318" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#155944">Hash</text>
+  <text x="305" y="344" text-anchor="middle" font-family="Arial" font-size="13" fill="#155944">bucket number</text>
+  <rect x="386" y="285" width="135" height="85" rx="12" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="453" y="318" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#714b0f">List</text>
+  <text x="453" y="344" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">region / class</text>
+  <path d="M157 370 V405 M305 370 V405 M453 370 V405" stroke="#49627a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="90" y="412" width="430" height="90" rx="14" fill="#f2f5f9" stroke="#9aaec2" stroke-width="2"/>
+  <text x="305" y="446" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Physical table partitions</text>
+  <text x="305" y="472" text-anchor="middle" font-family="Arial" font-size="14" fill="#49627a">Pruning · retention · local indexes</text>
+  <text x="305" y="490" text-anchor="middle" font-family="Arial" font-size="12" fill="#49627a">Still one database node unless separately distributed</text>
+  <rect x="645" y="100" width="500" height="455" rx="20" fill="#fff" stroke="#36866c" stroke-width="2"/>
+  <text x="895" y="140" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#155944">Distributed shards</text>
+  <rect x="700" y="175" width="390" height="65" rx="12" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="895" y="203" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Shard key + shard map</text>
+  <text x="895" y="225" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Route by tenant_id or virtual bucket</text>
+  <path d="M895 240 V275" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="690" y="285" width="125" height="120" rx="12" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="752" y="323" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#17365d">Shard A</text>
+  <text x="752" y="352" text-anchor="middle" font-family="Arial" font-size="13" fill="#274663">Tenants 1–N</text>
+  <text x="752" y="378" text-anchor="middle" font-family="Arial" font-size="12" fill="#274663">Local records</text>
+  <rect x="832" y="285" width="125" height="120" rx="12" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="894" y="323" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#155944">Shard B</text>
+  <text x="894" y="352" text-anchor="middle" font-family="Arial" font-size="13" fill="#155944">Tenants N+1</text>
+  <text x="894" y="378" text-anchor="middle" font-family="Arial" font-size="12" fill="#155944">Local records</text>
+  <rect x="974" y="285" width="125" height="120" rx="12" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="1036" y="323" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#714b0f">Shard C</text>
+  <text x="1036" y="352" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">Tenants N+2</text>
+  <text x="1036" y="378" text-anchor="middle" font-family="Arial" font-size="12" fill="#714b0f">Local records</text>
+  <path d="M752 405 V430 H1036 V405 M894 405 V430" stroke="#49627a" stroke-width="2"/>
+  <rect x="700" y="445" width="390" height="62" rx="12" fill="#f9e3e2" stroke="#b65f5c" stroke-width="2"/>
+  <text x="895" y="471" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#7b302d">Hot tenant can still overload one shard</text>
+  <text x="895" y="491" text-anchor="middle" font-family="Arial" font-size="13" fill="#7b302d">Hash many keys ≠ split one hot key</text>
+  <rect x="90" y="590" width="1020" height="75" rx="14" fill="#17365d"/>
+  <text x="600" y="621" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#fff">Choose keys from observed access patterns</text>
+  <text x="600" y="647" text-anchor="middle" font-family="Arial" font-size="14" fill="#dce7f3">Preserve locality for common queries; quantify skew and cross-shard work before rollout.</text>
+</svg>

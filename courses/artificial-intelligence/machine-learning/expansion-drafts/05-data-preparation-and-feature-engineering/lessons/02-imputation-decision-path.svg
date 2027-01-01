@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">A decision path for handling missing features</title>
+  <desc id="desc">The missingness cause is investigated first, then learners choose recovery, imputation, an indicator, native missing support or exclusion based on evidence.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.arrow{fill:#64748b}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+  
+  <text x="48" y="58" class="ink">A deliberate missing-value decision</text>
+  <rect x="325" y="100" width="310" height="75" rx="15" class="accent"/>
+  <text x="365" y="145" class="ink">Value is missing</text>
+  <path d="M480 175V215" class="line" marker-end="url(#arrow)"/>
+  <rect x="285" y="225" width="390" height="75" rx="15" class="panel"/>
+  <text x="325" y="270" class="ink">Can the source value be recovered?</text>
+  <path d="M285 262H155V332" class="line" marker-end="url(#arrow)"/>
+  <path d="M675 262H805V332" class="line" marker-end="url(#arrow)"/>
+  <text x="170" y="245" class="small">YES</text><text x="760" y="245" class="small">NO</text>
+  <rect x="45" y="340" width="220" height="90" rx="14" class="green"/>
+  <text x="77" y="378" class="ink">Verify + correct</text><text x="77" y="405" class="small">Keep an audit trail</text>
+  <rect x="695" y="340" width="220" height="90" rx="14" class="amber"/>
+  <text x="730" y="378" class="ink">Choose a method</text><text x="730" y="405" class="small">Impute / flag / retain</text>
+  <text x="48" y="470" class="small">Any data-derived imputation rule is fitted using training data only.</text>
+
+</svg>

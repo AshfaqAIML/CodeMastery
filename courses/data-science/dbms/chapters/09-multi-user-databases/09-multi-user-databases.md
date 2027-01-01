@@ -106,6 +106,7 @@ Chapters 1–8.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
+ curriculum/dbms-22-chapters-visual-expansion
 **SVG:** `assets/svg/02-least-privilege-permission-matrix.svg` — A five-row permission matrix shows approved order reads and support-note updates, while payment-reference reads, invoice updates and schema changes are denied where required.
 
 ### Lesson 9.3 — Connection Handling
@@ -193,6 +194,16 @@ Build a three-role application access model, test it with separate login session
 ## Chapter Assessment
 
 Assess every lesson objective through concept checks, worked scenarios, practical execution and an explanation of the chosen design or operational trade-off.
+=======
+1. [Users, Roles and Grants](./lessons/01-users-roles-and-grants.md) — status: completed
+2. [Least Privilege in Practice](./lessons/02-least-privilege-in-practice.md) — status: completed
+3. [Connection Handling](./lessons/03-connection-handling.md) — status: planned
+4. [Auditing: Who Did What](./lessons/04-auditing-who-did-what.md) — status: planned
+
+## Practical Activities
+
+Lesson 1 introduces separate login identities, capability roles and an owner role. Lesson 2 applies least privilege through database, schema, table and column grants; tests allowed and denied actions with separate login identities; and distinguishes existing-object grants from default privileges for future objects. Lessons 3 and 4 will cover connection handling and auditing.
+ main
 
 ## Expected Competencies
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Outlier treatment options preserve different information</title><desc id="desc">Retain keeps the original extreme, clipping limits its magnitude, a transformation compresses scale, and correction requires verified source evidence.</desc>
+  <defs><style>
+  .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Treatment changes what the model is allowed to see</text>
+<text x="70" y="130" class="sub">Original observations</text>
+<line x1="80" y1="250" x2="880" y2="250" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="110" cy="250" r="8" fill="#3b82f6"/><circle cx="180" cy="241" r="8" fill="#3b82f6"/><circle cx="245" cy="232" r="8" fill="#3b82f6"/><circle cx="310" cy="250" r="8" fill="#3b82f6"/><circle cx="375" cy="241" r="8" fill="#3b82f6"/><circle cx="445" cy="232" r="8" fill="#3b82f6"/><circle cx="510" cy="250" r="8" fill="#3b82f6"/><circle cx="570" cy="241" r="8" fill="#3b82f6"/><circle cx="635" cy="232" r="8" fill="#3b82f6"/><circle cx="700" cy="250" r="8" fill="#d97706"/><circle cx="770" cy="250" r="8" fill="#d97706"/><circle cx="850" cy="250" r="8" fill="#d97706"/>
+<circle cx="915" cy="105" r="11" fill="#dc2626"/><text x="800" y="90" class="small">Extreme value</text>
+<path d="M80 320H880" stroke="#94a3b8" stroke-width="2"/>
+<rect x="80" y="345" width="185" height="55" rx="10" class="green"/><text x="110" y="380" class="sub">Retain</text>
+<rect x="290" y="345" width="185" height="55" rx="10" class="amber"/><text x="320" y="380" class="sub">Clip / cap</text>
+<rect x="500" y="345" width="185" height="55" rx="10" class="accent"/><text x="530" y="380" class="sub">Transform</text>
+<rect x="710" y="345" width="185" height="55" rx="10" class="red"/><text x="740" y="380" class="sub">Correct if verified</text>
+<text x="80" y="450" class="small">The appropriate treatment depends on meaning, task costs and model sensitivity.</text>
+</svg>

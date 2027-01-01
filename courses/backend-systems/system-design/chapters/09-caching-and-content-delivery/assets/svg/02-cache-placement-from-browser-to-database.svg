@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Cache placement from browser to database</title>
+  <desc id="desc">The upper route shows a public image served from browser cache, then CDN edge, then object storage origin on a miss. The lower route shows an API request using an application cache before database storage, where database buffer cache and operating-system page cache reduce physical reads. A warning marks private responses as unsafe for shared public caching.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="740" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#172b4d">Cache placement: closer layers serve more requests</text>
+  <text x="60" y="105" font-family="Arial" font-size="20" font-weight="700" fill="#17365d">Public image / asset path</text>
+  <rect x="55" y="130" width="245" height="100" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="177" y="168" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17365d">Browser cache</text>
+  <text x="177" y="198" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Private to user agent</text>
+  <rect x="365" y="130" width="245" height="100" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="487" y="168" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#155944">CDN edge</text>
+  <text x="487" y="198" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Shared public object</text>
+  <rect x="675" y="130" width="245" height="100" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="797" y="168" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#714b0f">Object storage</text>
+  <text x="797" y="198" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Origin on edge miss</text>
+  <rect x="985" y="130" width="160" height="100" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="1065" y="168" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Versioned</text>
+  <text x="1065" y="198" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">URL</text>
+  <path d="M300 180 H357 M610 180 H667 M920 180 H977" stroke="#49627a" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="55" y="265" width="1090" height="56" rx="12" fill="#f9e3e2" stroke="#b65f5c" stroke-width="2"/>
+  <text x="600" y="300" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#7b302d">Do not place user-specific responses in a shared public cache without an explicit, safe audience/key policy.</text>
+  <text x="60" y="385" font-family="Arial" font-size="20" font-weight="700" fill="#17365d">Database-backed API path</text>
+  <rect x="55" y="415" width="245" height="100" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="177" y="453" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17365d">Application</text>
+  <text x="177" y="483" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Build key / authorise</text>
+  <rect x="365" y="415" width="245" height="100" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="487" y="453" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#155944">Distributed cache</text>
+  <text x="487" y="483" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Shared across instances</text>
+  <rect x="675" y="415" width="245" height="100" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="797" y="453" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#40316f">Database</text>
+  <text x="797" y="483" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Buffer / index pages</text>
+  <rect x="985" y="415" width="160" height="100" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="1065" y="453" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#714b0f">OS page</text>
+  <text x="1065" y="483" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">cache / storage</text>
+  <path d="M300 465 H357 M610 465 H667 M920 465 H977" stroke="#49627a" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="55" y="565" width="330" height="92" rx="14" fill="#fff" stroke="#54799b" stroke-width="2"/>
+  <text x="220" y="600" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Browser / CDN</text>
+  <text x="220" y="627" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Network and origin reuse</text>
+  <rect x="435" y="565" width="330" height="92" rx="14" fill="#fff" stroke="#36866c" stroke-width="2"/>
+  <text x="600" y="600" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#155944">App cache</text>
+  <text x="600" y="627" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Avoid repeated application work</text>
+  <rect x="815" y="565" width="330" height="92" rx="14" fill="#fff" stroke="#7764aa" stroke-width="2"/>
+  <text x="980" y="600" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">DB / OS memory</text>
+  <text x="980" y="627" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Reduce physical storage reads</text>
+  <text x="600" y="704" text-anchor="middle" font-family="Arial" font-size="14" fill="#49627a">Choose each layer by audience, reuse scope, freshness, privacy and failure behavior.</text>
+</svg>

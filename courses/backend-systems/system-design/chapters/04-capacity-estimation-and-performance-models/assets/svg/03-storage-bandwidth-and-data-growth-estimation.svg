@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Storage, Bandwidth and Data-Growth Estimation</title>
+<desc id="desc">An object-ingestion pipeline multiplies daily uploads by object variants and retention to estimate logical storage, then adds separate metadata, replicas and backups. A second path multiplies views by average delivered bytes to estimate egress and network rate.</desc>
+<defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315B7D"/></marker><style>.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.t{font:700 27px Arial,sans-serif;fill:#fff}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.a{stroke:#315B7D;stroke-width:3;fill:none;marker-end:url(#a3)}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/><rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 04 / LESSON 03</text><text x="58" y="85" class="t">Storage, Bandwidth and Data-Growth Estimation</text>
+<text x="60" y="145" class="h">Storage path</text>
+<rect x="55" y="165" width="210" height="88" rx="14" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/><text x="160" y="200" text-anchor="middle" class="h">Items / day</text><text x="160" y="228" text-anchor="middle" class="b">Upload or event rate</text>
+<path d="M265 209 H300" class="a"/>
+<rect x="310" y="165" width="210" height="88" rx="14" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/><text x="415" y="200" text-anchor="middle" class="h">Bytes / item</text><text x="415" y="228" text-anchor="middle" class="b">Original + variants</text>
+<path d="M520 209 H555" class="a"/>
+<rect x="565" y="165" width="210" height="88" rx="14" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/><text x="670" y="200" text-anchor="middle" class="h">Retention</text><text x="670" y="228" text-anchor="middle" class="b">Days kept online</text>
+<path d="M775 209 H810" class="a"/>
+<rect x="820" y="165" width="325" height="88" rx="14" fill="#F2EAFB" stroke="#927EB5" stroke-width="2"/><text x="982" y="200" text-anchor="middle" class="h">Logical data volume</text><text x="982" y="228" text-anchor="middle" class="b">Daily growth × retention window</text>
+<path d="M982 253 V295" class="a"/>
+<rect x="180" y="310" width="840" height="88" rx="14" fill="#102A43"/>
+<text x="600" y="345" text-anchor="middle" style="font:700 18px Arial,sans-serif;fill:#fff">Physical capacity estimate</text>
+<text x="600" y="374" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#D0E5EF">Logical data + metadata/indexes + replicas + backup policy</text>
+<text x="60" y="455" class="h">Transfer path</text>
+<rect x="55" y="480" width="245" height="86" rx="14" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/><text x="177" y="515" text-anchor="middle" class="h">Views / downloads</text><text x="177" y="543" text-anchor="middle" class="b">Events per day</text>
+<path d="M300 523 H345" class="a"/>
+<rect x="355" y="480" width="245" height="86" rx="14" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/><text x="477" y="515" text-anchor="middle" class="h">Bytes / response</text><text x="477" y="543" text-anchor="middle" class="b">Actual delivered variant</text>
+<path d="M600 523 H645" class="a"/>
+<rect x="655" y="480" width="245" height="86" rx="14" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/><text x="777" y="515" text-anchor="middle" class="h">Egress / day</text><text x="777" y="543" text-anchor="middle" class="b">Downloads × bytes</text>
+<path d="M900 523 H945" class="a"/>
+<rect x="955" y="480" width="190" height="86" rx="14" fill="#FCE8E8" stroke="#C47B7B" stroke-width="2"/><text x="1050" y="515" text-anchor="middle" class="h">Mb/s</text><text x="1050" y="543" text-anchor="middle" class="b">Bytes × 8 ÷ time</text>
+<text x="600" y="660" text-anchor="middle" class="s">Keep storage capacity, backup capacity and network transfer as separate estimates.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Three sources of prediction error</title>
+<desc id="desc">Three panels illustrate bias as a consistently misplaced prediction curve, variance as several different fitted curves across samples, and irreducible noise as scattered outcomes around a stable underlying relationship.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Three different reasons predictions can be wrong</text>
+<g transform="translate(40 100)">
+<rect width="275" height="310" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="137" y="38" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1d4ed8">Bias</text>
+<path d="M40 245 H240 M55 265 V75" stroke="#64748b" stroke-width="1.5"/>
+<path d="M60 225 Q115 110 225 95" stroke="#0f766e" stroke-width="4" fill="none"/>
+<path d="M60 190 L225 150" stroke="#2563eb" stroke-width="4" fill="none"/>
+<text x="137" y="287" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Consistent misspecification</text>
+</g>
+<g transform="translate(342 100)">
+<rect width="275" height="310" rx="18" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="137" y="38" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#a16207">Variance</text>
+<path d="M40 245 H240 M55 265 V75" stroke="#64748b" stroke-width="1.5"/>
+<path d="M60 225 Q115 110 225 95" stroke="#0f766e" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path d="M60 220 Q105 160 145 165 T225 80" stroke="#d97706" stroke-width="3" fill="none"/>
+<path d="M60 240 Q105 115 145 130 T225 115" stroke="#ca8a04" stroke-width="3" fill="none"/>
+<path d="M60 200 Q110 95 150 185 T225 70" stroke="#a16207" stroke-width="3" fill="none"/>
+<text x="137" y="287" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Sample-sensitive fits</text>
+</g>
+<g transform="translate(644 100)">
+<rect width="275" height="310" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="137" y="38" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Noise</text>
+<path d="M40 245 H240 M55 265 V75" stroke="#64748b" stroke-width="1.5"/>
+<path d="M60 225 Q115 110 225 95" stroke="#0f766e" stroke-width="4" fill="none"/>
+<g fill="#16a34a">
+<circle cx="70" cy="220" r="5"/><circle cx="86" cy="190" r="5"/><circle cx="105" cy="180" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="138" cy="150" r="5"/><circle cx="151" cy="165" r="5"/><circle cx="169" cy="115" r="5"/><circle cx="190" cy="111" r="5"/><circle cx="210" cy="105" r="5"/><circle cx="225" cy="72" r="5"/>
+</g>
+<text x="137" y="287" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Outcomes vary around a pattern</text>
+</g>
+<text x="480" y="458" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">The same model can experience more than one source of error.</text>
+</svg>

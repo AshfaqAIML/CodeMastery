@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Map of ensemble learning families</title>
+<desc id="desc">Four branches of ensemble learning are shown: bagging with independent resampled learners, boosting with sequential learners, voting with a fixed combination rule, and stacking with a learned meta-model.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#172b4d">Four ways to combine learners</text>
+<rect x="355" y="78" width="250" height="70" rx="16" fill="#e9eef8" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#263b5b">Ensemble learning</text>
+<path d="M480 148 V185 M115 185 H845 M115 185 V220 M358 185 V220 M600 185 V220 M845 185 V220" stroke="#64748b" stroke-width="3" fill="none"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="35" y="220" width="160" height="150" rx="16" fill="#dceeff" stroke="#3579b8" stroke-width="2"/>
+<text x="115" y="258" font-size="21" font-weight="700" fill="#173f66">Bagging</text><text x="115" y="294" font-size="16" fill="#173f66">Resample rows</text><text x="115" y="320" font-size="16" fill="#173f66">Fit independently</text><text x="115" y="346" font-size="16" fill="#173f66">Vote / average</text>
+<rect x="278" y="220" width="160" height="150" rx="16" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="358" y="258" font-size="21" font-weight="700" fill="#6a4a11">Boosting</text><text x="358" y="294" font-size="16" fill="#6a4a11">Add learners</text><text x="358" y="320" font-size="16" fill="#6a4a11">Sequentially</text><text x="358" y="346" font-size="16" fill="#6a4a11">Reduce loss</text>
+<rect x="520" y="220" width="160" height="150" rx="16" fill="#e2f2e7" stroke="#368650" stroke-width="2"/>
+<text x="600" y="258" font-size="21" font-weight="700" fill="#1e5d35">Voting</text><text x="600" y="294" font-size="16" fill="#1e5d35">Different models</text><text x="600" y="320" font-size="16" fill="#1e5d35">Fixed combination</text><text x="600" y="346" font-size="16" fill="#1e5d35">Vote / average</text>
+<rect x="765" y="220" width="160" height="150" rx="16" fill="#f0e9ff" stroke="#8064b2" stroke-width="2"/>
+<text x="845" y="258" font-size="21" font-weight="700" fill="#533c7c">Stacking</text><text x="845" y="294" font-size="16" fill="#533c7c">Out-of-fold scores</text><text x="845" y="320" font-size="16" fill="#533c7c">Train meta-model</text><text x="845" y="346" font-size="16" fill="#533c7c">Learn combination</text>
+</g>
+<text x="480" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#475569">The training relationship and the combination rule distinguish the families.</text>
+</svg>

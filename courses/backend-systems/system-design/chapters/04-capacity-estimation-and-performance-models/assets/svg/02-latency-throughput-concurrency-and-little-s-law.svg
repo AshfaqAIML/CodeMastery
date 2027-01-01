@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Latency, Throughput, Concurrency and Little's Law</title>
+<desc id="desc">Requests arrive at a system, wait in a queue, receive service and depart. Little's Law links average in-flight work to arrival rate and average time in the defined system. A lower panel shows how rising latency increases in-flight population at fixed arrival rate.</desc>
+<defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315B7D"/></marker><style>.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.t{font:700 27px Arial,sans-serif;fill:#fff}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.a{stroke:#315B7D;stroke-width:3;fill:none;marker-end:url(#a2)}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/><rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 04 / LESSON 02</text><text x="58" y="85" class="t">Latency, Throughput, Concurrency and Little's Law</text>
+<rect x="55" y="165" width="200" height="105" rx="15" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/><text x="155" y="204" text-anchor="middle" class="h">Arrivals</text><text x="155" y="233" text-anchor="middle" class="b">Rate λ requests/s</text>
+<path d="M255 217 H305" class="a"/>
+<rect x="315" y="165" width="220" height="105" rx="15" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/><text x="425" y="204" text-anchor="middle" class="h">Queue</text><text x="425" y="233" text-anchor="middle" class="b">Waiting time Wq</text>
+<path d="M535 217 H585" class="a"/>
+<rect x="595" y="165" width="220" height="105" rx="15" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/><text x="705" y="204" text-anchor="middle" class="h">Service</text><text x="705" y="233" text-anchor="middle" class="b">Processing time</text>
+<path d="M815 217 H865" class="a"/>
+<rect x="875" y="165" width="270" height="105" rx="15" fill="#F2EAFB" stroke="#927EB5" stroke-width="2"/><text x="1010" y="204" text-anchor="middle" class="h">Completions</text><text x="1010" y="233" text-anchor="middle" class="b">Throughput X requests/s</text>
+<rect x="135" y="325" width="930" height="105" rx="18" fill="#102A43"/>
+<text x="600" y="365" text-anchor="middle" style="font:700 31px Arial,sans-serif;fill:#fff">L = λ × W</text>
+<text x="600" y="400" text-anchor="middle" style="font:15px Arial,sans-serif;fill:#D0E5EF">Average items in system = arrival rate × average time in system</text>
+<rect x="80" y="485" width="500" height="118" rx="15" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/>
+<text x="330" y="520" text-anchor="middle" class="h">Same arrival rate: 120 requests/s</text>
+<text x="330" y="555" text-anchor="middle" class="b">W = 0.8 s → L = 96</text>
+<text x="330" y="581" text-anchor="middle" class="b">W = 1.5 s → L = 180</text>
+<rect x="620" y="485" width="500" height="118" rx="15" fill="#FCE8E8" stroke="#C47B7B" stroke-width="2"/>
+<text x="870" y="520" text-anchor="middle" class="h">When arrivals exceed completions</text>
+<text x="870" y="555" text-anchor="middle" class="b">Queue grows; waiting time rises</text>
+<text x="870" y="581" text-anchor="middle" class="b">Bound, shed, defer or add capacity</text>
+<text x="600" y="660" text-anchor="middle" class="s">Use averages and consistent units for the same defined system boundary.</text>
+</svg>

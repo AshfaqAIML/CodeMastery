@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+<title id="title">Summation notation and average</title>
+<desc id="desc">Four values, 4, 6, 8 and 10, are added to get 28. Dividing by four gives an average of 7.</desc>
+<rect width="900" height="340" rx="24" fill="#f7f9fc"/>
+<text x="450" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">Summation means add the listed values</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="65" y="105" width="130" height="78" rx="14" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="130" y="153" font-size="30" font-weight="700" fill="#173f66">4</text>
+<rect x="225" y="105" width="130" height="78" rx="14" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="290" y="153" font-size="30" font-weight="700" fill="#173f66">6</text>
+<rect x="385" y="105" width="130" height="78" rx="14" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="450" y="153" font-size="30" font-weight="700" fill="#173f66">8</text>
+<rect x="545" y="105" width="130" height="78" rx="14" fill="#dceeff" stroke="#3579b8" stroke-width="2"/><text x="610" y="153" font-size="30" font-weight="700" fill="#173f66">10</text>
+<text x="130" y="215" font-size="19" fill="#42526e">x₁</text><text x="290" y="215" font-size="19" fill="#42526e">x₂</text><text x="450" y="215" font-size="19" fill="#42526e">x₃</text><text x="610" y="215" font-size="19" fill="#42526e">x₄</text>
+<path d="M690 144 H745" stroke="#5b6b82" stroke-width="3"/><path d="M733 132 L747 144 L733 156" stroke="#5b6b82" stroke-width="3" fill="none"/>
+<rect x="755" y="105" width="95" height="78" rx="14" fill="#dff4e5" stroke="#368650" stroke-width="2"/><text x="802" y="153" font-size="27" font-weight="700" fill="#1e5d35">28</text>
+<text x="450" y="285" font-size="23" font-weight="700" fill="#172b4d">Mean = total ÷ count = 28 ÷ 4 = 7</text>
+</g>
+</svg>

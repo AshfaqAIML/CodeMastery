@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Diversity and ensemble errors</title>
+<desc id="desc">Two panels compare highly correlated model errors, which repeat the same wrong predictions, with diverse errors, where different members make different mistakes and a combined vote can correct some of them.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Diversity matters because errors differ</text>
+<g transform="translate(50 90)">
+<rect width="410" height="320" rx="18" fill="#fff0f0" stroke="#d6a0a0"/>
+<text x="205" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#8b3030">Similar errors</text>
+<g font-family="Arial,sans-serif" font-size="17" fill="#334155">
+<text x="35" y="90">Model A</text><text x="35" y="145">Model B</text><text x="35" y="200">Model C</text><text x="35" y="255">Vote</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="16" text-anchor="middle">
+<rect x="145" y="65" width="215" height="35" rx="8" fill="#f4c7c7"/><text x="252" y="88" fill="#7a2929">Wrong</text>
+<rect x="145" y="120" width="215" height="35" rx="8" fill="#f4c7c7"/><text x="252" y="143" fill="#7a2929">Wrong</text>
+<rect x="145" y="175" width="215" height="35" rx="8" fill="#f4c7c7"/><text x="252" y="198" fill="#7a2929">Wrong</text>
+<rect x="145" y="230" width="215" height="35" rx="8" fill="#f4c7c7"/><text x="252" y="253" fill="#7a2929">Wrong</text>
+</g>
+<text x="205" y="295" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#7a2929">Combining repeats the mistake.</text>
+</g>
+<g transform="translate(500 90)">
+<rect width="410" height="320" rx="18" fill="#eef7f1" stroke="#9dc7aa"/>
+<text x="205" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#245b37">Different errors</text>
+<g font-family="Arial,sans-serif" font-size="17" fill="#334155">
+<text x="35" y="90">Model A</text><text x="35" y="145">Model B</text><text x="35" y="200">Model C</text><text x="35" y="255">Vote</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="16" text-anchor="middle">
+<rect x="145" y="65" width="215" height="35" rx="8" fill="#f4c7c7"/><text x="252" y="88" fill="#7a2929">Wrong</text>
+<rect x="145" y="120" width="215" height="35" rx="8" fill="#cde9d4"/><text x="252" y="143" fill="#245b37">Correct</text>
+<rect x="145" y="175" width="215" height="35" rx="8" fill="#cde9d4"/><text x="252" y="198" fill="#245b37">Correct</text>
+<rect x="145" y="230" width="215" height="35" rx="8" fill="#cde9d4"/><text x="252" y="253" fill="#245b37">Correct</text>
+</g>
+<text x="205" y="295" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#245b37">A majority can correct this example.</text>
+</g>
+<text x="480" y="456" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#64748b">Illustrative outcomes only; diversity does not guarantee a correct vote.</text>
+</svg>

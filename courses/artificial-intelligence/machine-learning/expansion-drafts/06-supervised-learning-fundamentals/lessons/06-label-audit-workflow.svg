@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc"><title id="title">Label auditing uses guidelines, independent review and adjudication</title><desc id="desc">A reliable label pipeline defines the categories, checks agreement independently, resolves ambiguity and versions the resulting labels.</desc><defs><style>.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs><rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Build a repeatable label-quality process</text>
+<rect x="40" y="175" width="155" height="115" rx="14" class="blue"/><text x="63" y="220" class="ink">Guideline</text><text x="60" y="255" class="sub">Define labels</text>
+<path d="M195 232H230" class="line" marker-end="url(#arr)"/>
+<rect x="240" y="175" width="155" height="115" rx="14" class="panel"/><text x="267" y="220" class="ink">Reviewers</text><text x="260" y="255" class="sub">Label samples</text>
+<path d="M395 232H430" class="line" marker-end="url(#arr)"/>
+<rect x="440" y="175" width="155" height="115" rx="14" class="amber"/><text x="470" y="220" class="ink">Compare</text><text x="460" y="255" class="sub">Find conflicts</text>
+<path d="M595 232H630" class="line" marker-end="url(#arr)"/>
+<rect x="640" y="175" width="155" height="115" rx="14" class="green"/><text x="666" y="220" class="ink">Adjudicate</text><text x="660" y="255" class="sub">Resolve cases</text>
+<path d="M795 232H825" class="line" marker-end="url(#arr)"/>
+<rect x="835" y="175" width="95" height="115" rx="14" class="blue"/><text x="847" y="220" class="ink">Version</text><text x="845" y="255" class="small">Labels</text>
+<path d="M715 290V360H320V300" class="line" marker-end="url(#arr)"/>
+<text x="400" y="390" class="small">Update the guideline and repeat a sample audit when patterns change.</text>
+<text x="48" y="455" class="sub">Preserve uncertain states; do not force reviewers to guess.</text>
+</svg>

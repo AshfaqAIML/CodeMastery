@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">API contract boundary</title><desc id="desc">Client requests cross a stable public API contract with resource paths, schemas, validation and authorization before reaching domain logic and replaceable storage implementation.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<rect x="30" y="45" width="220" height="105" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="140" y="85" text-anchor="middle" font-size="24" font-weight="bold" fill="#1e3a8a">Clients</text><text x="140" y="118" text-anchor="middle" font-size="17" fill="#1e3a8a">Web · Mobile · Partner</text>
+<path d="M250 98 H325" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="335" y="25" width="420" height="480" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><text x="545" y="65" text-anchor="middle" font-size="25" font-weight="bold" fill="#1e40af">Public API boundary</text>
+<rect x="375" y="95" width="340" height="75" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/><text x="545" y="126" text-anchor="middle" font-size="21" fill="#1e3a8a">Resources and paths</text><text x="545" y="151" text-anchor="middle" font-size="15" fill="#334155">/v1/projects/{id}/tasks</text>
+<path d="M545 170 V205" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="375" y="210" width="340" height="75" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/><text x="545" y="241" text-anchor="middle" font-size="21" fill="#1e3a8a">Schemas and semantics</text><text x="545" y="266" text-anchor="middle" font-size="15" fill="#334155">Fields · methods · responses</text>
+<path d="M545 285 V320" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="375" y="325" width="340" height="75" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/><text x="545" y="356" text-anchor="middle" font-size="21" fill="#1e3a8a">Validation and authorization</text><text x="545" y="381" text-anchor="middle" font-size="15" fill="#334155">Trust boundary · business rules</text>
+<path d="M755 365 H830" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="840" y="305" width="225" height="120" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="952" y="350" text-anchor="middle" font-size="22" fill="#14532d">Domain logic</text><text x="952" y="380" text-anchor="middle" font-size="16" fill="#14532d">Business operations</text>
+<path d="M952 425 V460" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/><rect x="840" y="465" width="225" height="70" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="952" y="507" text-anchor="middle" font-size="19" fill="#334155">Storage / services</text>
+<text x="545" y="465" text-anchor="middle" font-size="17" fill="#1e40af">Stable contract; internals may change</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">C4 architecture views shown as levels of zoom</title>
+<desc id="desc">Four levels of architecture detail are shown from left to right: system context, containers, components and code. Each has a distinct question. A note explains that deployment views are separate from logical structure and that C4 containers are not necessarily Docker containers.</desc>
+<rect width="1000" height="600" rx="24" fill="#F4F8FC"/>
+<rect x="28" y="24" width="944" height="64" rx="15" fill="#142A43"/>
+<text x="52" y="64" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Lesson 1.3 — Architecture diagrams have levels of zoom</text>
+<rect x="45" y="135" width="210" height="300" rx="18" fill="#E1F4EC" stroke="#65A58D" stroke-width="2"/>
+<text x="150" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#214B3C">1. CONTEXT</text>
+<text x="150" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#244B3C">People</text>
+<text x="150" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#244B3C">Your system</text>
+<text x="150" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#244B3C">External systems</text>
+<line x1="75" y1="337" x2="225" y2="337" stroke="#A8CDBC" stroke-width="2"/>
+<text x="150" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#214B3C">Who uses it?</text>
+<rect x="275" y="135" width="210" height="300" rx="18" fill="#E8F1FC" stroke="#5B83B0" stroke-width="2"/>
+<text x="380" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#24496F">2. CONTAINERS</text>
+<text x="380" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#24496F">Web application</text>
+<text x="380" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#24496F">Backend application</text>
+<text x="380" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#24496F">Data store</text>
+<line x1="305" y1="337" x2="455" y2="337" stroke="#B5CBE0" stroke-width="2"/>
+<text x="380" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#24496F">What major parts?</text>
+<rect x="505" y="135" width="210" height="300" rx="18" fill="#FFF0D8" stroke="#C49A55" stroke-width="2"/>
+<text x="610" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#694916">3. COMPONENTS</text>
+<text x="610" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#694916">Authentication</text>
+<text x="610" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#694916">Business rules</text>
+<text x="610" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#694916">Data access</text>
+<line x1="535" y1="337" x2="685" y2="337" stroke="#DCC8A5" stroke-width="2"/>
+<text x="610" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#694916">What is inside?</text>
+<rect x="735" y="135" width="220" height="300" rx="18" fill="#F2EAFB" stroke="#9A84B5" stroke-width="2"/>
+<text x="845" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#57416F">4. CODE</text>
+<text x="845" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#57416F">Classes</text>
+<text x="845" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#57416F">Interfaces</text>
+<text x="845" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#57416F">Functions</text>
+<line x1="765" y1="337" x2="925" y2="337" stroke="#CDBFDC" stroke-width="2"/>
+<text x="845" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#57416F">How implemented?</text>
+<path d="M255 285 H275 M485 285 H505 M715 285 H735" stroke="#55718A" stroke-width="3" fill="none"/>
+<text x="500" y="477" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#405E78">Zoom in only when more detail answers a real question.</text>
+<rect x="85" y="500" width="830" height="65" rx="13" fill="#FFFFFF" stroke="#B8C9D8" stroke-width="1.5"/>
+<text x="500" y="526" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#405E78">Deployment is a separate view: it shows where software runs.</text>
+<text x="500" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">A C4 container is an application or data store, not necessarily a Docker container.</text>
+</svg>

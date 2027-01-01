@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Primary replica replication and freshness-aware reads</title>
+  <desc id="desc">A primary database commits a transaction and records it in a write-ahead log. Log records travel to a replica, which applies them after a delay. A routing layer sends consistency-critical reads to the primary and routes eligible analytics reads to a replica only when its freshness policy is satisfied.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="720" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="27" font-weight="700" fill="#172b4d">Replication has a transfer path and a read policy</text>
+  <rect x="70" y="110" width="300" height="130" rx="16" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="220" y="148" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#17365d">Primary</text>
+  <text x="220" y="179" text-anchor="middle" font-family="Arial" font-size="15" fill="#274663">Accepts authoritative writes</text>
+  <text x="220" y="202" text-anchor="middle" font-family="Arial" font-size="15" fill="#274663">Commits transaction</text>
+  <rect x="440" y="110" width="300" height="130" rx="16" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="590" y="148" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#40316f">WAL / replication log</text>
+  <text x="590" y="179" text-anchor="middle" font-family="Arial" font-size="15" fill="#40316f">Ordered change records</text>
+  <text x="590" y="202" text-anchor="middle" font-family="Arial" font-size="15" fill="#40316f">Transfer and acknowledgement</text>
+  <rect x="810" y="110" width="320" height="130" rx="16" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="970" y="148" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#155944">Replica / standby</text>
+  <text x="970" y="179" text-anchor="middle" font-family="Arial" font-size="15" fill="#155944">Receives records</text>
+  <text x="970" y="202" text-anchor="middle" font-family="Arial" font-size="15" fill="#155944">Replays and exposes changes</text>
+  <path d="M370 175 H432" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M740 175 H802" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="435" y="275" width="330" height="90" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="600" y="308" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#714b0f">Replication lag</text>
+  <text x="600" y="334" text-anchor="middle" font-family="Arial" font-size="15" fill="#714b0f">Transfer delay + apply delay</text>
+  <text x="600" y="353" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">Commit does not imply replica visibility</text>
+  <path d="M970 240 V275 H765" fill="none" stroke="#49627a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="70" y="430" width="300" height="100" rx="14" fill="#fff" stroke="#54799b" stroke-width="2"/>
+  <text x="220" y="466" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17365d">Profile / checkout read</text>
+  <text x="220" y="493" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Requires session freshness</text>
+  <rect x="440" y="430" width="330" height="100" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="605" y="466" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#40316f">Consistency-aware router</text>
+  <text x="605" y="493" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Check lag / version / policy</text>
+  <rect x="840" y="395" width="290" height="75" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="985" y="426" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Primary route</text>
+  <text x="985" y="449" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Freshness-critical read</text>
+  <rect x="840" y="500" width="290" height="75" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="985" y="531" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#155944">Replica route</text>
+  <text x="985" y="554" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Eligible analytics / stale-tolerant</text>
+  <path d="M370 480 H432" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M770 460 H832" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M770 500 H800 V537 H832" fill="none" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="600" y="625" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#172b4d">Synchronous acknowledgement can reduce the commit gap</text>
+  <text x="600" y="654" text-anchor="middle" font-family="Arial" font-size="15" fill="#49627a">It adds latency and depends on configured standby acknowledgement level.</text>
+  <text x="600" y="684" text-anchor="middle" font-family="Arial" font-size="13" fill="#49627a">A replica is a copy, not an independent source of truth or a substitute for backup.</text>
+</svg>

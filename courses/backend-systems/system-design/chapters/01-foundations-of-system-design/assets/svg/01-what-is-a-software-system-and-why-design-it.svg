@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">TaskTracker system boundary and its environment</title>
+<desc id="desc">TaskTracker is inside a clearly marked system boundary. Individual users and team administrators interact from outside. The system depends on an external identity provider and email provider. Inside are the TaskTracker application, task data and reminder work.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#55718A"/></marker></defs>
+<rect width="1000" height="600" rx="24" fill="#F4F8FC"/>
+<rect x="28" y="24" width="944" height="64" rx="15" fill="#142A43"/>
+<text x="52" y="64" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Lesson 1.1 — Define the system boundary</text>
+<rect x="255" y="135" width="475" height="385" rx="22" fill="#EAF2FC" stroke="#557EAA" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="492" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#24496F">TASKTRACKER SYSTEM</text>
+<rect x="330" y="205" width="325" height="88" rx="15" fill="#FFFFFF" stroke="#5B83B0" stroke-width="2"/>
+<text x="492" y="241" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#142A43">TaskTracker application</text>
+<text x="492" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#52677B">Accepts requests and applies rules</text>
+<rect x="330" y="330" width="325" height="72" rx="15" fill="#DDF3E9" stroke="#69A58D" stroke-width="2"/>
+<text x="492" y="360" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#244B3C">Task data store</text>
+<text x="492" y="384" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#426A5C">Keeps committed task records</text>
+<rect x="330" y="430" width="325" height="62" rx="15" fill="#FFF0D8" stroke="#C49A55" stroke-width="2"/>
+<text x="492" y="457" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#694916">Reminder capability</text>
+<text x="492" y="479" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#80632D">Prepares reminder messages</text>
+<rect x="42" y="205" width="165" height="76" rx="14" fill="#E1F4EC" stroke="#65A58D" stroke-width="2"/>
+<text x="124" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#214B3C">Individual</text>
+<text x="124" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#214B3C">users</text>
+<rect x="42" y="355" width="165" height="76" rx="14" fill="#E1F4EC" stroke="#65A58D" stroke-width="2"/>
+<text x="124" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#214B3C">Team</text>
+<text x="124" y="410" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#214B3C">administrators</text>
+<rect x="790" y="205" width="170" height="76" rx="14" fill="#FCEEDB" stroke="#C49A55" stroke-width="2"/>
+<text x="875" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#694916">Identity</text>
+<text x="875" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#694916">provider</text>
+<rect x="790" y="355" width="170" height="76" rx="14" fill="#FCEEDB" stroke="#C49A55" stroke-width="2"/>
+<text x="875" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#694916">Email</text>
+<text x="875" y="410" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#694916">provider</text>
+<path d="M207 243 H255" stroke="#55718A" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M207 393 H255" stroke="#55718A" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M730 243 H790" stroke="#55718A" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M730 393 H790" stroke="#55718A" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="232" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#405E78">use</text>
+<text x="232" y="376" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#405E78">manage</text>
+<text x="760" y="225" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#405E78">verify</text>
+<text x="760" y="376" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#405E78">deliver</text>
+<text x="492" y="559" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#405E78">The boundary shows what we design; external dependencies remain visible.</text>
+</svg>

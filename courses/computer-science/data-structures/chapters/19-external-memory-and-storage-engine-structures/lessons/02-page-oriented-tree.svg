@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Page-oriented tree</title>
+<desc id="svg-desc">A page-oriented search tree stores multiple separators and child pointers inside each page. Each downward level requires a page visit, but fan-out makes the path shallow.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">One page read makes several comparisons useful</text>
+<rect x="350" y="88" width="260" height="92" rx="14" class="accent"/>
+<text x="480" y="119" text-anchor="middle" class="label">Root page</text>
+<text x="480" y="145" text-anchor="middle" class="small">[ 25 | 50 | 75 ]</text>
+<path d="M390 180 L160 264 M450 180 L370 264 M510 180 L590 264 M570 180 L800 264" class="line"/>
+<g>
+ <rect x="55" y="264" width="210" height="82" rx="12" class="node"/><text x="160" y="295" text-anchor="middle" class="label">Child page A</text><text x="160" y="320" text-anchor="middle" class="small">keys below 25</text>
+ <rect x="265" y="264" width="210" height="82" rx="12" class="node"/><text x="370" y="295" text-anchor="middle" class="label">Child page B</text><text x="370" y="320" text-anchor="middle" class="small">25 to 50</text>
+ <rect x="485" y="264" width="210" height="82" rx="12" class="node"/><text x="590" y="295" text-anchor="middle" class="label">Child page C</text><text x="590" y="320" text-anchor="middle" class="small">50 to 75</text>
+ <rect x="695" y="264" width="210" height="82" rx="12" class="node"/><text x="800" y="295" text-anchor="middle" class="label">Child page D</text><text x="800" y="320" text-anchor="middle" class="small">75 and above</text>
+</g>
+<rect x="100" y="390" width="760" height="70" rx="14" class="warm"/>
+<text x="480" y="419" text-anchor="middle" class="label">High fan-out reduces the number of page levels</text>
+<text x="480" y="442" text-anchor="middle" class="small">Search reads the root, chooses one child, and continues downward.</text>
+</svg>

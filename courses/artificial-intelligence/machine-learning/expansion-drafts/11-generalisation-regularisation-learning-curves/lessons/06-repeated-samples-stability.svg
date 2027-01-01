@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Repeated samples create multiple fitted models</title>
+<desc id="desc">One training pool is sampled into three different subsets. Each subset fits a separate model. All models predict the same anchor examples, and their predictions are compared for stability.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Test how much the training sample changes the result</text>
+<rect x="60" y="115" width="180" height="100" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="150" y="155" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#075985">Training pool</text>
+<text x="150" y="183" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Same source data</text>
+<path d="M240 165 H300 M300 165 V105 H350 M300 165 H350 M300 165 V225 H350" stroke="#475569" stroke-width="2" fill="none"/>
+<g>
+<rect x="350" y="75" width="170" height="65" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="435" y="115" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#166534">Sample A → fit A</text>
+<rect x="350" y="165" width="170" height="65" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="435" y="205" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#92400e">Sample B → fit B</text>
+<rect x="350" y="255" width="170" height="65" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="435" y="295" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#5b21b6">Sample C → fit C</text>
+</g>
+<path d="M520 108 H625 M520 198 H625 M520 288 H625" stroke="#475569" stroke-width="2"/>
+<path d="M613 96 L625 108 L613 120 M613 186 L625 198 L613 210 M613 276 L625 288 L613 300" stroke="#475569" stroke-width="2" fill="none"/>
+<rect x="625" y="145" width="245" height="130" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="747" y="185" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#334155">Same anchor examples</text>
+<text x="747" y="215" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Predictions from A, B and C</text>
+<text x="747" y="240" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">are compared side by side</text>
+<path d="M747 275 V350" stroke="#475569" stroke-width="2"/>
+<rect x="560" y="350" width="375" height="75" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="747" y="382" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#166534">Prediction spread</text>
+<text x="747" y="406" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Small spread = more stable on these anchors</text>
+<text x="480" y="468" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Keep the comparison inputs fixed; vary only the training sample as planned.</text>
+</svg>

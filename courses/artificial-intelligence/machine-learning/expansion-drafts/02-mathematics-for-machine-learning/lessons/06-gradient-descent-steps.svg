@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+<title id="title">Gradient descent steps on a loss curve</title>
+<desc id="desc">A bowl-shaped loss curve has its minimum at parameter w equals 3. Iterative points start at w equals 1 and move through 1.4 and 1.72 towards the minimum, with arrows showing decreasing loss.</desc>
+<rect width="900" height="410" rx="22" fill="#fbfcfe"/>
+<text x="450" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172b4d">Take steps opposite the gradient</text>
+<g stroke="#d8e0ea" stroke-width="1"><path d="M110 90 V335 M190 90 V335 M270 90 V335 M350 90 V335 M430 90 V335 M510 90 V335 M590 90 V335 M670 90 V335 M750 90 V335"/><path d="M110 335 H790 M110 285 H790 M110 235 H790 M110 185 H790 M110 135 H790"/></g>
+<path d="M110 335 H805 M793 323 L805 335 L793 347" fill="none" stroke="#344563" stroke-width="3"/>
+<path d="M150 125 Q450 470 750 125" stroke="#2776b8" stroke-width="5" fill="none"/>
+<circle cx="230" cy="210" r="9" fill="#bc5b36"/><circle cx="310" cy="270" r="8" fill="#c58b2b"/><circle cx="374" cy="297" r="8" fill="#368650"/><circle cx="450" cy="310" r="9" fill="#1e5d35"/>
+<path d="M239 219 L297 260 M320 277 L362 291 M385 301 L435 307" stroke="#5b6b82" stroke-width="3" fill="none"/>
+<g font-family="Arial,sans-serif" font-size="16" fill="#42526e"><text x="200" y="190">w = 1</text><text x="286" y="250">1.4</text><text x="357" y="276">1.72</text><text x="465" y="315">minimum w = 3</text><text x="780" y="365">parameter w</text><text x="120" y="83">Loss</text></g>
+<text x="450" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#42526e">Each successful step moves towards lower loss (illustrative, not to scale).</text>
+</svg>

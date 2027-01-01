@@ -88,7 +88,7 @@ const chapterDirs = existsSync(CHAPTERS)
       .sort()
   : []
 
-if (chapterDirs.length !== 14) issues.push("Expected 14 chapter folders; found " + chapterDirs.length)
+if (chapterDirs.length !== 20) issues.push("Expected 20 authored chapter folders; found " + chapterDirs.length)
 
 for (let chapterIndex = 0; chapterIndex < chapterDirs.length; chapterIndex++) {
   const dirName = chapterDirs[chapterIndex]
@@ -186,17 +186,21 @@ for (let chapterIndex = 0; chapterIndex < chapterDirs.length; chapterIndex++) {
   }
 }
 
-if (lessonCount !== 59) issues.push("Expected 59 lesson files; found " + lessonCount)
+if (lessonCount !== 89) issues.push("Expected 89 lesson files; found " + lessonCount)
 if (publishedCount !== 4) issues.push("Expected 4 preserved published lessons; found " + publishedCount)
-if (completedCount !== 55) issues.push("Expected 55 completed manuscripts; found " + completedCount)
-if (seenLessonIds.size !== 59) issues.push("Expected 59 unique lesson IDs; found " + seenLessonIds.size)
+if (completedCount !== 85) issues.push("Expected 85 completed manuscripts; found " + completedCount)
+if (seenLessonIds.size !== 89) issues.push("Expected 89 unique lesson IDs; found " + seenLessonIds.size)
+
+const outlinePath = resolve(COURSE, "chapter_outline.md")
+const outline = existsSync(outlinePath) ? readFileSync(outlinePath, "utf8") : ""
+if ((outline.match(/^### Chapter [0-9]+ —/gm) || []).length !== 20) issues.push("Curriculum outline must contain exactly 20 chapters")
 
 const seedPath = resolve(ROOT, "content/computer-science/data-structures/seed.ts")
 const configPath = resolve(ROOT, "content/computer-science/data-structures/course.json")
 const seed = existsSync(seedPath) ? readFileSync(seedPath, "utf8") : ""
 if (!seed) issues.push("Missing Data Structures publication seed")
-if ((seed.match(/"slug": "chapter-\d{2}"/g) || []).length !== 14) issues.push("Publication seed does not declare 14 chapter modules")
-if ((seed.match(/"sourcePath":/g) || []).length !== 55) issues.push("Publication seed must map 55 canonical lesson sources")
+if ((seed.match(/"slug": "chapter-\d{2}"/g) || []).length !== 20) issues.push("Publication seed does not declare 20 chapter modules")
+if ((seed.match(/"sourcePath":/g) || []).length !== 85) issues.push("Publication seed must map 85 canonical lesson sources")
 if ((seed.match(/"legacySlug":/g) || []).length !== 4) issues.push("Publication seed must preserve the four legacy tutorial slugs")
 const sourcePaths = [...seed.matchAll(/"sourcePath":\s*"([^"]+)"/g)].map((m) => m[1])
 for (const sourcePath of sourcePaths) {
@@ -221,7 +225,8 @@ if (belowGuideline.length) {
 
 console.log("Data Structures content audit")
 console.log({
-  chapters: chapterDirs.length,
+  authoredChapters: chapterDirs.length,
+  plannedCurriculumChapters: (outline.match(/^### Chapter [0-9]+ —/gm) || []).length,
   lessons: lessonCount,
   publishedLessons: publishedCount,
   completedManuscripts: completedCount,
@@ -238,5 +243,5 @@ if (issues.length) {
   for (const issue of issues) console.error("FAIL:", issue)
   process.exitCode = 1
 } else {
-  console.log("PASS: 14 chapters, 59 lessons, publication seed and local assets are consistent.")
+  console.log("PASS: 20 authored chapters, 89 lessons, publication seed and local assets are consistent.")
 }

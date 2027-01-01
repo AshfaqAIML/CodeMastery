@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">L1 and L2 penalties apply different geometric constraints to coefficients</title><desc id="desc">L1 regularisation has diamond-shaped penalty contours that can meet axes and create zero coefficients; L2 uses circular contours and typically shrinks coefficients smoothly.</desc>
+<defs><style>
+.bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.blue{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="22"/>
+<text x="48" y="58" class="ink">Different penalties, different coefficient behaviour</text>
+<rect x="45" y="115" width="275" height="300" rx="18" class="panel"/>
+<text x="75" y="160" class="ink">L1 — Lasso</text>
+<path d="M180 210 L270 300 L180 390 L90 300 Z" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+<line x1="180" y1="195" x2="180" y2="400" stroke="#94a3b8" stroke-width="2"/>
+<line x1="75" y1="300" x2="285" y2="300" stroke="#94a3b8" stroke-width="2"/>
+<text x="75" y="445" class="small">May set some coefficients to zero</text>
+<rect x="345" y="115" width="275" height="300" rx="18" class="panel"/>
+<text x="375" y="160" class="ink">L2 — Ridge</text>
+<circle cx="480" cy="300" r="105" fill="#dbeafe" stroke="#3b82f6" stroke-width="4"/>
+<line x1="480" y1="195" x2="480" y2="405" stroke="#94a3b8" stroke-width="2"/>
+<line x1="375" y1="300" x2="585" y2="300" stroke="#94a3b8" stroke-width="2"/>
+<text x="375" y="445" class="small">Shrinks coefficients toward zero</text>
+<rect x="645" y="115" width="270" height="300" rx="18" class="panel"/>
+<text x="675" y="160" class="ink">Elastic Net</text>
+<path d="M780 205 L865 300 L780 395 L695 300 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+<circle cx="780" cy="300" r="70" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="675" y="445" class="small">Combines L1 and L2 penalties</text>
+</svg>

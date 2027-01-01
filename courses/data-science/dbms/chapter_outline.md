@@ -1,6 +1,10 @@
 # DBMS — Chapter Outline
 
+ curriculum/dbms-22-chapters-visual-expansion
 > Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 41 completed manuscripts; 46 planned).
+=======
+> Course ID `DBMS` · domain `data-science` · 12 chapters · 47 lessons (3 published; 32 completed manuscripts; 12 planned).
+ main
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -272,6 +276,7 @@ Learners who complete the course will be able to:
 - **Difficulty / estimated time:** intermediate; 210 minutes.
 - **Purpose:** Operate a shared database safely by separating identities, capabilities and ownership, controlling connection use, and creating an evidence trail for important changes.
 - **Learning objectives:**
+ curriculum/dbms-22-chapters-visual-expansion
 - Create role groups that match application responsibilities rather than granting broad access.
 - Prove least-privilege access with positive and negative permission tests.
 - Explain how connection limits and pooling affect availability and transaction behaviour.
@@ -431,6 +436,22 @@ Learners who complete the course will be able to:
 | Least Privilege in Practice | 02-least-privilege-permission-matrix.svg | A role-to-action matrix distinguishes permitted support and reporting operations from prohibited access to payment data and schema changes. |
 | Connection Handling | 03-connection-pool-request-flow.svg | Requests wait for a limited set of connections; a checked-out connection runs a short transaction and returns to the pool. |
 | Auditing: Who Did What | 04-audit-event-lifecycle.svg | A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy. |
+=======
+  - Design access with roles and grant exactly what each job needs.
+  - Restrict tables, columns and operations and verify with real logins.
+  - Explain pools and limits and what happens when connections run out.
+  - Turn on and read audit logging that stands up to review.
+- **Concepts:** users and roles; least privilege; connection handling; auditing.
+- **Lessons:**
+  - 1. Users, Roles and Grants *(completed)*
+  - 2. Least Privilege in Practice *(completed)*
+  - 3. Connection Handling *(planned)*
+  - 4. Auditing: Who Did What *(planned)*
+- **Practical work:** Learners design a multi-role application, enforce least-privilege access at database, schema, table and column levels, configure carefully scoped defaults for future objects, and verify allowed and denied operations through real login identities.
+- **Assessment:** chapter knowledge check re-verifies every lesson objective; the final chapter runs the consolidated course assessment.
+- **Dependencies:** Chapter 8 (Reliability: Logging, Recovery, Replication)
+- **Expected competencies:** Can you distinguish login identities, group-style roles, role membership, object privileges and ownership, then design a clear role-based access model?
+ main
 
 ### Chapter 10 — Modern Database Families
 
@@ -765,7 +786,42 @@ Learners who complete the course will be able to:
 
 #### Lesson 12.1 — The Three-Schema Architecture
 
+ curriculum/dbms-22-chapters-visual-expansion
 **Summary:** Explain external, conceptual and internal schemas and how mappings separate application views from stored representation.
+=======
+```text
+START
+  ↓ 1. What a DBMS Is
+  ↓ 2. How Databases Store Data
+  ↓ 3. Relational Modelling
+  ↓ 4. Normalisation, Properly
+  ↓ 5. How Queries Execute
+  ↓ 6. Indexing, Properly
+  ↓ 7. Transactions and Isolation
+  ↓ 8. Reliability: Logging, Recovery, Replication
+  ↓ 9. Multi-User Databases
+  ↓ 10. Modern Database Families
+  ↓ 11. Capstone Project
+  ↓ 12. Final Assessment and Next Steps
+END (consolidated assessment)
+```
+
+## Practical Work
+
+Every chapter carries hands-on work (recorded in its chapter file):
+- Chapter 1: Learners attempt a multi-user update on a shared CSV and record the corruption, then repeat it on a real database.
+- Chapter 2: Learners compute how many rows fit on a page for a fixed schema and predict read counts for a scan.
+- Chapter 3: Learners model a real business brief (a clinic, a store, a school) and defend every table and key.
+- Chapter 4: Learners normalise a messy table through the forms step by step, then justify one deliberate denormalisation.
+- Chapter 5: Learners read real EXPLAIN output for five queries and predict which is slowest before timing them.
+- Chapter 6: Learners design indexes for a real query workload, then measure the write slowdown they introduced.
+- Chapter 7: Learners use two concurrent sessions to attempt a dirty read and reproduce non-repeatable reads, phantom reads, and a serialization anomaly; they compare PostgreSQL's isolation-level protections.
+- Chapter 8: Learners crash a database mid-transaction and watch the recovery replay, then restore a backup for real.
+- Chapter 9: Learners design a multi-role application, enforce least-privilege access, verify permissions through real logins, manage connection pools and examine audit records.
+- Chapter 10: Learners choose a database for four realistic scenarios and defend each choice against the obvious alternative.
+- Chapter 11: Learners deliver a working database with a workload-tuned index set and a written design defence.
+- Chapter 12: Learners complete the consolidated assessment and grade it against written answer guidance.
+ main
 
 **Objectives:**
 - Explain the three-schema architecture using correct terminology and a plain-language example.

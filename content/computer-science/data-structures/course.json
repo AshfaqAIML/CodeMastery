@@ -3,7 +3,7 @@
     "slug": "data-structures",
     "name": "Data Structures",
     "tagline": "How data is organised — the heart of computer science.",
-    "description": "A complete beginner-to-advanced course covering arrays, linked lists, stacks, queues, hash tables, recursion, trees, binary search trees, balancing, heaps, priority queues, graphs, tries, probabilistic structures, disjoint sets and practical implementation. Includes 14 chapters and 59 lessons with exercises, diagrams, assessment and a build-from-scratch capstone.",
+    "description": "A beginner-to-advanced programme with a 14-chapter core track and a six-chapter advanced extension covering arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, range-query structures, advanced string indexes, spatial structures, persistence, storage engines and concurrency. The full curriculum contains 20 chapters and 89 planned lessons; 16 chapters and 69 lesson manuscripts are currently authored.",
     "icon": "Layers",
     "color": "oklch(0.7 0.13 200)",
     "category": "Data",

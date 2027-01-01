@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Compaction merge</title>
+<desc id="svg-desc">Compaction merges sorted inputs into one sorted output, retaining the newest visible value for duplicate keys and discarding obsolete values or tombstones only when safe.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">Merge by key; keep the newest visible version</text>
+<rect x="80" y="110" width="340" height="82" rx="12" class="node"/>
+<text x="250" y="143" text-anchor="middle" class="label">Older SSTable</text><text x="250" y="170" text-anchor="middle" class="small">A:1 · B:old · D:4 · F:6</text>
+<rect x="540" y="110" width="340" height="82" rx="12" class="warm"/>
+<text x="710" y="143" text-anchor="middle" class="label">Newer SSTable</text><text x="710" y="170" text-anchor="middle" class="small">B:new · C:3 · D:delete · E:5</text>
+<path d="M250 192 L420 258 M710 192 L540 258" class="line"/>
+<rect x="310" y="258" width="340" height="74" rx="12" class="accent"/>
+<text x="480" y="290" text-anchor="middle" class="label">Sorted merge</text><text x="480" y="315" text-anchor="middle" class="small">compare keys and version order</text>
+<path d="M480 332 L480 374" class="line"/>
+<rect x="130" y="374" width="700" height="84" rx="12" class="node"/>
+<text x="480" y="405" text-anchor="middle" class="label">Output SSTable</text>
+<text x="480" y="432" text-anchor="middle" class="small">A:1 · B:new · C:3 · E:5 · F:6</text>
+<text x="480" y="492" text-anchor="middle" class="tiny">D's tombstone is removable only when older D values cannot reappear.</text>
+</svg>

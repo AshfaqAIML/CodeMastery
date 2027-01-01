@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Workload to index selection map</title>
+<desc id="svg-desc">Decision map showing B+ tree as a strong baseline for point lookups and ordered ranges, LSM for sustained write-heavy ingestion, scans or columnar designs for broad analytics, and hybrid designs for mixed workloads.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">Start with the dominant access pattern</text>
+<rect x="315" y="90" width="330" height="68" rx="14" class="accent"/><text x="480" y="119" text-anchor="middle" class="label">Describe the workload</text><text x="480" y="142" text-anchor="middle" class="small">reads · writes · ranges · latency · size</text>
+<path d="M480 158 L480 197 M480 197 L175 247 M480 197 L480 247 M480 197 L785 247" class="line"/>
+<rect x="55" y="247" width="240" height="124" rx="14" class="node"/><text x="175" y="282" text-anchor="middle" class="label">Point + ordered</text><text x="175" y="307" text-anchor="middle" class="label">range reads</text><text x="175" y="343" text-anchor="middle" class="small">Test a B+ tree</text>
+<rect x="360" y="247" width="240" height="124" rx="14" class="warm"/><text x="480" y="282" text-anchor="middle" class="label">Write-heavy</text><text x="480" y="307" text-anchor="middle" class="label">ingestion</text><text x="480" y="343" text-anchor="middle" class="small">Test an LSM tree</text>
+<rect x="665" y="247" width="240" height="124" rx="14" class="muted"/><text x="785" y="282" text-anchor="middle" class="label">Broad scans /</text><text x="785" y="307" text-anchor="middle" class="label">analytics</text><text x="785" y="343" text-anchor="middle" class="small">Test scans / columnar</text>
+<path d="M175 371 L175 413 L480 413 M480 371 L480 413 M785 371 L785 413 L480 413 L480 438" class="plain" stroke-dasharray="6 6"/>
+<rect x="300" y="438" width="360" height="55" rx="12" class="accent"/><text x="480" y="472" text-anchor="middle" class="label">Benchmark steady state; consider hybrid</text>
+</svg>

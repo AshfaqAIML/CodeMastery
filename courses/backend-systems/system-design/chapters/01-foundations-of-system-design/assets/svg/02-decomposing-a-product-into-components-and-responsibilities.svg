@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">College registration system decomposed into components</title>
+<desc id="desc">A college registration product is decomposed into five logical responsibilities: identity, course catalogue, enrolment, payment and notifications. Each responsibility has a distinct area of ownership. The diagram does not imply that each component requires its own server.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#55718A"/></marker></defs>
+<rect width="1000" height="600" rx="24" fill="#F4F8FC"/>
+<rect x="28" y="24" width="944" height="64" rx="15" fill="#142A43"/>
+<text x="52" y="64" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Lesson 1.2 — Decompose by responsibility</text>
+<rect x="42" y="120" width="916" height="390" rx="22" fill="#EAF2FC" stroke="#557EAA" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="500" y="154" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24496F">COLLEGE REGISTRATION PRODUCT</text>
+<rect x="70" y="195" width="160" height="220" rx="17" fill="#FFFFFF" stroke="#65A58D" stroke-width="2"/>
+<text x="150" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#244B3C">Identity</text>
+<text x="150" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">Verifies who</text>
+<text x="150" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">is signed in</text>
+<line x1="92" y1="329" x2="208" y2="329" stroke="#BDD0C5" stroke-width="2"/>
+<text x="150" y="359" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#244B3C">Owns</text>
+<text x="150" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#405E78">identity rules</text>
+<rect x="250" y="195" width="160" height="220" rx="17" fill="#FFFFFF" stroke="#5B83B0" stroke-width="2"/>
+<text x="330" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24496F">Catalogue</text>
+<text x="330" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">Publishes course</text>
+<text x="330" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">information</text>
+<line x1="272" y1="329" x2="388" y2="329" stroke="#BDD0C5" stroke-width="2"/>
+<text x="330" y="359" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#24496F">Owns</text>
+<text x="330" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#405E78">course details</text>
+<rect x="430" y="180" width="160" height="250" rx="17" fill="#DDF3E9" stroke="#65A58D" stroke-width="3"/>
+<text x="510" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#214B3C">Enrolment</text>
+<text x="510" y="268" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">Checks eligibility</text>
+<text x="510" y="291" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">and seat rules</text>
+<line x1="452" y1="325" x2="568" y2="325" stroke="#A8CDBC" stroke-width="2"/>
+<text x="510" y="357" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#214B3C">Owns</text>
+<text x="510" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#405E78">enrolment state</text>
+<rect x="610" y="195" width="160" height="220" rx="17" fill="#FFFFFF" stroke="#C49A55" stroke-width="2"/>
+<text x="690" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#694916">Payment</text>
+<text x="690" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">Coordinates fee</text>
+<text x="690" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#405E78">authorisation</text>
+<line x1="632" y1="329" x2="748" y2="329" stroke="#DCC8A5" stroke-width="2"/>
+<text x="690" y="359" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#694916">Owns</text>
+<text x="690" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#405E78">payment status</text>
+<rect x="790" y="195" width="140" height="220" rx="17" fill="#FFFFFF" stroke="#9A84B5" stroke-width="2"/>
+<text x="860" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#57416F">Notification</text>
+<text x="860" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Delivers approved</text>
+<text x="860" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">messages</text>
+<line x1="808" y1="329" x2="912" y2="329" stroke="#CDBFDC" stroke-width="2"/>
+<text x="860" y="359" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#57416F">Owns</text>
+<text x="860" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#405E78">delivery state</text>
+<path d="M230 302 H250 M410 302 H430 M590 302 H610 M770 302 H790" stroke="#55718A" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="500" y="468" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#405E78">Logical responsibilities — not five mandatory separate servers</text>
+<text x="500" y="544" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#405E78">Choose boundaries by purpose, rules, ownership and change—not by nouns alone.</text>
+</svg>

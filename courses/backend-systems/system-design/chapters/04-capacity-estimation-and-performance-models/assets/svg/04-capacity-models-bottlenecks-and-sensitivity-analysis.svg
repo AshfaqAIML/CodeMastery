@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Capacity Models, Bottlenecks and Sensitivity Analysis</title>
+<desc id="desc">A capacity review compares projected demand with measured safe capacity for application instances, cache, database and network. A sensitivity branch shows that reduced cache hit rate increases database query demand and can move the bottleneck.</desc>
+<defs><style>.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.t{font:700 27px Arial,sans-serif;fill:#fff}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/><rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 04 / LESSON 04</text><text x="58" y="85" class="t">Capacity Models, Bottlenecks and Sensitivity Analysis</text>
+<text x="60" y="145" class="h">Example: projected search demand = 1,500 requests/second</text>
+<rect x="55" y="170" width="1090" height="64" rx="12" fill="#E8EDF2"/>
+<text x="95" y="209" class="h">Component</text><text x="430" y="209" text-anchor="middle" class="h">Demand</text><text x="690" y="209" text-anchor="middle" class="h">Safe capacity</text><text x="960" y="209" text-anchor="middle" class="h">Utilisation</text>
+<line x1="55" y1="246" x2="1145" y2="246" stroke="#D3DDE6"/>
+<text x="95" y="282" class="b">Application fleet</text><text x="430" y="282" text-anchor="middle" class="b">1,500 RPS</text><text x="690" y="282" text-anchor="middle" class="b">2,400 RPS</text><rect x="885" y="264" width="200" height="24" rx="8" fill="#E2E8ED"/><rect x="885" y="264" width="125" height="24" rx="8" fill="#6AA997"/><text x="1100" y="282" class="s">62.5%</text>
+<text x="95" y="336" class="b">Cache tier</text><text x="430" y="336" text-anchor="middle" class="b">1,500 ops/s</text><text x="690" y="336" text-anchor="middle" class="b">2,000 ops/s</text><rect x="885" y="318" width="200" height="24" rx="8" fill="#E2E8ED"/><rect x="885" y="318" width="150" height="24" rx="8" fill="#C39A5F"/><text x="1100" y="336" class="s">75%</text>
+<text x="95" y="390" class="b">Search database</text><text x="430" y="390" text-anchor="middle" class="b">300 QPS</text><text x="690" y="390" text-anchor="middle" class="b">500 QPS</text><rect x="885" y="372" width="200" height="24" rx="8" fill="#E2E8ED"/><rect x="885" y="372" width="120" height="24" rx="8" fill="#6AA997"/><text x="1100" y="390" class="s">60%</text>
+<text x="95" y="444" class="b">Network egress</text><text x="430" y="444" text-anchor="middle" class="b">480 Mb/s</text><text x="690" y="444" text-anchor="middle" class="b">1,200 Mb/s</text><rect x="885" y="426" width="200" height="24" rx="8" fill="#E2E8ED"/><rect x="885" y="426" width="80" height="24" rx="8" fill="#6AA997"/><text x="1100" y="444" class="s">40%</text>
+<rect x="55" y="490" width="500" height="125" rx="15" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/>
+<text x="305" y="526" text-anchor="middle" class="h">Base case</text><text x="305" y="556" text-anchor="middle" class="b">Cache hit 80% → DB misses 300 QPS</text><text x="305" y="585" text-anchor="middle" class="s">Within assumed DB capacity of 500 QPS</text>
+<rect x="645" y="490" width="500" height="125" rx="15" fill="#FCE8E8" stroke="#C47B7B" stroke-width="2"/>
+<text x="895" y="526" text-anchor="middle" class="h">Sensitivity case</text><text x="895" y="556" text-anchor="middle" class="b">Cache hit 60% → DB misses 600 QPS</text><text x="895" y="585" text-anchor="middle" class="s">Above assumed DB capacity; investigate bottleneck</text>
+<text x="600" y="660" text-anchor="middle" class="s">Measure capacity at the required latency and error objective; re-test after workload changes.</text>
+</svg>

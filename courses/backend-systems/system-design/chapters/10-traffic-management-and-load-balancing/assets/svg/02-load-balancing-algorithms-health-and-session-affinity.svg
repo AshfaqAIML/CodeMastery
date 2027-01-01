@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Load balancing algorithms, health and session affinity</title>
+  <desc id="desc">The left side contrasts Layer 4 transport-level routing with Layer 7 HTTP-aware routing. The right side compares round-robin, least connections and weighted/hash routing. A health panel separates liveness, readiness and sticky-session affinity.</desc>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="740" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#172b4d">Route using the signal that matches the work</text>
+  <rect x="55" y="105" width="520" height="230" rx="17" fill="#fff" stroke="#54799b" stroke-width="2"/>
+  <text x="315" y="144" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#17365d">Layer 4 vs Layer 7</text>
+  <rect x="90" y="175" width="210" height="115" rx="12" fill="#dceaf7" stroke="#54799b"/>
+  <text x="195" y="212" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Layer 4</text>
+  <text x="195" y="240" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">IP · port · connection</text>
+  <text x="195" y="264" text-anchor="middle" font-family="Arial" font-size="13" fill="#274663">TCP / UDP flow</text>
+  <rect x="330" y="175" width="210" height="115" rx="12" fill="#e8e4f7" stroke="#7764aa"/>
+  <text x="435" y="212" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Layer 7</text>
+  <text x="435" y="240" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Host · path · header</text>
+  <text x="435" y="264" text-anchor="middle" font-family="Arial" font-size="13" fill="#40316f">HTTP-aware policy</text>
+  <rect x="625" y="105" width="520" height="230" rx="17" fill="#fff" stroke="#36866c" stroke-width="2"/>
+  <text x="885" y="144" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#155944">Routing signals</text>
+  <rect x="660" y="175" width="145" height="115" rx="12" fill="#dceaf7" stroke="#54799b"/>
+  <text x="732" y="213" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#17365d">Round-robin</text>
+  <text x="732" y="242" text-anchor="middle" font-family="Arial" font-size="13" fill="#274663">Turn by turn</text>
+  <text x="732" y="265" text-anchor="middle" font-family="Arial" font-size="12" fill="#274663">Ignores duration</text>
+  <rect x="825" y="175" width="145" height="115" rx="12" fill="#dff2ea" stroke="#36866c"/>
+  <text x="897" y="213" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#155944">Least conn.</text>
+  <text x="897" y="242" text-anchor="middle" font-family="Arial" font-size="13" fill="#155944">Active count</text>
+  <text x="897" y="265" text-anchor="middle" font-family="Arial" font-size="12" fill="#155944">Proxy for work</text>
+  <rect x="990" y="175" width="130" height="115" rx="12" fill="#fff2d9" stroke="#c58a2a"/>
+  <text x="1055" y="213" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#714b0f">Weight / hash</text>
+  <text x="1055" y="242" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">Capacity / key</text>
+  <text x="1055" y="265" text-anchor="middle" font-family="Arial" font-size="12" fill="#714b0f">Skew risk</text>
+  <rect x="55" y="380" width="1090" height="165" rx="17" fill="#fff" stroke="#c58a2a" stroke-width="2"/>
+  <text x="600" y="419" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#714b0f">Health determines backend eligibility</text>
+  <rect x="95" y="448" width="300" height="70" rx="12" fill="#f9e3e2" stroke="#b65f5c"/>
+  <text x="245" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#7b302d">Liveness</text>
+  <text x="245" y="500" text-anchor="middle" font-family="Arial" font-size="13" fill="#7b302d">Should process restart?</text>
+  <rect x="450" y="448" width="300" height="70" rx="12" fill="#dff2ea" stroke="#36866c"/>
+  <text x="600" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#155944">Readiness</text>
+  <text x="600" y="500" text-anchor="middle" font-family="Arial" font-size="13" fill="#155944">Should it receive traffic?</text>
+  <rect x="805" y="448" width="300" height="70" rx="12" fill="#e8e4f7" stroke="#7764aa"/>
+  <text x="955" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#40316f">Session affinity</text>
+  <text x="955" y="500" text-anchor="middle" font-family="Arial" font-size="13" fill="#40316f">Prefer same backend (not state)</text>
+  <rect x="55" y="590" width="1090" height="90" rx="16" fill="#17365d"/>
+  <text x="600" y="627" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#fff">Select among ready backends using a workload-aware signal</text>
+  <text x="600" y="655" text-anchor="middle" font-family="Arial" font-size="14" fill="#dce7f3">Long streams, short calls and unequal instance sizes may need separate pools or policies.</text>
+</svg>

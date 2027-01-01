@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Complexity controls across model families</title>
+<desc id="desc">Four cards show coefficient penalties for linear models, depth and leaf limits for trees, margin penalty settings for support vector machines, and learning rate or early stopping for boosting and iterative learners.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">The same principle, different model controls</text>
+<g transform="translate(45 110)">
+<rect width="410" height="145" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="205" y="40" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1d4ed8">Linear models</text>
+<text x="205" y="78" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e293b">L1 or L2 coefficient penalties</text>
+<text x="205" y="108" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Discourage large fitted coefficients</text>
+</g>
+<g transform="translate(505 110)">
+<rect width="410" height="145" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="205" y="40" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Decision trees</text>
+<text x="205" y="78" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e293b">Depth, leaf size and pruning</text>
+<text x="205" y="108" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Limit detailed partitions</text>
+</g>
+<g transform="translate(45 290)">
+<rect width="410" height="145" rx="18" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="205" y="40" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#a16207">Support vector machines</text>
+<text x="205" y="78" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e293b">Margin and C settings</text>
+<text x="205" y="108" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Balance margin with training violations</text>
+</g>
+<g transform="translate(505 290)">
+<rect width="410" height="145" rx="18" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="205" y="40" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#9d174d">Boosting and iterative models</text>
+<text x="205" y="78" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e293b">Small steps and early stopping</text>
+<text x="205" y="108" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Limit the accumulated corrections</text>
+</g>
+<text x="480" y="478" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">These controls express a shared idea; their numerical settings are not interchangeable.</text>
+</svg>

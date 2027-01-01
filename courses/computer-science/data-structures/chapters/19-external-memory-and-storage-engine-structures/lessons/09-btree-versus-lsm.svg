@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">B+ tree versus LSM tree</title>
+<desc id="svg-desc">Side by side conceptual comparison of B+ tree page updates and LSM tree buffered writes, flushes and compaction. Both support indexed reads but distribute write work differently.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">Two structures distribute storage work differently</text>
+<rect x="55" y="92" width="400" height="58" rx="12" class="accent"/><text x="255" y="128" text-anchor="middle" class="label">B+ tree</text>
+<rect x="505" y="92" width="400" height="58" rx="12" class="warm"/><text x="705" y="128" text-anchor="middle" class="label">LSM tree</text>
+<g>
+ <rect x="85" y="190" width="340" height="76" rx="12" class="node"/><text x="255" y="222" text-anchor="middle" class="label">Find leaf page</text><text x="255" y="246" text-anchor="middle" class="small">root → separators → leaf</text>
+ <path d="M255 266 L255 308" class="line"/>
+ <rect x="85" y="308" width="340" height="76" rx="12" class="node"/><text x="255" y="340" text-anchor="middle" class="label">Update page</text><text x="255" y="364" text-anchor="middle" class="small">split / log if required</text>
+ <rect x="535" y="190" width="340" height="76" rx="12" class="node"/><text x="705" y="222" text-anchor="middle" class="label">WAL + memtable</text><text x="705" y="246" text-anchor="middle" class="small">buffer new values</text>
+ <path d="M705 266 L705 308" class="line"/>
+ <rect x="535" y="308" width="340" height="76" rx="12" class="node"/><text x="705" y="340" text-anchor="middle" class="label">Flush SSTables</text><text x="705" y="364" text-anchor="middle" class="small">merge later with compaction</text>
+</g>
+<rect x="75" y="420" width="360" height="58" rx="12" class="muted"/><text x="255" y="455" text-anchor="middle" class="small">Shallow point path · ordered leaf scan</text>
+<rect x="525" y="420" width="360" height="58" rx="12" class="muted"/><text x="705" y="455" text-anchor="middle" class="small">Batched writes · background merge costs</text>
+</svg>

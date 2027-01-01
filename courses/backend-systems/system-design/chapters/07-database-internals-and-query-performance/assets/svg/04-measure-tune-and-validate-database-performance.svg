@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+<title id="title">Measure and tune database performance</title>
+<desc id="desc">A six-stage optimization loop records a baseline, identifies an expensive query, inspects an execution plan and data distribution, changes one variable, repeats a representative benchmark and validates read and write regressions before keeping or reverting the change.</desc>
+<defs><marker id="q4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<g font-size="18" text-anchor="middle">
+<rect x="40" y="70" width="300" height="110" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="190" y="112" fill="#1e3a8a" font-size="22" font-weight="bold">1. Baseline</text><text x="190" y="145" fill="#1e3a8a">p50 · p95 · p99 · QPS</text>
+<path d="M340 125 H400" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="410" y="70" width="300" height="110" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="560" y="112" fill="#1e3a8a" font-size="22" font-weight="bold">2. Find query</text><text x="560" y="145" fill="#1e3a8a">Logs · statistics · workload</text>
+<path d="M710 125 H770" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="780" y="70" width="300" height="110" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="930" y="112" fill="#1e3a8a" font-size="22" font-weight="bold">3. Inspect plan</text><text x="930" y="145" fill="#1e3a8a">Rows · buffers · skew</text>
+<path d="M930 180 V250" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="780" y="260" width="300" height="110" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="930" y="302" fill="#78350f" font-size="22" font-weight="bold">4. One change</text><text x="930" y="335" fill="#78350f">Index OR query OR setting</text>
+<path d="M780 315 H720" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="410" y="260" width="300" height="110" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="560" y="302" fill="#14532d" font-size="22" font-weight="bold">5. Benchmark</text><text x="560" y="335" fill="#14532d">Same data · concurrency · mix</text>
+<path d="M410 315 H350" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<rect x="40" y="260" width="300" height="110" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="190" y="302" fill="#14532d" font-size="22" font-weight="bold">6. Validate</text><text x="190" y="335" fill="#14532d">Read + write regressions</text>
+<path d="M190 370 V460 H560 V410" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#q4)"/>
+<text x="560" y="505" text-anchor="middle" font-size="20" fill="#334155">Keep the change only when evidence supports it</text>
+<text x="560" y="550" text-anchor="middle" font-size="17" fill="#64748b">Record assumptions, sample window, dataset shape and remaining uncertainty</text>
+</g>
+</svg>

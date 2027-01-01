@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Three representations in a data preparation workflow</title>
+  <desc id="desc">Raw source records are preserved, then validated, then converted into model-ready features. Each stage has a distinct responsibility.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172033;font:600 21px Arial,sans-serif}.sub{fill:#475569;font:16px Arial,sans-serif}.small{fill:#475569;font:14px Arial,sans-serif}.accent{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.red{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.arrow{fill:#64748b}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+  <rect class="bg" width="960" height="500" rx="22"/>
+  
+  <text x="48" y="58" class="ink">From source records to model-ready features</text>
+  <rect x="48" y="130" width="245" height="235" rx="18" class="panel"/>
+  <text x="76" y="175" class="ink">Raw source</text><text x="76" y="210" class="sub">Original records</text>
+  <rect x="76" y="238" width="189" height="86" rx="10" class="accent"/>
+  <path d="M94 260h153M94 282h153M94 304h110" class="line"/>
+  <text x="76" y="348" class="small">Preserve; never overwrite</text>
+  <path d="M305 247H346" class="line" marker-end="url(#arrow)"/>
+  <rect x="358" y="130" width="245" height="235" rx="18" class="panel"/>
+  <text x="386" y="175" class="ink">Validated table</text><text x="386" y="210" class="sub">Meaning and quality checked</text>
+  <rect x="386" y="238" width="189" height="86" rx="10" class="green"/>
+  <path d="M405 260h153M405 282h153M405 304h110" class="line"/>
+  <text x="386" y="348" class="small">Units, keys and rules recorded</text>
+  <path d="M615 247H656" class="line" marker-end="url(#arrow)"/>
+  <rect x="668" y="130" width="245" height="235" rx="18" class="panel"/>
+  <text x="696" y="175" class="ink">Model-ready</text><text x="696" y="210" class="sub">Selected and transformed</text>
+  <rect x="696" y="238" width="189" height="86" rx="10" class="amber"/>
+  <path d="M715 260h153M715 282h153M715 304h110" class="line"/>
+  <text x="696" y="348" class="small">Feature contract + model input</text>
+  <text x="48" y="430" class="sub">The three representations may be logical stages rather than three separate files.</text>
+
+</svg>

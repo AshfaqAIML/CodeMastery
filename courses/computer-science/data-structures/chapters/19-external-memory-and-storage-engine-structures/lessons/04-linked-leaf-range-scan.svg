@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">B+ tree linked leaf range scan</title>
+<desc id="svg-desc">A range scan finds the first qualifying leaf, returns ordered entries, then follows next-leaf pointers. The highlighted path scans from key 40 through key 70.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#486581"/></marker>
+  <style>
+    .heading{font:700 26px system-ui,sans-serif;fill:#102a43}
+    .label{font:600 18px system-ui,sans-serif;fill:#102a43}
+    .small{font:15px system-ui,sans-serif;fill:#334e68}
+    .tiny{font:13px system-ui,sans-serif;fill:#334e68}
+    .node{fill:#e8f1f8;stroke:#486581;stroke-width:2}
+    .accent{fill:#d9f0ea;stroke:#26836d;stroke-width:2}
+    .warm{fill:#fff1d6;stroke:#c58b25;stroke-width:2}
+    .muted{fill:#f0f4f8;stroke:#829ab1;stroke-width:2}
+    .line{stroke:#486581;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .plain{stroke:#829ab1;stroke-width:2;fill:none}
+  </style>
+</defs>
+<rect x="0" y="0" width="960" height="520" rx="24" fill="#f7fafc"/>
+<text x="48" y="54" class="heading">Find once, then move across the leaf chain</text>
+<rect x="355" y="94" width="250" height="80" rx="14" class="accent"/><text x="480" y="126" text-anchor="middle" class="label">Root separators</text><text x="480" y="151" text-anchor="middle" class="small">[ 30 | 60 ]</text>
+<path d="M420 174 L175 245 M480 174 L480 245 M540 174 L785 245" class="line"/>
+<g>
+ <rect x="65" y="245" width="220" height="95" rx="12" class="node"/><text x="175" y="277" text-anchor="middle" class="label">Leaf A</text><text x="175" y="309" text-anchor="middle" class="small">10 · 20</text>
+ <rect x="370" y="245" width="220" height="95" rx="12" class="warm"/><text x="480" y="277" text-anchor="middle" class="label">Leaf B</text><text x="480" y="309" text-anchor="middle" class="label">30 · 40 · 50</text>
+ <rect x="675" y="245" width="220" height="95" rx="12" class="warm"/><text x="785" y="277" text-anchor="middle" class="label">Leaf C</text><text x="785" y="309" text-anchor="middle" class="label">60 · 70 · 80</text>
+</g>
+<path d="M285 292 L370 292 M590 292 L675 292" class="line"/>
+<text x="480" y="384" text-anchor="middle" class="small">Scan start: 40</text>
+<text x="785" y="384" text-anchor="middle" class="small">Stop after: 70</text>
+<rect x="125" y="420" width="710" height="48" rx="12" class="accent"/><text x="480" y="450" text-anchor="middle" class="label">Leaf links preserve sorted traversal</text>
+</svg>
