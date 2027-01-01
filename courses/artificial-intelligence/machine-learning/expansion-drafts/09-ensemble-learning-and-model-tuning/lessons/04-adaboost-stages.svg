@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">AdaBoost sequential stages</title>
+<desc id="desc">Three weak decision stumps are added in sequence. Each stage receives updated training emphasis from the preceding ensemble, and their weighted outputs contribute to a final classifier.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Boosting adds weak learners in sequence</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="60" y="145" width="195" height="105" rx="16" fill="#dceeff" stroke="#3579b8" stroke-width="2"/>
+<text x="157" y="184" font-size="20" font-weight="700" fill="#173f66">Stump 1</text><text x="157" y="215" font-size="17" fill="#173f66">initial focus</text>
+<rect x="335" y="145" width="195" height="105" rx="16" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="432" y="184" font-size="20" font-weight="700" fill="#6a4a11">Stump 2</text><text x="432" y="215" font-size="17" fill="#6a4a11">updated weights</text>
+<rect x="610" y="145" width="195" height="105" rx="16" fill="#f0e9ff" stroke="#8064b2" stroke-width="2"/>
+<text x="707" y="184" font-size="20" font-weight="700" fill="#533c7c">Stump 3</text><text x="707" y="215" font-size="17" fill="#533c7c">updated again</text>
+<path d="M255 197 H330 M530 197 H605" stroke="#64748b" stroke-width="3"/><path d="M318 185 L332 197 L318 209 M593 185 L607 197 L593 209" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="335" y="320" width="270" height="85" rx="16" fill="#dff4e5" stroke="#368650" stroke-width="2"/>
+<text x="470" y="355" font-size="21" font-weight="700" fill="#1e5d35">Weighted combination</text><text x="470" y="384" font-size="17" fill="#1e5d35">final classification</text>
+<path d="M707 250 V285 H605 V320 M157 250 V285 H335 V320 M432 250 V320" stroke="#64748b" stroke-width="2.5" fill="none"/>
+</g>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Later stages depend on the errors and weights from earlier stages.</text>
+</svg>

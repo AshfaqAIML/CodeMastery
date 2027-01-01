@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Nested cross-validation loops</title>
+<desc id="desc">The outer cross-validation loop divides data into an outer training fold and held-out outer test fold. An inner cross-validation search runs only within the outer training fold. The chosen model is then evaluated on the outer held-out fold.</desc>
+<rect width="960" height="500" rx="24" fill="#fbfcfe"/>
+<text x="480" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172b4d">Nested cross-validation separates selection and estimation</text>
+<rect x="65" y="95" width="830" height="325" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="90" y="130" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#334155">Outer loop</text>
+<rect x="105" y="165" width="500" height="190" rx="15" fill="#e8f2fb" stroke="#3579b8" stroke-width="2"/>
+<text x="355" y="198" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#173f66">Outer training portion</text>
+<rect x="130" y="225" width="450" height="100" rx="12" fill="#fff0d8" stroke="#c58b2b" stroke-width="2"/>
+<text x="355" y="265" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#6a4a11">Inner CV search</text><text x="355" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#6a4a11">select hyperparameters only here</text>
+<rect x="665" y="165" width="195" height="190" rx="15" fill="#fce8e6" stroke="#b65a52" stroke-width="2"/>
+<text x="762" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#8b3028">Outer held-out</text><text x="762" y="249" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#8b3028">fold</text><text x="762" y="290" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#8b3028">evaluate selected</text><text x="762" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#8b3028">model here</text>
+<path d="M605 260 H660" stroke="#64748b" stroke-width="3"/>
+<path d="M648 248 L662 260 L648 272" stroke="#64748b" stroke-width="3" fill="none"/>
+<text x="480" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Repeat outer folds; average outer scores to estimate the full search procedure.</text>
+</svg>
