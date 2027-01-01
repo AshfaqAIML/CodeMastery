@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH14
 chapter_number: 14
 title: "Reliability, Resilience and Disaster Recovery"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate–Advanced"
 estimated_minutes: 270
@@ -11,6 +11,8 @@ order: 14
 ---
 
 # Chapter 14 — Reliability, Resilience and Disaster Recovery
+
+**Production status:** `in-progress` — four learner-facing manuscripts drafted; review and validation remain outstanding.
 
 ## Chapter Overview
 
@@ -97,6 +99,12 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Timeouts, Retries, Circuit Breakers and Bulkheads | 2 | [02-timeouts-retries-circuit-breakers-and-bulkheads.svg](./assets/svg/02-timeouts-retries-circuit-breakers-and-bulkheads.svg) | Circuit breaker state machine with threshold, open interval and recovery probe. |
 | Backups, Replication and Disaster Recovery Objectives | 3 | [03-backups-replication-and-disaster-recovery-objectives.svg](./assets/svg/03-backups-replication-and-disaster-recovery-objectives.svg) | Recovery timeline relates backup points, data loss and restore work. |
 | Graceful Degradation, Error Budgets and Resilience Testing | 4 | [04-graceful-degradation-error-budgets-and-resilience-testing.svg](./assets/svg/04-graceful-degradation-error-budgets-and-resilience-testing.svg) | Graceful degradation protects critical path while optional features are disabled. |
+
+## Production Notes
+
+- Four learner-facing lesson manuscripts drafted and remain unpublished.
+- Four pre-existing dedicated SVG assets referenced by matching lessons.
+- Technical review, relative-link checks, SVG XML/render validation, repository validators and website preview remain outstanding.
 
 ## Chapter Completion Requirements
 

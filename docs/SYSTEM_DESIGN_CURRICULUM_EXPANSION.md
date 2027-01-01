@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **52** (Chapters 1–13).
+- New learner-facing manuscripts drafted: **56** (Chapters 1–14).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -61,11 +61,12 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 11's four diagrams show asynchronous request handoff, topic and consumer-group fan-out, delivery/acknowledgement/retry/dead-letter states, and transactional outbox relay with saga workflow state.
 - Chapter 12's four diagrams show partial network failure, replica consistency, causality/leader coordination and CAP/quorum trade-offs.
 - Chapter 13's four diagrams show saga transaction boundaries and compensation, consistency histories and session guarantees, idempotency with lease/fencing protection, and CQRS with event-driven materialised projections.
+- Chapter 14's four diagrams show multi-zone fault domains and shared dependencies, circuit-breaker states and bounded dependency calls, backup/PITR recovery timelines and RPO/RTO, and graceful degradation with protected critical paths.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Fifty-two learner-facing manuscripts use `status: in-progress` and `published: false`; the other 36 lessons remain specifications.
+- Fifty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 32 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -193,3 +194,15 @@ Four learner-facing manuscripts have been drafted under `chapters/13-consistency
 4. **CQRS, Event Sourcing and Materialised Views** — commands/queries, aggregates, event stores, projections, replay, snapshots, schema evolution and operational trade-offs.
 
 All four manuscripts include prerequisites, learning objectives, detailed explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching existing dedicated SVG. New manuscripts remain `status: in-progress` and `published: false`. Review, link validation, SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+
+## Chapter 14 manuscript production
+
+Four learner-facing manuscripts have been drafted under `chapters/14-reliability-resilience-and-disaster-recovery/lessons/`:
+
+1. **Failure Models, Redundancy and Fault Domains** — fault/error/failure distinctions, SPOFs, fault domains, correlated failures, series/parallel availability and N+1 capacity.
+2. **Timeouts, Retries, Circuit Breakers and Bulkheads** — deadlines, backoff/jitter, retry budgets, breaker states, resource isolation, dependency tiering and safe fallbacks.
+3. **Backups, Replication and Disaster Recovery Objectives** — backup/restore verification, PITR, replication limitations, RPO/RTO calculations, regional failover and recovery strategies.
+4. **Graceful Degradation, Error Budgets and Resilience Testing** — feature priority, load shedding, SLI/SLO/error budgets, fault injection, chaos experiment guardrails and recovery validation.
+
+Each manuscript includes prerequisites, objectives, detailed concepts, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment, glossary, further reading and one matching existing dedicated SVG. New manuscripts remain `status: in-progress` and `published: false`. Subject-matter review, relative-link validation, SVG XML/render validation, repository checks and preview integration remain outstanding.

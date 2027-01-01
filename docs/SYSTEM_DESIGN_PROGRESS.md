@@ -3,23 +3,23 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
-> Manuscript count: **52 of 88 drafted** (Chapters 1–13); **36 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 13 SVGs referenced by the new drafts.
+> Manuscript count: **56 of 88 drafted** (Chapters 1–14); **32 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 14 SVGs referenced by the new drafts.
 
 
 ## Current frontier
 
-**Chapter 13 — Consistency, Transactions and Coordination Patterns**
+**Chapter 14 — Reliability, Resilience and Disaster Recovery**
 
 - Status: in-progress
-- [x] Lesson 1 — Transactions Across Boundaries: ACID, Sagas and Invariants — learner-facing manuscript drafted
-- [x] Lesson 2 — Consistency Guarantees and Session Semantics — learner-facing manuscript drafted
-- [x] Lesson 3 — Idempotency, Deduplication, Locks and Coordination — learner-facing manuscript drafted
-- [x] Lesson 4 — CQRS, Event Sourcing and Materialised Views — learner-facing manuscript drafted
+- [x] Lesson 1 — Failure Models, Redundancy and Fault Domains — learner-facing manuscript drafted
+- [x] Lesson 2 — Timeouts, Retries, Circuit Breakers and Bulkheads — learner-facing manuscript drafted
+- [x] Lesson 3 — Backups, Replication and Disaster Recovery Objectives — learner-facing manuscript drafted
+- [x] Lesson 4 — Graceful Degradation, Error Budgets and Resilience Testing — learner-facing manuscript drafted
 - [x] Four dedicated SVG assets referenced in matching lesson manuscripts
-- [x] Local ACID boundaries, saga compensation, consistency histories, session semantics, idempotency, deduplication, leases, fencing, CQRS, event sourcing and projections covered
+- [x] Fault domains, correlated failures, redundancy, deadlines, retries, circuit breakers, bulkheads, backup/PITR, RPO/RTO, degraded modes, SLOs and resilience experiments covered
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 13 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 14 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
@@ -88,7 +88,7 @@
 
 ## Remaining chapters
 
-Chapters 14–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 15–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

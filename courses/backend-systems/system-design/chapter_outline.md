@@ -2773,7 +2773,7 @@ By completion, learners should be able to:
 #### Lesson 14.1 — Failure Models, Redundancy and Fault Domains
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Classify failures and show why redundancy must span independent domains.
 
 **Learning objectives:**
@@ -2817,7 +2817,7 @@ By completion, learners should be able to:
 #### Lesson 14.2 — Timeouts, Retries, Circuit Breakers and Bulkheads
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Bound dependency calls so one failed service cannot exhaust the system.
 
 **Learning objectives:**
@@ -2861,7 +2861,7 @@ By completion, learners should be able to:
 #### Lesson 14.3 — Backups, Replication and Disaster Recovery Objectives
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Separate availability from recoverability and define business-aligned objectives.
 
 **Learning objectives:**
@@ -2905,7 +2905,7 @@ By completion, learners should be able to:
 #### Lesson 14.4 — Graceful Degradation, Error Budgets and Resilience Testing
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Connect reliability targets to safe degraded behavior and failure experiments.
 
 **Learning objectives:**
