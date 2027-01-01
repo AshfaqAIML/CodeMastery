@@ -55,7 +55,7 @@ The 52 remaining planned lesson files contain structured specifications: objecti
 - 56 new original lesson-specific SVG files are generated under chapter-local `assets/svg/` folders.
 - The verified branch tree contains 87 SVG assets.
 - New visuals use responsive `viewBox` dimensions, accessible `title` and `desc` elements, `role="img"`, `aria-labelledby` and readable labels.
-- Each of the 56 added lesson visuals is linked from its corresponding lesson file; Lesson 9.2 is now a completed manuscript.
+- Each of the 56 added lesson visuals is linked from its corresponding lesson file; completed manuscripts now include Chapter 9 Lessons 9.2–9.4 and Chapter 10 Lesson 10.1.
 - Two older Chapter 1 SVG files now have accessible title and description metadata.
 - Three incorrect Chapter 8 relative image paths were corrected so the Markdown links point to the SVGs beside the lesson files.
 
