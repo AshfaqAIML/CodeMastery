@@ -4500,48 +4500,53 @@ By completion, learners should be able to:
 
 #### Lesson 22.3 — Capstone: Design a Complete Multi-Tenant Product
 
-**Lesson ID:** `SYSTEM-DESIGN-CH22-L03`  
-**Status:** `planned`  
-**Summary:** Integrate course into end-to-end architecture with workload assumptions and explicit boundaries.
+**Lesson ID:** SYSTEM-DESIGN-CH22-L03  
+**Status:** in-progress — complete learner-facing manuscript drafted; unpublished.  
+**Summary:** Turn a multi-tenant collaboration workspace brief into a complete architecture pack with explicit tenant boundaries, workload assumptions, data/API contracts, service paths, failure/security controls, SLOs, cost and ADRs.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- distinguish authentication, authorisation, membership and tenant isolation;
+- compare pooled, schema-per-tenant, database-per-tenant and hybrid isolation;
+- propagate trusted tenant context through database, cache, object storage, search, queues and operations;
+- model tenant-owned relationships and enforce same-tenant integrity;
+- calculate request rates, concurrency and data growth while accounting for workload skew;
+- define APIs, domain ownership, synchronous and asynchronous paths;
+- produce a threat model, SLOs, ADRs, lifecycle and recovery plan.
 
 **Topic-by-topic concept coverage:**
-1. **tenant isolation and requirements.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **capacity and API/data.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **service architecture and paths.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **failure/security/observability/cost.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **tenant isolation and requirements.** Separate user identity, tenant and membership; establish verified context; compare pool/schema/silo/bridge options; apply layered controls across every data path; define tenant lifecycle and invariants.
+2. **capacity and API/data.** Use stated tenant and active-user assumptions; estimate average/peak request rate, read/write mix, concurrency and storage; design composite tenant-aware keys, constraints, RLS, pagination, idempotency and optimistic concurrency.
+3. **service architecture and paths.** Start with explicit domain modules; assign data ownership; trace task reads, task creation with transactional outbox, invitations, file access and exports; use asynchronous workers where independent retries and resource controls are needed.
+4. **failure/security/observability/cost.** Examine cross-tenant access, noisy neighbours, cache/queue/search/file leakage, lifecycle and restore risks; define SLOs and signals; build a cost-driver model; document decision triggers and validation evidence.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: tenant isolation and requirements; capacity and API/data.
-3. Work through: Design team workspace, marketplace, learning platform or appointment service.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Establish the product boundary, user journeys, quality targets, invariants and assumptions.
+2. Explain identity/membership and tenant isolation before selecting a storage model.
+3. Estimate workload and model tenant-scoped APIs/data.
+4. Trace synchronous and asynchronous flows, then analyse failures and threat paths.
+5. Compare alternatives, write ADRs and assemble a testable capstone pack.
 
-**Worked demonstration:** Design team workspace, marketplace, learning platform or appointment service.
+**Worked demonstration:** Design a pooled-first collaboration workspace for 2,000 assumed tenants, 80,000 provisioned members and 20,000 daily active members; evaluate a large tenant, a cross-tenant identifier defect and a tenant-specific recovery requirement.
 
-**Practical application:** Deliver diagrams, model, sequences, capacity, threat model, SLO and ADRs.
+**Practical application:** Deliver requirements, diagrams, data model, API contract, sequences, capacity calculations, threat model, SLOs, cost model, ADRs, risk register and validation checklist.
 
 **Common misconceptions:**
-- Skip distinctive constraints.
-- Ignore tenant isolation.
+- Treating a tenant identifier as proof of membership.
+- Assuming unique IDs, frontend filtering or one database policy secures every access path.
+- Ignoring caches, files, search indexes, queues, backups and support tools.
+- Sizing from an average tenant and ignoring noisy neighbours.
+- Splitting into microservices before a real scaling, ownership or isolation need exists.
 
 **Knowledge checks:**
-1. Can every requirement map to a component?
-2. Which assumption is riskiest?
+1. Why are authentication, authorisation and tenant isolation separate?
+2. Why use tenant-aware composite relationships and what are the limits of RLS?
 
-**Expected competency:** Learner can explain tenant isolation and requirements and capacity and API/data and apply them to the stated scenario.
+**Expected competency:** Learner can defend an isolation model, trace tenant context end to end, produce capacity/API/data design and explain failure, security, operational and cost trade-offs.
 
-**SVG asset:** `chapters/22-architecture-review-interviews-and-capstone/assets/svg/03-capstone-design-a-complete-multi-tenant-product.svg`  
-**Visual purpose:** Capstone flow linking requirements and workload to architecture and controls.
+**SVG asset:** chapters/22-architecture-review-interviews-and-capstone/assets/svg/03-capstone-design-a-complete-multi-tenant-product.svg  
+**Visual purpose:** A tenant-aware request path from identity and membership through scoped application modules, storage, asynchronous processing and operational controls.
 
-**Preserved source:** `legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md` (read-only reference; do not overwrite).
-
+**Preserved source:** legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md (read-only reference; do not overwrite).
 #### Lesson 22.4 — Final Assessment, Portfolio Presentation and Professional Readiness
 
 **Lesson ID:** `SYSTEM-DESIGN-CH22-L04`  
