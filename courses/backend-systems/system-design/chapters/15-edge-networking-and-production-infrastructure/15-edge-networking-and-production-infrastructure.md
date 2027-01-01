@@ -14,11 +14,11 @@ order: 15
 
 ## Chapter Overview
 
-Understand DNS routing, CDN, proxies, L4/L7 balancers, gateways, WAF, network segmentation, NAT, TLS termination and service mesh.
+Trace global name resolution and packet routing, distinguish CDN edge caching from origin behavior, place L4/L7 load balancers and API gateways at the correct ingress boundary, segment public/application/data networks, and design controlled egress, WAF protection, service identity and regional failover.
 
 ## Why This Chapter Matters
 
-Production traffic crosses layers affecting performance, security, availability and cost.
+Every request crosses several control boundaries before application logic runs. DNS answers may be cached, routes may change, an edge cache may serve a response, a proxy may terminate TLS, and a firewall may allow or deny a network flow. These decisions affect latency, availability, privacy and cost. A reliable design makes the responsibility and failure behavior of each layer explicit.
 
 ## Course Connection and Prerequisites
 
@@ -26,16 +26,16 @@ Builds on Chapter 14. Any specialist term needed from earlier material is identi
 
 ## Learning Objectives
 
-- Trace north-south/east-west traffic.
-- Distinguish edge responsibilities.
-- Explain network isolation and egress.
-- Select infrastructure layout.
+- Trace a request from DNS resolution through routing, CDN, ingress proxy and backend service.
+- Choose between L4 and L7 routing and explain where TLS terminates.
+- Design public, private and isolated network tiers with narrow flow rules and controlled egress.
+- Explain WAF/DDoS controls, service-to-service identity, regional failover and data-residency boundaries.
 
 ## Lesson Index and Concept Coverage
 
 ### Lesson 1 — DNS Routing, Anycast and Content Delivery Networks
 
-Explain global routing and CDN origin-load reduction.
+Trace recursive DNS resolution, TTL caching, DNS traffic steering, Anycast and CDN hit/miss behavior. Design separate cache policies for reusable public assets and authenticated account data, then estimate origin load from a stated hit ratio.
 
 **Concepts:** DNS routing and TTL; anycast and proximity; CDN edge/origin; cache keys and origin shield.
 
@@ -47,7 +47,7 @@ Explain global routing and CDN origin-load reduction.
 
 ### Lesson 2 — L4/L7 Load Balancers, Reverse Proxies and API Gateways
 
-Compare network/application responsibilities of ingress components.
+Compare L4 connection routing with L7 HTTP routing, trace reverse-proxy upstream selection and API gateway policy, and identify the TLS and trusted-header boundaries on a real request path.
 
 **Concepts:** Layer 4 vs Layer 7; reverse proxy and upstream; API gateway policy; TLS termination and trusted headers.
 
@@ -59,7 +59,7 @@ Compare network/application responsibilities of ingress components.
 
 ### Lesson 3 — Private Networks, Firewalls, Subnets and NAT
 
-Design network segmentation and controlled service connectivity.
+Place a public load balancer, private application and worker workloads, and isolated data services into network tiers. Write least-privilege route and firewall rules, design NAT/private-endpoint egress and troubleshoot a failed dependency connection.
 
 **Concepts:** VPC/subnet; route tables and security groups; firewalls and ACLs; NAT and outbound access.
 
@@ -71,7 +71,7 @@ Design network segmentation and controlled service connectivity.
 
 ### Lesson 4 — Global Routing, WAF, Service Mesh and Network Security
 
-Connect global placement and service-to-service controls to proximity, policy and complexity.
+Compare global DNS/load-balancer routing with Anycast, define safe regional promotion using data freshness, writer authority, RPO/RTO and surviving capacity, and evaluate WAF, DDoS, service-mesh, mTLS and residency controls without confusing transport identity with business authorization.
 
 **Concepts:** regional routing and failover; WAF/DDoS protection; east-west mesh; data residency and TLS.
 
@@ -100,7 +100,7 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 
 ## Production Status
 
-Four learner-facing manuscripts have been drafted. They remain unpublished and await subject-matter review, link validation, SVG XML/render checks, repository validation and website integration.
+Four learner-facing manuscripts have been substantively revised after the repository quality audit (approximately 11,525 words combined). Generic summary, prerequisite, objective and diagram-walkthrough boilerplate has been removed. Each lesson now contains topic-specific learning objectives, an explicit request/control path, worked reasoning, failure analysis, acceptance criteria, answer guidance and a walkthrough of its existing matching SVG. The lessons remain unpublished and require subject-matter review, exhaustive link validation, SVG XML/render inspection, repository validation and website integration.
 
 ## Chapter Completion Requirements
 
