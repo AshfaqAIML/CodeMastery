@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 37 completed manuscripts; 50 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 38 completed manuscripts; 49 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -435,7 +435,7 @@ Learners who complete the course will be able to:
 ### Chapter 10 — Modern Database Families
 
 - **Directory:** chapters/10-modern-database-families
-- **Status:** in-progress
+- **Status:** completed at manuscript level
 - **Difficulty / estimated time:** intermediate; 240 minutes.
 - **Purpose:** Choose database technologies by workload and data relationships rather than by trend. Compare operational, analytical, relational, non-relational and distributed systems with explicit trade-offs.
 - **Learning objectives:**
@@ -562,6 +562,8 @@ Learners who complete the course will be able to:
 
 #### Lesson 10.4 — Distributed SQL, Gently
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/04-distributed-sql-gently.md`.
+
 **Summary:** Describe how SQL databases spread data across machines, including partition placement, replication, coordination, latency and failure trade-offs.
 
 **Objectives:**
@@ -594,7 +596,7 @@ Learners who complete the course will be able to:
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/04-distributed-sql-placement.svg` — A coordinator identifies the owning partitions, communicates with replicas and coordinates transaction decisions.
+**SVG:** `assets/svg/04-distributed-sql-placement.svg` — A client sends SQL to a coordinator, which routes a key-based lookup to Shard A or cross-shard work to Shards A and B; each shard has a leader and follower, and distributed transactions require coordination.
 
 #### Visual Asset Index
 
@@ -2584,5 +2586,5 @@ Every visualisable planned lesson in Chapters 9–22 has an original SVG under i
 - Completed and published manuscripts remain unchanged.
 - Planned manuscripts remain planned until fully written, reviewed and verified.
 
-> **DBMS target:** 22 chapters · 90 lessons · 50 planned lessons · 87 SVG assets (31 existing + 56 new).
+> **DBMS target:** 22 chapters · 90 lessons · 49 planned lessons · 87 SVG assets (31 existing + 56 new).
 > **Status:** lesson specifications and SVG assets are generated; live publication is not yet verified.
