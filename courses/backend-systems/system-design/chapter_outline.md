@@ -4413,8 +4413,8 @@ By completion, learners should be able to:
 #### Lesson 22.1 — A Repeatable System Design Interview and Discovery Method
 
 **Lesson ID:** `SYSTEM-DESIGN-CH22-L01`  
-**Status:** `planned`  
-**Summary:** Teach a time-boxed collaborative method demonstrating reasoning rather than memorised tools.
+**Status:** `in-progress` — complete learner-facing manuscript drafted; unpublished.  
+**Summary:** Teach a repeatable 45-minute collaborative design method covering problem clarification, measurable requirements, workload estimates, APIs/data, high-level architecture, risk-led deep dives, trade-off communication and concise synthesis.
 
 **Learning objectives:**
 - explain each listed concept and its trade-off;
