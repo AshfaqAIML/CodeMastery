@@ -24,11 +24,11 @@ This phase starts the curriculum-expansion programme with DBMS. The source curri
 | Status | Before | Revised |
 |---|---:|---:|
 | Published introductory lessons | 3 | 3 preserved |
-| Completed manuscripts | 31 | 35 (31 preserved + Lessons 9.2–9.4 and 10.1) |
+| Completed manuscripts | 31 | 36 (31 preserved + Lessons 9.2–9.4 and 10.1–10.2) |
 | Planned lesson specifications | 13 | 52 |
 | **Total** | **47** | **90** |
 
-Chapter 9 Lessons 1–4, **Users, Roles and Grants**, **Least Privilege in Practice**, **Connection Handling** and **Auditing: Who Did What**, and Chapter 10 Lesson 1, **OLTP versus OLAP**, are completed learner-facing manuscripts and were excluded from planned-file regeneration. Lessons 9.2–9.4 and 10.1 were completed after the initial expansion audit. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
+Chapter 9 Lessons 1–4, **Users, Roles and Grants**, **Least Privilege in Practice**, **Connection Handling** and **Auditing: Who Did What**, and Chapter 10 Lessons 1–2, **OLTP versus OLAP** and **Column Stores, Gently**, are completed learner-facing manuscripts and were excluded from planned-file regeneration. Lessons 9.2–9.4 and 10.1–10.2 were completed after the initial expansion audit. The original Chapter 1–8 course content was retained. The earlier planned capstone and final-assessment chapter locations were moved to Chapters 21 and 22.
 
 ## Expanded curriculum
 
@@ -55,7 +55,7 @@ The 52 remaining planned lesson files contain structured specifications: objecti
 - 56 new original lesson-specific SVG files are generated under chapter-local `assets/svg/` folders.
 - The verified branch tree contains 87 SVG assets.
 - New visuals use responsive `viewBox` dimensions, accessible `title` and `desc` elements, `role="img"`, `aria-labelledby` and readable labels.
-- Each of the 56 added lesson visuals is linked from its corresponding lesson file; completed manuscripts now include Chapter 9 Lessons 9.2–9.4 and Chapter 10 Lesson 10.1.
+- Each of the 56 added lesson visuals is linked from its corresponding lesson file; completed manuscripts now include Chapter 9 Lessons 9.2–9.4 and Chapter 10 Lessons 10.1–10.2.
 - Two older Chapter 1 SVG files now have accessible title and description metadata.
 - Three incorrect Chapter 8 relative image paths were corrected so the Markdown links point to the SVGs beside the lesson files.
 
@@ -97,4 +97,4 @@ Remaining work:
 
 ## Publication adapter staged
 
-A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 35 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 52 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
+A DBMS publication adapter maps 22 chapter modules and 90 lesson slots. It loads 36 completed Markdown manuscripts, preserves three legacy tutorial records by their existing slugs, and uses honest previews for 52 planned lessons. The subject remains `COMING_SOON`. The seed is excluded from automatic pending-course publishing and has not been run against a database. The read-only audit is available as `bun run content:audit:dbms`; deliberate application is documented in `content/data-science/dbms/README.md`.
