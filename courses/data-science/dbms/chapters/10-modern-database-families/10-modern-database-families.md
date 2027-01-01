@@ -45,6 +45,8 @@ Chapters 1–9.
 
 ### Lesson 10.1 — OLTP versus OLAP
 
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/01-oltp-versus-olap.md`.
+
 **Summary:** Classify a workload by transaction size, concurrency, latency, scan volume and analytical purpose.
 
 **Objectives:**
@@ -77,7 +79,7 @@ Chapters 1–9.
 
 **Expected outcome:** The learner can explain the concept, apply it to a realistic example and identify its main trade-off or failure mode.
 
-**SVG:** `assets/svg/01-oltp-vs-olap-workloads.svg` — The comparison contrasts small concurrent transactional changes with large analytical scans, aggregations and historical comparisons.
+**SVG:** `assets/svg/01-oltp-vs-olap-workloads.svg` — The diagram contrasts short concurrent transactions in an operational database with batch/CDC movement and large analytical scans in a separate analytical store, including the data-freshness gap.
 
 ### Lesson 10.2 — Column Stores, Gently
 
