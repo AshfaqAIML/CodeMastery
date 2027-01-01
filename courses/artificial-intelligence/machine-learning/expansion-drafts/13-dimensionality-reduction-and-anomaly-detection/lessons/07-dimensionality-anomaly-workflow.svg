@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Dimensionality and anomaly investigation workflow</title>
+<desc id="desc">A workflow defines the question, prepares the data representation, optionally creates a separate visual embedding, fits a detector, calibrates alert thresholds, sends alerts to human review and monitors confirmed outcomes.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Keep representation, scoring and review distinct</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="50" y="115" width="185" height="85" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="142" y="150" font-size="18" font-weight="700" fill="#075985">1. Define</text><text x="142" y="178" font-size="14" fill="#0f172a">Question + row meaning</text>
+<rect x="265" y="115" width="185" height="85" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="357" y="150" font-size="18" font-weight="700" fill="#166534">2. Represent</text><text x="357" y="178" font-size="14" fill="#0f172a">Features + scaling</text>
+<rect x="480" y="115" width="185" height="85" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="572" y="150" font-size="18" font-weight="700" fill="#92400e">3. Score</text><text x="572" y="178" font-size="14" fill="#0f172a">Fit detector</text>
+<rect x="695" y="115" width="215" height="85" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="802" y="150" font-size="18" font-weight="700" fill="#5b21b6">4. Calibrate</text><text x="802" y="178" font-size="14" fill="#0f172a">Threshold + capacity</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" fill="none"><path d="M235 157 H265 M253 145 L265 157 L253 169"/><path d="M450 157 H480 M468 145 L480 157 L468 169"/><path d="M665 157 H695 M683 145 L695 157 L683 169"/></g>
+<path d="M802 200 V270 H572 V300" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+<rect x="390" y="300" width="365" height="75" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="572" y="330" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#334155">5. Human investigation</text>
+<text x="572" y="356" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Confirm, reject or leave unresolved</text>
+<path d="M390 337 H220 V400" stroke="#64748b" stroke-width="2.5" fill="none"/>
+<rect x="65" y="400" width="310" height="60" rx="13" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="220" y="437" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#166534">6. Monitor and document</text>
+<rect x="710" y="300" width="200" height="75" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="810" y="330" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#9d174d">Optional visualisation</text>
+<text x="810" y="354" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Separate PCA / embedding</text>
+<path d="M572 200 V240 H810 V300" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<text x="480" y="485" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">A visual embedding supports inspection; it is not automatically the detector's input.</text>
+</svg>

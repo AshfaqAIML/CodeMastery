@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Sparse high-dimensional input reduced to compact coordinates</title>
+<desc id="desc">A large sparse document-term matrix with many zero entries is passed into a sparse-compatible reduction method such as TruncatedSVD or random projection, producing a compact dense matrix with far fewer columns.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Reduce wide sparse data without densifying it first</text>
+<rect x="55" y="130" width="355" height="250" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="232" y="165" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1d4ed8">Sparse document-term matrix</text>
+<g fill="#cbd5e1">
+<rect x="95" y="195" width="32" height="25"/><rect x="135" y="195" width="32" height="25"/><rect x="175" y="195" width="32" height="25"/><rect x="215" y="195" width="32" height="25"/><rect x="255" y="195" width="32" height="25"/><rect x="295" y="195" width="32" height="25"/><rect x="335" y="195" width="32" height="25"/>
+<rect x="95" y="230" width="32" height="25"/><rect x="135" y="230" width="32" height="25"/><rect x="175" y="230" width="32" height="25"/><rect x="215" y="230" width="32" height="25"/><rect x="255" y="230" width="32" height="25"/><rect x="295" y="230" width="32" height="25"/><rect x="335" y="230" width="32" height="25"/>
+<rect x="95" y="265" width="32" height="25"/><rect x="135" y="265" width="32" height="25"/><rect x="175" y="265" width="32" height="25"/><rect x="215" y="265" width="32" height="25"/><rect x="255" y="265" width="32" height="25"/><rect x="295" y="265" width="32" height="25"/><rect x="335" y="265" width="32" height="25"/>
+</g>
+<g fill="#0284c7"><rect x="95" y="195" width="32" height="25"/><rect x="255" y="195" width="32" height="25"/><rect x="175" y="230" width="32" height="25"/><rect x="335" y="230" width="32" height="25"/><rect x="135" y="265" width="32" height="25"/></g>
+<text x="232" y="330" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Many columns; mostly zero values</text>
+<path d="M410 255 H540" stroke="#475569" stroke-width="3"/><path d="M528 243 L540 255 L528 267" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="540" y="190" width="170" height="130" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="625" y="230" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#92400e">TruncatedSVD</text>
+<text x="625" y="258" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">or random</text>
+<text x="625" y="280" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">projection</text>
+<path d="M710 255 H765" stroke="#475569" stroke-width="3"/><path d="M753 243 L765 255 L753 267" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="765" y="130" width="140" height="250" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="835" y="165" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#166534">Compact</text>
+<text x="835" y="190" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#166534">matrix</text>
+<g fill="#16a34a"><rect x="790" y="220" width="20" height="24"/><rect x="820" y="220" width="20" height="24"/><rect x="850" y="220" width="20" height="24"/><rect x="790" y="255" width="20" height="24"/><rect x="820" y="255" width="20" height="24"/><rect x="850" y="255" width="20" height="24"/><rect x="790" y="290" width="20" height="24"/><rect x="820" y="290" width="20" height="24"/><rect x="850" y="290" width="20" height="24"/></g>
+<text x="835" y="345" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">Few coordinates</text>
+<text x="480" y="450" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">The high-dimensional input stays sparse during the reduction step.</text>
+</svg>

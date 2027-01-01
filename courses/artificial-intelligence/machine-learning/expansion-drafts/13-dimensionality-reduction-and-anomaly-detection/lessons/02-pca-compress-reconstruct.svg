@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">PCA compresses data into component scores and reconstructs an approximation</title>
+<desc id="desc">A high-dimensional input passes through a PCA transform into fewer component coordinates. An inverse transform reconstructs an approximation of the original feature vector, illustrating that information is lost when components are discarded.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Compress, then reconstruct an approximation</text>
+<rect x="45" y="160" width="205" height="135" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="147" y="205" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#075985">Original features</text>
+<text x="147" y="235" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Many columns</text>
+<text x="147" y="260" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">x₁, x₂, ... xₙ</text>
+<path d="M250 228 H325" stroke="#475569" stroke-width="3"/><path d="M313 216 L325 228 L313 240" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="325" y="160" width="185" height="135" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="417" y="205" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">PCA transform</text>
+<text x="417" y="235" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Keep selected</text>
+<text x="417" y="260" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">component directions</text>
+<path d="M510 228 H585" stroke="#475569" stroke-width="3"/><path d="M573 216 L585 228 L573 240" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="585" y="160" width="160" height="135" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="665" y="205" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#92400e">Scores</text>
+<text x="665" y="235" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">Fewer values</text>
+<text x="665" y="260" text-anchor="middle" font-family="Arial" font-size="14" fill="#0f172a">z₁, z₂, ... zₖ</text>
+<path d="M745 228 H820" stroke="#475569" stroke-width="3"/><path d="M808 216 L820 228 L808 240" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="820" y="160" width="100" height="135" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="870" y="205" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#5b21b6">Inverse</text>
+<text x="870" y="230" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#5b21b6">transform</text>
+<path d="M870 295 V355 H147 V295" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>
+<text x="480" y="395" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#334155">Reconstructed approximation</text>
+<text x="480" y="425" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Discarded components mean some original variation cannot be recovered.</text>
+</svg>

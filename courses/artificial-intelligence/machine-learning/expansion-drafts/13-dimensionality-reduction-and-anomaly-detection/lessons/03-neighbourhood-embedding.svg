@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Nonlinear embeddings aim to preserve local neighbourhoods</title>
+<desc id="desc">A high-dimensional point cloud is represented by a simplified neighbourhood graph. A two-dimensional embedding places connected neighbours near one another, while some global distances and geometry may change.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Preserve selected neighbourhoods, not every distance</text>
+<rect x="50" y="115" width="360" height="295" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="230" y="150" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1d4ed8">Original feature space</text>
+<g stroke="#93c5fd" stroke-width="2">
+<path d="M115 220 L170 200 L215 250 L165 295 Z M215 250 L275 210 L330 260 L285 320 Z M165 295 L215 250 L235 350 L285 320"/>
+</g>
+<g fill="#0284c7"><circle cx="115" cy="220" r="8"/><circle cx="170" cy="200" r="8"/><circle cx="215" cy="250" r="8"/><circle cx="165" cy="295" r="8"/><circle cx="275" cy="210" r="8"/><circle cx="330" cy="260" r="8"/><circle cx="285" cy="320" r="8"/><circle cx="235" cy="350" r="8"/></g>
+<path d="M410 260 H540" stroke="#475569" stroke-width="3"/><path d="M528 248 L540 260 L528 272" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="550" y="115" width="360" height="295" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="730" y="150" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#166534">Low-dimensional embedding</text>
+<g stroke="#86efac" stroke-width="2">
+<path d="M620 220 L665 205 L685 245 L645 270 Z M685 245 L760 210 L800 255 L770 295 Z M645 270 L685 245 L700 345 L770 295"/>
+</g>
+<g fill="#16a34a"><circle cx="620" cy="220" r="8"/><circle cx="665" cy="205" r="8"/><circle cx="685" cy="245" r="8"/><circle cx="645" cy="270" r="8"/><circle cx="760" cy="210" r="8"/><circle cx="800" cy="255" r="8"/><circle cx="770" cy="295" r="8"/><circle cx="700" cy="345" r="8"/></g>
+<text x="730" y="380" text-anchor="middle" font-family="Arial" font-size="13" fill="#166534">Connected neighbours remain nearby</text>
+<text x="480" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Global distances and region sizes may be distorted by the embedding.</text>
+</svg>
