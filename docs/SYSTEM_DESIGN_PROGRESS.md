@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **86 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.2); **2 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1–22.2 SVGs are referenced by the current drafts.
+> Manuscript count: **87 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.3); **1 lesson specification remains**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1–22.3 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -13,9 +13,9 @@
 - Status: in-progress
 - [x] Lesson 1 — A Repeatable System Design Interview and Discovery Method — learner-facing manuscript drafted
 - [x] Lesson 2 — Architecture Review, Risks and Decision Documentation — learner-facing manuscript drafted
-- [ ] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — specification only
+- [x] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — learner-facing manuscript drafted
 - [ ] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — specification only
-- [x] Existing dedicated Chapter 22.1 and 22.2 SVGs revised and referenced by the lesson manuscripts
+- [x] Existing dedicated Chapter 22.1, 22.2 and 22.3 SVGs revised and referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 22.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
@@ -27,6 +27,17 @@
 - Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
 - [x] Lessons 21.1–21.4 drafted with matching dedicated SVG references.
 
+**Chapter 22.3 production details**
+
+- One complete learner-facing capstone manuscript drafted. It covers product scope, measurable requirements and invariants; user identity, tenant and membership separation; trusted tenant context; pooled, schema-per-tenant, database-per-tenant and hybrid isolation; layered controls across application, relational data, cache, object storage, search, queues and support operations.
+- Worked scenario: multi-tenant collaboration workspace with 2,000 assumed tenants, 80,000 provisioned members and 20,000 daily active members. Capacity reasoning estimates 2 million API requests/day, approximately 23.1 average requests/second and approximately 185 requests/second at an illustrative 8× peak factor; includes read/write split, storage estimate, concurrency and noisy-neighbour caveats.
+- Data model uses tenant-aware composite primary/foreign keys, same-tenant relationship constraints and a PostgreSQL RLS example with explicit caveats about table ownership, bypass roles, transaction-local context and runtime-role testing.
+- Covers API contracts, membership and resource authorisation, idempotency, optimistic concurrency, modular-monolith boundaries, read/write flows, transactional outbox, notifications, invitation, file access and tenant export.
+- Includes failure table and threat model for IDOR, role escalation, cache/file/search/queue leakage, support access, tenant lifecycle, suspension, export, deletion, recovery, SLOs, observability and cost drivers.
+- Two worked ADRs: pooled tenant-scoped relational storage for the first release, and modular application boundaries with separately operated workers where justified.
+- Existing Chapter 22.3 SVG redesigned to show verified identity/membership and tenant context, scoped application/domain modules, relational data and policies, private object storage, tenant-aware cache/search, outbox/broker/workers and cross-cutting controls; embedded once in the manuscript.
+- Validation performed: manuscript read-back and structural checks, frontmatter and required section checks, one matching SVG reference, balanced Markdown fences, no placeholder markers, outline/overview/ledger consistency and SVG source structure/labels.
+- Technical review, full SVG XML parsing and rendered desktop/mobile inspection, complete relative-link checks, repository build/tests, preview integration and live-site verification remain outstanding. No website integration, seed generation or deployment was performed.
 **Chapter 22.2 production details**
 
 - One 9,188-word learner-facing manuscript drafted. It covers review scope and preparation; critical user journeys and invariants; correctness, scale/performance, reliability/recovery, security/privacy, operations/observability, cost and evolution; dependency graphs and cascading failures; shared-resource coupling; evidence-backed findings; severity, likelihood and prioritisation; risk registers and accepted-risk ownership; alternatives; ADR structure; validation plans; review communication; practical assessment and answer guidance.
