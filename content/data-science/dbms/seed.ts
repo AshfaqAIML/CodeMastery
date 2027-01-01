@@ -14,7 +14,7 @@ const subject: any = {
   "slug": "dbms",
   "name": "DBMS",
   "tagline": "Understand how database systems store, protect, query and coordinate data.",
-  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 33 completed manuscripts, three preserved original introductions and 54 planned lesson pages.",
+  "description": "A 22-chapter Database Management Systems course covering storage, relational design, normalisation, query execution, indexing, transactions, recovery, access control, relational theory, architecture, integrity, programmability, concurrency, security, administration, distributed databases, schema evolution, a capstone and final assessment. The source library contains 34 completed manuscripts, three preserved original introductions and 53 planned lesson pages.",
   "icon": "Database",
   "color": "oklch(0.7 0.13 200)",
   "category": "Data",
@@ -474,16 +474,10 @@ const subject: any = {
           "title": "Auditing: Who Did What",
           "summary": "Choose database and application audit events, protect logs from tampering, and retain only the information needed for accountability.",
           "difficulty": "intermediate",
-          "estimatedMinutes": 40,
+          "estimatedMinutes": 55,
           "order": 4,
           "tags": "dbms,database,postgresql",
-          "planned": true,
-          "plannedPath": "courses/data-science/dbms/chapters/09-multi-user-databases/lessons/04-auditing-who-did-what.md",
-          "visual": {
-            "filename": "04-audit-event-lifecycle.svg",
-            "title": "Audit events move from capture to protected review",
-            "description": "A meaningful action creates a structured event that is redacted, correlated, protected, reviewed and disposed of under a retention policy."
-          }
+          "sourcePath": "courses/data-science/dbms/chapters/09-multi-user-databases/lessons/04-auditing-who-did-what.md"
         }
       ]
     },
