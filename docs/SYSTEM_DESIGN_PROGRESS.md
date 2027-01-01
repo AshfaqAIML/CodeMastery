@@ -3,6 +3,9 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
+> Manuscript count: **52 of 88 drafted** (Chapters 1–13); **36 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 13 SVGs referenced by the new drafts.
+
 
 ## Current frontier
 
