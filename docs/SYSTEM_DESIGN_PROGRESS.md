@@ -3,33 +3,34 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
-> Manuscript count: **68 of 88 drafted** (Chapters 1–17); **20 lesson specifications remain**.
-> SVG inventory: 88 planned; four dedicated Chapter 17 SVGs referenced by the new drafts.
+> Manuscript count: **72 of 88 drafted** (Chapters 1–18); **16 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 18 SVGs referenced by the new drafts.
 
 
 ## Current frontier
 
-**Chapter 17 — Security, Privacy and Threat Modeling**
+**Chapter 18 — Observability and Production Operations**
 
 - Status: in-progress
-- [x] Lesson 1 — Security Goals, Assets, Trust Boundaries and Threat Modeling — learner-facing manuscript drafted
-- [x] Lesson 2 — Authentication, Authorization, Sessions and Tokens — learner-facing manuscript drafted
-- [x] Lesson 3 — Encryption, Secrets and Privacy by Design — learner-facing manuscript drafted
-- [x] Lesson 4 — API Abuse, Web Threats and Secure Service Communication — learner-facing manuscript drafted
+- [x] Lesson 1 — Logs, Metrics, Traces and Correlation — learner-facing manuscript drafted
+- [x] Lesson 2 — SLI, SLO, SLA, Dashboards and Alert Design — learner-facing manuscript drafted
+- [x] Lesson 3 — Load Testing, Profiling and Production Diagnosis — learner-facing manuscript drafted
+- [x] Lesson 4 — Incidents, Runbooks, On-Call and Postmortems — learner-facing manuscript drafted
 - [x] Four dedicated SVG assets referenced in matching lesson manuscripts
 - [ ] Subject-matter review and technical edit
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 17 SVGs
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 18 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after validation; publish only after live-site verification
 
-**Chapter 17 production details**
+**Chapter 18 production details**
 - Four learner-facing manuscripts drafted; each includes objectives, concept teaching, worked example, activity, misconceptions, answer-guided knowledge checks, assessment, glossary and further reading.
-- Four existing dedicated Chapter 17 SVGs referenced by matching manuscripts.
+- Coverage includes telemetry signals and async context, SLI/SLO/error budgets and alerting, load testing/profiling/tail latency, and incident response/runbooks/postmortems.
+- Four existing dedicated Chapter 18 SVGs referenced by matching manuscripts.
 - Technical review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 - No website integration, database seed or deployment was performed.
 
-## Previous chapters
+## Chapter 17 — Security, Privacy and Threat Modeling\n- Status: `in-progress`; four learner-facing manuscripts drafted and four dedicated SVGs referenced. Review and integration remain outstanding.\n\n## Previous chapters
 
 **Chapter 1 — Foundations of System Design and Systems Thinking**
 - Status: `in-progress`; four learner-facing drafts (13,146 words total).

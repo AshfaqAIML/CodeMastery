@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **68** (Chapters 1–17).
+- New learner-facing manuscripts drafted: **72** (Chapters 1–18).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -42,6 +42,17 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 20. **Designing Foundational Backend Systems** — 4 lessons; Intermediate; 5 estimated hours.
 21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
 22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
+
+## Chapter 18 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/18-observability-and-production-operations/lessons/`:
+
+1. **Logs, Metrics, Traces and Correlation** — structured logs, metric types and histograms, traces/spans, queue context propagation, cardinality and privacy-aware telemetry.
+2. **SLI, SLO, SLA, Dashboards and Alert Design** — user-centred indicators, error budgets, burn rates, golden signals, RED/USE and actionable page/ticket policies.
+3. **Load Testing, Profiling and Production Diagnosis** — load/stress/spike/soak profiles, saturation, tail latency, fan-out and hypothesis-driven diagnosis.
+4. **Incidents, Runbooks, On-Call and Postmortems** — severity, incident roles, mitigation-first response, operational runbooks and blameless corrective actions.
+
+Four existing dedicated Chapter 18 SVGs are referenced by the matching manuscripts. The chapter overview, lesson statuses, progress ledger and curriculum implementation audit have been updated. Full SVG XML/render validation, subject-matter review, Markdown/link checks, repository tests and preview integration remain outstanding. Manuscripts remain unpublished.
 
 ## Chapter 17 manuscript production
 

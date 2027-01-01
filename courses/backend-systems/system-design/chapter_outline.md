@@ -3593,7 +3593,7 @@ By completion, learners should be able to:
 #### Lesson 18.1 — Logs, Metrics, Traces and Correlation
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain the three telemetry signals and their diagnostic roles.
 
 **Learning objectives:**
@@ -3637,7 +3637,7 @@ By completion, learners should be able to:
 #### Lesson 18.2 — SLI, SLO, SLA, Dashboards and Alert Design
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Connect user outcomes to service objectives and actionable alerting.
 
 **Learning objectives:**
@@ -3681,7 +3681,7 @@ By completion, learners should be able to:
 #### Lesson 18.3 — Load Testing, Profiling and Production Diagnosis
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Teach controlled tests and evidence-based diagnosis of bottlenecks.
 
 **Learning objectives:**
@@ -3725,7 +3725,7 @@ By completion, learners should be able to:
 #### Lesson 18.4 — Incidents, Runbooks, On-Call and Postmortems
 
 **Lesson ID:** `SYSTEM-DESIGN-CH18-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Show how teams detect, mitigate, communicate and learn from production failures.
 
 **Learning objectives:**
