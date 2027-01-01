@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Non-Functional Requirements and Service Objectives</title>
+<desc id="desc">Three workload columns compare search, checkout and notification across latency, correctness, availability and measurement. A lower strip defines SLI as measurement, SLO as target, and SLA as agreement.</desc>
+<defs><style>.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.t{font:700 27px Arial,sans-serif;fill:#fff}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.row{font:700 14px Arial,sans-serif;fill:#315B7D}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/><rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 03 / LESSON 03</text><text x="58" y="85" class="t">Non-Functional Requirements and Service Objectives</text>
+<rect x="55" y="140" width="1090" height="370" rx="16" fill="#fff" stroke="#9DB3C6" stroke-width="2"/>
+<rect x="55" y="140" width="1090" height="62" rx="16" fill="#E8EDF2"/>
+<text x="115" y="178" class="h">Quality dimension</text>
+<text x="515" y="178" text-anchor="middle" class="h">Search</text>
+<text x="785" y="178" text-anchor="middle" class="h">Checkout</text>
+<text x="1045" y="178" text-anchor="middle" class="h">Notification</text>
+<line x1="55" y1="264" x2="1145" y2="264" stroke="#D3DDE6"/><line x1="55" y1="326" x2="1145" y2="326" stroke="#D3DDE6"/><line x1="55" y1="388" x2="1145" y2="388" stroke="#D3DDE6"/><line x1="55" y1="450" x2="1145" y2="450" stroke="#D3DDE6"/>
+<text x="85" y="239" class="row">Latency / time</text><text x="85" y="301" class="row">Correctness</text><text x="85" y="363" class="row">Availability</text><text x="85" y="425" class="row">Measure</text>
+<text x="515" y="239" text-anchor="middle" class="b">p95 ≤ 350 ms</text><text x="785" y="239" text-anchor="middle" class="b">Outcome ≤ 1 s</text><text x="1045" y="239" text-anchor="middle" class="b">Queue ≤ 5 s</text>
+<text x="515" y="301" text-anchor="middle" class="b">Useful results</text><text x="785" y="301" text-anchor="middle" class="b">No duplicate order</text><text x="1045" y="301" text-anchor="middle" class="b">No lost event</text>
+<text x="515" y="363" text-anchor="middle" class="b">99.9% example</text><text x="785" y="363" text-anchor="middle" class="b">99.9% example</text><text x="1045" y="363" text-anchor="middle" class="b">99.5% example</text>
+<text x="515" y="425" text-anchor="middle" class="b">API response</text><text x="785" y="425" text-anchor="middle" class="b">Reconciled result</text><text x="1045" y="425" text-anchor="middle" class="b">Provider hand-off</text>
+<text x="600" y="482" text-anchor="middle" class="s">All targets are illustrative; define denominator, window and boundary for each SLI.</text>
+<rect x="55" y="540" width="340" height="82" rx="14" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/><text x="225" y="572" text-anchor="middle" class="h">SLI = Measurement</text><text x="225" y="598" text-anchor="middle" class="s">What do we measure?</text>
+<rect x="430" y="540" width="340" height="82" rx="14" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/><text x="600" y="572" text-anchor="middle" class="h">SLO = Target</text><text x="600" y="598" text-anchor="middle" class="s">How good should it be?</text>
+<rect x="805" y="540" width="340" height="82" rx="14" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/><text x="975" y="572" text-anchor="middle" class="h">SLA = Agreement</text><text x="975" y="598" text-anchor="middle" class="s">What commitment and remedy?</text>
+<text x="600" y="665" text-anchor="middle" class="s">Quality targets differ by workload and must include privacy, security and recovery needs.</text>
+</svg>

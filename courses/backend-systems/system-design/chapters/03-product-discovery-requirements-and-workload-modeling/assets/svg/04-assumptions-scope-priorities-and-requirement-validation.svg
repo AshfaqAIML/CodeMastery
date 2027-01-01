@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Assumptions, Scope, Priorities and Requirement Validation</title>
+<desc id="desc">Known facts, assumptions, constraints and open questions are recorded, high-risk assumptions are validated, requirements are prioritised into Must, Should, Could and Won't, then linked to acceptance criteria and test evidence.</desc>
+<defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315B7D"/></marker><style>.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.t{font:700 27px Arial,sans-serif;fill:#fff}.h{font:700 18px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.a{stroke:#315B7D;stroke-width:3;fill:none;marker-end:url(#ar4)}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/><rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 03 / LESSON 04</text><text x="58" y="85" class="t">Assumptions, Scope, Priorities and Requirement Validation</text>
+<rect x="55" y="150" width="230" height="135" rx="15" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/><text x="170" y="185" text-anchor="middle" class="h">Make uncertainty visible</text><text x="170" y="216" text-anchor="middle" class="b">Facts • assumptions</text><text x="170" y="241" text-anchor="middle" class="b">Constraints • questions</text><text x="170" y="265" text-anchor="middle" class="s">Owner + confidence + impact</text>
+<path d="M285 218 H335" class="a"/>
+<rect x="345" y="150" width="230" height="135" rx="15" fill="#DDF3ED" stroke="#6AA997" stroke-width="2"/><text x="460" y="185" text-anchor="middle" class="h">Validate high-risk items</text><text x="460" y="216" text-anchor="middle" class="b">Interview • prototype</text><text x="460" y="241" text-anchor="middle" class="b">Pilot • data • test</text><text x="460" y="265" text-anchor="middle" class="s">Evidence changes confidence</text>
+<path d="M575 218 H625" class="a"/>
+<rect x="635" y="130" width="500" height="175" rx="15" fill="#fff" stroke="#9DB3C6" stroke-width="2"/><text x="885" y="162" text-anchor="middle" class="h">Prioritised release scope (MoSCoW)</text>
+<rect x="665" y="185" width="100" height="76" rx="10" fill="#DDF3ED" stroke="#6AA997"/><text x="715" y="215" text-anchor="middle" class="h">Must</text><text x="715" y="240" text-anchor="middle" class="s">Core value</text>
+<rect x="780" y="185" width="100" height="76" rx="10" fill="#E3EFFB" stroke="#6F91B7"/><text x="830" y="215" text-anchor="middle" class="h">Should</text><text x="830" y="240" text-anchor="middle" class="s">Important</text>
+<rect x="895" y="185" width="100" height="76" rx="10" fill="#FFF0D8" stroke="#C39A5F"/><text x="945" y="215" text-anchor="middle" class="h">Could</text><text x="945" y="240" text-anchor="middle" class="s">Optional</text>
+<rect x="1010" y="185" width="100" height="76" rx="10" fill="#F2EAFB" stroke="#927EB5"/><text x="1060" y="215" text-anchor="middle" class="h">Won't now</text><text x="1060" y="240" text-anchor="middle" class="s">Deferred</text>
+<path d="M885 305 V365 H750 V410" class="a"/>
+<rect x="620" y="420" width="260" height="112" rx="15" fill="#FFF0D8" stroke="#C39A5F" stroke-width="2"/><text x="750" y="457" text-anchor="middle" class="h">Trace requirements</text><text x="750" y="485" text-anchor="middle" class="b">Need → rule → acceptance</text><text x="750" y="509" text-anchor="middle" class="s">Implementation + owner</text>
+<path d="M620 475 H560" class="a"/>
+<rect x="280" y="420" width="270" height="112" rx="15" fill="#E3EFFB" stroke="#6F91B7" stroke-width="2"/><text x="415" y="457" text-anchor="middle" class="h">Verify with evidence</text><text x="415" y="485" text-anchor="middle" class="b">Tests • pilot • measures</text><text x="415" y="509" text-anchor="middle" class="s">Review change impact</text>
+<path d="M415 420 V365 H170 V295" class="a"/>
+<rect x="55" y="565" width="1090" height="70" rx="15" fill="#102A43"/><text x="600" y="594" text-anchor="middle" style="font:700 18px Arial,sans-serif;fill:#fff">A requirement is not validated merely because it is written or signed.</text><text x="600" y="618" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#D0E5EF">Use evidence to revise scope, estimates, acceptance criteria and operational ownership.</text>
+<text x="600" y="675" text-anchor="middle" class="s">MVP means the smallest coherent test of an important hypothesis, not an unsafe or random subset of features.</text>
+</svg>

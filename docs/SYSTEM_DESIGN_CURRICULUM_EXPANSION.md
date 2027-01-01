@@ -1,0 +1,98 @@
+# System Design Curriculum Expansion — Implementation and Visual Audit
+
+**Repository:** `AshfaqAIML/CodeMastery`  
+**Branch:** `curriculum/system-design-22-chapters`  
+**Scope:** System Design only, by explicit user-approved exception.
+
+## Preservation
+
+The existing live edition contained one published chapter and 18 lesson manuscripts. The original chapter plan and 18 source manuscripts are preserved under `courses/backend-systems/system-design/legacy/`. The deployment seed and course JSON under `content/backend-systems/system-design/` are not modified. This is a curriculum-specification and manuscript-writing update, not a live-site publication.
+
+## Revised curriculum
+
+- Expanded chapters: **22**.
+- Planned lesson specifications: **88** (four per chapter).
+- Original SVG assets: **88** (one per lesson).
+- Original published manuscripts preserved: **18**.
+- New learner-facing manuscripts drafted: **20** (Chapters 1–5).
+- New learner-facing manuscripts marked published: **0**.
+- New course content automatically published: **No**.
+
+## Chapter inventory
+
+1. **Foundations of System Design and Systems Thinking** — 4 lessons; Beginner; 3.5 estimated hours.
+2. **The Web Request Lifecycle and Network Foundations** — 4 lessons; Beginner; 3.5 estimated hours.
+3. **Product Discovery, Requirements and Workload Modeling** — 4 lessons; Beginner; 3.5 estimated hours.
+4. **Capacity Estimation and Performance Models** — 4 lessons; Beginner–Intermediate; 4 estimated hours.
+5. **API Contracts and Interface Design** — 4 lessons; Beginner–Intermediate; 4 estimated hours.
+6. **Data Modeling and Storage Architecture** — 4 lessons; Beginner–Intermediate; 4 estimated hours.
+7. **Database Internals and Query Performance** — 4 lessons; Intermediate; 4 estimated hours.
+8. **Database Scaling, Replication and Partitioning** — 4 lessons; Intermediate; 4 estimated hours.
+9. **Caching and Content Delivery** — 4 lessons; Intermediate; 4 estimated hours.
+10. **Traffic Management and Load Balancing** — 4 lessons; Intermediate; 4 estimated hours.
+11. **Asynchronous Messaging and Event-Driven Design** — 4 lessons; Intermediate; 4.5 estimated hours.
+12. **Distributed Systems Fundamentals** — 4 lessons; Intermediate; 4.5 estimated hours.
+13. **Consistency, Transactions and Coordination Patterns** — 4 lessons; Advanced; 4.5 estimated hours.
+14. **Reliability, Resilience and Disaster Recovery** — 4 lessons; Intermediate–Advanced; 4.5 estimated hours.
+15. **Edge Networking and Production Infrastructure** — 4 lessons; Intermediate; 4.5 estimated hours.
+16. **Architecture Styles and Service Boundaries** — 4 lessons; Intermediate–Advanced; 4.5 estimated hours.
+17. **Security, Privacy and Threat Modeling** — 4 lessons; Intermediate; 4.5 estimated hours.
+18. **Observability and Production Operations** — 4 lessons; Intermediate–Advanced; 4.5 estimated hours.
+19. **Advanced System Design Patterns and Cost Control** — 4 lessons; Advanced; 4.5 estimated hours.
+20. **Designing Foundational Backend Systems** — 4 lessons; Intermediate; 5 estimated hours.
+21. **Designing High-Scale Product Systems** — 4 lessons; Advanced; 5.5 estimated hours.
+22. **Architecture Review, System Design Interviews and Capstone** — 4 lessons; Advanced; 6 estimated hours.
+
+## Quality controls authored
+
+- Chapter plans contain overview, rationale, prerequisites, objectives, lesson index, project, assessment and visual index.
+- Lesson specifications contain summary, objectives, topic coverage, teaching sequence, worked example, activity, misconceptions, knowledge checks and outcome.
+- Each lesson has a dedicated SVG referenced by its lesson and chapter asset table.
+- Chapter 1's four diagrams show system boundary, responsibility ownership, C4 levels of zoom and quality attributes.
+- Chapter 2's four diagrams show request journey, DNS and transport, HTTP/TLS message contract, and latency decomposition.
+- Chapter 3's four diagrams show stakeholder discovery, workflow state transitions, service objective differences and assumption-to-validation traceability.
+- Chapter 4's four diagrams show user-to-traffic conversion, Little's Law and queueing, separate storage and bandwidth paths, and a measured capacity/sensitivity comparison.
+- Chapter 5's four diagrams show public API boundary layers, idempotent request replay, cursor pagination with contract evolution, and interaction styles with webhook/rate protection.
+- Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
+- Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
+- Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
+- Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
+- Twenty learner-facing manuscripts use `status: in-progress` and `published: false`; the other 68 lessons remain specifications.
+- README specifies future content and visual standards.
+- Legacy crosswalk maps original source lessons to the expanded structure.
+
+## Chapter 4 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/04-capacity-estimation-and-performance-models/lessons/`:
+
+1. **Traffic, Active Users and Requests per Second** — registered/active/concurrent users, behavior-to-request models, read/write mix, average and peak QPS, seasonality, retries and background jobs.
+2. **Latency, Throughput, Concurrency and Little's Law** — response time and percentiles, arrival/completion rates, saturation, queueing, unit-consistent Little's Law calculations and in-flight requests.
+3. **Storage, Bandwidth and Data-Growth Estimation** — record and object size, retention, daily/monthly/annual growth, metadata, indexes, replicas, backups, ingress, egress and bit/byte conversions.
+4. **Capacity Models, Bottlenecks and Sensitivity Analysis** — measured safe capacity, utilisation, headroom, CPU/memory/I/O/connections, N+1, bottleneck analysis, sensitivity and load testing.
+
+Each manuscript includes learning objectives, detailed explanations, worked calculations, practical activities, misconceptions, knowledge checks with answer guidance, expected competency, glossary and further reading. Each embeds its matching dedicated SVG.
+
+## Chapter 5 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/05-api-contracts-and-interface-design/lessons/`:
+
+1. **Resources, Endpoints and API Boundaries** — resource naming, collection/item operations, schemas, validation, authorization and OpenAPI contract-first design.
+2. **HTTP Semantics, Idempotency and Error Design** — safe/idempotent semantics, status codes, RFC 9457 errors, idempotency keys, atomic reservation, replay and payment retry behavior.
+3. **Pagination, Filtering, Versioning and Contract Evolution** — offset/cursor trade-offs, deterministic ordering, page limits, filters, compatibility and measured deprecation.
+4. **API Styles, Webhooks and Traffic Protection** — REST/RPC/GraphQL/gRPC, SSE/WebSockets, signed webhooks, deduplication, quotas and rate limiting.
+
+All four manuscripts contain prerequisites, objectives, worked examples, practical activities, misconceptions, knowledge checks with answer guidance, glossary, further reading and one matching embedded SVG. Word counts: 1699, 1743, 1699, 1783.
+
+## Manual repository validation still required
+
+1. Independently audit the worked arithmetic, units and assumptions.
+2. Parse all four Chapter 4 SVGs as XML and render representative files at desktop and mobile widths.
+3. Run repository Markdown/frontmatter validators, build/type checks and tests.
+4. Verify relative Markdown links, image paths, IDs, chapter and lesson counts.
+5. Review technical explanations and capacity examples for correctness.
+6. Verify importer and course-page behavior in preview before seeding.
+7. Publish expanded content only in a separate reviewed integration after complete manuscripts exist.
+
+## Publication boundary
+
+The live seed, course JSON and the original 18-lesson live edition remain unchanged. New manuscripts are drafts only. No automatic deployment or publication is claimed.

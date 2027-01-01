@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Latency, Connections and Network Failure</title>
+<desc id="desc">A sample cold request latency budget breaks time into DNS, connection, TLS, edge and application entry, three downstream service calls and response transfer. A second comparison shows how independent calls may overlap, while timeout and retry controls keep failures bounded.</desc>
+<defs><style>.t{font:700 26px Arial,sans-serif;fill:#fff}.k{font:600 15px Arial,sans-serif;fill:#D0E5EF}.h{font:700 17px Arial,sans-serif;fill:#142D42}.b{font:14px Arial,sans-serif;fill:#29485F}.s{font:13px Arial,sans-serif;fill:#315B7D}.axis{stroke:#315B7D;stroke-width:2}</style></defs>
+<rect width="1200" height="700" rx="24" fill="#F2F6FA"/>
+<rect x="28" y="24" width="1144" height="76" rx="18" fill="#102A43"/>
+<text x="58" y="57" class="k">SYSTEM DESIGN • CHAPTER 02 / LESSON 04</text>
+<text x="58" y="85" class="t">Latency, Connections and Network Failure</text>
+
+<text x="65" y="145" class="h">Illustrative cold-request budget (368 ms)</text>
+<text x="65" y="172" class="s">Durations are assumptions for learning; measure real production traffic.</text>
+<g transform="translate(65 200)">
+<rect x="0" y="0" width="67" height="55" rx="7" fill="#7EA7CF"/><text x="33" y="34" text-anchor="middle" class="b">12</text>
+<rect x="67" y="0" width="195" height="55" rx="7" fill="#6AA997"/><text x="164" y="34" text-anchor="middle" class="b">35 TCP</text>
+<rect x="262" y="0" width="140" height="55" rx="7" fill="#C39A5F"/><text x="332" y="34" text-anchor="middle" class="b">25 TLS</text>
+<rect x="402" y="0" width="112" height="55" rx="7" fill="#927EB5"/><text x="458" y="34" text-anchor="middle" class="b">28 edge</text>
+<rect x="514" y="0" width="238" height="55" rx="7" fill="#C47B7B"/><text x="633" y="34" text-anchor="middle" class="b">75 + 110 + 65</text>
+<rect x="752" y="0" width="50" height="55" rx="7" fill="#8D9EAB"/><text x="777" y="34" text-anchor="middle" class="b">18</text>
+<text x="33" y="82" text-anchor="middle" class="s">DNS</text>
+<text x="164" y="82" text-anchor="middle" class="s">TCP</text>
+<text x="332" y="82" text-anchor="middle" class="s">TLS</text>
+<text x="458" y="82" text-anchor="middle" class="s">Edge/app</text>
+<text x="633" y="82" text-anchor="middle" class="s">3 serial calls</text>
+<text x="777" y="82" text-anchor="middle" class="s">Response</text>
+<text x="402" y="121" text-anchor="middle" class="h">12 + 35 + 25 + 28 + 250 + 18 = 368 ms</text>
+</g>
+
+<line x1="65" y1="365" x2="1135" y2="365" class="axis"/>
+
+<text x="65" y="405" class="h">Downstream work: serial or independent parallel?</text>
+<text x="65" y="445" class="b">Serial</text>
+<rect x="190" y="423" width="150" height="38" rx="7" fill="#7EA7CF"/><text x="265" y="448" text-anchor="middle" class="b">75 ms</text>
+<rect x="340" y="423" width="220" height="38" rx="7" fill="#6AA997"/><text x="450" y="448" text-anchor="middle" class="b">110 ms</text>
+<rect x="560" y="423" width="130" height="38" rx="7" fill="#C39A5F"/><text x="625" y="448" text-anchor="middle" class="b">65 ms</text>
+<text x="710" y="448" class="h">250 ms total</text>
+
+<text x="65" y="510" class="b">Parallel</text>
+<rect x="190" y="480" width="150" height="38" rx="7" fill="#7EA7CF"/><text x="265" y="505" text-anchor="middle" class="b">75 ms</text>
+<rect x="190" y="527" width="220" height="38" rx="7" fill="#6AA997"/><text x="300" y="552" text-anchor="middle" class="b">110 ms</text>
+<rect x="190" y="574" width="130" height="38" rx="7" fill="#C39A5F"/><text x="255" y="599" text-anchor="middle" class="b">65 ms</text>
+<text x="710" y="552" class="h">≈110 ms + overhead</text>
+
+<rect x="860" y="410" width="270" height="206" rx="15" fill="#102A43"/>
+<text x="995" y="445" text-anchor="middle" style="font:700 18px Arial,sans-serif;fill:#fff">Bound the failure path</text>
+<text x="885" y="481" style="font:14px Arial,sans-serif;fill:#D0E5EF">• Stage timeouts</text>
+<text x="885" y="510" style="font:14px Arial,sans-serif;fill:#D0E5EF">• Overall deadline</text>
+<text x="885" y="539" style="font:14px Arial,sans-serif;fill:#D0E5EF">• Limited retry attempts</text>
+<text x="885" y="568" style="font:14px Arial,sans-serif;fill:#D0E5EF">• Backoff + jitter</text>
+<text x="885" y="597" style="font:14px Arial,sans-serif;fill:#D0E5EF">• Idempotency for side effects</text>
+
+<text x="600" y="675" text-anchor="middle" class="s">Parallelism is valid only when calls are independent; retries can amplify load during an outage.</text>
+</svg>

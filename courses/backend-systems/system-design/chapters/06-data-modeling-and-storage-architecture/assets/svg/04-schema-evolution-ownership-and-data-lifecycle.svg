@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 6.4: Schema Evolution, Ownership and Data Lifecycle</title><desc id="d">Schema migration timeline with compatibility, backfill, cutover and retirement.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
+<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 06 / LESSON 04</text>
+<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Schema Evolution, Ownership and Data Lifecycle</text>
+<line x1="125" y1="290" x2="835" y2="290" stroke="#52718D" stroke-width="5"/>
+<circle cx="135" cy="290" r="17" fill="#7293B8" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="65" y="205" width="140" height="66" rx="12" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+<text x="135" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Expand schema</text>
+<line x1="135" y1="271" x2="135" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
+<circle cx="305" cy="290" r="17" fill="#71A99B" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="235" y="370" width="140" height="66" rx="12" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+<text x="305" y="396" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Deploy</text>
+<text x="305" y="416" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">compatible code</text>
+<line x1="305" y1="307" x2="305" y2="370" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
+<circle cx="475" cy="290" r="17" fill="#C19A5D" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="405" y="205" width="140" height="66" rx="12" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+<text x="475" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Backfill and</text>
+<text x="475" y="251" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">verify</text>
+<line x1="475" y1="271" x2="475" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
+<circle cx="645" cy="290" r="17" fill="#947DB2" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="575" y="370" width="140" height="66" rx="12" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+<text x="645" y="396" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Switch</text>
+<text x="645" y="416" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">reads/writes</text>
+<line x1="645" y1="307" x2="645" y2="370" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
+<circle cx="815" cy="290" r="17" fill="#C17A7A" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="745" y="205" width="140" height="66" rx="12" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+<text x="815" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Contract old</text>
+<text x="815" y="251" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">schema</text>
+<line x1="815" y1="271" x2="815" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
+<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Schema migration timeline with compatibility, backfill, cutover and retirement.</text>
+</svg>

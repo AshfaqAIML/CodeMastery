@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">Quality attributes around the user outcome</title>
+<desc id="desc">The user outcome and correct business behavior sit at the center. Surrounding quality concerns include performance, availability, security and privacy, durability, maintainability, operability and cost. The diagram emphasises that design priorities must be selected from the product's risks and constraints.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#55718A"/></marker></defs>
+<rect width="1000" height="600" rx="24" fill="#F4F8FC"/>
+<rect x="28" y="24" width="944" height="64" rx="15" fill="#142A43"/>
+<text x="52" y="64" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Lesson 1.4 — Quality attributes shape the design</text>
+<rect x="365" y="230" width="270" height="120" rx="22" fill="#142A43" stroke="#142A43" stroke-width="2"/>
+<text x="500" y="276" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">USER OUTCOME</text>
+<text x="500" y="309" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#C6DFEA">Correct useful behavior</text>
+<rect x="65" y="130" width="220" height="90" rx="16" fill="#E1F4EC" stroke="#65A58D" stroke-width="2"/>
+<text x="175" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#214B3C">Performance</text>
+<text x="175" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Latency and throughput</text>
+<rect x="390" y="120" width="220" height="90" rx="16" fill="#E8F1FC" stroke="#5B83B0" stroke-width="2"/>
+<text x="500" y="156" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24496F">Availability</text>
+<text x="500" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Usable when needed</text>
+<rect x="715" y="130" width="220" height="90" rx="16" fill="#FFF0D8" stroke="#C49A55" stroke-width="2"/>
+<text x="825" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#694916">Security &amp; privacy</text>
+<text x="825" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Protect data and access</text>
+<rect x="65" y="390" width="220" height="90" rx="16" fill="#F2EAFB" stroke="#9A84B5" stroke-width="2"/>
+<text x="175" y="426" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#57416F">Maintainability</text>
+<text x="175" y="453" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Safe to understand and change</text>
+<rect x="390" y="400" width="220" height="90" rx="16" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+<text x="500" y="436" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#7A3D3D">Durability</text>
+<text x="500" y="463" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Retain committed data</text>
+<rect x="715" y="390" width="220" height="90" rx="16" fill="#E8F1FC" stroke="#5B83B0" stroke-width="2"/>
+<text x="825" y="426" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24496F">Operability and cost</text>
+<text x="825" y="453" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#405E78">Run, diagnose and support</text>
+<path d="M285 190 L365 250 M500 210 V230 M715 190 L635 250 M285 435 L365 330 M500 400 V350 M715 435 L635 330" stroke="#55718A" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="500" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#405E78">Prioritise by user impact, risk, workload, constraints and operating cost.</text>
+</svg>

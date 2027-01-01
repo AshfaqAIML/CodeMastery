@@ -1,73 +1,54 @@
 # System Design
 
-> Course ID `SYSTEM-DESIGN` · domain `backend-systems` · 1 chapters · 18 lessons · status: **published (live on the website)**.
-
-A guided system design course from foundations to interview-ready practice: how systems work, how to scale core backend systems, distributed systems and reliability, and real design exercises. Every chapter explains each term on first use, with real-world problems, architecture diagrams, worked examples, trade-off analysis, and interview questions.
+> Course ID `SYSTEM-DESIGN` · domain `backend-systems` · expanded curriculum: **22 chapters and 88 lesson specifications**.
+> Existing live edition: 18 published lessons. The expanded curriculum is planned, not published.
 
 ## Course Identity
 
 | Field | Value |
 |---|---|
-| Course title | System Design |
 | Course ID | `SYSTEM-DESIGN` |
-| Domain | `backend-systems` |
-| Course slug (permanent) | `system-design` |
-| Level | beginner-friendly, progressive |
-| Site status | COMPLETE |
-| Tagline | Design systems that scale - from requests and clients to trade-offs and capacity thinking. |
-
-**Target learners.** Absolute beginners — no prior knowledge of the subject is assumed. Every term is explained on first use; every lesson builds on earlier lessons in plain, everyday language.
-
-**Course objectives.** Take the learner from zero to genuine, working competence in the subject by working through the chapters strictly in order.
+| Permanent slug | `system-design` |
+| Level | Absolute beginner → advanced |
+| Expanded curriculum | 22 chapters · 4 lessons each · 88 planned specifications |
+| Existing live edition | 18 published lessons, preserved in the deployment seed |
+| Expansion publication state | Planned; not seeded |
 
 ## Repository Navigation
 
-| Path | Meaning |
-|---|---|
-| `README.md` | This file — the course's instruction manual and generation contract. |
-| `chapter_outline.md` | The definitive syllabus: every chapter, its purpose, lessons, objectives and dependencies, in order. |
-| `chapters/NN-…/NN-….md` | One chapter document per chapter: overview, objectives, lesson index, assessments. |
-| `chapters/NN-…/lessons/NN-….md` | The learner-facing lesson manuscripts — the course's actual educational content. |
-| `../../../content/<domain>/<slug>/` | The deployment seed (`seed.ts`) that publishes this course to the website's database. Read-only to chapter authors. |
+- `chapter_outline.md` — authoritative curriculum and lesson-level teaching specifications.
+- `chapters/NN-slug/NN-slug.md` — chapter plan, outcomes, lesson index, assessment and asset index.
+- `chapters/NN-slug/lessons/NN-slug.md` — detailed lesson-generation specification.
+- `chapters/NN-slug/assets/svg/*.svg` — original topic-specific lesson visuals.
+- `legacy/published-lessons/` — preserved source manuscripts.
+- `legacy/README.md` — original-to-expanded source crosswalk.
+- `../../../content/backend-systems/system-design/` — live deployment seed; read-only during planning.
 
-## Chapter-Generation Instructions
+## Mandatory Chapter-Generation Contract
 
-Any future agent generating or editing a chapter of this course **must**:
-1. Read this README completely.
-2. Read `chapter_outline.md` — the approved syllabus and chapter order.
-3. Inspect the preceding chapter and its lessons before writing new material.
-4. Follow the approved lesson order; never renumber existing lessons.
-5. Avoid duplicating material already taught in earlier lessons.
-6. Preserve the difficulty progression (basic → intermediate → advanced).
-7. Match the established educational voice of the existing lessons (simple, example-first, term-on-first-use).
-8. Write the complete chapter into its correct directory under `chapters/`.
-9. Include practical activities, worked examples and assessments in every lesson.
-10. Validate the chapter (structure, numbering, links, frontmatter) before publishing.
+1. Read this README and the complete `chapter_outline.md` first.
+2. Generate one complete chapter in syllabus order unless directed otherwise.
+3. Produce all four specified lessons; do not change titles, IDs or order without an approved outline update.
+4. Explain what each concept means, why it matters, how it works, where it is used, its limitations and mastery evidence.
+5. Write for absolute beginners and define jargon on first use.
+6. Include detailed explanations, worked examples, practical activities, misconceptions, knowledge checks and answer guidance.
+7. Create original, topic-specific SVGs—not decorative placeholder diagrams.
+8. Embed every SVG in the correct lesson with alt text and meaningful caption.
+9. Preserve legacy manuscripts; never delete or overwrite useful content.
+10. Keep incomplete material `planned`; file existence is not completion.
+11. Verify Markdown links, SVG XML, IDs, numbering, examples and repository checks.
+12. Do not edit `content/backend-systems/system-design/seed.ts` during curriculum planning; publishing requires a separate reviewed integration.
 
-### Mandatory Educational Writing Standard
+## Mandatory Educational Standard
 
-Write for absolute beginners. Use: simple natural language, short meaningful explanations, everyday analogies, step-by-step demonstrations, gradual concept introduction, practical examples, worked solutions, clear exercise instructions, chapter summaries, and glossaries for unfamiliar terminology. Avoid: unexplained jargon, complicated sentences, assumed prior knowledge, compressed explanations, repetition across chapters, and artificial length. Technical accuracy is never sacrificed for simplicity.
+Each final lesson must include an introduction, why it matters, prerequisites, measurable objectives, detailed topic coverage, step-by-step teaching, worked examples, practical applications, exercises, common misconceptions, knowledge checks with answer reasoning, expected competencies, glossary and verified references.
 
-### Standard Chapter Manuscript Structure
+## SVG Standard
 
-New complete chapters should contain: chapter title and introduction · learning objectives · why the subject matters · prerequisites · detailed concept explanations · step-by-step examples · practical demonstrations · diagrams where useful · exercises · worked solutions or answer guidance · common mistakes · chapter summary · key terminology · knowledge assessment · further reading. Adapt the structure to the subject rather than applying it mechanically.
+Choose the most informative diagram type: sequence, flow, architecture, topology, comparison, state machine, matrix, timeline, hierarchy or graph. Every SVG must be original, accurate, responsive with `viewBox`, accessible through `title` and `desc`, readable on mobile and independent of external scripts. Prefer one dedicated visual per major topic; avoid meaningless shapes.
 
-### Visual and Document Standards
+## Research, Status and Publication
 
-When a diagram materially improves understanding: create an accurate original SVG, use a descriptive filename, store it in the chapter's directory, embed it with Markdown image syntax and descriptive alt text, and keep tables and code examples portable for DOCX/PDF export and the website importer. Code examples must be complete and runnable.
+Prefer standards, official documentation and primary sources. Verify URLs and technical claims. Use `planned` → `in-progress` → `review` → `completed` → `published`. Publish only after full manuscript review, integration and live-site verification.
 
-### Research and Reference Policy
-
-Prefer official documentation and reputable sources. Verify claims. Never fabricate citations, publications or URLs. Keep a reference list for source-dependent material and distinguish established facts from illustrative examples.
-
-### Chapter-Generation Output Requirements
-
-Every chapter-generation task must produce: the complete learner-facing lesson manuscript(s) in the correct directory · relevant SVG diagrams or other supporting assets · exercises and assessments · references · and an honest status record.
-
-### Status Conventions
-
-`planned` → `in-progress` → `review` → `completed` → `published`. A file's existence never implies completion; `published` is only used when the content is live on the website. The existing lesson manuscripts here are **published** per the site's records.
-
-### Lossless Content Policy
-
-The lesson manuscripts in this directory were extracted losslessly from the deployment seed. From this point the lesson files here are the canonical source: **never hand-edit `content/<domain>/<slug>/seed.ts`** (see `docs/COURSE_MIGRATION_MAP.md`).
+The live website continues to serve the 18-lesson edition from `content/backend-systems/system-design/seed.ts`; this curriculum branch does not change that data.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">Pagination and contract evolution</title><desc id="desc">A collection is traversed using deterministic cursor pages. In parallel, an additive optional field is introduced, clients migrate, usage is measured and only then is an old contract deprecated.</desc>
+<defs><marker id="c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<text x="50" y="55" font-size="25" font-weight="bold" fill="#1e3a8a">Stable collection traversal</text>
+<rect x="45" y="90" width="250" height="100" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="170" y="130" text-anchor="middle" font-size="21" fill="#1e3a8a">Page 1</text><text x="170" y="160" text-anchor="middle" font-size="16" fill="#1e3a8a">50 ordered items</text>
+<path d="M295 140 H390" stroke="#64748b" stroke-width="3" marker-end="url(#c)"/><text x="342" y="120" text-anchor="middle" font-size="14" fill="#334155">opaque cursor</text>
+<rect x="400" y="90" width="250" height="100" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="525" y="130" text-anchor="middle" font-size="21" fill="#1e3a8a">Page 2</text><text x="525" y="160" text-anchor="middle" font-size="16" fill="#1e3a8a">next 50 after sort key</text>
+<path d="M650 140 H745" stroke="#64748b" stroke-width="3" marker-end="url(#c)"/><rect x="755" y="90" width="285" height="100" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="897" y="130" text-anchor="middle" font-size="21" fill="#14532d">End of collection</text><text x="897" y="160" text-anchor="middle" font-size="16" fill="#14532d">No next token</text>
+<text x="50" y="260" font-size="25" font-weight="bold" fill="#1e3a8a">Safe contract evolution</text>
+<rect x="45" y="300" width="210" height="110" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="150" y="342" text-anchor="middle" font-size="20" fill="#334155">Current API</text><text x="150" y="372" text-anchor="middle" font-size="15" fill="#334155">Existing clients</text>
+<path d="M255 355 H325" stroke="#64748b" stroke-width="3" marker-end="url(#c)"/>
+<rect x="335" y="300" width="210" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="440" y="342" text-anchor="middle" font-size="20" fill="#1e3a8a">Add optional field</text><text x="440" y="372" text-anchor="middle" font-size="15" fill="#1e3a8a">No old behavior changed</text>
+<path d="M545 355 H615" stroke="#64748b" stroke-width="3" marker-end="url(#c)"/>
+<rect x="625" y="300" width="190" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="720" y="342" text-anchor="middle" font-size="20" fill="#14532d">Migrate clients</text><text x="720" y="372" text-anchor="middle" font-size="15" fill="#14532d">Measure adoption</text>
+<path d="M815 355 H875" stroke="#64748b" stroke-width="3" marker-end="url(#c)"/>
+<rect x="885" y="300" width="155" height="110" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="962" y="342" text-anchor="middle" font-size="19" fill="#78350f">Deprecate</text><text x="962" y="372" text-anchor="middle" font-size="15" fill="#78350f">After window</text>
+<text x="550" y="485" text-anchor="middle" font-size="18" fill="#475569">Deterministic order + unique tie-breaker · compatibility evidence before removal</text>
+</svg>
