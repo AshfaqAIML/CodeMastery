@@ -6,18 +6,18 @@
 
 ## Current frontier
 
-**Chapter 5 — API Contracts and Interface Design**
+**Chapter 7 — Database Internals and Query Performance**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Resources, Endpoints and API Boundaries — full learner-facing draft written (1699 words)
-- [x] Lesson 2 — HTTP Semantics, Idempotency and Error Design — full learner-facing draft written (1743 words)
-- [x] Lesson 3 — Pagination, Filtering, Versioning and Contract Evolution — full learner-facing draft written (1699 words)
-- [x] Lesson 4 — API Styles, Webhooks and Traffic Protection — full learner-facing draft written (1783 words)
+- [x] Lesson 1 — Indexes, Data Access Paths and Query Plans — full learner-facing draft written (2327 words)
+- [x] Lesson 2 — Transactions, Locks and Isolation Anomalies — full learner-facing draft written (2099 words)
+- [x] Lesson 3 — Connection Pools, Query Patterns and Resource Saturation — full learner-facing draft written (2128 words)
+- [x] Lesson 4 — Measure, Tune and Validate Database Performance — full learner-facing draft written (1987 words)
 - [x] Four topic-specific SVGs embedded in matching lessons
-- [x] Request/response examples, decision rules, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
-- [x] IETF RFC 9110, RFC 9457, RFC 5789, OpenAPI and Google API design references added
+- [x] Index/query-plan examples, concurrent transaction schedules, pool-budget and N+1 examples, benchmark and tuning guidance included
+- [x] Official PostgreSQL and PgBouncer references added
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 5 SVG assets
+- [ ] XML validation and rendered visual inspection for Chapter 7 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
@@ -39,9 +39,24 @@
 - Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 4 — Capacity Estimation and Performance Models**
+- Status: `in-progress`; four learner-facing drafts (9,795 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 5 — API Contracts and Interface Design**
+- Status: `in-progress`; four learner-facing drafts (6,924 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 6 — Data Modeling and Storage Architecture**
+- Status: `in-progress`; four learner-facing drafts (8,160 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 5–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 8–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

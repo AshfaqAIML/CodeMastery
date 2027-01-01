@@ -1,24 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 7.2: Transactions, Locks and Isolation Anomalies</title><desc id="d">Two transaction schedule showing shared-row conflict and resolution.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 07 / LESSON 02</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Transactions, Locks and Isolation Anomalies</text>
-<rect x="55" y="120" width="210" height="48" rx="12" fill="#DCEBFA" stroke="#7293B8" stroke-width="2"/>
-<text x="160" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#10243A">CLIENT / PRODUCER</text>
-<line x1="160" y1="165" x2="160" y2="455" stroke="#9BB0C2" stroke-dasharray="7 7" stroke-width="2"/>
-<rect x="375" y="120" width="210" height="48" rx="12" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="480" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#10243A">SERVICE / COORDINATOR</text>
-<line x1="480" y1="165" x2="480" y2="455" stroke="#9BB0C2" stroke-dasharray="7 7" stroke-width="2"/>
-<rect x="695" y="120" width="210" height="48" rx="12" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="800" y="150" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#10243A">DATA / DEPENDENCY</text>
-<line x1="800" y1="165" x2="800" y2="455" stroke="#9BB0C2" stroke-dasharray="7 7" stroke-width="2"/>
-<line x1="160" y1="210" x2="480" y2="210" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="320" y="202" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Transaction A</text>
-<line x1="480" y1="256" x2="800" y2="256" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="640" y="248" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Shared row</text>
-<line x1="800" y1="302" x2="160" y2="302" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="480" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Transaction B</text>
-<line x1="160" y1="348" x2="480" y2="348" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="320" y="340" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Lock or conflict</text>
-<line x1="480" y1="394" x2="800" y2="394" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<text x="640" y="386" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#10243A">Commit outcome</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Two transaction schedule showing shared-row conflict and resolution.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="title desc">
+<title id="title">Concurrent transactions and isolation</title>
+<desc id="desc">Two buyers attempt to reserve the final ticket. Both can read the old value in an unsafe read-then-write schedule. The corrected path locks or conditionally updates the inventory row; one transaction commits, and the competing transaction waits then observes no remaining ticket and rolls back.</desc>
+<defs><marker id="q2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#64748b"/></marker></defs>
+<text x="55" y="48" font-size="24" font-weight="bold" fill="#991b1b">Unsafe: both decisions use the same old value</text>
+<rect x="55" y="80" width="220" height="95" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="165" y="118" text-anchor="middle" font-size="21" fill="#1e3a8a">Transaction A</text><text x="165" y="147" text-anchor="middle" font-size="16" fill="#1e3a8a">reads remaining = 1</text>
+<rect x="55" y="190" width="220" height="95" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="165" y="228" text-anchor="middle" font-size="21" fill="#1e3a8a">Transaction B</text><text x="165" y="257" text-anchor="middle" font-size="16" fill="#1e3a8a">reads remaining = 1</text>
+<path d="M275 128 H345 V180 H390 M275 238 H345 V180 H390" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#q2)"/>
+<rect x="400" y="125" width="270" height="110" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="535" y="168" text-anchor="middle" font-size="22" fill="#991b1b">Both attempt reserve</text><text x="535" y="199" text-anchor="middle" font-size="16" fill="#991b1b">Oversell risk</text>
+<path d="M670 180 H740" stroke="#dc2626" stroke-width="3" marker-end="url(#q2)"/><rect x="750" y="125" width="315" height="110" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="907" y="168" text-anchor="middle" font-size="21" fill="#991b1b">Invariant may be broken</text><text x="907" y="199" text-anchor="middle" font-size="16" fill="#991b1b">Two reservations for one ticket</text>
+<text x="55" y="340" font-size="24" font-weight="bold" fill="#14532d">Corrected: coordinate at the inventory row</text>
+<rect x="55" y="375" width="220" height="95" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="165" y="415" text-anchor="middle" font-size="20" fill="#14532d">A locks / updates</text><text x="165" y="444" text-anchor="middle" font-size="16" fill="#14532d">remaining = 0</text>
+<path d="M275 422 H380" stroke="#16a34a" stroke-width="3" marker-end="url(#q2)"/>
+<rect x="390" y="375" width="255" height="95" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="517" y="415" text-anchor="middle" font-size="21" fill="#14532d">A creates reservation</text><text x="517" y="444" text-anchor="middle" font-size="16" fill="#14532d">COMMIT</text>
+<path d="M645 422 H730" stroke="#64748b" stroke-width="3" marker-end="url(#q2)"/><rect x="740" y="375" width="325" height="95" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="902" y="415" text-anchor="middle" font-size="20" fill="#78350f">B resumes, sees 0</text><text x="902" y="444" text-anchor="middle" font-size="16" fill="#78350f">ROLLBACK / reject</text>
+<text x="560" y="535" text-anchor="middle" font-size="18" fill="#475569">A row-level invariant needs a conditional write, lock or stronger isolation.</text>
 </svg>
