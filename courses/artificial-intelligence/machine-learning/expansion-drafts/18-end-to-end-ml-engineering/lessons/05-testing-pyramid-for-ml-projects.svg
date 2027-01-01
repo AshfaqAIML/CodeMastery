@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Test from small functions to the integrated project</title><desc id="desc">Most checks are small unit tests, supported by contract tests and a smaller number of local integration tests.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Test from small functions to the integrated project</text>
+
+<polygon points="480,105 170,405 790,405" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<line x1="275" y1="305" x2="685" y2="305" stroke="#64748b" stroke-width="2"/>
+<line x1="365" y1="215" x2="595" y2="215" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="185" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1e3a8a">Local integration</text>
+<text x="480" y="270" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1e3a8a">Contracts</text>
+<text x="480" y="365" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1e3a8a">Unit tests</text>
+<text x="480" y="455" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Fast, isolated checks should be the foundation</text>
+
+</svg>

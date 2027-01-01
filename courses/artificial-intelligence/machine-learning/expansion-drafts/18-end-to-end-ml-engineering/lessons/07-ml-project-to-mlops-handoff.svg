@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Local ML engineering hands a tested artifact to MLOps</title><desc id="desc">The ML project supplies the model bundle, schema and evidence; MLOps adds governed deployment, serving and ongoing operations.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Local ML engineering hands a tested artifact to MLOps</text>
+
+<rect x="70" y="145" width="340" height="220" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="240" y="185" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1e3a8a">ML engineering</text>
+<text x="240" y="230" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Prediction contract</text><text x="240" y="265" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Model artifact + schema</text><text x="240" y="300" text-anchor="middle" font-family="Arial" font-size="17" fill="#1e3a8a">Tests + evaluation evidence</text>
+<line x1="410" y1="255" x2="545" y2="255" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="545" y="145" width="340" height="220" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="715" y="185" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#14532d">MLOps</text>
+<text x="715" y="230" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Versioning + orchestration</text><text x="715" y="265" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Serving + monitoring</text><text x="715" y="300" text-anchor="middle" font-family="Arial" font-size="17" fill="#14532d">Retraining + rollback</text>
+<text x="480" y="430" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">The handoff is explicit; local inference does not equal deployment</text>
+
+</svg>
