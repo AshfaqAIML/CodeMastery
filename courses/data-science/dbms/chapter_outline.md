@@ -1,6 +1,6 @@
 # DBMS — Chapter Outline
 
-> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 40 completed manuscripts; 47 planned).
+> Course ID `DBMS` · domain `data-science` · 22 chapters · 90 lessons (3 published; 41 completed manuscripts; 46 planned).
 > This outline is the definitive syllabus and chapter-generation specification for the course.
 
 ## Course Overview
@@ -683,37 +683,28 @@ Learners who complete the course will be able to:
 
 #### Lesson 11.3 — Relational Algebra: Selection, Projection and Sets
 
-**Summary:** Evaluate selection, projection, rename, union, difference and Cartesian product as operations that transform relations.
+**Manuscript status:** completed learner-facing manuscript; not yet published on the website. See `lessons/03-relational-algebra-selection-projection-and-sets.md`.
+
+**Summary:** Use relational algebra to filter tuples, choose attributes, rename relations and combine compatible sets; translate logical operators into SQL.
 
 **Objectives:**
-- Explain relational algebra: selection, projection and sets using correct terminology and a plain-language example.
-- Trace the mechanism or decision process involved and identify its important assumptions.
-- Apply the concept to a new database scenario and justify the chosen approach.
+- Explain relational algebra and its role in relational query processing.
+- Distinguish selection, projection, rename, union, intersection, difference and Cartesian product.
+- Evaluate expressions step by step and show intermediate relations.
+- Check union compatibility and translate basic expressions into SQL.
+- Explain SQL bag semantics, NULL behaviour and safe operator rewrites.
 
-**Concepts:**
-- Selection filters tuples using a predicate
-- Projection retains chosen attributes and removes duplicates under set semantics
-- Union and difference require compatible input schemas
+**Concepts:** Closure; selection (σ); projection (π); rename (ρ); union (∪); intersection (∩); difference (−); Cartesian product (×); union compatibility; relational set semantics versus SQL bag semantics; logical expressions versus physical execution plans.
 
-**Teaching sequence:**
-1. Begin with the practical problem that relational algebra: selection, projection and sets is intended to solve.
-2. Define each new term and distinguish it from the nearest related concept.
-3. Trace the mechanism step by step using the lesson's diagram and a small example.
-4. Work through the example, showing intermediate states and the result.
-5. Compare a safe approach with a common incorrect or inefficient approach.
-6. Complete the practical exercise and explain the reasoning behind the result.
+**Teaching sequence:** Introduce relations as inputs and outputs; demonstrate selection and projection; compose operators; rename relations and attributes; combine compatible relations with set operators; calculate a Cartesian product; translate expressions into SQL; inspect duplicate and NULL differences; evaluate equivalence and operator-order examples.
 
-**Worked example:** Evaluate σCourse='DBMS'(Enrolment), then project LearnerID and CourseID; show each intermediate result.
+**Worked example:** Evaluate π LearnerID, CourseID (σ CourseID = 501 (Enrolment)), showing the original relation, selected tuples and projected result.
 
-**Practical:** Complete six relational-algebra expressions and show the intermediate relation after every operator.
+**Practical exercise:** Complete six relational-algebra expressions, show each intermediate relation, and explain set compatibility, difference direction and Cartesian-product cardinality.
 
-**Common mistakes:** Memorising the name of relational algebra: selection, projection and sets without understanding the condition under which it applies.; Applying the technique without checking its integrity, concurrency or operational trade-offs.; Treating a product-specific implementation detail as a rule that every DBMS must follow.
+**Visual asset:** `assets/svg/03-basic-relational-algebra-operators.svg` — An Enrolment relation passes through selection and projection; set-operation results and Cartesian-product cardinality are also illustrated.
 
-**Assessment:** Explain the central rule of relational algebra: selection, projection and sets without looking at the lesson.; Apply the rule to a changed scenario and show the intermediate reasoning.; Identify one failure mode and describe how you would test for it.
-
-**Expected outcome:** The learner can explain relational algebra: selection, projection and sets, apply it to a realistic example, and recognise the main trade-off or failure mode.
-
-**SVG:** `assets/svg/03-basic-relational-algebra-operators.svg` — The visual shows selection filtering tuples, projection retaining chosen attributes, and set operators combining compatible relations.
+**Assessment:** Ten knowledge-check questions with answer guidance, including application and reasoning questions.
 
 #### Lesson 11.4 — Joins, Semi-Joins and Relational Division
 
