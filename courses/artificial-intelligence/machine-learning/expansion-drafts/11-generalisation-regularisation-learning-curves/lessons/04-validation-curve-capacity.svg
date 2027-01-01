@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Validation curve compares error with model capacity</title>
+<desc id="desc">The horizontal axis represents increasing model capacity. Training error steadily decreases. Validation error first decreases, reaches a low region, and then increases, illustrating a possible overfitting region.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Validation curve: change model capacity</text>
+<path d="M120 390 H850 M120 390 V110" stroke="#475569" stroke-width="2" fill="none"/>
+<text x="490" y="455" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Increasing model capacity</text>
+<text x="62" y="250" transform="rotate(-90 62 250)" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Error (lower is better)</text>
+<path d="M155 150 C310 245 520 305 820 335" stroke="#0284c7" stroke-width="5" fill="none"/>
+<path d="M155 160 C300 255 470 310 575 270 S735 190 820 160" stroke="#d97706" stroke-width="5" fill="none"/>
+<text x="750" y="355" font-family="Arial" font-size="16" font-weight="700" fill="#075985">Training</text>
+<text x="750" y="145" font-family="Arial" font-size="16" font-weight="700" fill="#92400e">Validation</text>
+<rect x="430" y="110" width="180" height="280" fill="#dcfce7" opacity="0.32"/>
+<text x="520" y="92" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#166534">Useful region</text>
+<text x="225" y="260" font-family="Arial" font-size="15" fill="#64748b">May be too simple</text>
+<text x="700" y="235" font-family="Arial" font-size="15" fill="#92400e">Possible overfit</text>
+<text x="480" y="482" text-anchor="middle" font-family="Arial" font-size="13" fill="#64748b">Illustrative shape only — inspect actual fold results and the task context.</text>
+</svg>

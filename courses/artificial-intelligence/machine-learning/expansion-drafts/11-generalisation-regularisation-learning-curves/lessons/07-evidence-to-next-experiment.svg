@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Evidence leads to a specific next experiment</title>
+<desc id="desc">Four evidence cards show different observations: high errors with a small gap, a large generalisation gap, improving validation as sample size grows, and unstable repeated predictions. Each card points to a distinct next investigation rather than one universal solution.</desc>
+<rect width="960" height="500" rx="22" fill="#ffffff"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">Match the next experiment to the evidence</text>
+<g transform="translate(45 110)">
+<rect width="410" height="145" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="205" y="38" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1d4ed8">High training + validation error</text>
+<text x="205" y="72" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Check features, target and assumptions</text>
+<text x="205" y="103" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Then test justified capacity changes</text>
+</g>
+<g transform="translate(505 110)">
+<rect width="410" height="145" rx="16" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="205" y="38" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#a16207">Large generalisation gap</text>
+<text x="205" y="72" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Inspect sample size and split design</text>
+<text x="205" y="103" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Test capacity controls or regularisation</text>
+</g>
+<g transform="translate(45 285)">
+<rect width="410" height="145" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="205" y="38" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#166534">Validation improves with more data</text>
+<text x="205" y="72" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Check representativeness and label quality</text>
+<text x="205" y="103" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Estimate value of additional examples</text>
+</g>
+<g transform="translate(505 285)">
+<rect width="410" height="145" rx="16" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="205" y="38" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#9d174d">Predictions unstable across samples</text>
+<text x="205" y="72" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Inspect influential rows and sparse groups</text>
+<text x="205" y="103" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">Test a less sample-sensitive approach</text>
+</g>
+<text x="480" y="475" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">These are hypotheses to test, not automatic fixes or guaranteed outcomes.</text>
+</svg>

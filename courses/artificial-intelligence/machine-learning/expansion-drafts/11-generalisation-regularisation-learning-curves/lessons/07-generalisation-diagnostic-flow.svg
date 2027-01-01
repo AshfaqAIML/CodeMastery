@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Generalisation diagnostic workflow</title>
+<desc id="desc">A seven-step flow moves from defining the prediction task to checking the split, establishing a baseline, comparing training and validation performance, selecting a diagnostic curve, running one controlled experiment and reporting the final evidence.</desc>
+<rect width="960" height="500" rx="22" fill="#f8fafc"/>
+<text x="48" y="58" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">A repeatable diagnostic workflow</text>
+<g font-family="Arial" font-size="16" font-weight="700" text-anchor="middle">
+<rect x="55" y="110" width="230" height="72" rx="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="170" y="153" fill="#075985">1. Define the task</text>
+<rect x="365" y="110" width="230" height="72" rx="13" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="480" y="153" fill="#166534">2. Check the split</text>
+<rect x="675" y="110" width="230" height="72" rx="13" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="790" y="153" fill="#92400e">3. Establish a baseline</text>
+<rect x="675" y="255" width="230" height="72" rx="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="790" y="298" fill="#5b21b6">4. Read train/validation</text>
+<rect x="365" y="255" width="230" height="72" rx="13" fill="#fce7f3" stroke="#db2777" stroke-width="2"/><text x="480" y="298" fill="#9d174d">5. Choose a diagnostic</text>
+<rect x="55" y="255" width="230" height="72" rx="13" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/><text x="170" y="298" fill="#3f6212">6. Test one hypothesis</text>
+<rect x="365" y="390" width="230" height="65" rx="13" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="480" y="430" fill="#334155">7. Report and freeze</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" fill="none">
+<path d="M285 146 H365 M595 146 H675 M790 182 V255 M675 291 H595 M365 291 H285 M170 327 V422 H365"/>
+</g>
+<g fill="#475569"><path d="M353 137 L365 146 L353 155"/><path d="M663 137 L675 146 L663 155"/><path d="M781 243 L790 255 L799 243"/><path d="M607 282 L595 291 L607 300"/><path d="M297 282 L285 291 L297 300"/><path d="M353 413 L365 422 L353 431"/></g>
+<text x="480" y="480" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">The final test set is evaluated only after the development workflow is fixed.</text>
+</svg>
