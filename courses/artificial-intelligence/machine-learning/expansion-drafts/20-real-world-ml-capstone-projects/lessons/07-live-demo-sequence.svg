@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A project demo moves from question to reproducible evidence</title><desc id="desc">The presenter explains the task, runs a small command, shows the report, discusses a failure and answers reviewer questions.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">A project demo moves from question to reproducible evidence</text>
+
+<rect x="45" y="155" width="160" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="125" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Question</text>
+<rect x="225" y="155" width="160" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="305" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Run</text>
+<rect x="405" y="155" width="160" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="485" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Report</text>
+<rect x="585" y="155" width="160" height="68" rx="14" fill="#fee2e2" stroke="#64748b" stroke-width="1.5"/><text x="665" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Failure</text>
+<rect x="765" y="155" width="150" height="68" rx="14" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/><text x="840" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Defence</text>
+<line x1="205" y1="189" x2="225" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="385" y1="189" x2="405" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="565" y1="189" x2="585" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="745" y1="189" x2="765" y2="189" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="190" y="305" width="580" height="74" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="480" y="350" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#0f172a">Static evidence remains available if the demo fails</text>
+
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">One-day-ahead demand forecasting uses recent history</title><desc id="desc">Past demand and calendar context form a feature row, which is used to forecast the next day before its demand is observed.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">One-day-ahead demand forecasting uses recent history</text>
+
+<line x1="110" y1="270" x2="850" y2="270" stroke="#334155" stroke-width="3"/>
+<g fill="#2563eb"><circle cx="160" cy="250" r="7"/><circle cx="230" cy="215" r="7"/><circle cx="300" cy="230" r="7"/><circle cx="370" cy="190" r="7"/><circle cx="440" cy="225" r="7"/><circle cx="510" cy="185" r="7"/></g>
+<line x1="600" y1="140" x2="600" y2="340" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="600" y="118" text-anchor="middle" font-family="Arial" font-size="17" fill="#991b1b">Forecast origin</text>
+<rect x="650" y="190" width="185" height="90" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="742" y="225" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#14532d">Tomorrow</text><text x="742" y="252" text-anchor="middle" font-family="Arial" font-size="15" fill="#166534">Predicted demand</text>
+<text x="340" y="330" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e3a8a">Observed demand history</text>
+<text x="480" y="425" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Only information known before the red line is available</text>
+
+</svg>

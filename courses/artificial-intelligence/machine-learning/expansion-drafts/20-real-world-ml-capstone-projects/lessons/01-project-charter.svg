@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A project charter connects intent to evidence</title><desc id="desc">A concise charter describes the user decision, prediction target, available information, baseline, evaluation design and limits.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">A project charter connects intent to evidence</text>
+
+<rect x="50" y="145" width="170" height="68" rx="14" fill="#e0e7ff" stroke="#64748b" stroke-width="1.5"/><text x="135" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Context</text><rect x="250" y="145" width="170" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="335" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Decision</text><rect x="450" y="145" width="170" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="535" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Prediction</text><rect x="650" y="145" width="260" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="780" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Evaluation + limits</text>
+<line x1="220" y1="179" x2="250" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="420" y1="179" x2="450" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="620" y1="179" x2="650" y2="179" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="130" y="290" width="700" height="84" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="326" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#0f172a">A written agreement before model search</text>
+<text x="480" y="355" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Unit · target · time · features · baseline · metric · scope</text>
+
+</svg>

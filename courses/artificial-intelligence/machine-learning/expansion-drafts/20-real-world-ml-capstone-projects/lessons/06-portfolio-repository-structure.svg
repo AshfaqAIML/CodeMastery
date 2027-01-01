@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Three projects live under one navigable portfolio</title><desc id="desc">A shared overview connects each project folder, while every project retains its own code, data notes, tests and reports.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Three projects live under one navigable portfolio</text>
+
+<rect x="265" y="95" width="430" height="70" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="480" y="138" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1e3a8a">Portfolio README</text>
+<line x1="480" y1="165" x2="480" y2="225" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="205" y1="225" x2="755" y2="225" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="205" y1="225" x2="205" y2="260" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="480" y1="225" x2="480" y2="260" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="755" y1="225" x2="755" y2="260" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<rect x="75" y="260" width="260" height="68" rx="14" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/><text x="205" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project A</text><rect x="350" y="260" width="260" height="68" rx="14" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/><text x="480" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project B</text><rect x="625" y="260" width="260" height="68" rx="14" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/><text x="755" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Project C</text>
+<text x="480" y="390" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">Each folder: README · data notes · source · tests · reports</text>
+
+</svg>
