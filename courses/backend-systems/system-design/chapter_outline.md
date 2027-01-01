@@ -4549,47 +4549,53 @@ By completion, learners should be able to:
 **Preserved source:** legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md (read-only reference; do not overwrite).
 #### Lesson 22.4 — Final Assessment, Portfolio Presentation and Professional Readiness
 
-**Lesson ID:** `SYSTEM-DESIGN-CH22-L04`  
-**Status:** `planned`  
-**Summary:** Validate independent competence and present architecture as a reviewable portfolio artefact.
+**Lesson ID:** SYSTEM-DESIGN-CH22-L04  
+**Status:** in-progress — complete learner-facing assessment manuscript drafted; unpublished.  
+**Summary:** Assess independent competence through a weighted rubric, timed design scenario, panel defence, changed-constraint exercise, revision and a truthful engineering portfolio.
 
 **Learning objectives:**
-- explain each listed concept and its trade-off;
-- trace the relevant request, data or control path;
-- apply the technique in the worked scenario and practical task;
-- diagnose at least one failure mode.
+- assess system-design ability through observable evidence;
+- complete and defend an independent scenario design;
+- adapt to changes in consistency, failover, security and cost constraints;
+- distinguish designed, prototyped, simulated, tested, deployed and operated evidence;
+- produce portfolio documentation with assumptions, diagrams, ADRs, risks, validation and honest limitations;
+- turn review feedback into a prioritised learning plan.
 
 **Topic-by-topic concept coverage:**
-1. **design rubric and competencies.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-2. **scenario assessment.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-3. **portfolio documentation.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
-4. **revision and learning plan.** Define the concept in this scenario; explain the problem it solves; trace its mechanism and the request/data path it changes; identify its trade-offs and failure boundary; show where it is used; and state a practical selection or diagnostic rule.
+1. **design rubric and competencies.** Define observable competency evidence; use four performance levels; assess requirements, capacity, correctness, APIs, architecture, reliability, security, operations, cost and communication; use gating failures for unsafe designs.
+2. **scenario assessment.** Complete a time-boxed ticketing/flash-sale design; calculate visitor, purchase and polling load; protect inventory and payment invariants; respond to concurrency, payment ambiguity, regional recovery and budget changes.
+3. **portfolio documentation.** Publish a reviewable design pack with README, context/container/sequence diagrams, assumptions, calculations, data/API contracts, threat model, SLOs, ADRs, risk register, evidence level and limitations; protect confidential information.
+4. **revision and learning plan.** Record evidence-based feedback, prioritise critical gaps, revise ADRs and diagrams, define validation and repeat assessment under a changed scenario.
 
 **Teaching sequence:**
-1. Establish problem, assumptions and terms.
-2. Explain concepts in dependency order: design rubric and competencies; scenario assessment.
-3. Work through: Present capstone to panel challenging consistency, failover and cost.
-4. Compare an alternative and expose a failure path.
-5. Apply the decision rule to a new case.
+1. Explain assessment fairness, observable evidence and performance levels.
+2. Complete the initial scenario and workload calculations.
+3. Defend consistency, payment, failover and cost decisions under new constraints.
+4. Score the design with weighted criteria and non-compensable quality gates.
+5. Produce a portfolio, revision log and measurable development plan.
 
-**Worked demonstration:** Present capstone to panel challenging consistency, failover and cost.
+**Worked demonstration:** Present a reserved-seat ticketing design for 12,000 tickets and 250,000 visitors in ten minutes; defend inventory correctness and payment reconciliation; respond to RPO/RTO and cost changes.
 
-**Practical application:** Create portfolio brief with diagrams, ADRs and self-assessment.
+**Practical application:** Deliver a complete independent design pack, panel presentation, revision log and portfolio README that accurately labels proposed, simulated, tested, deployed and operated work.
 
 **Common misconceptions:**
-- Claim readiness from diagram alone.
-- Hide unresolved risks.
+- Claiming readiness from a diagram or assessment score alone.
+- Treating planned validation as completed evidence.
+- Hiding unresolved risks or inventing provider guarantees.
+- Optimising for a preferred technology rather than stated requirements.
+- Publishing confidential information or overstating personal contribution.
 
 **Knowledge checks:**
-1. Which competency is weakest?
-2. What should be validated first?
+1. What makes a competency assessable?
+2. Why are critical correctness failures treated as gates?
+3. What can a candidate claim when a design has a load-test plan but no measured run?
 
-**Expected competency:** Learner can explain design rubric and competencies and scenario assessment and apply them to the stated scenario.
+**Expected competency:** Learner can independently design, defend and revise a system; explain the evidence and limitations of the work; and present it as a reviewable professional portfolio.
 
-**SVG asset:** `chapters/22-architecture-review-interviews-and-capstone/assets/svg/04-final-assessment-portfolio-presentation-and-professional-readiness.svg`  
-**Visual purpose:** Readiness loop from concept mastery through independent design, review and revision.
+**SVG asset:** chapters/22-architecture-review-interviews-and-capstone/assets/svg/04-final-assessment-portfolio-presentation-and-professional-readiness.svg  
+**Visual purpose:** Six-stage readiness pathway from clarification and independent design through evidence presentation, panel challenge, revision and portfolio publication, with correctness, security, recovery and honesty as quality gates.
 
-**Preserved source:** `legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md` (read-only reference; do not overwrite).
+**Preserved source:** legacy/published-lessons/18-chapter-18-advanced-patterns-interview-method-and-final-readiness-assessment.md (read-only reference; do not overwrite).
 
 **Visual asset index:**
 
