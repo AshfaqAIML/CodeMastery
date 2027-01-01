@@ -39,9 +39,19 @@
 - Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 4 — Capacity Estimation and Performance Models**
+- Status: `in-progress`; four learner-facing drafts (9,795 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 5 — API Contracts and Interface Design**
+- Status: `in-progress`; four learner-facing drafts (6,924 words total).
+- Four dedicated SVGs revised and embedded.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 5–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 7–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
