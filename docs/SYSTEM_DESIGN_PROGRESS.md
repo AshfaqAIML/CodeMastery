@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **81 of 88 drafted** (Chapters 1–21, Lesson 21.1); **7 lesson specifications remain**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1 SVG are referenced by the current drafts.
+> Manuscript count: **82 of 88 drafted** (Chapters 1–21, Lessons 21.1–21.2); **6 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1 and 21.2 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -12,15 +12,23 @@
 
 - Status: in-progress
 - [x] Lesson 1 — Design a Social Feed and Recommendation Path — learner-facing manuscript drafted
-- [ ] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — specification only
+- [x] Lesson 2 — Design Ride Booking and Location-Aware Dispatch — learner-facing manuscript drafted
 - [ ] Lesson 3 — Design Video Streaming and Search/Autocomplete — specification only
 - [ ] Lesson 4 — Design Flash Sales, Ticketing and Inventory Reservation — specification only
-- [x] Matching dedicated Chapter 21.1 SVG referenced by the lesson manuscript
+- [x] Matching dedicated Chapter 21.1 and 21.2 SVGs referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 21.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 21 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 21 completed only after all four lessons and validation; publish only after live-site verification
+
+**Chapter 21.2 production details**
+
+- One learner-facing manuscript drafted. It covers geospatial cells and neighboring-cell search; H3/geohash/S2/PostGIS/Redis index choices; adaptive location updates and freshness; out-of-order event protection; route ETA and candidate ranking; batch matching; time-limited offers; atomic ride and driver assignment; two distinct concurrency races; privacy; failure recovery; operational metrics; practical activity; answer-guided knowledge checks; assessment; glossary and references.
+- The workload exercise assumes 30,000 active drivers and a four-second average update interval, yielding 7,500 location updates/second; a 2.5× peak multiplier gives 18,750/second. These are illustrative design assumptions, not measured traffic or a performance guarantee.
+- Existing dedicated SVG asset referenced: `chapters/21-designing-high-scale-product-systems/assets/svg/02-design-ride-booking-and-location-aware-dispatch.svg`.
+- Technical review, full SVG XML/render validation, relative-link validation, repository checks and preview integration remain outstanding.
+- No website integration, database seed or deployment was performed.
 
 **Chapter 21.1 production details**
 
@@ -82,7 +90,7 @@
 
 ## Remaining chapters
 
-Chapter 21 lessons 21.2–21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+Chapter 21 lessons 21.3–21.4 and all four Chapter 22 lessons remain to be authored. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
