@@ -3,24 +3,26 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.
+> Manuscript count: **56 of 88 drafted** (Chapters 1–14); **32 lesson specifications remain**.
+> SVG inventory: 88 planned; four dedicated Chapter 14 SVGs referenced by the new drafts.
+
 
 ## Current frontier
 
-**Chapter 7 — Database Internals and Query Performance**
+**Chapter 14 — Reliability, Resilience and Disaster Recovery**
 
-- Status: `in-progress`
-- [x] Lesson 1 — Indexes, Data Access Paths and Query Plans — full learner-facing draft written (2327 words)
-- [x] Lesson 2 — Transactions, Locks and Isolation Anomalies — full learner-facing draft written (2099 words)
-- [x] Lesson 3 — Connection Pools, Query Patterns and Resource Saturation — full learner-facing draft written (2128 words)
-- [x] Lesson 4 — Measure, Tune and Validate Database Performance — full learner-facing draft written (1987 words)
-- [x] Four topic-specific SVGs embedded in matching lessons
-- [x] Index/query-plan examples, concurrent transaction schedules, pool-budget and N+1 examples, benchmark and tuning guidance included
-- [x] Official PostgreSQL and PgBouncer references added
+- Status: in-progress
+- [x] Lesson 1 — Failure Models, Redundancy and Fault Domains — learner-facing manuscript drafted
+- [x] Lesson 2 — Timeouts, Retries, Circuit Breakers and Bulkheads — learner-facing manuscript drafted
+- [x] Lesson 3 — Backups, Replication and Disaster Recovery Objectives — learner-facing manuscript drafted
+- [x] Lesson 4 — Graceful Degradation, Error Budgets and Resilience Testing — learner-facing manuscript drafted
+- [x] Four dedicated SVG assets referenced in matching lesson manuscripts
+- [x] Fault domains, correlated failures, redundancy, deadlines, retries, circuit breakers, bulkheads, backup/PITR, RPO/RTO, degraded modes, SLOs and resilience experiments covered
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 7 SVG assets
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 14 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
-- [ ] Mark completed only after all checks pass; publish only after live-site verification
+- [ ] Mark completed only after validation; publish only after live-site verification
 
 ## Previous chapters
 
@@ -54,9 +56,39 @@
 - Four dedicated SVGs revised and embedded.
 - Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
 
+**Chapter 7 — Database Internals and Query Performance**
+- Status: `in-progress`; four learner-facing drafts (8,541 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 8 — Database Scaling, Replication and Partitioning**
+- Status: `in-progress`; four learner-facing drafts (8,348 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 9 — Caching and Content Delivery**
+- Status: `in-progress`; four learner-facing drafts (8,970 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 10 — Traffic Management and Load Balancing**
+- Status: in-progress; four learner-facing drafts (7,744 words total).
+- Four dedicated SVGs embedded in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 12 — Distributed Systems Fundamentals**
+- Status: `in-progress`; four learner-facing drafts (9,199 words total).
+- Four dedicated topic-specific SVGs referenced in matching lesson manuscripts.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+**Chapter 11 — Asynchronous Messaging and Event-Driven Design**
+- Status: `in-progress`; four learner-facing drafts (6,628 words total).
+- Four dedicated topic-specific SVGs referenced in matching lessons.
+- Subject-matter review, full SVG XML/render validation, repository checks and preview integration remain outstanding.
+
 ## Remaining chapters
 
-Chapters 8–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
+Chapters 15–22 remain `planned` and must be generated in the approved syllabus order. Produce one complete chapter per generation cycle. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 

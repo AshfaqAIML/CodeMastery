@@ -1,21 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 9.4: Invalidation, Stampedes and Stale-Data Control</title><desc id="d">Freshness flow from expiry to controlled refresh and replacement.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 09 / LESSON 04</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Invalidation, Stampedes and Stale-Data Control</text>
-<rect x="65" y="240" width="150" height="102" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="140" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Fresh entry</text>
-<line x1="215" y1="290" x2="235" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="235" y="240" width="150" height="102" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="310" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Expiry</text>
-<text x="310" y="305" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">approaching</text>
-<line x1="385" y1="290" x2="405" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="405" y="240" width="150" height="102" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="480" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Refresh running</text>
-<line x1="555" y1="290" x2="575" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="575" y="240" width="150" height="102" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<text x="650" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Stale response</text>
-<line x1="725" y1="290" x2="745" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="745" y="240" width="150" height="102" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<text x="820" y="283" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">New value</text>
-<text x="480" y="410" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600" fill="#52718D">Every transition must preserve the business invariant</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Freshness flow from expiry to controlled refresh and replacement.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Invalidation, stampedes and stale-data control</title>
+  <desc id="desc">A source write commits then emits an invalidation or version change. A popular expired key uses single-flight request coalescing, TTL jitter and bounded stale serving during refresh. Circuit breakers, rate limits and bulkheads protect the origin when cache or database dependencies are unhealthy.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="760" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#172b4d">Control freshness and bound refresh work</text>
+  <text x="60" y="105" font-family="Arial" font-size="20" font-weight="700" fill="#17365d">Write / invalidation path</text>
+  <rect x="55" y="130" width="245" height="90" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="177" y="165" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Source DB commit</text>
+  <text x="177" y="192" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Authoritative update</text>
+  <rect x="365" y="130" width="245" height="90" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="487" y="165" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Outbox / version event</text>
+  <text x="487" y="192" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Reliable change signal</text>
+  <rect x="675" y="130" width="245" height="90" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="797" y="165" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#155944">Invalidate / advance</text>
+  <text x="797" y="192" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">New key generation</text>
+  <rect x="985" y="130" width="160" height="90" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="1065" y="165" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#714b0f">Old key</text>
+  <text x="1065" y="192" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Unreachable</text>
+  <path d="M300 175 H357 M610 175 H667 M920 175 H977" stroke="#49627a" stroke-width="3" marker-end="url(#a)"/>
+  <text x="60" y="290" font-family="Arial" font-size="20" font-weight="700" fill="#17365d">Popular key expires / becomes stale</text>
+  <rect x="55" y="315" width="245" height="100" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="177" y="354" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#714b0f">Concurrent callers</text>
+  <text x="177" y="383" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Many requests for same key</text>
+  <rect x="365" y="315" width="245" height="100" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="487" y="354" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#155944">Coalesced refresh</text>
+  <text x="487" y="383" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">One in-flight loader / key</text>
+  <rect x="675" y="315" width="245" height="100" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="797" y="354" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Source refresh</text>
+  <text x="797" y="383" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Bounded concurrency + timeout</text>
+  <rect x="985" y="315" width="160" height="100" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="1065" y="354" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">New value</text>
+  <text x="1065" y="383" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Version / TTL</text>
+  <path d="M300 365 H357 M610 365 H667 M920 365 H977" stroke="#49627a" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="55" y="465" width="1090" height="105" rx="16" fill="#fff" stroke="#36866c" stroke-width="2"/>
+  <text x="600" y="500" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#155944">Bounded stale response, only when the product allows it</text>
+  <text x="600" y="530" text-anchor="middle" font-family="Arial" font-size="15" fill="#155944">Serve stale-while-revalidate / stale-if-error within a maximum age; never use stale display data as authoritative inventory approval.</text>
+  <text x="60" y="625" font-family="Arial" font-size="20" font-weight="700" fill="#17365d">Origin protection</text>
+  <rect x="55" y="650" width="245" height="76" rx="12" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="177" y="680" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#40316f">Circuit breaker</text>
+  <text x="177" y="705" text-anchor="middle" font-family="Arial" font-size="13" fill="#40316f">Stop failing calls</text>
+  <rect x="365" y="650" width="245" height="76" rx="12" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="487" y="680" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#17365d">Rate / admission limit</text>
+  <text x="487" y="705" text-anchor="middle" font-family="Arial" font-size="13" fill="#274663">Bound incoming work</text>
+  <rect x="675" y="650" width="245" height="76" rx="12" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="797" y="680" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#714b0f">Bulkhead / timeout</text>
+  <text x="797" y="705" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">Reserve capacity</text>
+  <rect x="985" y="650" width="160" height="76" rx="12" fill="#f9e3e2" stroke="#b65f5c" stroke-width="2"/>
+  <text x="1065" y="680" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#7b302d">Shed load</text>
+  <text x="1065" y="705" text-anchor="middle" font-family="Arial" font-size="13" fill="#7b302d">Protect origin</text>
 </svg>

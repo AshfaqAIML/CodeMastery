@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH13
 chapter_number: 13
 title: "Consistency, Transactions and Coordination Patterns"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Advanced"
 estimated_minutes: 270
@@ -11,6 +11,8 @@ order: 13
 ---
 
 # Chapter 13 — Consistency, Transactions and Coordination Patterns
+
+**Production status:** `in-progress` — four learner-facing manuscripts drafted; review and validation remain outstanding.
 
 ## Chapter Overview
 
@@ -97,6 +99,12 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Consistency Guarantees and Session Semantics | 2 | [02-consistency-guarantees-and-session-semantics.svg](./assets/svg/02-consistency-guarantees-and-session-semantics.svg) | History timeline comparing writes, concurrent updates, session reads and convergence. |
 | Idempotency, Deduplication, Locks and Coordination | 3 | [03-idempotency-deduplication-locks-and-coordination.svg](./assets/svg/03-idempotency-deduplication-locks-and-coordination.svg) | Lock sequence shows stale owner risk and fencing protection. |
 | CQRS, Event Sourcing and Materialised Views | 4 | [04-cqrs-event-sourcing-and-materialised-views.svg](./assets/svg/04-cqrs-event-sourcing-and-materialised-views.svg) | CQRS separates commands and durable events from asynchronous projections. |
+
+## Production Notes
+
+- Four learner-facing lesson drafts have been authored and remain unpublished.
+- Four pre-existing dedicated SVG assets are referenced by their matching lesson manuscripts.
+- Technical review, relative-link checks, SVG XML/render validation, repository validators and website preview remain outstanding.
 
 ## Chapter Completion Requirements
 

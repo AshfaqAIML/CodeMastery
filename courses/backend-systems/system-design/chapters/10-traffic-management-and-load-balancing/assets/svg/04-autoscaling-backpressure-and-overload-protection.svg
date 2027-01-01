@@ -1,25 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 10.4: Autoscaling, Backpressure and Overload Protection</title><desc id="d">Control loop with admission, scale-out and graceful degradation.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 10 / LESSON 04</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Autoscaling, Backpressure and Overload Protection</text>
-<rect x="50" y="230" width="156" height="120" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<circle cx="128" cy="220" r="13" fill="#7293B8"/>
-<text x="128" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Traffic spike</text>
-<line x1="206" y1="290" x2="226" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="226" y="230" width="156" height="120" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<circle cx="304" cy="220" r="13" fill="#71A99B"/>
-<text x="304" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Admission control</text>
-<line x1="382" y1="290" x2="402" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="402" y="230" width="156" height="120" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<circle cx="480" cy="220" r="13" fill="#C19A5D"/>
-<text x="480" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Autoscaling</text>
-<line x1="558" y1="290" x2="578" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="578" y="230" width="156" height="120" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<circle cx="656" cy="220" r="13" fill="#947DB2"/>
-<text x="656" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Backpressure</text>
-<line x1="734" y1="290" x2="754" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="754" y="230" width="156" height="120" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<circle cx="832" cy="220" r="13" fill="#C17A7A"/>
-<text x="832" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Graceful</text>
-<text x="832" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">degradation</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Control loop with admission, scale-out and graceful degradation.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Autoscaling, backpressure and overload protection</title>
+  <desc id="desc">A metrics loop observes CPU, concurrency, queue depth and latency, then adjusts application replica count with stabilization. Incoming traffic passes through admission and concurrency limits into a bounded queue and worker pool. Optional recommendations can be degraded or shed to preserve checkout and payment operations.</desc>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="760" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#172b4d">Scale capacity while controlling admitted work</text>
+  <rect x="55" y="105" width="250" height="100" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="180" y="143" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17365d">Metrics</text>
+  <text x="180" y="172" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">CPU · concurrency · queue age</text>
+  <rect x="390" y="105" width="290" height="100" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="535" y="143" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#40316f">Autoscaler controller</text>
+  <text x="535" y="172" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Target · cooldown · max/min</text>
+  <rect x="765" y="105" width="380" height="100" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="955" y="143" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#155944">Ready application capacity</text>
+  <text x="955" y="172" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Provision · start · pass readiness</text>
+  <path d="M305 155 H382 M680 155 H757" stroke="#49627a" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M955 205 V250 H180 V213" fill="none" stroke="#49627a" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <text x="565" y="240" font-family="Arial" font-size="13" fill="#49627a">Delayed feedback loop</text>
+  <rect x="55" y="315" width="250" height="95" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="180" y="352" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17365d">Incoming surge</text>
+  <text x="180" y="380" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Demand may exceed ready pool</text>
+  <rect x="390" y="315" width="250" height="95" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="515" y="352" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#714b0f">Admission control</text>
+  <text x="515" y="380" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Rate + concurrency limits</text>
+  <rect x="725" y="315" width="250" height="95" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="850" y="352" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#40316f">Bounded queue</text>
+  <text x="850" y="380" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Max size + max age</text>
+  <rect x="1010" y="315" width="135" height="95" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="1077" y="352" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#155944">Workers</text>
+  <text x="1077" y="380" text-anchor="middle" font-family="Arial" font-size="13" fill="#155944">Safe throughput</text>
+  <path d="M305 362 H382 M640 362 H717 M975 362 H1002" stroke="#49627a" stroke-width="3" marker-end="url(#arr)"/>
+  <rect x="55" y="485" width="1090" height="190" rx="18" fill="#fff" stroke="#b65f5c" stroke-width="2"/>
+  <text x="600" y="525" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#7b302d">Graceful degradation protects business-critical work</text>
+  <rect x="95" y="555" width="300" height="85" rx="12" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="245" y="589" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#155944">Checkout / payment</text>
+  <text x="245" y="615" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Preserve correctness and priority</text>
+  <rect x="450" y="555" width="300" height="85" rx="12" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="600" y="589" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#714b0f">Recommendations</text>
+  <text x="600" y="615" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Degrade / disable first</text>
+  <rect x="805" y="555" width="300" height="85" rx="12" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="955" y="589" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Background analytics</text>
+  <text x="955" y="615" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Delay within bounded queue</text>
+  <text x="600" y="715" text-anchor="middle" font-family="Arial" font-size="15" fill="#49627a">Scale-up is delayed; admission control, bounded queues and load shedding act immediately.</text>
 </svg>

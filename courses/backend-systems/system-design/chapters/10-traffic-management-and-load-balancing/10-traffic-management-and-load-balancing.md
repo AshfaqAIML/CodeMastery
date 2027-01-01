@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH10
 chapter_number: 10
 title: "Traffic Management and Load Balancing"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 240
@@ -98,6 +98,10 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Reverse Proxies, Gateways and Service Discovery | 3 | [03-reverse-proxies-gateways-and-service-discovery.svg](./assets/svg/03-reverse-proxies-gateways-and-service-discovery.svg) | Ingress and discovery architecture separating edge routing and internal resolution. |
 | Autoscaling, Backpressure and Overload Protection | 4 | [04-autoscaling-backpressure-and-overload-protection.svg](./assets/svg/04-autoscaling-backpressure-and-overload-protection.svg) | Control loop with admission, scale-out and graceful degradation. |
 
+## Production Status
+
+All four learner-facing manuscripts have been drafted and each embeds its matching dedicated SVG. Draft word counts are 1,899, 1,871, 1,837 and 2,137 respectively (7,744 words total). The lessons and chapter remain `in-progress`, with `published: false`. Subject-matter review, full XML parsing and rendered visual inspection, repository validation and website preview integration remain outstanding.
+
 ## Chapter Completion Requirements
 
 - All four learner-facing lesson manuscripts are complete and reviewed.
@@ -105,4 +109,4 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status `in-progress` while review and validation remain; use `review` only when all content is ready for independent technical review, and use `published` only after website verification.

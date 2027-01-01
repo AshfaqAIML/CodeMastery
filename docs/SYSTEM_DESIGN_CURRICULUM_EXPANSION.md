@@ -14,7 +14,7 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Planned lesson specifications: **88** (four per chapter).
 - Original SVG assets: **88** (one per lesson).
 - Original published manuscripts preserved: **18**.
-- New learner-facing manuscripts drafted: **28** (Chapters 1–7).
+- New learner-facing manuscripts drafted: **56** (Chapters 1–14).
 - New learner-facing manuscripts marked published: **0**.
 - New course content automatically published: **No**.
 
@@ -55,11 +55,18 @@ The existing live edition contained one published chapter and 18 lesson manuscri
 - Chapter 5's four diagrams show public API boundary layers, idempotent request replay, cursor pagination with contract evolution, and interaction styles with webhook/rate protection.
 - Chapter 6's four diagrams show normalized domain relationships and join tables, storage-family selection by workload, concurrent final-ticket transaction outcomes, and expand-contract migration with derived-data lifecycle.
 - Chapter 7's four diagrams show index-versus-scan access paths, concurrent inventory transaction conflict resolution, bounded database connection pools with N+1 reduction, and the evidence-led performance tuning loop.
+- Chapter 8's four diagrams show evidence-led bottleneck diagnosis, primary/replica log propagation and freshness-aware routing, partition-versus-shard placement, and staged resharding with separate hot-key mitigation.
+- Chapter 9's four diagrams show cache hit/miss with separate TTL and eviction lifecycles, browser/CDN/application/database cache placement with a privacy boundary, read/write cache-pattern flows and durability risks, and invalidation with coalesced refresh and origin protection.
+- Chapter 10's four diagrams show a stateless application pool with shared session state, Layer 4/Layer 7 routing and health/affinity policy, reverse-proxy/gateway ingress with internal service discovery, and autoscaling feedback with bounded admission and graceful degradation.
+- Chapter 11's four diagrams show asynchronous request handoff, topic and consumer-group fan-out, delivery/acknowledgement/retry/dead-letter states, and transactional outbox relay with saga workflow state.
+- Chapter 12's four diagrams show partial network failure, replica consistency, causality/leader coordination and CAP/quorum trade-offs.
+- Chapter 13's four diagrams show saga transaction boundaries and compensation, consistency histories and session guarantees, idempotency with lease/fencing protection, and CQRS with event-driven materialised projections.
+- Chapter 14's four diagrams show multi-zone fault domains and shared dependencies, circuit-breaker states and bounded dependency calls, backup/PITR recovery timelines and RPO/RTO, and graceful degradation with protected critical paths.
 - Chapter 1 manuscripts contain links to the C4 model, ISO/IEC 25010:2023 and Google SRE references.
 - Chapter 2 manuscripts contain references to IETF specifications for URI syntax, DNS, TCP, HTTP semantics and versions, TLS and QUIC, plus the IANA port registry.
 - Chapter 3 manuscripts contain references to product requirements, Google SRE service objectives, Google Cloud reliability guidance, recovery testing and NIST privacy material.
 - Chapter 4 manuscripts contain references to Google SRE capacity planning, MIT OpenCourseWare queueing theory, AWS Well-Architected demand and load testing guidance, and Google Cloud performance optimization.
-- Twenty-eight learner-facing manuscripts use `status: in-progress` and `published: false`; the other 60 lessons remain specifications.
+- Fifty-six learner-facing manuscripts use `status: in-progress` and `published: false`; the other 32 lessons remain specifications.
 - README specifies future content and visual standards.
 - Legacy crosswalk maps original source lessons to the expanded structure.
 
@@ -107,6 +114,61 @@ Four learner-facing drafts have been authored under `chapters/07-database-intern
 
 All four manuscripts include prerequisites, objectives, detailed explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, glossaries, further reading and one matching embedded SVG. Draft word counts: 2327, 2099, 2128, 1987. References include current PostgreSQL index, EXPLAIN, transaction isolation, locking, monitoring, pg_stat_statements and pgbench documentation plus PgBouncer configuration guidance.
 
+## Chapter 8 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/08-database-scaling-replication-and-partitioning/lessons/`:
+
+1. **A Database Bottleneck and the Scaling Decision Tree** — vertical scaling limits, query/index optimisation, connection and write contention, headroom, bottleneck isolation and an evidence-based choice between query improvement and read replicas.
+2. **Primary/Replica Replication and Read Consistency** — primary/standby roles, replication logs, synchronous and asynchronous acknowledgement, lag, read-your-own-writes, freshness-aware routing and failover safety.
+3. **Partitioning and Sharding Strategies** — range/hash/list partitioning, shard keys and maps, skew, hot partitions, scatter-gather and cross-shard transaction costs; worked event-time and multi-tenant document examples.
+4. **Resharding, Hot Keys and Operational Data Placement** — consistent hashing, virtual nodes, snapshot plus change capture, verification, canary/cutover/rollback, hot-key mitigations and locality/residency considerations.
+
+All four manuscripts include prerequisites, objectives, concept explanations, worked examples, activities, misconceptions, answer-guided knowledge checks, assessment, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 2,101, 2,098, 1,970 and 2,179 (8,348 total). References include PostgreSQL 18 replication and partitioning documentation, AWS DynamoDB partition-key guidance and Google Cloud Spanner key-design guidance. The four SVGs have accessible titles/descriptions and no scripts; full XML parsing and visual rendering remain outstanding.
+
+## Chapter 9 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/09-caching-and-content-delivery/lessons/`:
+
+1. **Cache Fundamentals, Keys, TTL and Eviction** — hits, misses, hit-rate calculations, complete key dimensions, tenant isolation, TTL/freshness, expiration versus eviction, LRU/LFU and memory pressure; separate catalogue description and inventory policies.
+2. **Cache Placement from Browser to Database** — browser/HTTP caching, Cache-Control, ETag/revalidation, CDN cache keys and TTLs, local versus distributed application cache, database buffer and OS page caches, plus a privacy-safe public asset path.
+3. **Read/Write Cache Patterns and Data Flow** — cache-aside, read-through, write-through, write-around and write-behind; durability and ordering failure windows; catalogue, session and click-counter pattern choices.
+4. **Invalidation, Stampedes and Stale-Data Control** — delete/versioned-key invalidation, the stale-fill race, request coalescing, TTL jitter, bounded stale-while-revalidate/stale-if-error, and cache/origin outage protection.
+
+All four manuscripts include prerequisites, objectives, concept explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessments, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 2,377, 2,055, 2,219 and 2,319 (8,970 total). References include Redis cache-aside/eviction guidance, RFC 9111 and RFC 5861, and Amazon CloudFront caching documentation. Four SVGs have accessible titles/descriptions, responsive viewBoxes and no scripts; full XML parsing and rendered inspection remain outstanding.
+
+## Chapter 10 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/10-traffic-management-and-load-balancing/lessons/`:
+
+1. **Stateless Application Servers and Horizontal Scaling** — server resource limits, stateless request handling, shared session stores and signed tokens, instance-capacity arithmetic and N+1 headroom.
+2. **Load-Balancing Algorithms, Health and Session Affinity** — Layer 4 versus Layer 7, round-robin, least-connections, weighted/hash routing, liveness/readiness/startup checks, workload-specific pools and affinity trade-offs.
+3. **Reverse Proxies, Gateways and Service Discovery** — reverse proxy behavior, TLS termination/re-encryption, API gateway responsibilities, service registries and discovery, DNS distinctions, and north-south/east-west traffic.
+4. **Autoscaling, Backpressure and Overload Protection** — autoscaling feedback/cooldown, queue depth and queue age, saturation, rate/concurrency limits, backpressure, load shedding and graceful degradation for campaign checkout traffic.
+
+All four manuscripts include prerequisites, objectives, concept explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessments, glossaries, further reading and exactly one matching embedded SVG. Draft word counts: 1,899, 1,871, 1,837 and 2,137 (7,744 total). References include Kubernetes HPA, probes, Services and EndpointSlices documentation, NGINX load-balancing guidance, IETF TLS specification RFC 9846 and Google SRE overload guidance. Four SVGs have accessible titles/descriptions, responsive viewBoxes and no scripts; full XML parsing and rendered inspection remain outstanding.
+
+## Chapter 11 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/11-asynchronous-messaging-and-event-driven-design/lessons/`:
+
+1. **Synchronous Calls, Queues and Asynchronous Work** — blocking versus non-blocking dependencies, durable handoff, acknowledgement boundaries, truthful 202 Accepted responses and visible operation state.
+2. **Queues, Topics, Events and Streams** — task distribution versus independent pub/sub subscribers, retained logs and offsets, partition-scoped ordering, schema evolution and retention/privacy.
+3. **Delivery Semantics, Retries, Ordering and Dead Letters** — at-most/at-least-once boundaries, idempotent consumers, inbox deduplication, exponential backoff with jitter, poison messages, DLQ operations and entity-key ordering.
+4. **Outbox, Sagas and Long-Running Workflows** — dual-write failure windows, transactional outbox and relay, orchestration versus choreography, explicit saga state, compensation, timeout reconciliation and operator intervention.
+
+All four manuscripts include objectives, detailed explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching dedicated SVG. Word counts: 1616, 1656, 1723, 1633. Existing SVG assets are referenced; full XML parsing and rendered inspection remain outstanding. References include RFC 9110, Apache Kafka documentation/design, AWS transactional outbox/saga guidance and retry/backoff guidance.
+
+## Chapter 12 manuscript production
+
+Four learner-facing drafts have been authored under `chapters/12-distributed-systems-fundamentals/lessons/`:
+
+1. **Nodes, Networks and Partial Failure** — independent nodes and links, latency/loss/partitions, failure detection, timeout ambiguity, bounded retry and payment reconciliation.
+2. **Replication, Availability and Consistency Models** — replicas and lag, linearizability, eventual consistency, read-your-writes, monotonic reads, read routing and degraded behavior.
+3. **Time, Ordering, Causality and Leader Coordination** — wall/monotonic clocks, skew/drift, happens-before, Lamport/vector clocks, leaders, epochs, leases, fencing and quorum.
+4. **Network Partitions, CAP and Quorum Reasoning** — formal CAP definitions, CP/AP partition behavior, read/write overlap assumptions, majority quorum, PACELC context and recovery.
+
+All four manuscripts include objectives, detailed topic explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching dedicated SVG. Word counts: 2462, 2187, 2378, 2172. Existing SVG sources were retained and referenced; XML parsing and rendered inspection remain outstanding. Primary sources include Lamport's original clocks paper, Google SRE guidance, Apache Cassandra documentation and Cambridge distributed-systems teaching material.
+
 ## Manual repository validation still required
 
 1. Independently audit the worked arithmetic, units and assumptions.
@@ -120,3 +182,27 @@ All four manuscripts include prerequisites, objectives, detailed explanations, w
 ## Publication boundary
 
 The live seed, course JSON and the original 18-lesson live edition remain unchanged. New manuscripts are drafts only. No automatic deployment or publication is claimed.
+
+
+## Chapter 13 manuscript production
+
+Four learner-facing manuscripts have been drafted under `chapters/13-consistency-transactions-and-coordination-patterns/lessons/`:
+
+1. **Transactions Across Boundaries: ACID, Sagas and Invariants** — local ACID boundaries, distributed transaction constraints, two-phase commit context, saga orchestration/choreography, reservations, compensation and recovery.
+2. **Consistency Guarantees and Session Semantics** — linearizability, sequential consistency, eventual convergence, read-your-writes, monotonic reads and history classification.
+3. **Idempotency, Deduplication, Locks and Coordination** — idempotency keys and fingerprints, atomic deduplication, retention, ambiguous payment outcomes, leases and fencing tokens.
+4. **CQRS, Event Sourcing and Materialised Views** — commands/queries, aggregates, event stores, projections, replay, snapshots, schema evolution and operational trade-offs.
+
+All four manuscripts include prerequisites, learning objectives, detailed explanations, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment criteria, glossaries, further reading and one matching existing dedicated SVG. New manuscripts remain `status: in-progress` and `published: false`. Review, link validation, SVG XML/render validation, repository checks and preview integration remain outstanding.
+
+
+## Chapter 14 manuscript production
+
+Four learner-facing manuscripts have been drafted under `chapters/14-reliability-resilience-and-disaster-recovery/lessons/`:
+
+1. **Failure Models, Redundancy and Fault Domains** — fault/error/failure distinctions, SPOFs, fault domains, correlated failures, series/parallel availability and N+1 capacity.
+2. **Timeouts, Retries, Circuit Breakers and Bulkheads** — deadlines, backoff/jitter, retry budgets, breaker states, resource isolation, dependency tiering and safe fallbacks.
+3. **Backups, Replication and Disaster Recovery Objectives** — backup/restore verification, PITR, replication limitations, RPO/RTO calculations, regional failover and recovery strategies.
+4. **Graceful Degradation, Error Budgets and Resilience Testing** — feature priority, load shedding, SLI/SLO/error budgets, fault injection, chaos experiment guardrails and recovery validation.
+
+Each manuscript includes prerequisites, objectives, detailed concepts, worked examples, practical activities, misconceptions, answer-guided knowledge checks, assessment, glossary, further reading and one matching existing dedicated SVG. New manuscripts remain `status: in-progress` and `published: false`. Subject-matter review, relative-link validation, SVG XML/render validation, repository checks and preview integration remain outstanding.

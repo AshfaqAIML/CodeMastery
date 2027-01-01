@@ -1519,6 +1519,7 @@ By completion, learners should be able to:
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
 **Prerequisite:** Chapter 7  
+**Production status:** `in-progress`; four learner-facing drafts are written and remain unpublished.  
 **Purpose:** Study vertical capacity, replicas, lag, partitioning, sharding, hot partitions and data placement.
 
 **Why it matters:** Database scale changes consistency and operations, not just performance.
@@ -1534,7 +1535,7 @@ By completion, learners should be able to:
 #### Lesson 8.1 — A Database Bottleneck and the Scaling Decision Tree
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Use measurements to choose an intervention before adding replicas or shards.
 
 **Learning objectives:**
@@ -1578,7 +1579,7 @@ By completion, learners should be able to:
 #### Lesson 8.2 — Primary/Replica Replication and Read Consistency
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain change propagation and how lag affects user-visible behavior.
 
 **Learning objectives:**
@@ -1622,7 +1623,7 @@ By completion, learners should be able to:
 #### Lesson 8.3 — Partitioning and Sharding Strategies
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Distribute records by workload-aligned key while understanding locality, skew and cross-shard work.
 
 **Learning objectives:**
@@ -1666,7 +1667,7 @@ By completion, learners should be able to:
 #### Lesson 8.4 — Resharding, Hot Keys and Operational Data Placement
 
 **Lesson ID:** `SYSTEM-DESIGN-CH08-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Handle an unbalanced partition scheme and geographic expansion.
 
 **Learning objectives:**
@@ -1707,6 +1708,8 @@ By completion, learners should be able to:
 
 **Preserved source:** `legacy/published-lessons/06-chapter-6-database-scaling.md` (read-only reference; do not overwrite).
 
+**Production note:** All four learner manuscripts are drafted (8,348 words total), and their matching SVGs are embedded. Technical review, full SVG XML/render checks, repository validation and preview integration remain outstanding. Do not mark this chapter completed or published yet.
+
 **Visual asset index:**
 
 | Topic | Lesson | SVG Filename | Visual Purpose |
@@ -1724,6 +1727,7 @@ By completion, learners should be able to:
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
 **Prerequisite:** Chapter 8  
+**Production status:** `in-progress`; four learner-facing drafts are written and remain unpublished.  
 **Purpose:** Design caches across browser, edge, app and data layers. Compare patterns and handle invalidation, staleness, stampedes and cache outage.
 
 **Why it matters:** Caching reduces latency/load but poor cache design can return incorrect data or amplify outages.
@@ -1739,7 +1743,7 @@ By completion, learners should be able to:
 #### Lesson 9.1 — Cache Fundamentals, Keys, TTL and Eviction
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain what is cached, how key locates value and when entries expire or are evicted.
 
 **Learning objectives:**
@@ -1783,7 +1787,7 @@ By completion, learners should be able to:
 #### Lesson 9.2 — Cache Placement from Browser to Database
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Show how cache layer changes latency, reuse, invalidation and visibility.
 
 **Learning objectives:**
@@ -1827,7 +1831,7 @@ By completion, learners should be able to:
 #### Lesson 9.3 — Read/Write Cache Patterns and Data Flow
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare cache-aside, read-through, write-through, write-around and write-behind.
 
 **Learning objectives:**
@@ -1871,7 +1875,7 @@ By completion, learners should be able to:
 #### Lesson 9.4 — Invalidation, Stampedes and Stale-Data Control
 
 **Lesson ID:** `SYSTEM-DESIGN-CH09-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Handle freshness, simultaneous misses and cache outages that threaten origin.
 
 **Learning objectives:**
@@ -1912,6 +1916,8 @@ By completion, learners should be able to:
 
 **Preserved source:** `legacy/published-lessons/07-chapter-7-caching.md` (read-only reference; do not overwrite).
 
+**Production note:** All four learner manuscripts are drafted (8,970 words total) and their dedicated SVGs are embedded. Subject-matter review, full SVG XML/render checks, repository validation and preview integration remain outstanding. Do not mark this chapter completed or published yet.
+
 **Visual asset index:**
 
 | Topic | Lesson | SVG Filename | Visual Purpose |
@@ -1929,6 +1935,7 @@ By completion, learners should be able to:
 **Difficulty:** Intermediate  
 **Estimated time:** 4 hours  
 **Prerequisite:** Chapter 9  
+**Production status:** `in-progress`; four learner-facing drafts are written and remain unpublished.  
 **Purpose:** Scale application work across instances and manage ingress, routing, discovery, autoscaling and overload.
 
 **Why it matters:** More instances help only when traffic distribution, shared state, health and capacity are managed correctly.
@@ -1944,7 +1951,7 @@ By completion, learners should be able to:
 #### Lesson 10.1 — Stateless Application Servers and Horizontal Scaling
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L01`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Explain app-server limits and why statelessness enables horizontal scale.
 
 **Learning objectives:**
@@ -1988,7 +1995,7 @@ By completion, learners should be able to:
 #### Lesson 10.2 — Load-Balancing Algorithms, Health and Session Affinity
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L02`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Compare routing strategies and health signals, including session affinity trade-offs.
 
 **Learning objectives:**
@@ -2032,7 +2039,7 @@ By completion, learners should be able to:
 #### Lesson 10.3 — Reverse Proxies, Gateways and Service Discovery
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L03`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Clarify ingress roles and how services locate healthy instances.
 
 **Learning objectives:**
@@ -2076,7 +2083,7 @@ By completion, learners should be able to:
 #### Lesson 10.4 — Autoscaling, Backpressure and Overload Protection
 
 **Lesson ID:** `SYSTEM-DESIGN-CH10-L04`  
-**Status:** `planned`  
+**Status:** `in-progress`  
 **Summary:** Control traffic spikes and overload using admission, queueing and graceful degradation.
 
 **Learning objectives:**
@@ -2117,6 +2124,8 @@ By completion, learners should be able to:
 
 **Preserved source:** `legacy/published-lessons/08-chapter-8-scaling-application-servers-and-load-balancing.md` (read-only reference; do not overwrite).
 
+**Production note:** All four learner manuscripts are drafted (7,744 words total) and their dedicated SVGs are embedded. Subject-matter review, full SVG XML/render checks, repository validation and preview integration remain outstanding. Do not mark this chapter completed or published yet.
+
 **Visual asset index:**
 
 | Topic | Lesson | SVG Filename | Visual Purpose |
@@ -2149,7 +2158,7 @@ By completion, learners should be able to:
 #### Lesson 11.1 — Synchronous Calls, Queues and Asynchronous Work
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Identify when work should leave request path and how queue changes coupling/failure.
 
 **Learning objectives:**
@@ -2193,7 +2202,7 @@ By completion, learners should be able to:
 #### Lesson 11.2 — Queues, Topics, Events and Streams
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Compare message delivery models for tasks, fan-out and replay.
 
 **Learning objectives:**
@@ -2237,7 +2246,7 @@ By completion, learners should be able to:
 #### Lesson 11.3 — Delivery Semantics, Retries, Ordering and Dead Letters
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Handle duplicates, poison messages, retries and ordering constraints realistically.
 
 **Learning objectives:**
@@ -2281,7 +2290,7 @@ By completion, learners should be able to:
 #### Lesson 11.4 — Outbox, Sagas and Long-Running Workflows
 
 **Lesson ID:** `SYSTEM-DESIGN-CH11-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing draft written; unpublished.  
 **Summary:** Coordinate operations across DB, broker and services without pretending one ACID transaction spans all.
 
 **Learning objectives:**
@@ -2354,7 +2363,7 @@ By completion, learners should be able to:
 #### Lesson 12.1 — Nodes, Networks and Partial Failure
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Explain why multi-node systems can be partly healthy and why remote calls differ from local ones.
 
 **Learning objectives:**
@@ -2398,7 +2407,7 @@ By completion, learners should be able to:
 #### Lesson 12.2 — Replication, Availability and Consistency Models
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Explain replicated state and guarantees users observe when reads reach different nodes.
 
 **Learning objectives:**
@@ -2442,7 +2451,7 @@ By completion, learners should be able to:
 #### Lesson 12.3 — Time, Ordering, Causality and Leader Coordination
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Explain clock disagreement and how systems reason about order, leadership and agreement.
 
 **Learning objectives:**
@@ -2486,7 +2495,7 @@ By completion, learners should be able to:
 #### Lesson 12.4 — Network Partitions, CAP and Quorum Reasoning
 
 **Lesson ID:** `SYSTEM-DESIGN-CH12-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Connect partition trade-offs to decisions for replicated data.
 
 **Learning objectives:**
@@ -2559,7 +2568,7 @@ By completion, learners should be able to:
 #### Lesson 13.1 — Transactions Across Boundaries: ACID, Sagas and Invariants
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Compare local transaction with workflows spanning independent services.
 
 **Learning objectives:**
@@ -2603,7 +2612,7 @@ By completion, learners should be able to:
 #### Lesson 13.2 — Consistency Guarantees and Session Semantics
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Make consistency concrete by describing observations after writes/concurrent operations.
 
 **Learning objectives:**
@@ -2647,7 +2656,7 @@ By completion, learners should be able to:
 #### Lesson 13.3 — Idempotency, Deduplication, Locks and Coordination
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Teach coordination and why explicit ownership/idempotent operations are often safer.
 
 **Learning objectives:**
@@ -2691,7 +2700,7 @@ By completion, learners should be able to:
 #### Lesson 13.4 — CQRS, Event Sourcing and Materialised Views
 
 **Lesson ID:** `SYSTEM-DESIGN-CH13-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Introduce command/query separation and event history and assess operational complexity.
 
 **Learning objectives:**
@@ -2764,7 +2773,7 @@ By completion, learners should be able to:
 #### Lesson 14.1 — Failure Models, Redundancy and Fault Domains
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Classify failures and show why redundancy must span independent domains.
 
 **Learning objectives:**
@@ -2808,7 +2817,7 @@ By completion, learners should be able to:
 #### Lesson 14.2 — Timeouts, Retries, Circuit Breakers and Bulkheads
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Bound dependency calls so one failed service cannot exhaust the system.
 
 **Learning objectives:**
@@ -2852,7 +2861,7 @@ By completion, learners should be able to:
 #### Lesson 14.3 — Backups, Replication and Disaster Recovery Objectives
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Separate availability from recoverability and define business-aligned objectives.
 
 **Learning objectives:**
@@ -2896,7 +2905,7 @@ By completion, learners should be able to:
 #### Lesson 14.4 — Graceful Degradation, Error Budgets and Resilience Testing
 
 **Lesson ID:** `SYSTEM-DESIGN-CH14-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — learner-facing manuscript drafted; unpublished.  
 **Summary:** Connect reliability targets to safe degraded behavior and failure experiments.
 
 **Learning objectives:**

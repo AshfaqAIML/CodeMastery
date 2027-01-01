@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH09
 chapter_number: 9
 title: "Caching and Content Delivery"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Intermediate"
 estimated_minutes: 240
@@ -98,6 +98,10 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Read/Write Cache Patterns and Data Flow | 3 | [03-read-write-cache-patterns-and-data-flow.svg](./assets/svg/03-read-write-cache-patterns-and-data-flow.svg) | Four cache access patterns showing read/write paths and durability risks. |
 | Invalidation, Stampedes and Stale-Data Control | 4 | [04-invalidation-stampedes-and-stale-data-control.svg](./assets/svg/04-invalidation-stampedes-and-stale-data-control.svg) | Freshness flow from expiry to controlled refresh and replacement. |
 
+## Production Status
+
+All four learner-facing manuscripts have been drafted and each embeds its matching dedicated SVG. Draft word counts are 2,377, 2,055, 2,219 and 2,319 respectively (8,970 words total). The lessons and chapter remain `in-progress`, with `published: false`. Technical review, full XML parsing and rendered visual inspection, repository validation and website preview integration remain outstanding.
+
 ## Chapter Completion Requirements
 
 - All four learner-facing lesson manuscripts are complete and reviewed.
@@ -105,4 +109,4 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 - Every SVG is original, relevant, accessible, responsive and referenced from the correct lesson.
 - All relative links, IDs and examples pass validation.
 - The chapter assessment demonstrates the stated learning objectives.
-- Keep status `planned` until all work is complete; use `published` only after website verification.
+- Keep status `in-progress` while review and validation remain; use `review` only when all content is ready for independent technical review, and use `published` only after website verification.

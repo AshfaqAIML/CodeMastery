@@ -1,26 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 8.4: Resharding, Hot Keys and Operational Data Placement</title><desc id="d">Resharding sequence from detection through verification and cutover.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 08 / LESSON 04</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Resharding, Hot Keys and Operational Data Placement</text>
-<line x1="125" y1="290" x2="835" y2="290" stroke="#52718D" stroke-width="5"/>
-<circle cx="135" cy="290" r="17" fill="#7293B8" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="65" y="205" width="140" height="66" rx="12" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<text x="135" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Detect skew</text>
-<line x1="135" y1="271" x2="135" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="305" cy="290" r="17" fill="#71A99B" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="235" y="370" width="140" height="66" rx="12" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<text x="305" y="396" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Add capacity</text>
-<line x1="305" y1="307" x2="305" y2="370" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="475" cy="290" r="17" fill="#C19A5D" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="405" y="205" width="140" height="66" rx="12" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<text x="475" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Copy data</text>
-<line x1="475" y1="271" x2="475" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="645" cy="290" r="17" fill="#947DB2" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="575" y="370" width="140" height="66" rx="12" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<text x="645" y="396" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Verify parity</text>
-<line x1="645" y1="307" x2="645" y2="370" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<circle cx="815" cy="290" r="17" fill="#C17A7A" stroke="#FFFFFF" stroke-width="4"/>
-<rect x="745" y="205" width="140" height="66" rx="12" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<text x="815" y="231" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="650" fill="#10243A">Cut over routing</text>
-<line x1="815" y1="271" x2="815" y2="271" stroke="#8099B0" stroke-dasharray="4 4" stroke-width="2"/>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Resharding sequence from detection through verification and cutover.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Safe resharding and hot-key mitigation workflow</title>
+  <desc id="desc">A six-stage migration runs from measuring skew and defining a new versioned shard map, through snapshot copy, change capture, verification, canary and controlled cutover. A separate hot-key lane shows cache/coalescing for reads, striped counters for commutative updates and atomic ownership for inventory writes.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="720" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="27" font-weight="700" fill="#172b4d">Reshard with evidence, not a one-shot move</text>
+  <g font-family="Arial">
+    <rect x="60" y="100" width="320" height="92" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+    <text x="220" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#17365d">1. Measure and plan</text>
+    <text x="220" y="158" text-anchor="middle" font-size="14" fill="#274663">Skew, owners, volume, map version</text>
+    <text x="220" y="178" text-anchor="middle" font-size="13" fill="#274663">Define invariants and rollback trigger</text>
+    <rect x="440" y="100" width="320" height="92" rx="14" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+    <text x="600" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#40316f">2. Define new placement</text>
+    <text x="600" y="158" text-anchor="middle" font-size="14" fill="#40316f">Buckets / virtual nodes / target shard</text>
+    <text x="600" y="178" text-anchor="middle" font-size="13" fill="#40316f">Version the routing map</text>
+    <rect x="820" y="100" width="320" height="92" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+    <text x="980" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#155944">3. Snapshot and catch up</text>
+    <text x="980" y="158" text-anchor="middle" font-size="14" fill="#155944">Rate-limited copy + ordered CDC</text>
+    <text x="980" y="178" text-anchor="middle" font-size="13" fill="#155944">Keep one authoritative write owner</text>
+  </g>
+  <path d="M380 146 H432 M760 146 H812" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M980 192 V240 H220 V255" fill="none" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="60" y="265" width="320" height="92" rx="14" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="220" y="297" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#714b0f">4. Verify data and invariants</text>
+  <text x="220" y="323" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Watermark · counts · checksums</text>
+  <text x="220" y="343" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">Application-level correctness tests</text>
+  <rect x="440" y="265" width="320" height="92" rx="14" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="600" y="297" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">5. Canary and compare</text>
+  <text x="600" y="323" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Small read slice · latency · errors</text>
+  <text x="600" y="343" text-anchor="middle" font-family="Arial" font-size="13" fill="#274663">Stop on failed threshold</text>
+  <rect x="820" y="265" width="320" height="92" rx="14" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="980" y="297" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#155944">6. Cut over by range</text>
+  <text x="980" y="323" text-anchor="middle" font-family="Arial" font-size="14" fill="#155944">Advance map version gradually</text>
+  <text x="980" y="343" text-anchor="middle" font-family="Arial" font-size="13" fill="#155944">Retain source through rollback window</text>
+  <path d="M380 311 H432 M760 311 H812" stroke="#49627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="60" y="410" width="1080" height="205" rx="18" fill="#fff" stroke="#b65f5c" stroke-width="2"/>
+  <text x="600" y="449" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#7b302d">Treat hot keys as a separate workload problem</text>
+  <rect x="95" y="482" width="300" height="98" rx="12" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="245" y="513" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#17365d">Hot reads / metadata</text>
+  <text x="245" y="540" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Cache + request coalescing</text>
+  <text x="245" y="561" text-anchor="middle" font-family="Arial" font-size="13" fill="#274663">Define freshness and invalidation</text>
+  <rect x="450" y="482" width="300" height="98" rx="12" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="600" y="513" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#40316f">Commutative counters</text>
+  <text x="600" y="540" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Striped buckets + aggregation</text>
+  <text x="600" y="561" text-anchor="middle" font-family="Arial" font-size="13" fill="#40316f">Expect read/aggregation complexity</text>
+  <rect x="805" y="482" width="300" height="98" rx="12" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="955" y="513" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#714b0f">Inventory / critical writes</text>
+  <text x="955" y="540" text-anchor="middle" font-family="Arial" font-size="14" fill="#714b0f">Atomic owner / reservations / queue</text>
+  <text x="955" y="561" text-anchor="middle" font-family="Arial" font-size="13" fill="#714b0f">Preserve invariants; do not split blindly</text>
+  <text x="600" y="660" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#172b4d">Copying data is not the same as transferring authority</text>
+  <text x="600" y="688" text-anchor="middle" font-family="Arial" font-size="13" fill="#49627a">Verify, canary, switch ownership, keep rollback possible, then retire old placement.</text>
 </svg>
