@@ -47,7 +47,7 @@ Chapters 11–20 add the following areas:
 
 Chapter 21 is the five-lesson Capstone Project. Chapter 22 is the four-lesson Final Assessment and Next Steps.
 
-The 52 remaining planned lesson files contain structured specifications: objectives, concept coverage, a teaching sequence, a worked example, a practical exercise, common mistakes, assessment criteria and an expected outcome. They are planning specifications, not completed learner-facing manuscripts.
+The 50 remaining planned lesson files contain structured specifications: objectives, concept coverage, a teaching sequence, a worked example, a practical exercise, common mistakes, assessment criteria and an expected outcome. They are planning specifications, not completed learner-facing manuscripts.
 
 ## SVG and Markdown audit
 
