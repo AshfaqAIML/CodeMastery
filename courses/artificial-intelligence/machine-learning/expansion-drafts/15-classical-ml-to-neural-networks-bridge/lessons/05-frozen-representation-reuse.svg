@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">One frozen encoder can serve several downstream tasks</title>
+<desc id="desc">A versioned representation model can create reusable embeddings for different task-specific predictors.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">One frozen encoder can serve several downstream tasks</text>
+
+<rect x="320" y="90" width="320" height="105" rx="18" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="480" y="132" text-anchor="middle" font-size="21" font-weight="700" fill="#24334b">Frozen encoder</text><text x="480" y="163" text-anchor="middle" font-size="16" fill="#5a6a80">one versioned representation</text>
+<path d="M480 195 V240 M480 240 H180 V275 M480 240 V275 M480 240 H780 V275" stroke="#71829a" stroke-width="3" fill="none"/>
+<g fill="none" stroke="#71829a" stroke-width="3"><path d="M172 267 L180 279 L188 267 M472 267 L480 279 L488 267 M772 267 L780 279 L788 267"/></g>
+<rect x="65" y="290" width="230" height="115" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="180" y="330" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Predictor A</text><text x="180" y="360" text-anchor="middle" font-size="15" fill="#5a6a80">product class</text>
+<rect x="365" y="290" width="230" height="115" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="480" y="330" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Predictor B</text><text x="480" y="360" text-anchor="middle" font-size="15" fill="#5a6a80">quality score</text>
+<rect x="665" y="290" width="230" height="115" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="780" y="330" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Predictor C</text><text x="780" y="360" text-anchor="middle" font-size="15" fill="#5a6a80">similarity search</text>
+
+</svg>

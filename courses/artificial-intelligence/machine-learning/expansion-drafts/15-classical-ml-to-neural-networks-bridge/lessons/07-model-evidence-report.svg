@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A model memo joins metrics, resources and limitations</title>
+<desc id="desc">The final selection report records performance, operational cost, assumptions, limitations and the next experiment.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A model memo joins metrics, resources and limitations</text>
+
+<rect x="80" y="95" width="800" height="325" rx="18" fill="#ffffff" stroke="#b6c3d3" stroke-width="2"/>
+<rect x="110" y="125" width="340" height="110" rx="12" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="280" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Predictive evidence</text><text x="280" y="197" text-anchor="middle" font-size="15" fill="#5a6a80">validation · final test · uncertainty</text>
+<rect x="490" y="125" width="340" height="110" rx="12" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="660" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Operating cost</text><text x="660" y="197" text-anchor="middle" font-size="15" fill="#5a6a80">latency · memory · compute · upkeep</text>
+<rect x="110" y="270" width="340" height="110" rx="12" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="280" y="310" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Assumptions</text><text x="280" y="342" text-anchor="middle" font-size="15" fill="#5a6a80">data structure · representation · labels</text>
+<rect x="490" y="270" width="340" height="110" rx="12" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="660" y="310" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Limitations and next test</text><text x="660" y="342" text-anchor="middle" font-size="15" fill="#5a6a80">risk · unknowns · follow-up evidence</text>
+
+</svg>

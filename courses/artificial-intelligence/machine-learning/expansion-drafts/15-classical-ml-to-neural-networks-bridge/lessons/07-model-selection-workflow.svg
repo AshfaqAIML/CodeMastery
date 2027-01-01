@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Choose on development evidence before opening the final test</title>
+<desc id="desc">The project defines the task, fits candidates, selects one on validation data and evaluates it once on the held-out test.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Choose on development evidence before opening the final test</text>
+
+<g>
+<rect x="55" y="175" width="160" height="120" rx="16" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="135" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Define</text><text x="135" y="250" text-anchor="middle" font-size="15" fill="#5a6a80">target + data</text>
+<path d="M215 235 H255 M245 227 L257 235 L245 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="265" y="175" width="160" height="120" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="345" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Prepare</text><text x="345" y="250" text-anchor="middle" font-size="15" fill="#5a6a80">time-safe split</text>
+<path d="M425 235 H465 M455 227 L467 235 L455 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="475" y="175" width="160" height="120" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="555" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Compare</text><text x="555" y="250" text-anchor="middle" font-size="15" fill="#5a6a80">candidate models</text>
+<path d="M635 235 H675 M665 227 L677 235 L665 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="685" y="175" width="110" height="120" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="740" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#24334b">Select</text><text x="740" y="250" text-anchor="middle" font-size="14" fill="#5a6a80">validation</text>
+<path d="M795 235 H825 M815 227 L827 235 L815 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="835" y="175" width="100" height="120" rx="16" fill="#f8dede" stroke="#ba6767" stroke-width="2"/><text x="885" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#24334b">Test</text><text x="885" y="250" text-anchor="middle" font-size="14" fill="#5a6a80">once</text>
+</g>
+<text x="480" y="390" text-anchor="middle" font-size="17" fill="#5a6a80">Do not move backward from the final test into repeated tuning.</text>
+
+</svg>

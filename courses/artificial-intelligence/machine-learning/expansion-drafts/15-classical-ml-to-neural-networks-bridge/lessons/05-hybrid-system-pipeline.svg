@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A hybrid system separates the encoder from the prediction head</title>
+<desc id="desc">A feature extractor maps raw input to an embedding, then a classical model predicts the task label.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A hybrid system separates the encoder from the prediction head</text>
+
+<rect x="55" y="170" width="180" height="145" rx="18" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="145" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Raw input</text><text x="145" y="250" text-anchor="middle" font-size="16" fill="#5a6a80">image / text</text><text x="145" y="276" text-anchor="middle" font-size="16" fill="#5a6a80">audio</text>
+<path d="M235 242 H295 M285 234 L297 242 L285 250" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="305" y="140" width="220" height="205" rx="18" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="415" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Neural encoder</text><g fill="#82aada"><circle cx="360" cy="235" r="12"/><circle cx="360" cy="280" r="12"/><circle cx="415" cy="215" r="12"/><circle cx="415" cy="255" r="12"/><circle cx="415" cy="295" r="12"/><circle cx="470" cy="255" r="12"/></g><g stroke="#4775aa" stroke-width="2"><path d="M372 235 L403 215 M372 235 L403 255 M372 235 L403 295 M372 280 L403 215 M372 280 L403 255 M372 280 L403 295 M427 215 L458 255 M427 255 L458 255 M427 295 L458 255"/></g>
+<path d="M525 242 H595 M585 234 L597 242 L585 250" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="605" y="170" width="150" height="145" rx="18" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="680" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Embedding</text><g fill="#54a997"><rect x="647" y="235" width="10" height="42"/><rect x="664" y="220" width="10" height="57"/><rect x="681" y="246" width="10" height="31"/><rect x="698" y="230" width="10" height="47"/></g>
+<path d="M755 242 H815 M805 234 L817 242 L805 250" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="825" y="170" width="105" height="145" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="877" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#24334b">Classical</text><text x="877" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#24334b">predictor</text><text x="877" y="278" text-anchor="middle" font-size="13" fill="#5a6a80">label</text>
+
+</svg>

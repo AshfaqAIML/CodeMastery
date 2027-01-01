@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A fair experiment fixes the evidence before selecting the model</title>
+<desc id="desc">The candidate pipelines share a development dataset and validation rules; the final test is held back until selection.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A fair experiment fixes the evidence before selecting the model</text>
+
+<rect x="55" y="120" width="205" height="220" rx="18" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="157" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Shared data</text><text x="157" y="205" text-anchor="middle" font-size="16" fill="#5a6a80">same rows</text><text x="157" y="235" text-anchor="middle" font-size="16" fill="#5a6a80">same target</text><text x="157" y="265" text-anchor="middle" font-size="16" fill="#5a6a80">same split rules</text>
+<path d="M260 230 H310" stroke="#71829a" stroke-width="3"/><path d="M300 222 L312 230 L300 238" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="320" y="85" width="240" height="90" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="440" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Linear pipeline</text><text x="440" y="150" text-anchor="middle" font-size="14" fill="#5a6a80">appropriate preprocessing</text>
+<rect x="320" y="195" width="240" height="90" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="440" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Tree pipeline</text><text x="440" y="260" text-anchor="middle" font-size="14" fill="#5a6a80">appropriate preprocessing</text>
+<rect x="320" y="305" width="240" height="90" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="440" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Neural pipeline</text><text x="440" y="370" text-anchor="middle" font-size="14" fill="#5a6a80">appropriate preprocessing</text>
+<path d="M560 130 H630 M560 240 H630 M560 350 H630" stroke="#71829a" stroke-width="2.5"/><path d="M620 122 L632 130 L620 138 M620 232 L632 240 L620 248 M620 342 L632 350 L620 358" stroke="#71829a" stroke-width="2.5" fill="none"/>
+<rect x="640" y="180" width="130" height="110" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="705" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Validation</text><text x="705" y="250" text-anchor="middle" font-size="14" fill="#5a6a80">select rule</text>
+<path d="M770 235 H820" stroke="#71829a" stroke-width="3"/><path d="M810 227 L822 235 L810 243" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="830" y="180" width="100" height="110" rx="16" fill="#f8dede" stroke="#ba6767" stroke-width="2"/><text x="880" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#24334b">Final</text><text x="880" y="245" text-anchor="middle" font-size="17" font-weight="700" fill="#24334b">test</text><text x="880" y="270" text-anchor="middle" font-size="13" fill="#5a6a80">once</text>
+
+</svg>

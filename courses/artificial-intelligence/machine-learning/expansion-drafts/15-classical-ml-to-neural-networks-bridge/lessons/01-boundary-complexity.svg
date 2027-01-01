@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A more flexible boundary is not always better</title>
+<desc id="desc">The illustrated linear, curved and highly irregular boundaries show increasing flexibility; the best choice depends on real signal and generalisation.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A more flexible boundary is not always better</text>
+
+<g>
+<rect x="55" y="105" width="260" height="290" rx="18" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="185" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Simple boundary</text>
+<path d="M80 355 H290 M90 175 V365" stroke="#71829a" stroke-width="2"/><g fill="#5d94ca"><circle cx="120" cy="300" r="7"/><circle cx="150" cy="320" r="7"/><circle cx="180" cy="285" r="7"/><circle cx="230" cy="310" r="7"/></g><g fill="#d46b6b"><circle cx="130" cy="220" r="7"/><circle cx="170" cy="195" r="7"/><circle cx="220" cy="225" r="7"/><circle cx="260" cy="190" r="7"/></g><path d="M100 345 L280 165" stroke="#20324d" stroke-width="3"/>
+<rect x="350" y="105" width="260" height="290" rx="18" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="480" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Flexible boundary</text>
+<path d="M375 355 H585 M385 175 V365" stroke="#71829a" stroke-width="2"/><g fill="#5d94ca"><circle cx="420" cy="300" r="7"/><circle cx="450" cy="320" r="7"/><circle cx="480" cy="285" r="7"/><circle cx="530" cy="310" r="7"/></g><g fill="#d46b6b"><circle cx="430" cy="220" r="7"/><circle cx="470" cy="195" r="7"/><circle cx="520" cy="225" r="7"/><circle cx="560" cy="190" r="7"/></g><path d="M400 335 Q455 270 465 245 Q490 195 575 170" stroke="#20324d" stroke-width="3" fill="none"/>
+<rect x="645" y="105" width="260" height="290" rx="18" fill="#f8dede" stroke="#ba6767" stroke-width="2"/><text x="775" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Over-flexible fit</text>
+<path d="M670 355 H880 M680 175 V365" stroke="#71829a" stroke-width="2"/><g fill="#5d94ca"><circle cx="715" cy="300" r="7"/><circle cx="745" cy="320" r="7"/><circle cx="775" cy="285" r="7"/><circle cx="825" cy="310" r="7"/></g><g fill="#d46b6b"><circle cx="725" cy="220" r="7"/><circle cx="765" cy="195" r="7"/><circle cx="815" cy="225" r="7"/><circle cx="855" cy="190" r="7"/></g><path d="M695 340 Q718 305 735 330 T770 286 T800 255 T835 280 T870 165" stroke="#a34545" stroke-width="3" fill="none"/>
+</g>
+<text x="480" y="440" text-anchor="middle" font-size="16" fill="#5a6a80">Flexibility can reduce bias, but may increase variance and overfitting</text>
+
+</svg>

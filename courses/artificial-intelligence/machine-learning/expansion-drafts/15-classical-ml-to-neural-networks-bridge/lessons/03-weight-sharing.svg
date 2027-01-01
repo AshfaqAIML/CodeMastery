@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Convolution reuses a local filter across the image</title>
+<desc id="desc">The same small filter is applied at several spatial locations, encoding locality and weight sharing.</desc>
+<rect width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="42" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Convolution reuses a local filter across the image</text>
+
+<rect x="70" y="110" width="315" height="300" rx="18" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="227" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Image grid</text>
+<g stroke="#6e8cae" stroke-width="1.5" fill="#dcecff"><rect x="120" y="180" width="200" height="170"/><path d="M160 180 V350 M200 180 V350 M240 180 V350 M280 180 V350 M120 220 H320 M120 260 H320 M120 300 H320"/></g>
+<rect x="160" y="220" width="80" height="80" fill="#f2c66e" fill-opacity="0.75" stroke="#bd842a" stroke-width="3"/>
+<path d="M240 260 H470 M460 252 L472 260 L460 268" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="480" y="160" width="170" height="200" rx="18" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="565" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">One filter</text><g fill="#f0ce8d" stroke="#bd842a" stroke-width="2"><rect x="520" y="225" width="35" height="35"/><rect x="558" y="225" width="35" height="35"/><rect x="596" y="225" width="35" height="35"/><rect x="520" y="263" width="35" height="35"/><rect x="558" y="263" width="35" height="35"/><rect x="596" y="263" width="35" height="35"/><rect x="520" y="301" width="35" height="35"/><rect x="558" y="301" width="35" height="35"/><rect x="596" y="301" width="35" height="35"/></g>
+<path d="M650 260 H715 M705 252 L717 260 L705 268" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="725" y="160" width="170" height="200" rx="18" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="810" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="#24334b">Repeated use</text><g fill="#7cc2b3"><rect x="765" y="230" width="90" height="22" rx="6"/><rect x="765" y="270" width="90" height="22" rx="6"/><rect x="765" y="310" width="90" height="22" rx="6"/></g><text x="810" y="245" text-anchor="middle" font-size="13" fill="#24334b">position 1</text><text x="810" y="285" text-anchor="middle" font-size="13" fill="#24334b">position 2</text><text x="810" y="325" text-anchor="middle" font-size="13" fill="#24334b">position 3</text>
+
+</svg>
