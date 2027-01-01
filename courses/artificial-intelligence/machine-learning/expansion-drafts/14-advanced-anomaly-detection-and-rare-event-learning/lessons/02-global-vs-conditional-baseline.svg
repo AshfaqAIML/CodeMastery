@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Global and conditional baselines answer different questions</title>
+<desc id="desc">Separated groups have distinct centres; one global reference can hide deviations within a group.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Global and conditional baselines answer different questions</text>
+
+<text x="70" y="100" font-size="18" font-weight="700" fill="#24334b">Mixed population</text>
+<path d="M70 385 H430 M85 160 V385" stroke="#71829a" stroke-width="2"/>
+<g fill="#6c9fd6"><circle cx="115" cy="308" r="8"/><circle cx="140" cy="292" r="8"/><circle cx="162" cy="320" r="8"/><circle cx="180" cy="300" r="8"/></g><g fill="#50a895"><circle cx="235" cy="220" r="8"/><circle cx="258" cy="235" r="8"/><circle cx="278" cy="205" r="8"/><circle cx="300" cy="225" r="8"/></g><g fill="#d59a42"><circle cx="340" cy="130" r="8"/><circle cx="363" cy="148" r="8"/><circle cx="384" cy="118" r="8"/><circle cx="407" cy="138" r="8"/></g>
+<path d="M90 220 H425" stroke="#b15f5f" stroke-width="3" stroke-dasharray="8 7"/><text x="440" y="225" font-size="14" fill="#a34545">global centre</text>
+<path d="M510 385 H900 M525 160 V385" stroke="#71829a" stroke-width="2"/>
+<g fill="#6c9fd6"><circle cx="570" cy="308" r="8"/><circle cx="595" cy="292" r="8"/><circle cx="617" cy="320" r="8"/><circle cx="635" cy="300" r="8"/></g><g fill="#50a895"><circle cx="690" cy="220" r="8"/><circle cx="713" cy="235" r="8"/><circle cx="733" cy="205" r="8"/><circle cx="755" cy="225" r="8"/></g><g fill="#d59a42"><circle cx="795" cy="130" r="8"/><circle cx="818" cy="148" r="8"/><circle cx="839" cy="118" r="8"/><circle cx="862" cy="138" r="8"/></g>
+<path d="M548 308 H655 M668 220 H770 M778 138 H875" stroke="#20324d" stroke-width="2" stroke-dasharray="5 5"/><text x="700" y="435" text-anchor="middle" font-size="17" fill="#24334b">Group-specific centres and scales</text>
+
+</svg>

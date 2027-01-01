@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A rare-event system separates fitting, calibration and evaluation</title>
+<desc id="desc">The reference baseline, threshold calibration and final evaluation use distinct chronological data roles.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">A rare-event system separates fitting, calibration and evaluation</text>
+
+<rect x="48" y="150" width="190" height="115" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="143" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Reference</text><text x="143" y="220" text-anchor="middle" font-size="15" fill="#5a6a80">fit conditional</text><text x="143" y="242" text-anchor="middle" font-size="15" fill="#5a6a80">baseline</text>
+<path d="M238 208 H282 M272 200 L284 208 L272 216" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="292" y="150" width="190" height="115" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="387" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Calibration</text><text x="387" y="220" text-anchor="middle" font-size="15" fill="#5a6a80">set threshold</text><text x="387" y="242" text-anchor="middle" font-size="15" fill="#5a6a80">and alert policy</text>
+<path d="M482 208 H526 M516 200 L528 208 L516 216" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="536" y="150" width="180" height="115" rx="16" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="626" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Evaluation</text><text x="626" y="220" text-anchor="middle" font-size="15" fill="#5a6a80">score later</text><text x="626" y="242" text-anchor="middle" font-size="15" fill="#5a6a80">events once</text>
+<path d="M716 208 H760 M750 200 L762 208 L750 216" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="770" y="150" width="150" height="115" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="845" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Review</text><text x="845" y="220" text-anchor="middle" font-size="15" fill="#5a6a80">record</text><text x="845" y="242" text-anchor="middle" font-size="15" fill="#5a6a80">outcome</text>
+<rect x="180" y="340" width="600" height="76" rx="15" fill="#e8edf4" stroke="#8493a8" stroke-width="2"/><text x="480" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Monitoring and versioned feedback loop</text><text x="480" y="397" text-anchor="middle" font-size="15" fill="#5a6a80">scores · episodes · delays · fallbacks · review findings</text>
+<path d="M845 265 V378 H780 M188 378 H143 V265" fill="none" stroke="#71829a" stroke-width="2.5"/>
+
+</svg>

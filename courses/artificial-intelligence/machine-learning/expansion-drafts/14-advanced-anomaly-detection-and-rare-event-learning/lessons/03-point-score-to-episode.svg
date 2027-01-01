@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Point flags are grouped into event episodes</title>
+<desc id="desc">A temporal policy merges adjacent point alerts into intervals that correspond to operational incidents.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Point flags are grouped into event episodes</text>
+
+<text x="62" y="112" font-size="18" font-weight="700" fill="#24334b">Point-level score threshold</text>
+<path d="M62 280 H890 M62 155 V280" stroke="#71829a" stroke-width="2"/>
+<path d="M62 215 L100 210 L130 225 L165 170 L195 165 L225 177 L255 220 L290 225 L320 160 L350 152 L380 169 L410 225 L445 223 L475 214 L505 165 L535 158 L565 175 L595 223 L630 229 L660 214 L690 226 L720 230 L750 220 L780 229 L810 222 L850 230" fill="none" stroke="#4775aa" stroke-width="3"/>
+<path d="M62 185 H890" stroke="#bb6a56" stroke-width="2" stroke-dasharray="8 6"/><text x="895" y="190" font-size="14" text-anchor="end" fill="#a34545">point threshold</text>
+<rect x="152" y="315" width="115" height="52" rx="12" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><rect x="307" y="315" width="114" height="52" rx="12" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><rect x="492" y="315" width="112" height="52" rx="12" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/>
+<g fill="#24334b" font-size="16" text-anchor="middle"><text x="209" y="347">Episode 1</text><text x="364" y="347">Episode 2</text><text x="548" y="347">Episode 3</text></g>
+<path d="M165 280 V309 M380 280 V309 M505 280 V309" stroke="#71829a" stroke-width="2"/><text x="480" y="425" text-anchor="middle" font-size="17" fill="#5a6a80">A review case represents an interval, not every threshold crossing.</text>
+
+</svg>

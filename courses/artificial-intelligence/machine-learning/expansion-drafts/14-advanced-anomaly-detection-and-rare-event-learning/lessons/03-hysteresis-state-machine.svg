@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Hysteresis uses separate start and stop thresholds</title>
+<desc id="desc">A high entry threshold opens an episode; a lower exit threshold keeps it active until the score settles.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Hysteresis uses separate start and stop thresholds</text>
+
+<rect x="85" y="90" width="330" height="100" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="250" y="130" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Inactive state</text><text x="250" y="160" text-anchor="middle" font-size="16" fill="#5a6a80">Wait for score ≥ high threshold</text>
+<rect x="545" y="90" width="330" height="100" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="710" y="130" text-anchor="middle" font-size="20" font-weight="700" fill="#24334b">Active episode</text><text x="710" y="160" text-anchor="middle" font-size="16" fill="#5a6a80">Remain open while score ≥ low threshold</text>
+<path d="M415 140 H535 M525 132 L537 140 L525 148" fill="none" stroke="#71829a" stroke-width="3"/>
+<path d="M710 190 V260 H250 V192 M258 202 L250 190 L242 202" fill="none" stroke="#71829a" stroke-width="3"/><text x="480" y="246" text-anchor="middle" font-size="15" fill="#5a6a80">score falls below stop threshold</text>
+<rect x="140" y="320" width="680" height="90" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="480" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Policy controls</text><text x="480" y="385" text-anchor="middle" font-size="16" fill="#5a6a80">minimum duration · gap merge · cooldown · escalation</text>
+
+</svg>

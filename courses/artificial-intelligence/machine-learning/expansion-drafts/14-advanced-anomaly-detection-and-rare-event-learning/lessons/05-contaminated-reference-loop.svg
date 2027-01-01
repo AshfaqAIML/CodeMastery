@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Review contamination before rebuilding a normal reference</title>
+<desc id="desc">Candidate contamination should enter an auditable review and versioning loop rather than being deleted automatically.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Review contamination before rebuilding a normal reference</text>
+
+<rect x="70" y="155" width="190" height="110" rx="16" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="165" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Reference</text><text x="165" y="225" text-anchor="middle" font-size="16" fill="#24334b">dataset</text>
+<path d="M260 210 H335 M325 202 L337 210 L325 218" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="345" y="155" width="190" height="110" rx="16" fill="#fff0cf" stroke="#c08b2e" stroke-width="2"/><text x="440" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Score</text><text x="440" y="225" text-anchor="middle" font-size="16" fill="#24334b">candidates</text>
+<path d="M535 210 H610 M600 202 L612 210 L600 218" stroke="#71829a" stroke-width="3" fill="none"/>
+<rect x="620" y="155" width="250" height="110" rx="16" fill="#d8f1eb" stroke="#3b8d7b" stroke-width="2"/><text x="745" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Human review</text><text x="745" y="225" text-anchor="middle" font-size="16" fill="#24334b">normal / event / unsure</text>
+<path d="M745 265 V340 H445 V270 M437 280 L445 268 L453 280" fill="none" stroke="#71829a" stroke-width="3"/>
+<rect x="285" y="350" width="320" height="80" rx="15" fill="#e8e1fa" stroke="#8873ba" stroke-width="2"/><text x="445" y="382" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Versioned reference rebuild</text><text x="445" y="407" text-anchor="middle" font-size="15" fill="#5a6a80">keep original and review provenance</text>
+
+</svg>

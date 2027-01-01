@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Prevalence changes the meaning of a positive alert</title>
+<desc id="desc">The same sensitivity and specificity yield different positive predictive values when event prevalence changes.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f6f8fc"/>
+<text x="44" y="48" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#20324d">Prevalence changes the meaning of a positive alert</text>
+
+<text x="60" y="112" font-size="18" font-weight="700" fill="#24334b">Same detector</text>
+<rect x="60" y="137" width="235" height="80" rx="14" fill="#dcecff" stroke="#4775aa" stroke-width="2"/><text x="177" y="170" font-size="18" text-anchor="middle" font-weight="700" fill="#24334b">Sensitivity 85%</text><text x="177" y="195" font-size="16" text-anchor="middle" fill="#5a6a80">Specificity 95%</text>
+<path d="M295 177 H365 M365 177 V142 H412 M365 177 V315 H412" fill="none" stroke="#71829a" stroke-width="3"/><path d="M403 135 L414 142 L403 149 M403 308 L414 315 L403 322" fill="none" stroke="#71829a" stroke-width="3"/>
+<rect x="420" y="92" width="440" height="145" rx="18" fill="#f8dede" stroke="#ba6767" stroke-width="2"/><text x="640" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Prevalence 0.1%</text><text x="640" y="173" text-anchor="middle" font-size="32" font-weight="700" fill="#a34545">PPV ≈ 1.7%</text><text x="640" y="204" text-anchor="middle" font-size="15" fill="#5a6a80">false alerts dominate the positive queue</text>
+<rect x="420" y="270" width="440" height="145" rx="18" fill="#dff1dc" stroke="#6e9e68" stroke-width="2"/><text x="640" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#24334b">Prevalence 10%</text><text x="640" y="351" text-anchor="middle" font-size="32" font-weight="700" fill="#3d7e45">PPV ≈ 65.4%</text><text x="640" y="382" text-anchor="middle" font-size="15" fill="#5a6a80">same detector, different population prior</text>
+
+</svg>
