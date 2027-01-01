@@ -3,7 +3,7 @@ chapter_id: DBMS-CH10
 chapter_number: 10
 title: "Modern Database Families"
 course_id: DBMS
-status: planned
+status: in-progress
 difficulty: "intermediate"
 estimated_minutes: 240
 order: 10
