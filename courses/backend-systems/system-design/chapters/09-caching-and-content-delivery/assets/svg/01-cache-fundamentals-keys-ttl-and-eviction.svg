@@ -1,24 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d"><title id="t">System Design 9.1: Cache Fundamentals, Keys, TTL and Eviction</title><desc id="d">Lookup path showing hit/miss, source retrieval and eviction.</desc><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#52718D"/></marker><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EDF5F8"/></linearGradient></defs><rect width="960" height="540" rx="24" fill="url(#bg)"/><rect x="28" y="24" width="904" height="64" rx="15" fill="#10243A"/>
-<text x="52" y="50" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 09 / LESSON 01</text>
-<text x="52" y="76" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Cache Fundamentals, Keys, TTL and Eviction</text>
-<rect x="50" y="230" width="156" height="120" rx="18" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-<circle cx="128" cy="220" r="13" fill="#7293B8"/>
-<text x="128" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Request key</text>
-<line x1="206" y1="290" x2="226" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="226" y="230" width="156" height="120" rx="18" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-<circle cx="304" cy="220" r="13" fill="#71A99B"/>
-<text x="304" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Cache lookup</text>
-<line x1="382" y1="290" x2="402" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="402" y="230" width="156" height="120" rx="18" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-<circle cx="480" cy="220" r="13" fill="#C19A5D"/>
-<text x="480" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Hit or miss</text>
-<line x1="558" y1="290" x2="578" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="578" y="230" width="156" height="120" rx="18" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-<circle cx="656" cy="220" r="13" fill="#947DB2"/>
-<text x="656" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">Source of truth</text>
-<line x1="734" y1="290" x2="754" y2="290" stroke="#52718D" stroke-width="3" marker-end="url(#ar)"/>
-<rect x="754" y="230" width="156" height="120" rx="18" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-<circle cx="832" cy="220" r="13" fill="#C17A7A"/>
-<text x="832" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650" fill="#10243A">TTL or eviction</text>
-<text x="480" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#52718D">Lookup path showing hit/miss, source retrieval and eviction.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Cache fundamentals, keys, TTL and eviction</title>
+  <desc id="desc">A cache lookup uses a complete namespaced key and either returns a hit or loads the authoritative source on a miss. Two separate mechanisms affect the entry lifecycle: TTL expiration based on age and eviction based on memory pressure.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#49627a"/></marker></defs>
+  <rect width="1200" height="740" rx="24" fill="#f6f8fb"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#172b4d">Cache lookup: identity, reuse and lifecycle</text>
+  <rect x="60" y="100" width="300" height="95" rx="15" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="210" y="135" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#17365d">Request</text>
+  <text x="210" y="163" text-anchor="middle" font-family="Arial" font-size="15" fill="#274663">SKU + tenant + locale + version</text>
+  <rect x="455" y="100" width="300" height="95" rx="15" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="605" y="135" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#40316f">Build complete cache key</text>
+  <text x="605" y="163" text-anchor="middle" font-family="Arial" font-size="15" fill="#40316f">Avoid tenant / locale collisions</text>
+  <rect x="850" y="100" width="285" height="95" rx="15" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="992" y="135" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#155944">Cache lookup</text>
+  <text x="992" y="163" text-anchor="middle" font-family="Arial" font-size="15" fill="#155944">Key → value</text>
+  <path d="M360 148 H447 M755 148 H842" stroke="#49627a" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M992 195 V230 H390 V270" fill="none" stroke="#36866c" stroke-width="3" marker-end="url(#a)"/>
+  <text x="740" y="220" font-family="Arial" font-size="15" font-weight="700" fill="#36866c">HIT</text>
+  <rect x="235" y="280" width="310" height="90" rx="15" fill="#dff2ea" stroke="#36866c" stroke-width="2"/>
+  <text x="390" y="316" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#155944">Return cached value</text>
+  <text x="390" y="345" text-anchor="middle" font-family="Arial" font-size="15" fill="#155944">Measure age and correctness</text>
+  <path d="M992 195 V230 H820 V270" fill="none" stroke="#c58a2a" stroke-width="3" marker-end="url(#a)"/>
+  <text x="870" y="220" font-family="Arial" font-size="15" font-weight="700" fill="#a36b13">MISS</text>
+  <rect x="665" y="280" width="310" height="90" rx="15" fill="#fff2d9" stroke="#c58a2a" stroke-width="2"/>
+  <text x="820" y="316" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#714b0f">Load authoritative source</text>
+  <text x="820" y="345" text-anchor="middle" font-family="Arial" font-size="15" fill="#714b0f">Database / service / object store</text>
+  <path d="M820 370 V405" stroke="#49627a" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="665" y="415" width="310" height="78" rx="15" fill="#dceaf7" stroke="#54799b" stroke-width="2"/>
+  <text x="820" y="447" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17365d">Populate cache</text>
+  <text x="820" y="472" text-anchor="middle" font-family="Arial" font-size="14" fill="#274663">Value + TTL + schema version</text>
+  <rect x="60" y="545" width="510" height="120" rx="16" fill="#e8e4f7" stroke="#7764aa" stroke-width="2"/>
+  <text x="315" y="580" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#40316f">TTL expiration</text>
+  <text x="315" y="610" text-anchor="middle" font-family="Arial" font-size="15" fill="#40316f">Age reaches configured lifetime</text>
+  <text x="315" y="638" text-anchor="middle" font-family="Arial" font-size="14" fill="#40316f">Entry becomes ineligible for fresh reuse</text>
+  <rect x="630" y="545" width="510" height="120" rx="16" fill="#f9e3e2" stroke="#b65f5c" stroke-width="2"/>
+  <text x="885" y="580" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#7b302d">Memory-pressure eviction</text>
+  <text x="885" y="610" text-anchor="middle" font-family="Arial" font-size="15" fill="#7b302d">Capacity limit triggers policy (LRU / LFU)</text>
+  <text x="885" y="638" text-anchor="middle" font-family="Arial" font-size="14" fill="#7b302d">Entry may disappear before its TTL</text>
+  <text x="600" y="704" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#172b4d">Expiration is a time rule; eviction is a capacity rule.</text>
 </svg>
