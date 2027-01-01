@@ -15,20 +15,20 @@ tags: "system-design,architecture,backend,scalability"
 
 ## Lesson Summary
 
-Inter-Service Communication and Contract Governance. This lesson explains the concepts, trade-offs, worked example and practical decision task specified for Chapter 16.
+Services collaborate through request/response calls and asynchronous events, but both approaches introduce latency, failure and compatibility concerns. This lesson traces an order workflow across inventory, payment and shipping, compares synchronous dependency chains with event-driven collaboration, and shows how contracts evolve without breaking older consumers. The focus is choosing the smallest communication mechanism that preserves the business workflow.
 
 ## Prerequisites
 
-Review the preceding System Design chapters, especially distributed systems, consistency, messaging, resilience and edge networking. Key terms are recapped when needed.
+You should understand HTTP/API contracts from Chapter 5, queues and delivery semantics from Chapter 11, consistency/idempotency from Chapter 13 and timeout/retry controls from Chapter 14. Review the difference between a durable event and a synchronous response before beginning the worked checkout flow.
 
 ## Learning Objectives
 
-By the end, learners should be able to:
-- explain every listed concept in technically correct, accessible language;
-- trace the relevant request, data and control paths;
-- compare alternatives and identify trade-offs and failure boundaries;
-- apply the method to the worked scenario and practical activity;
-- justify an architecture decision with explicit assumptions and evidence.
+By the end of this lesson, you should be able to:
+- compare request/response, RPC and asynchronous event communication;
+- estimate latency and failure amplification across a synchronous dependency chain;
+- define timeouts, deadlines, idempotency and retry ownership across service boundaries;
+- design version-compatible event and API contracts for independently deployed producers and consumers;
+- select synchronous or asynchronous collaboration based on user-visible consistency and workflow needs.
 
 ## Concept Coverage and Teaching Notes
 
