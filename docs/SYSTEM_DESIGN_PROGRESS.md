@@ -3,8 +3,8 @@
 > Branch: `curriculum/system-design-22-chapters`  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
-> Manuscript count: **87 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.3); **1 lesson specification remains**.  
-> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1–22.3 SVGs are referenced by the current drafts.
+> Manuscript count: **88 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.4); **0 lesson specifications remain**.  
+> SVG inventory: 88 planned; four dedicated Chapter 20 SVGs and the matching Chapter 21.1, 21.2, 21.3, 21.4 and Chapter 22.1–22.4 SVGs are referenced by the current drafts.
 
 ## Current frontier
 
@@ -14,8 +14,8 @@
 - [x] Lesson 1 — A Repeatable System Design Interview and Discovery Method — learner-facing manuscript drafted
 - [x] Lesson 2 — Architecture Review, Risks and Decision Documentation — learner-facing manuscript drafted
 - [x] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — learner-facing manuscript drafted
-- [ ] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — specification only
-- [x] Existing dedicated Chapter 22.1, 22.2 and 22.3 SVGs revised and referenced by the lesson manuscripts
+- [x] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — learner-facing manuscript drafted
+- [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
 - [ ] Subject-matter review and technical edit of Lesson 22.1
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
@@ -27,6 +27,16 @@
 - Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
 - [x] Lessons 21.1–21.4 drafted with matching dedicated SVG references.
 
+**Chapter 22.4 production details**
+
+- One complete learner-facing final assessment and professional-readiness manuscript drafted. It covers observable competencies, a four-level rubric, consistent assessment conditions, an approximately three-hour independent exercise/panel/revision sequence, weighted scoring, non-compensable quality gates and evidence-based assessor feedback.
+- Worked scenario: reserved-seat ticketing and flash sale with 12,000 saleable tickets, 250,000 visitors and up to 50,000 purchase attempts in ten minutes. Calculations show approximately 417 visitor arrivals/second on average, 2,085/second at a five-times burst, 83 purchase attempts/second average and approximately 415/second at the burst assumption. It separately estimates queue polling and checkout-session concurrency, and cautions that admission is not inventory reservation.
+- Panel changes challenge atomic inventory correctness, payment timeout/unknown outcomes, regional RPO ≤1 minute / RTO ≤30 minutes and a 20% cost reduction without weakening critical guarantees.
+- Portfolio guidance includes a repository structure, README content, evidence labels (designed/prototyped/simulated/tested/deployed/operated), diagram levels, reproducible calculations, ADR revisions, privacy/confidentiality and honest contribution claims.
+- Adds revision and learning plans, assessment rubric and gates, peer-review protocol, knowledge checks with answer guidance, professional-readiness checklist and primary reference links.
+- Existing Chapter 22.4 SVG redesigned as a six-stage path from clarify/design/present/defend/revise/publish, with correctness, security, recovery evidence and honest claims as quality gates; embedded once in the lesson.
+- Validation performed: lesson read-back, frontmatter/ID/status, expected sections, single matching SVG reference, balanced source structure/no placeholders, calculation cross-checks, overview/outline/ledger consistency, SVG source labels and branch/PR status check.
+- Technical review, full SVG XML parsing/rendering, complete relative-link validation, repository tests, preview integration and live-site verification remain outstanding. No deployment seed, website integration or live deployment was performed.
 **Chapter 22.3 production details**
 
 - One complete learner-facing capstone manuscript drafted. It covers product scope, measurable requirements and invariants; user identity, tenant and membership separation; trusted tenant context; pooled, schema-per-tenant, database-per-tenant and hybrid isolation; layered controls across application, relational data, cache, object storage, search, queues and support operations.
@@ -144,7 +154,7 @@
 
 ## Remaining chapters
 
-Chapter 22 lessons 22.3–22.4 remain to be authored; Chapter 21 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
+All 88 lesson manuscripts across Chapters 1–22 have been drafted. Chapter 21 has four learner-facing drafts and Chapter 22 has four learner-facing drafts awaiting review and validation. Produce one complete chapter per generation cycle unless the user requests a narrower lesson continuation. Do not skip, merge or silently renumber lesson specifications.
 
 ## Status rules
 
