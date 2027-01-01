@@ -1,1 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Keys and foreign keys connect valid relation instances</title><desc id="svg-desc">A parent Learner relation supplies a key; Enrolment rows reference that key. Duplicate identifiers and missing references are invalid.</desc><defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><style>.label{font-family:Inter,Segoe UI,Arial,sans-serif;font-weight:600;fill:#1e293b}.node{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.node.altNode{fill:#ccfbf1;stroke:#0f766e}.panel{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.panel.alt{fill:#f0fdfa;stroke:#5eead4}.head{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:3}.dot{fill:#0f766e;stroke:#ccfbf1;stroke-width:4}.timeline{stroke:#94a3b8;stroke-width:7;stroke-linecap:round}.arrow{stroke:#64748b;stroke-width:4;marker-end:url(#arrowhead)}</style><rect width="1200" height="700" fill="#fff"/><text x="65" y="65" class="label" font-size="28">Keys and foreign keys connect valid relation instances</text><text x="65" y="110" class="label" font-size="17">A valid reference must resolve to an allowed parent key.</text><line x1="255" y1="315" x2="360" y2="230" class="arrow"/><line x1="540" y1="230" x2="660" y2="315" class="arrow"/><line x1="840" y1="315" x2="945" y2="230" class="arrow"/><rect x="70" y="267" width="190" height="96" rx="17" class="node"/><text x="165" y="322" text-anchor="middle" class="label" font-size="17"><tspan x="165" dy="0">Learner 101</tspan></text><rect x="355" y="182" width="190" height="96" rx="17" class="node"/><text x="450" y="237" text-anchor="middle" class="label" font-size="17"><tspan x="450" dy="0">Learner 102</tspan></text><rect x="655" y="267" width="190" height="96" rx="17" class="node"/><text x="750" y="322" text-anchor="middle" class="label" font-size="17"><tspan x="750" dy="0">Enrolment A</tspan></text><rect x="940" y="182" width="190" height="96" rx="17" class="node"/><text x="1035" y="237" text-anchor="middle" class="label" font-size="17"><tspan x="1035" dy="0">Enrolment B</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Primary and foreign keys enforce enrolment integrity</title>
+<desc id="svg-desc">Learner and Course parent tables expose primary keys. Enrolment references both keys and uses the learner-course pair as a composite primary key. A duplicate pair and a missing learner reference are shown as rejected examples.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#2563eb"/></marker>
+  <style>
+    text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172554}
+    .heading{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#475569}
+    .table{fill:#f8fafc;stroke:#2563eb;stroke-width:2.5}.head{fill:#dbeafe}
+    .cell{stroke:#cbd5e1;stroke-width:1.5}.key{fill:#fef3c7;font-weight:700}
+    .fk{fill:#ccfbf1}.good{fill:#ecfdf5;stroke:#059669;stroke-width:2}
+    .bad{fill:#fff1f2;stroke:#e11d48;stroke-width:2}
+    .line{stroke:#2563eb;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .label{font-size:16px;font-weight:700}.body{font-size:15px}.small{font-size:13px;fill:#475569}
+  </style>
+</defs>
+<rect width="1400" height="900" fill="#ffffff"/>
+<text x="55" y="62" class="heading">Keys connect valid relational data</text>
+<text x="55" y="96" class="sub">A composite key identifies each enrolment; foreign keys require valid parent rows.</text>
+
+<!-- Learner table -->
+<rect x="60" y="155" width="340" height="250" rx="14" class="table"/>
+<rect x="60" y="155" width="340" height="52" rx="14" class="head"/>
+<text x="85" y="189" class="heading" font-size="23">Learner</text>
+<rect x="60" y="207" width="340" height="48" class="key cell"/>
+<text x="82" y="238" class="label">PK  learner_id</text>
+<rect x="60" y="255" width="340" height="48" fill="#fff" class="cell"/>
+<text x="82" y="286" class="body">full_name</text>
+<rect x="60" y="303" width="340" height="48" fill="#fff" class="cell"/>
+<text x="82" y="334" class="body">email  (UNIQUE)</text>
+<text x="82" y="382" class="small">101 · Amina     102 · Bilal</text>
+
+<!-- Course table -->
+<rect x="1000" y="155" width="340" height="250" rx="14" class="table"/>
+<rect x="1000" y="155" width="340" height="52" rx="14" class="head"/>
+<text x="1025" y="189" class="heading" font-size="23">Course</text>
+<rect x="1000" y="207" width="340" height="48" class="key cell"/>
+<text x="1022" y="238" class="label">PK  course_id</text>
+<rect x="1000" y="255" width="340" height="48" fill="#fff" class="cell"/>
+<text x="1022" y="286" class="body">title</text>
+<text x="1022" y="334" class="small">501 · Database Systems</text>
+<text x="1022" y="358" class="small">502 · Python Foundations</text>
+
+<!-- Enrolment table -->
+<rect x="475" y="155" width="450" height="300" rx="14" class="table"/>
+<rect x="475" y="155" width="450" height="52" rx="14" class="head"/>
+<text x="500" y="189" class="heading" font-size="23">Enrolment</text>
+<rect x="475" y="207" width="450" height="58" class="key cell"/>
+<text x="500" y="231" class="label">PK (learner_id, course_id)</text>
+<text x="500" y="251" class="small">Composite primary key: pair must be unique</text>
+<rect x="475" y="265" width="450" height="54" class="fk cell"/>
+<text x="500" y="298" class="label">FK learner_id → Learner.learner_id</text>
+<rect x="475" y="319" width="450" height="54" class="fk cell"/>
+<text x="500" y="352" class="label">FK course_id → Course.course_id</text>
+<rect x="475" y="373" width="450" height="48" fill="#fff" class="cell"/>
+<text x="500" y="404" class="body">enrolled_at</text>
+<text x="500" y="442" class="small">101–501 · 101–502 · 102–501</text>
+
+<!-- Relationships -->
+<path d="M400 280 C430 280 440 292 470 292" class="line"/>
+<text x="408" y="258" class="small">one parent</text>
+<path d="M1000 280 C970 280 960 345 930 345" class="line"/>
+<text x="935" y="258" class="small">one parent</text>
+
+<!-- Valid examples -->
+<rect x="60" y="520" width="600" height="135" rx="14" class="good"/>
+<text x="88" y="558" class="label" font-size="20">VALID: new pair, both parents exist</text>
+<text x="88" y="596" class="body">Insert (101, 502): learner 101 exists, course 502 exists,</text>
+<text x="88" y="622" class="body">and the pair is not already present.</text>
+
+<!-- Invalid duplicate -->
+<rect x="700" y="520" width="640" height="135" rx="14" class="bad"/>
+<text x="728" y="558" class="label" font-size="20">REJECTED: duplicate composite key</text>
+<text x="728" y="596" class="body">Insert (101, 501) again: that exact pair already identifies</text>
+<text x="728" y="622" class="body">an enrolment, even if enrolled_at would be different.</text>
+
+<!-- Missing reference -->
+<rect x="60" y="690" width="600" height="145" rx="14" class="bad"/>
+<text x="88" y="730" class="label" font-size="20">REJECTED: missing parent reference</text>
+<text x="88" y="770" class="body">Insert (999, 501): no Learner row has learner_id 999.</text>
+<text x="88" y="798" class="body">The learner foreign-key constraint rejects the row.</text>
+
+<!-- Key concepts -->
+<rect x="700" y="690" width="640" height="145" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="728" y="730" class="label" font-size="20">Two separate guarantees</text>
+<text x="728" y="770" class="body">Entity integrity: primary key is unique and NOT NULL.</text>
+<text x="728" y="798" class="body">Referential integrity: each non-NULL foreign key resolves.</text>
+</svg>
