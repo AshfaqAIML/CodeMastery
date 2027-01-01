@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">A local explanation has a boundary</title><desc id="desc">The surrogate may fit the black-box model near the chosen point but diverge outside its sampled neighbourhood.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">A local explanation has a boundary</text>
+
+<line x1="90" y1="385" x2="880" y2="385" stroke="#334155" stroke-width="2"/><line x1="90" y1="385" x2="90" y2="115" stroke="#334155" stroke-width="2"/>
+<rect x="270" y="135" width="360" height="250" fill="#dcfce7" opacity="0.55" stroke="#16a34a" stroke-dasharray="7 6"/>
+<path d="M100 350 C180 340 220 300 290 260 S430 180 500 210 S650 300 870 150" fill="none" stroke="#2563eb" stroke-width="5"/>
+<path d="M100 350 C220 320 300 255 390 220 S500 215 610 285 S740 310 870 150" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="450" y="165" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#166534">local fidelity region</text>
+<text x="190" y="425" font-family="Arial" font-size="15" fill="#2563eb">Black-box function</text><text x="565" y="425" font-family="Arial" font-size="15" fill="#92400e">Local surrogate</text>
+<text x="480" y="470" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Illustrative curves; outside the region, agreement is not promised</text>
+
+</svg>

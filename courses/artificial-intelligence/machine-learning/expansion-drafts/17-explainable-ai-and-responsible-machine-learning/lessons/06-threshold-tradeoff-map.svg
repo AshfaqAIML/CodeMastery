@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Threshold changes move fairness metrics differently</title><desc id="desc">Changing a decision threshold changes positive selections and can move group error rates in different directions.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Threshold changes move fairness metrics differently</text>
+
+<line x1="105" y1="390" x2="860" y2="390" stroke="#334155" stroke-width="2"/><line x1="105" y1="390" x2="105" y2="115" stroke="#334155" stroke-width="2"/>
+<path d="M125 350 C250 325 335 275 430 235 S650 150 830 135" fill="none" stroke="#2563eb" stroke-width="5"/>
+<path d="M125 150 C260 180 335 225 430 265 S650 335 830 365" fill="none" stroke="#d97706" stroke-width="5"/>
+<line x1="470" y1="118" x2="470" y2="390" stroke="#64748b" stroke-dasharray="7 6" stroke-width="2"/>
+<text x="470" y="105" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">current threshold</text>
+<text x="690" y="190" font-family="Arial" font-size="17" fill="#1d4ed8">Metric A</text><text x="690" y="330" font-family="Arial" font-size="17" fill="#b45309">Metric B</text>
+<text x="480" y="440" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Threshold</text><text x="42" y="260" transform="rotate(-90 42 260)" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Metric value</text>
+
+</svg>

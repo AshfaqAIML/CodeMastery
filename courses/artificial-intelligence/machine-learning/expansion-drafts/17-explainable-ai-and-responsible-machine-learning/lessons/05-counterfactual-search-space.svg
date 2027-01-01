@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Search for a valid alternative input</title><desc id="desc">A counterfactual search explores nearby inputs while respecting allowed ranges, fixed values and constraints.</desc>
+<rect x="0" y="0" width="960" height="500" rx="24" fill="#f8fafc"/>
+<text x="48" y="52" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Search for a valid alternative input</text>
+
+<rect x="125" y="100" width="710" height="300" rx="18" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<rect x="205" y="155" width="530" height="190" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="470" y="185" text-anchor="middle" font-family="Arial" font-size="17" fill="#166534" font-weight="700">feasible search region</text>
+<circle cx="330" cy="280" r="16" fill="#dc2626"/><text x="330" y="315" text-anchor="middle" font-family="Arial" font-size="15" fill="#7f1d1d">observed x</text>
+<circle cx="610" cy="220" r="16" fill="#2563eb"/><text x="610" y="255" text-anchor="middle" font-family="Arial" font-size="15" fill="#1e3a8a">candidate x′</text>
+<path d="M350 273 Q470 190 590 220" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="480" y="435" text-anchor="middle" font-family="Arial" font-size="16" fill="#334155">Minimise a meaningful change cost without violating constraints</text>
+
+</svg>
