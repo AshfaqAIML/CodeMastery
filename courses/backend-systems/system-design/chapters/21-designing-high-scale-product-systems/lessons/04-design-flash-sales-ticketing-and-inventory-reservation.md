@@ -181,6 +181,10 @@ Payment provider <----> Signed webhook endpoint
                     Ticket fulfilment
 ~~~
 
+![Design Flash Sales, Ticketing and Inventory Reservation: Admission, atomic inventory claim, temporary hold and the three payment outcomes.](../assets/svg/04-design-flash-sales-ticketing-and-inventory-reservation.svg)
+
+**Figure 21.4 — Inventory and payment outcomes.** Read the diagram from left to right. Admission control limits the rate reaching checkout; the atomic inventory claim is the only step that allocates stock; the temporary hold prevents another buyer claiming it while checkout proceeds. A verified payment outcome then branches: confirmation moves held inventory to sold and triggers fulfilment; a definitive failure or eligible expiry releases held inventory; an unknown result enters reconciliation rather than being guessed. The diagram deliberately separates a queue token from a reservation and a payment result.
+
 The reservation transaction is the point at which inventory is claimed. The external payment call is deliberately not inside that database transaction. Holding a database row lock while waiting on a payment network would keep scarce database resources occupied for an unpredictable amount of time. It would also create a false expectation that one database transaction can atomically commit a database change and an external card charge.
 
 The workflow is instead a sequence of durable state transitions with idempotent retries and compensation for outcomes that cannot be rolled back.
