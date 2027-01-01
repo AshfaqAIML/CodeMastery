@@ -1101,6 +1101,8 @@ By completion, learners should be able to:
 
 ### Chapter 6 — Data Modeling and Storage Architecture
 
+**Production status:** `in-progress` — four full learner-facing drafts written; review and validation remain outstanding.
+
 **Directory:** `chapters/06-data-modeling-and-storage-architecture/`  
 **Difficulty:** Beginner–Intermediate  
 **Estimated time:** 4 hours  
@@ -1120,7 +1122,7 @@ By completion, learners should be able to:
 #### Lesson 6.1 — Domain Entities, Relationships and Identifiers
 
 **Lesson ID:** `SYSTEM-DESIGN-CH06-L01`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Translate business concepts into a coherent model with stable identity and explicit relationships.
 
 **Learning objectives:**
@@ -1164,7 +1166,7 @@ By completion, learners should be able to:
 #### Lesson 6.2 — Choose the Right Data Store for the Access Pattern
 
 **Lesson ID:** `SYSTEM-DESIGN-CH06-L02`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Compare store families against query shape, consistency, relationships, scale and operations.
 
 **Learning objectives:**
@@ -1208,7 +1210,7 @@ By completion, learners should be able to:
 #### Lesson 6.3 — Data Integrity, Transactions and Invariants
 
 **Lesson ID:** `SYSTEM-DESIGN-CH06-L03`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Explain how constraints/transactions protect facts under failure and concurrency.
 
 **Learning objectives:**
@@ -1252,7 +1254,7 @@ By completion, learners should be able to:
 #### Lesson 6.4 — Schema Evolution, Ownership and Data Lifecycle
 
 **Lesson ID:** `SYSTEM-DESIGN-CH06-L04`  
-**Status:** `planned`  
+**Status:** `in-progress` — full learner-facing draft written; unpublished.  
 **Summary:** Plan compatible schema changes and define retention, archival and deletion.
 
 **Learning objectives:**

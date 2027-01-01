@@ -3,7 +3,7 @@ chapter_id: SYSTEM-DESIGN-CH06
 chapter_number: 6
 title: "Data Modeling and Storage Architecture"
 course_id: SYSTEM-DESIGN
-status: planned
+status: in-progress
 published: false
 difficulty: "Beginner–Intermediate"
 estimated_minutes: 240
@@ -97,6 +97,13 @@ Learners must demonstrate conceptual accuracy, explain the relevant request/data
 | Choose the Right Data Store for the Access Pattern | 2 | [02-choose-the-right-data-store-for-the-access-pattern.svg](./assets/svg/02-choose-the-right-data-store-for-the-access-pattern.svg) | Storage selection matrix mapping data shape and access patterns to store families. |
 | Data Integrity, Transactions and Invariants | 3 | [03-data-integrity-transactions-and-invariants.svg](./assets/svg/03-data-integrity-transactions-and-invariants.svg) | Transaction path showing validation, atomic commit and conflict rejection. |
 | Schema Evolution, Ownership and Data Lifecycle | 4 | [04-schema-evolution-ownership-and-data-lifecycle.svg](./assets/svg/04-schema-evolution-ownership-and-data-lifecycle.svg) | Schema migration timeline with compatibility, backfill, cutover and retirement. |
+
+## Manuscript Production Status
+
+- Four full learner-facing manuscripts authored and marked `in-progress` (`published: false`).
+- Four dedicated topic-specific SVGs embedded in the matching lessons.
+- Draft word counts: Lesson 1 2,039; Lesson 2 2,282; Lesson 3 1,937; Lesson 4 1,902.
+- Technical review, XML parsing/rendering, repository validation and website integration remain outstanding.
 
 ## Chapter Completion Requirements
 

@@ -6,18 +6,18 @@
 
 ## Current frontier
 
-**Chapter 5 — API Contracts and Interface Design**
+**Chapter 6 — Data Modeling and Storage Architecture**
 
 - Status: `in-progress`
-- [x] Lesson 1 — Resources, Endpoints and API Boundaries — full learner-facing draft written (1699 words)
-- [x] Lesson 2 — HTTP Semantics, Idempotency and Error Design — full learner-facing draft written (1743 words)
-- [x] Lesson 3 — Pagination, Filtering, Versioning and Contract Evolution — full learner-facing draft written (1699 words)
-- [x] Lesson 4 — API Styles, Webhooks and Traffic Protection — full learner-facing draft written (1783 words)
+- [x] Lesson 1 — Domain Entities, Relationships and Identifiers — full learner-facing draft written (2039 words)
+- [x] Lesson 2 — Choose the Right Data Store for the Access Pattern — full learner-facing draft written (2282 words)
+- [x] Lesson 3 — Data Integrity, Transactions and Invariants — full learner-facing draft written (1937 words)
+- [x] Lesson 4 — Schema Evolution, Ownership and Data Lifecycle — full learner-facing draft written (1902 words)
 - [x] Four topic-specific SVGs embedded in matching lessons
-- [x] Request/response examples, decision rules, practical activities, answer guidance, misconceptions, knowledge checks and glossaries included
-- [x] IETF RFC 9110, RFC 9457, RFC 5789, OpenAPI and Google API design references added
+- [x] Data-model examples, store-selection matrix, transaction scenarios, migration runbook, answer guidance and glossaries included
+- [x] Official PostgreSQL, MongoDB, Cassandra, Redis, Neo4j and AWS storage references added
 - [ ] Subject-matter review and technical edit
-- [ ] XML validation and rendered visual inspection for Chapter 5 SVG assets
+- [ ] XML validation and rendered visual inspection for Chapter 6 SVG assets
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark completed only after all checks pass; publish only after live-site verification
