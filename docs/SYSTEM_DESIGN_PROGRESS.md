@@ -1,6 +1,6 @@
 # System Design — Chapter Production Progress
 
-> Working branch: `review/system-design-ch22-lesson-01` (based on `main`)  
+> Working branch: `review/system-design-ch22-lesson-03` (based on `main`)  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
 > Manuscript count: **88 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.4); **0 lesson specifications remain**.  
@@ -17,11 +17,13 @@
 - [x] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — learner-facing manuscript drafted
 - [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
 - [x] First-pass technical/editorial review and numerical cross-check of Lesson 22.1; official references checked and AWS review-process URL refreshed (2027-01-02).
-- [ ] Independent subject-matter review of Lessons 22.1–22.2, exhaustive course-wide link validation, repository build/tests and preview integration remain outstanding.
+- [ ] Independent subject-matter review of Lessons 22.1–22.3, validation of the Chapter 22.4 SVG, exhaustive course-wide link validation, repository build/tests and preview integration remain outstanding.
 - [x] Chapter 22.1 SVG XML parsing and rendered desktop/mobile inspection completed; revised mobile layout no longer clips labels.
 - [x] Chapter 22.2 SVG XML parsing and rendered desktop/mobile inspection completed; two-column flow fits at 375px without clipped labels.
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.3–22.4 SVGs
-- [ ] Markdown/frontmatter/link validation and repository checks
+- [x] Chapter 22.3 SVG XML parsing and rendered desktop/mobile inspection completed; 2-column layout is legible at 375px without clipping.
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.4 SVG
+- [x] Chapter 22.3 frontmatter, lesson structure, balanced code fences and single matching local SVG reference checked; all seven unique further-reading URLs opened.
+- [ ] Exhaustive course-wide Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
 
@@ -35,6 +37,19 @@
 - This is a first-pass review only. Independent SME review, complete SVG XML parsing/rendering, exhaustive Markdown-link checks, repository build/tests and preview integration are not claimed.
 
 
+
+
+**Chapter 22.3 first-pass technical/editorial review — 2027-01-02**
+
+- Re-read the 8,291-word learner manuscript; front matter remains SYSTEM-DESIGN-CH22-L03, in-progress and unpublished.
+- Checked the user/tenant/membership distinction, server-derived tenant context, pooled/schema/silo/hybrid isolation trade-offs, same-tenant composite foreign keys, API and resource ownership, file/cache/search/queue boundaries, lifecycle, noisy-neighbour fairness, tenant restore, SLO scope and ADR trade-offs.
+- Cross-checked capacity arithmetic: 20,000 DAU × 100 requests/day = 2,000,000 requests/day ≈23.1 average requests/second; 8× peak ≈185 requests/second. At 85/15 read/write, the peak split is ≈157 reads/s and 28 writes/s. Little's Law gives ≈46 concurrent requests at 185/s and 250 ms. For 300,000 writes/day × 2,000 decimal bytes, payload is ≈0.6 GB/day or 219 GB/year before indexes/overhead/replicas/backups. The manuscript now labels 2 KB as decimal to make units explicit.
+- RLS correction: added an explicit parameterised set_config('app.tenant_id', $1, true) example within a transaction; guarded both USING and WITH CHECK with NULLIF(current_setting('app.tenant_id', true), '')::uuid so missing and empty custom context do not cause a UUID cast error; clarified least privilege, bound SQL parameters, the RLS bypass roles and that a custom GUC is not an unforgeable identity credential or a substitute for SQL-injection prevention/authentication/authorisation.
+- Observability correction: distinguished OpenTelemetry trace/baggage from security-authoritative tenant context; diagnostic context cannot grant access, and credentials/PII/raw tenant identifiers should not be propagated in baggage by default.
+- Verified seven unique Further Reading URLs: AWS SaaS tenant isolation, AWS SaaS Lens tenant isolation, AWS data partitioning, PostgreSQL row security, OWASP Multi-Tenant Security, OpenTelemetry context propagation and Google SRE SLO guidance.
+- Markdown structure: frontmatter present, one relative SVG reference to the matching Chapter 22.3 asset, code fences balanced.
+- Chapter 22.3 SVG blob 8469e6c8d93d1af9fac7ddd20cc613e5a44b9cae parsed with XML; correct SVG namespace/viewBox; title and description present; 90 elements; no scripts or duplicate IDs. Revised desktop (760×1390) and mobile (375×686) renders were visually inspected; labels and arrows remain inside the layout and readable.
+- Independent SME review, Chapter 22.4 SVG validation, exhaustive course-wide link checks, repository build/tests and preview integration remain outstanding. No site integration or live deployment was performed.
 
 **Chapter 22.2 first-pass technical/editorial review — 2027-01-02**
 
