@@ -505,7 +505,7 @@ During questions, answer the specific challenge first. Then state the design mec
 
 A strong opening might be:
 
-> “I designed a ticketing flow for a reserved-seat event with 12,000 tickets and a ten-minute sale window. The primary correctness requirement is that one seat can never be confirmed to two orders. The initial workload model estimates about 417 visitor arrivals per second on average and about 2,085 per second at a five-times short peak. I separate waiting-room admission from inventory reservation. The inventory authority performs the atomic seat claim, and payment uncertainty is reconciled using stable payment identity and verified provider events. The regional recovery and cost changes are documented as trade-offs rather than assumed to be solved by adding replicas.”
+> “I designed a ticketing flow for a reserved-seat event with 12,000 tickets and a ten-minute sale window. The primary correctness requirement is that one seat can never be confirmed to two orders. The initial workload model estimates about 417 visitor arrivals per second on average and about 2,083 per second at a five-times short peak. I separate waiting-room admission from inventory reservation. The inventory authority performs the atomic seat claim, and payment uncertainty is reconciled using stable payment identity and verified provider events. The regional recovery and cost changes are documented as trade-offs rather than assumed to be solved by adding replicas.”
 
 This opening gives the reviewer the problem, a key calculation, the main correctness mechanism and the unresolved design areas. It is more useful than listing technologies.
 
@@ -761,8 +761,13 @@ These references provide methods and examples, not a universal scoring standard.
 
 ## Status
 
-- Specification: converted into a learner-facing final assessment and professional-readiness lesson.
-- Manuscript: drafted; status remains in-progress.
+- Specification: complete; learner-facing final assessment and professional-readiness manuscript remains in-progress.
+- First-pass technical/editorial and assessment review completed on 2027-01-02.
+- Assessment timing corrected and made consistent: 160 minutes total (2 hours 40 minutes), including a 160-minute frontmatter estimate and an explicit total row in the stage table.
+- Workload calculations cross-checked: visitor arrivals ≈416.7/s average and ≈2,083/s at 5×; purchase attempts ≈83.3/s average and ≈416.7/s at 5×; waiting-room polling ≈16,667/s at 15-second intervals and 50,000/s at 5-second intervals; 80 admissions/s × 90 seconds ≈7,200 concurrent checkout sessions.
+- Weighted rubric totals 100 points; practical evaluation rubric totals 100%; critical correctness/security/recovery/evidence gates are explicit.
+- Five unique Further Study URLs checked: C4 model, Google SRE SLOs, Google Cloud ADR guidance and two AWS Well-Architected references.
+- Dedicated SVG revised to a vertical, mobile-friendly six-stage assessment flow with four quality gates. XML parsing and desktop/mobile render inspections passed; no scripts or duplicate IDs.
 - Publication: not published.
-- Next review: subject-matter and assessment-design review, review the worked calculations and failure answers, full chapter-wide SVG validation (the Chapter 22.4 asset has passed XML parsing and desktop preview inspection; other Chapter 22 assets still require validation), complete relative-link checks, repository tests and preview integration.
-- No website integration, seed generation or deployment is claimed by this manuscript update.
+- Remaining: independent subject-matter review, exhaustive course-wide relative-link checks, repository tests/build and preview integration.
+- No website integration, deployment seed or live-site publication is claimed.
