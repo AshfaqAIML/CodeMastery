@@ -89,7 +89,7 @@
   <text x="112" y="959" class="stageTitle">Truthful portfolio and measurable learning plan</text>
 
   <path d="M28 802 H12 V394 H25" class="revision"/>
-  <text x="42" y="1022" class="foot">Revision loop: unresolved findings return the design to Stage 2 before evidence is presented again.</text>
+  <text x="380" y="1022" text-anchor="middle" class="foot">Review gaps loop back to design before publication.</text>
 
   <rect x="28" y="1060" width="704" height="62" rx="14" fill="#10243A"/>
   <text x="52" y="1098" class="kicker">NON-NEGOTIABLE QUALITY GATES</text>
