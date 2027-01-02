@@ -4,6 +4,8 @@
 
 This directory contains the expanded beginner-to-advanced Machine Learning pathway. It deliberately does not duplicate the existing Chapter 1 manuscripts. The original Chapter 1 is linked below as the introductory entry point; confirm its scope and lesson-ID migration before changing canonical routes or registries.
 
+**Migration plan:** [12-to-20 chapter migration plan](../../../../docs/ML_12_TO_20_MIGRATION_PLAN.md) — legacy-to-expanded mapping, published lesson preservation, coverage gaps and integration gates.
+
 ## Chapter map
 
 | Chapter | Title | Manuscripts | SVGs | Source | QA |
