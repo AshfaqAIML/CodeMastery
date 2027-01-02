@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1500" role="img" aria-labelledby="title desc">
   <title id="title">System Design 22.4: Final assessment and professional readiness loop</title>
-  <desc id="desc">A six-stage assessment pathway: clarify the brief, design independently, present evidence, defend decisions under changed constraints, revise the design, and publish a truthful portfolio with a learning plan. Critical quality gates cover correctness, security, recovery evidence and honest status labels.</desc>
+  <desc id="desc">A mobile-friendly six-stage assessment pathway: clarify the brief, design independently, present evidence, defend decisions under changed constraints, revise the design and publish a truthful portfolio with a learning plan. Four non-negotiable gates cover correctness, security, recovery evidence and honest status claims. Review feedback sends the candidate back to revise the design before presenting it again.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F7FAFF"/>
@@ -17,102 +17,105 @@
       <path d="M0 0 L0 6 L9 3 Z" fill="#278D7D"/>
     </marker>
     <style>
-      .kicker { font: 700 13px Inter,Arial,sans-serif; letter-spacing: 1.4px; fill: #9CDED3; }
-      .title { font: 700 27px Inter,Arial,sans-serif; fill: #FFFFFF; }
-      .section { font: 700 16px Inter,Arial,sans-serif; fill: #29445C; }
-      .stageTitle { font: 700 16px Inter,Arial,sans-serif; fill: #142B40; }
-      .stageSub { font: 500 12px Inter,Arial,sans-serif; fill: #466176; }
-      .num { font: 700 14px Inter,Arial,sans-serif; fill: #FFFFFF; }
-      .gateTitle { font: 700 13px Inter,Arial,sans-serif; fill: #FFFFFF; }
-      .gateSub { font: 500 11px Inter,Arial,sans-serif; fill: #D7E4EE; }
-      .foot { font: 500 12px Inter,Arial,sans-serif; fill: #4E687A; }
+      text { font-family: Inter, Arial, sans-serif; }
+      .kicker { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #9CDED3; }
+      .title { font-size: 23px; font-weight: 700; fill: #FFFFFF; }
+      .section { font-size: 20px; font-weight: 700; fill: #29445C; }
+      .time { font-size: 18px; font-weight: 700; fill: #52718D; }
+      .stageTitle { font-size: 24px; font-weight: 700; fill: #142B40; }
+      .stageSub { font-size: 18px; font-weight: 500; fill: #466176; }
+      .number { font-size: 20px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .gateTitle { font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+      .gateSub { font-size: 16px; font-weight: 500; fill: #D7E4EE; }
+      .foot { font-size: 16px; font-weight: 500; fill: #4E687A; }
       .connector { stroke: #54728C; stroke-width: 3; fill: none; marker-end: url(#arrow); }
       .revision { stroke: #278D7D; stroke-width: 3; stroke-dasharray: 8 6; fill: none; marker-end: url(#loopArrow); }
     </style>
   </defs>
-  <rect width="1200" height="700" rx="26" fill="url(#background)"/>
-  <rect x="28" y="24" width="1144" height="86" rx="18" fill="url(#header)"/>
-  <text x="58" y="54" class="kicker">SYSTEM DESIGN • CHAPTER 22 / LESSON 04</text>
-  <text x="58" y="88" class="title">Final Assessment, Portfolio Presentation and Professional Readiness</text>
 
-  <text x="48" y="155" class="section">Demonstrate the work, defend the reasoning, improve the evidence</text>
+  <rect width="760" height="1500" rx="26" fill="url(#background)"/>
+  <rect x="24" y="24" width="712" height="112" rx="18" fill="url(#header)"/>
+  <text x="48" y="59" class="kicker">SYSTEM DESIGN • CHAPTER 22 / LESSON 04</text>
+  <text x="48" y="94" class="title">Final Assessment, Portfolio Presentation</text>
+  <text x="48" y="121" class="title">and Professional Readiness</text>
 
-  <rect x="48" y="190" width="168" height="158" rx="17" fill="#E6EEF9" stroke="#7895B8" stroke-width="2"/>
-  <circle cx="78" cy="220" r="17" fill="#547CA8"/>
-  <text x="78" y="225" text-anchor="middle" class="num">1</text>
-  <text x="132" y="258" text-anchor="middle" class="stageTitle">Clarify</text>
-  <text x="132" y="284" text-anchor="middle" class="stageSub">Scope • users</text>
-  <text x="132" y="304" text-anchor="middle" class="stageSub">assumptions</text>
-  <text x="132" y="324" text-anchor="middle" class="stageSub">invariants</text>
+  <text x="28" y="177" class="section">Demonstrate the work, defend the reasoning, improve the evidence</text>
 
-  <path d="M216 269 H242" class="connector"/>
-  <rect x="244" y="190" width="168" height="158" rx="17" fill="#DDF3EE" stroke="#69A796" stroke-width="2"/>
-  <circle cx="274" cy="220" r="17" fill="#328A78"/>
-  <text x="274" y="225" text-anchor="middle" class="num">2</text>
-  <text x="328" y="258" text-anchor="middle" class="stageTitle">Design</text>
-  <text x="328" y="284" text-anchor="middle" class="stageSub">Workload • data</text>
-  <text x="328" y="304" text-anchor="middle" class="stageSub">architecture</text>
-  <text x="328" y="324" text-anchor="middle" class="stageSub">failure paths</text>
+  <!-- Stage 1 -->
+  <rect x="28" y="202" width="704" height="112" rx="16" fill="#E6EEF9" stroke="#7895B8" stroke-width="2"/>
+  <circle cx="70" cy="258" r="24" fill="#547CA8"/>
+  <text x="70" y="265" class="number">1</text>
+  <text x="112" y="244" class="time">CLARIFY</text>
+  <text x="112" y="279" class="stageTitle">Scope, users, assumptions and invariants</text>
+  <path d="M380 314 V334" class="connector"/>
 
-  <path d="M412 269 H438" class="connector"/>
-  <rect x="440" y="190" width="168" height="158" rx="17" fill="#FFF0D9" stroke="#C59A5D" stroke-width="2"/>
-  <circle cx="470" cy="220" r="17" fill="#B58740"/>
-  <text x="470" y="225" text-anchor="middle" class="num">3</text>
-  <text x="524" y="258" text-anchor="middle" class="stageTitle">Present</text>
-  <text x="524" y="284" text-anchor="middle" class="stageSub">Diagrams • ADRs</text>
-  <text x="524" y="304" text-anchor="middle" class="stageSub">calculations</text>
-  <text x="524" y="324" text-anchor="middle" class="stageSub">evidence level</text>
+  <!-- Stage 2 -->
+  <rect x="28" y="338" width="704" height="112" rx="16" fill="#DDF3EE" stroke="#69A796" stroke-width="2"/>
+  <circle cx="70" cy="394" r="24" fill="#328A78"/>
+  <text x="70" y="401" class="number">2</text>
+  <text x="112" y="380" class="time">DESIGN</text>
+  <text x="112" y="415" class="stageTitle">Workload, data, architecture and failure paths</text>
+  <path d="M380 450 V470" class="connector"/>
 
-  <path d="M608 269 H634" class="connector"/>
-  <rect x="636" y="190" width="168" height="158" rx="17" fill="#F1EAF8" stroke="#9B88B7" stroke-width="2"/>
-  <circle cx="666" cy="220" r="17" fill="#816DA4"/>
-  <text x="666" y="225" text-anchor="middle" class="num">4</text>
-  <text x="720" y="258" text-anchor="middle" class="stageTitle">Defend</text>
-  <text x="720" y="284" text-anchor="middle" class="stageSub">Consistency</text>
-  <text x="720" y="304" text-anchor="middle" class="stageSub">failover • cost</text>
-  <text x="720" y="324" text-anchor="middle" class="stageSub">changed constraints</text>
+  <!-- Stage 3 -->
+  <rect x="28" y="474" width="704" height="112" rx="16" fill="#FFF0D9" stroke="#C59A5D" stroke-width="2"/>
+  <circle cx="70" cy="530" r="24" fill="#B58740"/>
+  <text x="70" y="537" class="number">3</text>
+  <text x="112" y="516" class="time">PRESENT</text>
+  <text x="112" y="551" class="stageTitle">Diagrams, ADRs, calculations and evidence level</text>
+  <path d="M380 586 V606" class="connector"/>
 
-  <path d="M804 269 H830" class="connector"/>
-  <rect x="832" y="190" width="168" height="158" rx="17" fill="#FCE8E8" stroke="#C98888" stroke-width="2"/>
-  <circle cx="862" cy="220" r="17" fill="#B56D6D"/>
-  <text x="862" y="225" text-anchor="middle" class="num">5</text>
-  <text x="916" y="258" text-anchor="middle" class="stageTitle">Revise</text>
-  <text x="916" y="284" text-anchor="middle" class="stageSub">Feedback</text>
-  <text x="916" y="304" text-anchor="middle" class="stageSub">risk priorities</text>
-  <text x="916" y="324" text-anchor="middle" class="stageSub">validation plan</text>
+  <!-- Stage 4 -->
+  <rect x="28" y="610" width="704" height="112" rx="16" fill="#F1EAF8" stroke="#9B88B7" stroke-width="2"/>
+  <circle cx="70" cy="666" r="24" fill="#816DA4"/>
+  <text x="70" y="673" class="number">4</text>
+  <text x="112" y="652" class="time">DEFEND</text>
+  <text x="112" y="687" class="stageTitle">Consistency, failover, cost and changed constraints</text>
+  <path d="M380 722 V742" class="connector"/>
 
-  <path d="M1000 269 H1026" class="connector"/>
-  <rect x="1028" y="190" width="124" height="158" rx="17" fill="#E6EEF9" stroke="#7895B8" stroke-width="2"/>
-  <circle cx="1058" cy="220" r="17" fill="#547CA8"/>
-  <text x="1058" y="225" text-anchor="middle" class="num">6</text>
-  <text x="1090" y="258" text-anchor="middle" class="stageTitle">Publish</text>
-  <text x="1090" y="284" text-anchor="middle" class="stageSub">Portfolio</text>
-  <text x="1090" y="304" text-anchor="middle" class="stageSub">learning plan</text>
+  <!-- Stage 5 -->
+  <rect x="28" y="746" width="704" height="112" rx="16" fill="#FCE8E8" stroke="#C98888" stroke-width="2"/>
+  <circle cx="70" cy="802" r="24" fill="#B56D6D"/>
+  <text x="70" y="809" class="number">5</text>
+  <text x="112" y="788" class="time">REVISE</text>
+  <text x="112" y="823" class="stageTitle">Feedback, risk priorities and validation plan</text>
+  <path d="M380 858 V878" class="connector"/>
 
-  <path d="M916 350 V392 H328 V352" class="revision"/>
-  <text x="620" y="384" text-anchor="middle" class="foot">Review feedback becomes a revised design and stronger evidence</text>
+  <!-- Stage 6 -->
+  <rect x="28" y="882" width="704" height="112" rx="16" fill="#E6EEF9" stroke="#7895B8" stroke-width="2"/>
+  <circle cx="70" cy="938" r="24" fill="#547CA8"/>
+  <text x="70" y="945" class="number">6</text>
+  <text x="112" y="924" class="time">PUBLISH</text>
+  <text x="112" y="959" class="stageTitle">Truthful portfolio and measurable learning plan</text>
 
-  <rect x="48" y="440" width="1104" height="156" rx="18" fill="#10243A"/>
-  <text x="76" y="474" class="kicker">NON-NEGOTIABLE QUALITY GATES</text>
-  <line x1="324" y1="492" x2="324" y2="574" stroke="#3D5A72" stroke-width="1.5"/>
-  <line x1="600" y1="492" x2="600" y2="574" stroke="#3D5A72" stroke-width="1.5"/>
-  <line x1="876" y1="492" x2="876" y2="574" stroke="#3D5A72" stroke-width="1.5"/>
+  <path d="M28 802 H12 V394 H25" class="revision"/>
+  <text x="380" y="1022" text-anchor="middle" class="foot">Review gaps loop back to design before publication.</text>
 
-  <text x="76" y="516" class="gateTitle">Correctness</text>
-  <text x="76" y="540" class="gateSub">Protect critical invariants</text>
-  <text x="76" y="559" class="gateSub">and safe state transitions.</text>
+  <rect x="28" y="1060" width="704" height="62" rx="14" fill="#10243A"/>
+  <text x="52" y="1098" class="kicker">NON-NEGOTIABLE QUALITY GATES</text>
 
-  <text x="352" y="516" class="gateTitle">Security</text>
-  <text x="352" y="540" class="gateSub">Respect trust boundaries,</text>
-  <text x="352" y="559" class="gateSub">permissions and privacy.</text>
+  <!-- Quality gates row 1 -->
+  <rect x="28" y="1140" width="340" height="112" rx="15" fill="#193A56"/>
+  <text x="52" y="1178" class="gateTitle">Correctness</text>
+  <text x="52" y="1208" class="gateSub">Protect critical invariants</text>
+  <text x="52" y="1231" class="gateSub">and safe state transitions.</text>
 
-  <text x="628" y="516" class="gateTitle">Recovery evidence</text>
-  <text x="628" y="540" class="gateSub">Define RPO/RTO and test</text>
-  <text x="628" y="559" class="gateSub">the recovery procedure.</text>
+  <rect x="392" y="1140" width="340" height="112" rx="15" fill="#193A56"/>
+  <text x="416" y="1178" class="gateTitle">Security</text>
+  <text x="416" y="1208" class="gateSub">Respect trust boundaries,</text>
+  <text x="416" y="1231" class="gateSub">permissions and privacy.</text>
 
-  <text x="904" y="516" class="gateTitle">Honest claims</text>
-  <text x="904" y="540" class="gateSub">Separate designed, tested,</text>
-  <text x="904" y="559" class="gateSub">deployed and operated work.</text>
+  <!-- Quality gates row 2 -->
+  <rect x="28" y="1270" width="340" height="112" rx="15" fill="#193A56"/>
+  <text x="52" y="1308" class="gateTitle">Recovery evidence</text>
+  <text x="52" y="1338" class="gateSub">Define RPO/RTO and test</text>
+  <text x="52" y="1361" class="gateSub">the recovery procedure.</text>
 
-  <text x="600" y="648" text-anchor="middle" class="foot">Readiness is demonstrated by defensible decisions and evidence, not by a diagram or score alone.</text>
+  <rect x="392" y="1270" width="340" height="112" rx="15" fill="#193A56"/>
+  <text x="416" y="1308" class="gateTitle">Honest claims</text>
+  <text x="416" y="1338" class="gateSub">Separate designed, tested,</text>
+  <text x="416" y="1361" class="gateSub">deployed and operated work.</text>
+
+  <text x="380" y="1434" text-anchor="middle" class="foot">Readiness is demonstrated by defensible decisions and evidence, not a diagram or score alone.</text>
+  <text x="380" y="1461" text-anchor="middle" class="foot">Repeat the assessment when requirements or operating conditions materially change.</text>
 </svg>
