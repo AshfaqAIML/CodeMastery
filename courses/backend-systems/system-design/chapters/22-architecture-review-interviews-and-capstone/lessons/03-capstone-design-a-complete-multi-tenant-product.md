@@ -280,12 +280,8 @@ For example, with PostgreSQL's parameterised function call, the application can 
 BEGIN;
 SELECT set_config('app.tenant_id', $1, true);
 -- $1 is the tenant ID verified by the application.
--- Run tenant-scoped statements in this same transaction.
-SELECT id, project_id, title
-FROM tasks
-WHERE tenant_id = $1
-ORDER BY created_at DESC
-LIMIT 50;
+-- Execute tenant-scoped, parameterised statements on this same
+-- connection and transaction, then commit or roll back.
 COMMIT;
 ~~~
 
