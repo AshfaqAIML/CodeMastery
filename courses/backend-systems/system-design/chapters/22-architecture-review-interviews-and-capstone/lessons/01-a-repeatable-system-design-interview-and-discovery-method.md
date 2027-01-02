@@ -991,7 +991,7 @@ If the answer to any question is no, repeat the relevant stage with a smaller ex
 Use these primary references to deepen the method. They are frameworks and technical references, not a substitute for understanding the specific product brief.
 
 1. [C4 model — Introduction](https://c4model.com/introduction): context, container, component and code views, and how diagrams support architecture communication.
-2. [AWS Well-Architected Framework — Review process](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html): a consistent, constructive and lightweight architecture review process.
+2. [AWS Well-Architected Framework — Review process](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/the-review-process.html): a consistent, constructive and lightweight architecture review process.
 3. [AWS Well-Architected Framework — Overview](https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html): quality dimensions and explicit trade-offs across operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability.
 4. [Google Cloud — Architecture Decision Records](https://docs.cloud.google.com/architecture/architecture-decision-records): a practical ADR structure for context, requirements, alternatives and the chosen decision.
 5. [Google SRE — Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): selecting user-relevant indicators and objectives.
@@ -1001,8 +1001,11 @@ Use these primary references to deepen the method. They are frameworks and techn
 ## Status
 
 - Specification: complete.
-- Learner-facing manuscript: drafted; awaiting subject-matter and technical review.
-- Existing dedicated SVG: referenced once and explained in the lesson.
+- Learner-facing manuscript: drafted; first-pass technical/editorial review completed on 2027-01-02; independent subject-matter review remains outstanding.
+- Arithmetic cross-check: 10 million links/month is approximately 3.86 creates/second; 100 million redirects/day is approximately 1,157 redirects/second; a 10× peak is approximately 11,574 redirects/second. The 300-byte raw-record estimate gives approximately 3 GB/month before indexes, row overhead, replicas and backups.
+- Durability review: the zero-RPO regional-failure discussion correctly distinguishes asynchronous replication from synchronous commitment across the required failure domains and notes the availability cost when the required quorum cannot be reached.
+- Reference review: C4, AWS Well-Architected, Google Cloud ADR, Google SRE SLO and RFC 9110 references were checked. The AWS review-process reference now uses its official versioned documentation URL.
+- Existing dedicated SVG: referenced once and explained in the lesson; XML parsing and rendered desktop/mobile inspection remain outstanding.
 - Publication: not published.
 - Website integration, deployment seed and live-site update: not performed.
-- Completion still requires technical review, full SVG XML parsing and rendered inspection, link validation, repository checks, preview integration and live-site verification.
+- Completion still requires independent subject-matter review, full SVG XML parsing and rendered inspection, exhaustive link validation, repository checks, preview integration and live-site verification.
