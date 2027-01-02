@@ -17,9 +17,10 @@
 - [x] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — learner-facing manuscript drafted
 - [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
 - [x] First-pass technical/editorial review and numerical cross-check of Lesson 22.1; official references checked and AWS review-process URL refreshed (2027-01-02).
-- [ ] Independent subject-matter review of Lesson 22.1; complete SVG XML/render validation, link validation, repository checks and preview integration remain outstanding.
+- [ ] Independent subject-matter review of Lessons 22.1–22.2, exhaustive course-wide link validation, repository build/tests and preview integration remain outstanding.
 - [x] Chapter 22.1 SVG XML parsing and rendered desktop/mobile inspection completed; revised mobile layout no longer clips labels.
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.2–22.4 SVGs
+- [x] Chapter 22.2 SVG XML parsing and rendered desktop/mobile inspection completed; two-column flow fits at 375px without clipped labels.
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.3–22.4 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
@@ -33,6 +34,18 @@
 - Checked the C4, AWS Well-Architected, Google Cloud ADR, Google SRE SLO and RFC 9110 reference pages. Replaced the AWS review-process `latest` URL with the official versioned documentation page.
 - This is a first-pass review only. Independent SME review, complete SVG XML parsing/rendering, exhaustive Markdown-link checks, repository build/tests and preview integration are not claimed.
 
+
+
+**Chapter 22.2 first-pass technical/editorial review — 2027-01-02**
+
+- Re-read the 9,188-word manuscript; confirmed its front matter remains SYSTEM-DESIGN-CH22-L02, in-progress and unpublished.
+- Reviewed the three-phase architecture-review workflow, six AWS Well-Architected dimensions plus explicit correctness and maintainability concerns, critical-journey dependency analysis, failure propagation, evidence-led findings, impact/likelihood scoring caveats, risk-register fields, ADR structure and validation planning.
+- Technical review found the principal recommendations consistent: a shared database is not treated as inherently wrong; non-critical synchronous fan-out is separated from the order/payment correctness path; transactional outbox delivery is treated as at-least-once with idempotent consumers; tenant isolation is tested across API, data, cache and async paths.
+- Clarified the fan-out latency example: the approximate 800 ms sum applies when four 200 ms calls are awaited sequentially; parallel fan-out has a different wall-clock profile but still couples checkout to awaited dependencies.
+- The six unique Further Reading URLs (AWS review guide, AWS review process, AWS six-pillar definitions, Google Cloud ADRs, Google SRE postmortem guidance and SRE Workbook postmortem guidance) opened successfully.
+- Markdown structure: front matter present; four tilde fence markers are balanced; exactly one relative image reference resolves to the dedicated Chapter 22.2 SVG.
+- Chapter 22.2 SVG blob 891d63242eab044d48f26b0ed072b7236d14a20c parsed with an XML parser; correct namespace and viewBox; title and description present; no scripts or duplicate IDs. Revised desktop (760×1240) and mobile (375×612) renders were visually inspected; text fits within all cards.
+- Independent SME review, complete checks of Chapter 22.3–22.4 SVGs, exhaustive course-wide Markdown/link validation, repository build/tests and preview integration remain outstanding. No website integration or live-site publication was performed.
 
 **Chapter 22.1 follow-up validation — 2027-01-02**
 
