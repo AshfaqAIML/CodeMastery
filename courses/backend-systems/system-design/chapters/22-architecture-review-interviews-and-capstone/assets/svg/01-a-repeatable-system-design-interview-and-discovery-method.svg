@@ -14,8 +14,8 @@
       .eyebrow { font-size: 14px; font-weight: 700; fill: #93D7D0; }
       .heading { font-size: 23px; font-weight: 700; fill: #FFFFFF; }
       .time { font-size: 18px; font-weight: 700; fill: #52718D; }
-      .stage { font-size: 22px; font-weight: 700; fill: #10243A; }
-      .detail { font-size: 17px; font-weight: 500; fill: #36516D; }
+      .stage { font-size: 20px; font-weight: 700; fill: #10243A; }
+      .detail { font-size: 16px; font-weight: 500; fill: #36516D; }
       .note { font-size: 17px; font-weight: 650; fill: #36516D; text-anchor: middle; }
     </style>
   </defs>
@@ -42,8 +42,9 @@
     <circle cx="426" cy="230" r="20" fill="#71A99B"/>
     <text x="426" y="237" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
     <text class="time" x="460" y="198">5–10 min</text>
-    <text class="stage" x="460" y="235">Requirements + workload</text>
-    <text class="detail" x="460" y="267">Priorities, SLOs, traffic and data</text>
+    <text class="stage" x="460" y="229">Requirements +</text>
+    <text class="stage" x="460" y="253">workload</text>
+    <text class="detail" x="460" y="281">Priorities, SLOs &amp; key estimates</text>
   </g>
   <path d="M370 233 H388" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
   <path d="M562 306 V324" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
@@ -55,7 +56,7 @@
     <text x="426" y="403" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
     <text class="time" x="460" y="364">10–15 min</text>
     <text class="stage" x="460" y="401">APIs + data model</text>
-    <text class="detail" x="460" y="433">Contracts, entities and invariants</text>
+    <text class="detail" x="460" y="433">Contracts, entities &amp; invariants</text>
   </g>
 
   <!-- Stage 4: left column, second row -->
@@ -65,7 +66,7 @@
     <text x="62" y="403" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
     <text class="time" x="96" y="364">15–23 min</text>
     <text class="stage" x="96" y="401">High-level design</text>
-    <text class="detail" x="96" y="433">Ownership, containers and request paths</text>
+    <text class="detail" x="96" y="433">Ownership &amp; request paths</text>
   </g>
   <path d="M390 399 H372" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
   <path d="M198 472 V488" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
@@ -77,7 +78,7 @@
     <text x="62" y="567" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
     <text class="time" x="96" y="528">23–35 min</text>
     <text class="stage" x="96" y="565">Deep dive</text>
-    <text class="detail" x="96" y="597">One consequential risk and failure path</text>
+    <text class="detail" x="96" y="597">Risk, bottleneck &amp; failure path</text>
   </g>
 
   <!-- Stage 6 -->
@@ -86,8 +87,9 @@
     <circle cx="426" cy="560" r="20" fill="#7293B8"/>
     <text x="426" y="567" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
     <text class="time" x="460" y="528">35–41 min</text>
-    <text class="stage" x="460" y="565">Trade-offs + validation</text>
-    <text class="detail" x="460" y="597">Alternative, downside and evidence</text>
+    <text class="stage" x="460" y="557">Trade-offs +</text>
+    <text class="stage" x="460" y="581">validation</text>
+    <text class="detail" x="460" y="609">Alternative, downside &amp; evidence</text>
   </g>
   <path d="M370 563 H388" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
   <path d="M562 636 V646 H380 V654" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
