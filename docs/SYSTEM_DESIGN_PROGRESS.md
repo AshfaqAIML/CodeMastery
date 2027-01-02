@@ -1,6 +1,6 @@
 # System Design — Chapter Production Progress
 
-> Branch: `curriculum/system-design-22-chapters`  
+> Working branch: `review/system-design-ch22-lesson-01` (based on `main`)  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
 > Manuscript count: **88 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.4); **0 lesson specifications remain**.  
@@ -16,11 +16,21 @@
 - [x] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — learner-facing manuscript drafted
 - [x] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — learner-facing manuscript drafted
 - [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
-- [ ] Subject-matter review and technical edit of Lesson 22.1
+- [x] First-pass technical/editorial review and numerical cross-check of Lesson 22.1; official references checked and AWS review-process URL refreshed (2027-01-02).
+- [ ] Independent subject-matter review of Lesson 22.1; complete SVG XML/render validation, link validation, repository checks and preview integration remain outstanding.
 - [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
+
+
+**Chapter 22.1 first-pass review — 2027-01-02**
+
+- Re-read the complete 8,531-word learner manuscript and checked the 45-minute stage allocation, worked example, changed-constraint exercise, assessment and references.
+- Cross-checked the workload arithmetic: 10 million creates/month ≈ 3.86 creates/second; 100 million redirects/day ≈ 1,157 redirects/second; a 10× peak ≈ 11,574 redirects/second; 300 bytes × 10 million records ≈ 3 GB of raw payload/month before indexes, row overhead, replicas and backups.
+- Confirmed the zero-RPO discussion is conditional on synchronous durable commitment across the failure domains required by the stated disaster scenario; it also identifies the availability cost when the required quorum cannot be reached.
+- Checked the C4, AWS Well-Architected, Google Cloud ADR, Google SRE SLO and RFC 9110 reference pages. Replaced the AWS review-process `latest` URL with the official versioned documentation page.
+- This is a first-pass review only. Independent SME review, complete SVG XML parsing/rendering, exhaustive Markdown-link checks, repository build/tests and preview integration are not claimed.
 
 **Chapter 21 — Designing High-Scale Product Systems**
 
