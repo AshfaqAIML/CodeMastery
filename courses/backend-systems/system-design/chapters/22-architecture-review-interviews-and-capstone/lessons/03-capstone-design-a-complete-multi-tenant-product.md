@@ -269,7 +269,7 @@ PostgreSQL supports row-level security policies. When enabled, policies can cont
         tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
     )
     WITH CHECK (
-        tenant_id = current_setting('app.tenant_id', true)::uuid
+        tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
     );
 
 The application starts a transaction, sets tenant context for that transaction using a safe database operation, and runs tenant-scoped queries through a role subject to the policy. A transaction-local setting is useful with connection pools because the context should not leak into a later request that reuses the connection. The policy uses `NULLIF(..., '')` as well as `missing_ok = true`: a setting that is absent or has reverted to an empty placeholder after a transaction-local setting is not cast to UUID. It becomes NULL, and the row-policy expression is not TRUE, so access is denied rather than producing a cast error.
