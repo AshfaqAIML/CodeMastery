@@ -18,7 +18,8 @@
 - [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
 - [x] First-pass technical/editorial review and numerical cross-check of Lesson 22.1; official references checked and AWS review-process URL refreshed (2027-01-02).
 - [ ] Independent subject-matter review of Lesson 22.1; complete SVG XML/render validation, link validation, repository checks and preview integration remain outstanding.
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
+- [x] Chapter 22.1 SVG XML parsing and rendered desktop/mobile inspection completed; revised mobile layout no longer clips labels.
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.2–22.4 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
@@ -38,7 +39,7 @@
 - Read back the current lesson after the rounding clarification; metadata remains in-progress / published: false.
 - Markdown structure: front matter present; 16 tilde fence markers are balanced; exactly one embedded image reference exists and resolves to the dedicated Chapter 22.1 SVG in the same chapter directory.
 - Local diagram validation: SVG blob 20a622d909dbbca39bc5b4f9e723b0702724ba9e parsed successfully with an XML parser; 62 elements; correct SVG namespace and viewBox; title and description present; no script elements or duplicate IDs.
-- Render inspection: desktop-size 1120×560 preview is clear. A 375px-wide mobile rendering compresses the seven-stage timeline labels and supporting text to small type; mobile legibility should be improved or an alternate mobile presentation considered before chapter approval.
+- Initial render inspection identified small/clipped labels at 375px. Remediation: replaced the single-row timeline with a two-column serpentine flow and wrapped long labels. The revised SVG passes XML parsing and desktop (760×970) and mobile (375×478) render inspections; all stage labels and supporting text remain inside their cards without clipping.
 - Reference validation: the seven unique Further Reading URLs (Google SRE SLO book, SRE Workbook, RFC 9110, C4 model, AWS Well-Architected review process, AWS Well-Architected overview and Google Cloud ADR guidance) all opened successfully. The example.com and s.example URLs in request/response examples are illustrative payload values, not Further Reading links.
 - Workload arithmetic: average redirect rate ≈1,157.4/s; rounded baseline peak ≈11,570/s; exact peak using unrounded average ≈11,574/s; tenfold changed peak ≈115,700–115,740/s depending on rounding. The manuscript now explains this rounding. Creation rate ≈3.86/s, redirect/create ratio ≈300:1, and raw payload ≈3 GB/month / 36 GB/year under the stated assumptions.
 - CI/repository checks: no workflow runs or commit status checks were returned for the PR head; the repository tree exposes only an unrelated release-audit workflow. A full local build/test run and preview integration were not possible in this validation pass.
