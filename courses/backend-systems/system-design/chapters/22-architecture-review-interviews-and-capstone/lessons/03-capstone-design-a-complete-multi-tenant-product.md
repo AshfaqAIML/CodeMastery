@@ -111,7 +111,7 @@ Over a 30-day month, 99.9% availability allows about 43.2 minutes of unavailabil
 | Daily API volume | 2,000,000 requests | DAU × requests per active member |
 | Peak-to-average factor | 8× | Hourly traffic profile |
 | Read/write split | 85% / 15% | Endpoint-level measurement |
-| Logical write payload | 2 KB average | Production-like records |
+| Logical write payload | 2 KB (2,000 bytes, decimal) average | Production-like records |
 
 These assumptions are explicit planning inputs, not industry benchmarks. Real usage may be highly uneven: one enterprise tenant can generate a large share of traffic.
 
@@ -266,13 +266,13 @@ PostgreSQL supports row-level security policies. When enabled, policies can cont
 
     CREATE POLICY tasks_tenant_policy ON tasks
     USING (
-        tenant_id = current_setting('app.tenant_id', true)::uuid
+        tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
     )
     WITH CHECK (
         tenant_id = current_setting('app.tenant_id', true)::uuid
     );
 
-The application starts a transaction, sets tenant context for that transaction using a safe database operation, and runs tenant-scoped queries through a role subject to the policy. A transaction-local setting is useful with connection pools because the context should not leak into a later request that reuses the connection.
+The application starts a transaction, sets tenant context for that transaction using a safe database operation, and runs tenant-scoped queries through a role subject to the policy. A transaction-local setting is useful with connection pools because the context should not leak into a later request that reuses the connection. The policy uses `NULLIF(..., '')` as well as `missing_ok = true`: a setting that is absent or has reverted to an empty placeholder after a transaction-local setting is not cast to UUID. It becomes NULL, and the row-policy expression is not TRUE, so access is denied rather than producing a cast error.
 
 For example, with PostgreSQL's parameterised function call, the application can bind the verified tenant ID as a parameter:
 
@@ -327,7 +327,7 @@ At an assumed 85% read and 15% write split, peak load is approximately 157 reads
 
 ### Estimate stored data and concurrency
 
-Assume 300,000 task/comment writes per day with a 2 KB average logical payload:
+Assume 300,000 task/comment writes per day with a 2 KB (2,000-byte decimal) average logical payload:
 
     300,000 × 2 KB = 600,000 KB/day
     Approximately 0.6 GB/day, or 219 GB/year before indexes,
@@ -820,6 +820,7 @@ These primary references deepen the design. Vendor-specific mechanisms are examp
 - AWS Well-Architected Framework, *SaaS Lens — Tenant Isolation*: https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html
 - AWS, *SaaS Architecture Fundamentals — Data Partitioning*: https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/data-partitioning.html
 - PostgreSQL Documentation, *Row Security Policies*: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+- PostgreSQL Documentation, *SET*: https://www.postgresql.org/docs/current/sql-set.html
 - OWASP Cheat Sheet Series, *Multi-Tenant Application Security Cheat Sheet*: https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
 - OpenTelemetry Documentation, *Context Propagation*: https://opentelemetry.io/docs/concepts/context-propagation/
 - Google SRE Book, *Service Level Objectives*: https://sre.google/sre-book/service-level-objectives/
