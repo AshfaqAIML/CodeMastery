@@ -1,6 +1,6 @@
 # System Design — Chapter Production Progress
 
-> Working branch: `review/system-design-ch22-lesson-03` (based on `main`)  
+> Working branch: `review/system-design-ch22-lesson-04` (based on `main`)  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
 > Manuscript count: **88 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.4); **0 lesson specifications remain**.  
@@ -17,12 +17,13 @@
 - [x] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — learner-facing manuscript drafted
 - [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
 - [x] First-pass technical/editorial review and numerical cross-check of Lesson 22.1; official references checked and AWS review-process URL refreshed (2027-01-02).
-- [ ] Independent subject-matter review of Lessons 22.1–22.3, validation of the Chapter 22.4 SVG, exhaustive course-wide link validation, repository build/tests and preview integration remain outstanding.
+- [ ] Independent subject-matter review of Lessons 22.1–22.4, exhaustive course-wide link validation, repository build/tests and preview integration remain outstanding.
 - [x] Chapter 22.1 SVG XML parsing and rendered desktop/mobile inspection completed; revised mobile layout no longer clips labels.
 - [x] Chapter 22.2 SVG XML parsing and rendered desktop/mobile inspection completed; two-column flow fits at 375px without clipped labels.
 - [x] Chapter 22.3 SVG XML parsing and rendered desktop/mobile inspection completed; 2-column layout is legible at 375px without clipping.
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.4 SVG
+- [x] Chapter 22.4 SVG XML parsing and rendered desktop/mobile inspection completed; six-stage vertical flow and quality-gate cards fit at 375px without clipping.
 - [x] Chapter 22.3 frontmatter, lesson structure, balanced code fences and single matching local SVG reference checked; all seven unique further-reading URLs opened.
+- [x] Chapter 22.4 frontmatter, timing, lesson structure, weighted totals and single matching local SVG reference checked; all five further-reading URLs opened.
 - [ ] Exhaustive course-wide Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
@@ -38,6 +39,19 @@
 
 
 
+
+
+**Chapter 22.4 first-pass technical/editorial and assessment review — 2027-01-02**
+
+- Re-read the 7,775-word learner manuscript; confirmed lesson ID SYSTEM-DESIGN-CH22-L04, course/chapter metadata, order 4 and unpublished/in-progress status.
+- Fixed assessment timing inconsistency: stage durations sum to 160 minutes (15 + 75 + 25 + 25 + 20). Frontmatter now states 160 minutes; prose says 2 hours 40 minutes and the schedule includes a total row.
+- Cross-checked ticketing calculations: 250,000 visitors / 600 s ≈416.7/s; 5× peak ≈2,083/s. 50,000 purchase attempts / 600 s ≈83.3/s; 5× peak ≈416.7/s. Waiting-room polling is ≈16,667 requests/s at 15-second intervals and 50,000/s at 5-second intervals. Little's Law gives 7,200 concurrent sessions at 80 admissions/s and 90 seconds average duration. The worked portfolio opening was updated to use the same rounded peak calculation.
+- Verified the weighted rubric sums to 100 points and the practical evaluation rubric sums to 100%; critical invariant, payment ambiguity, split-brain/failover, security and truthful-evidence gates are explicitly non-compensable.
+- Reviewed the assessment's ticket reservation atomicity, unknown payment state, stable idempotency identity, webhook reconciliation, hold-expiry safety, RPO/RTO, writer fencing, cost-reduction constraints, and truthful portfolio evidence levels.
+- Verified five unique Further Study URLs: C4 model introduction, Google SRE SLO chapter, Google Cloud ADR overview, AWS Operational Excellence and AWS Well-Architected Framework overview. Official pages opened successfully.
+- Markdown structure: frontmatter present; no fenced code blocks to balance; exactly one relative SVG reference resolves to the matching Chapter 22.4 asset.
+- Chapter 22.4 SVG blob 480c518d4ac356e8763cf3a0333d466d5b41558f parsed successfully (78 elements; correct SVG namespace/viewBox; title and description present; no scripts or duplicate IDs). Desktop 760px and mobile 375px renders inspected; a long revision caption was shortened and centered after initial overflow, and final renders pass.
+- Independent subject-matter review, exhaustive course-wide Markdown/link checks, repository build/tests and preview integration remain outstanding. No website integration or live deployment was performed.
 
 **Chapter 22.3 first-pass technical/editorial review — 2027-01-02**
 
