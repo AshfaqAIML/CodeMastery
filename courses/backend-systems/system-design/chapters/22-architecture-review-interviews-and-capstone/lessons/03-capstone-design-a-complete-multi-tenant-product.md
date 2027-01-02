@@ -289,7 +289,7 @@ LIMIT 50;
 COMMIT;
 ~~~
 
-The third argument to `set_config` is `true`, which makes the setting local to the current transaction. Bind the value; do not concatenate a client-supplied tenant string into SQL. If the setting is absent, `current_setting('app.tenant_id', true)` returns NULL; the equality predicate is not TRUE, so the row policy denies the row. A malformed UUID causes the cast to fail rather than widening access. Always establish context for each transaction and commit or roll back before returning the connection to the pool.
+The third argument to `set_config` is `true`, which makes the setting local to the current transaction. Bind the value; do not concatenate a client-supplied tenant string into SQL. If the setting is absent, `current_setting('app.tenant_id', true)` returns NULL; the equality predicate is not TRUE, so the row policy denies the row. A malformed UUID causes the cast to fail rather than widening access. Always establish context for each transaction and commit or roll back before returning the connection to the pool. A custom setting is still session context, not an unforgeable identity credential: the application must prevent arbitrary SQL execution, use bound parameters and a least-privileged request role. RLS reduces the risk of accidental unscoped queries; it does not replace authentication, authorisation or SQL-injection prevention.
 
 This is a teaching pattern, not a complete production policy. The application role should not own protected tables or have a role attribute that bypasses row security. Understand table-owner, superuser, BYPASSRLS, maintenance and migration behavior. Apply policies to every tenant-owned table, including join tables and worker tables. Test permitted and forbidden access using the exact runtime role. Ensure context is established for every transaction. Use WITH CHECK so writes cannot move rows into an unauthorised scope.
 
@@ -830,7 +830,9 @@ Verify that cited behavior matches the deployed database version, cloud service,
 ## Status
 
 - Specification: converted into a learner-facing manuscript.
-- Manuscript: drafted; status remains in-progress.
+- Manuscript: drafted; first-pass technical/editorial review completed on 2027-01-02; status remains in-progress.
+- Technical additions: explicit parameterised transaction-local set_config example; RLS predicate now uses NULLIF(current_setting(..., true), '') to fail closed for both missing and empty custom context; clarified that GUC scope is not an unforgeable credential and RLS does not replace SQL-injection prevention or application authorisation; decimal storage units made explicit.
+- Diagram: revised two-column mobile-friendly SVG; XML parsing and desktop/mobile render inspection completed.
 - Publication: not published.
-- Next review: subject-matter review, technical review of tenancy and SQL examples, full SVG XML/render validation, complete relative-link checks, repository tests and preview integration.
+- Remaining: independent subject-matter review, Chapter 22.4 SVG validation, exhaustive course-wide relative-link checks, repository tests/build and preview integration.
 - No website integration, seed generation or deployment is claimed by this manuscript update.
