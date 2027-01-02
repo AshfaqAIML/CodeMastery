@@ -111,7 +111,7 @@ Over a 30-day month, 99.9% availability allows about 43.2 minutes of unavailabil
 | Daily API volume | 2,000,000 requests | DAU × requests per active member |
 | Peak-to-average factor | 8× | Hourly traffic profile |
 | Read/write split | 85% / 15% | Endpoint-level measurement |
-| Logical write payload | 2 KB average | Production-like records |
+| Logical write payload | 2 KB (2,000 bytes, decimal) average | Production-like records |
 
 These assumptions are explicit planning inputs, not industry benchmarks. Real usage may be highly uneven: one enterprise tenant can generate a large share of traffic.
 
@@ -266,13 +266,26 @@ PostgreSQL supports row-level security policies. When enabled, policies can cont
 
     CREATE POLICY tasks_tenant_policy ON tasks
     USING (
-        tenant_id = current_setting('app.tenant_id', true)::uuid
+        tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
     )
     WITH CHECK (
-        tenant_id = current_setting('app.tenant_id', true)::uuid
+        tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
     );
 
-The application starts a transaction, sets tenant context for that transaction using a safe database operation, and runs tenant-scoped queries through a role subject to the policy. A transaction-local setting is useful with connection pools because the context should not leak into a later request that reuses the connection.
+The application starts a transaction, sets tenant context for that transaction using a safe database operation, and runs tenant-scoped queries through a role subject to the policy. A transaction-local setting is useful with connection pools because the context should not leak into a later request that reuses the connection. The policy uses `NULLIF(..., '')` as well as `missing_ok = true`: a setting that is absent or has reverted to an empty placeholder after a transaction-local setting is not cast to UUID. It becomes NULL, and the row-policy expression is not TRUE, so access is denied rather than producing a cast error.
+
+For example, with PostgreSQL's parameterised function call, the application can bind the verified tenant ID as a parameter:
+
+~~~sql
+BEGIN;
+SELECT set_config('app.tenant_id', $1, true);
+-- $1 is the tenant ID verified by the application.
+-- Execute tenant-scoped, parameterised statements on this same
+-- connection and transaction, then commit or roll back.
+COMMIT;
+~~~
+
+The third argument to `set_config` is `true`, which makes the setting local to the current transaction. Bind the value; do not concatenate a client-supplied tenant string into SQL. If the setting is absent, `current_setting('app.tenant_id', true)` returns NULL; the equality predicate is not TRUE, so the row policy denies the row. A malformed UUID causes the cast to fail rather than widening access. Always establish context for each transaction and commit or roll back before returning the connection to the pool. A custom setting is still session context, not an unforgeable identity credential: the application must prevent arbitrary SQL execution, use bound parameters and a least-privileged request role. RLS reduces the risk of accidental unscoped queries; it does not replace authentication, authorisation or SQL-injection prevention.
 
 This is a teaching pattern, not a complete production policy. The application role should not own protected tables or have a role attribute that bypasses row security. Understand table-owner, superuser, BYPASSRLS, maintenance and migration behavior. Apply policies to every tenant-owned table, including join tables and worker tables. Test permitted and forbidden access using the exact runtime role. Ensure context is established for every transaction. Use WITH CHECK so writes cannot move rows into an unauthorised scope.
 
@@ -310,7 +323,7 @@ At an assumed 85% read and 15% write split, peak load is approximately 157 reads
 
 ### Estimate stored data and concurrency
 
-Assume 300,000 task/comment writes per day with a 2 KB average logical payload:
+Assume 300,000 task/comment writes per day with a 2 KB (2,000-byte decimal) average logical payload:
 
     300,000 × 2 KB = 600,000 KB/day
     Approximately 0.6 GB/day, or 219 GB/year before indexes,
@@ -518,6 +531,8 @@ The product owner has not supplied numeric RPO/RTO values, so the capstone does 
 Instrument request rate, latency and errors by endpoint; database query latency, connections and lock waits; queue age, backlog, retries and dead letters; upload and export outcomes; tenant quotas; onboarding, suspension and deletion; and permission denials.
 
 Propagate trace context across services and workers so task creation can be connected to outbox publication and notification processing. OpenTelemetry context propagation explains how traces, metrics and logs can be correlated across processes.
+
+Keep diagnostic context separate from security authority. A trace ID or OpenTelemetry baggage item is not proof of tenant membership and must never authorise a data access. Carry tenant scope separately in trusted, integrity-protected service metadata or an outbox event written by an authorised producer; the receiving worker must re-establish the tenant context and re-check the target resource and current tenant lifecycle. Do not place credentials, personal data or raw tenant identifiers in baggage by default: baggage can cross service boundaries and may be logged or sent to downstream systems. Add only the minimum approved diagnostic attributes, with access, retention and cardinality controls.
 
 Tenant IDs can create very high metric cardinality if every tenant becomes a time series. Use aggregate dimensions for general dashboards and sampled, access-controlled tenant drill-down for support. Do not log access tokens, invitation tokens, private file URLs or unnecessary message content.
 
@@ -801,6 +816,7 @@ These primary references deepen the design. Vendor-specific mechanisms are examp
 - AWS Well-Architected Framework, *SaaS Lens — Tenant Isolation*: https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html
 - AWS, *SaaS Architecture Fundamentals — Data Partitioning*: https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/data-partitioning.html
 - PostgreSQL Documentation, *Row Security Policies*: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+- PostgreSQL Documentation, *SET*: https://www.postgresql.org/docs/current/sql-set.html
 - OWASP Cheat Sheet Series, *Multi-Tenant Application Security Cheat Sheet*: https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
 - OpenTelemetry Documentation, *Context Propagation*: https://opentelemetry.io/docs/concepts/context-propagation/
 - Google SRE Book, *Service Level Objectives*: https://sre.google/sre-book/service-level-objectives/
@@ -810,7 +826,9 @@ Verify that cited behavior matches the deployed database version, cloud service,
 ## Status
 
 - Specification: converted into a learner-facing manuscript.
-- Manuscript: drafted; status remains in-progress.
+- Manuscript: drafted; first-pass technical/editorial review completed on 2027-01-02; status remains in-progress.
+- Technical additions: explicit parameterised transaction-local set_config example; RLS predicate now uses NULLIF(current_setting(..., true), '') to fail closed for both missing and empty custom context; clarified that GUC scope is not an unforgeable credential and RLS does not replace SQL-injection prevention or application authorisation; decimal storage units made explicit.
+- Diagram: revised two-column mobile-friendly SVG; XML parsing and desktop/mobile render inspection completed.
 - Publication: not published.
-- Next review: subject-matter review, technical review of tenancy and SQL examples, full SVG XML/render validation, complete relative-link checks, repository tests and preview integration.
+- Remaining: independent subject-matter review, Chapter 22.4 SVG validation, exhaustive course-wide relative-link checks, repository tests/build and preview integration.
 - No website integration, seed generation or deployment is claimed by this manuscript update.
