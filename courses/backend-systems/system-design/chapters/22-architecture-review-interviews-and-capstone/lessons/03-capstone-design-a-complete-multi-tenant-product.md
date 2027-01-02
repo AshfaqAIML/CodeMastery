@@ -274,6 +274,23 @@ PostgreSQL supports row-level security policies. When enabled, policies can cont
 
 The application starts a transaction, sets tenant context for that transaction using a safe database operation, and runs tenant-scoped queries through a role subject to the policy. A transaction-local setting is useful with connection pools because the context should not leak into a later request that reuses the connection.
 
+For example, with PostgreSQL's parameterised function call, the application can bind the verified tenant ID as a parameter:
+
+~~~sql
+BEGIN;
+SELECT set_config('app.tenant_id', $1, true);
+-- $1 is the tenant ID verified by the application.
+-- Run tenant-scoped statements in this same transaction.
+SELECT id, project_id, title
+FROM tasks
+WHERE tenant_id = $1
+ORDER BY created_at DESC
+LIMIT 50;
+COMMIT;
+~~~
+
+The third argument to `set_config` is `true`, which makes the setting local to the current transaction. Bind the value; do not concatenate a client-supplied tenant string into SQL. If the setting is absent, `current_setting('app.tenant_id', true)` returns NULL; the equality predicate is not TRUE, so the row policy denies the row. A malformed UUID causes the cast to fail rather than widening access. Always establish context for each transaction and commit or roll back before returning the connection to the pool.
+
 This is a teaching pattern, not a complete production policy. The application role should not own protected tables or have a role attribute that bypasses row security. Understand table-owner, superuser, BYPASSRLS, maintenance and migration behavior. Apply policies to every tenant-owned table, including join tables and worker tables. Test permitted and forbidden access using the exact runtime role. Ensure context is established for every transaction. Use WITH CHECK so writes cannot move rows into an unauthorised scope.
 
 Keep application-level resource authorisation. RLS does not decide whether a member may delete a project or invite another administrator. A privileged reporting or migration role may intentionally bypass policies; those paths need narrow access, review and audit.
@@ -518,6 +535,8 @@ The product owner has not supplied numeric RPO/RTO values, so the capstone does 
 Instrument request rate, latency and errors by endpoint; database query latency, connections and lock waits; queue age, backlog, retries and dead letters; upload and export outcomes; tenant quotas; onboarding, suspension and deletion; and permission denials.
 
 Propagate trace context across services and workers so task creation can be connected to outbox publication and notification processing. OpenTelemetry context propagation explains how traces, metrics and logs can be correlated across processes.
+
+Keep diagnostic context separate from security authority. A trace ID or OpenTelemetry baggage item is not proof of tenant membership and must never authorise a data access. Carry tenant scope separately in trusted, integrity-protected service metadata or an outbox event written by an authorised producer; the receiving worker must re-establish the tenant context and re-check the target resource and current tenant lifecycle. Do not place credentials, personal data or raw tenant identifiers in baggage by default: baggage can cross service boundaries and may be logged or sent to downstream systems. Add only the minimum approved diagnostic attributes, with access, retention and cardinality controls.
 
 Tenant IDs can create very high metric cardinality if every tenant becomes a time series. Use aggregate dimensions for general dashboards and sampled, access-controlled tenant drill-down for support. Do not log access tokens, invitation tokens, private file URLs or unnecessary message content.
 
