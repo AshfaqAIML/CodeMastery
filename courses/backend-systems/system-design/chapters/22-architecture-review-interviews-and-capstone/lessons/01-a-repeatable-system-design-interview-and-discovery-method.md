@@ -672,7 +672,7 @@ Now the interviewer changes one input:
 
 **“A major campaign makes redirect traffic ten times higher than the original peak estimate.”**
 
-The previous peak was approximately 11,570 redirects per second. A tenfold increase gives:
+The previous peak was approximately 11,570 redirects per second using the rounded baseline rate. A tenfold increase therefore gives approximately 115,700 redirects per second. Using the unrounded daily average produces about 115,740 redirects per second, as shown in the calculation below:
 
 \[
 11{,}570 \times 10 \approx 115{,}700\ \text{redirects/second}
