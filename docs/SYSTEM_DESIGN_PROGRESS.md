@@ -1,6 +1,6 @@
 # System Design — Chapter Production Progress
 
-> Branch: `curriculum/system-design-22-chapters`  
+> Working branch: `review/system-design-ch22-lesson-01` (based on `main`)  
 > Curriculum baseline: 22 chapters · 88 lesson specifications · 88 SVG assets  
 > Publication state: no expanded chapters have been published.  
 > Manuscript count: **88 of 88 drafted** (Chapters 1–21 complete in draft; Chapter 22, Lessons 22.1–22.4); **0 lesson specifications remain**.  
@@ -16,11 +16,47 @@
 - [x] Lesson 3 — Capstone: Design a Complete Multi-Tenant Product — learner-facing manuscript drafted
 - [x] Lesson 4 — Final Assessment, Portfolio Presentation and Professional Readiness — learner-facing manuscript drafted
 - [x] Existing dedicated Chapter 22.1, 22.2, 22.3 and 22.4 SVGs revised and referenced by the lesson manuscripts
-- [ ] Subject-matter review and technical edit of Lesson 22.1
-- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22 SVGs
+- [x] First-pass technical/editorial review and numerical cross-check of Lesson 22.1; official references checked and AWS review-process URL refreshed (2027-01-02).
+- [ ] Independent subject-matter review of Lessons 22.1–22.2, exhaustive course-wide link validation, repository build/tests and preview integration remain outstanding.
+- [x] Chapter 22.1 SVG XML parsing and rendered desktop/mobile inspection completed; revised mobile layout no longer clips labels.
+- [x] Chapter 22.2 SVG XML parsing and rendered desktop/mobile inspection completed; two-column flow fits at 375px without clipped labels.
+- [ ] Full XML parsing and rendered desktop/mobile inspection of Chapter 22.3–22.4 SVGs
 - [ ] Markdown/frontmatter/link validation and repository checks
 - [ ] Preview integration and chapter review
 - [ ] Mark Chapter 22 completed only after all four lessons and validation; publish only after live-site verification
+
+
+**Chapter 22.1 first-pass review — 2027-01-02**
+
+- Re-read the complete 8,531-word learner manuscript and checked the 45-minute stage allocation, worked example, changed-constraint exercise, assessment and references.
+- Cross-checked the workload arithmetic: 10 million creates/month ≈ 3.86 creates/second; 100 million redirects/day ≈ 1,157 redirects/second; a 10× peak ≈ 11,574 redirects/second; 300 bytes × 10 million records ≈ 3 GB of raw payload/month before indexes, row overhead, replicas and backups.
+- Confirmed the zero-RPO discussion is conditional on synchronous durable commitment across the failure domains required by the stated disaster scenario; it also identifies the availability cost when the required quorum cannot be reached.
+- Checked the C4, AWS Well-Architected, Google Cloud ADR, Google SRE SLO and RFC 9110 reference pages. Replaced the AWS review-process `latest` URL with the official versioned documentation page.
+- This is a first-pass review only. Independent SME review, complete SVG XML parsing/rendering, exhaustive Markdown-link checks, repository build/tests and preview integration are not claimed.
+
+
+
+**Chapter 22.2 first-pass technical/editorial review — 2027-01-02**
+
+- Re-read the 9,188-word manuscript; confirmed its front matter remains SYSTEM-DESIGN-CH22-L02, in-progress and unpublished.
+- Reviewed the three-phase architecture-review workflow, six AWS Well-Architected dimensions plus explicit correctness and maintainability concerns, critical-journey dependency analysis, failure propagation, evidence-led findings, impact/likelihood scoring caveats, risk-register fields, ADR structure and validation planning.
+- Technical review found the principal recommendations consistent: a shared database is not treated as inherently wrong; non-critical synchronous fan-out is separated from the order/payment correctness path; transactional outbox delivery is treated as at-least-once with idempotent consumers; tenant isolation is tested across API, data, cache and async paths.
+- Clarified the fan-out latency example: the approximate 800 ms sum applies when four 200 ms calls are awaited sequentially; parallel fan-out has a different wall-clock profile but still couples checkout to awaited dependencies.
+- The six unique Further Reading URLs (AWS review guide, AWS review process, AWS six-pillar definitions, Google Cloud ADRs, Google SRE postmortem guidance and SRE Workbook postmortem guidance) opened successfully.
+- Markdown structure: front matter present; four tilde fence markers are balanced; exactly one relative image reference resolves to the dedicated Chapter 22.2 SVG.
+- Chapter 22.2 SVG blob 891d63242eab044d48f26b0ed072b7236d14a20c parsed with an XML parser; correct namespace and viewBox; title and description present; no scripts or duplicate IDs. Revised desktop (760×1240) and mobile (375×612) renders were visually inspected; text fits within all cards.
+- Independent SME review, complete checks of Chapter 22.3–22.4 SVGs, exhaustive course-wide Markdown/link validation, repository build/tests and preview integration remain outstanding. No website integration or live-site publication was performed.
+
+**Chapter 22.1 follow-up validation — 2027-01-02**
+
+- Read back the current lesson after the rounding clarification; metadata remains in-progress / published: false.
+- Markdown structure: front matter present; 16 tilde fence markers are balanced; exactly one embedded image reference exists and resolves to the dedicated Chapter 22.1 SVG in the same chapter directory.
+- Local diagram validation: SVG blob 20a622d909dbbca39bc5b4f9e723b0702724ba9e parsed successfully with an XML parser; 62 elements; correct SVG namespace and viewBox; title and description present; no script elements or duplicate IDs.
+- Initial render inspection identified small/clipped labels at 375px. Remediation: replaced the single-row timeline with a two-column serpentine flow and wrapped long labels. The revised SVG passes XML parsing and desktop (760×970) and mobile (375×478) render inspections; all stage labels and supporting text remain inside their cards without clipping.
+- Reference validation: the seven unique Further Reading URLs (Google SRE SLO book, SRE Workbook, RFC 9110, C4 model, AWS Well-Architected review process, AWS Well-Architected overview and Google Cloud ADR guidance) all opened successfully. The example.com and s.example URLs in request/response examples are illustrative payload values, not Further Reading links.
+- Workload arithmetic: average redirect rate ≈1,157.4/s; rounded baseline peak ≈11,570/s; exact peak using unrounded average ≈11,574/s; tenfold changed peak ≈115,700–115,740/s depending on rounding. The manuscript now explains this rounding. Creation rate ≈3.86/s, redirect/create ratio ≈300:1, and raw payload ≈3 GB/month / 36 GB/year under the stated assumptions.
+- CI/repository checks: no workflow runs or commit status checks were returned for the PR head; the repository tree exposes only an unrelated release-audit workflow. A full local build/test run and preview integration were not possible in this validation pass.
+- Independent SME review, mobile diagram remediation, exhaustive course-wide link checks, repository build/tests and preview integration remain open. No deployment seed or live-site publication was changed.
 
 **Chapter 21 — Designing High-Scale Product Systems**
 

@@ -1,85 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1240" role="img" aria-labelledby="title desc">
   <title id="title">System Design 22.2: Architecture Review, Risks and Decision Documentation</title>
-  <desc id="desc">A review begins with scope and critical user journeys, examines six dimensions—correctness and data, scale and performance, reliability and recovery, security and privacy, operations and observability, and cost and evolution—and converts evidence into prioritised findings, ADRs, risk ownership, actions and validation.</desc>
+  <desc id="desc">A mobile-friendly architecture review flow. Start with scope and critical user journeys, examine six dimensions in a two-column grid, convert evidence into prioritised findings, then produce architecture decision records, a risk register, and measurable actions and validation.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
       <path d="M0 0 L0 6 L9 3 Z" fill="#52718D"/>
     </marker>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F7FAFF"/>
       <stop offset="1" stop-color="#EDF5F8"/>
     </linearGradient>
     <style>
       text { font-family: Inter, Arial, sans-serif; }
-      .heading { font-size: 17px; font-weight: 700; fill: #10243A; text-anchor: middle; }
-      .sub { font-size: 13px; font-weight: 500; fill: #36516D; text-anchor: middle; }
-      .step { font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-      .small { font-size: 13px; font-weight: 600; fill: #52718D; text-anchor: middle; }
-      .connector { fill: none; stroke: #52718D; stroke-width: 2.5; marker-end: url(#arrow); }
+      .eyebrow { font-size: 14px; font-weight: 700; fill: #93D7D0; }
+      .title { font-size: 23px; font-weight: 700; fill: #FFFFFF; }
+      .heading { font-size: 20px; font-weight: 700; fill: #10243A; }
+      .sub { font-size: 16px; font-weight: 500; fill: #36516D; }
+      .step { font-size: 20px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .note { font-size: 16px; font-weight: 650; fill: #36516D; text-anchor: middle; }
     </style>
   </defs>
-  <rect width="1120" height="700" rx="24" fill="url(#bg)"/>
-  <rect x="28" y="24" width="1064" height="72" rx="15" fill="#10243A"/>
-  <text x="54" y="52" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 02</text>
-  <text x="54" y="79" font-size="23" font-weight="700" fill="#FFFFFF">Architecture Review, Risks and Decision Documentation</text>
+  <rect width="760" height="1240" rx="24" fill="url(#background)"/>
+  <rect x="24" y="24" width="712" height="104" rx="16" fill="#10243A"/>
+  <text class="eyebrow" x="48" y="57">SYSTEM DESIGN • CHAPTER 22 / LESSON 02</text>
+  <text class="title" x="48" y="91">Architecture Review, Risks and</text>
+  <text class="title" x="48" y="116">Decision Documentation</text>
 
-  <rect x="315" y="122" width="490" height="58" rx="14" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-  <text class="heading" x="560" y="147">Start with scope and critical user journeys</text>
-  <text class="sub" x="560" y="166">Requirements • invariants • workload • dependencies</text>
+  <rect x="28" y="154" width="704" height="100" rx="16" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+  <text class="heading" x="380" y="194" text-anchor="middle">Start with scope and critical user journeys</text>
+  <text class="sub" x="380" y="224" text-anchor="middle">Requirements • invariants • workload • dependencies</text>
 
-  <path class="connector" d="M560 180 V204"/>
-  <path d="M184 204 H936" stroke="#9BAFC1" stroke-width="2" fill="none"/>
-  <path class="connector" d="M184 204 V220"/>
-  <path class="connector" d="M560 204 V220"/>
-  <path class="connector" d="M936 204 V220"/>
+  <path d="M380 256 V280 H198 V296 M380 280 H562 V296" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
 
-  <rect x="35" y="220" width="298" height="102" rx="15" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-  <text class="heading" x="184" y="257">Correctness and data</text>
-  <text class="sub" x="184" y="282">Invariants • ownership • transactions</text>
-  <text class="sub" x="184" y="301">Retries • concurrency • integrity</text>
+  <!-- Review dimension 1 -->
+  <g>
+    <rect x="28" y="300" width="340" height="132" rx="16" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+    <circle cx="64" cy="366" r="21" fill="#71A99B"/>
+    <text class="step" x="64" y="373">1</text>
+    <text class="heading" x="100" y="344">Correctness and data</text>
+    <text class="sub" x="100" y="376">Invariants, ownership, transactions</text>
+    <text class="sub" x="100" y="401">Retries, concurrency, integrity</text>
+  </g>
 
-  <rect x="411" y="220" width="298" height="102" rx="15" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-  <text class="heading" x="560" y="257">Scale and performance</text>
-  <text class="sub" x="560" y="282">Peak load • hot keys • queues</text>
-  <text class="sub" x="560" y="301">Latency • capacity • headroom</text>
+  <!-- Review dimension 2 -->
+  <g>
+    <rect x="392" y="300" width="340" height="132" rx="16" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+    <circle cx="428" cy="366" r="21" fill="#7293B8"/>
+    <text class="step" x="428" y="373">2</text>
+    <text class="heading" x="464" y="344">Scale and performance</text>
+    <text class="sub" x="464" y="376">Peak load, hot keys, queues</text>
+    <text class="sub" x="464" y="401">Latency, capacity, headroom</text>
+  </g>
 
-  <rect x="787" y="220" width="298" height="102" rx="15" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-  <text class="heading" x="936" y="257">Reliability and recovery</text>
-  <text class="sub" x="936" y="282">Failure domains • retries • failover</text>
-  <text class="sub" x="936" y="301">Backups • RPO/RTO • runbooks</text>
+  <path d="M198 434 V454 M562 434 V454" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
 
-  <rect x="35" y="344" width="298" height="102" rx="15" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-  <text class="heading" x="184" y="381">Security and privacy</text>
-  <text class="sub" x="184" y="406">Identity • tenant isolation • secrets</text>
-  <text class="sub" x="184" y="425">Data exposure • trust boundaries</text>
+  <!-- Review dimension 3 -->
+  <g>
+    <rect x="28" y="458" width="340" height="132" rx="16" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+    <circle cx="64" cy="524" r="21" fill="#C19A5D"/>
+    <text class="step" x="64" y="531">3</text>
+    <text class="heading" x="100" y="502">Reliability and recovery</text>
+    <text class="sub" x="100" y="534">Failure domains, retries, failover</text>
+    <text class="sub" x="100" y="559">Backups, RPO/RTO, runbooks</text>
+  </g>
 
-  <rect x="411" y="344" width="298" height="102" rx="15" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-  <text class="heading" x="560" y="381">Operations and visibility</text>
-  <text class="sub" x="560" y="406">Logs • metrics • traces • SLOs</text>
-  <text class="sub" x="560" y="425">Deploy • diagnose • respond</text>
+  <!-- Review dimension 4 -->
+  <g>
+    <rect x="392" y="458" width="340" height="132" rx="16" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+    <circle cx="428" cy="524" r="21" fill="#947DB2"/>
+    <text class="step" x="428" y="531">4</text>
+    <text class="heading" x="464" y="502">Security and privacy</text>
+    <text class="sub" x="464" y="534">Identity, tenant isolation, secrets</text>
+    <text class="sub" x="464" y="559">Data exposure, trust boundaries</text>
+  </g>
 
-  <rect x="787" y="344" width="298" height="102" rx="15" fill="#E8EEF8" stroke="#7293B8" stroke-width="2"/>
-  <text class="heading" x="936" y="381">Cost and evolution</text>
-  <text class="sub" x="936" y="406">Total cost • team ownership</text>
-  <text class="sub" x="936" y="425">Reversibility • migration risk</text>
+  <path d="M198 592 V612 M562 592 V612" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
 
-  <path class="connector" d="M184 446 V474 H560 V488"/>
-  <path class="connector" d="M560 446 V488"/>
-  <path class="connector" d="M936 446 V474 H560"/>
-  <rect x="330" y="488" width="460" height="60" rx="14" fill="#10243A"/>
-  <text class="step" x="560" y="513">Evidence → Finding → Risk priority</text>
-  <text x="560" y="533" font-size="13" font-weight="500" fill="#D8E6F1" text-anchor="middle">Separate confirmed defects from missing evidence and assumptions</text>
+  <!-- Review dimension 5 -->
+  <g>
+    <rect x="28" y="616" width="340" height="132" rx="16" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+    <circle cx="64" cy="682" r="21" fill="#C17A7A"/>
+    <text class="step" x="64" y="689">5</text>
+    <text class="heading" x="100" y="660">Operations and visibility</text>
+    <text class="sub" x="100" y="692">Logs, metrics, traces, SLOs</text>
+    <text class="sub" x="100" y="717">Deploy, diagnose, respond</text>
+  </g>
 
-  <path class="connector" d="M560 548 V574"/>
-  <rect x="62" y="574" width="300" height="68" rx="13" fill="#FFFFFF" stroke="#7293B8" stroke-width="2"/>
-  <text class="heading" x="212" y="601">ADR + alternatives</text>
-  <text class="sub" x="212" y="622">Record context, choice and consequences</text>
-  <rect x="410" y="574" width="300" height="68" rx="13" fill="#FFFFFF" stroke="#C19A5D" stroke-width="2"/>
-  <text class="heading" x="560" y="601">Risk register</text>
-  <text class="sub" x="560" y="622">Owner, mitigation and residual risk</text>
-  <rect x="758" y="574" width="300" height="68" rx="13" fill="#FFFFFF" stroke="#71A99B" stroke-width="2"/>
-  <text class="heading" x="908" y="601">Actions + validation</text>
-  <text class="sub" x="908" y="622">Test, measure and revisit</text>
-  <path d="M560 560 V566 H212 V574 M560 566 V574 M560 566 H908 V574" stroke="#52718D" stroke-width="2.2" fill="none"/>
-  <text x="560" y="676" font-size="12" font-weight="500" fill="#52718D" text-anchor="middle">Review is a repeatable improvement cycle, not a one-time diagram inspection.</text>
+  <!-- Review dimension 6 -->
+  <g>
+    <rect x="392" y="616" width="340" height="132" rx="16" fill="#E8EEF8" stroke="#7293B8" stroke-width="2"/>
+    <circle cx="428" cy="682" r="21" fill="#7293B8"/>
+    <text class="step" x="428" y="689">6</text>
+    <text class="heading" x="464" y="660">Cost and evolution</text>
+    <text class="sub" x="464" y="692">Total cost, team ownership</text>
+    <text class="sub" x="464" y="717">Reversibility, migration risk</text>
+  </g>
+
+  <path d="M198 750 V778 H380 V802 M562 750 V778 H380" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="28" y="806" width="704" height="88" rx="16" fill="#10243A"/>
+  <text x="380" y="843" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">Evidence → Finding → Risk priority</text>
+  <text x="380" y="874" font-size="16" font-weight="500" fill="#D8E6F1" text-anchor="middle">Separate confirmed defects from missing evidence and assumptions</text>
+
+  <path d="M380 896 V920 H198 V936 M380 920 H562 V936" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="28" y="940" width="340" height="86" rx="15" fill="#FFFFFF" stroke="#7293B8" stroke-width="2"/>
+  <text class="heading" x="198" y="975" text-anchor="middle">ADR + alternatives</text>
+  <text class="sub" x="198" y="1003" text-anchor="middle">Context, choice and consequences</text>
+
+  <rect x="392" y="940" width="340" height="86" rx="15" fill="#FFFFFF" stroke="#C19A5D" stroke-width="2"/>
+  <text class="heading" x="562" y="975" text-anchor="middle">Risk register</text>
+  <text class="sub" x="562" y="1003" text-anchor="middle">Owner, mitigation and residual risk</text>
+
+  <path d="M198 1028 V1046 H380 V1060 M562 1028 V1046 H380" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="28" y="1064" width="704" height="82" rx="15" fill="#E0F3E8" stroke="#5B9A77" stroke-width="2"/>
+  <text class="heading" x="380" y="1098" text-anchor="middle">Actions and validation</text>
+  <text class="sub" x="380" y="1127" text-anchor="middle">Tests, measurements, owners and revisit triggers</text>
+
+  <text x="380" y="1202" font-size="15" font-weight="500" fill="#52718D" text-anchor="middle">Review is a repeatable improvement cycle, not a one-time diagram inspection.</text>
 </svg>

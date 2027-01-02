@@ -1,81 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 970" role="img" aria-labelledby="title desc">
   <title id="title">System Design 22.1: A Repeatable System Design Interview and Discovery Method</title>
-  <desc id="desc">A flexible 45-minute interview sequence with seven timed stages: clarify scope, define requirements and workload, model APIs and data, draw the high-level design, deep dive, explain trade-offs and validation, and summarise.</desc>
+  <desc id="desc">A seven-step 45-minute system-design interview method arranged in a two-column serpentine flow: clarify scope, define requirements and workload, model APIs and data, draw the high-level design, investigate one consequential risk, communicate trade-offs and validation, and summarise decisions and open risks.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
       <path d="M0 0 L0 6 L9 3 Z" fill="#52718D"/>
     </marker>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F7FAFF"/>
       <stop offset="1" stop-color="#EDF5F8"/>
     </linearGradient>
     <style>
       text { font-family: Inter, Arial, sans-serif; }
-      .time { font-size: 13px; font-weight: 700; fill: #52718D; text-anchor: middle; }
-      .stage { font-size: 14px; font-weight: 700; fill: #10243A; text-anchor: middle; }
-      .note { font-size: 14px; font-weight: 600; fill: #36516D; text-anchor: middle; }
+      .eyebrow { font-size: 14px; font-weight: 700; fill: #93D7D0; }
+      .heading { font-size: 23px; font-weight: 700; fill: #FFFFFF; }
+      .time { font-size: 18px; font-weight: 700; fill: #52718D; }
+      .stage { font-size: 20px; font-weight: 700; fill: #10243A; }
+      .detail { font-size: 16px; font-weight: 500; fill: #36516D; }
+      .note { font-size: 17px; font-weight: 650; fill: #36516D; text-anchor: middle; }
     </style>
   </defs>
-  <rect width="1120" height="560" rx="24" fill="url(#bg)"/>
-  <rect x="28" y="24" width="1064" height="72" rx="15" fill="#10243A"/>
-  <text x="54" y="52" font-size="13" font-weight="700" fill="#93D7D0">SYSTEM DESIGN • CHAPTER 22 / LESSON 01</text>
-  <text x="54" y="79" font-size="23" font-weight="700" fill="#FFFFFF">A Repeatable System Design Interview and Discovery Method</text>
 
-  <path d="M160 268 H960" stroke="#52718D" stroke-width="4" fill="none"/>
-  <path d="M173 268 H181 M328 268 H336 M483 268 H491 M638 268 H646 M793 268 H801 M948 268 H956" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect width="760" height="970" rx="24" fill="url(#background)"/>
+  <rect x="24" y="24" width="712" height="104" rx="16" fill="#10243A"/>
+  <text class="eyebrow" x="48" y="57">SYSTEM DESIGN • CHAPTER 22 / LESSON 01</text>
+  <text class="heading" x="48" y="91">A Repeatable System Design Interview</text>
+  <text class="heading" x="48" y="116">and Discovery Method</text>
 
+  <!-- Stage 1 -->
   <g>
-    <rect x="30" y="190" width="130" height="156" rx="14" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
-    <text class="time" x="95" y="218">0–5 min</text>
-    <circle cx="95" cy="268" r="9" fill="#7293B8" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="95" y="304">Clarify</text>
-    <text class="stage" x="95" y="324">scope</text>
-  </g>
-  <g>
-    <rect x="185" y="190" width="130" height="156" rx="14" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
-    <text class="time" x="250" y="218">5–10 min</text>
-    <circle cx="250" cy="268" r="9" fill="#71A99B" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="250" y="304">Requirements</text>
-    <text class="stage" x="250" y="324">+ workload</text>
-  </g>
-  <g>
-    <rect x="340" y="190" width="130" height="156" rx="14" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
-    <text class="time" x="405" y="218">10–15 min</text>
-    <circle cx="405" cy="268" r="9" fill="#C19A5D" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="405" y="304">APIs</text>
-    <text class="stage" x="405" y="324">+ data</text>
-  </g>
-  <g>
-    <rect x="495" y="190" width="130" height="156" rx="14" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
-    <text class="time" x="560" y="218">15–23 min</text>
-    <circle cx="560" cy="268" r="9" fill="#947DB2" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="560" y="304">High-level</text>
-    <text class="stage" x="560" y="324">design</text>
-  </g>
-  <g>
-    <rect x="650" y="190" width="130" height="156" rx="14" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
-    <text class="time" x="715" y="218">23–35 min</text>
-    <circle cx="715" cy="268" r="9" fill="#C17A7A" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="715" y="304">Deep</text>
-    <text class="stage" x="715" y="324">dive</text>
-  </g>
-  <g>
-    <rect x="805" y="190" width="130" height="156" rx="14" fill="#E6F0F7" stroke="#7293B8" stroke-width="2"/>
-    <text class="time" x="870" y="218">35–41 min</text>
-    <circle cx="870" cy="268" r="9" fill="#7293B8" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="870" y="304">Trade-offs</text>
-    <text class="stage" x="870" y="324">+ validation</text>
-  </g>
-  <g>
-    <rect x="960" y="190" width="130" height="156" rx="14" fill="#E0F3E8" stroke="#5B9A77" stroke-width="2"/>
-    <text class="time" x="1025" y="218">41–45 min</text>
-    <circle cx="1025" cy="268" r="9" fill="#5B9A77" stroke="#FFFFFF" stroke-width="3"/>
-    <text class="stage" x="1025" y="304">Summarise</text>
-    <text class="stage" x="1025" y="324">+ open risks</text>
+    <rect x="28" y="162" width="340" height="142" rx="16" fill="#E7EFFB" stroke="#7293B8" stroke-width="2"/>
+    <circle cx="62" cy="230" r="20" fill="#7293B8"/>
+    <text x="62" y="237" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text class="time" x="96" y="198">0–5 min</text>
+    <text class="stage" x="96" y="235">Clarify scope</text>
+    <text class="detail" x="96" y="267">Actors, journeys and exclusions</text>
   </g>
 
-  <rect x="80" y="400" width="960" height="82" rx="16" fill="#FFFFFF" stroke="#CAD7E3" stroke-width="1.5"/>
-  <text class="note" x="560" y="434">Ask focused questions • expose assumptions • trace the request path</text>
-  <text class="note" x="560" y="459">Choose one consequential risk • explain the cost • state how to validate</text>
-  <text x="560" y="528" font-size="13" font-weight="500" fill="#52718D" text-anchor="middle">A time budget to keep reasoning structured — adjust it when the problem or interviewer changes the priority.</text>
+  <!-- Stage 2 -->
+  <g>
+    <rect x="392" y="162" width="340" height="142" rx="16" fill="#DDF4EE" stroke="#71A99B" stroke-width="2"/>
+    <circle cx="426" cy="230" r="20" fill="#71A99B"/>
+    <text x="426" y="237" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text class="time" x="460" y="198">5–10 min</text>
+    <text class="stage" x="460" y="229">Requirements +</text>
+    <text class="stage" x="460" y="253">workload</text>
+    <text class="detail" x="460" y="281">Priorities, SLOs &amp; key estimates</text>
+  </g>
+  <path d="M370 233 H388" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M562 306 V324" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: right column, second row -->
+  <g>
+    <rect x="392" y="328" width="340" height="142" rx="16" fill="#FFF0D8" stroke="#C19A5D" stroke-width="2"/>
+    <circle cx="426" cy="396" r="20" fill="#C19A5D"/>
+    <text x="426" y="403" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text class="time" x="460" y="364">10–15 min</text>
+    <text class="stage" x="460" y="401">APIs + data model</text>
+    <text class="detail" x="460" y="433">Contracts, entities &amp; invariants</text>
+  </g>
+
+  <!-- Stage 4: left column, second row -->
+  <g>
+    <rect x="28" y="328" width="340" height="142" rx="16" fill="#F2EAFB" stroke="#947DB2" stroke-width="2"/>
+    <circle cx="62" cy="396" r="20" fill="#947DB2"/>
+    <text x="62" y="403" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text class="time" x="96" y="364">15–23 min</text>
+    <text class="stage" x="96" y="401">High-level design</text>
+    <text class="detail" x="96" y="433">Ownership &amp; request paths</text>
+  </g>
+  <path d="M390 399 H372" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M198 472 V488" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5 -->
+  <g>
+    <rect x="28" y="492" width="340" height="142" rx="16" fill="#FCE8E8" stroke="#C17A7A" stroke-width="2"/>
+    <circle cx="62" cy="560" r="20" fill="#C17A7A"/>
+    <text x="62" y="567" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text class="time" x="96" y="528">23–35 min</text>
+    <text class="stage" x="96" y="565">Deep dive</text>
+    <text class="detail" x="96" y="597">Risk, bottleneck &amp; failure path</text>
+  </g>
+
+  <!-- Stage 6 -->
+  <g>
+    <rect x="392" y="492" width="340" height="142" rx="16" fill="#E6F0F7" stroke="#7293B8" stroke-width="2"/>
+    <circle cx="426" cy="560" r="20" fill="#7293B8"/>
+    <text x="426" y="567" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text class="time" x="460" y="528">35–41 min</text>
+    <text class="stage" x="460" y="557">Trade-offs +</text>
+    <text class="stage" x="460" y="581">validation</text>
+    <text class="detail" x="460" y="609">Alternative, downside &amp; evidence</text>
+  </g>
+  <path d="M370 563 H388" stroke="#52718D" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M562 636 V646 H380 V654" stroke="#52718D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Stage 7 -->
+  <g>
+    <rect x="28" y="658" width="704" height="142" rx="16" fill="#E0F3E8" stroke="#5B9A77" stroke-width="2"/>
+    <circle cx="66" cy="726" r="22" fill="#5B9A77"/>
+    <text x="66" y="733" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text class="time" x="108" y="694">41–45 min</text>
+    <text class="stage" x="108" y="733">Summarise decisions and open risks</text>
+    <text class="detail" x="108" y="765">Explain what is solved, uncertain and still needs validation</text>
+  </g>
+
+  <rect x="40" y="824" width="680" height="82" rx="16" fill="#FFFFFF" stroke="#CAD7E3" stroke-width="1.5"/>
+  <text class="note" x="380" y="858">Ask focused questions • expose assumptions • trace request paths</text>
+  <text class="note" x="380" y="884">Deep dive one risk • state the trade-off • define validation</text>
+  <text x="380" y="942" font-size="15" font-weight="500" fill="#52718D" text-anchor="middle">A flexible time budget — adapt it when the problem or interviewer changes the priority.</text>
 </svg>

@@ -601,7 +601,7 @@ However, a shared database is not automatically a defect. A modular monolith or 
 
 **Evidence:** the proposed request path includes all four downstream operations on the synchronous response path.
 
-**Risk:** a slow or unavailable non-critical service can make checkout appear failed even after the order has committed. Retrying may create duplicate work or an ambiguous customer experience. Downstream latency accumulates: if four independent calls each take 200 ms, the additional waiting time can approach 800 ms before network overhead and tail behavior. If one service is unavailable, checkout may fail entirely unless there is a fallback.
+**Risk:** a slow or unavailable non-critical service can make checkout appear failed even after the order has committed. Retrying may create duplicate work or an ambiguous customer experience. Downstream latency accumulates: if the four calls are awaited sequentially and each takes 200 ms, the additional waiting time can approach 800 ms before network overhead and tail behavior. A parallel fan-out has a different wall-clock profile, but checkout still depends on every awaited service completing unless the design defines a timeout, fallback or pending state. If one service is unavailable, checkout may fail entirely unless there is a fallback.
 
 **Recommendation:** keep only operations required to establish a truthful order and payment state in the critical path. After the core transaction commits, write an outbox event in the same database transaction. An asynchronous publisher sends it to a durable message broker. Search, recommendation, seller notification, email and analytics consumers process events independently and idempotently.
 
