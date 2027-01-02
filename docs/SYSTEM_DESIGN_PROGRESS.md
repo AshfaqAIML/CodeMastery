@@ -32,6 +32,18 @@
 - Checked the C4, AWS Well-Architected, Google Cloud ADR, Google SRE SLO and RFC 9110 reference pages. Replaced the AWS review-process `latest` URL with the official versioned documentation page.
 - This is a first-pass review only. Independent SME review, complete SVG XML parsing/rendering, exhaustive Markdown-link checks, repository build/tests and preview integration are not claimed.
 
+
+**Chapter 22.1 follow-up validation — 2027-01-02**
+
+- Read back the current lesson after the rounding clarification; metadata remains in-progress / published: false.
+- Markdown structure: front matter present; 16 tilde fence markers are balanced; exactly one embedded image reference exists and resolves to the dedicated Chapter 22.1 SVG in the same chapter directory.
+- Local diagram validation: SVG blob 20a622d909dbbca39bc5b4f9e723b0702724ba9e parsed successfully with an XML parser; 62 elements; correct SVG namespace and viewBox; title and description present; no script elements or duplicate IDs.
+- Render inspection: desktop-size 1120×560 preview is clear. A 375px-wide mobile rendering compresses the seven-stage timeline labels and supporting text to small type; mobile legibility should be improved or an alternate mobile presentation considered before chapter approval.
+- Reference validation: the seven unique Further Reading URLs (Google SRE SLO book, SRE Workbook, RFC 9110, C4 model, AWS Well-Architected review process, AWS Well-Architected overview and Google Cloud ADR guidance) all opened successfully. The example.com and s.example URLs in request/response examples are illustrative payload values, not Further Reading links.
+- Workload arithmetic: average redirect rate ≈1,157.4/s; rounded baseline peak ≈11,570/s; exact peak using unrounded average ≈11,574/s; tenfold changed peak ≈115,700–115,740/s depending on rounding. The manuscript now explains this rounding. Creation rate ≈3.86/s, redirect/create ratio ≈300:1, and raw payload ≈3 GB/month / 36 GB/year under the stated assumptions.
+- CI/repository checks: no workflow runs or commit status checks were returned for the PR head; the repository tree exposes only an unrelated release-audit workflow. A full local build/test run and preview integration were not possible in this validation pass.
+- Independent SME review, mobile diagram remediation, exhaustive course-wide link checks, repository build/tests and preview integration remain open. No deployment seed or live-site publication was changed.
+
 **Chapter 21 — Designing High-Scale Product Systems**
 
 - Status: in-progress — four learner-facing lesson drafts written; review and validation remain outstanding.
